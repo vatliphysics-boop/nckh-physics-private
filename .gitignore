@@ -134,3 +134,41 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Private research workspace: excluded files remain on disk
+.DS_Store
+.env.*
+!.env.example
+.next*/
+.vercel/
+__pycache__/
+*.pyc
+.venv/
+venv/
+/tmp/
+/output/
+/data/book-bank/
+/Sachgiaokhoavl12vlhn/
+/sao_luu_nckh/
+/docs/codex-team/
+/docs/previews/
+/scripts/codex-team/
+/public/learning/SGK-chuong-IV.pdf
+/video-mophong/
+/public/videos/5-types-chemical-bonds.mp4
+/public/videos/evolution-atomic-model.mp4
+/b22.yml
+/desktop.png
+/mobile.png
+*.pem
+*.key
+*.p12
+*.sqlite
+*.db
+
+.local-ai/
+
+# Personal contact details detected in Word content; preserved locally pending redaction
+/BAI_BAO_KHOA_HOC_CAP_NHAT_HOC_LIEU.docx
+/docs/templates/BAO_KHOA_HOC_DANG_KHOI.docx
+/ĐÃ SỬA - NCKH.docx
