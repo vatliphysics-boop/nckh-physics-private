@@ -9,5 +9,6 @@ export const LESSON_PLANS: { number: number; title: string; periods: number; les
 
 export const TEACHER_FILES = [
   ...LESSON_PLANS.map(plan => ({ title: `Giáo án ${plan.number}. ${plan.title}`, about: `${plan.periods} tiết, bài ${plan.lessons.map(code => code.slice(1)).join(", ")}. Kèm phiếu học tập, đáp án, rubric và phương án khi có sự cố.`, file: plan.file })),
-  { title: "Phương án thực nghiệm sư phạm toàn chương", about: "Thiết kế, lịch, công cụ đo, cách xử lí số liệu và các tình huống xấu nhất.", file: "/giao-vien/phuong-an-thuc-nghiem-su-pham.docx" },
+  { title: "Phương án thực nghiệm sư phạm toàn chương", about: "Thiết kế, lịch, bộ công cụ đánh giá năng lực tự học, cách xử lí số liệu và các tình huống xấu nhất.", file: "/giao-vien/phuong-an-thuc-nghiem-su-pham.docx" },
+  { title: "Hướng dẫn dùng AI tạo sinh để tạo học liệu số", about: "Quy trình sáu bước, câu lệnh mẫu cho chín loại học liệu, bảng kiểm trước khi giao cho học sinh.", file: "/giao-vien/huong-dan-dung-ai-tao-hoc-lieu.docx" },
 ];

@@ -17,7 +17,7 @@ const EXTERNAL: LibraryItem[] = [
   { title: "IAEA: chiếu xạ thực phẩm", about: "Trang của Cơ quan Năng lượng nguyên tử quốc tế, tiếng Anh. Dùng làm căn cứ khi tranh luận.", lesson: "B24", kind: "ngoai", href: "https://www.iaea.org/topics/food-irradiation", external: true },
 ];
 const PRINT: LibraryItem[] = [
-  ...LESSON_LIST.filter(l => l.worksheet).map((l): LibraryItem => ({ title: `Phiếu học tập giấy, bài ${l.code.slice(1)}`, about: "Ba trang PDF. Dùng khi mất mạng hoặc thiếu máy.", lesson: l.code, kind: "in", href: l.worksheet!, external: true })),
+  ...LESSON_LIST.filter(l => l.worksheet).map((l): LibraryItem => ({ title: `Phiếu học tập giấy, bài ${l.code.slice(1)}`, about: "PDF gồm phiếu tự học, phiếu trên lớp, phiếu sau giờ và thẻ để cắt. Dùng khi mất mạng hoặc thiếu máy.", lesson: l.code, kind: "in", href: l.worksheet!, external: true })),
   ...(["midterm-a", "midterm-b", "final-a", "final-b"] as const).map((id): LibraryItem => ({ title: `Đề luyện tập ${id.startsWith("mid") ? "45 phút, bài 21–23" : "60 phút, bài 21–25"}, mã ${id.endsWith("a") ? "A" : "B"}`, about: "Đề tham khảo để tự luyện, in ra được. Đáp án mở riêng.", lesson: "chung", kind: "in", href: `/learning/exams/${id}.html`, external: true })),
   { title: "Chương trình môn Vật lí 2018", about: "Văn bản kèm Thông tư 32/2018/TT-BGDĐT. Chương này ở trang 27–28.", lesson: "chung", kind: "in", href: "/learning/physics-curriculum-2018.pdf", external: true },
 ];

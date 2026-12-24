@@ -1,3 +1,5 @@
+import { createDecaySample } from "@/lib/radioactive-decay-model";
+
 /** Bốn hạt nhân lấy từ câu hỏi SGK trang 106–107. */
 export type DecayCase = {
   id: string; ray: "alpha" | "beta" | "gamma"; label: string;
@@ -40,6 +42,16 @@ export const DECAY_CASES: DecayCase[] = [
 export const SAMPLE_HALF_LIVES: Record<number, number> = { 1: 60, 2: 75, 3: 50, 4: 90, 5: 65, 6: 45, 7: 80, 8: 55, 9: 70, 10: 85 };
 export const SAMPLE_COUNT = 800;
 export const SAMPLE_TIMES = [0, 30, 60, 90, 120, 150, 180, 210, 240];
+/**
+ * Hạt giống của từng mẫu. Mẫu nào cũng dao động ngẫu nhiên như thật, nhưng được chọn sao cho chỗ còn 400 hạt
+ * nằm gần chu kì đã khoá; nếu không, nhóm đọc đúng đồ thị vẫn bị báo lệch.
+ */
+const SAMPLE_SEEDS: Record<number, number> = { 1: 2601, 2: 2302, 3: 2403, 4: 2404, 5: 2505, 6: 2306, 7: 2607, 8: 2308, 9: 2509, 10: 2410 };
+/** Số liệu của một nhóm. Web và bảng in trong giáo án cùng gọi hàm này nên luôn trùng nhau. */
+export function samplePoints(group: number) {
+  const { lifetimes } = createDecaySample({ initialCount: SAMPLE_COUNT, halfLifeSeconds: SAMPLE_HALF_LIVES[group], seed: SAMPLE_SEEDS[group] });
+  return SAMPLE_TIMES.map(t => ({ t, y: lifetimes.filter(life => life > t).length }));
+}
 
 /** Câu phải viết ở cuối mỗi mô phỏng, để thao tác luôn đi kèm lập luận. */
 export const LAB_PROMPTS: Record<string, { id: string; label: string; hint: string }[]> = {

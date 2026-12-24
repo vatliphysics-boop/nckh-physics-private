@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { LESSON_LIST, LESSONS } from "@/data/lessons/all";
 import { GAME_COLUMNS } from "@/data/lessons/game";
+import { SAMPLE_HALF_LIVES, samplePoints } from "@/lib/lesson/decays";
 import { OUTCOMES } from "@/lib/lesson/outcomes";
 import { gradablesOf, lessonGradables, parseNumber, requiredIds, withinTolerance } from "@/lib/lesson/scoring";
 import { MATERIAL_KINDS, qid, type BlockOf } from "@/lib/lesson/types";
@@ -126,4 +127,13 @@ test("nhận số theo cách viết tiếng Việt và từ chối cách viết 
   assert.ok(!withinTolerance("", 0, 1));
   const first = lessonGradables(LESSONS.B23).find(g => g.id === qid("quiz", "q5"))!;
   assert.ok(first.check("1") && !first.check("0"));
+});
+
+test("mười mẫu số liệu: đọc đúng đồ thị thì ra gần chu kì đã khoá, và vẫn dao động như thật", () => {
+  for (const [group, halfLife] of Object.entries(SAMPLE_HALF_LIVES)) {
+    const points = samplePoints(Number(group)), after = points.findIndex(p => p.y < 400), a = points[after - 1], b = points[after];
+    const read = a.t + (b.t - a.t) * Math.log(a.y / 400) / Math.log(a.y / b.y);
+    assert.ok(Math.abs(read - halfLife) <= 3, `Nhóm ${group}: đọc ${read.toFixed(1)} s, khoá ${halfLife} s`);
+    assert.ok(points.some(p => Math.abs(p.y - 800 * 2 ** (-p.t / halfLife)) >= 5), `Nhóm ${group}: số liệu khớp quá đẹp`);
+  }
 });

@@ -9,11 +9,12 @@ export default function AboutPage() {
     <header className={styles.band}><div className={styles.bandInner}><h1>Về đề tài</h1><p>Xây dựng và sử dụng học liệu số có hỗ trợ trí tuệ nhân tạo trong tổ chức dạy học theo mô hình lớp học đảo ngược nhằm phát triển năng lực tự học của học sinh qua chủ đề “Vật lí hạt nhân” môn Vật lí lớp 12 ở trường THPT.</p></div></header>
     <div className={styles.wrap}>
       <section className={styles.section}><h2>Mục tiêu</h2><p className={styles.note}>Xây dựng và sử dụng bộ học liệu số được thiết kế với sự hỗ trợ của AI tạo sinh theo mô hình lớp học đảo ngược, nhằm phát triển năng lực tự học của học sinh trong dạy học chủ đề Vật lí hạt nhân lớp 12.</p></section>
-      <section className={styles.section}><h2>Sản phẩm dự kiến</h2><ul className={styles.rules}>
-        <li>Quy trình thiết kế học liệu số và bộ học liệu số theo Chương trình giáo dục phổ thông 2018.</li>
-        <li>Hướng dẫn dùng AI tạo sinh để tạo học liệu số ở trường THPT.</li>
-        <li>Ba kế hoạch dạy học chương Vật lí hạt nhân theo tiến trình ba giai đoạn. <Link href="/giao-vien" style={{ textDecoration: "underline" }}>Tải ở trang giáo viên</Link></li>
-        <li>Bộ công cụ đánh giá năng lực tự học.</li><li>Kết quả thử nghiệm tại một trường THPT.</li></ul></section>
+      <section className={styles.section}><h2>Năm sản phẩm của đề tài</h2><ul className={styles.rules}>
+        <li>Quy trình thiết kế học liệu số và <Link className={styles.inline} href="/hoc-lieu">bộ học liệu số</Link> theo Chương trình giáo dục phổ thông 2018.</li>
+        <li><a className={styles.inline} href="/giao-vien/huong-dan-dung-ai-tao-hoc-lieu.docx" download>Hướng dẫn dùng AI tạo sinh</a> để tạo học liệu số ở trường THPT.</li>
+        <li><Link className={styles.inline} href="/giao-vien#tl">Ba kế hoạch dạy học</Link> chương Vật lí hạt nhân theo tiến trình ba giai đoạn.</li>
+        <li>Bộ công cụ đánh giá năng lực tự học, nằm trong <a className={styles.inline} href="/giao-vien/phuong-an-thuc-nghiem-su-pham.docx" download>phương án thực nghiệm</a>.</li>
+        <li>Kết quả thử nghiệm tại một trường THPT. Chưa có, sẽ bổ sung sau khi dạy thật.</li></ul></section>
       <section className={styles.section}><h2>Đang ở đâu</h2><p className={styles.note}>Học liệu và giáo án đã có, đang chờ giảng viên và giáo viên góp ý. Chưa tổ chức thực nghiệm, nên trang này chưa đưa ra nhận định nào về hiệu quả đối với học sinh.</p></section>
       <section className={styles.section}><h2>AI được dùng ở đâu</h2><ul className={styles.rules}>
         <li>Hỗ trợ soạn nháp câu hỏi, kịch bản phim, mã mô phỏng. Nhóm đối chiếu với sách giáo khoa và kiểm tra lại từng phép tính.</li>

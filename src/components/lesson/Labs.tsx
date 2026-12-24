@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LatexMath } from "@/components/learning/LatexMath";
 import measured from "@/data/sgk-b25-table-25-1.json";
-import { DECAY_CASES, LAB_PROMPTS, SAMPLE_COUNT, SAMPLE_HALF_LIVES, SAMPLE_TIMES, type DecayCase } from "@/lib/lesson/decays";
+import { DECAY_CASES, LAB_PROMPTS, SAMPLE_COUNT, SAMPLE_HALF_LIVES, samplePoints, type DecayCase } from "@/lib/lesson/decays";
 import { parseNumber } from "@/lib/lesson/scoring";
 import { csv } from "@/lib/lesson/submission";
 import { qid, type BlockOf } from "@/lib/lesson/types";
@@ -271,9 +271,8 @@ function SampleGraph({ block, work }: Props) {
   const pick = work.last[qid(block.id, "mau")] ?? "";
   const number = Number(pick);
   const halfLife = SAMPLE_HALF_LIVES[number];
-  const sample = useMemo(() => halfLife ? createDecaySample({ initialCount: SAMPLE_COUNT, halfLifeSeconds: halfLife, seed: 2300 + number }) : null, [halfLife, number]);
   const [shown, setShown] = useState(1);
-  const points = useMemo(() => sample ? SAMPLE_TIMES.map(t => ({ t, y: sample.lifetimes.filter(life => life > t).length })) : [], [sample]);
+  const points = useMemo(() => halfLife ? samplePoints(number) : [], [halfLife, number]);
   const visible = work.last[qid(block.id, "t")] !== undefined ? points : points.slice(0, shown);
   return <div>
     <label className={styles.numeric}>Mẫu của nhóm số
@@ -282,7 +281,7 @@ function SampleGraph({ block, work }: Props) {
       </select>
     </label>
     <p className={styles.hint}>Mỗi mẫu có 800 hạt nhưng chu kì bán rã khác nhau, nên mỗi nhóm ra một kết quả riêng. Số liệu do mô phỏng tạo ra, không phải số đo thật.</p>
-    {sample && <>
+    {halfLife && <>
       <div className={styles.tableBox}><table className={styles.wide}>
         <caption>Số hạt còn lại theo thời gian, mẫu {number}</caption>
         <tbody>

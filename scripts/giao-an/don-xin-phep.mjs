@@ -1,0 +1,22 @@
+/** Đơn xin phép thực nghiệm gửi Ban Giám hiệu, kèm trang ý kiến của nhà trường. Thông tin liên hệ để trống, điền tay. */
+import { gap, h2, list, p, pageBreak, table, title } from "./khung.mjs";
+export const meta = { file: "don-xin-phep-thuc-nghiem.docx", web: false, footer: "Đơn xin phép thực nghiệm sư phạm", titleText: "Đơn xin phép thực nghiệm sư phạm" };
+const plain = { head: false, borders: false, size: 13 };
+export const build = () => [
+  p("**CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM**", { align: "center", after: 0 }), p("**Độc lập – Tự do – Hạnh phúc**", { align: "center", after: 40 }), p("//Thành phố Hồ Chí Minh, ngày …… tháng …… năm 2027//", { align: "right", after: 160 }),
+  title("ĐƠN XIN PHÉP THỰC NGHIỆM SƯ PHẠM", 15), gap(60),
+  table([2.6, 13.9], [["Kính gửi:", ["Ban Giám hiệu Trường THPT Trần Hưng Đạo;", "Tổ Vật lí Trường THPT Trần Hưng Đạo."]]], plain), gap(80),
+  p("Em tên là Võ Đoàn Đăng Khôi, sinh viên ngành Sư phạm Vật lí, Khoa Sư phạm Khoa học Tự nhiên, Trường Đại học Sài Gòn. Em là chủ nhiệm đề tài nghiên cứu khoa học cấp trường của sinh viên: “Xây dựng và sử dụng học liệu số có hỗ trợ trí tuệ nhân tạo trong tổ chức dạy học theo mô hình lớp học đảo ngược nhằm phát triển năng lực tự học của học sinh qua chủ đề “Vật lí hạt nhân” môn Vật lí lớp 12 ở trường THPT”, do PGS.TS. Nguyễn Thị Nhị hướng dẫn. Cùng thực hiện có bạn Nguyễn Bảo Thy và bạn Bùi Ngọc Xuân Phương.", { align: "both" }),
+  p("Em kính mong nhà trường cho phép nhóm tổ chức thực nghiệm sư phạm như sau:"),
+  ...list(["**Lớp:** 02 lớp 12 học môn Vật lí với cùng một giáo viên, gồm một lớp thực nghiệm và một lớp đối chứng. Nếu thuận tiện, em xin thêm một cặp lớp nữa.", "**Thời gian dự kiến:** từ 15/02 đến 02/04/2027. Dạy 10 tiết đúng thời khoá biểu, từ 22/02 đến 26/03.", "**Nội dung:** chương Vật lí hạt nhân, đúng Chương trình môn Vật lí 2018 và SGK Kết nối tri thức.", "**Bài đo:** hai tiết trước và hai tiết sau chương, ở cả hai lớp. Nhà trường xếp vào giờ nào cũng được.", "**Việc nhờ giáo viên:** dạy hai lớp, gửi link học liệu, ghi nhật kí 3 phút sau mỗi tiết. Nhóm lo toàn bộ học liệu, phiếu in và kĩ thuật."]),
+  p("Nhóm em cam kết:", { before: 60, keep: true }),
+  ...list(["Không ảnh hưởng tiến độ, điểm số và nền nếp của lớp.", "Học sinh và phụ huynh được thông báo, được quyền từ chối.", "Dữ liệu dùng mã số, không ghi tên, chỉ công bố dạng tổng hợp.", "Không sử dụng nguồn phóng xạ hay hoá chất nguy hiểm.", "Lớp đối chứng nhận đủ học liệu ngay sau khi kết thúc.", "Gửi nhà trường toàn bộ học liệu, giáo án và bản tóm tắt kết quả; sẵn sàng chia sẻ trong buổi sinh hoạt tổ chuyên môn."]),
+  p("Để kịp chuẩn bị trước Tết, em kính mong nhà trường cho ý kiến trước **ngày 22/01/2027**. Em xin chân thành cảm ơn.", { before: 60 }), gap(120),
+  table([8.25, 8.25], [[["**Xác nhận của giảng viên hướng dẫn**", "(kí, ghi rõ họ tên)", "", "", "", "PGS.TS. Nguyễn Thị Nhị"], ["**Người làm đơn**", "(kí, ghi rõ họ tên)", "", "", "", "Võ Đoàn Đăng Khôi", "Điện thoại: …………………………"]]], { ...plain, center: [0, 1] }), gap(80),
+  p("//Kèm theo: phương án thực nghiệm sư phạm; ba kế hoạch bài dạy; bộ công cụ đo; mẫu thư ngỏ và phiếu đồng thuận; giấy giới thiệu của Trường Đại học Sài Gòn (nếu nhà trường yêu cầu).//", { size: 12 }),
+  pageBreak(), title("Ý KIẾN CỦA NHÀ TRƯỜNG", 14), gap(80),
+  table([1.2, 15.3], [["☐", ["Đồng ý **một cặp lớp**: lớp ………… và lớp …………. Giáo viên: …………………"]], ["☐", ["Thêm **cặp lớp thứ hai**: lớp ………… và lớp …………. Giáo viên: …………………"]], ["☐", ["Đồng ý nhưng đổi thời gian: từ …/…/2027 đến …/…/2027. Số tiết: ……"]], ["☐", ["Chưa đồng ý. Lí do: …………………………………………………………………"]]], { ...plain, center: [0], fixedHeight: 1.1 }), gap(160),
+  table([8.25, 8.25], [[["**Tổ trưởng chuyên môn**", "(kí, ghi rõ họ tên)", "", "", ""], ["**Hiệu trưởng**", "(kí, đóng dấu, ghi rõ họ tên)", "", "", ""]]], { ...plain, center: [0, 1] }), gap(160),
+  h2("Những điều nhóm xin hỏi để xếp lịch"),
+  table([10.2, 6.3], [["Câu hỏi", "Trả lời"], ...["Chương Vật lí hạt nhân theo kế hoạch của tổ dạy tuần nào?", "Ngày bắt đầu nghỉ Tết và ngày học lại?", "Mỗi tuần lớp có mấy tiết Vật lí? Có hai tiết liền không?", "Giáo viên nào đang dạy từ hai lớp 12 trở lên?", "Phòng học có máy chiếu, có wifi cho học sinh không?", "Học sinh có được dùng điện thoại trong giờ khi giáo viên cho phép không?", "Lịch kiểm tra giữa kì, cuối kì II, thi thử?", "Nhà trường cần thêm thủ tục gì (giấy giới thiệu, ý kiến phụ huynh)?"].map(x => [x, ""])], { size: 12.5, fixedHeight: 1.1 }),
+];
