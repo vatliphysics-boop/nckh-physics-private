@@ -85,10 +85,11 @@ export function LessonPage({ code, stage, klass, deployment, teacherView }: { co
   }, []);
   useEffect(() => {
     page.current?.querySelectorAll<HTMLVideoElement>("[data-step][hidden] video").forEach(video => video.pause());
-    if (!moved.current) return;
+    /* Vào thẳng một bước ở giữa thì cuộn qua phần đầu trang, để cả phim hay mô phỏng nằm gọn trong màn hình. */
+    if (!moved.current && index === 0) return;
     top.current?.scrollIntoView({ block: "start" });
-    document.getElementById(`${current.id}-t`)?.focus({ preventScroll: true });
-  }, [current.id]);
+    if (moved.current) document.getElementById(`${current.id}-t`)?.focus({ preventScroll: true });
+  }, [current.id, index]);
   useEffect(() => {
     if (!present) return;
     const key = (event: KeyboardEvent) => {

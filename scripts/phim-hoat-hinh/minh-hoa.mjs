@@ -138,6 +138,10 @@ export const HINH = {
 /** Nhân vật nền trong suốt, dùng trong mô phỏng trên web. */
 export const NHAN_VAT = {
   bi: p => bi(p, 0, -14, 118, { limb: LIMB, shadow: false, arms: .35, t: .4 }),
+  "doi-alpha": p => p.hero("an", 0, -14, 108, 1, { shadow: false, arms: .7 }),
+  "doi-beta": p => p.hero("be", 0, -14, 112, 1, { shadow: false, arms: .7, mood: "ranh" }),
+  "doi-gamma": p => p.hero("ga", 0, -14, 108, 1, { shadow: false, arms: .7 }),
+  "doi-neutron": p => p.hero("no", 0, -14, 112, 1, { shadow: false, arms: .7, mood: "ranh" }),
   "bi-con": p => bi(p, 0, -14, 118, { limb: LIMB, shadow: false, tint: CON, arms: .1, mood: "lo", t: .4 }),
   "khoa-hoc": p => p.human(0, -46, 1.02, 1, BS),
   "nguoi-dan": p => p.human(0, -46, 1.02, 1, { coat: "#c98f3d", hair: "#5a4636", mood: "lo" }),

@@ -15,7 +15,7 @@ const GUESS: { id: Bend; name: string; about: string }[] = [
 const nameOf = (id: Bend) => GUESS.find(g => g.id === id)!.name.toLowerCase();
 type Shot = { b: number; angle: number; guess: Bend; marks: Mark[] };
 type Volley = ReturnType<typeof fireBeam>;
-const sky = (p: Parameters<Draw>[0], w: number, h: number) => { p.rect(0, 0, w, h, C.plate); for (let i = 0; i < 60; i++) p.circle((i * 739.13) % w, (i * 311.7) % h, 1.2 + (i % 3) * .6, "rgba(223,229,226,.28)"); };
+const sky = (p: Parameters<Draw>[0], w: number, h: number) => { p.rect(0, 0, w, h, C.plate); for (let i = 0; i < 60; i++) p.circle((i * .7548776662) % 1 * w, (i * .5698402909) % 1 * h, 1.2 + (i % 3) * .6, "rgba(223,229,226,.28)"); };
 
 export function Scatter() {
   const [view, setView] = useState<"gan" | "ca">("gan");
@@ -65,7 +65,7 @@ function OneByOne() {
       p.text(`${Math.round(last.angle)}°`, x, base - r - 16, { size: 38, weight: 700, color: C.gamma });
     }
   };
-  return <>
+  return <div className={styles.split} data-scene="toi">
     <Stage draw={draw} label={`Hạt α bay cách tâm hạt nhân vàng ${b} fm. ${last ? `Lần bắn gần nhất lệch ${Math.round(last.angle)} độ.` : ""}`} onDrag={run ? undefined : (_, y, { h }) => setB(Math.round(Math.min(MAX_B, Math.max(0, (h * .54 - y) / S))))} />
     <div className={styles.panel}>
       <label className={styles.slider}>Đường bay cách tâm hạt nhân <b>b = {b} fm</b>
@@ -81,7 +81,7 @@ function OneByOne() {
         <tbody>{shots.map((s, i) => <tr key={i}><td>{s.b}</td><td>{Math.round(s.angle)}°</td><td>{nameOf(s.guess)} {bendOf(s.angle) === s.guess ? "✓" : "✗"}</td></tr>)}</tbody></table>}
       <p className={lesson.hint}>1 fm = 10<sup>–15</sup> m. Hạt α có động năng 7,7 MeV. Hạt nhân và hạt α được phóng to cho dễ nhìn.</p>
     </div>
-  </>;
+  </div>;
 }
 
 function Beam() {
@@ -95,22 +95,22 @@ function Beam() {
   /* Hạt đi gần thẳng quá nhiều nên chỉ vẽ một phần, phần còn lại hiện bằng vệt sáng. */
   const dots = useMemo(() => {
     let straight = 0;
-    return (run?.angles ?? []).flatMap((angle, i) => angle < 4 && ++straight > 260 ? [] : [{ angle: (i % 2 ? 1 : -1) * angle * Math.PI / 180, at: i / BEAM, back: angle > 90, r: 214 + (i * 7) % 11 }]);
+    return (run?.angles ?? []).flatMap((angle, i) => angle < 4 && ++straight > 260 ? [] : [{ angle: (i % 2 ? 1 : -1) * angle * Math.PI / 180, at: i / BEAM, back: angle > 90, r: (i * 7) % 11 - 6 }]);
   }, [run]);
   const draw: Draw = (p, { t, now, w, h }) => {
-    const cx = w * .56, cy = h * .5, k = run ? Math.min(1, (now - run.start) / POUR) : 0;
+    const cx = w * (w < 900 ? .61 : .56), cy = h * .5, R = Math.min(220, w * .3), k = run ? Math.min(1, (now - run.start) / POUR) : 0;
     sky(p, w, h);
-    p.g.beginPath(); p.g.arc(cx, cy, 220, -Math.PI * .93, Math.PI * .93); p.g.strokeStyle = "#3b4f55"; p.g.lineWidth = 26; p.g.stroke();
-    if (k > 0) glow(p, cx + 220, cy, 90, "#ffd98a", .9 * Math.min(1, k * 2));
-    p.rect(cx - 7, cy - 96, 14, 192, C.gamma, { r: 3, line: C.ink, width: 4 });
+    p.g.beginPath(); p.g.arc(cx, cy, R, -Math.PI * .93, Math.PI * .93); p.g.strokeStyle = "#3b4f55"; p.g.lineWidth = 26; p.g.stroke();
+    if (k > 0) glow(p, cx + R, cy, 90, "#ffd98a", .9 * Math.min(1, k * 2));
+    p.rect(cx - 7, cy - R * .44, 14, R * .88, C.gamma, { r: 3, line: C.ink, width: 4 });
     p.rect(26, cy - 54, 116, 108, "#55636b", { r: 14, line: C.muted, width: 4 }); p.rect(138, cy - 15, 34, 30, "#7d8a8b", { r: 4, line: C.muted, width: 4 });
     if (run && k < 1) for (let i = 0; i < 16; i++) { const f = (t * 1.4 + i / 16) % 1; p.circle(mix(176, cx, f), cy + ((i * 37) % 120 - 60) * f, 5, C.alpha); }
-    for (const dot of dots) if (dot.at <= k) p.circle(cx + Math.cos(dot.angle) * dot.r, cy - Math.sin(dot.angle) * dot.r, dot.back ? 8 : 3, dot.back ? C.alpha : "#ffe9a8");
-    for (const dot of dots) if (dot.back && dot.at <= k) { p.path([[cx, cy], [cx + Math.cos(dot.angle) * 200, cy - Math.sin(dot.angle) * 200]], null, { line: C.alpha, width: 4 }); p.circle(cx + Math.cos(dot.angle) * dot.r, cy - Math.sin(dot.angle) * dot.r, 8 + 14 * out((k - dot.at) * 6), null, { line: C.alpha, width: 3 }); }
-    p.text("nguồn α", 84, cy + 90, { size: 25, color: C.muted }); p.text("lá vàng", cx, cy + 132, { size: 25, color: C.muted }); p.text("màn quan sát", cx, cy - 244, { size: 25, color: C.muted });
+    for (const dot of dots) if (dot.at <= k) p.circle(cx + Math.cos(dot.angle) * (R + dot.r), cy - Math.sin(dot.angle) * (R + dot.r), dot.back ? 8 : 3, dot.back ? C.alpha : "#ffe9a8");
+    for (const dot of dots) if (dot.back && dot.at <= k) { p.path([[cx, cy], [cx + Math.cos(dot.angle) * (R - 20), cy - Math.sin(dot.angle) * (R - 20)]], null, { line: C.alpha, width: 4 }); p.circle(cx + Math.cos(dot.angle) * R, cy - Math.sin(dot.angle) * R, 8 + 14 * out((k - dot.at) * 6), null, { line: C.alpha, width: 3 }); }
+    p.text("nguồn α", 84, cy + 90, { size: 25, color: C.muted }); p.text("lá vàng", cx, cy + R * .44 + 36, { size: 25, color: C.muted }); p.text("màn quan sát", cx, cy - R - 24, { size: 25, color: C.muted });
   };
   const show = (n: number) => busy ? "…" : n.toLocaleString("vi-VN").replace(".", " ");
-  return <>
+  return <div className={styles.split} data-scene="toi">
     <Stage draw={draw} label={run && !busy ? `Trong 10 000 hạt, ${run.straight} hạt đi gần thẳng, ${run.back} hạt bật ngược.` : "Nguồn α, lá vàng và màn quan sát hình vòng cung"} />
     <div className={styles.panel}>
       <div className={lesson.actions}><button type="button" className={lesson.primary} disabled={busy} onClick={fire}>{busy ? "Đang bắn…" : "Bắn 10 000 hạt α"}</button><span className={lesson.hint}>Đoán trước: bao nhiêu hạt bật ngược lại?</span></div>
@@ -122,5 +122,5 @@ function Beam() {
       {backs.length > 1 && <p className={lesson.hint} role="status">Số hạt bật ngược qua các lần bắn: {backs.join(", ")}.</p>}
       <p className={lesson.hint}>Mô hình coi lá vàng rất mỏng, mỗi hạt chỉ gặp một hạt nhân. Số hạt bật ngược thay đổi ngẫu nhiên giữa các lần.</p>
     </div>
-  </>;
+  </div>;
 }

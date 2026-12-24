@@ -123,13 +123,13 @@ function Arena({ block, work }: Props) {
   }
   return <div className={styles.arena}>
     <div className={styles.teams}>
-      {Array.from({ length: teams }, (_, i) => <div key={i} data-turn={i === (question ? answering : turn)}><span>Đội {TEAM_NAMES[i]}</span><b>{scores[i]}</b></div>)}
-      {Object.keys(used).length === 0 && !question && <label className={styles.numeric}>Số đội <select value={teams} onChange={e => { setTeams(+e.target.value); setTurn(0); }}>{[2, 3, 4].map(n => <option key={n}>{n}</option>)}</select></label>}
+      {Array.from({ length: teams }, (_, i) => { const mine = i === (!question ? turn : over ? tried[tried.length - 1].team : answering); return <div key={i} data-team={i} data-turn={mine}><Face name={`doi-${TEAM_NAMES[i].toLowerCase()}`} /><p><span>Đội {TEAM_NAMES[i]}</span><b>{scores[i]}</b></p></div>; })}
     </div>
+    {Object.keys(used).length === 0 && !question && <div className={styles.howmany} role="group" aria-label="Số đội">Số đội: {[2, 3, 4].map(n => <button key={n} type="button" aria-pressed={teams === n} onClick={() => { setTeams(n); setTurn(0); }}>{n}</button>)}</div>}
     {!question && <>
       <p className={styles.hint} role="status">{Object.keys(used).length === total ? "Hết câu hỏi. Cả lớp ghi lại ba lỗi hay mắc nhất." : `Lượt đội ${TEAM_NAMES[turn]}: chọn một ô.`}</p>
       <div className={styles.board}>{GAME_COLUMNS.map((column, c) => <section key={column.id}><h3>{column.name}</h3>
-        {column.cells.map((q, i) => <button key={q.id} type="button" disabled={used[q.id] !== undefined} onClick={() => { setCell({ column: c, index: i }); setTried([]); }} aria-label={`${column.name}, ${q.points} điểm`}>{used[q.id] === undefined ? q.points : used[q.id] >= 0 ? TEAM_NAMES[used[q.id]] : "–"}</button>)}
+        {column.cells.map((q, i) => <button key={q.id} type="button" data-points={q.points} data-team={used[q.id] >= 0 ? used[q.id] : undefined} disabled={used[q.id] !== undefined} onClick={() => { setCell({ column: c, index: i }); setTried([]); }} aria-label={`${column.name}, ${q.points} điểm`}>{used[q.id] === undefined ? q.points : used[q.id] >= 0 ? TEAM_NAMES[used[q.id]] : "–"}</button>)}
       </section>)}</div>
     </>}
     {question && <div className={styles.ask}>

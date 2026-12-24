@@ -295,7 +295,7 @@ export function BranchBlock({ block, work, lesson }: Omit<Props<"branch">, "code
       {block.nodes.map((n, i) => <li key={n.id} data-state={status[i]} data-now={i === now}><b>{n.skill}</b><span>{label[status[i] as keyof typeof label]}</span></li>)}
     </ol>
     {node && <div key={node.id}>
-      <Question item={node.first} value={work.first[qid(block.id, node.first.id)]} onCheck={v => { work.commit({ [qid(block.id, node.first.id)]: v }); setSeen(now); }} />
+      <Question item={node.first} art={itemArt(lesson.code, block.id, node.id)} value={work.first[qid(block.id, node.first.id)]} onCheck={v => { work.commit({ [qid(block.id, node.first.id)]: v }); setSeen(now); }} />
       {status[now] !== "open" && status[now] !== "right" && <>
         <div className={styles.repair}>
           <h3>{node.repair.title}</h3>

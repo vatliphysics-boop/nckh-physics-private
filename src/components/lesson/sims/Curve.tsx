@@ -51,7 +51,7 @@ export function Curve() {
     if (!hang && !placed.length) p.text("Chọn một hạt nhân ở bên dưới", w / 2, h / 2, { size: 30, weight: 600, color: "#5c6f6c" });
   };
   const rest = BOUND.filter(item => !placed.some(x => x.item.id === item.id) && drop?.item.id !== item.id);
-  return <div className={styles.sim}>
+  return <div className={`${styles.sim} ${styles.split}`} data-scene="giay">
     <Stage draw={draw} label={`Đồ thị năng lượng liên kết riêng theo số khối. ${placed.map(x => `${x.item.name}: ${say(x.item.e)}`).join("; ") || "Chưa có hạt nhân nào"}.`}
       onDrag={pick ? (_, y, { h }) => setGuess(Math.round(Math.min(MAX_E, Math.max(0, (h - 74 - y) / (h - 156) * MAX_E)) * 10) / 10) : undefined} />
     <div className={styles.panel}>

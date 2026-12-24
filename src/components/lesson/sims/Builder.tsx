@@ -48,14 +48,14 @@ export function Builder() {
     <b aria-live="polite">{value}</b>
     <button type="button" aria-label={`Thêm một ${name.toLowerCase()}`} disabled={value >= max} onClick={() => change(kind, true)}>+</button>
   </div>;
-  return <div className={styles.sim}>
+  return <div className={`${styles.sim} ${styles.split}`} data-scene="nen">
     <Stage draw={draw} label={`Hạt nhân gồm ${z} proton và ${n} neutron`} />
     <div className={styles.panel}>
       <div className={styles.pair}>{stepper("p", "Proton", z, 1, MAX_Z)}{stepper("no", "Neutron", n, 0, MAX_N)}</div>
       <div className={styles.built}>
         <Nuclide a={info.a} z={z} symbol={info.symbol} big />
         <div><p className={styles.name}>{info.name}</p>
-          <p>{info.stable ? "Đồng vị bền." : info.note ? `Đồng vị phóng xạ, ${info.note}.` : "Hạt nhân không bền."} Bán kính khoảng {info.radius.toFixed(1).replace(".", ",")} fm.</p></div>
+          <p>{info.stable ? "Đồng vị bền." : info.note ? `Đồng vị phóng xạ, ${info.note}.` : "Hạt nhân này không bền, hoặc không tồn tại."} Bán kính khoảng {info.radius.toFixed(1).replace(".", ",")} fm.</p></div>
       </div>
       <ol className={styles.elements} aria-label="Hai mươi nguyên tố đầu tiên">{ELEMENTS.map(([symbol, name], i) => <li key={symbol} data-now={i + 1 === z} title={name}><small>{i + 1}</small>{symbol}</li>)}</ol>
       <div className={styles.tasks}><h3>Thử thách: nhìn kí hiệu, dựng đúng hạt nhân</h3>

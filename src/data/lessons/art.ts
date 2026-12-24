@@ -28,6 +28,11 @@ const ITEM: Record<string, ArtName> = {
   "B25.dudoan.khoang": "bang-so-do", "B25.dudoan.duongcong": "bang-so-do",
   "B25.quiz.q1": "alpha-lech", "B25.quiz.q2": "tinh-dien-ke", "B25.quiz.q3": "phan-hach", "B25.quiz.q4": "coban", "B25.quiz.q5": "hai-duong", "B25.quiz.q6": "fdg",
   "B25.baitap.go": "mau-go", "B25.baitap.coban": "coban", "B25.vandung.chieuxa": "chieu-xa",
+  "B21.nhanh.bangchung": "man-quan-sat", "B21.nhanh.tile": "nguyen-tu", "B21.nhanh.doc": "dong-vi",
+  "B22.nhanh.khoiluong": "do-hut-khoi", "B22.nhanh.benvung": "so-ben", "B22.nhanh.canbang2": "phan-hach", "B22.nhanh.loai": "phan-hach-tong-hop",
+  "B23.nhanh.ngaunhien": "muoi-hat", "B23.nhanh.conlai": "phan-con-lai", "B23.nhanh.phuongtrinh": "phan-ra", "B23.nhanh.hoatdo": "may-dem", "B23.nhanh.antoan": "benh-vien",
+  "B24.nhanh.chuoi": "nha-may", "B24.nhanh.daychuyen": "lo-phan-ung", "B24.nhanh.nhiem": "sieu-thi",
+  "B25.nhanh.b21": "ki-hieu", "B25.nhanh.b22": "so-ben", "B25.nhanh.b23": "phan-con-lai", "B25.nhanh.b24": "coban",
 };
 /** Hình đại diện của từng hoạt động, dùng ở danh sách bước và kho học liệu. */
 const BLOCK: Record<string, ArtName> = {

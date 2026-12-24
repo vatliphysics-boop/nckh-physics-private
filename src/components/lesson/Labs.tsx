@@ -306,12 +306,10 @@ function SampleGraph({ block, work }: Props) {
   const points = useMemo(() => halfLife ? samplePoints(number) : [], [halfLife, number]);
   const visible = work.last[qid(block.id, "t")] !== undefined ? points : points.slice(0, shown);
   return <div>
-    <label className={styles.numeric}>Mẫu của nhóm số
-      <select value={pick} onChange={e => { work.clear([block.id]); work.type(qid(block.id, "mau"), e.target.value); setShown(1); }}>
-        <option value="">Chọn</option>{Object.keys(SAMPLE_HALF_LIVES).map(n => <option key={n} value={n}>{n}</option>)}
-      </select>
-    </label>
-    <p className={styles.hint}>Mỗi mẫu có 800 hạt nhưng chu kì bán rã khác nhau, nên mỗi nhóm ra một kết quả riêng. Số liệu do mô phỏng tạo ra, không phải số đo thật.</p>
+    <fieldset className={styles.groups}><legend>Nhóm em số mấy?</legend>
+      <div>{Object.keys(SAMPLE_HALF_LIVES).map(n => <button key={n} type="button" aria-pressed={pick === n} aria-label={`Nhóm ${n}`} onClick={() => { if (pick === n) return; work.clear([block.id]); work.type(qid(block.id, "mau"), n); setShown(1); }}>{n}</button>)}</div>
+      <p className={styles.hint}>Mỗi nhóm một mẫu 800 hạt, chu kì bán rã khác nhau nên kết quả khác nhau. Số liệu do mô phỏng tạo ra, không phải số đo thật.</p>
+    </fieldset>
     {halfLife && <>
       <div className={styles.tableBox}><table className={styles.wide}>
         <caption>Số hạt còn lại theo thời gian, mẫu {number}</caption>
