@@ -29,7 +29,7 @@ const choices = options => {
   return [table([.6, ...Array(per).fill(15.9 / per)], rows, { head: false, borders: false, size: 12.5, pad: [0, 0], together: true }), gap(80)];
 };
 export const quizPaper = (code, id = "quiz") => block(code, id).items.flatMap((q, i) => [p(`**Câu ${i + 1}${ma(code, id, i)}.** ${q.prompt}`, { after: 30, keep: true, size: 12.5 }), ...choices(q.options)]);
-export const predictPaper = code => block(code, "dudoan").items.flatMap((q, i) => [p(`**Câu ${i + 1}${ma(code, "dudoan", i)}.** ${q.prompt}`, { after: 30, keep: true, size: 12.5 }), ...q.options.map(o => p(`☐ ${o}`, { indent: .7, after: 10, size: 12.5, keep: true })), ...(q.reason ? [p("Vì sao em nghĩ vậy?", { indent: .7, before: 30, after: 0, size: 12.5, keep: true }), ...lines(2), gap(40)] : [gap(80)])]);
+export const predictPaper = code => block(code, "dudoan").items.flatMap((q, i) => [p(`**Câu ${i + 1}${ma(code, "dudoan", i)}.** ${q.prompt}`, { after: 30, keep: true, size: 12.5 }), ...(q.options.join("").length < 62 ? [q.options.map(o => `☐ ${o}`).join("          ")] : q.options.map(o => `☐ ${o}`)).map(o => p(o, { indent: .7, after: 10, size: 12.5, keep: true })), ...(q.reason ? [p("Vì sao em nghĩ vậy?", { indent: .7, before: 30, after: 0, size: 12.5, keep: true }), ...lines(2), gap(40)] : [gap(80)])]);
 /** Câu hỏi trên web có chỉ dẫn nhập số; bản giấy hỏi thẳng. */
 const PAPER_ASK = { iot131: "Trong liều đó có bao nhiêu hạt nhân ¹³¹I?" };
 const paperAsk = q => q.ask.includes("Nhập phần số") ? PAPER_ASK.iot131 : q.ask;

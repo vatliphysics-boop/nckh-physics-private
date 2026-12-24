@@ -35,7 +35,7 @@ export const build = () => [
       ["3.2. Phản ánh", "T6. Nhìn lại quá trình học cả chương, lập được kế hoạch ôn tập.", ["TH3", "TH9"], "Phiếu phản tư"]],
     phamChat: ["Trung thực: giữ nguyên số liệu đo, kể cả điểm lệch khỏi đường lí thuyết.", "Chăm chỉ: tự xác định phần còn yếu và ôn theo kế hoạch."],
   }),
-  ...hocLieu({
+  ...hocLieu({ bai: 25, hinh: ["Phim “Vụ án mẩu gỗ cổ”, dừng lại để hỏi", "Đồ thị từ số đo ở Bảng 25.1", "Bảng câu hỏi của trò chơi ôn tập"],
     gv: ["Bài học số “Bài 25” trên web của đề tài; GV tạo link lớp ở mục Giáo viên và gửi HS qua Zalo.", `Trước giờ học: video “Vụ án mẩu gỗ cổ” (${daiPhim("B25")}, 4 câu hỏi nhúng); quiz ôn 6 câu, mỗi câu thuộc một bài trong chương.`, "Trong giờ học: Bảng 25.1 SGK dạng tệp để vẽ bằng Excel hoặc Google Sheets; trò chơi “Đấu trường hạt nhân” 15 câu; máy chiếu; PHT số 1.", "Sau giờ học: bài tập chiếu xạ, quiz phân nhánh ôn chương, phiếu phản tư.", TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: vẽ đồ thị trên lưới in sẵn trong PHT số 1; GV đọc câu hỏi trò chơi từ phụ lục."],
     hs: ["Hoàn thành Phiếu dặn dò trước khi đến lớp.", "SGK, thước, máy tính cầm tay; điện thoại hoặc máy tính, hai HS dùng chung một máy."],
   }),

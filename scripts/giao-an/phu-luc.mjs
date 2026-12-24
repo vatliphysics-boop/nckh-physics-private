@@ -1,18 +1,23 @@
 /** Phụ lục của từng giáo án: học liệu theo hoạt động, cách xử lí tình huống phát sinh, đáp án, phiếu và thẻ để in. */
 import { LESSONS } from "@/data/lessons/all";
-import { caption, gap, h1, h2, h3, image, list, p, pageBreak, table, title } from "./khung.mjs";
+import sharp from "sharp";
+import { artSrc, blockArt } from "@/data/lessons/art";
+import { caption, gap, h1, h2, h3, image, imageRow, list, p, pageBreak, table, title } from "./khung.mjs";
 import { daiPhim, soDiemDung } from "./khuon.mjs";
 import { danhMucPhieu, hinh, phieuBai, PISA } from "./phieu.mjs";
 import { pisaKey } from "./mau.mjs";
 import { branchKey, casesKey, exerciseKey, filmTable, gameKey, nudgeTable, quizTable, sampleTable, sortKey } from "./tu-bai-hoc.mjs";
 
 const NOI = { truoc: "Trước giờ", sau: "Sau giờ" }, note = text => p(text, { size: 12.5, before: 60 });
+/** Hình của từng hoạt động, cùng hình với danh sách bước trên web để GV nhận ra ngay. */
+const tenHinh = [...new Set(Object.values(LESSONS).flatMap(l => l.blocks.map(b => blockArt(l.code, b.id))))];
+const hinhWeb = new Map(await Promise.all(tenHinh.map(async ten => [ten, await sharp(`public${artSrc(ten)}`).resize(400).jpeg({ quality: 82 }).toBuffer()])));
 /** Bảng dẫn: hoạt động nào mở mục nào trên web, thiếu máy thì dùng gì. Tên mục lấy từ dữ liệu web. */
 function bangDan(bai, giay) {
   const lesson = LESSONS[`B${bai}`], acts = [...new Set(lesson.blocks.map(b => b.act).filter(Boolean))].sort();
   return table([2, 8, 6.5], [["Hoạt động", "Mở trên web", "Khi thiếu máy hoặc mất mạng"], ...acts.map(act => {
     const blocks = lesson.blocks.filter(b => b.act === act), first = blocks[0], noi = first.stage === "trong" ? lesson.periods > 1 ? `Trên lớp, tiết ${first.period}` : "Trên lớp" : NOI[first.stage];
-    return [act, `${noi}: ${blocks.map(b => b.type === "video" ? `${b.title} (${daiPhim(`B${bai}`)}, ${soDiemDung(`B${bai}`)} điểm dừng)` : b.title).join("; ")}`, giay[act]];
+    return [act, [imageRow(blocks.map(b => [hinhWeb.get(blockArt(lesson.code, b.id)), b.title]), 2.05, .5625), `${noi}: ${blocks.map(b => b.type === "video" ? `${b.title} (${daiPhim(`B${bai}`)}, ${soDiemDung(`B${bai}`)} điểm dừng)` : b.title).join("; ")}`], giay[act]];
   })], { size: 11.5, center: [0] });
 }
 const suCo = rows => table([4.6, 11.9], [["Tình huống", "Cách xử lí"], ...rows], { size: 12 });

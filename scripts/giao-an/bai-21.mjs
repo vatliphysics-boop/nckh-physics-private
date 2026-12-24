@@ -48,7 +48,7 @@ export const build = () => [
       ["3.2. Phản ánh", "T6. Chỉ ra được bằng chứng làm thay đổi hoặc củng cố cách hiểu về nguyên tử.", ["TH8"], "Phiếu phản tư"]],
     phamChat: ["Trung thực: ghi nhận chỗ số liệu không khớp với công thức, không sửa số cho phù hợp.", "Chăm chỉ: hoàn thành nhiệm vụ tự học trước và sau giờ học."],
   }),
-  ...hocLieu({
+  ...hocLieu({ bai: 21, hinh: ["Phim “Cú bật ngược”, dừng lại để hỏi", "Mô phỏng bắn hạt α vào hạt nhân vàng", "Công cụ dựng hạt nhân từ proton và neutron"],
     gv: ["Bài học số “Bài 21” trên web của đề tài; GV tạo link lớp ở mục Giáo viên và gửi HS qua Zalo.", `Trước giờ học: video “Cú bật ngược” (${daiPhim("B21")}, 4 câu hỏi nhúng); mô phỏng tán xạ hạt α, kèm PhET Rutherford Scattering; quiz 6 câu.`,
       "Trong giờ học: công cụ dựng hạt nhân, kèm PhET Build a Nucleus; bộ 9 thẻ đồng vị; máy chiếu; PHT số 1, 2.", "Sau giờ học: quiz phân nhánh, dòng thời gian tìm ra hạt nhân, phiếu phản tư.", TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: hạt đậu hai màu thay công cụ dựng hạt nhân; hộp giấy úp kín một vật và viên bi để minh hoạ cách tìm hiểu một vật không nhìn thấy."],
     hs: ["Hoàn thành Phiếu dặn dò trước khi đến lớp.", "SGK, máy tính cầm tay; điện thoại hoặc máy tính, hai HS dùng chung một máy."],

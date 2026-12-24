@@ -45,7 +45,7 @@ export const build = () => [
       ["3.2. Phản ánh", "T6, V3. Nêu được quan điểm có căn cứ và nguồn; nêu được điều còn chưa chắc chắn.", ["TH8"], "Phiếu phản tư"]],
     phamChat: ["Trách nhiệm: cân nhắc lợi ích và rủi ro đối với cộng đồng, phát biểu có căn cứ.", "Trung thực: số liệu chưa có nguồn thì ghi “cần kiểm chứng”."],
   }),
-  ...hocLieu({ pisa: true,
+  ...hocLieu({ bai: 24, hinh: ["Phim “Chuyến đi của Nơ”, dừng lại để hỏi", "Mô phỏng thanh điều khiển trong lõi lò", "Bốn vai trong hội đồng xét dự án"], pisa: true,
     gv: ["Bài học số “Bài 24” trên web của đề tài; GV tạo link lớp ở mục Giáo viên và gửi HS qua Zalo.", `Trước giờ học: video “Chuyến đi của Nơ” (${daiPhim("B24")}, 4 câu hỏi nhúng); mô phỏng dòng năng lượng và thanh điều khiển; quiz 6 câu.`,
       "Trong giờ học: sơ đồ nhà máy điện hạt nhân; bộ 8 thẻ ba dòng nước; bốn thẻ vai; giấy A3, bút màu; máy chiếu; PHT số 1, 2.", "Sau giờ học: quiz phân nhánh, infographic, phiếu phản tư.", TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: sơ đồ nhà máy in sẵn trong PHT số 1; sơ đồ tư duy vẽ trên giấy A3."],
     hs: ["Hoàn thành Phiếu dặn dò trước khi đến lớp; đọc thẻ vai trước tiết 2.", "SGK, máy tính cầm tay; điện thoại hoặc máy tính, hai HS dùng chung một máy."],

@@ -59,7 +59,7 @@ export const build = () => [
       ["3.2. Phản ánh", "T6. Chỉ ra được phép tính hoặc đồ thị làm thay đổi hoặc củng cố cách hiểu.", ["TH9"], "Phiếu phản tư"]],
     phamChat: ["Trung thực: ghi đúng số liệu, không làm tròn để ra kết quả mong muốn.", "Trách nhiệm: giảng lại phần việc của mình cho bạn trong nhóm ghép."],
   }),
-  ...hocLieu({ pisa: true,
+  ...hocLieu({ bai: 22, hinh: ["Phim “Vụ mất trộm trên bàn cân”, dừng lại để hỏi", "Đồ thị năng lượng liên kết riêng do HS tự đặt điểm", "Cân hai vế của phương trình phản ứng hạt nhân"], pisa: true,
     gv: ["Bài học số “Bài 22” trên web của đề tài; GV tạo link lớp ở mục Giáo viên và gửi HS qua Zalo.", `Trước giờ học: video “Vụ mất trộm trên bàn cân” (${daiPhim("B22")}, 5 câu hỏi nhúng); đồ thị năng lượng liên kết riêng; quiz 6 câu; mô phỏng phân hạch, kèm PhET Nuclear Fission.`,
       "Trong giờ học: bộ 8 thẻ hạt nhân, bộ 8 thẻ phản ứng; máy chiếu; PHT số 1, 2, 3.", "Sau giờ học: quiz phân nhánh, infographic phản ứng hạt nhân, phiếu phản tư.", TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: Hình 22.3 SGK thay đồ thị tương tác; xếp domino, mỗi quân làm đổ hai quân, để minh hoạ phản ứng dây chuyền."],
     hs: ["Hoàn thành Phiếu dặn dò trước khi đến lớp.", "SGK, máy tính cầm tay; điện thoại hoặc máy tính, hai HS dùng chung một máy."],

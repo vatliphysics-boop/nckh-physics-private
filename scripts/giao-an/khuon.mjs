@@ -8,7 +8,9 @@
  */
 import films from "@/data/lessons/films.json" with { type: "json" };
 import { OUTCOMES } from "@/lib/lesson/outcomes";
-import { box, gap, h1, h2, h3, lines, list, p, table, title } from "./khung.mjs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { box, gap, h1, h2, h3, image, lines, list, p, table, title } from "./khung.mjs";
 import { TH } from "./mau.mjs";
 
 /** Độ dài phim lấy từ dữ liệu web, dựng lại phim thì giáo án tự đúng theo. */
@@ -32,7 +34,9 @@ export const mucTieu = ({ yc, bang, phamChat }) => [
   p("//Mã N, T, V: chỉ số hành vi của năng lực vật lí theo luận án Trần Thị Hương Xuân (2026). Mã TH: chỉ báo năng lực tự học của đề tài.//", { size: 11.5, before: 50 }),
   h2("3. Phẩm chất"), ...list(phamChat),
 ];
-export const hocLieu = ({ gv, hs, pisa }) => [h1("II. THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU"), h2("1. Giáo viên"), ...list(gv), h2("2. Học sinh"), ...list(hs), h2("3. Tài liệu"),
+/** Ba hình chụp từ phim và từ web, do chup-web.mjs tạo. hinh: ba lời chú thích. */
+const hinhMau = (bai, hinh) => [gap(60), table([5.5, 5.5, 5.5], [hinh.map((ten, i) => [image(path.join(path.dirname(fileURLToPath(import.meta.url)), `hinh/web/b${bai}-${i + 1}.jpg`), 5.2, .5625, { alt: ten }), `//Hình ${i + 1}. ${ten}//`])], { head: false, borders: false, size: 11, center: [0, 1, 2] }), gap(40)];
+export const hocLieu = ({ gv, hs, pisa, bai, hinh }) => [h1("II. THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU"), h2("1. Giáo viên"), ...list(gv), ...hinhMau(bai, hinh), h2("2. Học sinh"), ...list(hs), h2("3. Tài liệu"),
   p(`Chương trình môn Vật lí (Thông tư 32/2018/TT-BGDĐT); Công văn 5512/BGDĐT-GDTrH; SGK Vật lí 12 Kết nối tri thức với cuộc sống (số trang theo bản mẫu 01/2024); Trần Thị Hương Xuân, Nguyễn Bảo Hoàng Thanh, Nguyễn Thị Nhị (2024), TNU Journal of Science and Technology, 229(01/S), 37–46; Trần Thị Hương Xuân (2026), luận án tiến sĩ, Trường Đại học Sư phạm, Đại học Đà Nẵng${pisa ? "; Nguyễn Thị Hải Hồng, Trần Văn Nga, Nguyễn Thị Nhị (2022), Tạp chí Giáo dục, 22(14), 18–23" : ""}.`, { size: 12 })];
 
 export const kichBan = (rows, nguon) => [h2("1. Kịch bản sử dụng học liệu số"), table([2.4, 3.3, 4.8, 3.1, 2.9], [["Giai đoạn", "Mục tiêu", "Học liệu và nhiệm vụ", "Vai trò giáo viên", "Sản phẩm, minh chứng"], ...rows.map(r => [`**${r[0]}**`, ...r.slice(1)])], { size: 11.5 }), ...(nguon ? [p(`//${nguon}//`, { size: 11.5, before: 50 })] : [])];

@@ -54,9 +54,13 @@ export function table(widths, rows, { head = true, size = 12, center = [], shade
 export function box(heading, body, { fill = "F4F6F5", size = 13 } = {}) {
   return table([WIDTH], [[[...(heading ? [new Paragraph({ children: runs(`**${heading}**`, { size: pt(size) }), alignment: AlignmentType.CENTER, spacing: { before: 40, after: 80 } })] : []), ...cellBody(body, size)]]], { head: false, shade: { 0: fill }, split: true });
 }
-export function image(path, widthCm, ratio, { align = "center", alt = "" } = {}) {
-  return new Paragraph({ alignment: align === "center" ? AlignmentType.CENTER : undefined, spacing: { before: 60, after: 80 }, keepNext: false, children: [new ImageRun({ type: "png", data: readFileSync(path), transformation: { width: Math.round(widthCm * 37.8), height: Math.round(widthCm * 37.8 * ratio) }, altText: { title: alt, description: alt, name: alt } })] });
+const anh = (src, widthCm, ratio, alt) => new ImageRun({ type: Buffer.isBuffer(src) || /\.jpe?g$/.test(src) ? "jpg" : "png", data: Buffer.isBuffer(src) ? src : readFileSync(src), transformation: { width: Math.round(widthCm * 37.8), height: Math.round(widthCm * 37.8 * ratio) }, altText: { title: alt, description: alt, name: alt } });
+/** src: đường dẫn tệp png, jpg, hoặc dữ liệu jpg đã đọc sẵn. */
+export function image(src, widthCm, ratio, { align = "center", alt = "" } = {}) {
+  return new Paragraph({ alignment: align === "center" ? AlignmentType.CENTER : undefined, spacing: { before: 60, after: 80 }, keepNext: false, children: [anh(src, widthCm, ratio, alt)] });
 }
+/** Nhiều hình nhỏ trên một dòng. items: [dữ liệu, lời mô tả]. */
+export const imageRow = (items, widthCm, ratio) => new Paragraph({ spacing: { before: 30, after: 40 }, children: items.flatMap(([src, alt], i) => [...(i ? [new TextRun({ text: "  ", size: 8 })] : []), anh(src, widthCm, ratio, alt)]) });
 /** Đầu phiếu. who: "canhan", "nhom" hoặc "gv" (người quan sát, giáo viên). */
 export const sheet = (code, name, who = "canhan") => [table([3.4, 13.1], [[`**PHIẾU ${code}**`, [`**${name}**`, who === "nhom" ? "Lớp: ………   Nhóm: ………   Mã số: ………………………" : who === "gv" ? "Lớp: ………   Ngày: ……………" : "Mã số: ………   Lớp: ………   Ngày: ……………"]]], { head: false, size: 13, center: [0], shade: { 0: "DDE5E2" } }), gap(100)];
 export const caption = text => p(`//${text}//`, { size: 12, align: "center", after: 140 });

@@ -19,6 +19,7 @@ Ghi thêm tên để xuất một phần, ví dụ `bai-23 phu-luc-23`. Các tê
 | `tu-bai-hoc.mjs` | Đổi dữ liệu bài học thành bảng đáp án, phiếu, thẻ |
 | `cong-cu-do.mjs` | Đề đo trước và sau, phiếu hỏi, quan sát, phỏng vấn, đồng thuận |
 | `phuong-an.mjs`, `huong-dan-ai.mjs`, `don-xin-phep.mjs`, `ra-soat.mjs` | Các văn bản khác |
+| `chup-web.mjs` | Chụp ba hình của mỗi giáo án từ phim và từ web đang chạy vào `hinh/web/`. Chạy lại khi đổi phim hoặc mô phỏng: `node scripts/giao-an/chup-web.mjs http://localhost:3000` |
 | `hinh.mjs` | Vẽ đồ thị và dải ảnh phim vào `hinh/` (cần bộ công cụ phim, xem `scripts/phim-hoat-hinh/README.md`) |
 
 `tests/teacher-files.test.ts` kiểm: mỗi tiết đủ 45 phút, số hoạt động trên web trùng với giáo án, mỗi câu trong phiếu học tập đều có dòng rubric, phụ lục khớp với web.
