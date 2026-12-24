@@ -44,7 +44,7 @@ export const B22: Lesson = {
       ],
     },
     film("B22",
-      "Phim dừng ở năm chỗ. Câu cuối cần một phép tính ngắn, em chuẩn bị máy tính.",
+      "Một thám tử điều tra khối lượng bị mất. Phim dừng ở năm chỗ để em trả lời rồi mới chạy tiếp.",
       "Đoạn chiếc cân nên chiếu lại trên lớp nếu nhiều em còn nghĩ khối lượng luôn bảo toàn.",
       ["YC5", "YC6", "YC7"], [
         {

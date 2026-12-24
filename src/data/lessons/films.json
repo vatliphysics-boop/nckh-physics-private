@@ -1,7 +1,86 @@
 {
-  "B21": { "seconds": 0, "checkpoints": {} },
-  "B22": { "seconds": 0, "checkpoints": {} },
-  "B23": { "seconds": 0, "checkpoints": {} },
-  "B24": { "seconds": 0, "checkpoints": {} },
-  "B25": { "seconds": 0, "checkpoints": {} }
+  "B21": {
+    "title": "Cú bật ngược",
+    "seconds": 198.24,
+    "checkpoints": {
+      "dithang": 51.49,
+      "batnguoc": 74.28,
+      "nucleon": 125.08,
+      "dongvi": 144.21
+    },
+    "resume": {
+      "dithang": 54.49,
+      "batnguoc": 77.28,
+      "nucleon": 128.08,
+      "dongvi": 147.21
+    }
+  },
+  "B22": {
+    "title": "Vụ mất trộm trên bàn cân",
+    "seconds": 213.58,
+    "checkpoints": {
+      "hutkhoi": 33.87,
+      "emc": 58.32,
+      "rieng": 104.03,
+      "phanhach": 149.62,
+      "mattroi": 180.74
+    },
+    "resume": {
+      "hutkhoi": 36.87,
+      "emc": 61.32,
+      "rieng": 107.03,
+      "phanhach": 152.62,
+      "mattroi": 183.74
+    }
+  },
+  "B23": {
+    "title": "Bí mật trong ngăn kéo",
+    "seconds": 423.08,
+    "checkpoints": {
+      "tuphat": 45.72,
+      "mothat": 107.95,
+      "nuaconlai": 169.35,
+      "hoatdo": 264.05,
+      "batia": 318.78
+    },
+    "resume": {
+      "tuphat": 48.72,
+      "mothat": 110.95,
+      "nuaconlai": 172.35,
+      "hoatdo": 267.05,
+      "batia": 321.78
+    }
+  },
+  "B24": {
+    "title": "Chuyến đi của Nơ",
+    "seconds": 178.88,
+    "checkpoints": {
+      "chuoi": 33.13,
+      "thanh": 66.56,
+      "danhdau": 104.5,
+      "chieuxa": 141.1
+    },
+    "resume": {
+      "chuoi": 36.13,
+      "thanh": 69.56,
+      "danhdau": 107.5,
+      "chieuxa": 144.1
+    }
+  },
+  "B25": {
+    "title": "Vụ án mẩu gỗ cổ",
+    "seconds": 145.75,
+    "checkpoints": {
+      "ngunglay": 36.46,
+      "motnua": 58.65,
+      "phong": 82.32,
+      "gioihan": 107.57
+    },
+    "resume": {
+      "ngunglay": 39.46,
+      "motnua": 61.65,
+      "phong": 85.32,
+      "gioihan": 110.57
+    }
+  }
 }

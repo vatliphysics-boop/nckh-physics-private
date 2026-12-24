@@ -9,6 +9,7 @@ import { MATERIAL_KINDS, STAGES, type Block, type Lesson, type LessonCode, type 
 import { OUTCOMES } from "@/lib/lesson/outcomes";
 import { ActivityBlock, BranchBlock, CasesBlock, ClipBlock, ExerciseBlock, PredictBlock, PromptList, QuizBlock, ReflectBlock, SortBlock, VideoBlock } from "./Blocks";
 import { GroupBlock } from "./Groups";
+import { Helper } from "./Helper";
 import { InfographicBlock } from "./Infographics";
 import { LabBlock } from "./Labs";
 import { Rich } from "./Rich";
@@ -130,5 +131,6 @@ export function LessonPage({ code, stage, klass, deployment, teacherView }: { co
           : <Link href="/bai-hoc">Về danh sách bài học</Link>}
       </nav>
     </div>
+    <Helper lesson={lesson} stage={stage} work={work} />
   </div>;
 }

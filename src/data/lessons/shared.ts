@@ -3,7 +3,7 @@ import type { OutcomeId } from "@/lib/lesson/outcomes";
 import { NUCLEAR_VIDEO_METADATA } from "@/lib/nuclear-lab-lessons";
 import films from "./films.json";
 
-type FilmTiming = { seconds: number; checkpoints: Record<string, number> };
+type FilmTiming = { title?: string; seconds: number; checkpoints: Record<string, number>; resume?: Record<string, number> };
 
 /** Phim hoạt hình của bài. Mốc dừng lấy từ tệp do bộ dựng phim ghi ra, nên câu hỏi luôn khớp hình. */
 export function film(code: LessonCode, lead: string, teacher: string, yc: OutcomeId[], questions: Choice[]): BlockOf<"video"> {
@@ -11,14 +11,14 @@ export function film(code: LessonCode, lead: string, teacher: string, yc: Outcom
   const minutes = Math.max(4, Math.round(timing.seconds / 60) + 1);
   return {
     id: "phim", stage: "truoc", type: "video", kind: "hoat-hinh", yc,
-    title: "Xem phim, dừng lại trả lời", minutes, lead,
+    title: timing.title ? `Phim: ${timing.title}` : "Xem phim, dừng lại trả lời", minutes, lead,
     product: "Câu trả lời ở từng điểm dừng", teacher,
     src: `/videos/phim/${code.toLowerCase()}.mp4`,
     poster: `/videos/phim/${code.toLowerCase()}.jpg`,
     captions: `/videos/phim/${code.toLowerCase()}.vi.vtt`,
     seconds: timing.seconds,
-    checkpoints: questions.map(q => ({ ...q, at: timing.checkpoints[q.id] ?? 0 })),
-    credit: "Phim do nhóm đề tài dựng. Giọng đọc tổng hợp tiếng Việt.",
+    checkpoints: questions.map(q => ({ ...q, at: timing.checkpoints[q.id] ?? 0, resume: timing.resume?.[q.id] ?? timing.checkpoints[q.id] ?? 0 })),
+    credit: "Phim do nhóm đề tài dựng. Giọng đọc tổng hợp tiếng Việt (VAIS-1000).",
   };
 }
 

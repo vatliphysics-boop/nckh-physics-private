@@ -1,5 +1,6 @@
 "use client";
 
+import { NUDGES } from "@/data/lessons/nudges";
 import { useMemo, useState } from "react";
 import { LESSONS, LESSON_LIST } from "@/data/lessons/all";
 import { decodeSubmissions, latestSubmissions, spssCsv, summarize, type Submission } from "@/lib/lesson/submission";
@@ -87,6 +88,7 @@ export function ClassSummary() {
             <p>{item.blockTitle}: {item.prompt}</p>
             <div className={styles.track} aria-hidden="true"><span className={styles.first} style={{ width: `${percent(item.wrongFirst, item.answered)}%` }} /><span className={styles.last} style={{ width: `${percent(item.wrongLast, item.answered)}%` }} /></div>
             <p>{item.wrongFirst}/{item.answered} em sai lần đầu, {item.wrongLast} em vẫn sai khi nộp.{item.topWrong[0] && ` Hay chọn nhầm: “${item.topWrong[0].text}” (${item.topWrong[0].count} em).`}</p>
+            {NUDGES[item.slip] && <p className={styles.nudge}><b>Gợi hỏi lớp:</b> {NUDGES[item.slip]}</p>}
           </li>)}</ol>
         </>}
       </section>

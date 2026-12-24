@@ -86,9 +86,9 @@ export function VideoBlock({ block, work }: Props<"video">) {
       {current && <div className={styles.stop}>
         <Question key={current.id} item={current} value={work.last[qid(block.id, current.id)]} onCheck={value => work.commit({ [qid(block.id, current.id)]: value })} />
         {answered(active!) && <div className={styles.actions}>
-          <button type="button" className={styles.primary} onClick={() => { setActive(null); void video.current?.play(); }}>Xem tiếp</button>
+          <button type="button" className={styles.primary} onClick={() => { if (video.current) video.current.currentTime = points[active!].resume; setActive(null); void video.current?.play(); }}>Xem tiếp</button>
           <button type="button" className={styles.quiet} onClick={() => {
-            if (video.current) video.current.currentTime = active! > 0 ? points[active! - 1].at + 0.5 : 0;
+            if (video.current) video.current.currentTime = active! > 0 ? points[active! - 1].resume : 0;
             setActive(null);
             void video.current?.play();
           }}>Xem lại đoạn vừa rồi</button>

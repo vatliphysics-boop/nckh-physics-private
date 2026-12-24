@@ -61,3 +61,17 @@ test("CSV cho SPSS có một dòng mỗi học sinh và không chạy được c
   assert.equal(new Set(lines.map(l => l.split(",").length)).size, 1);
   assert.match(csv([["=HYPERLINK(\"x\")", "-5", "a,b"]]), /"'=HYPERLINK\(""x""\)",-5,"a,b"/);
 });
+
+test("số lần hỏi trợ lí đi theo bài nộp của đúng chặng và có cột riêng cho SPSS", async () => {
+  const { helperKey, spssCsv, stageAnswers, readableRow } = await import("@/lib/lesson/submission");
+  const { LESSONS } = await import("@/data/lessons/all");
+  const all = { [helperKey("truoc")]: "3", [helperKey("trong")]: "9", "hoi.cauhoi": "Vì sao lệch?" };
+  const last = stageAnswers(LESSONS.B23, "truoc", all);
+  assert.deepEqual(last, { "trogiup.truoc": "3", "hoi.cauhoi": "Vì sao lệch?" });
+  const one = { v: 1 as const, id: "mot-lan-nop", lesson: "B23" as const, stage: "truoc" as const, klass: "12A1", student: "07", at: "2027-03-01T01:00:00.000Z", first: last, last, attempts: 1 };
+  const [head, row] = spssCsv(LESSONS.B23, "truoc", [one]).replace(/^\uFEFF/, "").split(/\r?\n/);
+  const at = head.split(",").findIndex(name => name.replace(/"/g, "") === "so_lan_hoi_tro_li");
+  assert.ok(at > 0);
+  assert.equal(row.split(",")[at].replace(/"/g, ""), "3");
+  assert.match(readableRow(LESSONS.B23, one).writing, /hỏi trợ lí 3 lần/);
+});

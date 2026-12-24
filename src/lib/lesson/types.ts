@@ -34,7 +34,8 @@ export type Choice = {
   /** Tên lỗi hiện trong bảng tổng hợp của giáo viên khi trả lời sai. */
   slip: string;
 };
-export type Checkpoint = Choice & { at: number };
+/** at: giây phim dừng để hỏi. resume: giây phim chạy tiếp sau khi trả lời, bỏ qua khoảng im dành cho lúc chiếu thẳng tệp mp4. */
+export type Checkpoint = Choice & { at: number; resume: number };
 export type Prediction = { id: string; prompt: string; options: string[]; after: string; reason?: boolean };
 export type Exercise = {
   id: string;

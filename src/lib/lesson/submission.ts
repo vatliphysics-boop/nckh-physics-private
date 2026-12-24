@@ -162,9 +162,12 @@ export function blockDone(block: Lesson["blocks"][number], last: Record<string, 
 }
 
 /** Chỉ lấy câu trả lời của giai đoạn đang nộp. */
+/** Nơi ghi số lần học sinh hỏi trợ lí trong một chặng, tách khỏi điểm số. */
+export const helperKey = (stage: Stage) => `trogiup.${stage}`;
+
 export function stageAnswers(lesson: Lesson, stage: Stage, all: Record<string, string>) {
   const ids = new Set(lesson.blocks.filter(block => block.stage === stage).map(block => block.id));
-  return Object.fromEntries(Object.entries(all).filter(([id, value]) => ids.has(id.split(".")[0]) && value.trim() !== "").map(([id, value]) => [id, value.slice(0, MAX_TEXT)]));
+  return Object.fromEntries(Object.entries(all).filter(([id, value]) => (ids.has(id.split(".")[0]) || id === helperKey(stage)) && value.trim() !== "").map(([id, value]) => [id, value.slice(0, MAX_TEXT)]));
 }
 
 /** Bản đọc nhanh ghi thành cột trong Google Sheet, để thầy cô xem được ngay cả khi không mở web. */
@@ -173,7 +176,7 @@ export function readableRow(lesson: Lesson, submission: Submission) {
   const row = students[0];
   const texts = Object.entries(submission.last).filter(([id, value]) => /\.(cauhoi|lido|bangchung|giaithich|gioihan|tieptheo|quandiem|kehoach|ghichu|visao|sailech)$/.test(id) && value.trim());
   return { done: `${row.done}/${row.total}`, first: `${row.rightFirst}/${row.graded}`, last: `${row.rightLast}/${row.graded}`, question: submission.last["hoi.cauhoi"] ?? "",
-    writing: texts.filter(([id]) => id !== "hoi.cauhoi").map(([, value]) => value).join("\n---\n") };
+    writing: [...texts.filter(([id]) => id !== "hoi.cauhoi").map(([, value]) => value), ...(submission.last[helperKey(submission.stage)] ? [`(Đã hỏi trợ lí ${submission.last[helperKey(submission.stage)]} lần)`] : [])].join("\n---\n") };
 }
 
 export type ItemStat = { id: string; prompt: string; slip: string; blockTitle: string; answered: number; wrongFirst: number; wrongLast: number; topWrong: { text: string; count: number }[] };
@@ -230,12 +233,12 @@ export function spssCsv(lesson: Lesson, stage: Stage, latest: (Submission & { at
   const name = (id: string, suffix: string) => `${id.replace(/[^a-z0-9]/gi, "_")}_${suffix}`;
   const { students } = summarize(lesson, stage, latest);
   const rows: (string | number)[][] = [[
-    "lop", "ma_hs", "bai", "giai_doan", "thoi_diem", "so_lan_nop", "hoat_dong_xong", "tong_hoat_dong", "dung_lan_dau", "dung_khi_nop", "so_cau_da_lam",
+    "lop", "ma_hs", "bai", "giai_doan", "thoi_diem", "so_lan_nop", "hoat_dong_xong", "tong_hoat_dong", "dung_lan_dau", "dung_khi_nop", "so_cau_da_lam", "so_lan_hoi_tro_li",
     ...items.flatMap(item => [name(item.id, "l1"), name(item.id, "l2")]),
   ]];
   for (const row of students) {
     const s = latest.find(x => x.lesson === lesson.code && x.stage === stage && x.klass === row.klass && x.student === row.student)!;
-    rows.push([row.klass, row.student, lesson.code, stage, row.at, row.attempts, row.done, row.total, row.rightFirst, row.rightLast, row.graded,
+    rows.push([row.klass, row.student, lesson.code, stage, row.at, row.attempts, row.done, row.total, row.rightFirst, row.rightLast, row.graded, Number(s.last[helperKey(stage)] ?? 0) || 0,
       ...items.flatMap((item): (string | number)[] => {
         const last = s.last[item.id];
         if (last === undefined) return ["", ""];

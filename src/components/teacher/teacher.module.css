@@ -86,3 +86,4 @@
   .trouble th { padding: 12px 0 2px; } .trouble td { padding: 0 0 12px; }
 }
 @media (max-width: 520px) { .stage { grid-template-columns: minmax(0, 1fr); } .panel { padding: 16px; } }
+.bars .nudge { margin-top: 6px; padding-left: 12px; border-left: 3px solid var(--text-primary); color: var(--text-primary); }
