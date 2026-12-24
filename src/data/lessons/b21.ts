@@ -138,7 +138,7 @@ export const B21: Lesson = {
       teacher: "Tách rõ hai loại câu: điều quan sát được và điều suy ra. Yêu cầu nhóm nói “vì thấy… nên…”.",
       items: [
         {
-          id: "thomson", sign: "none", slip: "Chưa dùng bằng chứng để bác bỏ mô hình Thomson",
+          id: "thomson", slip: "Chưa dùng bằng chứng để bác bỏ mô hình Thomson",
           scene: "Trước năm 1911, Thomson hình dung nguyên tử như chiếc bánh nho: điện tích dương trải đều như bột bánh, electron cài vào như nho khô.",
           prompt: "Nếu mô hình này đúng, bắn hạt α vào lá vàng sẽ thấy gì?",
           options: ["Hạt α chỉ lệch rất ít, không hạt nào bật ngược", "Một số ít hạt α bật ngược", "Mọi hạt α đều bật ngược"],
@@ -150,7 +150,7 @@ export const B21: Lesson = {
           ],
         },
         {
-          id: "rutherford", sign: "none", slip: "Chưa ghép được hai dữ kiện tán xạ thành mô hình hạt nhân",
+          id: "rutherford", slip: "Chưa ghép được hai dữ kiện tán xạ thành mô hình hạt nhân",
           scene: "Kết quả của Rutherford: phần lớn hạt α đi thẳng, một số lệch, rất ít bật ngược.",
           prompt: "Kết luận nào giải thích được cả ba dữ kiện cùng lúc?",
           options: ["Nguyên tử là khối cầu đặc", "Điện tích dương và gần hết khối lượng dồn vào một vùng rất nhỏ ở tâm", "Hạt α tự đổi hướng ngẫu nhiên"],

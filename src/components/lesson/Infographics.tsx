@@ -1,10 +1,9 @@
 "use client";
-/* eslint-disable @next/next/no-img-element -- Hình vector của bài, không cần tối ưu ảnh. */
 
 import { useState } from "react";
+import Image from "next/image";
 import { NUCLEAR_HISTORY } from "@/lib/nuclear-history";
 import { qid, type BlockOf, type Lesson } from "@/lib/lesson/types";
-import { getVisualLesson } from "@/lib/visual-learning";
 import { TextAnswer } from "./Question";
 import type { WorkApi } from "./work";
 import styles from "./lesson.module.css";
@@ -60,24 +59,44 @@ function wave(from: number, to: number, y: number) {
 }
 
 function History() {
-  const [open, setOpen] = useState(0);
-  return <ol className={styles.history}>
-    {NUCLEAR_HISTORY.map((item, i) => <li key={item.year} data-open={i === open}>
-      <button type="button" aria-expanded={i === open} onClick={() => setOpen(i)}><b>{item.year}</b><span>{item.title}</span></button>
-      {i === open && <div><p><strong>Bằng chứng.</strong> {item.evidence}</p><p><strong>Rút ra.</strong> {item.conclusion}</p><p className={styles.think}>{item.question}</p>
-        <p className={styles.hint}><a href={item.url} target="_blank" rel="noreferrer">{item.source}</a></p></div>}
-    </li>)}
-  </ol>;
+  const [open, setOpen] = useState(0), item = NUCLEAR_HISTORY[open];
+  return <div>
+    <ol className={styles.timeline} aria-label="Bốn mốc tìm ra hạt nhân">
+      {NUCLEAR_HISTORY.map((mark, i) => <li key={mark.year}><button type="button" aria-pressed={i === open} onClick={() => setOpen(i)}>
+        <Image src={`/minh-hoa/nv-${mark.year}.webp`} alt="" width={360} height={360} unoptimized /><b>{mark.year}</b><span>{mark.title.split(":")[0]}</span></button></li>)}
+    </ol>
+    <div className={styles.milestone} aria-live="polite">
+      <h3>{item.title}</h3>
+      <p><strong>Bằng chứng.</strong> {item.evidence}</p><p><strong>Rút ra.</strong> {item.conclusion}</p><p className={styles.think}>{item.question}</p>
+      <p className={styles.hint}><a href={item.url} target="_blank" rel="noreferrer">{item.source}</a></p>
+    </div>
+  </div>;
 }
 
+/** Hình lớn, chạm vào từng phần để phóng to và đọc giải thích. x, y tính theo phần trăm hình. */
+type Spot = { name: string; x: number; y: number; zoom: number; see: string; why: string };
+const SHEETS: Record<string, { file: string; alt: string; spots: Spot[]; care: string }> = {
+  B22: { file: "info-phan-ung-hat-nhan", alt: "Bên trái: uranium-235 nhận neutron rồi vỡ thành yttrium-95, iodine-138 và ba neutron. Bên phải: hydrogen-2 và hydrogen-3 nhập thành helium-4 và một neutron. Bên dưới: đồ thị năng lượng liên kết riêng, cả hai phản ứng đều đi về phía đỉnh.", spots: [
+    { name: "Phân hạch", x: 18, y: 24, zoom: 1.75, see: "Uranium-235 nhận một neutron, thành uranium-236 ở trạng thái kích thích, rồi vỡ thành hai mảnh và ba neutron.", why: "Số khối: 1 + 235 = 95 + 138 + 3. Điện tích: 92 = 39 + 53." },
+    { name: "Tổng hợp hạt nhân", x: 84, y: 24, zoom: 1.75, see: "Hydrogen-2 và hydrogen-3 nhập lại thành helium-4 và một neutron.", why: "Số khối: 2 + 3 = 4 + 1. Điện tích: 1 + 1 = 2. Hai hạt nhân cùng điện dương nên phải rất nóng mới tới sát nhau được." },
+    { name: "Vì sao toả năng lượng", x: 30, y: 100, zoom: 1.45, see: "Hạt nhân nặng vỡ ra, hạt nhân nhẹ nhập lại, cả hai đều đi về phía đỉnh đồ thị.", why: "Sản phẩm có năng lượng liên kết riêng lớn hơn, phần chênh lệch được toả ra." }],
+    care: "Uranium có nhiều cách vỡ khác nhau. Yttrium-95 và iodine-138 chỉ là một ví dụ." },
+  B24: { file: "info-nha-may-dien-hat-nhan", alt: "Sơ đồ nhà máy điện hạt nhân kiểu lò nước áp lực: lò phản ứng, bộ sinh hơi, tua-bin, máy phát, bình ngưng; bên dưới là chuỗi hạt nhân, nhiệt, cơ, điện.", spots: [
+    { name: "Lò phản ứng", x: 4, y: 40, zoom: 1.9, see: "Phân hạch làm nước trong lò nóng lên. Nước này chạy vòng kín, không đi tới tua-bin.", why: "Thanh điều khiển hấp thụ bớt neutron để giữ công suất ổn định." },
+    { name: "Bộ sinh hơi", x: 34, y: 40, zoom: 1.9, see: "Nước nóng đi trong ống, làm nước bên ngoài ống sôi thành hơi.", why: "Hai dòng nước truyền nhiệt qua thành ống, không trộn vào nhau." },
+    { name: "Tua-bin, máy phát", x: 72, y: 32, zoom: 1.9, see: "Hơi đẩy tua-bin quay, tua-bin kéo máy phát.", why: "Nhiệt thành cơ, cơ thành điện. Nhà máy nhiệt điện than cũng có khâu này." },
+    { name: "Làm mát", x: 74, y: 74, zoom: 1.9, see: "Hơi qua khỏi tua-bin được làm lạnh, ngưng thành nước rồi bơm về.", why: "Cột trắng ở tháp làm mát là hơi nước ngưng tụ, không phải khói." }],
+    care: "Hình vẽ lò nước áp lực. Các kiểu lò khác có sơ đồ khác." },
+};
 function Sheet({ code }: { code: string }) {
-  const lesson = getVisualLesson(code);
-  const [active, setActive] = useState(0);
-  const spot = lesson.spots[active];
+  const sheet = SHEETS[code], [active, setActive] = useState<number | null>(null), spot = active === null ? null : sheet.spots[active];
   return <figure className={styles.info} data-light="true">
-    <div className={styles.sheet}><img src={`/illustrations/${code}-diagram.svg`} alt={`Infographic ${lesson.title}`} loading="lazy" /></div>
-    <div className={styles.segments} role="group" aria-label="Ba điểm cần đọc">{lesson.spots.map((s, i) => <button key={s.title} type="button" aria-pressed={i === active} onClick={() => setActive(i)}><b>{s.title}</b></button>)}</div>
-    <dl className={styles.facts} aria-live="polite"><div><dt>Nhìn thấy</dt><dd>{spot.observe}</dd></div><div><dt>Giải thích</dt><dd>{spot.explain}</dd></div><div><dt>Dễ hiểu lầm</dt><dd>{lesson.misconception}</dd></div></dl>
-    <figcaption><a href={`/illustrations/${code}-diagram.png`} download>Tải ảnh lớn để in</a></figcaption>
+    <div className={styles.sheet}><Image src={`/minh-hoa/${sheet.file}.webp`} alt={sheet.alt} width={1600} height={1000} unoptimized style={spot ? { transformOrigin: `${spot.x}% ${spot.y}%`, transform: `scale(${spot.zoom})` } : undefined} /></div>
+    <div className={styles.segments} role="group" aria-label="Chọn phần cần xem kĩ">
+      <button type="button" aria-pressed={active === null} onClick={() => setActive(null)}><b>Cả hình</b></button>
+      {sheet.spots.map((s, i) => <button key={s.name} type="button" aria-pressed={i === active} onClick={() => setActive(i)}><b>{s.name}</b></button>)}
+    </div>
+    <dl className={styles.facts} aria-live="polite">{spot ? <><div><dt>Nhìn thấy</dt><dd>{spot.see}</dd></div><div><dt>Giải thích</dt><dd>{spot.why}</dd></div></> : <div><dt>Lưu ý</dt><dd>{sheet.care}</dd></div>}</dl>
+    <figcaption>Hình minh hoạ, không theo tỉ lệ. <a href={`/minh-hoa/${sheet.file}.png`} download>Tải ảnh lớn để in</a></figcaption>
   </figure>;
 }

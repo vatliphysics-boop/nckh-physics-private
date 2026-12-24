@@ -29,7 +29,7 @@ function obstacles(p, k = [1, 1, 1]) {
   p.at(WALLS[0], 402, q => { q.path([[-7, -196], [7, -204], [9, 190], [-5, 198]], C.white, { line: C.ink, close: true, width: 4 }); }, { scale: pop(k[0]) });
   p.at(WALLS[1], 402, q => { q.rect(-15, -200, 30, 396, "#b9c3c6", { line: C.ink, width: 5 }); q.path([[-6, -180], [-6, 170]], null, { line: "#e2e9ea", width: 5 }); }, { scale: pop(k[1]) });
   p.at(WALLS[2], 402, q => { q.rect(-46, -200, 92, 396, "#55636b", { line: C.ink, width: 6 }); }, { scale: pop(k[2]) });
-  tag(p, "giấy", WALLS[0], 640, k[0], { size: 26 }); tag(p, "nhôm, vài mm", WALLS[1], 640, k[1], { size: 26 }); tag(p, "chì, vài cm", WALLS[2], 640, k[2], { size: 26 });
+  tag(p, "giấy", WALLS[0], 642, k[0], { size: 30 }); tag(p, "nhôm, vài mm", WALLS[1], 642, k[1], { size: 30 }); tag(p, "chì, vài cm", WALLS[2] + 8, 642, k[2], { size: 30 });
 }
 
 export const film = {
@@ -57,7 +57,7 @@ export const film = {
         p.human(300, 330, 1.35, s.t, { ...BEC, talk: s.say("bec"), mood: s.since(1) > 0 && s.since(2) < 0 ? "lo" : "vui", look: .7, arms: s.who === "bec" ? .7 : .1 });
         desk(p, 540, 430, 660, open);
         if (ready > 0 && inside < 1) { const y = mix(388, 500, inside); p.at(870, y, q => { plate(q, 0, 0, 190, 84, 0, { wrapped: true }); if (s.since("muoi") > -.35) crystals(q, 0, mix(-190, -36, out((s.since("muoi") + .35) / .35)), .9); }, { scale: pop(ready) * (1 - .25 * inside), alpha: 1 - inside * .9 }); }
-        if (s.since(3) > 0 && s.since(4) < 0) { tag(p, "muối uranium", 1075, 300, s.k("muoi", .4), { size: 27 }); tag(p, "tấm kính bọc giấy đen", 590, 385, s.k(3, .4, 1.1), { size: 27 }); }
+        if (s.since(3) > 0 && s.since(4) < 0) { tag(p, "muối uranium", 1085, 298, s.k("muoi", .4), { size: 31 }); tag(p, "tấm kính bọc giấy đen", 576, 385, s.k(3, .4, 1.1), { size: 29 }); }
         const kt = s.k("ten", .4) * (1 - s.on(1, .3)); p.shout("Paris, 1896", 540, 140, kt, { size: 96, back: C.white });
         if (s.since(2) > 0 && s.since(3) < 0) tag(p, "Henri Becquerel", 300, 640, s.k(2, .4, .5), { size: 30 });
         if (s.since("dong") > 0 && s.since("dong") < .5) p.shout("SẦM!", 870, 380, s.k("dong", .18), { size: 74, turn: -.08, back: C.white });
@@ -225,7 +225,7 @@ export const film = {
         ground(p, 590, "#b9c8c6");
         [["iodine-131", "8 ngày", 0, 3.6], ["carbon-14", "5 730 năm", 0, 6.4], ["uranium-238", "4,5 tỉ năm", 1, 1]].forEach(([n, v, l, d], i) => { const k = s.k(l, .4, d); if (k > 0) p.at(232 + i * 408, 215, q => { q.rect(-180, -120, 360, 240, C.white, { r: 18, line: C.ink, width: 6 }); q.text(n, 0, -60, { size: 32, weight: 700, color: "#5b6b74" }); q.text(v, 0, 40, { size: 70, weight: 800, font: "Phudu", max: 320 }); q.text("chu kì bán rã", 0, 88, { size: 25, color: "#5b6b74" }); }, { scale: pop(k) }); });
         p.hero("bi", s.since(3) > 0 ? 250 : 640, 460, 86, s.t, { talk: s.say("bi"), mood: s.since(1) > 0 && s.since(3) < 0 ? "sung" : "vui", arms: s.who === "bi" ? 1 : .1, lookY: -.5 });
-        if (s.since(3) > 0) { [[620, 74, 5], [900, 20, 12]].forEach(([x, r, dx], i) => { const k = s.k(3, .4, .3 + i * 1.1); p.at(x, 540 - r * .7, q => q.path([[-r * 1.3, r * .7], [-r, -r * .4], [-r * .2, -r], [r * .8, -r * .7], [r * 1.35, r * .7]], "#8b8f84", { line: C.ink, close: true, width: 5 }), { scale: pop(k) }); tag(p, "T như nhau", x + dx, 640, s.k(3, .35, 3.2), { size: 26 }); }); p.text("=", 775, 550, { size: 70, weight: 700, alpha: s.k(3, .3, 3.2) }); }
+        if (s.since(3) > 0) { [[620, 74, 5], [900, 20, 12]].forEach(([x, r, dx], i) => { const k = s.k(3, .4, .3 + i * 1.1); p.at(x, 540 - r * .7, q => q.path([[-r * 1.3, r * .7], [-r, -r * .4], [-r * .2, -r], [r * .8, -r * .7], [r * 1.35, r * .7]], "#8b8f84", { line: C.ink, close: true, width: 5 }), { scale: pop(k) }); tag(p, "T như nhau", x + dx, 640, s.k(3, .35, 3.2), { size: 31 }); }); p.text("=", 775, 550, { size: 70, weight: 700, alpha: s.k(3, .3, 3.2) }); }
       },
     },
     { // 8. Đường cong
@@ -342,7 +342,7 @@ export const film = {
         if (s.since(4) > -.1) {
           p.fill("#e6ebe4"); ground(p, 600, "#c5cfc4"); p.at(640, 370, q => { q.circle(0, -170, 70, "#dbe6ea", { line: C.ink, width: 6 }); q.rect(-120, -92, 240, 300, "#dbe6ea", { r: 60, line: C.ink, width: 6 }); glow(q, 20, 20, 90, C.alphaDark, .55 + .2 * Math.sin(s.t * 6)); q.circle(20, 20, 40, null, { line: C.alphaDark, width: 5 }); });
           p.hero("an", 660, 390, 24, s.t, { limbs: false, shadow: false, mood: "gian" }); for (let i = 0; i < 7; i++) { const a = i * .9 + s.t; p.path([[660 + Math.cos(a) * 34, 390 + Math.sin(a) * 34], [660 + Math.cos(a) * 56, 390 + Math.sin(a) * 56]], null, { line: C.alphaDark, width: 5 }); }
-          tag(p, "bên ngoài: da chặn được phần lớn", 262, 180, s.k(4, .4, .6), { size: 25 }); tag(p, "bên trong: hại tế bào ở gần", 1000, 330, s.k(4, .4, 2.6), { size: 25 }); return;
+          tag(p, "bên ngoài: da chặn được", 268, 190, s.k(4, .4, .6), { size: 32 }); tag(p, "bên trong: hại tế bào ở gần", 1012, 330, s.k(4, .4, 2.6), { size: 31 }); return;
         }
         track(p, s); obstacles(p);
         const b = s.on("b", .5), g = s.on("g", .7), m = s.since("mo");
@@ -351,7 +351,7 @@ export const film = {
         p.hero(b > .3 ? "be" : "kin", mix(608, WALLS[1] - 50, b), LANES[1], b > .3 ? 32 : 44, s.t, { talk: s.say("be"), arms: s.since(1) > 0 && s.since(2) < 0 ? .8 : 0, sign: b > .3 ? "–" : undefined });
         p.hero(g > .3 ? "ga" : "kin", mix(704, 1160, g), LANES[2], g > .3 ? 44 * (1 - .28 * s.on("g", .4, .45)) : 44, s.t, { talk: s.say("ga"), arms: s.since(2) > 0 && s.since(3) < 0 ? .8 : 0, alpha: 1 - .3 * s.on("g", .4, .45) });
         if (g > .1) p.wave(700, LANES[2] + 8, mix(704, 1100, g), LANES[2] + 8, "rgba(138,92,0,.55)", { amp: 9, phase: -s.t * 9, width: 5 });
-        tag(p, "α: 2 proton + 2 neutron", 216, 92, s.k(0, .4, 1), { size: 25, color: C.alpha }); tag(p, "β: electron hoặc positron", 640, 92, s.k(1, .4, .8), { size: 25, color: C.beta }); tag(p, "γ: sóng điện từ", 1040, 92, s.k(2, .4, .8), { size: 25, color: C.gamma });
+        tag(p, "α: 2 proton + 2 neutron", 233, 92, s.k(0, .4, 1), { size: 28, color: C.alpha }); tag(p, "β: electron hoặc positron", 690, 92, s.k(1, .4, .8), { size: 28, color: C.beta }); tag(p, "γ: sóng điện từ", 1094, 92, s.k(2, .4, .8), { size: 28, color: C.gamma });
       },
     },
     { // 12b. Mẹo bảo toàn
@@ -417,3 +417,5 @@ export const film = {
 };
 /** Độ dài câu thoại thứ i của cảnh, dùng để đặt nhịp hình trong một câu dài. */
 function tlen(s, i) { return s.since(i) - s.after(i); }
+/** Đạo cụ của phim, dùng lại cho hình minh hoạ trên web (minh-hoa.mjs). */
+export { crowdScene, track, obstacles, LIVES, BEC, CON };

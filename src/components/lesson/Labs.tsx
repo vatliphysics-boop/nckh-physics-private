@@ -137,11 +137,22 @@ const MODES = [
 ] as const;
 type ModeId = (typeof MODES)[number]["id"];
 const NEED = 3, KEEP = 8;
+/** Mẫu 1 hạt và 10 hạt vẽ bằng nhân vật của phim: Bi khi chưa phân rã, hạt nhân con khi đã phân rã. */
+function useSprites() {
+  const [sprites, setSprites] = useState<{ alive: HTMLImageElement; gone: HTMLImageElement } | null>(null);
+  useEffect(() => {
+    let on = true;
+    const load = (src: string) => new Promise<HTMLImageElement>((ok, bad) => { const image = new Image(); image.onload = () => ok(image); image.onerror = bad; image.src = src; });
+    Promise.all([load("/minh-hoa/nv-bi.webp"), load("/minh-hoa/nv-bi-con.webp")]).then(([alive, gone]) => { if (on) setSprites({ alive, gone }); }).catch(() => { /* Chưa tải được hình thì vẽ chấm tròn. */ });
+    return () => { on = false; };
+  }, []);
+  return sprites;
+}
 
 function OneMany({ block, work }: Props) {
   const [mode, setMode] = useState<ModeId>("n1");
   const [run, setRun] = useState<{ lifetimes: readonly number[]; time: number } | null>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null), sprites = useSprites();
   const info = MODES.find(m => m.id === mode)!;
   const key = (id: ModeId) => qid(block.id, id);
   const runs = (id: ModeId) => (work.last[key(id)] ?? "").split(";").filter(Boolean);
@@ -177,20 +188,22 @@ function OneMany({ block, work }: Props) {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, w, h);
     const n = info.count, columns = n === 1 ? 1 : n === 10 ? 5 : Math.max(20, Math.round(Math.sqrt(n * w / h)));
-    const rows = Math.ceil(n / columns), cell = Math.min(w / columns, h / rows), size = n === 1 ? 26 : n === 10 ? Math.min(20, cell * 0.3) : cell * 0.33;
+    const rows = Math.ceil(n / columns), cell = Math.min(w / columns, h / rows), size = n === 1 ? Math.min(92, h * 0.3) : n === 10 ? cell * 0.34 : cell * 0.33;
     const ox = (w - cell * columns) / 2, oy = (h - cell * rows) / 2;
     for (let i = 0; i < n; i++) {
       const x = ox + (i % columns + 0.5) * cell, y = oy + (Math.floor(i / columns) + 0.5) * cell;
       const life = run && run.lifetimes.length === n ? run.lifetimes[i] : Infinity, time = run && run.lifetimes.length === n ? run.time : 0;
-      ctx.beginPath(); ctx.arc(x, y, size, 0, 7);
-      if (life > time) { ctx.fillStyle = "#e9efec"; ctx.fill(); }
-      else {
-        ctx.strokeStyle = "#4a5f66"; ctx.lineWidth = 1; ctx.stroke();
-        const k = (time - life) / 0.18;
-        if (k < 1) { ctx.beginPath(); ctx.arc(x, y, size * (1 + k * 1.6), 0, 7); ctx.strokeStyle = `rgba(255,132,104,${1 - k})`; ctx.lineWidth = 2; ctx.stroke(); }
+      if (sprites && n <= 10) {
+        const side = size * 3.05, gone = life <= time;
+        ctx.globalAlpha = gone ? 0.62 : 1; ctx.drawImage(gone ? sprites.gone : sprites.alive, x - side / 2, y - side / 2, side, side); ctx.globalAlpha = 1;
+      } else {
+        ctx.beginPath(); ctx.arc(x, y, size, 0, 7);
+        if (life > time) { ctx.fillStyle = "#e9efec"; ctx.fill(); } else { ctx.strokeStyle = "#4a5f66"; ctx.lineWidth = 1; ctx.stroke(); }
       }
+      const k = (time - life) / 0.18;
+      if (k >= 0 && k < 1) { ctx.beginPath(); ctx.arc(x, y, size * (1 + k * 1.6), 0, 7); ctx.strokeStyle = `rgba(255,132,104,${1 - k})`; ctx.lineWidth = n <= 10 ? 5 : 2; ctx.stroke(); }
     }
-  }, [run, info.count]);
+  }, [run, info.count, sprites]);
 
   const alive = run && run.lifetimes.length === info.count ? run.lifetimes.filter(l => l > run.time).length : info.count;
   return <div>
@@ -207,6 +220,7 @@ function OneMany({ block, work }: Props) {
       <button type="button" className={styles.primary} disabled={busy} onClick={() => setRun({ lifetimes: createDecaySample({ initialCount: info.count, halfLifeSeconds: 1, seed: freshSeed() }).lifetimes, time: 0 })}>{busy ? "Đang chạy…" : `Chạy một lượt với ${info.name}`}</button>
       <span className={styles.hint}>T là một chu kì bán rã. Mỗi lượt theo dõi ba chu kì.</span>
     </div>
+    <Spread ten={runs("n10")} many={runs("n800")} />
     <div className={styles.tables}>
       <RunTable title="1 hạt" head={["Lượt", "Phân rã sau"]} rows={runs("n1").map((r, i) => [`${i + 1}`, r === "x" ? "hơn 3 T" : `${r.replace(".", ",")} T`])} />
       {(["n10", "n800"] as const).map(id => {
@@ -217,6 +231,23 @@ function OneMany({ block, work }: Props) {
       })}
     </div>
   </div>;
+}
+/** Mỗi lượt chạy là một chấm: mẫu nhỏ thì chấm tản rộng, mẫu lớn thì chụm quanh vạch một nửa. */
+function Spread({ ten, many }: { ten: string[]; many: string[] }) {
+  if (!ten.length && !many.length) return null;
+  const X = (part: number) => 92 + part * 480;
+  const rows = [{ name: "10 hạt", count: 10, y: 52, runs: ten }, { name: "800 hạt", count: 800, y: 112, runs: many }];
+  return <figure className={styles.spread}>
+    <figcaption>Phần còn lại sau 1 chu kì, mỗi chấm là một lượt chạy</figcaption>
+    <svg viewBox="0 0 600 166" role="img" aria-label={rows.map(row => `${row.name}: ${row.runs.map(run => `${vi1.format(Number(run.split(",")[0]) / row.count * 100)}%`).join(", ") || "chưa chạy"}`).join(". ")}>
+      <line x1={X(.5)} x2={X(.5)} y1="14" y2="138" stroke="#b8361d" strokeWidth="2" strokeDasharray="6 5" />
+      {rows.map(row => <g key={row.name}>
+        <line x1={X(0)} x2={X(1)} y1={row.y} y2={row.y} stroke="#9fb0b1" strokeWidth="2" /><text x="82" y={row.y + 5} textAnchor="end">{row.name}</text>
+        {row.runs.map((run, i) => <circle key={i} cx={X(Number(run.split(",")[0]) / row.count)} cy={row.y} r="9" fill="#f6c652" fillOpacity=".78" stroke="#15211f" strokeWidth="2" />)}
+      </g>)}
+      {[0, .5, 1].map(part => <text key={part} x={X(part)} y="158" textAnchor="middle">{part * 100}%</text>)}
+    </svg>
+  </figure>;
 }
 function RunTable({ title, head, rows, note }: { title: string; head: string[]; rows: string[][]; note?: string }) {
   return <div className={styles.tableBox}><table>

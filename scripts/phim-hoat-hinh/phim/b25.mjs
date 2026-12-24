@@ -50,7 +50,7 @@ export const film = {
       ],
       draw(p, s) {
         ground(p, 600, "#c5cfc4"); log(p, 340, 470, 1.25, s.t, { face: true, mood: "ngu" }); const d = s.k("dong", .3), y = 210; if (s.since(1) < 0) { arrow(p, 340, y - 60, 340, y + 90, "#8b9aa1", 14, 1 - d); cross(p, 340, y + 10, 46, d); tag(p, "carbon mới từ không khí", 340, 100, 1, { size: 28 }); }
-        const L = s.since("chay"); if (L > 0) { const k = clamp(L / 4.2) * 2; clock(p, 340, 200, 96, (k * .999) % 1); p.text(`${Math.round(k * 5730).toLocaleString("vi-VN").replace(/\./g, " ")} năm`, 340, 350, { size: 40, weight: 700 }); [["lúc chết", 1, 0], ["5 730 năm", .5, 1], ["11 460 năm", .25, 2]].forEach(([w, v, at], i) => { const q = clamp((k - at + .02) / .15); if (q > 0) p.at(0, 0, r => bar(r, 740 + i * 190, 560, 360, v, w, out(q)), { alpha: q }); }); }
+        const L = s.since("chay"); if (L > 0) { const k = clamp(L / 4.2) * 2; clock(p, 340, 200, 96, (k * .999) % 1); p.text(`${Math.round(k * 5730).toLocaleString("vi-VN").replace(/\./g, " ")} năm`, 340, 350, { size: 40, weight: 700 }); [["lúc chết", 1, 0], ["5 730 năm", .5, 1], ["11 460 năm", .25, 2]].forEach(([w, v, at], i) => { const q = clamp((k - at + .02) / .15); if (q > 0) p.at(0, 0, r => bar(r, 740 + i * 190, 526, 350, v, w, out(q)), { alpha: q }); }); }
         else tag(p, "chỉ còn phân rã", 860, 340, s.k(0, .4, 4.4), { size: 40 });
       },
     },
@@ -114,3 +114,5 @@ export const film = {
   ],
 };
 void WOOD; void tick;
+/** Đạo cụ của phim, dùng lại cho hình minh hoạ trên web (minh-hoa.mjs). */
+export { log, tree, rock, dots, bar, C14 };

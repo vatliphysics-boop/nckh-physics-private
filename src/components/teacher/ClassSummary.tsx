@@ -4,7 +4,9 @@ import { NUDGES } from "@/data/lessons/nudges";
 import { useMemo, useState } from "react";
 import { LESSONS, LESSON_LIST } from "@/data/lessons/all";
 import { decodeSubmissions, latestSubmissions, spssCsv, summarize, type Submission } from "@/lib/lesson/submission";
+import { SAMPLE_CLASS, SAMPLE_SIZE, sampleClass } from "@/lib/lesson/sample-class";
 import { STAGES, type LessonCode, type Stage } from "@/lib/lesson/types";
+import { Art } from "@/components/lesson/Art";
 import styles from "./teacher.module.css";
 
 const percent = (part: number, whole: number) => (whole ? Math.round(part / whole * 100) : 0);
@@ -18,13 +20,17 @@ export function ClassSummary() {
   const [stage, setStage] = useState<Stage>("truoc");
   const [klass, setKlass] = useState("");
   const [size, setSize] = useState("");
+  const [sample, setSample] = useState(false);
 
   async function analyse(input: string) {
     const result = await decodeSubmissions(input);
-    setAll(result.submissions); setDamaged(result.damaged); setRead(true);
+    if (sample) setSize("");
+    setSample(false); setAll(result.submissions); setDamaged(result.damaged); setRead(true);
     const newest = [...result.submissions].sort((a, b) => b.at.localeCompare(a.at))[0];
     if (newest) { setLesson(newest.lesson); setStage(newest.stage); setKlass(new Set(result.submissions.map(s => s.klass)).size === 1 ? newest.klass : ""); }
   }
+  function trySample() { setAll(sampleClass()); setDamaged(0); setRead(true); setSample(true); setLesson("B23"); setStage("truoc"); setKlass(SAMPLE_CLASS); setSize(String(SAMPLE_SIZE)); }
+  function clearSample() { setAll([]); setRead(false); setSample(false); setKlass(""); setSize(""); }
   const latest = useMemo(() => latestSubmissions(all), [all]);
   const classes = [...new Set(all.map(s => s.klass))].sort((a, b) => a.localeCompare(b, "vi", { numeric: true }));
   const chosen = useMemo(() => latest.filter(s => !klass || s.klass === klass), [latest, klass]);
@@ -45,19 +51,24 @@ export function ClassSummary() {
   }
 
   return <div>
-    <section className={styles.section}>
-      <label htmlFor="ma" style={{ display: "block", fontWeight: 600, fontSize: 17, marginBottom: 6 }}>Dán mã kết quả của cả lớp</label>
+    <section className={`${styles.section} ${styles.intake}`}>
+      <div>
+      <label htmlFor="ma" className={styles.big}>Dán mã kết quả của cả lớp</label>
       <p className={styles.note}>Chép cả cột “Mã kết quả” trong Google Sheet, hoặc dán các tin nhắn Zalo. Lẫn chữ khác cũng không sao. Mọi thứ xử lí ngay trên máy của thầy cô, không gửi đi đâu.</p>
       <textarea id="ma" className={styles.paste} value={text} onChange={e => setText(e.target.value)} spellCheck={false} />
       <div className={styles.actions} style={{ marginTop: 10 }}>
         <button type="button" className={styles.main} disabled={!text.trim()} onClick={() => analyse(text)}>Xem kết quả lớp</button>
         <label className={styles.ghost} style={{ cursor: "pointer" }}>Mở tệp CSV<input type="file" accept=".csv,.txt" className="sr-only" onChange={async e => { const file = e.target.files?.[0]; if (file && file.size < 5_000_000) { const content = await file.text(); setText(content); await analyse(content); } }} /></label>
+        {!sample && <button type="button" className={styles.ghost} onClick={trySample}>Xem thử với lớp mẫu</button>}
       </div>
       <div role="status">
         {read && all.length === 0 && <p className={styles.alert}>Chưa tìm thấy mã nào đọc được. Mã bắt đầu bằng VLHN1 và phải chép đủ cả đoạn.</p>}
         {damaged > 0 && <p className={styles.alert}>Có {damaged} mã bị cắt mất một phần. Nhờ học sinh bấm “Sao chép mã” rồi gửi lại.</p>}
       </div>
+      </div>
+      {all.length === 0 && <Art name="tong-hop-lop" plain eager />}
     </section>
+    {sample && <p className={styles.sample} role="status"><b>Đang xem lớp mẫu.</b> Số do máy tạo để thầy cô làm quen với bảng, không phải kết quả của học sinh thật. <button type="button" onClick={clearSample}>Bỏ lớp mẫu</button></p>}
 
     {all.length > 0 && <>
       <section className={styles.section} aria-labelledby="kq">
@@ -106,7 +117,7 @@ export function ClassSummary() {
           <thead><tr><th scope="col">Lớp</th><th scope="col">Mã số</th><th scope="col">Hoạt động xong</th><th scope="col">Đúng lần đầu</th><th scope="col">Đúng khi nộp</th><th scope="col">Số lần nộp</th></tr></thead>
           <tbody>{students.map(s => <tr key={`${s.klass}-${s.student}`} data-low={s.done * 2 < s.total}><td>{s.klass}</td><td>{s.student}</td><td>{s.done}/{s.total}</td><td>{s.rightFirst}/{s.graded}</td><td>{s.rightLast}/{s.graded}</td><td>{s.attempts}</td></tr>)}</tbody>
         </table></div>
-        <div className={styles.actions} style={{ marginTop: 14 }}><button type="button" className={styles.main} onClick={save}>Tải bảng cho SPSS (CSV)</button></div>
+        {!sample && <div className={styles.actions} style={{ marginTop: 14 }}><button type="button" className={styles.main} onClick={save}>Tải bảng cho SPSS (CSV)</button></div>}
         <p className={styles.small}>Mỗi câu có hai cột: l1 là lần trả lời đầu, l2 là khi nộp; 1 đúng, 0 sai, để trống là chưa làm. Đây là dữ liệu quá trình học, không thay cho bài kiểm tra trước và sau thực nghiệm.</p>
       </section>
     </>}

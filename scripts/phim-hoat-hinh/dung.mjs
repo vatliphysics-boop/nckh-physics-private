@@ -24,7 +24,7 @@ if (step === "phim" || step === "ve") {
   writeFileSync(at("noi.txt"), Array.from({ length: n }, (_, i) => `file '${at(`d${i}.mp4`)}'`).join("\n"));
   const [ps, pc, po] = film.poster, poster = tl.scenes[ps].cues[pc] + po;
   const target = path.join(root, "public/videos/phim"), name = code.toLowerCase(); mkdirSync(target, { recursive: true });
-  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", at("noi.txt"), "-i", at("tieng.wav"), "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5:LRA=9", "-ar", "48000", "-c:a", "aac", "-b:a", "80k", "-shortest", "-movflags", "+faststart", "-metadata", `title=${film.title}`, path.join(target, `${name}.mp4`)], { stdio: "inherit" });
+  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", at("noi.txt"), "-i", at("tieng.wav"), "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-2:LRA=9,alimiter=limit=0.75:level=false", "-ar", "48000", "-c:a", "aac", "-b:a", "80k", "-shortest", "-movflags", "+faststart", "-metadata", `title=${film.title}`, path.join(target, `${name}.mp4`)], { stdio: "inherit" });
   execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-ss", String(poster), "-i", path.join(target, `${name}.mp4`), "-frames:v", "1", "-q:v", "5", path.join(target, `${name}.jpg`)]);
   writeFileSync(path.join(target, `${name}.vi.vtt`), captions(tl));
   const file = path.join(root, "src/data/lessons/films.json"), films = JSON.parse(readFileSync(file, "utf8")), near = x => Math.round(x * 100) / 100;

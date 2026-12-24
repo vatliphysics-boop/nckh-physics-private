@@ -3,6 +3,7 @@
 import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { STAGES, type Lesson, type Stage } from "@/lib/lesson/types";
 import { blockDone, countedBlocks, CLASS_PATTERN, deploymentUrl, encodeSubmission, readableRow, stageAnswers, STUDENT_PATTERN, type Submission } from "@/lib/lesson/submission";
+import { Art } from "./Art";
 import { setIdentity, useIdentity, type WorkApi } from "./work";
 import styles from "./lesson.module.css";
 
@@ -46,7 +47,7 @@ async function flush() {
   } finally { flushing = false; }
 }
 
-export function SubmitPanel({ lesson, stage, work }: { lesson: Lesson; stage: Stage; work: WorkApi }) {
+export function SubmitPanel({ lesson, stage, work, headingId }: { lesson: Lesson; stage: Stage; work: WorkApi; headingId: string }) {
   const id = useId();
   const [identity] = useIdentity();
   const [state, setState] = useState<"idle" | "sending" | "sent" | "waiting">("idle");
@@ -81,10 +82,12 @@ export function SubmitPanel({ lesson, stage, work }: { lesson: Lesson; stage: St
     try { await navigator.clipboard.writeText(code); setCopied(true); }
     catch { (document.getElementById(`${id}-code`) as HTMLTextAreaElement | null)?.select(); }
   }
-  return <section className={styles.submit} aria-labelledby={`${id}-t`}>
-    <h2 id={`${id}-t`}>Nộp phần {STAGES.find(s => s.id === stage)!.name.toLowerCase()}</h2>
+  return <div className={styles.submit}>
+    <div className={styles.submitTop}><div>
+    <h2 id={headingId} tabIndex={-1}>Nộp phần {STAGES.find(s => s.id === stage)!.name.toLowerCase()}</h2>
     <p role="status">{left.length === 0 ? "Em đã làm xong mọi hoạt động của phần này." : `Còn ${left.length} hoạt động chưa xong. Em vẫn nộp được, và nộp lại khi làm thêm.`}</p>
     {left.length > 0 && <ul className={styles.left}>{left.map(block => <li key={block.id}><a href={`#${block.id}`}>{block.title}</a></li>)}</ul>}
+    </div><Art name="nop-bai" plain /></div>
     <div className={styles.who}>
       <label htmlFor={`${id}-k`}>Lớp<input id={`${id}-k`} value={identity.klass} maxLength={24} autoComplete="off" placeholder="12A1" onChange={e => setIdentity({ klass: e.target.value.replace(/\s+/g, "") })} /></label>
       <label htmlFor={`${id}-s`}>Mã số của em<input id={`${id}-s`} value={identity.student} maxLength={24} autoComplete="off" placeholder="07" onChange={e => setIdentity({ student: e.target.value.replace(/\s+/g, "") })} /></label>
@@ -100,5 +103,5 @@ export function SubmitPanel({ lesson, stage, work }: { lesson: Lesson; stage: St
       <textarea id={`${id}-code`} readOnly rows={3} value={code} onFocus={e => e.currentTarget.select()} />
       <button type="button" className={styles.primary} onClick={copy}>{copied ? "Đã sao chép" : "Sao chép mã"}</button>
     </div>}
-  </section>;
+  </div>;
 }

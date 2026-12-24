@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import Image from "next/image";
 import { GAME_COLUMNS } from "@/data/lessons/game";
 import { qid, type BlockOf } from "@/lib/lesson/types";
 import { TextAnswer } from "./Question";
@@ -8,6 +9,7 @@ import type { WorkApi } from "./work";
 import styles from "./lesson.module.css";
 
 type Props = { block: BlockOf<"group">; work: WorkApi };
+const Face = ({ name }: { name: string }) => <Image src={`/minh-hoa/nv-${name}.webp`} alt="" width={360} height={360} unoptimized />;
 export function GroupBlock({ block, work }: Props) {
   if (block.tool === "mindmap") return <Mindmap block={block} work={work} />;
   if (block.tool === "roleplay") return <Council block={block} work={work} />;
@@ -16,9 +18,9 @@ export function GroupBlock({ block, work }: Props) {
 
 /* ---------- Bản đồ tư duy: mỗi ý gồm ứng dụng và cơ chế ---------- */
 const BRANCHES = [
-  { id: "yhoc", name: "Y học", start: "Ví dụ: chữa ung thư, chụp PET", hint: "tia γ phá huỷ DNA của tế bào ung thư" },
-  { id: "nongnghiep", name: "Nông nghiệp", start: "Ví dụ: chiếu xạ bảo quản trái cây", hint: "tia γ diệt vi khuẩn, nấm mốc" },
-  { id: "congnghiep", name: "Công nghiệp", start: "Ví dụ: soi mối hàn, đo độ dày", hint: "tia đi qua chỗ dày bị yếu nhiều hơn" },
+  { id: "yhoc", face: "y-hoc", name: "Y học", start: "Ví dụ: chữa ung thư, chụp PET", hint: "tia γ phá huỷ DNA của tế bào ung thư" },
+  { id: "nongnghiep", face: "nong-nghiep", name: "Nông nghiệp", start: "Ví dụ: chiếu xạ bảo quản trái cây", hint: "tia γ diệt vi khuẩn, nấm mốc" },
+  { id: "congnghiep", face: "cong-nghiep", name: "Công nghiệp", start: "Ví dụ: soi mối hàn, đo độ dày", hint: "tia đi qua chỗ dày bị yếu nhiều hơn" },
 ] as const;
 function Mindmap({ block, work }: Props) {
   const list = (id: string) => (work.last[qid(block.id, id)] ?? "").split("\n").filter(Boolean).map(line => { const [use, how] = line.split(" | "); return { use, how }; });
@@ -31,7 +33,7 @@ function Mindmap({ block, work }: Props) {
     <p className={styles.mapCore}>Phóng xạ trong đời sống</p>
     <div className={styles.mapBranches}>
       {BRANCHES.map(branch => <section key={branch.id}>
-        <h3>{branch.name}</h3>
+        <h3><Face name={branch.face} />{branch.name}</h3>
         <ul>{list(branch.id).map((item, index) => <li key={`${item.use}-${index}`}><b>{item.use}</b><span>vì {item.how}</span>
           <button type="button" aria-label={`Xoá ý ${item.use}`} onClick={() => save(branch.id, list(branch.id).filter((_, i) => i !== index))}>Xoá</button></li>)}</ul>
         <AddIdea start={branch.start} hint={branch.hint} onAdd={idea => save(branch.id, [...list(branch.id), idea])} />
@@ -53,10 +55,10 @@ function AddIdea({ start, hint, onAdd }: { start: string; hint: string; onAdd: (
 
 /* ---------- Hội đồng: bốn vai theo hd.docx ---------- */
 const ROLES = [
-  { id: "khoahoc", name: "Nhà khoa học", ask: "Giải thích phản ứng phân hạch toả năng lượng vì sao, và nhà máy giữ phản ứng ổn định bằng cách nào.", check: "So 1 kg uranium-235 với khoảng 2 740 tấn than (bài 22). Nói rõ con số này tính cho phân hạch hoàn toàn." },
-  { id: "nguoidan", name: "Người dân địa phương", ask: "Nêu điều khiến gia đình lo nhất, và thông tin nào cần được công khai để yên tâm.", check: "Phân biệt chiếu xạ với nhiễm xạ. Hỏi về phương án sơ tán, trạm đo phóng xạ, nguồn nước." },
-  { id: "kinhte", name: "Chuyên gia kinh tế", ask: "Cân nhắc chi phí xây dựng, thời gian xây, giá nhiên liệu và độ ổn định của nguồn điện.", check: "Số liệu chi phí phải ghi nguồn và năm. Không có nguồn thì ghi “cần kiểm chứng”." },
-  { id: "moitruong", name: "Nhà môi trường", ask: "So phát thải khi vận hành với điện than, và nêu vấn đề nước làm mát, chất thải phóng xạ.", check: "Dùng chu kì bán rã để nói vì sao có chất thải phải cất giữ rất lâu." },
+  { id: "khoahoc", face: "khoa-hoc", name: "Nhà khoa học", ask: "Giải thích phản ứng phân hạch toả năng lượng vì sao, và nhà máy giữ phản ứng ổn định bằng cách nào.", check: "So 1 kg uranium-235 với khoảng 2 740 tấn than (bài 22). Nói rõ con số này tính cho phân hạch hoàn toàn." },
+  { id: "nguoidan", face: "nguoi-dan", name: "Người dân địa phương", ask: "Nêu điều khiến gia đình lo nhất, và thông tin nào cần được công khai để yên tâm.", check: "Phân biệt chiếu xạ với nhiễm xạ. Hỏi về phương án sơ tán, trạm đo phóng xạ, nguồn nước." },
+  { id: "kinhte", face: "kinh-te", name: "Chuyên gia kinh tế", ask: "Cân nhắc chi phí xây dựng, thời gian xây, giá nhiên liệu và độ ổn định của nguồn điện.", check: "Số liệu chi phí phải ghi nguồn và năm. Không có nguồn thì ghi “cần kiểm chứng”." },
+  { id: "moitruong", face: "moi-truong", name: "Nhà môi trường", ask: "So phát thải khi vận hành với điện than, và nêu vấn đề nước làm mát, chất thải phóng xạ.", check: "Dùng chu kì bán rã để nói vì sao có chất thải phải cất giữ rất lâu." },
 ] as const;
 const COUNCIL = [
   { id: "quandiem", label: "Quan điểm của nhóm, một câu", hint: "Đồng ý, phản đối, hoặc đồng ý kèm điều kiện." },
@@ -69,8 +71,8 @@ function Council({ block, work }: Props) {
   const filled = role && COUNCIL.every(f => (work.last[qid(block.id, f.id)] ?? "").trim());
   useEffect(() => { if (filled && work.last[qid(block.id, "xong")] === undefined) work.commit({ [qid(block.id, "xong")]: "1" }); }, [filled, work, block.id]);
   return <div>
-    <div className={styles.segments} role="group" aria-label="Vai của nhóm">
-      {ROLES.map(r => <button key={r.id} type="button" aria-pressed={roleId === r.id} onClick={() => work.type(qid(block.id, "vai"), r.id)}><b>{r.name}</b></button>)}
+    <div className={styles.roles} role="group" aria-label="Vai của nhóm">
+      {ROLES.map(r => <button key={r.id} type="button" aria-pressed={roleId === r.id} onClick={() => work.type(qid(block.id, "vai"), r.id)}><Face name={r.face} />{r.name}</button>)}
     </div>
     {!role && <p className={styles.hint}>Chọn vai của nhóm để nhận nhiệm vụ.</p>}
     {role && <>

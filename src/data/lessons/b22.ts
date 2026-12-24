@@ -177,7 +177,7 @@ export const B22: Lesson = {
       teacher: "Chốt: số nucleon không đổi, khối lượng nghỉ giảm, năng lượng toả ra tương ứng. Tránh nói “khối lượng biến thành hư không”.",
       items: [
         {
-          id: "bienmat", sign: "none", slip: "Hiểu E = mc² là khối lượng biến mất",
+          id: "bienmat", slip: "Hiểu E = mc² là khối lượng biến mất",
           scene: "Một bạn viết: “Khi tạo hạt nhân helium, một phần vật chất biến mất nên số hạt ít đi.”",
           prompt: "Câu này sai ở chỗ nào?",
           options: ["Không sai", "Số nucleon vẫn là 4, chỉ khối lượng nghỉ của hệ giảm", "Số nucleon tăng lên"],
@@ -189,7 +189,7 @@ export const B22: Lesson = {
           ],
         },
         {
-          id: "vien", sign: "none", slip: "Nghĩ mọi khối lượng đều dễ đổi thành năng lượng",
+          id: "vien", slip: "Nghĩ mọi khối lượng đều dễ đổi thành năng lượng",
           scene: "Một video nói: “Theo E = mc², một viên phấn chứa năng lượng khổng lồ nên có thể thắp sáng cả thành phố.”",
           prompt: "Nhận xét nào đúng?",
           options: ["Đúng, chỉ cần đập vỡ viên phấn", "Hệ thức đúng về lượng, nhưng không có nghĩa là lấy được toàn bộ năng lượng ấy ra dùng", "Sai, viên phấn không có năng lượng"],
@@ -385,7 +385,7 @@ export const B22: Lesson = {
     {
       id: "infographic", stage: "sau", act: "3.1", type: "infographic", view: "sheet", kind: "infographic", yc: ["YC6", "YC7"], sgk: "tr. 96–103",
       title: "Infographic: phản ứng hạt nhân", minutes: 3,
-      lead: "Đọc ba điểm trên hình rồi tự che lại và kể cho bạn nghe.",
+      lead: "Chạm vào từng phần của hình, rồi tự che lại và kể cho bạn nghe.",
       product: "Lời kể ngắn không nhìn hình",
       teacher: "In khổ A3 dán ở lớp.",
     },

@@ -52,7 +52,7 @@ export type Exercise = {
 };
 export type SortCard = { id: string; text: string; bin: string; why: string };
 export type SortBin = { id: string; label: string; ray?: "alpha" | "beta" | "gamma" };
-export type CaseStudy = Choice & { scene: string; sign: "trefoil" | "food" | "none"; principles: { id: string; label: string; right: boolean }[] };
+export type CaseStudy = Choice & { scene: string; principles: { id: string; label: string; right: boolean }[] };
 export type BranchNode = {
   id: string;
   skill: string;

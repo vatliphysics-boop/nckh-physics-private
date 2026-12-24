@@ -50,10 +50,13 @@ def distance(a, b):
     return row[-1] / max(1, len(a))
 
 def boot():
-    global tts, rec
-    import sherpa_onnx
+    global tts
     from vieneu import Vieneu
-    tts = Vieneu(threads=max(1, (os.cpu_count() or 4) // JOBS))
+    tts = Vieneu(threads=max(1, (os.cpu_count() or 4) // JOBS)); ears()
+def ears():
+    """Chỉ mở phần nghe, dùng cho nghe-lai.py."""
+    global rec
+    import sherpa_onnx
     a = glob.glob(f"{TOOLS}/tts/asr/*/")[0]; f = lambda p: sorted(glob.glob(a + p))[0]
     rec = sherpa_onnx.OfflineRecognizer.from_transducer(encoder=f("encoder*.onnx"), decoder=f("decoder*.onnx"), joiner=f("joiner*.onnx"), tokens=f("tokens.txt"), num_threads=1, sample_rate=16000, feature_dim=80)
 def hear(x):

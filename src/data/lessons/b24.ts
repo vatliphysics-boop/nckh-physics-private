@@ -199,7 +199,7 @@ export const B24: Lesson = {
       teacher: "Tình huống 1 gỡ hiểu lầm chiếu xạ là nhiễm xạ. Nhắc lại dự đoán đầu bài.",
       items: [
         {
-          id: "sieuthi", sign: "food", slip: "Nhầm bị chiếu xạ với nhiễm chất phóng xạ",
+          id: "sieuthi", slip: "Nhầm bị chiếu xạ với nhiễm chất phóng xạ",
           scene: "Ở siêu thị có hộp trái cây ghi “đã chiếu xạ”. Mẹ em cất lại lên kệ vì sợ nhiễm phóng xạ.",
           prompt: "Em nói với mẹ thế nào?",
           options: ["Mẹ đúng, đồ này phát ra tia phóng xạ", "Tia γ đi qua diệt vi khuẩn rồi thôi, trái cây không chứa thêm chất phóng xạ", "Rửa kĩ là hết phóng xạ"],
@@ -211,7 +211,7 @@ export const B24: Lesson = {
           ],
         },
         {
-          id: "pet", sign: "trefoil", slip: "Chưa vận dụng chu kì bán rã vào lịch dùng thuốc",
+          id: "pet", slip: "Chưa vận dụng chu kì bán rã vào lịch dùng thuốc",
           scene: "Bệnh viện hẹn ông em tiêm thuốc chứa fluorine-18 lúc 8 giờ và chụp lúc 9 giờ. Họ dặn đi muộn là phải hẹn ngày khác.",
           prompt: "Vì sao không thể đến muộn vài tiếng?",
           options: ["Vì bác sĩ hết giờ làm", "Vì ¹⁸F có chu kì bán rã khoảng 110 phút, để lâu thuốc không còn đủ hoạt độ", "Vì thuốc sẽ độc hơn theo thời gian"],
@@ -285,7 +285,7 @@ export const B24: Lesson = {
     {
       id: "infographic", stage: "sau", act: "3.1", type: "infographic", view: "sheet", kind: "infographic", yc: ["YC8"], sgk: "tr. 114–118",
       title: "Infographic: từ phân hạch tới bóng đèn", minutes: 4,
-      lead: "Đọc ba điểm trên hình rồi kể lại cho người nhà nghe trong một phút.",
+      lead: "Chạm vào từng phần của hình, rồi kể lại cho người nhà nghe trong một phút.",
       product: "Một câu hỏi người nhà đã hỏi em",
       teacher: "In khổ A3 dán ở lớp.",
     },

@@ -18,7 +18,7 @@ export default async function Page({ params, searchParams }: Props) {
   if (!isLessonCode(code)) notFound();
   const wanted = one(query["giai-doan"]);
   const stage: Stage = STAGES.find(s => s.id === wanted)?.id ?? "truoc";
-  return <PublicShell>
+  return <PublicShell hideFooter>
     <LessonPage key={`${code}-${stage}`} code={code} stage={stage} klass={one(query.lop)} deployment={one(query.nop)} teacherView={one(query.gv) === "1"} />
   </PublicShell>;
 }

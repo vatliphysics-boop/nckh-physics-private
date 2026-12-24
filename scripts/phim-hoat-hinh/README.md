@@ -11,7 +11,14 @@ Mỗi phim là một tệp kịch bản trong `phim/`: lời thoại, tiếng đ
 2. Chạy `PHIM_TOOLS=<thư mục> node scripts/phim-hoat-hinh/dung.mjs B23 giong` để nghe lại giọng và xem mốc dừng.
 3. Chạy lại không có chữ `giong` để dựng cả phim. Trên máy bốn nhân, phim 7 phút mất khoảng hai phút để vẽ; đọc lại toàn bộ lời mất khoảng 20 phút, câu nào không đổi thì dùng lại bản đã đọc.
 
-`xem.mjs` in một bảng hình để soát nhanh, `nghe-lai.py` kiểm tra lời có bị nhạc che không.
+`xem.mjs` in một bảng hình để soát nhanh, `nghe-lai.py` cho máy nghe lại phim đã trộn và chỉ ra câu nào bị nhạc che mất lời.
+
+## Hình trên web
+
+Hình minh hoạ, infographic và mô phỏng trên web dùng chung bộ hình với phim:
+
+- `minh-hoa.mjs` vẽ hình vào `public/minh-hoa/` và ghi lời mô tả vào `src/data/lessons/minh-hoa.json`. Chạy `PHIM_TOOLS=<thư mục> node scripts/phim-hoat-hinh/minh-hoa.mjs`. Thêm `bang ra.png` để xem tất cả trong một tấm. Hình đi kèm câu hỏi không được để lộ đáp án.
+- `hinh.mjs`, `do-vat.mjs`, `nha-may.mjs` được các mô phỏng trong `src/components/lesson/sims/` gọi thẳng. Sửa một nhân vật thì phim, hình và mô phỏng đổi theo; kiểu dữ liệu nằm ở các tệp `.d.mts`.
 
 ## Cần có trong thư mục `PHIM_TOOLS`
 

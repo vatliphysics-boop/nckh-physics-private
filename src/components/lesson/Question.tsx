@@ -1,16 +1,21 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
+import type { ArtName } from "@/data/lessons/art";
 import type { Choice } from "@/lib/lesson/types";
+import { Art } from "./Art";
 import { Rich } from "./Rich";
 import styles from "./lesson.module.css";
 
 /** Câu hỏi một lựa chọn: chọn, kiểm tra, đọc giải thích, được sửa. */
-export function Question({ item, value, onCheck, children, headingLevel = 3 }: {
+export function Question({ item, value, onCheck, children, before, art, headingLevel = 3 }: {
   item: Choice;
   value: string | undefined;
   onCheck: (value: string) => void;
   children?: ReactNode;
+  /** Lời dẫn đặt trước câu hỏi, ví dụ phần kể của một tình huống. */
+  before?: ReactNode;
+  art?: ArtName;
   headingLevel?: 3 | 4;
 }) {
   const id = useId();
@@ -19,7 +24,10 @@ export function Question({ item, value, onCheck, children, headingLevel = 3 }: {
   const checked = value !== undefined && (draft === null || draft === value);
   const right = checked && value === String(item.answer);
   const Heading = `h${headingLevel}` as "h3" | "h4";
-  return <div className={styles.question}>
+  return <div className={styles.question} data-art={!!art}>
+    {art && <Art name={art} className={styles.art} />}
+    <div className={styles.say}>
+    {before}
     <fieldset>
       <legend><Heading className={styles.prompt}><Rich text={item.prompt} /></Heading></legend>
       <div className={styles.options}>
@@ -40,6 +48,7 @@ export function Question({ item, value, onCheck, children, headingLevel = 3 }: {
         <strong>{right ? "Đúng." : "Chưa đúng."}</strong> <Rich text={item.explain} />
         {!right && " Em có thể chọn lại."}
       </p>}
+    </div>
     </div>
   </div>;
 }

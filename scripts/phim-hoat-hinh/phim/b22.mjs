@@ -85,7 +85,7 @@ export const film = {
         for (let i = 0; i < 32; i++) p.circle(20 + (i % 16) * 82 + (i > 15 ? 40 : 0), 190 + (i > 15 ? 52 : 0) + Math.sin(s.t * 6 + i) * 5, 28, ["#9fb8a8", "#b7c7bd", "#8aa596"][i % 3], { line: "rgba(21,33,31,.3)", width: 3 });
         p.path([[90, 560], [1190, 560], [1260, 660], [20, 660]], "#c9b99a", { line: C.ink, close: true, width: 6 }); for (const y of [330, 400, 470]) p.path([[110, y], [1170, y]], null, { line: "#7f9fae", width: 9 }); for (const x of [110, 1170]) p.rect(x - 14, 290, 28, 280, C.ink, { r: 6 });
         const k = i => pop(clamp((s.since("dai") - i * .22) / .4)); p.hero("an", 290, 508, 48, s.t, { scale: k(0), mood: "ranh", arms: .3 }); p.hero("bi", 590, 470, 78, s.t, { scale: k(1), tint: FE, talk: s.say("fe"), arms: s.who === "fe" ? .9 : .2, look: .8, seed: 2 }); p.hero("bi", 950, 418, 118, s.t, { scale: k(2), talk: s.say("u"), arms: s.since(1) > 0 && s.since(2) < 0 ? 1 : .2, mood: s.since(2) > .5 ? "lo" : "gian", look: -.6, seed: 1 });
-        [["helium-4", 290, "28,3 MeV"], ["sắt-56", 590, "492 MeV"], ["uranium-235", 950, "1 784 MeV"]].forEach(([n, x, v], i) => { tag(p, n, x, 640, clamp((s.since("dai") - .5 - i * .2) / .35), { size: 27 }); tag(p, v, x, [420, 350, 252][i], s.k(1, .35, .3 + i * .2), { size: 28 }); });
+        [["helium-4", 290, "28,3 MeV"], ["sắt-56", 590, "492 MeV"], ["uranium-235", 950, "1 784 MeV"]].forEach(([n, x, v], i) => { tag(p, n, x, 640, clamp((s.since("dai") - .5 - i * .2) / .35), { size: 31 }); tag(p, v, x, [420, 350, 252][i], s.k(1, .35, .3 + i * .2), { size: 28 }); });
       },
     },
     { // 5. Chia đều cho từng nucleon
@@ -100,6 +100,7 @@ export const film = {
       draw(p, s) {
         if (s.since("doi") < 0) {
           ground(p, 600, "#c5cfc4"); p.formula("ε = E_(lk) / A", 640, 130, s.k(0, .4, 1.4), { size: 84, back: C.white }); const d = s.since(1) - s.after(1), L = s.since(1);
+          if (L < -.15) { const z = s.since(0), D = z - s.after(0), a = out(clamp((z - D * .42) / .7)), at = [[-46, -46], [46, -46], [-46, 46], [46, 46]]; tag(p, a > .5 ? "28,3 MeV chia cho 4 nucleon" : "helium-4: 28,3 MeV", 640, 250, clamp((z - .5) / .35), { size: 36 }); at.forEach(([x, y], i) => { const X = mix(640 + x * 1.3, 280 + i * 240, a), Y = mix(440 + y * 1.3, 410, a); p.hero(i === 0 || i === 3 ? "p" : "no", X, Y, 66, s.t, { limbs: false, shadow: false, seed: i, sign: i === 0 || i === 3 ? "+" : undefined, mood: "vui" }); tag(p, "7,1 MeV", 280 + i * 240, 530, clamp((z - D * .62 - i * .16) / .3), { size: 34, back: C.gamma }); }); }
           [["helium-4", 7.07, "7,1", 340, .1, "#ff9a80"], ["uranium-235", 7.59, "7,6", 640, .38, C.alpha], ["sắt-56", 8.79, "8,8", 940, .7, FE.base]].forEach(([n, v, w, x, f, c]) => { const k = out(clamp((L - d * f) / .6)); if (L < 0 || k <= 0) return; const h = v * 40 * k; p.rect(x - 75, 600 - h, 150, h, c, { r: 6, line: C.ink, width: 6 }); p.text(w, x, 580 - h, { size: 56, weight: 700 }); p.text(n, x, 650, { size: 32, weight: 700 }); });
           if (s.since(2) > -.1) p.hero("bi", 1140, 470, 70, s.t, { tint: FE, talk: s.say("fe"), arms: 1, jump: Math.abs(Math.sin(s.t * 7)) * 30 }); return;
         }
@@ -120,7 +121,7 @@ export const film = {
       draw(p, s) {
         ground(p, 590, "#b9c8c6"); const v = s.since("vao"), b = s.since("vo"), k = clamp(v / .45);
         if (b < 0) { const w = v > .4 ? Math.sin(s.t * 22) * (.05 + .05 * clamp((v - .4) / 1.6)) : 0; p.hero("bi", 740, 400, 145, s.t, { talk: s.say("u"), sx: 1 + w, sy: 1 - w, mood: v > .4 ? "lo" : "ranh", look: v < .4 ? -.8 : 0, arms: v > .4 ? .8 : .1 }); if (k < 1) p.hero("no", mix(270, 640, k), 420 - Math.sin(k * 3.14) * 70, 52, s.t, { talk: s.say("no"), arms: .7, look: 1, limbs: v < 0, shadow: v < 0, scale: 1 - .5 * k }); }
-        else { const q = out(b / .8); p.hero("bi", 740 - 260 * q, 420, 96, s.t, { tint: F1, mood: b < 1 ? "sung" : "vui", arms: .4 }); p.hero("bi", 740 + 270 * q, 430, 86, s.t, { tint: F2, mood: b < 1 ? "sung" : "vui", seed: 3, arms: .4 }); [[-1.9, 1], [-1.2, .8], [-1.55, 1.25]].forEach(([a, f], i) => p.hero("no", 740 + Math.cos(a) * 250 * f * q + Math.sin(s.t * 3 + i) * 6, 410 + Math.sin(a) * 210 * f * q, 30, s.t, { limbs: false, shadow: false, seed: i, mood: "vui" })); if (b < .5) for (let i = 0; i < 14; i++) { const a = i * .449, r = b / .5; p.path([[740 + Math.cos(a) * (150 + 90 * r), 400 + Math.sin(a) * (150 + 90 * r)], [740 + Math.cos(a) * (180 + 190 * r), 400 + Math.sin(a) * (180 + 190 * r)]], null, { line: C.alphaDark, width: 11 * (1 - r) + 1 }); } }
+        else { const q = out(b / .8); p.hero("bi", 740 - 260 * q, 420, 96, s.t, { tint: F1, mood: b < 1 ? "sung" : "vui", arms: .4 }); p.hero("bi", 740 + 270 * q, 430, 86, s.t, { tint: F2, mood: b < 1 ? "sung" : "vui", seed: 3, arms: .4 }); [[-1.98, .92], [-1.12, .87], [-1.55, .95]].forEach(([a, f], i) => p.hero("no", 740 + Math.cos(a) * 250 * f * q + Math.sin(s.t * 3 + i) * 6, 410 + Math.sin(a) * 210 * f * q, 30, s.t, { limbs: false, shadow: false, seed: i, mood: "vui" })); if (b < .5) for (let i = 0; i < 14; i++) { const a = i * .449, r = b / .5; p.path([[740 + Math.cos(a) * (150 + 90 * r), 400 + Math.sin(a) * (150 + 90 * r)], [740 + Math.cos(a) * (180 + 190 * r), 400 + Math.sin(a) * (180 + 190 * r)]], null, { line: C.alphaDark, width: 11 * (1 - r) + 1 }); } }
       },
     },
     { // 7. Dây chuyền
@@ -173,3 +174,5 @@ export const film = {
 };
 function sun(p, t, speed = 1) { for (let i = 0; i < 34; i++) { const a = i * 2.399, r = 60 + (i * 71) % 620, x = 640 + Math.cos(a + t * .05 * speed) * r * 1.15, y = 380 + Math.sin(a + t * .05 * speed) * r * .7; p.circle(x + Math.sin(t * 2 * speed + i) * 16, y + Math.cos(t * 2.3 * speed + i) * 14, 34 + (i % 5) * 12, i % 2 ? "rgba(255,214,140,.2)" : "rgba(200,84,30,.16)"); } }
 void WOOD2; void LIMB; void H; void W;
+/** Đạo cụ của phim, dùng lại cho hình minh hoạ trên web (minh-hoa.mjs). */
+export { scale, four, sun, FE, F1, F2, TT, CURVE };

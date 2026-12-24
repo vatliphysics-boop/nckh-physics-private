@@ -1,6 +1,8 @@
-.dock { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; max-width: calc(100vw - 32px); }
-.trigger { min-height: 46px; padding: 0 18px; border: 2px solid var(--bg-surface); border-radius: 23px; background: var(--text-primary); color: #fff; font-weight: 600; font-size: 16px; box-shadow: 0 6px 18px rgba(17, 27, 31, .24); }
-.panel { width: min(420px, calc(100vw - 32px)); max-height: min(640px, calc(100dvh - 100px)); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border-dark); border-radius: var(--radius-md); background: var(--bg-surface); box-shadow: 0 18px 48px rgba(17, 27, 31, .26); }
+/* Nút nằm trong thanh dưới của trang bài học, khung trả lời mở ngay phía trên. */
+.dock { display: contents; }
+.trigger { min-height: 48px; padding: 0 18px; border: 2px solid var(--text-primary); border-radius: 12px; background: var(--gamma-glow); color: var(--text-primary); font-weight: 600; font-size: 16px; white-space: nowrap; }
+.trigger:hover { background: #ffd673; }
+.panel { position: fixed; z-index: 40; right: max(16px, calc((100vw - 1240px) / 2 + 24px)); bottom: 82px; width: min(420px, calc(100vw - 24px)); max-height: min(640px, calc(100dvh - 150px)); display: flex; flex-direction: column; overflow: hidden; border: 2px solid var(--text-primary); border-radius: 16px; background: var(--bg-surface); box-shadow: 0 18px 48px rgba(17, 27, 31, .26); }
 .panel header { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 18px; background: var(--text-primary); color: #fff; }
 .panel h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 24px; letter-spacing: 0; color: #fff; }
 .panel header button { min-height: 44px; padding: 0 12px; border: 0; background: none; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
@@ -22,5 +24,5 @@
 .outside { padding-top: 12px; border-top: 1px solid var(--border); }
 .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .row button, .row a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--border-dark); border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text-primary); font-weight: 600; font-size: 15px; }
-@media (max-width: 560px) { .dock { right: 10px; bottom: 10px; } .trigger { min-height: 44px; padding: 0 14px; font-size: 15px; } }
+@media (max-width: 620px) { .panel { right: 12px; bottom: 76px; } .trigger { padding: 0 14px; font-size: 15.5px; } }
 @media print { .dock { display: none; } }

@@ -1,31 +1,13 @@
 /** Bài 24. Công nghiệp hạt nhân. Nhà máy vẽ theo sơ đồ lò nước áp lực, đã giản lược. */
 import { C, H, W, clamp, mix, out, pop, smooth } from "../hinh.mjs";
 import { WOOD, WOOD2, arrow, confetti, cross, endCard, glow, ground, room, stars, tag, tick } from "../do-vat.mjs";
+import { HOT, LOOP1, NUOC, along, core, neutrons, plant } from "../nha-may.mjs";
 
 const HS = { coat: "#7f9fae", hair: "#2f2a28" }, KS = { coat: "#c98f3d", hair: "#3a2f29", helmet: "#eff2f0" }, BS = { coat: "#ffffff", hair: "#2f2a28", glasses: true };
-const HOT = "#e58a3a", COOL = "#8fc1d3", NUOC = "#cfe6ee";
-const LOOP1 = [[290, 300], [465, 300], [505, 385], [465, 470], [290, 470]], LOOP2 = [[465, 236], [465, 196], [640, 196], [640, 300]], LOOP3 = [[700, 372], [700, 480], [530, 480]];
-function along(path, k) { const len = path.slice(1).map((q, i) => Math.hypot(q[0] - path[i][0], q[1] - path[i][1])), total = len.reduce((a, b) => a + b); let d = clamp(k) * total; for (let i = 0; i < len.length; i++) { if (d <= len[i]) return [mix(path[i][0], path[i + 1][0], d / len[i]), mix(path[i][1], path[i + 1][1], d / len[i])]; d -= len[i]; } return path.at(-1); }
-function pipe(p, path, color, t, on, n, dot) { p.path(path, null, { line: C.ink, width: 32 }); p.path(path, null, { line: color, width: 21 }); if (on > 0) for (let i = 0; i < n; i++) { const [x, y] = along(path, (i / n + t * .22) % 1); p.at(0, 0, q => q.circle(x, y, 6, dot), { alpha: on }); } }
-/** Sơ đồ nhà máy: heat, steam, spin, power là mức hoạt động của từng khâu. */
-function plant(p, t, { heat = 1, steam = 1, spin = 1, power = 1, rods = .3 } = {}) {
-  p.fill("#dfe8ea"); ground(p, 612, "#b9c8c6");
-  p.rect(70, 215, 220, 380, NUOC, { r: 44, line: C.ink, width: 7 }); p.at(0, 0, q => q.rect(78, 300, 204, 250, "rgba(229,138,58,.5)", { r: 24 }), { alpha: heat });
-  for (let i = 0; i < 5; i++) p.rect(104 + i * 35, 335, 17, 190, heat > .3 ? "#d9713c" : "#7d8a8b", { r: 3, line: C.ink, width: 3 }); for (let i = 0; i < 4; i++) { const b = 335 + rods * 185; p.rect(125 + i * 35, 185, 9, b - 185, "#3b4a51", { line: C.ink, width: 2 }); }
-  if (heat > .2) for (let i = 0; i < 5; i++) { const x = 100 + i * 40, y = 320 - ((t * 26 + i * 13) % 40); p.at(0, 0, q => q.wave(x, y, x, y - 34, "#b9552b", { amp: 4, width: 4, length: 17, phase: t * 5 }), { alpha: .75 * heat }); }
-  p.rect(400, 226, 130, 330, NUOC, { r: 34, line: C.ink, width: 7 }); pipe(p, LOOP1, heat > .4 ? HOT : COOL, t, heat, 11, "#ffe2bd"); pipe(p, LOOP2, "#eef4f5", t, steam, 8, "#9fb0b1"); pipe(p, LOOP3, COOL, t, steam, 7, "#eef4f5");
-  if (steam > .1) for (let i = 0; i < 7; i++) { const k = (t * .8 + i * .21) % 1; p.circle(420 + (i * 29) % 90, 300 - k * 60, 8, `rgba(255,255,255,${.8 * steam * (1 - k)})`); }
-  p.path([[760, 310], [832, 310]], null, { line: C.ink, width: 16 }); p.path([[640, 268], [764, 226], [764, 394], [640, 352]], "#b9c3c6", { line: C.ink, close: true, width: 7 }); for (let i = 0; i < 4; i++) { const x = 664 + i * 26, r = 30 + i * 12, a = t * 13 * spin + i; p.path([[x, 310 - r * Math.cos(a)], [x, 310 + r * Math.cos(a)]], null, { line: C.ink, width: 7 }); }
-  p.rect(640, 436, 134, 88, NUOC, { r: 12, line: C.ink, width: 6 }); p.rect(832, 252, 120, 116, "#c98f3d", { r: 14, line: C.ink, width: 7 }); p.text("G", 892, 330, { size: 58, weight: 700 });
-  p.path([[952, 310], [1020, 310], [1020, 330], [1090, 330]], null, { line: C.ink, width: 7 }); if (power > .3) for (let i = 0; i < 3; i++) { const [x, y] = along([[952, 310], [1020, 310], [1020, 330], [1090, 330]], (t * 1.4 + i / 3) % 1); p.circle(x, y, 7, C.gamma, { line: C.ink, width: 2 }); } p.bulb(1140, 320, 1, power);
-  p.path([[774, 480], [860, 480], [860, 560], [920, 560]], null, { line: C.ink, width: 20 }); p.path([[774, 480], [860, 480], [860, 560], [920, 560]], null, { line: COOL, width: 11 }); p.path([[900, 608], [928, 520], [922, 462], [1008, 462], [1002, 520], [1030, 608]], "#dcdfd8", { line: C.ink, close: true, width: 6 });
-  if (steam > .3) for (let i = 0; i < 6; i++) { const k = (t * .35 + i / 6) % 1; p.circle(965 + Math.sin(i * 2 + t) * 16 + k * 40, 452 - k * 90, 14 + k * 24, `rgba(255,255,255,${.95 * (1 - k)})`); }
-}
 function mango(p, x, y, r, t, o = {}) { p.at(x, y, q => { const { g } = q; q.ellipse(0, r * 1.12, r * .9, r * .1, "rgba(0,0,0,.18)"); q.limbs(r, t, { arms: o.arms ?? .1, walk: o.walk }); g.beginPath(); g.moveTo(-r * .1, -r); g.bezierCurveTo(r * 1.3, -r * 1.05, r * 1.25, r * .75, r * .2, r); g.bezierCurveTo(-r * .9, r * 1.12, -r * 1.35, -r * .35, -r * .1, -r); g.closePath(); g.fillStyle = "#f2b84a"; g.fill(); g.lineWidth = r * .06; g.strokeStyle = C.ink; g.stroke(); q.ellipse(r * .45, -r * .4, r * .4, r * .34, "rgba(206,88,52,.35)"); q.path([[-r * .08, -r], [r * .02, -r * 1.25]], null, { line: "#6b4a32", width: r * .1 }); g.beginPath(); g.moveTo(0, -r * 1.2); g.quadraticCurveTo(r * .5, -r * 1.62, r * .92, -r * 1.2); g.quadraticCurveTo(r * .46, -r * 1.04, 0, -r * 1.2); g.fillStyle = "#6fa05a"; g.fill(); g.lineWidth = r * .05; g.stroke(); q.face(r * .82, t, { ...o }); }, { turn: o.turn ?? 0 }); }
 function germ(p, x, y, r, t, o = {}) { p.at(x, y, q => { const { g } = q; g.beginPath(); for (let i = 0; i <= 30; i++) { const a = i / 30 * 6.283, d = r * (1 + .16 * Math.sin(a * 7 + t * 5)); g.lineTo(Math.cos(a) * d, Math.sin(a) * d); } g.closePath(); g.fillStyle = "#7d9b57"; g.fill(); g.lineWidth = 3; g.strokeStyle = C.ink; g.stroke(); q.face(r * .85, t, { mood: "ranh", ...o }); }, { alpha: o.alpha ?? 1, turn: o.turn ?? 0 }); }
 function ward(p) { room(p, { wall: "#dcebe6", floor: "#b7c7bd", y: 590 }); p.rect(340, 505, 620, 40, C.white, { r: 12, line: C.ink, width: 6 }); p.rect(380, 545, 26, 90, C.grey, { line: C.ink, width: 5 }); p.rect(890, 545, 26, 90, C.grey, { line: C.ink, width: 5 }); }
 function patient(p, t, heart) { p.circle(410, 452, 48, C.skin, { line: C.ink, width: 5 }); p.at(410, 452, q => q.face(44, t, { mood: "ngu" }), { turn: -.2 }); p.rect(456, 420, 440, 84, "#a9c4cf", { r: 40, line: C.ink, width: 5 }); if (heart > 0) { glow(p, 540, 456, 90, C.gamma, heart * (.7 + .3 * Math.sin(t * 7))); p.at(540, 456, q => { const { g } = q; g.beginPath(); g.moveTo(0, 26); g.bezierCurveTo(-52, -8, -26, -44, 0, -18); g.bezierCurveTo(26, -44, 52, -8, 0, 26); g.fillStyle = "#c98f3d"; g.fill(); g.lineWidth = 4; g.strokeStyle = C.ink; g.stroke(); }, { scale: 1 + .08 * Math.sin(t * 7) }); } }
-function neutrons(p, n, t, box, gone = 0) { for (let i = 0; i < n; i++) { const x = box.x + ((i * 137.5 + t * (90 + (i % 5) * 30) * (i % 2 ? 1 : -1)) % box.w + box.w) % box.w, y = box.y + ((i * 83.1 + t * (70 + (i % 4) * 26) * (i % 3 ? 1 : -1)) % box.h + box.h) % box.h; if (i < n * (1 - gone)) p.hero("no", x, y, 17, t, { limbs: false, shadow: false, seed: i, still: true }); } }
 
 export const film = {
   code: "B24", title: "Chuyến đi của Nơ", poster: [3, "sang", 1],
@@ -79,7 +61,7 @@ export const film = {
       draw(p, s) {
         const L = s.since(0), d = s.since(0) - s.after(0), on = f => clamp((L - d * f) / .4); plant(p, s.t, { heat: 1, steam: on(.25), spin: on(.5), power: s.k("sang", .3) });
         [["hạt nhân", 180, .05], ["nhiệt", 465, .25], ["cơ", 702, .5], ["điện", 940, .8]].forEach(([w, x, f], i) => { tag(p, w, x, 662, on(f), { size: 34, w: 190 }); if (i) arrow(p, [0, 282, 566, 803][i], 662, [0, 362, 600, 838][i], 662, C.ink, 9, on(f)); });
-        if (s.since(1) > 0 && s.since(2) < 0) { p.path(LOOP1, null, { line: "rgba(184,54,29,.85)", width: 8, dash: [18, 14] }); tag(p, "vòng 1", 345, 250, s.k(1, .3, .6), { size: 26 }); tag(p, "vòng 2", 560, 150, s.k(1, .3, 1), { size: 26 }); } if (s.since(2) > 0) tag(p, "hơi nước ngưng tụ", 1060, 410, s.k(2, .35, 1.4), { size: 28 });
+        if (s.since(1) > 0 && s.since(2) < 0) { p.path(LOOP1, null, { line: "rgba(184,54,29,.85)", width: 8, dash: [18, 14] }); tag(p, "vòng 1", 345, 246, s.k(1, .3, .6), { size: 31 }); tag(p, "vòng 2", 560, 146, s.k(1, .3, 1), { size: 31 }); } if (s.since(2) > 0) tag(p, "hơi nước ngưng tụ", 1060, 410, s.k(2, .35, 1.4), { size: 28 });
       },
     },
     { // 4. Đông quá
@@ -146,7 +128,7 @@ export const film = {
         ["ke", "Cũng như bạn chụp X-quang xong, bạn đâu có phát ra tia X.", { say: "Cũng như bạn chụp ích-quang xong, bạn đâu có phát ra tia ích." }],
         ["xoai", "Hú hồn!"],
       ],
-      draw(p, s) { p.fill("#e6ebe4"); ground(p, 600, "#c5cfc4"); mango(p, 330, 430, 108, s.t, { talk: s.say("xoai"), mood: s.since(2) > 0 ? "vui" : "ranh", arms: s.since(2) > 0 ? 1 : .1, look: .6 }); p.shout("Không!", 330, 190, s.k("khong", .35) * (1 - s.on(1, .3)), { size: 120, back: C.white }); tag(p, "bị chiếu xạ", 880, 230, s.k(0, .4, 1.6), { size: 38, w: 420 }); tag(p, "nhiễm chất phóng xạ", 880, 400, s.k(0, .4, 3), { size: 38, w: 420 }); p.shout("≠", 880, 338, s.k(0, .3, 3), { size: 84, font: "Noto" }); tick(p, 1140, 230, 26, s.k(0, .3, 2)); cross(p, 1140, 400, 24, s.k(0, .3, 3.4)); if (s.since(1) > 0) p.human(880, 540, .5, s.t, { ...HS, arms: .5 }); },
+      draw(p, s) { p.fill("#e6ebe4"); ground(p, 600, "#c5cfc4"); mango(p, 330, 430, 108, s.t, { talk: s.say("xoai"), mood: s.since(2) > 0 ? "vui" : "ranh", arms: s.since(2) > 0 ? 1 : .1, look: .6 }); p.shout("Không!", 330, 190, s.k("khong", .35) * (1 - s.on(1, .3)), { size: 120, back: C.white }); tag(p, "bị chiếu xạ", 880, 150, s.k(0, .4, 1.6), { size: 38, w: 420 }); tag(p, "nhiễm chất phóng xạ", 880, 310, s.k(0, .4, 3), { size: 38, w: 420 }); p.shout("≠", 880, 254, s.k(0, .3, 3), { size: 84, font: "Noto" }); tick(p, 1140, 150, 26, s.k(0, .3, 2)); cross(p, 1140, 310, 24, s.k(0, .3, 3.4)); if (s.since(1) > 0) p.human(880, 505, .8 * s.k(1, .35), s.t, { ...HS, arms: .5, look: -.6 }); },
     },
     { // 10. Hai mặt
       music: "am-ap", tail: 4.2,
@@ -167,12 +149,9 @@ export const film = {
   ],
 };
 /** Lõi lò nhìn gần: neutron chạy giữa các thanh nhiên liệu, thanh điều khiển hạ từ trên xuống. */
-function core(p, s, { n, rods, alarm, gauge }) {
-  p.fill("#dfe8ea"); if (alarm && Math.floor(s.t * 4) % 2) p.rect(0, 0, W, H, "rgba(184,54,29,.2)"); ground(p, 612, "#b9c8c6"); p.rect(170, 190, 720, 400, NUOC, { r: 40, line: C.ink, width: 8 }); p.g.globalAlpha = gauge * .6; p.rect(180, 200, 700, 380, HOT, { r: 34 }); p.g.globalAlpha = 1;
-  for (let i = 0; i < 5; i++) p.rect(230 + i * 135, 300, 44, 262, "#d9713c", { r: 6, line: C.ink, width: 5 }); neutrons(p, n, s.t, { x: 205, y: 240, w: 650, h: 320 }); for (let i = 0; i < 4; i++) p.rect(306 + i * 135, 150, 26, 60 + rods * 350, "#3b4a51", { r: 4, line: C.ink, width: 5 }); p.rect(290, 128, 470, 30, "#7d8a8b", { r: 8, line: C.ink, width: 5 });
-  p.rect(935, 250, 58, 330, C.white, { r: 12, line: C.ink, width: 6 }); const h = 306 * gauge; p.rect(945, 570 - h, 38, h, gauge > .8 ? C.alphaDark : C.green, { r: 6 }); p.text("công suất", 964, 236, { size: 25, weight: 700 });
-}
 function detector(p, t, k, rays) { if (k <= 0) return; p.at(620, mix(120, 290, out(k)), q => { q.rect(-10, -300, 20, 300, C.grey, { line: C.ink, width: 5 }); q.rect(-130, -6, 260, 50, "#7d8a8b", { r: 10, line: C.ink, width: 6 }); }); if (rays) for (let i = 0; i < 5; i++) { const a = (t * 1.3 + i * .2) % 1, x = 520 + i * 26; p.wave(x, 440, mix(x, 540 + i * 40, a), mix(440, 336, a), C.gammaDark, { amp: 5, phase: -t * 12, width: 5, length: 18 }); } }
 function belt(p, t, moving) { p.fill("#e9ecdf"); ground(p, 640, "#c9cdb9"); p.rect(60, 566, 1160, 44, "#55636b", { r: 22, line: C.ink, width: 6 }); for (let i = 0; i < 13; i++) p.circle(90 + i * 92, 588, 14, C.grey, { line: C.ink, width: 4 }); for (let i = 0; i < 18; i++) { const x = 80 + ((i * 66 + (moving ? t * 260 : 0)) % 1120); p.path([[x, 562], [x + 18, 562]], null, { line: "#a9b9b8", width: 5 }); } }
 function chamber(p, t, on) { p.rect(520, 220, 320, 346, on ? "#f7e7b4" : "#3b4a51", { line: C.ink, width: 7 }); if (on) for (let i = 0; i < 5; i++) p.wave(560 + i * 60, 236, 560 + i * 60, 560, C.gammaDark, { amp: 7, phase: -t * 16, width: 6, length: 30 }); }
 function chamberFront(p) { p.rect(480, 190, 400, 74, "#7d8a8b", { r: 12, line: C.ink, width: 7 }); p.rect(480, 240, 46, 340, "#7d8a8b", { line: C.ink, width: 7 }); p.rect(834, 240, 46, 340, "#7d8a8b", { line: C.ink, width: 7 }); p.trefoil(680, 227, .52); }
+/** Đạo cụ của phim, dùng lại cho hình minh hoạ trên web (minh-hoa.mjs). */
+export { plant, mango, germ, ward, patient, core, detector, belt, chamber, chamberFront, HS, KS, BS };

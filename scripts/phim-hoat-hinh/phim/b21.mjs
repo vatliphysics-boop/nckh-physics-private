@@ -6,7 +6,7 @@ const LIMB = "#cfd8d6", GOLD = "#d9b04c", RUTH = { coat: "#4f5d52", hair: "#6b4a
 /** Đường bay của hạt α trong lực đẩy điện, giải bằng cách bước thời gian nhỏ. b là khoảng cách ngắm lệch tâm. */
 function orbit(b, { x0 = -800, v = 4.4, q = 900 } = {}) {
   const pts = [[x0, b]]; let x = x0, y = b, vx = v, vy = 0;
-  for (let i = 0; i < 1500; i++) { const r2 = x * x + y * y, r = Math.sqrt(r2), a = q / (r2 * r); vx += a * x * .5; vy += a * y * .5; x += vx * .5; y += vy * .5; if (i % 3 === 0) pts.push([x, y]); if (Math.abs(x) > 760 || Math.abs(y) > 520) break; }
+  for (let i = 0; i < 1500; i++) { const r2 = x * x + y * y, r = Math.sqrt(r2), a = q / (r2 * r); vx += a * x * .5; vy += a * y * .5; x += vx * .5; y += vy * .5; if (i % 3 === 0) pts.push([x, y]); if (x > 760 || x < x0 - 10 || Math.abs(y) > 520) break; }
   return pts;
 }
 const ORBITS = [-300, -170, -70, -22, 0, 34, 110, 300].map(b => orbit(b));
@@ -38,9 +38,9 @@ export const film = {
         p.shout("Manchester, 1909", 640, 110, s.k(0, .4, .3) * (1 - s.on(2, .3)), { size: 84, back: C.white });
         const k = s.k("banh", .45), away = s.on(3, .4);
         if (away < 1) p.at(910, 385, q => { q.circle(0, 0, 132, "#f3c9b4", { line: C.ink, width: 6 }); q.ellipse(-46, -60, 44, 20, "rgba(255,255,255,.4)"); for (let i = 0; i < 13; i++) { const a = i * 2.399963, d = Math.sqrt((i + .5) / 13) * 108; q.circle(Math.cos(a) * d, Math.sin(a) * d, 13, C.beta, { line: C.ink, width: 3 }); q.text("–", Math.cos(a) * d, Math.sin(a) * d + 8, { size: 24, weight: 700, color: C.white }); } }, { scale: pop(k) * (1 - away), turn: Math.sin(s.t * 2) * .03 });
-        if (s.since(1) > 0 && away < .2) { tag(p, "điện dương trải đều", 1095, 218, s.k(1, .4, .5), { size: 27, color: C.alpha }); tag(p, "electron", 1150, 480, s.k(1, .4, 2.6), { size: 27, color: C.beta }); }
+        if (s.since(1) > 0 && away < .2) { tag(p, "điện dương trải đều", 1068, 214, s.k(1, .4, .5), { size: 31, color: C.alpha }); tag(p, "electron", 1150, 480, s.k(1, .4, 2.6), { size: 31, color: C.beta }); }
         if (s.since(3) > 0) { p.at(910, 385, q => { q.path([[-10, -130], [12, -138], [18, 128], [-6, 134]], GOLD, { line: C.ink, close: true, width: 5 }); q.path([[0, -112], [6, 100]], null, { line: "#f4df9b", width: 5 }); }, { scale: s.k(3, .4, 1.8) ? pop(s.k(3, .4, 1.8)) : 0 }); tag(p, "lá vàng", 1040, 270, s.k(3, .4, 2.3), { size: 28 }); tag(p, "Ernest Rutherford", 270, 650, s.k(3, .4, .3) * (1 - s.on(4, .2)), { size: 28 }); }
-        if (s.since(4) > 0) { p.human(700, 430, .62, s.t, { coat: "#7d8a92", hair: "#3a2f29", glasses: true, look: .8 }); p.human(1120, 430, .62, s.t, { coat: "#8b7f6b", hair: "#8a5a35", look: -.8, arms: .4 }); tag(p, "Geiger", 700, 600, s.k(4, .35, .8), { size: 26 }); tag(p, "Marsden, 20 tuổi", 1110, 600, s.k(4, .35, 1.4), { size: 26 }); }
+        if (s.since(4) > 0) { p.human(700, 430, .62, s.t, { coat: "#7d8a92", hair: "#3a2f29", glasses: true, look: .8 }); p.human(1120, 430, .62, s.t, { coat: "#8b7f6b", hair: "#8a5a35", look: -.8, arms: .4 }); tag(p, "Geiger", 700, 600, s.k(4, .35, .8), { size: 31 }); tag(p, "Marsden, 20 tuổi", 1110, 600, s.k(4, .35, 1.4), { size: 31 }); }
       },
     },
     { // 2. Lên nòng
@@ -52,7 +52,7 @@ export const film = {
       ],
       draw(p, s) {
         ground(p, 590, "#b7a58f"); gun(p); const { g } = p; g.beginPath(); g.arc(860, 372, 250, .5, 5.78); g.strokeStyle = C.ink; g.lineWidth = 20; g.stroke(); g.strokeStyle = "#7f9c8a"; g.lineWidth = 11; g.stroke();
-        p.rect(854, 262, 12, 220, GOLD, { line: C.ink, width: 4 }); tag(p, "lá vàng", 860, 224, 1, { size: 26 }); tag(p, "màn quan sát", 1010, 640, 1, { size: 26 }); tag(p, "nguồn α trong hộp chì", 190, 500, 1, { size: 24 });
+        p.rect(854, 262, 12, 220, GOLD, { line: C.ink, width: 4 }); tag(p, "lá vàng", 860, 220, 1, { size: 31 }); tag(p, "màn quan sát", 1010, 644, 1, { size: 31 }); tag(p, "nguồn α trong hộp chì", 214, 506, 1, { size: 30 });
         const b = s.since("ban"), fly = b > 0 ? out(b / .7) : 0;
         if (b < .8) { p.hero("an", mix(385, 900, fly), 330, 62, s.t, { talk: s.say("an"), scale: s.k("an", .4) ? pop(s.k("an", .4)) : 0, arms: s.since(1) > 0 ? .9 : .2, limbs: b < 0, shadow: b < 0, mood: b > 0 ? "sung" : "ranh", look: 1, sx: b > 0 ? 1.25 : 1 }); if (b > 0) for (let i = 1; i < 6; i++) p.circle(mix(385, 900, fly) - i * 46, 330, 34 - i * 5, `rgba(255,111,80,${.3 - i * .045})`); }
       },
@@ -173,7 +173,7 @@ export const film = {
       ],
       draw(p, s) {
         ground(p, 600, "#c5cfc4"); carbon(p, 330, 340, s.t, 12); carbon(p, 950, 340, s.t, 14); if (s.since(2) > 1.6) for (let i = 0; i < 8; i++) { const a = i * .785 + s.t * .6, k = (s.t * 1.2 + i * .3) % 1; p.path([[950 + Math.cos(a) * (170 + 30 * k), 340 + Math.sin(a) * (160 + 26 * k)], [950 + Math.cos(a) * (196 + 40 * k), 340 + Math.sin(a) * (184 + 36 * k)]], null, { line: C.alphaDark, width: 6 }); }
-        tag(p, "carbon-12: 6 proton, 6 neutron", 330, 545, 1, { size: 27 }); tag(p, "carbon-14: 6 proton, 8 neutron", 950, 545, s.k(0, .4, 2.6), { size: 27 }); p.shout("Đồng vị", 640, 130, s.k("dv", .4), { size: 118, back: C.white });
+        tag(p, "carbon-12: 6 proton, 6 neutron", 330, 547, 1, { size: 31 }); tag(p, "carbon-14: 6 proton, 8 neutron", 950, 547, s.k(0, .4, 2.6), { size: 31 }); p.shout("Đồng vị", 640, 130, s.k("dv", .4), { size: 118, back: C.white });
         tag(p, "bền", 330, 655, s.k(2, .35, .8), { size: 32 }); tag(p, "phóng xạ", 950, 655, s.k(2, .35, 1.9), { size: 32 });
       },
     },
@@ -205,3 +205,5 @@ export const film = {
   ],
 };
 void cross; void smooth; void nuclide;
+/** Đạo cụ của phim, dùng lại cho hình minh hoạ trên web (minh-hoa.mjs). */
+export { drawOrbit, carbon, gun, orbit, ORBITS };

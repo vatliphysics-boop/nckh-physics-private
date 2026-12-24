@@ -36,6 +36,9 @@ const readWork = (code: LessonCode) => load(workKey(code), raw => {
 });
 const readIdentity = () => load(IDENTITY_KEY, raw => ({ ...EMPTY_IDENTITY, ...strings(raw) }) as Identity);
 
+/** Bài đã lưu của một bài học, đọc ngay lúc cần (không theo dõi thay đổi). */
+export const savedWork = (code: LessonCode) => readWork(code);
+
 function subscribe(notify: () => void) {
   const onStorage = (event: StorageEvent) => {
     if (event.key && !event.key.startsWith("vlhn12.")) return;

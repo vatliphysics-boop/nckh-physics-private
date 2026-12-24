@@ -228,7 +228,7 @@ export const B23: Lesson = {
       teacher: "Yêu cầu học sinh gọi đúng tên nguyên tắc: thời gian, khoảng cách, che chắn. Không bàn cách thao tác với nguồn phóng xạ thật.",
       items: [
         {
-          id: "benhvien", sign: "trefoil", slip: "Chưa nhận ra ý nghĩa biển cảnh báo phóng xạ",
+          id: "benhvien", slip: "Chưa nhận ra ý nghĩa biển cảnh báo phóng xạ",
           scene: "Em vào bệnh viện thăm người nhà. Cuối hành lang có cửa dán biển này, đèn đỏ phía trên đang sáng.",
           prompt: "Em nên làm gì?",
           options: ["Đi nhanh qua cửa cho kịp giờ thăm", "Đứng lại ngoài khu vực, hỏi nhân viên đường khác", "Mở cửa nhìn xem bên trong có gì"],
@@ -240,7 +240,7 @@ export const B23: Lesson = {
           ],
         },
         {
-          id: "vatla", sign: "trefoil", slip: "Tự ý chạm vào vật nghi có phóng xạ",
+          id: "vatla", slip: "Tự ý chạm vào vật nghi có phóng xạ",
           scene: "Trong bãi phế liệu gần nhà, bạn em thấy một khối kim loại nặng có dán biển này và định mang về.",
           prompt: "Việc nào đúng nhất?",
           options: ["Gói vào giấy báo rồi mang về hỏi thầy cô", "Không chạm vào, rời xa, báo người lớn và cơ quan chức năng", "Đập vỡ để xem bên trong"],
@@ -252,7 +252,7 @@ export const B23: Lesson = {
           ],
         },
         {
-          id: "nguoinha", sign: "none", slip: "Nhầm bị chiếu xạ với nhiễm chất phóng xạ",
+          id: "nguoinha", slip: "Nhầm bị chiếu xạ với nhiễm chất phóng xạ",
           scene: "Bà em vừa điều trị bằng iốt phóng xạ. Bác sĩ dặn mấy ngày đầu cả nhà ngồi cách bà vài mét và không ngồi lâu.",
           prompt: "Lời dặn này nhằm mục đích gì?",
           options: ["Vì người bà nay đã độc hại mãi mãi", "Giảm liều chiếu xạ cho người nhà trong lúc thuốc còn hoạt độ cao", "Vì bệnh tuyến giáp dễ lây"],
