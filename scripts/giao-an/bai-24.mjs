@@ -1,0 +1,120 @@
+/** Giáo án bài 24. Công nghiệp hạt nhân, 2 tiết. */
+import { chuoi, cuoi, cuThe, daiPhim, danhGia, dau, dongDuDoan, DONG_CAU_HOI, h1, hoatDong, hocLieu, kichBan, mucTieu, pha, phieuDanDo, phieuHocTap, phutPhim, rubric, rubricTuHoc, tiet, TRO_LI, tuDanhGia } from "./khuon.mjs";
+
+export const meta = { file: "giao-an-bai-24-cong-nghiep-hat-nhan.docx", footer: "Kế hoạch bài dạy. Bài 24: Công nghiệp hạt nhân", titleText: "Kế hoạch bài dạy bài 24: Công nghiệp hạt nhân" };
+/** Phiếu học tập của bài. Giáo án và bản in trong phụ lục cùng lấy từ đây. */
+export const PHT = {
+  1: { ten: "Nhà máy điện hạt nhân", cau: [
+    "**A. Ba dòng nước**",
+    "**Câu 1 (N3).** Trên sơ đồ nhà máy điện hạt nhân kiểu lò nước áp lực, khoanh và ghi tên vòng sơ cấp, vòng thứ cấp, nước làm mát. Xếp tám thẻ mô tả vào ba dòng nước.",
+    "**Câu 2 (N4).** Vì sao nước chảy qua lõi lò không đi thẳng tới tua-bin? Nếu ống trong bộ sinh hơi bị thủng thì điều gì đáng lo?",
+    "**B. Nhiên liệu của nhà máy**",
+    "**Câu 3 (V1).** Nhà máy có công suất điện 1 400 MW, hiệu suất 36%. Tính công suất nhiệt của lò.",
+    "**Câu 4 (V1).** Phân hạch hết 1 kg ²³⁵U toả 8,21·10¹³ J. Mỗi năm (365 ngày) nhà máy phân hạch hết bao nhiêu kg ²³⁵U?",
+    "**Câu 5 (V3).** Nếu đốt than (30 MJ/kg) với cùng hiệu suất thì mỗi năm cần bao nhiêu tấn? Nêu nhận xét.",
+  ] },
+  2: { ten: "Ứng dụng, lợi ích và rủi ro", cau: [
+    "**A. Ứng dụng của đồng vị phóng xạ**",
+    "**Câu 1 (N2, N5).** Vẽ sơ đồ tư duy về ứng dụng của đồng vị phóng xạ trong y học, nông nghiệp – thực phẩm, công nghiệp. Mỗi ứng dụng ghi cơ chế (tia nào, tác dụng gì), nghề liên quan và yêu cầu an toàn.",
+    "**B. Hội đồng xét dự án nhà máy điện hạt nhân**",
+    "**Câu 2 (T5, V3).** Nhóm đóng vai Nhà khoa học, Người dân địa phương, Chuyên gia kinh tế hoặc Nhà môi trường. Ghi: quan điểm; căn cứ về năng lượng liên kết; căn cứ về an toàn hạt nhân; câu trả lời phản biện; nguồn thông tin.",
+    "**C. Tình huống thực tiễn**",
+    "**Câu 3 (V2, V5).** a) Hộp trái cây ghi “đã chiếu xạ”, mẹ em cất lại lên kệ vì sợ nhiễm phóng xạ. Em giải thích với mẹ thế nào? b) Bệnh viện hẹn tiêm thuốc chứa fluorine-18 lúc 8 giờ, chụp lúc 9 giờ và dặn không đến muộn. Vì sao?",
+  ] },
+};
+export const TU_DANH_GIA = ["Em nêu được các khâu chuyển hoá năng lượng trong nhà máy điện hạt nhân.", "Em nêu được vai trò của thanh điều khiển.", "Em phân biệt được bị chiếu xạ với nhiễm phóng xạ.", "Em nêu được một lợi ích và một rủi ro của điện hạt nhân."];
+const TU_HOC = phutPhim("B24") + 14;
+export const build = () => [
+  ...dau({ bai: 24, ten: "Công nghiệp hạt nhân", trang: "114–118", thoigian: "2 tiết trên lớp, 25–30 phút trước giờ học, 15–20 phút sau giờ học" }),
+  ...mucTieu({
+    yc: ["YC8", "YC15"],
+    bang: [["Trước khi đến lớp"],
+      ["1.1. Xác định vấn đề", "T1. Nhận ra vấn đề: lợi ích và rủi ro của công nghiệp hạt nhân cần được cân nhắc bằng căn cứ khoa học.", [], "Phiếu dặn dò"],
+      ["1.2. Đề xuất dự đoán", "T2. Nêu được dự đoán có lí do về hoạt động của nhà máy điện hạt nhân và thực phẩm chiếu xạ.", [], "Phiếu dự đoán"],
+      ["1.3. Thu thập và xử lí thông tin", ["N1. Nêu được chuỗi chuyển hoá năng lượng trong nhà máy điện hạt nhân.", "N4. Giải thích được vai trò của thanh điều khiển."], [], "Video có câu hỏi nhúng, mô phỏng thanh điều khiển, quiz 6 câu"],
+      ["1.4. Đề xuất giải pháp", "T3. Nêu được thông tin cần tìm để đánh giá một ứng dụng.", ["TH10"], "Câu hỏi gửi trước giờ học"],
+      ["Trong giờ học"],
+      ["2.1. Tổng kết kiến thức tự học", "N1. Trình bày lại được các bộ phận chính của nhà máy điện hạt nhân.", [], "Phiếu tự đánh giá"],
+      ["2.2. Thực hiện giải pháp", ["N3. Phân biệt được vòng sơ cấp, vòng thứ cấp và nước làm mát.", "N4. Giải thích được vì sao các dòng nước phải tách rời."], [], "PHT số 1, phần A"],
+      ["2.3. Báo cáo, kết luận", ["V1. Tính được công suất nhiệt và lượng uranium-235 dùng trong một năm.", "V3. So sánh được với điện than."], [], "PHT số 1, phần B"],
+      ["2.4. Thực hiện giải pháp", ["N2. Hệ thống hoá được ứng dụng của đồng vị phóng xạ bằng sơ đồ tư duy.", "N5. Nêu được ngành nghề liên quan."], ["TH4"], "PHT số 2, phần A"],
+      ["2.5. Vận dụng", ["T5. Bảo vệ được quan điểm của nhóm bằng căn cứ.", "V3. Đánh giá được lợi ích, rủi ro của điện hạt nhân."], ["TH4"], "PHT số 2, phần B"],
+      ["2.6. Vận dụng", "V2, V5. Giải thích được hai tình huống về thực phẩm chiếu xạ và dược chất phóng xạ.", [], "PHT số 2, phần C"],
+      ["Sau giờ học"],
+      ["3.1. Vận dụng kiến thức vào thực tiễn", "V3, V5. Tự kiểm tra và củng cố kiến thức của bài.", ["TH8"], "Quiz phân nhánh, infographic"],
+      ["3.2. Phản ánh", "T6, V3. Nêu được quan điểm có căn cứ và nguồn; nêu được điều còn chưa chắc chắn.", ["TH8"], "Phiếu phản tư"]],
+    phamChat: ["Trách nhiệm: cân nhắc lợi ích và rủi ro đối với cộng đồng, phát biểu có căn cứ.", "Trung thực: số liệu chưa có nguồn thì ghi “cần kiểm chứng”."],
+  }),
+  ...hocLieu({ pisa: true,
+    gv: ["Bài học số “Bài 24” trên web của đề tài; GV tạo link lớp ở mục Giáo viên và gửi HS qua Zalo.", `Trước giờ học: video “Chuyến đi của Nơ” (${daiPhim("B24")}, 4 câu hỏi nhúng); mô phỏng dòng năng lượng và thanh điều khiển; quiz 6 câu.`,
+      "Trong giờ học: sơ đồ nhà máy điện hạt nhân; bộ 8 thẻ ba dòng nước; bốn thẻ vai; giấy A3, bút màu; máy chiếu; PHT số 1, 2.", "Sau giờ học: quiz phân nhánh, infographic, phiếu phản tư.", TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: sơ đồ nhà máy in sẵn trong PHT số 1; sơ đồ tư duy vẽ trên giấy A3."],
+    hs: ["Hoàn thành Phiếu dặn dò trước khi đến lớp; đọc thẻ vai trước tiết 2.", "SGK, máy tính cầm tay; điện thoại hoặc máy tính, hai HS dùng chung một máy."],
+  }),
+  h1("III. TIẾN TRÌNH TỔ CHỨC DẠY HỌC"),
+  ...kichBan([
+    ["Trước giờ học, 25–30 phút", "Nhận biết chuỗi chuyển hoá năng lượng; chuẩn bị kiến thức về ứng dụng của phóng xạ.", "Video có 4 câu hỏi nhúng; mô phỏng thanh điều khiển với câu hỏi dự đoán; quiz 6 câu.", "Theo dõi hoàn thành, tổng hợp lỗi và câu hỏi phổ biến.", "Phiếu dự đoán, checkpoint, kết quả quiz."],
+    ["Trên lớp, tiết 1", "Giải thích hoạt động của nhà máy điện hạt nhân; tính lượng nhiên liệu.", "Card sorting ba dòng nước; bài tập định lượng hai bước.", "Gợi hỏi, liên hệ cấu tạo với yêu cầu an toàn.", "Bảng phân loại, lời giải."],
+    ["Trên lớp, tiết 2", "Đánh giá vai trò của công nghiệp hạt nhân trong đời sống.", "Sơ đồ tư duy; đóng vai Hội đồng xét dự án; tình huống thực tiễn.", "Điều hành tranh luận, yêu cầu nêu căn cứ và nguồn.", "Sơ đồ tư duy, phiếu lập luận, câu trả lời tình huống."],
+    ["Sau giờ học, 15–20 phút", "Củng cố, tự đánh giá, mở rộng ứng dụng.", "Quiz phân nhánh; infographic; phản tư có nguồn.", "Cung cấp phản hồi và học liệu bù theo lỗi.", "Điểm quiz, phản tư cá nhân, dữ liệu hoàn thành."],
+  ]),
+  ...chuoi([["Trước khi đến lớp"], ["1.1, 1.2", "Tình huống đặt vấn đề và dự đoán (4 phút)", "Trực tuyến", "Phiếu dự đoán"], ["1.3", `Thu thập và xử lí thông tin về nhà máy điện hạt nhân, ứng dụng của phóng xạ (${TU_HOC} phút)`, "Trực tuyến", "Câu trả lời ở điểm dừng, kết quả quiz"], ["1.4", "Xác định thông tin cần tìm, gửi câu hỏi (3 phút)", "Trực tuyến", "Câu hỏi của HS"],
+    ["Trong giờ học, tiết 1"], ["2.1", "Tổng kết kiến thức tự học (4 phút)", "Đàm thoại, tự đánh giá", "Phiếu tự đánh giá"], ["2.2", "Phân tích ba dòng nước trong nhà máy điện hạt nhân (14 phút)", "Card sorting, trực quan", "PHT số 1, phần A; Rubric 2"], ["2.3", "Tính lượng uranium dùng trong một năm (27 phút)", "Giải quyết vấn đề, dạy học phân hoá", "PHT số 1, phần B; Rubric 2"],
+    ["Trong giờ học, tiết 2"], ["2.4", "Hệ thống hoá ứng dụng của đồng vị phóng xạ (13 phút)", "Sơ đồ tư duy, phòng tranh", "PHT số 2, phần A; Rubric 3"], ["2.5", "Hội đồng xét dự án nhà máy điện hạt nhân (22 phút)", "Đóng vai, tranh luận", "PHT số 2, phần B; Rubric 3"], ["2.6", "Xử lí hai tình huống thực tiễn (10 phút)", "Dạy học tình huống", "PHT số 2, phần C; Rubric 3"],
+    ["Sau giờ học"], ["3.1", "Quiz phân nhánh, infographic (11 phút)", "Trực tuyến", "Điểm quiz, phần cần ôn"], ["3.2", "Phản tư (7 phút)", "Trực tuyến", "Phiếu phản tư; Rubric 4"]]),
+
+  cuThe(), pha(1, "Trước khi đến lớp"),
+  ...hoatDong({ so: "1.1 và 1.2", ten: "Xác định vấn đề và đề xuất dự đoán", phut: 4, muctieu: ["T1. Nhận ra vấn đề cần cân nhắc bằng căn cứ khoa học.", "T2. Nêu được dự đoán có lí do."],
+    giao: "GV gửi link bài học và Phiếu dặn dò qua nhóm lớp trước 2–3 ngày.",
+    phieu: phieuDanDo(24, "Công nghiệp hạt nhân", ["**I.** Mở link bài học, nhập lớp và mã số của em (không ghi họ tên). Ghi vào vở một câu em muốn trả lời được sau khi tự học.", "**II.** Trả lời Phiếu dự đoán (4 phút):", "- (T2) Trong nhà máy điện hạt nhân, thứ gì trực tiếp đẩy tua-bin quay?", "- (T2) Cột trắng bốc lên từ tháp làm mát của nhà máy điện hạt nhân là gì?", "- (T2) Hộp trái cây được chiếu tia γ để giữ tươi lâu. Trái cây có trở thành chất phóng xạ không? Nêu lí do.",
+      `**III.** Xem video “Chuyến đi của Nơ” (${phutPhim("B24")} phút), trả lời bốn câu hỏi ở các điểm dừng.`, "**IV.** Mô phỏng thanh điều khiển (8 phút): dự đoán số phân hạch tăng hay giảm rồi mới chạy, thử ba mức cắm.", "**V.** Làm quiz 6 câu (6 phút). Câu nào sai thì đọc giải thích và làm lại.", "**VI.** Gửi một câu hỏi (3 phút): em chưa rõ điều gì, đã thử hiểu bằng cách nào?", "**VII.** Trước tiết 2: đọc thẻ vai của nhóm, tìm một thông tin có nguồn để bảo vệ quan điểm của vai.", "**VIII.** Thời hạn: trước ……… giờ, ngày ……………. Không có máy: đọc SGK trang 114–118 và làm phiếu tự học bản giấy."]),
+    lam: "HS trả lời Phiếu dự đoán, nêu lí do. Câu trả lời đầu tiên được lưu lại để đối chiếu ở hoạt động 3.2.", baocao: "Dự đoán của HS được ghi trên hệ thống. Hai hiểu lầm thường gặp: cột trắng là khói phóng xạ; trái cây chiếu xạ trở thành chất phóng xạ.", ketluan: "GV chưa công bố đáp án. Vấn đề của bài: lợi ích và rủi ro của công nghiệp hạt nhân nên được cân nhắc bằng những căn cứ nào?" }),
+  ...hoatDong({ so: "1.3", ten: "Thu thập và xử lí thông tin", phut: TU_HOC, muctieu: ["N1. Nêu được chuỗi chuyển hoá năng lượng.", "N4. Giải thích được vai trò của thanh điều khiển."],
+    giao: "HS thực hiện mục III, IV, V của Phiếu dặn dò (nhiệm vụ cá nhân).", lam: "HS xem video, trả lời ở từng điểm dừng; thử ba mức cắm của thanh điều khiển; làm quiz. GV lưu ý mô phỏng là mô hình khái niệm, không phải hướng dẫn vận hành lò.", sanpham: "Câu trả lời ở bốn điểm dừng; bảng ba mức cắm: nông thì số phân hạch tăng, vừa thì ổn định, sâu thì giảm; kết quả quiz.", baocao: "GV theo dõi trên bảng tổng hợp lớp, ghi lại câu sai nhiều và câu hỏi phổ biến.",
+    ketluan: "Chuỗi chuyển hoá: năng lượng hạt nhân → nhiệt → cơ → điện. Thanh điều khiển hấp thụ bớt neutron để giữ phản ứng dây chuyền ổn định." }),
+  ...hoatDong({ so: "1.4", ten: "Đề xuất giải pháp", phut: 3, muctieu: ["T3. Nêu được thông tin cần tìm để đánh giá một ứng dụng.", "TH10. Đặt được câu hỏi cụ thể."], giao: "HS thực hiện mục VI của Phiếu dặn dò.", lam: "HS viết câu hỏi còn thắc mắc, kèm cách đã thử.", baocao: "Câu hỏi được ghi trên hệ thống; GV chọn 1–2 câu cho hoạt động 2.1.", ketluan: "Hướng giải quyết: xem xét cơ chế, lợi ích, giới hạn và điều kiện an toàn của từng ứng dụng." }),
+
+  pha(2, "Trong giờ học"), tiet("Tiết 1. Nhà máy điện hạt nhân"),
+  ...hoatDong({ so: "2.1", ten: "Tổng kết kiến thức tự học", phut: 4, bang: true, muctieu: "N1. Trình bày lại được các bộ phận chính của nhà máy điện hạt nhân.", phieu: tuDanhGia(TU_DANH_GIA),
+    giao: "GV nêu số HS dự đoán cột trắng là khói phóng xạ, hỏi: “Muốn biết cột trắng là gì thì phải theo dõi dòng nước nào?”. HS điền Phiếu tự đánh giá kết quả tự học.", lam: "HS tự đánh giá (1 phút), chỉ các bộ phận trên sơ đồ.", baocao: "HS nêu lại chuỗi chuyển hoá năng lượng; GV giải đáp 1–2 câu hỏi HS đã gửi trước.", ketluan: "Nhiệm vụ của tiết: phân tích đường đi của các dòng nước và tính lượng nhiên liệu của nhà máy." }),
+  ...hoatDong({ so: "2.2", ten: "Thực hiện giải pháp: phân tích ba dòng nước trong nhà máy điện hạt nhân", phut: 14, bang: true, muctieu: ["N3. Phân biệt được ba dòng nước.", "N4. Giải thích được vì sao các dòng nước phải tách rời."],
+    phieu: phieuHocTap(1, PHT[1].ten, PHT[1].cau),
+    giao: "Phát PHT số 1 có sơ đồ và bộ 8 thẻ; HS làm phần A.", lam: "Nhóm khoanh sơ đồ, xếp thẻ (7 phút). GV gợi hỏi: “Nước này có tiếp xúc với nhiên liệu không?”.",
+    baocao: ["Một nhóm trình bày trên sơ đồ.", "Vòng sơ cấp: chảy sát thanh nhiên liệu, giữ ở áp suất cao để không sôi, truyền nhiệt rồi quay lại lò. Vòng thứ cấp: sôi thành hơi trong bộ sinh hơi, đẩy tua-bin, ngưng tụ rồi bơm về. Nước làm mát: lấy từ sông, hồ hoặc biển, tạo cột hơi trắng ở tháp làm mát.", "Câu 2: nước vòng sơ cấp có thể mang chất phóng xạ; ống bị thủng thì nước này lọt sang vòng thứ cấp."], ketluan: "Ba dòng nước tách rời là một lớp bảo vệ. Cột trắng ở tháp làm mát là hơi nước ngưng tụ, không phải khói phóng xạ." }),
+  ...hoatDong({ so: "2.3", ten: "Báo cáo, kết luận: lượng uranium dùng trong một năm", phut: 27, bang: true, muctieu: ["V1. Tính được công suất nhiệt và khối lượng uranium-235.", "V3. So sánh được với điện than."],
+    giao: "GV hỏi: “Hiệu suất 36% nghĩa là gì? Công suất nhiệt của lò lớn hơn hay nhỏ hơn 1 400 MW?”. HS làm phần B của PHT số 1. Nhóm cần hỗ trợ làm câu 3, 4; nhóm khá làm thêm câu 5.", lam: "HS giải (14 phút), nhập đáp số để kiểm tra. Lỗi thường gặp: nhân với hiệu suất, quên đổi năm ra giây.",
+    baocao: ["GV chiếu một lời giải đúng cạnh một lời giải có lỗi; HS chỉ ra dòng sai.", "Câu 3: 1 400 : 0,36 ≈ 3 889 MW. Câu 4: E ≈ 1,226·10¹⁷ J; m ≈ 1 494 kg.", "Câu 5: m = 1,226·10¹⁷ : 3·10⁷ ≈ 4,1·10⁹ kg, khoảng 4,1 triệu tấn than."], ketluan: "Điện hạt nhân cần rất ít nhiên liệu và ít phát thải khí nhà kính khi vận hành, nhưng phải bảo đảm an toàn và quản lí chất thải phóng xạ. GV chia nhóm vai, phát thẻ vai cho tiết 2." }),
+
+  tiet("Tiết 2. Ứng dụng, lợi ích và rủi ro của công nghiệp hạt nhân"),
+  ...hoatDong({ so: "2.4", ten: "Thực hiện giải pháp: hệ thống hoá ứng dụng của đồng vị phóng xạ", phut: 13, bang: true, muctieu: ["N2. Lập được sơ đồ tư duy.", "N5. Nêu được ngành nghề liên quan. TH4. Chọn nguồn thông tin phù hợp."],
+    phieu: phieuHocTap(2, PHT[2].ten, PHT[2].cau),
+    giao: "Chia nhóm, mỗi HS phụ trách một nhánh của sơ đồ. Quy định: ứng dụng chỉ ghi tên mà không nêu cơ chế thì chưa được tính.", lam: "HS đọc SGK trang 116–118, ghi ý, ghép nhánh (7 phút). GV gợi hỏi: “Tia đi qua hay chất phóng xạ ở lại? Vì sao chọn loại tia đó?”.",
+    baocao: ["Phòng tranh: các nhóm dán sơ đồ, đi xem và ghi câu hỏi cho nhóm bên (3 phút).", "Y học: xạ trị bằng tia γ, chẩn đoán bằng dược chất phóng xạ. Nông nghiệp, thực phẩm: chiếu xạ bảo quản, gây đột biến tạo giống, đánh dấu phóng xạ. Công nghiệp: đo độ dày, dò khuyết tật mối hàn, tìm chỗ rò của ống ngầm."], ketluan: "Mỗi ứng dụng dựa trên một tính chất của tia phóng xạ và đi kèm yêu cầu an toàn. Nghề liên quan: kĩ sư lò phản ứng, kĩ thuật viên y học hạt nhân, kĩ sư chiếu xạ." }),
+  ...hoatDong({ so: "2.5", ten: "Vận dụng: Hội đồng xét dự án nhà máy điện hạt nhân", phut: 22, bang: true, muctieu: ["T5. Bảo vệ được quan điểm bằng căn cứ, trả lời được phản biện.", "V3. Đánh giá được lợi ích và rủi ro của điện hạt nhân."],
+    giao: "GV làm chủ toạ, nêu tình huống: địa phương đang cân nhắc xây một nhà máy điện hạt nhân. Quy tắc: nói có căn cứ, tôn trọng ý kiến khác, số liệu chưa có nguồn thì ghi “cần kiểm chứng”.", lam: "Bốn nhóm vai viết quan điểm và hai căn cứ (6 phút). Lớp trên 32 HS: mỗi vai hai nhóm, một nhóm trình bày, một nhóm đặt câu hỏi.",
+    baocao: ["Mỗi nhóm trình bày 1 phút 30 giây, nhận một câu hỏi và trả lời trong 1 phút (12 phút).", "Mong đợi: nêu được phân hạch toả năng lượng vì sản phẩm có năng lượng liên kết riêng lớn hơn; nêu được yêu cầu kiểm soát phản ứng dây chuyền, che chắn, quản lí chất thải."], ketluan: "GV không kết luận bên nào thắng. Lớp chỉ ra lập luận có căn cứ tốt, điều cần kiểm chứng và thông tin cần thêm trước khi quyết định." }),
+  ...hoatDong({ so: "2.6", ten: "Vận dụng: hai tình huống thực tiễn", phut: 10, bang: true, muctieu: "V2, V5. Giải thích được tình huống, phân biệt bị chiếu xạ với nhiễm phóng xạ.",
+    giao: "GV nhắc lại dự đoán về trái cây chiếu xạ. Nửa lớp làm ý a, nửa lớp làm ý b của câu 3.", lam: "HS viết câu trả lời như đang nói với người thân (4 phút).", baocao: ["Hai HS đóng vai trả lời, lớp nhận xét.", "Ý a: nguồn nằm trong thiết bị kín, tia γ chỉ đi qua và diệt vi khuẩn; trái cây không chứa thêm chất phóng xạ.", "Ý b: fluorine-18 có chu kì bán rã khoảng 110 phút, để lâu thì độ phóng xạ không còn đủ để chụp rõ."], ketluan: "Bị chiếu xạ khác với nhiễm phóng xạ. GV giao nhiệm vụ sau giờ học và Phiếu dặn dò bài 25." }),
+
+  pha(3, "Sau giờ học"),
+  ...hoatDong({ so: "3.1", ten: "Vận dụng kiến thức vào thực tiễn", phut: 11, muctieu: ["V3, V5. Củng cố kiến thức của bài.", "TH8. Kiểm chứng thông tin trước khi sử dụng."], giao: "HS làm quiz phân nhánh (7 phút) và đọc infographic từ phân hạch tới bóng đèn (4 phút) trên web.", lam: "Trả lời sai câu thứ nhất thì hệ thống dẫn tới đúng học liệu bù, sau đó HS làm câu thứ hai.", baocao: "GV xem bảng tổng hợp theo ba nội dung: chuỗi năng lượng, điều khiển phản ứng dây chuyền, chiếu xạ và nhiễm xạ.",
+    ketluan: "GV phản hồi, giao học liệu bù theo nhóm lỗi. Bài tập tình huống “Một bài đăng về điện hạt nhân” (tiếp cận PISA, 5 câu) dùng làm bài về nhà hoặc kiểm tra 15 phút, nội dung ở phụ lục." }),
+  ...hoatDong({ so: "3.2", ten: "Phản ánh", phut: 7, muctieu: "T6, V3. Nêu được quan điểm có căn cứ và nguồn, nêu được điều còn chưa chắc chắn.", giao: ["HS đọc lại dự đoán ở hoạt động 1.2 và viết phản tư:", "1. (T6) Điều gì trong bài làm thay đổi hoặc củng cố ý kiến của em về phóng xạ trong đời sống?", "2. (V3, TH8) Theo em có nên xây nhà máy điện hạt nhân không? Nêu hai căn cứ, nguồn của căn cứ và một điều em chưa chắc chắn."], lam: "HS viết và nộp trên web, tự đánh giá mức độ của bản thân.", baocao: "GV đọc phản tư, chấm căn cứ và nguồn, không chấm quan điểm ủng hộ hay phản đối.", ketluan: "Vấn đề tiếp theo: vận dụng định luật phóng xạ với số liệu đo thật như thế nào?" }),
+
+  ...danhGia(["Trước giờ học: câu hỏi ở điểm dừng và quiz, mỗi câu đúng 1 điểm; Phiếu dự đoán và câu hỏi của HS chấm theo Rubric 1.", "Trong giờ học: chấm PHT theo Rubric 2, 3; GV quan sát 6–8 HS mỗi tiết, luân phiên; HS tự đánh giá theo phiếu ở hoạt động 2.1. Phần đóng vai do GV và nhóm bạn cùng đánh giá.", "Sau giờ học: điểm quiz phân nhánh; phản tư chấm theo Rubric 4; năng lực tự học theo Rubric 5.", "Mức 1 đến 4 ứng với 1 đến 4 điểm; điểm phiếu = tổng điểm : (4 × số nội dung) × 10."]),
+  ...rubric(1, "Nhiệm vụ trước giờ học (hoạt động 1.2 và 1.4)", [dongDuDoan("kiến thức về nhiệt, hơi nước hoặc tính chất của tia γ"), DONG_CAU_HOI]),
+  ...rubric(2, "Phiếu học tập số 1 (hoạt động 2.2 và 2.3)", [
+    ["Câu 1", "N3", "Xếp đúng dưới 4 thẻ, chưa chỉ được dòng nước trên sơ đồ.", "Xếp đúng 4–6 thẻ, còn nhầm hai vòng nước.", "Xếp đúng từ 7 thẻ, chỉ đúng ba dòng nước trên sơ đồ.", "Xếp đúng cả 8 thẻ, trình bày được đường đi của từng dòng nước."],
+    ["Câu 2", "N4", "Chưa giải thích được.", "Nêu được “để an toàn” nhưng chưa rõ lí do.", "Giải thích đúng: nước vòng sơ cấp có thể mang chất phóng xạ.", "Như mức 3; nêu được hệ quả khi ống bị thủng và cách phát hiện."],
+    ["Câu 3, 4", "V1", "Chưa hiểu hiệu suất, hoặc lập sai phép tính.", "Lập được phép tính khi có gợi ý, còn sai đơn vị hoặc luỹ thừa.", "Tự tính đúng, đủ đơn vị.", "Như mức 3; giải thích được phần năng lượng còn lại trở thành nhiệt thải."],
+    ["Câu 5", "V3", "Chưa tính được lượng than.", "Tính được nhưng chưa nhận xét.", "Tính đúng và nêu được một nhận xét có căn cứ.", "Như mức 3; nêu được cả ưu điểm về nhiên liệu và vấn đề chất thải."]]),
+  ...rubric(3, "Phiếu học tập số 2 (hoạt động 2.4, 2.5 và 2.6)", [
+    ["Câu 1. Sơ đồ tư duy", "N2 N5", "Chỉ liệt kê tên ứng dụng.", "Có ứng dụng ở hai lĩnh vực, cơ chế còn thiếu.", "Đủ ba lĩnh vực; mỗi ứng dụng có cơ chế và yêu cầu an toàn.", "Như mức 3; bố cục logic, có nghề liên quan và liên hệ giữa các nhánh."],
+    ["Câu 2. Căn cứ khoa học", "V3", "Không có căn cứ, hoặc căn cứ sai.", "Có một căn cứ đúng, còn chung chung.", "Có đủ hai căn cứ đúng về năng lượng và an toàn, gắn với vai.", "Như mức 3; có số liệu, ghi nguồn, nêu điều kiện của số liệu."],
+    ["Câu 2. Trình bày, phản biện", "T5", "Trình bày rời rạc, không trả lời được câu hỏi.", "Trình bày được ý chính, trả lời câu hỏi đơn giản.", "Trình bày mạch lạc, trả lời đúng câu hỏi bằng căn cứ.", "Như mức 3; chủ động đặt câu hỏi, tôn trọng ý kiến khác."],
+    ["Câu 3", "V2 V5", "Giải thích sai, nhầm bị chiếu xạ với nhiễm phóng xạ.", "Trả lời đúng, giải thích còn thiếu.", "Giải thích đúng bằng tính chất của tia γ hoặc chu kì bán rã.", "Như mức 3; diễn đạt dễ hiểu, nêu được lời khuyên phù hợp."]]),
+  ...rubric(4, "Phiếu phản tư (hoạt động 3.2)", [
+    ["Câu 1", "T6", "Chỉ ghi “em đã hiểu”, không có bằng chứng.", "Nêu được điều thay đổi, bằng chứng còn chung chung.", "Dẫn được một kiến thức hoặc số liệu làm thay đổi hoặc củng cố ý kiến.", "Như mức 3; so sánh với dự đoán ban đầu và giải thích vì sao đã hiểu chưa đúng."],
+    ["Câu 2", "V3 TH8", "Nêu quan điểm, không có căn cứ.", "Có một căn cứ, chưa ghi nguồn.", "Có hai căn cứ, ghi nguồn, nêu điều chưa chắc chắn.", "Như mức 3; xem xét cả lợi ích và rủi ro, đối chiếu từ hai nguồn."]]),
+  ...rubricTuHoc(5, [["TH4", "Nguồn thông tin ghi trong PHT số 2, phần B"], ["TH8", "Câu 2 của phản tư"], ["TH10", "Câu hỏi gửi trước giờ, số lần hỏi trợ lí"]]),
+  ...cuoi(),
+];

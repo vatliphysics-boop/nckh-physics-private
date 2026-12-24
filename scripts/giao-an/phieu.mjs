@@ -1,18 +1,18 @@
-/** Phiếu phát cho học sinh của năm bài. Giáo án và tệp PDF tải trên web cùng lấy từ đây. */
+/** Phiếu phát cho học sinh của năm bài. Câu hỏi của phiếu học tập lấy nguyên văn từ giáo án, nên số câu luôn khớp với rubric. */
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { box, caption, gap, h3, image, lines, p, pageBreak, sheet, table, WIDTH } from "./khung.mjs";
-import { pisa, selfCheck } from "./mau.mjs";
-import { block, branchPaper, cardsPaper, casesPaper, exercisePaper, predictPaper, quizPaper, reflectPaper, sampleTable, sortPaper } from "./tu-bai-hoc.mjs";
+import { box, caption, gap, h3, image, lines, list, p, pageBreak, sheet, table, WIDTH } from "./khung.mjs";
+import { pisa } from "./mau.mjs";
+import { block, branchPaper, cardsPaper, exercisePaper, predictPaper, quizPaper, reflectPaper, sampleTable, sortPaper } from "./tu-bai-hoc.mjs";
+import * as b21 from "./bai-21.mjs";
+import * as b22 from "./bai-22.mjs";
+import * as b23 from "./bai-23.mjs";
+import * as b24 from "./bai-24.mjs";
+import * as b25 from "./bai-25.mjs";
 
 export const hinh = name => path.join(path.dirname(fileURLToPath(import.meta.url)), "hinh", name);
-const ask = () => [p("**Câu hỏi gửi thầy cô (T1).** Điều em chưa rõ, và em đã thử hiểu bằng cách nào?", { keep: true, after: 0, before: 60, size: 12.5 }), ...lines(2)];
-const open = (label, n = 2) => [p(label, { keep: true, after: 0, before: 50, size: 12.5 }), ...lines(n)];
-const intro = pages => p(`Em dùng web thì làm thẳng trên web, không cần phiếu này. Không có máy: đọc SGK trang ${pages} rồi làm trên giấy.`, { size: 12, after: 80 });
-const cards = (title, table_) => [h3(title), table_, gap(200)];
 const cut = "In trên giấy dày, cắt theo đường kẻ, mỗi nhóm một bộ. Xáo thẻ trước khi phát.";
-const cardSheet = code => [table([3.4, 13.1], [[`**THẺ ${code}**`, ["**Thẻ để cắt**", cut]]], { head: false, size: 13, center: [0], shade: { 0: "DDE5E2" } }), gap(100)];
-
+const cards = (name, table_) => [h3(name), table_, gap(200)];
 /* ---------- Bài tập tình huống, soạn theo quy trình 5 bước tiếp cận PISA ---------- */
 export const PISA = {
   B22: {
@@ -51,47 +51,89 @@ export const PISA = {
     ],
   },
 };
-const tinhHuong = code => pisa(PISA[code]);
 
-/* ---------- Từng phiếu ---------- */
+const BAI = { 21: { ten: "Cấu trúc hạt nhân", trang: "91–95", ...b21 }, 22: { ten: "Phản ứng hạt nhân và năng lượng liên kết", trang: "96–103", ...b22 }, 23: { ten: "Hiện tượng phóng xạ", trang: "104–109", ...b23 }, 24: { ten: "Công nghiệp hạt nhân", trang: "114–118", ...b24 }, 25: { ten: "Bài tập về vật lí hạt nhân", trang: "119–122", ...b25 } };
+const nho = (text, opt = {}) => p(text, { size: 12.5, ...opt });
+const hoi = (text, n = 2) => [nho(text, { keep: true, after: 0, before: 50 }), ...lines(n)];
+
+/** Phiếu tự học bản giấy: đủ các việc trong Phiếu dặn dò, dành cho học sinh không dùng được máy. */
+const tuHoc = (bai, them) => [...sheet("TỰ HỌC", `Bài ${bai}. ${BAI[bai].ten} (bản giấy)`), nho(`Đọc SGK trang ${BAI[bai].trang}, sau đó làm lần lượt các mục dưới đây. Kết quả trên giấy có giá trị như làm trên web.`, { size: 12, after: 80 }),
+  h3("1. Phiếu dự đoán"), ...(bai === 25 ? [nho(block("B25", "dudoan").lead)] : []), ...predictPaper(`B${bai}`), ...(them ? [h3(`2. ${them[0]}`), ...them[1]] : []), h3(`${them ? 3 : 2}. Quiz 6 câu`), ...(bai === 25 ? [nho("Câu nào sai, ghi lại tên bài để ôn.")] : []), ...quizPaper(`B${bai}`),
+  h3(`${them ? 4 : 3}. Câu hỏi gửi thầy cô`), ...hoi("Điều em chưa rõ, và em đã thử hiểu bằng cách nào?")];
+/** Phiếu tự đánh giá, làm trong một phút đầu tiết. Hai phiếu một trang, cắt đôi. */
+const tuDanhGiaIn = bai => { const mot = () => [p("**PHIẾU TỰ ĐÁNH GIÁ KẾT QUẢ TỰ HỌC**", { align: "center", after: 20, keep: true }), nho(`Bài ${bai}. ${BAI[bai].ten}`, { align: "center", after: 40, keep: true }), nho("Mã số: ………   Lớp: ………", { align: "center", keep: true }),
+  table([11.7, 1.2, 1.2, 1.2, 1.2], [["Khoanh một số ở mỗi dòng", "1", "2", "3", "4"], ...BAI[bai].TU_DANH_GIA.map(c => [c, "1", "2", "3", "4"])], { size: 12.5, center: [1, 2, 3, 4], together: true }), p("//1: chưa tự thực hiện được; 2: thực hiện được nhưng còn nhiều thiếu sót; 3: thực hiện được nhờ thảo luận hoặc GV hỗ trợ; 4: tự thực hiện được đầy đủ.//", { size: 11.5, before: 40 }), ...hoi("Điều em còn thắc mắc nhất:", 2)];
+  return [...mot(), p("- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  cắt đôi  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -", { align: "center", size: 11, before: 260, after: 260, color: "808080" }), ...mot()]; };
+/** Phiếu học tập để in. ghi: số câu → số dòng trống hoặc các khối để ghi kết quả. */
+const phieuHT = (bai, so, ghi) => {
+  const { ten, cau } = BAI[bai].PHT[so], out = [...sheet(`HỌC TẬP SỐ ${so}`, `Bài ${bai}. ${ten}`, "nhom")]; let dang;
+  const xong = () => { const x = ghi[dang]; dang = undefined; return x === undefined ? [] : typeof x === "number" ? lines(x) : x; };
+  for (const dong of cau) {
+    if (/^\*\*[A-Z]\. /.test(dong)) out.push(...xong(), h3(dong.replaceAll("**", "")));
+    else { const m = /^\*\*Câu (\d+)/.exec(dong); if (m) { out.push(...xong()); dang = m[1]; } out.push(...(dong.startsWith("- ") ? list([dong.slice(2)], { size: 12.5 }) : [nho(dong, { keep: !!dang, after: 40, before: m ? 50 : 0 })])); }
+  }
+  return [...out, ...xong()];
+};
+const sauGio = (bai, dau = [], dong = 2) => [...sheet("SAU GIỜ HỌC", `Bài ${bai}. ${BAI[bai].ten} (bản giấy)`), ...dau, h3(`${dau.length ? 2 : 1}. Quiz phân nhánh`), ...branchPaper(`B${bai}`), h3(`${dau.length ? 3 : 2}. Phản tư`), nho("Đọc lại phần dự đoán của em trước giờ học rồi viết."), ...reflectPaper(`B${bai}`, dong)];
+const tinhHuong = bai => [...sheet("BÀI TẬP", `Bài ${bai}. Bài tập tình huống tiếp cận PISA`), ...pisa(PISA[`B${bai}`])];
+const the = (bai, ...bo) => [table([3.4, 13.1], [[`**THẺ BÀI ${bai}**`, ["**Thẻ để cắt**", cut]]], { head: false, size: 13, center: [0], shade: { 0: "DDE5E2" } }), gap(100), ...bo.flatMap(([ten, t]) => cards(ten, t))];
+const doThi = w => image(hinh("lien-ket-rieng.png"), w, 860 / 1500, { alt: "Đồ thị năng lượng liên kết riêng theo số khối" });
+const BANG_H = () => table([2.5, ...Array(8).fill(1.75)], [["t (s)", "0", "30", "60", "120", "180", "240", "300", "360"], ["H (Bq)", "151", "85", "55", "31", "22", "15", "11", "9"]], { size: 12.5, center: [0, 1, 2, 3, 4, 5, 6, 7, 8] });
+
+/* ---------- Từng phiếu, xếp theo thứ tự dùng ---------- */
 const S = {
-  "21.0": () => [...sheet("21.0", "Tự học trước giờ: Cấu trúc hạt nhân"), intro("91–95"), h3("A. Em đoán thế nào?"), ...predictPaper("B21"), h3("B. Hai đường bay"), ...open("**(N4)** Xem hình thí nghiệm lá vàng trong SGK trang 91–92. Hai hạt α cùng bay tới một hạt nhân vàng, một hạt đi sát tâm, một hạt đi xa tâm. Hạt nào lệch nhiều hơn? Vì sao?"), h3("C. Sáu câu kiểm tra nhanh"), ...quizPaper("B21"), ...ask(), gap(100), ...selfCheck(21, ["Em kể lại được thí nghiệm bắn hạt α vào lá vàng.", "Em nói được vì sao nguyên tử phải có hạt nhân.", "Em đọc được A, Z, N từ kí hiệu hạt nhân.", "Em nhận ra hai hạt nhân có phải đồng vị hay không."])],
-  "21.1": () => [...sheet("21.1", "Tiết 1. Bằng chứng nói gì về nguyên tử?", "nhom"), h3("A. Mô hình nào chịu được bằng chứng?"), ...casesPaper("B21", "mohinh"), h3("B. Hạt nhân nhỏ cỡ nào?"), ...exercisePaper("B21", "kichthuoc", 2)],
-  "21.2": () => [...sheet("21.2", "Tiết 2. Gọi tên hạt nhân", "nhom"), h3("A. Tự dựng hạt nhân (N2)"), p("Dựng ba hạt nhân trên web, hoặc xếp hạt đậu hai màu lên đĩa giấy. Ghi lại vào bảng.", { size: 12.5 }), table([3.3, 3.3, 3.3, 3.3, 3.3], [["Số proton Z", "Số neutron N", "Số khối A", "Tên nguyên tố", "Kí hiệu"], ["8", "10", "18", "oxygen", "¹⁸₈O"], ...Array.from({ length: 3 }, () => ["", "", "", "", ""])], { size: 12.5, center: [0, 1, 2, 3, 4], fixedHeight: .8 }), ...open("**(N4)** Bớt một neutron thì tên nguyên tố có đổi không? Vì sao?"), h3("B. Ai là đồng vị của ai? (N3)"), p("Xếp chín thẻ vào ba cột, rồi chép lại.", { size: 12.5 }), sortPaper("B21", "the", 2.6), h3("C. Đọc kí hiệu hạt nhân"), ...exercisePaper("B21", "kihieu", 2)],
-  "21.3": () => [...sheet("21.3", "Sau giờ: Cấu trúc hạt nhân"), h3("A. Tự kiểm tra"), ...branchPaper("B21"), h3("B. Em đã đổi ý ở đâu? (T6)"), p("Đọc lại phần dự đoán của em ở Phiếu 21.0 rồi viết.", { size: 12.5 }), ...reflectPaper("B21")],
-  "21.T": () => [...cardSheet(21), ...cards("Ai là đồng vị của ai? (tiết 2)", cardsPaper("B21", "the"))],
-
-  "22.0": () => [...sheet("22.0", "Tự học trước giờ: Độ hụt khối và năng lượng liên kết"), intro("96–103"), h3("A. Em đoán thế nào?"), ...predictPaper("B22"), h3("B. Đọc đồ thị (N2)"), p("Dùng Hình 22.3 trong SGK trang 98 hoặc hình dưới đây.", { size: 12.5, after: 20 }), image(hinh("lien-ket-rieng.png"), 11.5, 860 / 1500, { alt: "Đồ thị năng lượng liên kết riêng theo số khối" }), ...open("Chọn ba hạt nhân, ghi năng lượng liên kết riêng đọc được. Vùng số khối nào nằm cao nhất?"), h3("C. Sáu câu kiểm tra nhanh"), ...quizPaper("B22"), ...ask(), gap(100), ...selfCheck(22, ["Em nói được độ hụt khối là gì.", "Em nói được E = mc² liên hệ hai đại lượng nào.", "Em biết so độ bền vững của hai hạt nhân bằng đại lượng nào.", "Em phân biệt được phân hạch với tổng hợp hạt nhân."])],
-  "22.1": () => [...sheet("22.1", "Tiết 1 của bài 22. Khối lượng đi đâu?", "nhom"), h3("A. Cân hạt nhân helium"), p("Dùng m_(p) = 1,00728 u, m_(n) = 1,00866 u, 1 u·c² = 931,5 MeV.", { size: 12.5 }), ...exercisePaper("B22", "canhatnhan", 2), h3("B. E = mc² nói gì, không nói gì?"), ...casesPaper("B22", "emc2")],
-  "22.2": () => [...sheet("22.2", "Tiết 2 của bài 22. Hạt nhân nào bền vững hơn?", "nhom"), h3("A. Ai bền hơn: sắt hay uranium?"), ...exercisePaper("B22", "bangben", 2), p("**Bảng xếp hạng (N2).** Ghi thêm helium-4 đã tính ở tiết trước.", { size: 12.5, keep: true, before: 60 }), table([4.5, 3, 3, 3, 3], [["Hạt nhân", "He-4", "O-16", "Fe-56", "U-238"], ["E_(lk)/A (MeV/nucleon)", "", "", "", ""], ["Xếp hạng độ bền vững", "", "", "", ""]], { size: 12.5, center: [1, 2, 3, 4], fixedHeight: .8 }), h3("B. Đặt hạt nhân lên đồ thị (N2, N4)"), image(hinh("lien-ket-rieng.png"), 10.5, 860 / 1500, { alt: "Đồ thị năng lượng liên kết riêng theo số khối" }), p("Xếp tám thẻ vào ba vùng, rồi chép lại.", { size: 12.5, keep: true }), sortPaper("B22", "vungbe", 2), ...open("Muốn toả năng lượng thì hạt nhân nhẹ nên ghép hay tách? Hạt nhân nặng thì sao?")],
-  "22.3": () => [...sheet("22.3", "Tiết 3 của bài 22. Phản ứng hạt nhân", "nhom"), h3("A. Cân bằng phương trình hạt nhân (N2)"), p("Viết hai phép cộng: tổng số khối hai vế, tổng số điện tích hai vế.", { size: 12.5 }), table([7.2, 4.6, 4.7], [["Phương trình", "Số khối: trái = phải", "Điện tích: trái = phải"], ["a) ⁴₂He + ¹⁴₇N → … + ¹₁H", "", ""], ["b) ¹₀n + ²³⁵₉₂U → ⁹⁵₃₉Y + ¹³⁸₅₃I + k ¹₀n;  k = …", "", ""], ["c) ²₁H + ³₁H → ⁴₂He + …", "", ""], ["d) ²³⁸₉₂U → ²³⁴₉₀Th + …", "", ""]], { size: 12.5, fixedHeight: 1.1 }), h3("B. Phân hạch hay tổng hợp? (N3)"), p("Xếp tám thẻ vào hai cột, rồi chép lại ý chính.", { size: 12.5 }), sortPaper("B22", "phanhach", 3.6), ...open("Hai loại phản ứng giống nhau ở điểm nào? Vì sao cùng toả năng lượng?"), h3("C. Một ki-lô-gam uranium bằng bao nhiêu tấn than?"), ...exercisePaper("B22", "nangluong", 4)],
-  "22.4": () => [...sheet("22.4", "Sau giờ: Độ hụt khối và năng lượng liên kết"), h3("A. Tự kiểm tra"), ...branchPaper("B22", [0, 1]), h3("B. Em đã đổi ý ở đâu? (T6)"), p("Đọc lại phần dự đoán của em ở Phiếu 22.0 rồi viết.", { size: 12.5 }), ...reflectPaper("B22"), h3("C. Bài tập tình huống"), ...tinhHuong("B22")],
-  "22.5": () => [...sheet("22.5", "Sau giờ: Phản ứng hạt nhân"), h3("A. Tự kiểm tra"), ...branchPaper("B22", [2, 3]), h3("B. Kể lại không nhìn hình (N1)"), ...open("Đọc infographic Phản ứng hạt nhân trên web hoặc SGK trang 100–103, che lại, rồi kể bằng 3 câu.", 3)],
-  "22.T": () => [...cardSheet(22), ...cards("Đặt hạt nhân lên đồ thị (tiết 2 của bài 22)", cardsPaper("B22", "vungbe", 4)), ...cards("Phân hạch hay tổng hợp? (tiết 3 của bài 22)", cardsPaper("B22", "phanhach", 2))],
-
-  "23.0": () => [...sheet("23.0", "Tự học trước giờ: Hiện tượng phóng xạ"), intro("104–109"), h3("A. Em đoán thế nào?"), ...predictPaper("B23"), h3("B. Hạt nhân con là gì? (N3)"), p("Tổng số khối và tổng điện tích hai vế bằng nhau. Điền A và Z của hạt nhân con.", { size: 12.5, keep: true }), table([7.5, 4.5, 4.5], [["Phân rã", "A = ?", "Z = ?"], ["²³⁵₉₂U phóng hạt α (⁴₂He)", "", ""], ["⁹⁰₃₈Sr phóng hạt β⁻ (A = 0, Z = –1)", "", ""], ["¹⁸₉F phóng hạt β⁺ (A = 0, Z = +1)", "", ""]], { size: 12.5, fixedHeight: .8 }), h3("C. Sáu câu kiểm tra nhanh"), ...quizPaper("B23"), ...ask(), gap(100), ...selfCheck(23, ["Em nói được phóng xạ tự phát và ngẫu nhiên nghĩa là gì.", "Em nói được chu kì bán rã T là gì.", "Em phân biệt được N (số hạt) với H (độ phóng xạ).", "Em tìm được hạt nhân con trong phân rã α và β⁻."])],
-  "23.1": () => [...sheet("23.1", "Tiết 1. Từ dữ liệu đến quy luật", "nhom"), h3("A. Một hạt và tám trăm hạt (T4)"), p("Ghi mọi lượt chạy, kể cả lượt trông lạ.", { size: 12.5 }), table([3.7, 3.2, 3.2, 3.2, 3.2], [["Mẫu, lượt", "Đoán sau 1T", "Còn lại sau 1T", "Sau 2T", "Sau 3T"], ...["1 hạt, lượt 1", "1 hạt, lượt 2", "1 hạt, lượt 3", "10 hạt, lượt 1", "10 hạt, lượt 2", "10 hạt, lượt 3", "800 hạt, lượt 1", "800 hạt, lượt 2", "800 hạt, lượt 3"].map(x => [x, "", "", "", ""])], { size: 12, fixedHeight: .68 }), ...open("**(N4)** Vì sao không đoán được một hạt, mà lại đoán được tám trăm hạt? Dẫn số liệu của nhóm."), h3("B. Từ bảng số liệu đến đường cong (N2)"), p("Số liệu của nhóm số ………", { size: 12.5, keep: true }), table([2.4, ...Array(9).fill(1.566)], [["t (s)", "0", "30", "60", "90", "120", "150", "180", "210", "240"], ["N (hạt)", "800", "", "", "", "", "", "", "", ""]], { size: 12, center: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], fixedHeight: .8 }), image(hinh("luoi-n.png"), 12.8, .6, { alt: "Lưới trống để vẽ đồ thị số hạt còn lại theo thời gian" }), p("Chu kì đọc được T = ………… s.   Hằng số phóng xạ λ = ln 2 : T = ………… s⁻¹.", { size: 12.5 }), ...open("**(T5)** Số hạt giảm đều hay giảm theo tỉ lệ? Lấy hai cặp số trong bảng để chứng minh."),
-    box("KHI KHÔNG CÓ MÁY: TUNG ĐỒNG XU THAY MÔ PHỎNG", ["Mỗi bạn chuẩn bị 20 miếng bìa hai mặt khác màu, hoặc đồng xu. Mặt sấp là chưa phân rã, mặt ngửa là đã phân rã. Mỗi lần tung ứng với một chu kì bán rã.", "- **Mẫu nhỏ:** mỗi nhóm lấy 10 miếng, tung một lần, bỏ các miếng ngửa, đếm số còn lại. Làm 3 lượt.", "- **Mẫu lớn:** cả lớp 40 bạn, mỗi bạn 20 miếng, tất cả là 800 “hạt”. Cùng tung, cùng bỏ miếng ngửa, cộng số còn lại của cả lớp. Tung tiếp lần 2, 3, 4.", "- Lớp không đủ 40 bạn thì ghi số hạt ban đầu thực có, rồi tính phần trăm còn lại.", "- Khác hạt nhân thật: chỉ đếm được ở cuối mỗi chu kì, không theo dõi được từng giây."], { size: 12.5 }), gap(80), h3("Bảng số liệu mười nhóm (dùng khi không có mạng, trùng với web)"), sampleTable(), gap(60)],
-  "23.2": () => [...sheet("23.2", "Tiết 2. Bốn bài toán có thật", "nhom"), ...exercisePaper("B23", "baitap", 4)],
-  "23.3": () => [...sheet("23.3", "Tiết 2. Phân biệt ba tia, giữ an toàn", "nhom"), h3("A. Phân loại thẻ α, β, γ (N3)"), p("Xếp 12 thẻ vào ba cột, thống nhất lí do rồi mới đặt. Chép lại ý chính.", { size: 12.5 }), sortPaper("B23", "the", 3.2), h3("B. Gặp biển này, em làm gì?"), image(hinh("bien.png"), 2.4, 1, { alt: "Biển cảnh báo phóng xạ: ba cánh đen trên nền vàng" }), ...casesPaper("B23", "tinhhuong")],
-  "23.4": () => [...sheet("23.4", "Sau giờ: Hiện tượng phóng xạ"), h3("A. Tự kiểm tra"), ...branchPaper("B23"), h3("B. Mô phỏng đã làm em đổi ý chưa? (T6)"), p("Đọc lại phần dự đoán của em ở Phiếu 23.0 rồi viết.", { size: 12.5 }), ...reflectPaper("B23"), h3("C. Bài tập tình huống"), ...tinhHuong("B23")],
-  "23.T": () => [...cardSheet(23), ...cards("Phân loại thẻ α, β, γ (tiết 2)", cardsPaper("B23", "the"))],
-
-  "24.0": () => [...sheet("24.0", "Tự học trước giờ: Công nghiệp hạt nhân"), intro("114–118"), h3("A. Em đoán thế nào?"), ...predictPaper("B24"), h3("B. Theo dòng năng lượng"), ...open("**(N2)** Đọc SGK trang 114–115. Viết chuỗi chuyển hoá năng lượng từ hạt nhân tới điện.", 1), ...open("**(N4)** Vì sao nước chạm nhiên liệu và nước làm quay tua-bin đi trong hai vòng tách rời?"), h3("C. Sáu câu kiểm tra nhanh"), ...quizPaper("B24"), ...ask(), gap(100), ...selfCheck(24, ["Em kể được năng lượng đi từ hạt nhân tới bóng đèn qua những khâu nào.", "Em nói được thanh điều khiển làm gì.", "Em phân biệt được chiếu xạ với nhiễm phóng xạ.", "Em nêu được một lợi ích và một rủi ro của điện hạt nhân."])],
-  "24.1": () => [...sheet("24.1", "Tiết 1 của bài 24. Bên trong nhà máy điện hạt nhân", "nhom"), h3("A. Ba dòng nước không trộn vào nhau (N3)"), image(hinh("nha-may.png"), 10.5, 720 / 1280, { alt: "Sơ đồ nhà máy điện hạt nhân kiểu lò nước áp lực" }), p("Khoanh và ghi tên ba dòng nước trên hình. Xếp tám thẻ vào ba cột, rồi chép lại.", { size: 12.5, keep: true }), sortPaper("B24", "bavong", 2.8), ...open("**(N4)** Nếu ống trong bộ trao đổi nhiệt bị thủng thì điều gì đáng lo?"), h3("B. Một nhà máy ăn bao nhiêu uranium?"), ...exercisePaper("B24", "nhamay", 3), ...open("**(V3)** Nếu đốt than 30 MJ/kg với cùng hiệu suất thì mỗi năm cần bao nhiêu tấn? Cần bao nhiêu chuyến xe tải 20 tấn?", 3)],
-  "24.2": () => [...sheet("24.2", "Tiết 2 của bài 24. Lợi ích, rủi ro và quyết định", "nhom"), h3("A. Bản đồ tư duy: phóng xạ giúp gì cho đời sống? (N2, N5)"), p("Vẽ bản đồ trên giấy A3. Bảng này để nháp, mỗi ý phải có cơ chế.", { size: 12.5 }), table([2.6, 3.4, 4.2, 3.2, 3.1], [["Nhánh", "Ứng dụng", "Cơ chế: tia nào, làm gì", "Nghề liên quan", "Điều cần giữ an toàn"], ["Y học", "", "", "", ""], ["Nông nghiệp, thực phẩm", "", "", "", ""], ["Công nghiệp", "", "", "", ""]], { size: 12, fixedHeight: 1.5 }), h3("B. Hội đồng xét dự án nhà máy điện hạt nhân (T5, V3)"), table([5.2, 11.3], [["Phần", "Ghi của nhóm"], ["Nhóm đại diện cho", ""], ["Quan điểm, một câu", ""], ["Căn cứ từ kiến thức về năng lượng liên kết", ""], ["Căn cứ từ kiến thức về an toàn hạt nhân", ""], ["Câu phản biện nhận được và câu trả lời của nhóm", ""]], { size: 12.5, fixedHeight: 1.35 }), h3("C. Hai chuyện ngoài đời"), ...casesPaper("B24", "tinhhuong")],
-  "24.3": () => [...sheet("24.3", "Sau giờ: Công nghiệp hạt nhân"), h3("A. Tự kiểm tra"), ...branchPaper("B24"), h3("B. Em đã đổi ý ở đâu? (T6)"), p("Đọc lại phần dự đoán của em ở Phiếu 24.0 rồi viết.", { size: 12.5 }), ...reflectPaper("B24"), h3("C. Bài tập tình huống"), ...tinhHuong("B24")],
-  "24.T": () => [...cardSheet(24), ...cards("Ba dòng nước không trộn vào nhau (tiết 1 của bài 24)", cardsPaper("B24", "bavong", 2)), ...cards("Thẻ vai cho Hội đồng (tiết 2 của bài 24), mỗi nhóm bốc một thẻ", roleCards())],
-
-  "25.0": () => [...sheet("25.0", "Tự học trước giờ: Bài tập về vật lí hạt nhân"), intro("119–122"), h3("A. Em đoán thế nào?"), p(block("B25", "dudoan").lead, { size: 12.5 }), ...predictPaper("B25"), h3("B. Sáu câu ôn cả chương"), p("Câu nào sai, ghi lại tên bài để ôn.", { size: 12.5 }), ...quizPaper("B25"), ...ask(), gap(100), ...selfCheck(25, ["Em nói được vì sao carbon-14 tính được tuổi mẩu gỗ.", "Em biết phải trừ phông nền trước khi tính.", "Em biết khi nào chia đôi, khi nào dùng công thức mũ.", "Em biết bài nào trong chương mình còn yếu."])],
-  "25.1": () => [...sheet("25.1", "Trên lớp: Đọc số đo thật, giải bài có thật", "nhom"), h3("A. Đọc chu kì bán rã từ số đo thật (T4, N2)"), table([2.5, ...Array(8).fill(1.75)], [["t (s)", "0", "30", "60", "120", "180", "240", "300", "360"], ["H (Bq)", "151", "85", "55", "31", "22", "15", "11", "9"]], { size: 12.5, center: [0, 1, 2, 3, 4, 5, 6, 7, 8] }), p("Nguồn: Bảng 25.1, SGK trang 121.", { size: 11.5, before: 40 }), image(hinh("luoi-h.png"), 13, .6, { alt: "Lưới trống để vẽ đồ thị độ phóng xạ theo thời gian" }), p("Một nửa của 151 Bq là ………… Bq.   Chu kì đọc được T = ………… s.", { size: 12.5 }), ...open("**(T6)** Điểm đo nào lệch xa đường lí thuyết nhất? Nhóm đoán vì sao?"), h3("B. Mẩu gỗ cổ và máy xạ trị"), ...exercisePaper("B25", "baitap", 4)],
-  "25.2": () => [...sheet("25.2", "Sau giờ: Ôn cả chương"), h3("A. Chờ lấy hàng ở trung tâm chiếu xạ"), ...exercisePaper("B25", "vandung", 2), h3("B. Tự kiểm tra bốn bài"), ...branchPaper("B25"), h3("C. Nhìn lại cả chương (T6)"), ...reflectPaper("B25")],
+  21: [
+    ["Phiếu tự học bản giấy", "HS không dùng được máy", () => tuHoc(21, ["Hai đường bay của hạt α (N4)", hoi("Xem hình thí nghiệm lá vàng trong SGK trang 91–92. Hai hạt α cùng bay tới một hạt nhân vàng, một hạt đi sát tâm, một hạt đi xa tâm. Hạt nào lệch nhiều hơn? Vì sao?")])],
+    ["Phiếu tự đánh giá kết quả tự học", "Mỗi HS nửa trang, đầu tiết 1", () => tuDanhGiaIn(21)],
+    ["Phiếu học tập số 1", "Mỗi nhóm một bản, tiết 1", () => phieuHT(21, 1, { 1: 4, 2: 5, 3: 2, 4: 2, 5: 4 })],
+    ["Phiếu học tập số 2", "Mỗi nhóm một bản, tiết 2", () => phieuHT(21, 2, { 1: [table([3.3, 3.3, 3.3, 3.3, 3.3], [["Số proton Z", "Số neutron N", "Số khối A", "Tên nguyên tố", "Kí hiệu"], ["8", "10", "18", "oxygen (mẫu)", "¹⁸₈O"], ...Array.from({ length: 3 }, () => ["", "", "", "", ""])], { size: 12.5, center: [0, 1, 2, 3, 4], fixedHeight: .8 }), gap(80)], 2: 3, 3: [sortPaper("B21", "the", 2.6), gap(80)], 4: 2, 5: 2, 6: 3 })],
+    ["Phiếu sau giờ học bản giấy", "HS không dùng được máy", () => sauGio(21)],
+    ["Thẻ bài 21", "Mỗi nhóm một bộ, cắt sẵn", () => the(21, ["Phân loại đồng vị (hoạt động 2.5)", cardsPaper("B21", "the")])],
+  ],
+  22: [
+    ["Phiếu tự học bản giấy", "HS không dùng được máy", () => tuHoc(22, ["Đọc đồ thị năng lượng liên kết riêng (N2)", [doThi(11.5), ...hoi("Chọn ba hạt nhân, ghi năng lượng liên kết riêng đọc được. Vùng số khối nào nằm cao nhất?")]])],
+    ["Phiếu tự đánh giá kết quả tự học", "Mỗi HS nửa trang, đầu tiết 1", () => tuDanhGiaIn(22)],
+    ["Phiếu học tập số 1", "Mỗi nhóm một bản, tiết 1", () => phieuHT(22, 1, { 1: 3, 2: 2, 3: 2, 4: 4, 5: 4 })],
+    ["Phiếu học tập số 2", "Mỗi nhóm một bản, tiết 2", () => phieuHT(22, 2, { 1: 2, 2: 3, 3: [table([4.5, 3, 3, 3, 3], [["Hạt nhân", "He-4", "O-16", "Fe-56", "U-238"], ["E_(lk)/A (MeV/nucleon)", "", "", "", ""], ["Thứ tự độ bền vững", "", "", "", ""]], { size: 12.5, center: [1, 2, 3, 4], fixedHeight: .8 }), ...lines(2)], 4: [doThi(9), sortPaper("B22", "vungbe", 1.6), gap(80)], 5: 2 })],
+    ["Phiếu học tập số 3", "Mỗi nhóm một bản, tiết 3", () => phieuHT(22, 3, { 1: [table([7.2, 4.6, 4.7], [["Phương trình", "Số khối: trái = phải", "Điện tích: trái = phải"], ["a) ⁴₂He + ¹⁴₇N → … + ¹₁H", "", ""], ["b) ¹₀n + ²³⁵₉₂U → ⁹⁵₃₉Y + ¹³⁸₅₃I + k ¹₀n;  k = …", "", ""], ["c) ²₁H + ³₁H → ⁴₂He + …", "", ""], ["d) ²³⁸₉₂U → ²³⁴₉₀Th + …", "", ""]], { size: 12.5, fixedHeight: 1.1 }), gap(80)], 2: [sortPaper("B22", "phanhach", 3.2), gap(80)], 3: 3, 4: 2, 5: 5 })],
+    ["Phiếu sau giờ học bản giấy", "HS không dùng được máy", () => sauGio(22)],
+    ["Bài tập tình huống", "Mỗi HS một bản, bài về nhà hoặc kiểm tra 15 phút", () => tinhHuong(22)],
+    ["Thẻ bài 22", "Mỗi nhóm một bộ, cắt sẵn", () => the(22, ["Vị trí hạt nhân trên đồ thị (hoạt động 2.5)", cardsPaper("B22", "vungbe", 4)], ["Phân hạch và tổng hợp hạt nhân (hoạt động 2.7)", cardsPaper("B22", "phanhach", 2)])],
+  ],
+  23: [
+    ["Phiếu tự học bản giấy", "HS không dùng được máy", () => tuHoc(23, ["Xác định hạt nhân con (N3)", [nho("Tổng số khối và tổng điện tích hai vế bằng nhau. Điền A và Z của hạt nhân con.", { keep: true }), table([7.5, 4.5, 4.5], [["Phân rã", "A = ?", "Z = ?"], ["²³⁵₉₂U phóng hạt α (⁴₂He)", "", ""], ["⁹⁰₃₈Sr phóng hạt β⁻ (A = 0, Z = –1)", "", ""], ["¹⁸₉F phóng hạt β⁺ (A = 0, Z = +1)", "", ""]], { size: 12.5, fixedHeight: .8 })]])],
+    ["Phiếu tự đánh giá kết quả tự học", "Mỗi HS nửa trang, đầu tiết 1", () => tuDanhGiaIn(23)],
+    ["Phiếu học tập số 1", "Mỗi nhóm một bản, tiết 1", () => phieuHT(23, 1, { 1: [table([3.7, 3.2, 3.2, 3.2, 3.2], [["Mẫu, lượt", "Dự đoán sau 1T", "Còn lại sau 1T", "Sau 2T", "Sau 3T"], ...["1 hạt, lượt 1", "1 hạt, lượt 2", "1 hạt, lượt 3", "10 hạt, lượt 1", "10 hạt, lượt 2", "10 hạt, lượt 3", "800 hạt, lượt 1", "800 hạt, lượt 2", "800 hạt, lượt 3"].map(x => [x, "", "", "", ""])], { size: 12, fixedHeight: .68 }), gap(60)], 2: 4, 3: [nho("Số liệu của nhóm số ………", { keep: true }), table([2.4, ...Array(9).fill(1.566)], [["t (s)", "0", "30", "60", "90", "120", "150", "180", "210", "240"], ["N (hạt)", "800", "", "", "", "", "", "", "", ""]], { size: 12, center: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], fixedHeight: .8 }), image(hinh("luoi-n.png"), 12.8, .6, { alt: "Lưới trống để vẽ đồ thị số hạt còn lại theo thời gian" }), nho("Chu kì bán rã đọc được: T = ………… s.   Hằng số phóng xạ: λ = ln2/T = ………… s⁻¹.")], 4: 3 })],
+    ["Số liệu dự phòng cho hoạt động 2.2 và 2.3", "Dùng khi thiếu máy hoặc mất mạng", () => [...sheet("DỰ PHÒNG", "Bài 23. Tung đồng xu và bảng số liệu của mười nhóm", "nhom"), box("TUNG ĐỒNG XU THAY MÔ PHỎNG (HOẠT ĐỘNG 2.2)", ["Mỗi HS chuẩn bị 20 miếng bìa hai mặt khác màu, hoặc đồng xu. Mặt sấp là chưa phân rã, mặt ngửa là đã phân rã. Mỗi lần tung ứng với một chu kì bán rã.", "- **Mẫu nhỏ:** mỗi nhóm lấy 10 miếng, tung một lần, bỏ các miếng ngửa, đếm số còn lại. Làm 3 lượt.", "- **Mẫu lớn:** cả lớp 40 HS, mỗi HS 20 miếng, tất cả là 800 “hạt”. Cùng tung, cùng bỏ miếng ngửa, cộng số còn lại của cả lớp. Tung tiếp lần 2, 3, 4.", "- Lớp không đủ 40 HS thì ghi số hạt ban đầu thực có, rồi tính phần trăm còn lại.", "- Khác hạt nhân thật: chỉ đếm được ở cuối mỗi chu kì, không theo dõi được từng giây."], { size: 12.5 }), gap(120), h3("Số hạt còn lại của mười nhóm (hoạt động 2.3, trùng với số liệu trên web)"), sampleTable(), nho("//Số liệu do mô hình tạo ra, không phải số đo từ nguồn phóng xạ thật.//", { before: 60 })]],
+    ["Phiếu học tập số 2", "Mỗi nhóm một bản, tiết 2", () => phieuHT(23, 2, { 1: 4, 2: 4, 3: 5, 4: 5 })],
+    ["Phiếu học tập số 3", "Mỗi nhóm một bản, tiết 2", () => phieuHT(23, 3, { 1: [sortPaper("B23", "the", 3.2), gap(80)], 2: [image(hinh("bien.png"), 2.2, 1, { alt: "Biển cảnh báo phóng xạ: ba cánh đen trên nền vàng" }), nho("Tình huống nhóm bốc được: ……………………………………………   Nguyên tắc đã dùng: ☐ thời gian  ☐ khoảng cách  ☐ che chắn"), ...lines(5)] })],
+    ["Phiếu sau giờ học bản giấy", "HS không dùng được máy", () => sauGio(23, [], 1)],
+    ["Bài tập tình huống", "Mỗi HS một bản, bài về nhà hoặc kiểm tra 15 phút", () => tinhHuong(23)],
+    ["Thẻ bài 23", "Mỗi nhóm một bộ, cắt sẵn", () => the(23, ["Phân biệt tia α, β, γ (hoạt động 2.5)", cardsPaper("B23", "the")])],
+  ],
+  24: [
+    ["Phiếu tự học bản giấy", "HS không dùng được máy", () => tuHoc(24, ["Dòng năng lượng trong nhà máy điện hạt nhân (N2, N4)", [...hoi("Đọc SGK trang 114–115. Viết chuỗi chuyển hoá năng lượng từ hạt nhân tới điện.", 1), ...hoi("Vì sao nước tiếp xúc với nhiên liệu và nước làm quay tua-bin đi trong hai vòng tách rời?")]])],
+    ["Phiếu tự đánh giá kết quả tự học", "Mỗi HS nửa trang, đầu tiết 1", () => tuDanhGiaIn(24)],
+    ["Phiếu học tập số 1", "Mỗi nhóm một bản, tiết 1", () => phieuHT(24, 1, { 1: [image(hinh("nha-may.png"), 8.6, 720 / 1280, { alt: "Sơ đồ nhà máy điện hạt nhân kiểu lò nước áp lực" }), sortPaper("B24", "bavong", 2.4), gap(80)], 2: 3, 3: 2, 4: 4, 5: 4 })],
+    ["Phiếu học tập số 2", "Mỗi nhóm một bản, tiết 2", () => phieuHT(24, 2, { 1: [table([2.6, 3.4, 4.2, 3.2, 3.1], [["Nhánh", "Ứng dụng", "Cơ chế: tia nào, tác dụng gì", "Nghề liên quan", "Yêu cầu an toàn"], ["Y học", "", "", "", ""], ["Nông nghiệp, thực phẩm", "", "", "", ""], ["Công nghiệp", "", "", "", ""]], { size: 12, fixedHeight: 1.3 }), gap(60)], 2: [table([5.2, 11.3], [["Nội dung", "Ghi của nhóm"], ["Vai của nhóm", ""], ["Quan điểm (một câu)", ""], ["Căn cứ về năng lượng liên kết", ""], ["Căn cứ về an toàn hạt nhân", ""], ["Câu hỏi phản biện và câu trả lời", ""], ["Nguồn thông tin", ""]], { size: 12.5, fixedHeight: 1 }), gap(60)], 3: 6 })],
+    ["Phiếu sau giờ học bản giấy", "HS không dùng được máy", () => sauGio(24)],
+    ["Bài tập tình huống", "Mỗi HS một bản, bài về nhà hoặc kiểm tra 15 phút", () => tinhHuong(24)],
+    ["Thẻ bài 24", "Mỗi nhóm một bộ thẻ và một thẻ vai, cắt sẵn", () => the(24, ["Ba dòng nước trong nhà máy điện hạt nhân (hoạt động 2.2)", cardsPaper("B24", "bavong", 2)], ["Thẻ vai cho Hội đồng (hoạt động 2.5)", roleCards()])],
+  ],
+  25: [
+    ["Phiếu tự học bản giấy", "HS không dùng được máy", () => tuHoc(25)],
+    ["Phiếu tự đánh giá kết quả tự học", "Mỗi HS nửa trang, đầu tiết", () => tuDanhGiaIn(25)],
+    ["Phiếu học tập số 1", "Mỗi nhóm một bản", () => phieuHT(25, 1, { 1: [BANG_H(), nho("//Nguồn: Bảng 25.1, SGK trang 121.//", { size: 11.5, before: 40 }), image(hinh("luoi-h.png"), 13, .6, { alt: "Lưới trống để vẽ đồ thị độ phóng xạ theo thời gian" }), nho("Một nửa của 151 Bq là ………… Bq.   Chu kì bán rã đọc được: T = ………… s.")], 2: 3, 3: 5, 4: 4 })],
+    ["Phiếu sau giờ học bản giấy", "HS không dùng được máy", () => sauGio(25, [h3("1. Bài tập (V2)"), ...exercisePaper("B25", "vandung", 2)], 1)],
+  ],
 };
 /** Bốn vai trong hội đồng, đúng theo yêu cầu đóng vai của hd.docx. */
 export const ROLES = [["Nhà khoa học", "Giải thích phản ứng phân hạch toả năng lượng vì sao, và nhà máy giữ phản ứng ổn định bằng cách nào.", "So 1 kg uranium-235 với khoảng 2 740 tấn than (bài 22). Nói rõ con số này tính cho phân hạch hoàn toàn."], ["Người dân địa phương", "Nêu điều khiến gia đình lo nhất, và thông tin nào cần được công khai để yên tâm.", "Phân biệt chiếu xạ với nhiễm xạ. Hỏi về phương án sơ tán, trạm đo phóng xạ, nguồn nước."], ["Chuyên gia kinh tế", "Cân nhắc chi phí xây dựng, thời gian xây, giá nhiên liệu và độ ổn định của nguồn điện.", "Số liệu chi phí phải ghi nguồn và năm. Không có nguồn thì ghi “cần kiểm chứng”."], ["Nhà môi trường", "So phát thải khi vận hành với điện than, và nêu vấn đề nước làm mát, chất thải phóng xạ.", "Dùng chu kì bán rã để nói vì sao có chất thải phải cất giữ rất lâu."]];
 const roleCards = () => table([WIDTH / 2, WIDTH / 2], [0, 2].map(i => [i, i + 1].map(k => [`**${ROLES[k][0].toUpperCase()}**`, `**Nhiệm vụ:** ${ROLES[k][1]}`, `**Cần kiểm tra:** ${ROLES[k][2]}`])), { head: false, size: 12.5, together: true });
 
-/** Lấy các phiếu theo số, mỗi phiếu sang trang mới. */
-export const sheets = (...codes) => codes.flatMap((code, i) => [...(i ? [pageBreak()] : []), ...S[code]()]);
-export const SHEET_CODES = { B21: ["21.0", "21.1", "21.2", "21.3", "21.T"], B22: ["22.0", "22.1", "22.2", "22.3", "22.4", "22.5", "22.T"], B23: ["23.0", "23.1", "23.2", "23.3", "23.4", "23.T"], B24: ["24.0", "24.1", "24.2", "24.3", "24.T"], B25: ["25.0", "25.1", "25.2"] };
+
+/** Các phiếu của một bài, mỗi phiếu sang trang mới. */
+export const phieuBai = bai => S[bai].flatMap(([, , lam], i) => [...(i ? [pageBreak()] : []), ...lam()]);
+/** Danh mục phiếu: tên, dùng cho ai, khi nào. */
+export const danhMucPhieu = bai => S[bai].map(([ten, dung]) => [ten, dung]);
 export { caption };

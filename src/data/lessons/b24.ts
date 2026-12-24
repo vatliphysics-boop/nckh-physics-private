@@ -17,7 +17,7 @@ export const B24: Lesson = {
   worksheet: "/learning/B24-worksheet.pdf",
   blocks: [
     {
-      id: "dudoan", stage: "truoc", type: "predict", kind: "cau-hoi", yc: ["YC8"], sgk: "tr. 114–118",
+      id: "dudoan", stage: "truoc", act: "1.2", type: "predict", kind: "cau-hoi", yc: ["YC8"], sgk: "tr. 114–118",
       title: "Phiếu dự đoán", minutes: 4,
       lead: "Trả lời theo suy nghĩ của em trước khi xem phim.",
       product: "Phiếu dự đoán có lí do",
@@ -73,8 +73,8 @@ export const B24: Lesson = {
         },
       ]),
     {
-      id: "lo", stage: "truoc", type: "activity", activity: "nuclear_power_energy_flow", kind: "mo-phong", yc: ["YC8"], sgk: "tr. 114–115",
-      title: "Theo dòng năng lượng, chỉnh thanh điều khiển", minutes: 8,
+      id: "lo", stage: "truoc", act: "1.3", type: "activity", activity: "nuclear_power_energy_flow", kind: "mo-phong", yc: ["YC8"], sgk: "tr. 114–115",
+      title: "Dòng năng lượng và thanh điều khiển", minutes: 8,
       lead: "Đổi mức cắm thanh điều khiển. Đoán số phân hạch tăng hay giảm rồi mới chạy.",
       product: "Bảng ba mức cắm và xu hướng quan sát được",
       teacher: "Nhắc đây là mô hình khái niệm, không phải hướng dẫn vận hành lò.",
@@ -84,7 +84,7 @@ export const B24: Lesson = {
       ],
     },
     {
-      id: "quiz", stage: "truoc", type: "quiz", kind: "cau-hoi", yc: ["YC8", "YC15"], sgk: "tr. 114–118",
+      id: "quiz", stage: "truoc", act: "1.3", type: "quiz", kind: "cau-hoi", yc: ["YC8", "YC15"], sgk: "tr. 114–118",
       title: "Sáu câu kiểm tra nhanh", minutes: 6,
       lead: "Chọn xong bấm kiểm tra để biết ngay sai ở đâu.",
       product: "Kết quả quiz 6 câu",
@@ -131,8 +131,8 @@ export const B24: Lesson = {
     askTeacher(["YC8"], "Ví dụ: Em không rõ chất thải hạt nhân để ở đâu. Em đã đọc trang 116 nhưng chưa thấy nói cất trong bao lâu."),
 
     {
-      id: "bavong", stage: "trong", period: 1, type: "sort", kind: "infographic", yc: ["YC8"], sgk: "tr. 115, Hình 24.3",
-      title: "Ba dòng nước không trộn vào nhau", minutes: 14,
+      id: "bavong", stage: "trong", act: "2.2", period: 1, type: "sort", kind: "infographic", yc: ["YC8"], sgk: "tr. 115, Hình 24.3",
+      title: "Ba dòng nước trong nhà máy điện hạt nhân", minutes: 14,
       lead: "Nhà máy kiểu lò nước áp lực có ba dòng nước. Xếp mỗi mô tả vào đúng dòng.",
       product: "Bảng ba dòng nước",
       teacher: "Sau khi xếp, hỏi: nếu ống trong bộ trao đổi nhiệt bị thủng thì điều gì đáng lo? Câu này nối sang phần an toàn.",
@@ -153,8 +153,8 @@ export const B24: Lesson = {
       ],
     },
     {
-      id: "nhamay", stage: "trong", period: 1, type: "exercises", kind: "cau-hoi", yc: ["YC8"], sgk: "tr. 116, 121",
-      title: "Một nhà máy ăn bao nhiêu uranium?", minutes: 24,
+      id: "nhamay", stage: "trong", act: "2.3", period: 1, type: "exercises", kind: "cau-hoi", yc: ["YC8"], sgk: "tr. 116, 121",
+      title: "Lượng uranium dùng trong một năm", minutes: 27,
       lead: "Bài của sách, tách thành hai bước. So với than để thấy vì sao gọi là mật độ năng lượng cao.",
       product: "Lời giải có đơn vị và một câu nhận xét",
       teacher: "Nhóm yếu làm bước 1. Nhóm mạnh tính thêm số xe tải 20 tấn chở than tương đương.",
@@ -178,22 +178,22 @@ export const B24: Lesson = {
       ],
     },
     {
-      id: "bando", stage: "trong", period: 2, type: "group", tool: "mindmap", kind: "tu-duy", yc: ["YC8"], sgk: "tr. 116–118",
-      title: "Bản đồ tư duy: phóng xạ giúp gì cho đời sống?", minutes: 12,
+      id: "bando", stage: "trong", act: "2.4", period: 2, type: "group", tool: "mindmap", kind: "tu-duy", yc: ["YC8"], sgk: "tr. 116–118",
+      title: "Sơ đồ tư duy: ứng dụng của đồng vị phóng xạ", minutes: 13,
       lead: "Mỗi bạn phụ trách một nhánh: y học, nông nghiệp, công nghiệp. Mỗi ý phải ghi cơ chế, không chỉ ghi tên ứng dụng.",
       product: "Bản đồ tư duy của nhóm",
       teacher: "Khen ý có ghi cơ chế, ví dụ “tia γ phá DNA của vi khuẩn”, hơn ý chỉ ghi “bảo quản thực phẩm”.",
     },
     {
-      id: "hoidong", stage: "trong", period: 2, type: "group", tool: "roleplay", kind: "dong-vai", yc: ["YC8", "YC15"], sgk: "tr. 114–116",
+      id: "hoidong", stage: "trong", act: "2.5", period: 2, type: "group", tool: "roleplay", kind: "dong-vai", yc: ["YC8", "YC15"], sgk: "tr. 114–116",
       title: "Hội đồng xét dự án nhà máy điện hạt nhân", minutes: 22,
       lead: "Chính quyền địa phương đang cân nhắc xây một nhà máy điện hạt nhân. Nhóm em đại diện cho ai? Bảo vệ quan điểm bằng kiến thức về năng lượng liên kết và an toàn hạt nhân.",
       product: "Phiếu lập luận của nhóm và câu trả lời phản biện",
       teacher: "Chấm chất lượng lập luận, không chấm phe nào thắng. Mỗi nhóm phải trả lời ít nhất một câu phản biện.",
     },
     {
-      id: "tinhhuong", stage: "trong", period: 2, type: "cases", kind: "dong-vai", yc: ["YC8", "YC15"], sgk: "tr. 116–118",
-      title: "Hai chuyện ngoài đời", minutes: 8,
+      id: "tinhhuong", stage: "trong", act: "2.6", period: 2, type: "cases", kind: "dong-vai", yc: ["YC8", "YC15"], sgk: "tr. 116–118",
+      title: "Hai tình huống thực tiễn", minutes: 10,
       lead: "Chọn cách giải thích đúng và đánh dấu căn cứ.",
       product: "Lời giải thích có căn cứ",
       teacher: "Tình huống 1 gỡ hiểu lầm chiếu xạ là nhiễm xạ. Nhắc lại dự đoán đầu bài.",
@@ -226,8 +226,8 @@ export const B24: Lesson = {
     },
 
     {
-      id: "nhanh", stage: "sau", type: "branch", kind: "cau-hoi", yc: ["YC8", "YC15"],
-      title: "Quiz tự chọn đường", minutes: 7,
+      id: "nhanh", stage: "sau", act: "3.1", type: "branch", kind: "cau-hoi", yc: ["YC8", "YC15"],
+      title: "Quiz phân nhánh", minutes: 7,
       lead: "Sai câu nào, em được chỉ đúng chỗ cần xem lại rồi thử câu khác cùng ý.",
       product: "Điểm quiz và danh sách phần cần ôn",
       teacher: "Giao học liệu bù theo nhánh học sinh rẽ vào.",
@@ -283,15 +283,15 @@ export const B24: Lesson = {
       ],
     },
     {
-      id: "infographic", stage: "sau", type: "infographic", view: "sheet", kind: "infographic", yc: ["YC8"], sgk: "tr. 114–118",
+      id: "infographic", stage: "sau", act: "3.1", type: "infographic", view: "sheet", kind: "infographic", yc: ["YC8"], sgk: "tr. 114–118",
       title: "Infographic: từ phân hạch tới bóng đèn", minutes: 4,
       lead: "Đọc ba điểm trên hình rồi kể lại cho người nhà nghe trong một phút.",
       product: "Một câu hỏi người nhà đã hỏi em",
       teacher: "In khổ A3 dán ở lớp.",
     },
     {
-      id: "phantu", stage: "sau", type: "reflect", kind: "cau-hoi", yc: ["YC8"], recall: ["dudoan.traicay", "dudoan.traicay.lido", "dudoan.khoi"],
-      title: "Em đã đổi ý ở đâu?", minutes: 7,
+      id: "phantu", stage: "sau", act: "3.2", type: "reflect", kind: "cau-hoi", yc: ["YC8"], recall: ["dudoan.traicay", "dudoan.traicay.lido", "dudoan.khoi"],
+      title: "Phản tư: ý kiến của em về công nghiệp hạt nhân", minutes: 7,
       lead: "Đọc lại dự đoán ban đầu rồi viết ngắn gọn.",
       product: "Ý kiến cá nhân có hai căn cứ",
       teacher: "Đánh giá căn cứ và nguồn, không đánh giá quan điểm ủng hộ hay phản đối.",

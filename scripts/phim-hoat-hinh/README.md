@@ -7,9 +7,9 @@ Mỗi phim là một tệp kịch bản trong `phim/`: lời thoại, tiếng đ
 
 ## Sửa lời thoại
 
-1. Mở `phim/b23.mjs`, sửa câu trong `beats`. Mỗi câu có dạng `["người nói", "lời"]`. Từ khó đọc thì thêm `{ say: "cách đọc" }`.
+1. Mở `phim/b23.mjs`, sửa câu trong `beats`. Mỗi câu có dạng `["người nói", "lời"]`. Từ khó đọc thì thêm `{ say: "cách đọc" }`. Giọng của từng nhân vật khai báo trong `VOICES` ở đầu `giong.py`.
 2. Chạy `PHIM_TOOLS=<thư mục> node scripts/phim-hoat-hinh/dung.mjs B23 giong` để nghe lại giọng và xem mốc dừng.
-3. Chạy lại không có chữ `giong` để dựng cả phim. Phim 7 phút mất khoảng hai phút trên máy bốn nhân.
+3. Chạy lại không có chữ `giong` để dựng cả phim. Trên máy bốn nhân, phim 7 phút mất khoảng hai phút để vẽ; đọc lại toàn bộ lời mất khoảng 20 phút, câu nào không đổi thì dùng lại bản đã đọc.
 
 `xem.mjs` in một bảng hình để soát nhanh, `nghe-lai.py` kiểm tra lời có bị nhạc che không.
 
@@ -17,8 +17,7 @@ Mỗi phim là một tệp kịch bản trong `phim/`: lời thoại, tiếng đ
 
 | Đường dẫn | Nguồn |
 |---|---|
-| `tts/venv` | `pip install piper-tts sherpa-onnx numpy scipy` |
-| `tts/m1/` | giải nén `vits-piper-vi_VN-vais1000-medium` từ trang phát hành `tts-models` của k2-fsa/sherpa-onnx |
+| `giong/venv` | `pip install vieneu sherpa-onnx numpy scipy soundfile`. Lần chạy đầu tự tải mô hình VieNeu-TTS v3 Turbo từ Hugging Face |
 | `tts/asr/` | giải nén `sherpa-onnx-zipformer-vi-int8-2025-04-20` từ trang `asr-models` |
 | `film/node_modules` | `npm i @napi-rs/canvas` |
 | `film/fonts` | `BVP-400/600/700.ttf` (Be Vietnam Pro), `Phudu-500/800.ttf`, `Noto-600.ttf` (Noto Sans), `NotoMath.ttf`, tải từ Google Fonts |
@@ -27,4 +26,4 @@ Máy cần có `ffmpeg`.
 
 ## Bản quyền
 
-Giọng đọc: bộ giọng VAIS-1000, giấy phép CC BY 4.0, có ghi nguồn ở cuối mỗi phim. Nhạc, tiếng động và hình vẽ do mã trong thư mục này tạo ra. Phông chữ theo giấy phép SIL OFL.
+Giọng đọc: mô hình và các giọng có sẵn của [VieNeu-TTS v3 Turbo](https://github.com/pnnbao97/VieNeu-TTS), giấy phép Apache 2.0, có ghi nguồn ở cuối mỗi phim. Đây là giọng tổng hợp, web ghi rõ điều đó dưới mỗi phim. Nhạc, tiếng động và hình vẽ do mã trong thư mục này tạo ra. Phông chữ theo giấy phép SIL OFL.

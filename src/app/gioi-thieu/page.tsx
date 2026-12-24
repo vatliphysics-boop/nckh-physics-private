@@ -12,10 +12,10 @@ export default function AboutPage() {
       <section className={styles.section}><h2>Năm sản phẩm của đề tài</h2><ul className={styles.rules}>
         <li>Quy trình thiết kế học liệu số và <Link className={styles.inline} href="/hoc-lieu">bộ học liệu số</Link> theo Chương trình giáo dục phổ thông 2018.</li>
         <li><a className={styles.inline} href="/giao-vien/huong-dan-dung-ai-tao-hoc-lieu.docx" download>Hướng dẫn dùng AI tạo sinh</a> để tạo học liệu số ở trường THPT.</li>
-        <li><Link className={styles.inline} href="/giao-vien#tl">Ba kế hoạch dạy học</Link> chương Vật lí hạt nhân theo tiến trình ba giai đoạn.</li>
+        <li><Link className={styles.inline} href="/giao-vien#tl">Ba kế hoạch dạy học</Link> chương Vật lí hạt nhân theo tiến trình ba giai đoạn, soạn thành năm giáo án, mỗi bài một giáo án.</li>
         <li>Bộ công cụ đánh giá năng lực tự học, nằm trong <a className={styles.inline} href="/giao-vien/phuong-an-thuc-nghiem-su-pham.docx" download>phương án thực nghiệm</a>.</li>
         <li>Kết quả thử nghiệm tại một trường THPT. Chưa có, sẽ bổ sung sau khi dạy thật.</li></ul></section>
-      <section className={styles.section}><h2>Đang ở đâu</h2><p className={styles.note}>Học liệu và giáo án đã có, đang chờ giảng viên và giáo viên góp ý. Chưa tổ chức thực nghiệm, nên trang này chưa đưa ra nhận định nào về hiệu quả đối với học sinh.</p></section>
+      <section className={styles.section}><h2>Đang ở đâu</h2><p className={styles.note}>Học liệu và giáo án đã có, đang chờ giảng viên hướng dẫn duyệt. Chưa tổ chức thực nghiệm, nên trang này chưa đưa ra nhận định nào về hiệu quả đối với học sinh.</p></section>
       <section className={styles.section}><h2>AI được dùng ở đâu</h2><ul className={styles.rules}>
         <li>Hỗ trợ soạn nháp câu hỏi, kịch bản phim, mã mô phỏng. Nhóm đối chiếu với sách giáo khoa và kiểm tra lại từng phép tính.</li>
         <li>Giọng đọc trong phim là giọng tổng hợp tiếng Việt.</li>

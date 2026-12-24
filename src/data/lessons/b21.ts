@@ -17,7 +17,7 @@ export const B21: Lesson = {
   worksheet: "/learning/B21-worksheet.pdf",
   blocks: [
     {
-      id: "dudoan", stage: "truoc", type: "predict", kind: "cau-hoi", yc: ["YC1", "YC3"], sgk: "tr. 91–95",
+      id: "dudoan", stage: "truoc", act: "1.2", type: "predict", kind: "cau-hoi", yc: ["YC1", "YC3"], sgk: "tr. 91–95",
       title: "Phiếu dự đoán", minutes: 4,
       lead: "Trả lời theo suy nghĩ của em trước khi xem phim. Không chấm đúng sai.",
       product: "Phiếu dự đoán có lí do",
@@ -73,8 +73,8 @@ export const B21: Lesson = {
         },
       ]),
     {
-      id: "tanxa", stage: "truoc", type: "activity", activity: "rutherford_alpha_scattering", kind: "mo-phong", yc: ["YC1"], sgk: "tr. 91–92",
-      title: "Bắn hạt α, so hai đường bay", minutes: 8,
+      id: "tanxa", stage: "truoc", act: "1.3", type: "activity", activity: "rutherford_alpha_scattering", kind: "mo-phong", yc: ["YC1"], sgk: "tr. 91–92",
+      title: "Tán xạ hạt α: so sánh hai đường bay", minutes: 8,
       lead: "Đổi khoảng cách từ đường bay tới tâm hạt nhân. Trước mỗi lần chạy, chỉ tay vào chỗ em nghĩ hạt sẽ tới.",
       product: "Hai điều kiện đã thử và góc lệch tương ứng",
       teacher: "Kiểm tra học sinh có đổi một yếu tố mỗi lần hay không.",
@@ -84,7 +84,7 @@ export const B21: Lesson = {
       ],
     },
     {
-      id: "quiz", stage: "truoc", type: "quiz", kind: "cau-hoi", yc: ["YC1", "YC2", "YC3"], sgk: "tr. 91–95",
+      id: "quiz", stage: "truoc", act: "1.3", type: "quiz", kind: "cau-hoi", yc: ["YC1", "YC2", "YC3"], sgk: "tr. 91–95",
       title: "Sáu câu kiểm tra nhanh", minutes: 6,
       lead: "Chọn xong bấm kiểm tra để biết ngay sai ở đâu.",
       product: "Kết quả quiz 6 câu",
@@ -131,8 +131,8 @@ export const B21: Lesson = {
     askTeacher(["YC1"], "Ví dụ: Em không hiểu vì sao electron không làm hạt α bật lại. Em nghĩ do electron nhẹ nhưng chưa chắc."),
 
     {
-      id: "mohinh", stage: "trong", period: 1, type: "cases", kind: "dong-vai", yc: ["YC1", "YC3"], sgk: "tr. 91–92",
-      title: "Mô hình nào chịu được bằng chứng?", minutes: 17,
+      id: "mohinh", stage: "trong", act: "2.2", period: 1, type: "cases", kind: "dong-vai", yc: ["YC1", "YC3"], sgk: "tr. 91–92",
+      title: "Lựa chọn mô hình nguyên tử từ kết quả tán xạ", minutes: 17,
       lead: "Nhóm chọn kết luận và đánh dấu bằng chứng dùng để bảo vệ nó. Bằng chứng không liên quan thì đừng chọn.",
       product: "Kết luận kèm bằng chứng",
       teacher: "Tách rõ hai loại câu: điều quan sát được và điều suy ra. Yêu cầu nhóm nói “vì thấy… nên…”.",
@@ -164,8 +164,8 @@ export const B21: Lesson = {
       ],
     },
     {
-      id: "kichthuoc", stage: "trong", period: 1, type: "exercises", kind: "cau-hoi", yc: ["YC1"], sgk: "tr. 92–94",
-      title: "Hạt nhân nhỏ cỡ nào?", minutes: 20,
+      id: "kichthuoc", stage: "trong", act: "2.3", period: 1, type: "exercises", kind: "cau-hoi", yc: ["YC1"], sgk: "tr. 92–94",
+      title: "Ước lượng kích thước hạt nhân", minutes: 23,
       lead: "Ghi phép tính vào phiếu rồi nhập đáp số.",
       product: "Ba phép tính có đơn vị",
       teacher: "Bài 3 cho kết quả khác Bảng 21.1 của bản mẫu sách. Để học sinh ghi nhận sự lệch và bàn về giới hạn của công thức gần đúng, không sửa số cho khớp.",
@@ -197,8 +197,8 @@ export const B21: Lesson = {
       ],
     },
     {
-      id: "dunghat", stage: "trong", period: 2, type: "activity", activity: "nuclear_structure_builder", kind: "mo-phong", yc: ["YC2", "YC3"], sgk: "tr. 92–95",
-      title: "Tự dựng hạt nhân", minutes: 12,
+      id: "dunghat", stage: "trong", act: "2.4", period: 2, type: "activity", activity: "nuclear_structure_builder", kind: "mo-phong", yc: ["YC2", "YC3"], sgk: "tr. 92–95",
+      title: "Dựng hạt nhân và viết kí hiệu hạt nhân", minutes: 16,
       lead: "Thêm bớt proton và neutron. Trước khi đổi, nói cho bạn nghe nguyên tố có thay đổi không.",
       product: "Ba hạt nhân có kí hiệu đúng",
       teacher: "Hỏi: thứ gì quyết định tên nguyên tố? Thứ gì chỉ đổi khối lượng?",
@@ -208,8 +208,8 @@ export const B21: Lesson = {
       ],
     },
     {
-      id: "the", stage: "trong", period: 2, type: "sort", kind: "cau-hoi", yc: ["YC2", "YC3"], sgk: "tr. 95",
-      title: "Ai là đồng vị của ai?", minutes: 12,
+      id: "the", stage: "trong", act: "2.5", period: 2, type: "sort", kind: "cau-hoi", yc: ["YC2", "YC3"], sgk: "tr. 95",
+      title: "Phân loại đồng vị", minutes: 12,
       lead: "Mỗi thẻ là một hạt nhân. Xếp vào đúng nguyên tố.",
       product: "Ba nhóm đồng vị",
       teacher: "Ba thẻ cuối cho A và N, học sinh phải tự tìm Z. Đây là chỗ lộ lỗi lấy A làm tên nguyên tố.",
@@ -231,8 +231,8 @@ export const B21: Lesson = {
       ],
     },
     {
-      id: "kihieu", stage: "trong", period: 2, type: "exercises", kind: "cau-hoi", yc: ["YC2"], sgk: "tr. 94–95",
-      title: "Đọc kí hiệu hạt nhân", minutes: 14,
+      id: "kihieu", stage: "trong", act: "2.6", period: 2, type: "exercises", kind: "cau-hoi", yc: ["YC2"], sgk: "tr. 94–95",
+      title: "Hạt nhân dùng trong y học và khảo cổ", minutes: 17,
       lead: "Ba hạt nhân dùng thật trong y học và khảo cổ.",
       product: "Lời giải có công thức N = A – Z",
       teacher: "Bài 3 đi từ điện tích ngược về số proton. Học sinh yếu có thể làm bài 1 và 2.",
@@ -260,8 +260,8 @@ export const B21: Lesson = {
     },
 
     {
-      id: "nhanh", stage: "sau", type: "branch", kind: "cau-hoi", yc: ["YC1", "YC2", "YC3"],
-      title: "Quiz tự chọn đường", minutes: 7,
+      id: "nhanh", stage: "sau", act: "3.1", type: "branch", kind: "cau-hoi", yc: ["YC1", "YC2", "YC3"],
+      title: "Quiz phân nhánh", minutes: 7,
       lead: "Sai câu nào, em được chỉ đúng chỗ cần xem lại rồi thử câu khác cùng ý.",
       product: "Điểm quiz và danh sách phần cần ôn",
       teacher: "Giao học liệu bù theo nhánh học sinh rẽ vào.",
@@ -317,15 +317,15 @@ export const B21: Lesson = {
       ],
     },
     {
-      id: "lichsu", stage: "sau", type: "infographic", view: "history", kind: "infographic", yc: ["YC1", "YC3"],
+      id: "lichsu", stage: "sau", act: "3.1", type: "infographic", view: "history", kind: "infographic", yc: ["YC1", "YC3"],
       title: "Dòng thời gian tìm ra hạt nhân", minutes: 5,
       lead: "Bốn mốc, mỗi mốc có một bằng chứng làm người ta đổi ý.",
       product: "Một mốc em thấy bất ngờ nhất và lí do",
       teacher: "Dùng để bàn về cách khoa học thay đổi khi có bằng chứng mới.",
     },
     {
-      id: "phantu", stage: "sau", type: "reflect", kind: "cau-hoi", yc: ["YC1"], recall: ["dudoan.lavang", "dudoan.lavang.lido", "dudoan.kichthuoc"],
-      title: "Em đã đổi ý ở đâu?", minutes: 6,
+      id: "phantu", stage: "sau", act: "3.2", type: "reflect", kind: "cau-hoi", yc: ["YC1"], recall: ["dudoan.lavang", "dudoan.lavang.lido", "dudoan.kichthuoc"],
+      title: "Phản tư: bằng chứng nào làm em đổi cách hiểu?", minutes: 6,
       lead: "Đọc lại dự đoán ban đầu của em rồi viết ngắn gọn.",
       product: "Phản tư cá nhân có dẫn bằng chứng",
       teacher: "Tìm câu nêu được bằng chứng cụ thể từ thí nghiệm hoặc mô phỏng.",

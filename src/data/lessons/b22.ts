@@ -17,7 +17,7 @@ export const B22: Lesson = {
   worksheet: "/learning/B22-worksheet.pdf",
   blocks: [
     {
-      id: "dudoan", stage: "truoc", type: "predict", kind: "cau-hoi", yc: ["YC5", "YC6"], sgk: "tr. 98–100",
+      id: "dudoan", stage: "truoc", act: "1.2", type: "predict", kind: "cau-hoi", yc: ["YC5", "YC6"], sgk: "tr. 98–100",
       title: "Phiếu dự đoán", minutes: 4,
       lead: "Trả lời theo suy nghĩ của em trước khi xem phim.",
       product: "Phiếu dự đoán có lí do",
@@ -79,7 +79,7 @@ export const B22: Lesson = {
         },
       ]),
     {
-      id: "lienket", stage: "truoc", type: "activity", activity: "binding_energy_lab", kind: "mo-phong", yc: ["YC6"], sgk: "tr. 98–100",
+      id: "lienket", stage: "truoc", act: "1.3", type: "activity", activity: "binding_energy_lab", kind: "mo-phong", yc: ["YC6"], sgk: "tr. 98–100",
       title: "Đọc đồ thị năng lượng liên kết riêng", minutes: 8,
       lead: "Chọn vài hạt nhân nhẹ, trung bình và nặng. Đoán hạt nào nằm cao nhất trước khi xem.",
       product: "Ba hạt nhân và năng lượng liên kết riêng của chúng",
@@ -90,7 +90,7 @@ export const B22: Lesson = {
       ],
     },
     {
-      id: "quiz", stage: "truoc", type: "quiz", kind: "cau-hoi", yc: ["YC5", "YC6", "YC7"], sgk: "tr. 96–103",
+      id: "quiz", stage: "truoc", act: "1.3", type: "quiz", kind: "cau-hoi", yc: ["YC5", "YC6", "YC7"], sgk: "tr. 96–103",
       title: "Sáu câu kiểm tra nhanh", minutes: 6,
       lead: "Chọn xong bấm kiểm tra để biết ngay sai ở đâu.",
       product: "Kết quả quiz 6 câu",
@@ -137,8 +137,8 @@ export const B22: Lesson = {
     askTeacher(["YC5"], "Ví dụ: Em không hiểu khối lượng hụt đi mà số hạt vẫn đủ. Em nghĩ mỗi hạt nhẹ đi một chút, có đúng không?"),
 
     {
-      id: "canhatnhan", stage: "trong", period: 1, type: "exercises", kind: "cau-hoi", yc: ["YC5"], sgk: "tr. 99–100",
-      title: "Cân hạt nhân helium", minutes: 22,
+      id: "canhatnhan", stage: "trong", act: "2.2", period: 1, type: "exercises", kind: "cau-hoi", yc: ["YC5"], sgk: "tr. 99–100",
+      title: "Độ hụt khối và năng lượng liên kết của hạt nhân helium", minutes: 22,
       lead: "Dùng m_p = 1,00728 u, m_n = 1,00866 u, 1 u·c² = 931,5 MeV. Làm lần lượt, bài sau dùng kết quả bài trước.",
       product: "Lời giải ba bước có đơn vị",
       teacher: "Bản mẫu sách ghi khối lượng hạt nhân He-4 là 4,00015 u; giá trị chuẩn là 4,00151 u. Đối chiếu bản in trước giờ dạy. Bài này dùng giá trị chuẩn.",
@@ -170,8 +170,8 @@ export const B22: Lesson = {
       ],
     },
     {
-      id: "emc2", stage: "trong", period: 1, type: "cases", kind: "dong-vai", yc: ["YC5"], sgk: "tr. 100",
-      title: "E = mc² nói gì, không nói gì?", minutes: 15,
+      id: "emc2", stage: "trong", act: "2.3", period: 1, type: "cases", kind: "dong-vai", yc: ["YC5"], sgk: "tr. 100",
+      title: "Ý nghĩa của hệ thức E = mc²", minutes: 18,
       lead: "Hai câu nói hay gặp trên mạng. Nhóm quyết định câu nào sai ở đâu.",
       product: "Lời sửa cho từng câu nói",
       teacher: "Chốt: số nucleon không đổi, khối lượng nghỉ giảm, năng lượng toả ra tương ứng. Tránh nói “khối lượng biến thành hư không”.",
@@ -203,8 +203,8 @@ export const B22: Lesson = {
       ],
     },
     {
-      id: "bangben", stage: "trong", period: 2, type: "exercises", kind: "du-lieu", yc: ["YC6"], sgk: "tr. 98–100",
-      title: "Ai bền hơn: sắt hay uranium?", minutes: 20,
+      id: "bangben", stage: "trong", act: "2.4", period: 2, type: "exercises", kind: "du-lieu", yc: ["YC6"], sgk: "tr. 98–100",
+      title: "So sánh độ bền vững của các hạt nhân", minutes: 24,
       lead: "Tính năng lượng liên kết riêng từ số liệu cho sẵn, rồi trả lời lại câu dự đoán.",
       product: "Bảng ba hạt nhân xếp theo độ bền vững",
       teacher: "Cho học sinh ghi thêm He-4 của tiết 1 vào bảng rồi xếp thứ tự. Nhắc: đây là cách so sánh ở mức phổ thông.",
@@ -232,8 +232,8 @@ export const B22: Lesson = {
       ],
     },
     {
-      id: "vungbe", stage: "trong", period: 2, type: "sort", kind: "cau-hoi", yc: ["YC6"], sgk: "tr. 98, Hình 22.3",
-      title: "Đặt hạt nhân lên đồ thị", minutes: 17,
+      id: "vungbe", stage: "trong", act: "2.5", period: 2, type: "sort", kind: "cau-hoi", yc: ["YC6"], sgk: "tr. 98, Hình 22.3",
+      title: "Phân tích đồ thị năng lượng liên kết riêng", minutes: 21,
       lead: "Dựa vào Hình 22.3 của sách, xếp mỗi hạt nhân vào đúng vùng.",
       product: "Bảng ba vùng của đồ thị",
       teacher: "Từ ba vùng, hỏi: muốn toả năng lượng thì hạt nhân nhẹ nên ghép hay tách? Hạt nhân nặng thì sao? Câu này dẫn sang tiết 3.",
@@ -254,8 +254,8 @@ export const B22: Lesson = {
       ],
     },
     {
-      id: "canbang", stage: "trong", period: 3, type: "activity", activity: "nuclear_reaction_balancer", kind: "mo-phong", yc: ["YC4", "YC7"], sgk: "tr. 96–97",
-      title: "Cân bằng phương trình hạt nhân", minutes: 10,
+      id: "canbang", stage: "trong", act: "2.6", period: 3, type: "activity", activity: "nuclear_reaction_balancer", kind: "mo-phong", yc: ["YC4", "YC7"], sgk: "tr. 96–97",
+      title: "Hoàn thành phương trình phản ứng hạt nhân", minutes: 14,
       lead: "Đếm A và Z ở hai vế trước khi bấm kiểm tra.",
       product: "Hai phương trình đã cân bằng",
       teacher: "Yêu cầu học sinh viết hai dòng: tổng A trái – phải, tổng Z trái – phải.",
@@ -264,8 +264,8 @@ export const B22: Lesson = {
       ],
     },
     {
-      id: "phanhach", stage: "trong", period: 3, type: "sort", kind: "cau-hoi", yc: ["YC7"], sgk: "tr. 100–103",
-      title: "Phân hạch hay tổng hợp?", minutes: 10,
+      id: "phanhach", stage: "trong", act: "2.7", period: 3, type: "sort", kind: "cau-hoi", yc: ["YC7"], sgk: "tr. 100–103",
+      title: "So sánh phân hạch và tổng hợp hạt nhân", minutes: 10,
       lead: "Xếp thẻ rồi nêu một điểm giống nhau của hai loại phản ứng.",
       product: "Bảng so sánh phân hạch và tổng hợp",
       teacher: "Điểm giống nhau cần chốt: cả hai đều đưa nucleon tới trạng thái liên kết chặt hơn nên toả năng lượng.",
@@ -285,8 +285,8 @@ export const B22: Lesson = {
       ],
     },
     {
-      id: "nangluong", stage: "trong", period: 3, type: "exercises", kind: "cau-hoi", yc: ["YC7"], sgk: "tr. 97, 101",
-      title: "Một ki-lô-gam uranium bằng bao nhiêu tấn than?", minutes: 18,
+      id: "nangluong", stage: "trong", act: "2.8", period: 3, type: "exercises", kind: "cau-hoi", yc: ["YC7"], sgk: "tr. 97, 101",
+      title: "Năng lượng phân hạch của 1 kg uranium-235", minutes: 21,
       lead: "Hai bài của sách. Bài 2 cần cẩn thận với luỹ thừa.",
       product: "Lời giải có đơn vị",
       teacher: "Bài 2 làm theo nhóm hai người: một người tính số hạt nhân, một người tính năng lượng, rồi ghép.",
@@ -310,8 +310,8 @@ export const B22: Lesson = {
     },
 
     {
-      id: "nhanh", stage: "sau", type: "branch", kind: "cau-hoi", yc: ["YC4", "YC5", "YC6", "YC7"],
-      title: "Quiz tự chọn đường", minutes: 8,
+      id: "nhanh", stage: "sau", act: "3.1", type: "branch", kind: "cau-hoi", yc: ["YC4", "YC5", "YC6", "YC7"],
+      title: "Quiz phân nhánh", minutes: 8,
       lead: "Sai câu nào, em được chỉ đúng chỗ cần xem lại rồi thử câu khác cùng ý.",
       product: "Điểm quiz và danh sách phần cần ôn",
       teacher: "Giao học liệu bù theo nhánh học sinh rẽ vào.",
@@ -383,15 +383,15 @@ export const B22: Lesson = {
       ],
     },
     {
-      id: "infographic", stage: "sau", type: "infographic", view: "sheet", kind: "infographic", yc: ["YC6", "YC7"], sgk: "tr. 96–103",
+      id: "infographic", stage: "sau", act: "3.1", type: "infographic", view: "sheet", kind: "infographic", yc: ["YC6", "YC7"], sgk: "tr. 96–103",
       title: "Infographic: phản ứng hạt nhân", minutes: 3,
       lead: "Đọc ba điểm trên hình rồi tự che lại và kể cho bạn nghe.",
       product: "Lời kể ngắn không nhìn hình",
       teacher: "In khổ A3 dán ở lớp.",
     },
     {
-      id: "phantu", stage: "sau", type: "reflect", kind: "cau-hoi", yc: ["YC5"], recall: ["dudoan.can", "dudoan.can.lido", "dudoan.ben"],
-      title: "Em đã đổi ý ở đâu?", minutes: 6,
+      id: "phantu", stage: "sau", act: "3.2", type: "reflect", kind: "cau-hoi", yc: ["YC5"], recall: ["dudoan.can", "dudoan.can.lido", "dudoan.ben"],
+      title: "Phản tư: phép tính hay đồ thị nào làm em đổi cách hiểu?", minutes: 6,
       lead: "Đọc lại dự đoán ban đầu của em rồi viết ngắn gọn.",
       product: "Phản tư cá nhân có dẫn số liệu",
       teacher: "Tìm câu dẫn được phép tính cụ thể.",

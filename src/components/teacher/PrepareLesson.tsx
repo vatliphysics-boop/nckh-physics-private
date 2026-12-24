@@ -18,7 +18,7 @@ export function PrepareLesson() {
   const [copied, setCopied] = useState(false);
   const [identity] = useIdentity();
   const origin = useSyncExternalStore(noop, () => window.location.origin, () => "");
-  const lesson = LESSONS[code], plan = LESSON_PLANS.find(p => p.lessons.includes(code));
+  const lesson = LESSONS[code], plan = LESSON_PLANS.find(p => p.lesson === code);
   const sheetText = sheet ?? identity.deployment, id = sheetText.trim() ? deploymentId(sheetText) : null;
   const klassOk = CLASS_PATTERN.test(klass);
   const link = origin && klassOk ? classLink(origin, code, stage, klass, id ?? undefined) : "";
@@ -33,13 +33,13 @@ export function PrepareLesson() {
         <h3>Bài {code.slice(1)}. {lesson.title}</h3>
         {STAGES.map(s => <div key={s.id} className={styles.stage}>
           <b>{s.name}<small>{lesson.minutes[s.id]}</small></b>
-          <span>{lesson.blocks.filter(b => b.stage === s.id && !b.extra).map(b => b.title).join("; ")}. <Link href={`/bai-hoc/${code}?giai-doan=${s.id}&gv=1`}>Mở kèm gợi ý giáo viên</Link></span>
+          <span>{lesson.blocks.filter(b => b.stage === s.id && !b.extra).map(b => b.title).join("; ").replace(/([^?])$/, "$1.")} <Link href={`/bai-hoc/${code}?giai-doan=${s.id}&gv=1`}>Mở kèm gợi ý giáo viên</Link></span>
         </div>)}
         <div className={styles.actions} style={{ marginTop: 14 }}>
-          {plan && <a className={styles.main} href={plan.file} download>Tải giáo án Word</a>}
+          {plan && <><a className={styles.main} href={plan.file} download>Tải giáo án</a><a className={styles.ghost} href={plan.appendix} download>Phụ lục, đáp án</a></>}
           {lesson.worksheet && <a className={styles.ghost} href={lesson.worksheet} target="_blank" rel="noreferrer">Phiếu giấy (PDF)</a>}
         </div>
-        {plan && <p className={styles.small}>Giáo án {plan.number}: {plan.title}, {plan.periods} tiết.</p>}
+        {plan && <p className={styles.small}>Giáo án {plan.periods} tiết, có phiếu học tập và rubric. Số hoạt động trong giáo án trùng với số ghi trên web.</p>}
       </div>
       <form className={`${styles.panel} ${styles.form}`} onSubmit={e => e.preventDefault()}>
         <h3>Tạo link gửi lớp</h3>

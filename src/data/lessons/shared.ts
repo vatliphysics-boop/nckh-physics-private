@@ -10,7 +10,7 @@ export function film(code: LessonCode, lead: string, teacher: string, yc: Outcom
   const timing = films[code] as FilmTiming;
   const minutes = Math.max(4, Math.round(timing.seconds / 60) + 1);
   return {
-    id: "phim", stage: "truoc", type: "video", kind: "hoat-hinh", yc,
+    id: "phim", stage: "truoc", act: "1.3", type: "video", kind: "hoat-hinh", yc,
     title: timing.title ? `Phim: ${timing.title}` : "Xem phim, dừng lại trả lời", minutes, lead,
     product: "Câu trả lời ở từng điểm dừng", teacher,
     src: `/videos/phim/${code.toLowerCase()}.mp4`,
@@ -18,7 +18,7 @@ export function film(code: LessonCode, lead: string, teacher: string, yc: Outcom
     captions: `/videos/phim/${code.toLowerCase()}.vi.vtt`,
     seconds: timing.seconds,
     checkpoints: questions.map(q => ({ ...q, at: timing.checkpoints[q.id] ?? 0, resume: timing.resume?.[q.id] ?? timing.checkpoints[q.id] ?? 0 })),
-    credit: "Phim do nhóm đề tài dựng. Giọng đọc tổng hợp tiếng Việt (VAIS-1000).",
+    credit: "Phim do nhóm đề tài dựng. Giọng đọc tổng hợp, nguồn ghi ở cuối phim.",
   };
 }
 
@@ -37,7 +37,7 @@ export function lecture(code: LessonCode, stage: Stage, yc: OutcomeId[], sgk: st
 
 export function askTeacher(yc: OutcomeId[], hint: string): BlockOf<"ask"> {
   return {
-    id: "hoi", stage: "truoc", type: "ask", kind: "cau-hoi", yc,
+    id: "hoi", stage: "truoc", act: "1.4", type: "ask", kind: "cau-hoi", yc,
     title: "Gửi câu hỏi cho tiết học", minutes: 3,
     lead: "Thầy cô đọc phần này trước giờ để chọn nội dung cần giải thích trên lớp.",
     product: "Một câu hỏi cụ thể",

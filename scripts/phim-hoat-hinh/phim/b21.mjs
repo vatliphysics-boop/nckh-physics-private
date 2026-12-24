@@ -30,7 +30,7 @@ export const film = {
         ["ke", "Phần tích điện dương trải đều khắp bánh. Còn electron lấm tấm bên trong, như nho khô."],
         ["ruth", "Muốn biết trong bánh có gì, cứ bắn thứ gì đó vào là biết!"],
         ["ke", "Đó là Ernest Rutherford. Ông chọn bắn hạt alpha vào một lá vàng cực mỏng."],
-        ["ke", "Người ngồi đếm là Geiger và Marsden. Marsden khi ấy mới hai mươi tuổi, còn đang là sinh viên."],
+        ["ke", "Người ngồi đếm là Geiger và Marsden. Marsden khi ấy mới hai mươi tuổi, còn đang là sinh viên.", { say: "Người ngồi đếm là Gai-gơ và Mát-đần. Mát-đần khi ấy mới hai mươi tuổi, còn đang là sinh viên." }],
       ],
       draw(p, s) {
         room(p, { wall: "#dfe3d6", floor: "#b7a58f" }); p.rect(640, 520, 560, 34, WOOD2, { r: 8, line: C.ink, width: 5 }); p.rect(690, 554, 28, 90, WOOD2, { line: C.ink, width: 5 }); p.rect(1120, 554, 28, 90, WOOD2, { line: C.ink, width: 5 });
@@ -199,7 +199,7 @@ export const film = {
         p.fill("#dfe8ea"); ground(p, 590, "#b9c8c6");
         if (s.since(1) < 0) { p.hero("an", 640, 400, 118, s.t, { talk: s.say("an"), arms: 1, mood: "vui", jump: Math.abs(Math.sin(s.t * 5)) * 20 }); for (let i = 0; i < 6; i++) p.text("★", 250 + i * 156, 170 + (i % 2) * 40, { size: 50, color: GOLD }); }
         else { const w = Math.sin(s.t * 26) * 4 * (1 - s.on(2, .3)); p.hero("p", 520 + w, 390, 92, s.t, { sign: "+", mood: "lo", look: 1 }); p.hero("p", 760 - w, 390, 92, s.t, { sign: "+", mood: "lo", look: -1, seed: 2 }); arrow(p, 400, 390, 250, 390, C.alphaDark, 12, s.on(1, .4, 2.4)); arrow(p, 880, 390, 1030, 390, C.alphaDark, 12, s.on(1, .4, 2.4)); p.shout("?", 640, 220, s.k("la", .3), { size: 190, back: C.white }); }
-        confetti(p, s.k("ket", 2.4)); endCard(p, s.on("ket", .5, 1), "Cú bật ngược", ["Bài 21. Cấu trúc hạt nhân", "Hình phóng to, không theo tỉ lệ. Thí nghiệm và câu ví đạn pháo có thật, lời thoại khác do nhóm sáng tác.", "Giọng đọc tổng hợp từ bộ giọng VAIS-1000 (CC BY 4.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
+        confetti(p, s.k("ket", 2.4)); endCard(p, s.on("ket", .5, 1), "Cú bật ngược", ["Bài 21. Cấu trúc hạt nhân", "Hình phóng to, không theo tỉ lệ. Thí nghiệm và câu ví đạn pháo có thật, lời thoại khác do nhóm sáng tác.", "Giọng đọc tổng hợp VieNeu-TTS v3 Turbo (Apache 2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
       },
     },
   ],

@@ -1,14 +1,14 @@
 import type { LessonCode } from "@/lib/lesson/types";
 
-/** Ba kế hoạch bài dạy theo cấu trúc mục 2.4–2.6 trong mẫu đề tài của giảng viên hướng dẫn. */
-export const LESSON_PLANS: { number: number; title: string; periods: number; lessons: LessonCode[]; file: string }[] = [
-  { number: 1, title: "Cấu trúc hạt nhân, độ hụt khối và năng lượng liên kết", periods: 4, lessons: ["B21", "B22"], file: "/giao-vien/giao-an-1-cau-truc-hat-nhan-nang-luong-lien-ket.docx" },
-  { number: 2, title: "Hiện tượng phóng xạ, định luật phóng xạ, chu kì bán rã", periods: 2, lessons: ["B23"], file: "/giao-vien/giao-an-2-hien-tuong-phong-xa.docx" },
-  { number: 3, title: "Phản ứng hạt nhân, năng lượng, ứng dụng và an toàn bức xạ", periods: 4, lessons: ["B22", "B24", "B25"], file: "/giao-vien/giao-an-3-phan-ung-ung-dung-an-toan.docx" },
+/** Mỗi bài một giáo án, kèm phụ lục có phiếu in, thẻ, đáp án và cách xử lí tình huống phát sinh. */
+export const LESSON_PLANS: { lesson: LessonCode; title: string; periods: number; file: string; appendix: string }[] = [
+  { lesson: "B21", title: "Cấu trúc hạt nhân", periods: 2, file: "/giao-vien/giao-an-bai-21-cau-truc-hat-nhan.docx", appendix: "/giao-vien/phu-luc-bai-21-cau-truc-hat-nhan.docx" },
+  { lesson: "B22", title: "Phản ứng hạt nhân và năng lượng liên kết", periods: 3, file: "/giao-vien/giao-an-bai-22-phan-ung-hat-nhan-va-nang-luong-lien-ket.docx", appendix: "/giao-vien/phu-luc-bai-22-phan-ung-hat-nhan-va-nang-luong-lien-ket.docx" },
+  { lesson: "B23", title: "Hiện tượng phóng xạ", periods: 2, file: "/giao-vien/giao-an-bai-23-hien-tuong-phong-xa.docx", appendix: "/giao-vien/phu-luc-bai-23-hien-tuong-phong-xa.docx" },
+  { lesson: "B24", title: "Công nghiệp hạt nhân", periods: 2, file: "/giao-vien/giao-an-bai-24-cong-nghiep-hat-nhan.docx", appendix: "/giao-vien/phu-luc-bai-24-cong-nghiep-hat-nhan.docx" },
+  { lesson: "B25", title: "Bài tập về vật lí hạt nhân", periods: 1, file: "/giao-vien/giao-an-bai-25-bai-tap-ve-vat-li-hat-nhan.docx", appendix: "/giao-vien/phu-luc-bai-25-bai-tap-ve-vat-li-hat-nhan.docx" },
 ];
-
-export const TEACHER_FILES = [
-  ...LESSON_PLANS.map(plan => ({ title: `Giáo án ${plan.number}. ${plan.title}`, about: `${plan.periods} tiết, bài ${plan.lessons.map(code => code.slice(1)).join(", ")}. Kèm phiếu học tập, đáp án, rubric và phương án khi có sự cố.`, file: plan.file })),
-  { title: "Phương án thực nghiệm sư phạm toàn chương", about: "Thiết kế, lịch, bộ công cụ đánh giá năng lực tự học, cách xử lí số liệu và các tình huống xấu nhất.", file: "/giao-vien/phuong-an-thuc-nghiem-su-pham.docx" },
+export const PROJECT_FILES: { title: string; about: string; file: string }[] = [
+  { title: "Phương án thực nghiệm sư phạm toàn chương", about: "Thiết kế, lịch, bộ công cụ đánh giá năng lực tự học, cách xử lí số liệu và các tình huống xấu nhất. Chỉ thực hiện khi giáo án đã được duyệt và nhà trường đồng ý.", file: "/giao-vien/phuong-an-thuc-nghiem-su-pham.docx" },
   { title: "Hướng dẫn dùng AI tạo sinh để tạo học liệu số", about: "Quy trình sáu bước, câu lệnh mẫu cho chín loại học liệu, bảng kiểm trước khi giao cho học sinh.", file: "/giao-vien/huong-dan-dung-ai-tao-hoc-lieu.docx" },
 ];

@@ -143,7 +143,7 @@ export const film = {
     { // 9. Bị chiếu khác với nhiễm
       beats: [
         ["ke", "Không đâu. Xoài chỉ bị tia đi xuyên qua, chứ không nhận thêm chất phóng xạ nào."], { cue: "khong", sfx: "ding", on: .06 },
-        ["ke", "Cũng như bạn chụp X-quang xong, bạn đâu có phát ra tia X.", { say: "cũng như bạn chụp ích quang xong, bạn đâu có phát ra tia ích." }],
+        ["ke", "Cũng như bạn chụp X-quang xong, bạn đâu có phát ra tia X.", { say: "Cũng như bạn chụp ích-quang xong, bạn đâu có phát ra tia ích." }],
         ["xoai", "Hú hồn!"],
       ],
       draw(p, s) { p.fill("#e6ebe4"); ground(p, 600, "#c5cfc4"); mango(p, 330, 430, 108, s.t, { talk: s.say("xoai"), mood: s.since(2) > 0 ? "vui" : "ranh", arms: s.since(2) > 0 ? 1 : .1, look: .6 }); p.shout("Không!", 330, 190, s.k("khong", .35) * (1 - s.on(1, .3)), { size: 120, back: C.white }); tag(p, "bị chiếu xạ", 880, 230, s.k(0, .4, 1.6), { size: 38, w: 420 }); tag(p, "nhiễm chất phóng xạ", 880, 400, s.k(0, .4, 3), { size: 38, w: 420 }); p.shout("≠", 880, 338, s.k(0, .3, 3), { size: 84, font: "Noto" }); tick(p, 1140, 230, 26, s.k(0, .3, 2)); cross(p, 1140, 400, 24, s.k(0, .3, 3.4)); if (s.since(1) > 0) p.human(880, 540, .5, s.t, { ...HS, arms: .5 }); },
@@ -161,7 +161,7 @@ export const film = {
         [[120, 430, "#d9b98a"], [250, 390, "#c9a98f"], [390, 440, "#e7dfce"]].forEach(([x, y, c]) => { p.rect(x - 52, y, 104, 560 - y, c, { line: C.ink, width: 5 }); p.path([[x - 66, y], [x, y - 54], [x + 66, y]], "#a5654a", { line: C.ink, close: true, width: 5 }); p.rect(x - 16, 512, 32, 46, "#6b4a32", { line: C.ink, width: 4 }); });
         if (s.since(2) < 0) { [["ít khí nhà kính khi vận hành", 0, 2.6, 1], ["an toàn rất nghiêm ngặt", 1, 1.2, 0], ["chất thải phải cất giữ rất lâu", 1, 3.4, 0]].forEach(([w, l, d, good], i) => { const k = s.k(l, .4, d); tag(p, w, 640, 110 + i * 82, k, { size: 34, w: 600 }); good ? tick(p, 985, 110 + i * 82, 24, k) : p.shout("!", 985, 136 + i * 82, k, { size: 76, color: C.alphaDark }); }); }
         else { p.shout("Có nên xây không?", 640, 150, s.k(2, .4, 1.6), { size: 104, back: C.white }); if (s.since(3) > -.2) p.hero("no", 640, 450, 96, s.t, { talk: s.say("no"), arms: 1, jump: Math.abs(Math.sin(s.t * 6)) * 16 }); }
-        confetti(p, s.k("ket", 2.4)); endCard(p, s.on("ket", .5, 1), "Chuyến đi của Nơ", ["Bài 24. Công nghiệp hạt nhân", "Hình đã giản lược, không theo tỉ lệ. Nhà máy vẽ theo sơ đồ lò nước áp lực.", "Giọng đọc tổng hợp từ bộ giọng VAIS-1000 (CC BY 4.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
+        confetti(p, s.k("ket", 2.4)); endCard(p, s.on("ket", .5, 1), "Chuyến đi của Nơ", ["Bài 24. Công nghiệp hạt nhân", "Hình đã giản lược, không theo tỉ lệ. Nhà máy vẽ theo sơ đồ lò nước áp lực.", "Giọng đọc tổng hợp VieNeu-TTS v3 Turbo (Apache 2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
       },
     },
   ],

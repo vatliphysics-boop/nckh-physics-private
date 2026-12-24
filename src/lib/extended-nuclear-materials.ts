@@ -135,7 +135,7 @@ export const EXTENDED_NUCLEAR_MATERIALS: MaterialItem[] = [
     id: "system-self-learning-rubric",
     title: "Phiếu quan sát và phản tư năng lực tự học",
     description:
-      "Bốn chỉ báo: mục tiêu/kế hoạch, theo dõi, giải thích có nguồn, tự điều chỉnh. Ghi mức biểu hiện và bằng chứng; khung đề xuất theo bài báo, chưa là thang đo đã kiểm định.",
+      "Mười chỉ báo tự học TH1 đến TH10 của đề tài, mỗi chỉ báo bốn mức kèm minh chứng. Cần thẩm định trước khi dùng làm công cụ nghiên cứu.",
     material_type: "colab",
     lesson_tag: "general",
     content_url: "/learning/guides/self-learning-rubric.html",

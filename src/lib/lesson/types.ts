@@ -65,6 +65,8 @@ export type ReflectPrompt = { id: string; label: string; hint: string };
 type Base = {
   id: string;
   stage: Stage;
+  /** Số hoạt động trong giáo án của bài, ví dụ "2.4". */
+  act?: string;
   /** Tiết thứ mấy trên lớp. */
   period?: number;
   title: string;

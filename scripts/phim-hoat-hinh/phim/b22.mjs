@@ -44,7 +44,7 @@ export const film = {
         ["ke", "Helium, sắt hay uranium cũng vậy, hạt nhân luôn nhẹ hơn tổng các nucleon rời tạo nên nó."],
         ["tt", "Nhưng phần hụt đi ấy biến đi đâu mới được?"],
         ["ke", "Muốn phá án, phải nhờ một chuyên gia."], { cue: "ein", sfx: ["thinh", "tada"], wait: .4 },
-        ["ein", "E bằng m c bình phương!", { say: "e bằng em xê bình phương!" }],
+        ["ein", "E bằng m c bình phương!", { say: "E bằng em xê bình phương!" }],
         ["ke", "Theo công thức của Einstein, phần khối lượng hụt đi tương ứng với điều gì?"],
         { stop: "emc", ask: "E = mc². Phần khối lượng hụt đi\ntương ứng với điều gì?" },
       ],
@@ -167,7 +167,7 @@ export const film = {
         ["ke", "Ở lớp, bạn sẽ tự cân hạt nhân, tính độ hụt khối, rồi xem hạt nhân nào bền nhất."], { cue: "ket", sfx: "tada", wait: .2 },
       ],
       draw(p, s) { ground(p, 600, "#33444c"); p.human(380, 345, 1.26, s.t, { ...TT, talk: s.say("tt"), arms: .5, look: .5 }); p.at(840, 360, q => { q.rect(-220, -150, 440, 300, "#d9b98a", { r: 12, line: C.ink, width: 6 }); q.rect(-220, -178, 170, 44, "#d9b98a", { r: 10, line: C.ink, width: 6 }); q.rect(-190, -118, 380, 236, C.white, { r: 6, line: C.ink, width: 4 }); q.text("E_(lk) = Δm·c^(2)", 0, 18, { size: 54, weight: 700, max: 350 }); const k = s.k("dong", .25); if (k) q.at(60, 78, r => { r.rect(-128, -36, 256, 66, null, { r: 8, line: C.alphaDark, width: 7 }); r.text("ĐÃ PHÁ ÁN", 0, 12, { size: 38, weight: 700, color: C.alphaDark }); }, { scale: 1 + 1.4 * (1 - out(k)), turn: -.12, alpha: k }); }, { turn: .03 });
-        confetti(p, s.k("ket", 2.4)); endCard(p, s.on("ket", .5, 1), "Vụ mất trộm trên bàn cân", ["Bài 22. Phản ứng hạt nhân và năng lượng liên kết", "Hình phóng to, không theo tỉ lệ. Vụ án là hư cấu, số liệu hạt nhân theo NIST và IAEA.", "Giọng đọc tổng hợp từ bộ giọng VAIS-1000 (CC BY 4.0). Nhạc và tiếng động do nhóm tạo bằng mã."]); },
+        confetti(p, s.k("ket", 2.4)); endCard(p, s.on("ket", .5, 1), "Vụ mất trộm trên bàn cân", ["Bài 22. Phản ứng hạt nhân và năng lượng liên kết", "Hình phóng to, không theo tỉ lệ. Vụ án là hư cấu, số liệu hạt nhân theo NIST và IAEA.", "Giọng đọc tổng hợp VieNeu-TTS v3 Turbo (Apache 2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]); },
     },
   ],
 };

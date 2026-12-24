@@ -34,6 +34,7 @@
 .ghost:hover { border-color: var(--text-primary); }
 .rows { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--text-primary); }
 .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.pair { display: flex; flex-wrap: wrap; gap: 8px; }
 .rows h3 { margin: 0 0 3px; font-size: 18px; font-weight: 600; letter-spacing: 0; }
 .rows p { margin: 0; max-width: 70ch; font-size: 15.5px; line-height: 1.55; color: var(--text-secondary); }
 .trouble { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.55; }
@@ -78,9 +79,39 @@
 .steps li { margin-bottom: 10px; padding-left: 4px; }
 .steps code { padding: 2px 6px; border-radius: 4px; background: var(--bg-surface-elevated); font-size: .9em; }
 .script { max-height: 260px; overflow: auto; margin: 0 0 12px; padding: 16px; border-radius: var(--radius-md); background: var(--plate); color: var(--plate-text); font-size: 12.5px; line-height: 1.55; white-space: pre; }
-.wide { max-width: 1280px; margin: 0 auto; padding: 0 20px 72px; }
+.wide { max-width: var(--content-width); margin: 0 auto; padding: 28px 20px 72px; }
+
+/* Bàn soạn kế hoạch */
+.compose { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.compose h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: 0; }
+.slot + .slot { margin-top: 26px; }
+.slot h2 { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding-bottom: 8px; border-bottom: 2px solid var(--text-primary); }
+.slot h2 span { font-size: 15px; font-weight: 400; color: var(--text-secondary); }
+.slot h2 span[data-over] { color: var(--text-primary); font-weight: 700; }
+.slot ul { list-style: none; margin: 0; padding: 0; }
+.slot li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 9px 0; border-bottom: 1px solid var(--border-light); font-size: 15px; }
+.slot li label { flex: 1 1 260px; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; min-height: 44px; cursor: pointer; }
+.slot li label input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--text-primary); }
+.slot b { display: block; font-size: 16px; font-weight: 600; line-height: 1.4; }
+.slot small { display: block; font-size: 14px; line-height: 1.45; color: var(--text-muted); }
+.slot li[data-off] b { font-weight: 400; color: var(--text-muted); text-decoration: line-through; }
+.slot li > input { flex: 0 0 68px; max-width: 68px; min-height: 44px; padding: 0 8px; text-align: right; }
+.slot li > input, .slot li > select { border: 1px solid var(--border-dark); border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text-primary); font: inherit; }
+.slot li > select { flex: 0 0 122px; max-width: 122px; min-height: 44px; padding: 0 8px; }
+.remove { min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--text-primary); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ownBox { margin-top: 22px; border-top: 1px solid var(--border); padding-top: 6px; }
+.ownBox summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.ownBox summary::before { content: "+"; width: 24px; font-size: 20px; }
+.ownBox[open] summary::before { content: "–"; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.form textarea:not(.link) { width: 100%; padding: 10px 12px; border: 1px solid var(--border-dark); border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 400; resize: vertical; }
+.form .tick { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 44px; font-weight: 400; cursor: pointer; }
+.form .tick input { width: 20px; min-height: 20px; height: 20px; padding: 0; accent-color: var(--text-primary); }
+.stick { position: sticky; top: 76px; }
 
 @media (max-width: 860px) {
+  .compose { grid-template-columns: minmax(0, 1fr); }
+  .stick { position: static; }
   .prep { grid-template-columns: minmax(0, 1fr); }
   .rows li { grid-template-columns: minmax(0, 1fr); }
   .trouble, .trouble tbody, .trouble tr, .trouble th, .trouble td { display: block; width: auto; }

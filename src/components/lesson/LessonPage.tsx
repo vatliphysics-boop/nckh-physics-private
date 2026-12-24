@@ -44,6 +44,7 @@ function Frame({ block, work, lesson, teacher }: { block: Block; work: WorkApi; 
       <span className={styles.mark} role="status">{done ? "Đã xong" : block.extra ? "Mở rộng" : ""}</span>
     </div>
     <div className={styles.body}>
+      {block.act && <p className={styles.act}>Hoạt động {block.act}</p>}
       <h2 id={`${block.id}-t`}>{block.title}</h2>
       <p className={styles.lead}><Rich text={block.lead} /></p>
       {teacher && <aside className={styles.teacher} aria-label="Gợi ý cho giáo viên">

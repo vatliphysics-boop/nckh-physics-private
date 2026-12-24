@@ -18,7 +18,7 @@ export const B23: Lesson = {
   worksheet: "/learning/B23-worksheet.pdf",
   blocks: [
     {
-      id: "dudoan", stage: "truoc", type: "predict", kind: "cau-hoi", yc: ["YC9", "YC12"], sgk: "tr. 104–108",
+      id: "dudoan", stage: "truoc", act: "1.2", type: "predict", kind: "cau-hoi", yc: ["YC9", "YC12"], sgk: "tr. 104–108",
       title: "Phiếu dự đoán", minutes: 4,
       lead: "Trả lời theo suy nghĩ của em trước khi xem phim. Không chấm đúng sai. Câu trả lời đầu tiên được giữ lại để cuối bài em so sánh.",
       product: "Phiếu dự đoán có lí do",
@@ -85,14 +85,14 @@ export const B23: Lesson = {
         },
       ]),
     {
-      id: "alphabeta", stage: "truoc", type: "lab", lab: "alpha-beta", kind: "mo-phong", yc: ["YC4", "YC13"], sgk: "tr. 105–107",
-      title: "Phân rã alpha và beta: đoán trước, chạy sau", minutes: 8,
+      id: "alphabeta", stage: "truoc", act: "1.3", type: "lab", lab: "alpha-beta", kind: "mo-phong", yc: ["YC4", "YC13"], sgk: "tr. 105–107",
+      title: "Phân rã α và β: dự đoán trước, chạy sau", minutes: 8,
       lead: "Hạt nhân con là gì? Em phải ghi dự đoán số khối và số proton rồi nút chạy mới mở.",
       product: "Bảng dự đoán và kết quả cho ít nhất hai loại phân rã",
       teacher: "Xem các dự đoán sai để biết lớp đang nhầm quy tắc nào: α làm A giảm 4, Z giảm 2; β⁻ giữ nguyên A, Z tăng 1.",
     },
     {
-      id: "quiz", stage: "truoc", type: "quiz", kind: "cau-hoi", yc: ["YC9", "YC10", "YC11", "YC12", "YC13"], sgk: "tr. 104–109",
+      id: "quiz", stage: "truoc", act: "1.3", type: "quiz", kind: "cau-hoi", yc: ["YC9", "YC10", "YC11", "YC12", "YC13"], sgk: "tr. 104–109",
       title: "Sáu câu kiểm tra nhanh", minutes: 6,
       lead: "Chọn xong bấm kiểm tra để biết ngay sai ở đâu. Em được sửa, nhưng câu trả lời đầu vẫn được ghi lại.",
       product: "Kết quả quiz 6 câu",
@@ -139,23 +139,23 @@ export const B23: Lesson = {
     askTeacher(["YC9"], "Ví dụ: Em không hiểu vì sao 10 hạt thì hay lệch mà 800 hạt lại gần đúng. Em đã thử tính 10 : 2 = 5 nhưng phim lại ra 3."),
 
     {
-      id: "nhieulan", stage: "trong", period: 1, type: "lab", lab: "one-many", kind: "mo-phong", yc: ["YC9", "YC12"], sgk: "tr. 105, 107",
-      title: "Một hạt và tám trăm hạt", minutes: 18,
+      id: "nhieulan", stage: "trong", act: "2.2", period: 1, type: "lab", lab: "one-many", kind: "mo-phong", yc: ["YC9", "YC12"], sgk: "tr. 105, 107",
+      title: "Một hạt và tập hợp lớn hạt nhân", minutes: 18,
       lead: "Mỗi nhóm chạy ít nhất ba lượt với một hạt, ba lượt với mẫu nhỏ và ba lượt với mẫu lớn. Ghi tất cả các lượt, kể cả lượt trông lạ.",
       product: "Bảng dữ liệu các lượt chạy",
       teacher: "Không chiếu mô phỏng cho cả lớp xem. Hỏi: lượt nào khó đoán nhất, vì sao? Kiểm tra nhóm có giữ lại lượt lệch nhiều hay xoá đi.",
     },
     {
-      id: "dothi", stage: "trong", period: 1, type: "lab", lab: "decay-table", kind: "du-lieu", yc: ["YC11", "YC12"], sgk: "tr. 107–108",
-      title: "Từ bảng số liệu đến đường cong", minutes: 20,
+      id: "dothi", stage: "trong", act: "2.3", period: 1, type: "lab", lab: "decay-table", kind: "du-lieu", yc: ["YC11", "YC12"], sgk: "tr. 107–108",
+      title: "Lập và đọc đồ thị phân rã", minutes: 22,
       lead: "Dùng lượt chạy của nhóm. Vẽ đồ thị số hạt còn lại theo thời gian, đọc chu kì bán rã, rồi đối chiếu với x = x₀e^(–λt).",
       product: "Đồ thị có nhãn trục, giá trị T đọc được và lời giải thích của nhóm",
       teacher: "Hỏi: số hạt giảm đi trong mỗi khoảng thời gian có bằng nhau không? Tỉ số giữa hai lần đọc liên tiếp thì sao? Từ tỉ số đó nối sang hàm mũ.",
     },
 
     {
-      id: "baitap", stage: "trong", period: 2, type: "exercises", kind: "cau-hoi", yc: ["YC10", "YC11", "YC12"], sgk: "tr. 108–110",
-      title: "Bốn bài toán có thật", minutes: 18,
+      id: "baitap", stage: "trong", act: "2.4", period: 2, type: "exercises", kind: "cau-hoi", yc: ["YC10", "YC11", "YC12"], sgk: "tr. 108–110",
+      title: "Bài toán thực tiễn về phóng xạ", minutes: 19,
       lead: "Ghi lời giải vào phiếu, nhập đáp số để kiểm tra. Bí thì mở từng gợi ý, đừng mở lời giải ngay.",
       product: "Lời giải có đơn vị",
       teacher: "Chọn một bài giải đúng và một bài có lỗi tiêu biểu để cả lớp so sánh. Yêu cầu nói rõ đang tính số còn lại hay số đã phân rã.",
@@ -195,8 +195,8 @@ export const B23: Lesson = {
       ],
     },
     {
-      id: "the", stage: "trong", period: 2, type: "sort", kind: "cau-hoi", yc: ["YC13"], sgk: "tr. 105–107",
-      title: "Phân loại thẻ α, β, γ", minutes: 11,
+      id: "the", stage: "trong", act: "2.5", period: 2, type: "sort", kind: "cau-hoi", yc: ["YC13"], sgk: "tr. 105–107",
+      title: "Phân biệt tia α, β, γ", minutes: 11,
       lead: "Chọn một thẻ rồi chọn cột. Nhóm phải thống nhất lí do trước khi đặt thẻ.",
       product: "Bảng so sánh ba loại tia",
       teacher: "Hỏi lại các thẻ nhóm phân vân lâu nhất. Chốt thuật ngữ: chì làm tia γ yếu đi, không chặn hết.",
@@ -221,8 +221,8 @@ export const B23: Lesson = {
       ],
     },
     {
-      id: "tinhhuong", stage: "trong", period: 2, type: "cases", kind: "dong-vai", yc: ["YC14", "YC15"], sgk: "tr. 110–113",
-      title: "Gặp biển này, em làm gì?", minutes: 12,
+      id: "tinhhuong", stage: "trong", act: "2.6", period: 2, type: "cases", kind: "dong-vai", yc: ["YC14", "YC15"], sgk: "tr. 110–113",
+      title: "Xử lí tình huống an toàn phóng xạ", minutes: 15,
       lead: "Đọc tình huống, chọn cách xử lí, đánh dấu nguyên tắc đã dùng.",
       product: "Câu trả lời tình huống có nêu nguyên tắc",
       teacher: "Yêu cầu học sinh gọi đúng tên nguyên tắc: thời gian, khoảng cách, che chắn. Không bàn cách thao tác với nguồn phóng xạ thật.",
@@ -267,8 +267,8 @@ export const B23: Lesson = {
     },
 
     {
-      id: "nhanh", stage: "sau", type: "branch", kind: "cau-hoi", yc: ["YC4", "YC9", "YC10", "YC11", "YC15"],
-      title: "Quiz tự chọn đường", minutes: 7,
+      id: "nhanh", stage: "sau", act: "3.1", type: "branch", kind: "cau-hoi", yc: ["YC4", "YC9", "YC10", "YC11", "YC15"],
+      title: "Quiz phân nhánh", minutes: 7,
       lead: "Trả lời đúng thì đi tiếp. Trả lời sai thì em được chỉ đúng chỗ cần xem lại rồi thử một câu khác cùng ý.",
       product: "Điểm quiz và danh sách phần cần ôn",
       teacher: "Dựa vào nhánh học sinh rẽ vào để giao học liệu bù cho từng nhóm lỗi, không giao chung cả lớp.",
@@ -281,7 +281,7 @@ export const B23: Lesson = {
             options: ["Định luật phóng xạ sai", "Mẫu nhỏ nên lệch khỏi 5 là bình thường, cần chạy nhiều lần hoặc dùng mẫu lớn", "Nhóm Lan phải sửa thành 5"],
             answer: 1, explain: "Quy luật nói về giá trị kì vọng của rất nhiều hạt.",
           },
-          repair: { title: "Xem lại: một hạt và tám trăm hạt", text: "Chạy lại mẫu 10 hạt năm lần, rồi mẫu 800 hạt năm lần. So độ lệch so với một nửa của hai mẫu.", goto: "nhieulan", gotoLabel: "Mở mô phỏng ở tiết 1" },
+          repair: { title: "Xem lại: một hạt và tập hợp lớn hạt nhân", text: "Chạy lại mẫu 10 hạt năm lần, rồi mẫu 800 hạt năm lần. So độ lệch so với một nửa của hai mẫu.", goto: "nhieulan", gotoLabel: "Mở mô phỏng ở tiết 1" },
           second: {
             id: "n1b", slip: "Tưởng mẫu nhỏ luôn còn đúng một nửa",
             prompt: "Tung 10 đồng xu, bỏ đi các đồng ngửa. Em chắc chắn còn 5 đồng không?",
@@ -356,15 +356,15 @@ export const B23: Lesson = {
       ],
     },
     {
-      id: "infographic", stage: "sau", type: "infographic", view: "rays", kind: "infographic", yc: ["YC13", "YC15"], sgk: "tr. 105–113",
+      id: "infographic", stage: "sau", act: "3.1", type: "infographic", view: "rays", kind: "infographic", yc: ["YC13", "YC15"], sgk: "tr. 105–113",
       title: "Infographic: ba loại tia, ba cách giữ an toàn", minutes: 4,
       lead: "Chạm vào từng tia để đọc bản chất, khả năng đâm xuyên và một ứng dụng.",
       product: "Ghi chú một điều em chưa biết trước đó",
       teacher: "In khổ A3 dán ở lớp, hoặc chiếu lại trong 2 phút đầu tiết sau.",
     },
     {
-      id: "phantu", stage: "sau", type: "reflect", kind: "cau-hoi", yc: ["YC9"], recall: ["dudoan.muoi", "dudoan.muoi.lido", "dudoan.tamtram"],
-      title: "Mô phỏng đã làm em đổi ý chưa?", minutes: 7,
+      id: "phantu", stage: "sau", act: "3.2", type: "reflect", kind: "cau-hoi", yc: ["YC9"], recall: ["dudoan.muoi", "dudoan.muoi.lido", "dudoan.tamtram"],
+      title: "Phản tư: bằng chứng nào từ mô phỏng làm em đổi cách hiểu?", minutes: 7,
       lead: "Đọc lại dự đoán ban đầu của em. Đổi ý hay giữ ý đều được, miễn là có bằng chứng.",
       product: "Phản tư cá nhân có dẫn số liệu",
       teacher: "Tìm câu có dẫn số liệu cụ thể của lượt chạy. Bài chỉ viết “em đã hiểu” thì hỏi lại: số nào cho em thấy điều đó?",

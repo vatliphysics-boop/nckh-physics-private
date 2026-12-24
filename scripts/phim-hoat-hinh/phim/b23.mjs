@@ -235,7 +235,7 @@ export const film = {
         ["ke", "Toán học viết gọn thế này."], { cue: "ct", sfx: "ding", wait: .5 },
         ["bi", "Công thức gì nhìn ghê vậy!"],
         ["ke", "Nó chỉ kể lại đúng chuyện vừa rồi thôi. Lambda càng lớn thì đường cong xuống càng nhanh, và chu kì bán rã càng ngắn."],
-        ["ke", "Hai đại lượng ấy luôn gắn với nhau: lambda nhân T bằng ln 2, tức khoảng 0,693.", { say: "hai đại lượng ấy luôn gắn với nhau: lam đa nhân tê bằng lốc nê pe của hai, tức khoảng không phẩy sáu chín ba." }],
+        ["ke", "Hai đại lượng ấy luôn gắn với nhau: lambda nhân T bằng ln 2, tức khoảng 0,693.", { say: "Hai đại lượng ấy luôn gắn với nhau: lambda nhân tê bằng lốc-nê-pe của hai, tức khoảng không phẩy sáu chín ba." }],
         ["ke", "Nhớ nhé, mình luôn nói là khoảng. Chạy lại lần nữa, các con số sẽ lệch đi một chút. Càng ít hạt thì càng dễ lệch."],
       ],
       draw(p, s) {
@@ -359,7 +359,7 @@ export const film = {
       beats: [
         ["ke", "Vậy sau khi phóng xạ, hạt nhân con là ai? Có một mẹo rất hay: số khối và điện tích đều được bảo toàn."], { cue: "can", sfx: "can", on: .7 },
         ["ke", "Ví dụ uranium 238 phóng ra hạt alpha. Bên phải đã có bốn nucleon và hai proton. Phần còn lại chính là hạt nhân con."],
-        ["ke", "Hai trăm ba mươi tám trừ bốn. Chín mươi hai trừ hai. Đó là thorium 234.", { say: "hai trăm ba mươi tám trừ bốn. chín mươi hai trừ hai. đó là tho ri um hai trăm ba mươi tư." }], { cue: "ra", sfx: "ding", on: .68, wait: .4 },
+        ["ke", "Hai trăm ba mươi tám trừ bốn. Chín mươi hai trừ hai. Đó là thorium 234."], { cue: "ra", sfx: "ding", on: .68, wait: .4 },
         ["ke", "Lát nữa, bạn sẽ dùng mẹo này để đoán hạt nhân con trước, rồi mới bấm chạy mô phỏng."],
       ],
       draw(p, s) {
@@ -410,7 +410,7 @@ export const film = {
           if (!gone) p.hero("bi", 640, 390, 140, s.t, { talk: s.say("bi"), arms: 1, mood: "ranh", jump: Math.abs(Math.sin(s.t * 5)) * 16 });
           else { p.hero("bi", 640, 410, 112, s.t, { tint: CON, talk: s.say("con"), mood: n < 1.2 ? "sung" : s.since(5) > 0 ? "vui" : s.since(4) > 0 ? "lo" : "sung", look: Math.sin(s.t * 1.4), arms: .2, scale: .6 + .4 * pop(n / .4) }); if (n < 1.1) { const k = n; p.hero("an", 640 + 760 * k, 340 - 150 * k, 36, s.t, { limbs: false, shadow: false, turn: k * 9, mood: "sung" }); } if (n < .5) for (let i = 0; i < 14; i++) { const a = i * .449, k = n / .5; p.path([[640 + Math.cos(a) * (140 + 90 * k), 390 + Math.sin(a) * (140 + 90 * k)], [640 + Math.cos(a) * (170 + 200 * k), 390 + Math.sin(a) * (170 + 200 * k)]], null, { line: C.alphaDark, width: 11 * (1 - k) + 1 }); } if (n < .9) p.shout("Bụp!", 640, 190, s.k("no", .18), { size: 140, turn: -.06, back: C.white }); tag(p, "hạt nhân con", 640, 640, s.k(4, .4, .8), { size: 32 }); }
         }
-        confetti(p, s.k("ket", 2.4)); endCard(p, s.on("ket", .5, 1.1), "Bí mật trong ngăn kéo", ["Bài 23. Hiện tượng phóng xạ", "Hình phóng to, không theo tỉ lệ. Sự kiện năm 1896 có thật, lời thoại do nhóm sáng tác.", "Giọng đọc tổng hợp từ bộ giọng VAIS-1000 (CC BY 4.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
+        confetti(p, s.k("ket", 2.4)); endCard(p, s.on("ket", .5, 1.1), "Bí mật trong ngăn kéo", ["Bài 23. Hiện tượng phóng xạ", "Hình phóng to, không theo tỉ lệ. Sự kiện năm 1896 có thật, lời thoại do nhóm sáng tác.", "Giọng đọc tổng hợp VieNeu-TTS v3 Turbo (Apache 2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
       },
     },
   ],

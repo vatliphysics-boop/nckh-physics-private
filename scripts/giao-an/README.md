@@ -1,21 +1,26 @@
 # Bộ sinh giáo án và hồ sơ thực nghiệm
 
-Giáo án, phiếu học tập và đáp án lấy câu hỏi, lời giải, mốc phim thẳng từ `src/data/lessons`. Sửa nội dung bài học trên web xong thì xuất lại để Word và PDF luôn khớp với web:
+Mỗi bài có một giáo án (`bai-21.mjs` đến `bai-25.mjs`) và một phụ lục (`phu-luc.mjs`). Đáp án, lời giải, mốc phim, số liệu lấy thẳng từ `src/data/lessons`. Sửa nội dung bài học trên web xong thì xuất lại để Word và PDF luôn khớp với web:
 
 ```bash
 node --experimental-strip-types --import ./scripts/test-resolver.mjs scripts/giao-an/xuat.mjs
 ```
 
-Ghi thêm tên để xuất một phần: `giao-an-1 giao-an-2 giao-an-3 phuong-an huong-dan-ai don-xin-phep ra-soat phieu`. Riêng `phieu` (PDF trong `public/learning`) cần LibreOffice.
+Ghi thêm tên để xuất một phần, ví dụ `bai-23 phu-luc-23`. Các tên có sẵn: `bai-21` đến `bai-25`, `phu-luc-21` đến `phu-luc-25`, `phuong-an`, `huong-dan-ai`, `don-xin-phep`, `ra-soat`, `phieu`. Riêng `phieu` (PDF trong `public/learning`) cần LibreOffice.
 
 | Tệp | Việc |
 |---|---|
 | `khung.mjs` | Khổ giấy, phông, bảng, phiếu, chỉ số trên dưới |
-| `mau.mjs` | Khối dùng chung: mục tiêu, hoạt động bốn bước, rubric TH1–TH10 |
+| `khuon.mjs` | Khuôn giáo án theo cách trình bày của giảng viên hướng dẫn: bảng mục tiêu theo hoạt động, ba pha, bốn bước, phiếu, rubric |
+| `bai-2x.mjs` | Nội dung từng giáo án. `PHT` là phiếu học tập, dùng chung cho giáo án và bản in |
+| `phu-luc.mjs` | Phụ lục từng bài: học liệu theo hoạt động, xử lí tình huống phát sinh, đáp án, phiếu và thẻ để in |
+| `phieu.mjs` | Phiếu in, thẻ, bài tập tình huống tiếp cận PISA |
+| `mau.mjs` | Mười chỉ báo tự học TH1–TH10 và bảng tiêu chí |
 | `tu-bai-hoc.mjs` | Đổi dữ liệu bài học thành bảng đáp án, phiếu, thẻ |
-| `phieu.mjs` | Mọi phiếu phát cho học sinh và bài tập tình huống |
 | `cong-cu-do.mjs` | Đề đo trước và sau, phiếu hỏi, quan sát, phỏng vấn, đồng thuận |
-| `giao-an-*.mjs`, `phuong-an.mjs`, `huong-dan-ai.mjs`, `don-xin-phep.mjs`, `ra-soat.mjs` | Từng văn bản |
+| `phuong-an.mjs`, `huong-dan-ai.mjs`, `don-xin-phep.mjs`, `ra-soat.mjs` | Các văn bản khác |
 | `hinh.mjs` | Vẽ đồ thị và dải ảnh phim vào `hinh/` (cần bộ công cụ phim, xem `scripts/phim-hoat-hinh/README.md`) |
 
-Bản đầy đủ nằm ở `docs/thuc-nghiem/`. **Đề đo và đáp án không được đưa vào `public/`**: trang giáo viên không có đăng nhập nên học sinh cũng tải được. `tests/teacher-files.test.ts` giữ điều này.
+`tests/teacher-files.test.ts` kiểm: mỗi tiết đủ 45 phút, số hoạt động trên web trùng với giáo án, mỗi câu trong phiếu học tập đều có dòng rubric, phụ lục khớp với web.
+
+Bản đầy đủ nằm ở `docs/thuc-nghiem/`. **Đề đo và đáp án không được đưa vào `public/`**: trang giáo viên không có đăng nhập nên học sinh cũng tải được. Kiểm thử trên cũng giữ điều này.

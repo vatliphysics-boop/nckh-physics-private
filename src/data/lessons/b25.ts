@@ -17,7 +17,7 @@ export const B25: Lesson = {
   worksheet: "/learning/B25-worksheet.pdf",
   blocks: [
     {
-      id: "dudoan", stage: "truoc", type: "predict", kind: "cau-hoi", yc: ["YC11", "YC12"], sgk: "Bảng 25.1, tr. 121",
+      id: "dudoan", stage: "truoc", act: "1.2", type: "predict", kind: "cau-hoi", yc: ["YC11", "YC12"], sgk: "Bảng 25.1, tr. 121",
       title: "Phiếu dự đoán", minutes: 4,
       lead: "Một nguồn phóng xạ có độ phóng xạ 151 Bq lúc đầu, 85 Bq sau 30 giây, 55 Bq sau 60 giây.",
       product: "Phiếu dự đoán có lí do",
@@ -67,7 +67,7 @@ export const B25: Lesson = {
         },
       ]),
     {
-      id: "quiz", stage: "truoc", type: "quiz", kind: "cau-hoi", yc: ["YC1", "YC7", "YC11", "YC12"], sgk: "tr. 119–122",
+      id: "quiz", stage: "truoc", act: "1.3", type: "quiz", kind: "cau-hoi", yc: ["YC1", "YC7", "YC11", "YC12"], sgk: "tr. 119–122",
       title: "Sáu câu ôn cả chương", minutes: 8,
       lead: "Mỗi câu thuộc một phần khác nhau. Câu nào sai, em ghi lại tên bài để ôn.",
       product: "Kết quả quiz 6 câu",
@@ -114,15 +114,15 @@ export const B25: Lesson = {
     askTeacher(["YC11"], "Ví dụ: Em chưa biết khi nào dùng công thức mũ, khi nào chỉ cần chia đôi."),
 
     {
-      id: "sodo", stage: "trong", period: 1, type: "lab", lab: "measured-table", kind: "du-lieu", yc: ["YC11", "YC12"], sgk: "Bảng 25.1, tr. 121",
-      title: "Đọc chu kì bán rã từ số đo thật", minutes: 18,
+      id: "sodo", stage: "trong", act: "2.2", period: 1, type: "lab", lab: "measured-table", kind: "du-lieu", yc: ["YC11", "YC12"], sgk: "Bảng 25.1, tr. 121",
+      title: "Xác định chu kì bán rã từ số liệu đo", minutes: 16,
       lead: "Đây là số đo in trong sách. Vẽ đồ thị, kẻ mức một nửa, đọc thời gian. Có thể tải bảng về để vẽ bằng Excel hoặc Google Sheets.",
       product: "Đồ thị, giá trị T và một câu về sai lệch",
       teacher: "Chấp nhận khoảng 36–42 s nếu cách làm hợp lí. Hỏi vì sao mấy điểm cuối nằm cao hơn đường lí thuyết: có thể do phông nền chưa trừ.",
     },
     {
-      id: "baitap", stage: "trong", period: 1, type: "exercises", kind: "cau-hoi", yc: ["YC10", "YC11"], sgk: "tr. 120–121",
-      title: "Mẩu gỗ cổ và máy xạ trị", minutes: 12,
+      id: "baitap", stage: "trong", act: "2.3", period: 1, type: "exercises", kind: "cau-hoi", yc: ["YC10", "YC11"], sgk: "tr. 120–121",
+      title: "Mẩu gỗ cổ và nguồn xạ trị", minutes: 12,
       lead: "Mỗi nhóm nhận một bài, giải xong đổi phiếu để kiểm tra chéo.",
       product: "Lời giải có giả thiết ghi rõ",
       teacher: "Yêu cầu ghi giả thiết: máy đếm hết mọi phân rã, không có phông nền.",
@@ -146,16 +146,16 @@ export const B25: Lesson = {
       ],
     },
     {
-      id: "trochoi", stage: "trong", period: 1, type: "group", tool: "game", kind: "tro-choi", yc: ["YC5", "YC6", "YC7"], sgk: "Cả chương",
-      title: "Đấu trường hạt nhân", minutes: 12,
+      id: "trochoi", stage: "trong", act: "2.4", period: 1, type: "group", tool: "game", kind: "tro-choi", yc: ["YC5", "YC6", "YC7"], sgk: "Cả chương",
+      title: "Trò chơi ôn tập: Đấu trường hạt nhân", minutes: 14,
       lead: "Chia lớp thành 2 đến 4 đội. Chọn ô, trả lời, ghi điểm. Đội khác được cướp điểm nếu trả lời sai.",
       product: "Bảng điểm và ba lỗi cả lớp hay mắc",
       teacher: "Sau mỗi câu, mời một bạn giải thích trong 20 giây. Trò chơi dùng một máy chiếu, không cần điện thoại.",
     },
 
     {
-      id: "vandung", stage: "sau", type: "exercises", kind: "cau-hoi", yc: ["YC11"], sgk: "tr. 122",
-      title: "Chờ lấy hàng ở trung tâm chiếu xạ", minutes: 6,
+      id: "vandung", stage: "sau", act: "3.1", type: "exercises", kind: "cau-hoi", yc: ["YC11"], sgk: "tr. 122",
+      title: "Thời gian chiếu xạ khi nguồn yếu đi", minutes: 6,
       lead: "Bài vận dụng của sách, chuyện có thật.",
       product: "Lời giải có lập luận tỉ lệ",
       teacher: "Điểm khó là lập luận: nguồn yếu đi nên phải chiếu lâu hơn, thời gian tỉ lệ nghịch với độ phóng xạ.",
@@ -171,8 +171,8 @@ export const B25: Lesson = {
       ],
     },
     {
-      id: "nhanh", stage: "sau", type: "branch", kind: "cau-hoi", yc: ["YC2", "YC6", "YC11", "YC13"],
-      title: "Quiz tự chọn đường: ôn cả chương", minutes: 8,
+      id: "nhanh", stage: "sau", act: "3.1", type: "branch", kind: "cau-hoi", yc: ["YC2", "YC6", "YC11", "YC13"],
+      title: "Quiz phân nhánh ôn chương", minutes: 8,
       lead: "Bốn câu, bốn bài. Sai câu nào, em được dẫn về đúng bài ấy.",
       product: "Danh sách bài cần ôn trước khi kiểm tra",
       teacher: "Dùng danh sách này để giao bài ôn riêng cho từng nhóm.",
@@ -244,8 +244,8 @@ export const B25: Lesson = {
       ],
     },
     {
-      id: "phantu", stage: "sau", type: "reflect", kind: "cau-hoi", yc: ["YC11"], recall: ["dudoan.khoang", "dudoan.khoang.lido", "dudoan.duongcong"],
-      title: "Nhìn lại cả chương", minutes: 6,
+      id: "phantu", stage: "sau", act: "3.2", type: "reflect", kind: "cau-hoi", yc: ["YC11"], recall: ["dudoan.khoang", "dudoan.khoang.lido", "dudoan.duongcong"],
+      title: "Phản tư và kế hoạch ôn tập", minutes: 6,
       lead: "Viết ngắn thôi, nhưng cụ thể.",
       product: "Kế hoạch ôn tập của riêng em",
       teacher: "So với phản tư ở bài 21 để thấy học sinh nêu bằng chứng cụ thể hơn chưa.",

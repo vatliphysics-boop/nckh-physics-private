@@ -208,47 +208,113 @@
   ],
   "rubric": [
     {
-      "id": "goal",
-      "title": "Xác định mục tiêu và lập kế hoạch",
-      "evidence": "Mục tiêu, thời lượng dự kiến và học liệu đã chọn.",
+      "id": "th1",
+      "title": "TH1. Xác định mục tiêu",
+      "evidence": "Phiếu kế hoạch học: việc cần làm và sản phẩm.",
       "levels": [
-        "Chưa nêu mục tiêu cụ thể.",
-        "Nêu mục tiêu nhưng chưa có cách thực hiện.",
-        "Nêu mục tiêu, chọn học liệu và phân chia thời gian.",
-        "Điều chỉnh mục tiêu/kế hoạch có lí do sau khi đối chiếu kết quả."
+        "Không nêu mục tiêu phù hợp.",
+        "Nêu chung chung khi được gợi.",
+        "Nêu việc cần làm và sản phẩm rõ ràng.",
+        "Thêm tiêu chí để tự biết đã đạt hay chưa."
       ]
     },
     {
-      "id": "monitor",
-      "title": "Theo dõi và kiểm tra cách hiểu",
-      "evidence": "Dự đoán, bảng quan sát, kết quả tự kiểm tra.",
+      "id": "th2",
+      "title": "TH2. Nhận diện khó khăn",
+      "evidence": "Phiếu dự đoán, câu hỏi gửi trước giờ.",
       "levels": [
-        "Chưa có bản ghi quan sát.",
-        "Có bản ghi nhưng chưa đối chiếu dự đoán.",
-        "Đối chiếu dự đoán với quan sát và chỉ ra sai khác.",
-        "Chủ động lặp/thay đổi điều kiện và kiểm tra lại lập luận."
+        "Không chỉ ra điều chưa biết.",
+        "Chỉ ra mơ hồ hoặc cần hỏi dẫn.",
+        "Nêu đúng điểm mình thiếu hiểu biết.",
+        "Xếp thứ tự khó khăn và nêu cách tìm hiểu."
       ]
     },
     {
-      "id": "evidence",
-      "title": "Giải thích và sử dụng nguồn",
-      "evidence": "Lời giải có công thức, đơn vị và nguồn.",
+      "id": "th3",
+      "title": "TH3. Lập kế hoạch",
+      "evidence": "Phiếu kế hoạch học: thứ tự việc, thời gian, sản phẩm.",
       "levels": [
-        "Nêu kết quả chưa giải thích.",
-        "Có giải thích nhưng thiếu căn cứ hoặc đơn vị.",
-        "Dùng căn cứ vật lí, đơn vị và nguồn phù hợp.",
-        "So sánh nguồn/mô hình, nêu giả thiết và giới hạn kết luận."
+        "Không có trình tự làm được.",
+        "Có các bước nhưng thiếu thời gian hoặc nguồn.",
+        "Có trình tự, thời gian, sản phẩm.",
+        "Có phương án dự phòng và chỉnh theo tiến độ."
       ]
     },
     {
-      "id": "adjust",
-      "title": "Tự đánh giá và điều chỉnh",
-      "evidence": "Bản sửa lỗi và hành động học tiếp.",
+      "id": "th4",
+      "title": "TH4. Chọn nguồn học liệu",
+      "evidence": "Nguồn đã chọn và lí do chọn.",
       "levels": [
-        "Chưa xác định điều cần sửa.",
-        "Nêu khó khăn chung chung.",
-        "Chỉ ra lỗi cụ thể và đề xuất hành động sửa.",
-        "Thực hiện sửa, kiểm tra kết quả và ghi bước tiếp theo."
+        "Chọn theo tiện tay, không có căn cứ.",
+        "Biết nguồn nhưng chưa đánh giá.",
+        "Chọn nguồn phù hợp và nêu căn cứ.",
+        "Đối chiếu độ tin cậy và giới hạn của nguồn."
+      ]
+    },
+    {
+      "id": "th5",
+      "title": "TH5. Ghi chép, tổ chức thông tin",
+      "evidence": "Vở ghi, bảng hoặc sơ đồ của em.",
+      "levels": [
+        "Chép rời rạc, không liên quan.",
+        "Có ý đúng nhưng thiếu liên hệ.",
+        "Ghi chọn lọc, có liên hệ giữa các ý.",
+        "Sắp xếp lại để dùng được khi giải quyết vấn đề."
+      ]
+    },
+    {
+      "id": "th6",
+      "title": "TH6. Xử lí thông tin",
+      "evidence": "Bảng số liệu, đồ thị, lời giải có đơn vị.",
+      "levels": [
+        "Không làm được.",
+        "Làm được một phần khi được gợi ý.",
+        "Xử lí đúng, ghi đơn vị và điều kiện.",
+        "Tự ước lượng để kiểm tra và giải thích kết quả."
+      ]
+    },
+    {
+      "id": "th7",
+      "title": "TH7. Tự theo dõi cách hiểu",
+      "evidence": "Kết quả tự kiểm tra, chỗ dừng lại xem lại.",
+      "levels": [
+        "Không kiểm tra mình hiểu tới đâu.",
+        "Nhận ra khó khăn sau khi được nhắc.",
+        "Tự dừng lại kiểm tra và chỉ ra chỗ vướng.",
+        "Dùng tiêu chí để quyết định bước tiếp theo."
+      ]
+    },
+    {
+      "id": "th8",
+      "title": "TH8. Kiểm chứng",
+      "evidence": "Cách đối chiếu kết quả với sách, số liệu hoặc mô phỏng.",
+      "levels": [
+        "Chấp nhận kết quả không kiểm tra.",
+        "Kiểm tra hình thức hoặc cần nhắc.",
+        "Dùng nguồn hoặc quy tắc để kiểm tra.",
+        "Đối chiếu nhiều căn cứ và nêu giới hạn."
+      ]
+    },
+    {
+      "id": "th9",
+      "title": "TH9. Điều chỉnh",
+      "evidence": "Bản đầu, bản sửa và lí do sửa.",
+      "levels": [
+        "Không sửa, hoặc sửa không có căn cứ.",
+        "Sửa đáp án nhưng không nêu lí do.",
+        "Sửa đúng bước sai và giải thích nguyên nhân.",
+        "Đổi cách làm và kiểm tra lại hiệu quả."
+      ]
+    },
+    {
+      "id": "th10",
+      "title": "TH10. Tìm hỗ trợ",
+      "evidence": "Câu hỏi nhờ trợ giúp, kèm cách đã thử.",
+      "levels": [
+        "Xin đáp án, nhờ làm thay hoặc bỏ cuộc.",
+        "Hỏi chung, chưa kể đã thử gì.",
+        "Hỏi cụ thể, kèm cách đã thử.",
+        "Chọn mức trợ giúp vừa đủ rồi tự làm tiếp."
       ]
     }
   ]

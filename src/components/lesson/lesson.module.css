@@ -30,6 +30,7 @@
 .rail { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--text-secondary); }
 .minutes b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1; color: var(--text-primary); }
 .mark { font-weight: 600; color: var(--semantic-success); }
+.act { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--text-secondary); }
 .body > h2 { margin: 0 0 6px; font-size: 25px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
 .lead { margin: 0 0 18px; max-width: 66ch; font-size: 16.5px; line-height: 1.6; color: var(--text-secondary); }
 .teacher { margin: 0 0 18px; padding: 14px 18px; border-radius: var(--radius-md); background: var(--gamma-soft); font-size: 15px; }
@@ -312,6 +313,8 @@ fieldset:disabled .option { cursor: default; }
 .showBar button:disabled { opacity: .4; }
 .showBody { flex: 1; overflow: auto; padding: 10px 28px 40px; }
 .showBody .block { max-width: 1120px; margin: 0 auto; border: 0; zoom: 1.18; }
+/* Máy chiếu thường chỉ cao 768 điểm: chừa chỗ để nút chạy luôn nằm trong màn hình. */
+.showBody .dish canvas { height: clamp(170px, calc((100dvh - 450px) / 1.18), 420px); }
 
 @media (max-width: 860px) {
   .headInner { grid-template-columns: auto minmax(0, 1fr); gap: 8px 20px; align-items: start; }

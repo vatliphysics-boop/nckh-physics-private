@@ -1,13 +1,12 @@
 /** Lấy câu hỏi, đáp án, mốc phim thẳng từ dữ liệu của web để giáo án không bao giờ lệch với web. */
 import { LESSONS } from "@/data/lessons/all";
+import { GAME_COLUMNS } from "@/data/lessons/game";
 import { NUDGES } from "@/data/lessons/nudges";
-import { OUTCOMES } from "@/lib/lesson/outcomes";
 import { SAMPLE_HALF_LIVES, SAMPLE_TIMES, samplePoints } from "@/lib/lesson/decays";
 import { WIDTH, gap, lines, p, table } from "./khung.mjs";
 
 export const lesson = code => LESSONS[code];
 export const block = (code, id) => { const found = LESSONS[code].blocks.find(b => b.id === id); if (!found) throw new Error(`Không có hoạt động ${id} ở ${code}`); return found; };
-export const outcome = ids => ids.map(id => `**${id}.** ${OUTCOMES[id]}`);
 /** Mã chỉ số hành vi của từng câu, theo thứ tự câu trong dữ liệu bài học. */
 const MA = {
   B21: { dudoan: ["T2", "T2", "T2"], quiz: ["N3", "N4", "N1", "N2", "N1", "N1"], mohinh: ["N3, T5", "N4, T5"], kichthuoc: ["N4", "V1", "T6"], kihieu: ["N1", "N3", "V1"], nhanh: ["N4", "N3", "N1"] },
@@ -40,7 +39,6 @@ export const sortKey = (code, id) => { const b = block(code, id), w = WIDTH / b.
 /** Thẻ để cắt: xáo theo thứ tự cố định để thẻ cùng cột không nằm cạnh nhau. */
 export const cardsPaper = (code, id, cols = 3) => { const cards = [...block(code, id).cards].map((c, i) => [(i * 7 + 3) % 13 + i / 100, c]).sort((a, b) => a[0] - b[0]).map(x => x[1]), rows = []; for (let i = 0; i < cards.length; i += cols) rows.push([...cards.slice(i, i + cols).map(c => c.text), ...Array(Math.max(0, cols - cards.length + i)).fill("")].slice(0, cols)); return table(Array(cols).fill(WIDTH / cols), rows, { head: false, size: 13, center: Array.from({ length: cols }, (_, i) => i), fixedHeight: 1.9, middle: true, together: true }); };
 export const casesKey = (code, id) => table([5.4, 4.2, 3.4, 3.5], [["Tình huống", "Trả lời đúng", "Căn cứ", "Lưu ý khi chốt"], ...block(code, id).items.map((q, i) => [`**${i + 1}.** ${q.scene}`, q.options[q.answer], q.principles.filter(x => x.right).map(x => `- ${x.label}`), q.explain])], { size: 11.5 });
-export const casesPaper = (code, id) => block(code, id).items.flatMap((q, i) => [p(`**Tình huống ${i + 1}${ma(code, id, i)}.** ${q.scene} //${q.prompt}//`, { after: 40, keep: true, size: 12.5 }), ...q.options.map((o, k) => p(`${AB[k]}. ${o}`, { indent: .7, after: 10, size: 12.5, keep: true })), p("Căn cứ nhóm dùng (đánh dấu ý thật sự liên quan):", { indent: .7, before: 40, after: 10, size: 12.5, keep: true }), ...q.principles.map(x => p(`☐ ${x.label}`, { indent: 1.2, after: 10, size: 12.5, keep: true })), p("Câu trả lời của nhóm, theo mẫu “Vì thấy… nên…”:", { indent: .7, before: 40, after: 0, size: 12.5, keep: true }), ...lines(2)]);
 export const branchKey = (code, pick) => table([2.9, 5.1, 3.9, 4.6], [["Phần kiến thức", "Câu thứ nhất và đáp án", "Học liệu bù nếu sai", "Câu thứ hai và đáp án"], ...block(code, "nhanh").nodes.filter((_, i) => !pick || pick.includes(i)).map(n => [n.skill, `${n.first.prompt} **→ ${n.first.options[n.first.answer]}**`, `${n.repair.title.replace(/[?.]$/, "")}. ${n.repair.text}`, `${n.second.prompt} **→ ${n.second.options[n.second.answer]}**`])], { size: 11.5 });
 /** Mọi câu gợi hỏi theo lỗi của một bài, bỏ câu trùng. keep: chỉ lấy hoạt động thuộc phần đang dạy. */
 export const nudgeTable = (codes, keep = () => true) => { const seen = new Map(); for (const code of codes) { const walk = v => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") { if (typeof v.slip === "string" && NUDGES[v.slip]) seen.set(v.slip, NUDGES[v.slip]); Object.values(v).forEach(walk); } }; walk(LESSONS[code].blocks.filter(b => b.stage !== "sau" && keep(code, b))); } return table([6, 10.5], [["Lỗi học sinh hay mắc", "Câu giáo viên hỏi lại, không nói đáp án"], ...seen], { size: 11.5 }); };
@@ -50,6 +48,8 @@ export const sampleTable = (key = false) => table([1.6, ...SAMPLE_TIMES.map(() =
 export { SAMPLE_TIMES };
 /** Quiz tự chọn đường bản giấy: làm câu thứ nhất, sai thì xem lại rồi làm câu thứ hai. pick: chỉ số các phần cần in. */
 export const branchPaper = (code, pick) => block(code, "nhanh").nodes.map((n, i) => [n, i]).filter(([, i]) => !pick || pick.includes(i)).flatMap(([n, i], k) => [p(`**Câu ${k + 1}${ma(code, "nhanh", i)}.** ${n.first.prompt}`, { after: 30, keep: true, size: 12.5 }), ...choices(n.first.options), p(`//Nếu sai://  ${n.repair.title.replace(/[?.]$/, "")}. Rồi thử câu này: ${n.second.prompt} (${n.second.options.map((o, j) => `${AB[j]}. ${o}`).join("; ")})`, { indent: .7, after: 110, size: 12 })]);
-export const reflectPaper = code => { const b = block(code, "phantu"); return [...b.prompts.flatMap((q, i) => [p(`**${i + 1}.** ${q.label}`, { keep: true, after: 20, size: 12.5 }), ...lines(2)]), p("**Tự đánh giá** (1 chưa làm được; 2 làm được khi có người nhắc; 3 tự làm được; 4 tự làm được và biết kiểm tra lại)", { before: 80, after: 60, size: 12, keep: true }), table([11.7, 1.2, 1.2, 1.2, 1.2], [["Trong bài này, em…", "1", "2", "3", "4"], ...b.self.map(s => [s.label, "1", "2", "3", "4"])], { size: 12.5, center: [1, 2, 3, 4], together: true })]; };
+export const reflectPaper = (code, dong = 2) => { const b = block(code, "phantu"); return [...b.prompts.flatMap((q, i) => [p(`**${i + 1}.** ${q.label}`, { keep: true, after: 20, size: 12.5 }), ...lines(dong)]), p("**Tự đánh giá** (1 chưa làm được; 2 làm được khi có người nhắc; 3 tự làm được; 4 tự làm được và biết kiểm tra lại)", { before: 80, after: 60, size: 12, keep: true }), table([11.7, 1.2, 1.2, 1.2, 1.2], [["Trong bài này, em…", "1", "2", "3", "4"], ...b.self.map(s => [s.label, "1", "2", "3", "4"])], { size: 12.5, center: [1, 2, 3, 4], together: true })]; };
 /** Bảng cột trống để chép kết quả xếp thẻ. */
 export const sortPaper = (code, id, height = 3) => { const b = block(code, id); return table(b.bins.map(() => WIDTH / b.bins.length), [b.bins.map(x => x.label), b.bins.map(() => "")], { size: 12.5, fixedHeight: height }); };
+/** Mười lăm câu của trò chơi ôn tập, kèm đáp án. */
+export const gameKey = () => table([2.5, 1.5, 7.7, 4.8], [["Cột", "Điểm", "Câu hỏi", "Đáp án"], ...GAME_COLUMNS.flatMap(c => c.cells.map((q, i) => [i ? "" : `**${c.name}**`, String(q.points), q.prompt, `${q.options[q.answer]}. ${q.explain}`]))], { size: 11.5, center: [1] });
