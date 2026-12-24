@@ -66,3 +66,4 @@ body:has([role="dialog"][aria-modal="true"], dialog[open], .pathway-modal-backdr
   .btn, .portal-nav a, .portal-sidebar, .visual-lessons a, .infographic-tabs button { transition: none; }
   .btn:hover, .btn:active, .visual-lessons a:hover, .infographic-tabs button:hover { transform: none; }
 }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

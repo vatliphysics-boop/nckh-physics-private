@@ -31,8 +31,12 @@ export async function updateSession(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
+  // Cổng đăng nhập cần cơ sở dữ liệu Supabase. Khi chưa cấu hình, đưa người dùng tới trang tương ứng không cần tài khoản.
   if (!url || !publishableKey) {
-    return NextResponse.next({ request });
+    const target = request.nextUrl.clone();
+    target.pathname = request.nextUrl.pathname.startsWith("/student") ? "/bai-hoc" : "/giao-vien";
+    target.search = "";
+    return NextResponse.redirect(target);
   }
 
   let supabaseResponse = NextResponse.next({ request });

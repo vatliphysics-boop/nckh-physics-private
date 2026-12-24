@@ -2,6 +2,7 @@ import { chmodSync, constants, copyFileSync, mkdirSync, mkdtempSync, readFileSyn
 import { dirname, join } from "node:path";
 import type { NextConfig } from "next";
 import { PHASE_PRODUCTION_BUILD } from "next/constants";
+import { OLD_ROUTES } from "./src/lib/old-routes";
 import { DEFAULT_BOOK_BANK_DIR, indexedBookAssetFiles, TRACED_BOOK_BANK_DIR, type BookBankIndex } from "./src/lib/book-bank";
 
 function stageBookBank(): NextConfig["outputFileTracingIncludes"] {
@@ -46,6 +47,7 @@ export default function nextConfig(phase: string): NextConfig {
     // Keep UI acceptance builds separate from the user's running dev/production builds.
     distDir: process.env.UI_REVIEW_BUILD === "1" ? ".next-ui" : ".next",
     devIndicators: false,
+    redirects: async () => OLD_ROUTES,
     serverExternalPackages: ["pdf-parse"],
     outputFileTracingIncludes: phase === PHASE_PRODUCTION_BUILD ? stageBookBank() : {},
     outputFileTracingExcludes: { "/*": ["./output/book-bank/**/*"] },

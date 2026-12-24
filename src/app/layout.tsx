@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
+import { Be_Vietnam_Pro, JetBrains_Mono, Phudu } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import "./design-system.css";
@@ -18,10 +18,18 @@ const fontMono = JetBrains_Mono({
   display: "swap",
 });
 
+/** Chữ tiêu đề do người Việt thiết kế, lấy cảm hứng từ biển hiệu kẻ tay. */
+const fontDisplay = Phudu({
+  subsets: ["latin", "vietnamese"],
+  weight: ["500", "700", "800"],
+  variable: "--font-phudu",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Học liệu số Vật lí Hạt nhân 12 — Chương trình GDPT 2018",
+  title: { default: "Vật lí hạt nhân 12 · Học liệu cho lớp học đảo ngược", template: "%s · Vật lí hạt nhân 12" },
   description:
-    "Hệ thống học liệu số, mô phỏng 3D và thiết kế bài dạy Vật lí Hạt nhân lớp 12 theo mô hình Lớp học đảo ngược.",
+    "Phim hoạt hình, mô phỏng, quiz và giáo án cho chương Vật lí hạt nhân lớp 12, bám sách giáo khoa thống nhất toàn quốc. Mở là dùng, không cần tài khoản.",
 };
 
 export default function RootLayout({
@@ -33,7 +41,7 @@ export default function RootLayout({
     <html
       lang="vi"
       suppressHydrationWarning
-      className={`${fontSans.variable} ${fontMono.variable}`}
+      className={`${fontSans.variable} ${fontMono.variable} ${fontDisplay.variable}`}
     >
       <body>{children}</body>
     </html>

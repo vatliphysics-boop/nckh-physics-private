@@ -5,7 +5,7 @@ import { AIStudyHelp } from "@/components/learning/AIStudyHelp";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 
-export function PublicShell({ children, hideFooter = false, floatingTutor = true, aiLessonCode }: {
+export function PublicShell({ children, hideFooter = false, floatingTutor = false, aiLessonCode }: {
   children: ReactNode;
   hideFooter?: boolean;
   floatingTutor?: boolean;

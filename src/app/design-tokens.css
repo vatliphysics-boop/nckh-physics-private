@@ -1,41 +1,64 @@
+/* Bảng màu lấy từ tấm kính ảnh của Becquerel: kính tối, giấy ảnh bạc, mực.
+   Ba màu α, β, γ chỉ dùng cho vật lí, không dùng để trang trí. */
 :root {
   color-scheme: light;
-  --bg-page: #f3f7fa;
+  --plate: #111b1f;
+  --plate-2: #1a272c;
+  --plate-line: #33454c;
+  --plate-text: #e9efec;
+  --plate-muted: #a9b9b8;
+  --silver: #dfe5e2;
+
+  --bg-page: #eff2f0;
   --bg-surface: #ffffff;
-  --bg-surface-elevated: #eaf1f5;
-  --color-primary: #116b70;
-  --color-primary-hover: #0b555b;
-  --color-primary-soft: #e5f3f2;
-  --color-accent: #255da8;
-  --color-accent-soft: #edf3fc;
+  --bg-surface-elevated: #e6ebe8;
+  --text-primary: #15211f;
+  --text-secondary: #3e4d4a;
+  --text-muted: #5b6a67;
+  --border: #ccd5d1;
+  --border-light: #d6deda;
+  --border-dark: #84938f;
+
+  --color-primary: #15211f;
+  --color-primary-hover: #2c3d3a;
+  --color-primary-soft: #e6ebe8;
+  --color-accent: #1f5fae;
+  --color-accent-soft: #e6effa;
   --accent-primary: var(--color-primary);
-  --text-primary: #173244;
-  --text-secondary: #425a6b;
-  --text-muted: #526b7a;
-  --border: #d5e0e6;
-  --border-light: #d5e0e6;
-  --border-dark: #8097a5;
-  --semantic-success: #12735a;
-  --semantic-success-soft: #e8f5ef;
-  --semantic-warning: #8c4c12;
-  --semantic-warning-soft: #fff4df;
-  --semantic-danger: #b42332;
-  --semantic-danger-soft: #fff0f1;
+
+  --alpha: #b8361d;
+  --alpha-soft: #fbe8e3;
+  --alpha-glow: #ff8468;
+  --beta: #1f5fae;
+  --beta-soft: #e6effa;
+  --beta-glow: #82b8ff;
+  --gamma: #8a5c00;
+  --gamma-soft: #fbf0d6;
+  --gamma-glow: #f6c652;
+
+  --semantic-success: #17694a;
+  --semantic-success-soft: #e3f3ea;
+  --semantic-warning: #8a5c00;
+  --semantic-warning-soft: #fbf0d6;
+  --semantic-danger: #a32a1c;
+  --semantic-danger-soft: #fbe8e3;
   --semantic-error: var(--semantic-danger);
-  --semantic-info: #255da8;
-  --focus-ring: #ad610e;
-  --radius-sm: 9px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --semantic-info: #1f5fae;
+  --focus-ring: #1f5fae;
+
+  --font-display: var(--font-phudu), var(--font-sans), system-ui, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-6: 24px;
   --space-8: 32px;
-  --content-width: 1200px;
+  --content-width: 1120px;
   --sidebar-width: 248px;
-  --topbar-height: 72px;
-  --shadow-card: 0 3px 14px rgb(23 50 68 / 5%);
-  --shadow-popover: 0 12px 36px rgb(23 50 68 / 15%);
+  --topbar-height: 60px;
+  --shadow-card: none;
+  --shadow-popover: 0 16px 40px rgb(17 27 31 / 18%);
 }
