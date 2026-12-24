@@ -1,4 +1,5 @@
 import { LESSON_LIST } from "@/data/lessons/all";
+import { EXTRA_CHOICE, EXTRA_NUMBER } from "@/data/lessons/exam-extra";
 import { TRUE_FALSE } from "@/data/lessons/true-false";
 import type { UnifiedQuestion } from "@/lib/unified-question-bank";
 
@@ -41,6 +42,9 @@ export function ownQuestionBank(): UnifiedQuestion[] {
       { ...base(key, lesson.code, LEVELS[key] ?? "Vận dụng"), kind: "numeric", prompt: FULL[key] ?? `${q.context} ${q.ask}`, answerText: `${String(q.answer).replace(".", ",")} ${q.unit}`.trim(), explanation: `${FULL_ANSWERS[key] ?? q.solution}${q.tolerance ? ` Chấp nhận lệch ±${String(q.tolerance).replace(".", ",")} do làm tròn.` : ""}` }));
     return [];
   }));
+  const vi = (n: number) => String(n).replace(".", ",");
+  for (const q of EXTRA_CHOICE) questions.push({ ...base(`them-${q.id}`, q.topic, q.level), kind: "choice", prompt: q.prompt, options: q.options, answer: q.answer, explanation: q.explain });
+  for (const q of EXTRA_NUMBER) questions.push({ ...base(`them-${q.id}`, q.topic, q.level), kind: "numeric", prompt: q.prompt, answerText: `${vi(q.value)} ${q.unit}`.trim(), explanation: `${q.explain}${q.tolerance ? ` Chấp nhận lệch ±${vi(q.tolerance)} do làm tròn.` : ""}` });
   for (const q of TRUE_FALSE) questions.push({ ...base(q.id, q.topic, q.level), kind: "true_false", prompt: q.prompt, statements: q.statements.map(([text, answer, explanation]) => ({ text, answer, explanation })) });
   return questions as UnifiedQuestion[];
 }

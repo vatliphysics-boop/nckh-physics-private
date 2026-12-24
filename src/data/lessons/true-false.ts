@@ -52,4 +52,29 @@ export const TRUE_FALSE: Item[] = [
     ["Chu kì bán rã của B là 60 giây.", true, "Còn một nửa là một chu kì."],
     ["Hằng số phóng xạ của B lớn hơn của A.", false, "Chu kì dài hơn thì λ nhỏ hơn."],
     ["Sau 120 giây, A còn 0 Bq.", false, "Bốn chu kì, còn 800/16 = 50 Bq."]] },
+  { id: "ds-21c", topic: "B21", level: "Vận dụng", prompt: "Bán kính hạt nhân tính gần đúng bằng R = 1,2·10⁻¹⁵ · A^(1/3) (m). Xét hai hạt nhân ²⁷₁₃Al và ¹²⁵₅₂Te.", statements: [
+    ["Bán kính hạt nhân ²⁷₁₃Al khoảng 3,6 fm.", true, "Căn bậc ba của 27 là 3, 1,2 × 3 = 3,6."],
+    ["Bán kính hạt nhân ¹²⁵₅₂Te gấp khoảng 4,6 lần bán kính hạt nhân ²⁷₁₃Al.", false, "4,6 là tỉ số hai số khối. Tỉ số bán kính là 5/3, khoảng 1,7."],
+    ["Hạt nhân ¹²⁵₅₂Te có 73 neutron.", true, "125 – 52 = 73."],
+    ["Khối lượng riêng của hai hạt nhân gần bằng nhau.", true, "Khối lượng và thể tích hạt nhân đều tỉ lệ với A."]] },
+  { id: "ds-22c", topic: "B22", level: "Biết", prompt: "Xét liên kết giữa các nucleon trong hạt nhân.", statements: [
+    ["Lực hạt nhân giữ các nucleon lại với nhau.", true, "Lực này mạnh hơn lực đẩy tĩnh điện giữa các proton khi chúng ở rất gần nhau."],
+    ["Độ hụt khối là khối lượng của các electron bị mất.", false, "Đó là chênh lệch giữa tổng khối lượng nucleon rời và khối lượng hạt nhân."],
+    ["Tách hạt nhân thành các nucleon rời cần năng lượng ít nhất bằng năng lượng liên kết.", true, "Đó là ý nghĩa của năng lượng liên kết."],
+    ["Năng lượng liên kết riêng là năng lượng liên kết chia cho số proton.", false, "Phải chia cho số nucleon A."]] },
+  { id: "ds-23c", topic: "B23", level: "Biết", prompt: "Xét ba loại tia α, β, γ.", statements: [
+    ["Tia α là dòng hạt nhân helium-4.", true, "Mỗi hạt gồm 2 proton và 2 neutron."],
+    ["Tia γ lệch về phía bản âm khi đi giữa hai bản tích điện.", false, "Tia γ không mang điện nên đi thẳng."],
+    ["Tia β⁻ là dòng electron.", true, "Còn tia β⁺ là dòng positron."],
+    ["Một tờ giấy chặn được tia γ.", false, "Tờ giấy chỉ chặn được tia α."]] },
+  { id: "ds-24c", topic: "B24", level: "Vận dụng", prompt: "Một nhà máy điện hạt nhân có công suất điện 1 200 MW, hiệu suất 32%. Phân hạch hết 1 kg ²³⁵U toả 8,21·10¹³ J.", statements: [
+    ["Công suất nhiệt của lò là 3 750 MW.", true, "1 200 : 0,32 = 3 750."],
+    ["Mỗi giây phân hạch giải phóng 1,2·10⁹ J.", false, "Đó là điện năng. Phân hạch giải phóng 3,75·10⁹ J mỗi giây."],
+    ["Mỗi ngày nhà máy phân hạch hết khoảng 3,9 kg ²³⁵U.", true, "3,75·10⁹ × 86 400 : 8,21·10¹³ ≈ 3,9."],
+    ["Phần lớn năng lượng không thành điện được nước làm mát mang đi.", true, "68% năng lượng phân hạch thành nhiệt thải."]] },
+  { id: "ds-25c", topic: "B25", level: "Biết", prompt: "Một nhóm đo độ phóng xạ của một nguồn theo thời gian rồi vẽ đồ thị H(t).", statements: [
+    ["Các điểm đo có thể lệch khỏi đường cong lí thuyết.", true, "Phân rã là ngẫu nhiên và máy đo có sai số."],
+    ["Điểm nào lệch khỏi đường cong thì phải xoá.", false, "Phải giữ mọi số liệu và tìm nguyên nhân."],
+    ["Khoảng thời gian để H giảm một nửa là chu kì bán rã.", true, "Đó là định nghĩa chu kì bán rã."],
+    ["Đồ thị H(t) là một đường thẳng đi xuống.", false, "H giảm theo tỉ lệ, đồ thị là đường cong."]] },
 ];

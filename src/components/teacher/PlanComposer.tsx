@@ -5,6 +5,8 @@ import { LESSON_LIST, LESSONS } from "@/data/lessons/all";
 import { defaultItems, PERIOD_MINUTES, placesOf, planDocument, type Place, type PlanInfo, type PlanItem } from "@/lib/lesson/plan-word";
 import { type LessonCode } from "@/lib/lesson/types";
 import { createWordDownload, startWordDownload } from "@/lib/word-download";
+import { Art } from "@/components/lesson/Art";
+import { blockArt, COVER } from "@/data/lessons/art";
 import styles from "./teacher.module.css";
 
 type Draft = { off: string[]; minutes: Record<string, number>; place: Record<string, Place>; own: PlanItem[] };
@@ -53,8 +55,8 @@ export function PlanComposer({ initial }: { initial?: LessonCode }) {
   }
 
   return <div className={styles.section}>
-    <div className={styles.pick} role="group" aria-label="Chọn bài">
-      {LESSON_LIST.map(l => <button key={l.code} type="button" aria-pressed={l.code === code} onClick={() => { setCode(l.code); setStatus(""); }}><b>{l.code.slice(1)}</b>{l.title}</button>)}
+    <div className={styles.covers} role="group" aria-label="Chọn bài">
+      {LESSON_LIST.map(l => <button key={l.code} type="button" aria-pressed={l.code === code} onClick={() => { setCode(l.code); setStatus(""); }}><Art name={COVER[l.code]} plain eager /><span><small>Bài {l.code.slice(1)}</small>{l.title}</span></button>)}
     </div>
     <div className={styles.compose}>
       <div className={styles.panel}>
@@ -65,7 +67,7 @@ export function PlanComposer({ initial }: { initial?: LessonCode }) {
             <ul>{list.map(i => {
               const on = !draft.off.includes(i.id);
               return <li key={i.id} data-off={!on || undefined}>
-                <label><input type="checkbox" checked={on} onChange={() => change({ off: on ? [...draft.off, i.id] : draft.off.filter(x => x !== i.id) })} /><span><b>{i.title}</b><small>{i.own ? i.lead : i.product}</small></span></label>
+                <label><input type="checkbox" checked={on} onChange={() => change({ off: on ? [...draft.off, i.id] : draft.off.filter(x => x !== i.id) })} />{!i.own && <Art name={blockArt(code, i.id)} plain />}<span><b>{i.title}</b><small>{i.own ? i.lead : i.product}</small></span></label>
                 <input type="number" min={1} max={90} value={i.minutes} aria-label={`Số phút của ${i.title}`} onChange={e => change({ minutes: { ...draft.minutes, [i.id]: clampMinutes(e.target.value) } })} /><span aria-hidden="true">phút</span>
                 <select value={i.place} aria-label={`Đặt ${i.title} vào`} onChange={e => change({ place: { ...draft.place, [i.id]: e.target.value as Place } })}>{places.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
                 {i.own && <button type="button" className={styles.remove} aria-label={`Xoá ${i.title}`} onClick={() => change({ own: draft.own.filter(x => x.id !== i.id) })}>Xoá</button>}

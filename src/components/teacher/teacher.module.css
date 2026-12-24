@@ -133,6 +133,9 @@
 .slot ul { list-style: none; margin: 0; padding: 0; }
 .slot li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 9px 0; border-bottom: 1px solid var(--border-light); font-size: 15px; }
 .slot li label { flex: 1 1 260px; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; min-height: 44px; cursor: pointer; }
+.slot li label:has(img) { grid-template-columns: 24px 84px minmax(0, 1fr); align-items: center; }
+.slot li label img { display: block; width: 84px; height: auto; border: 2px solid var(--border); border-radius: 9px; }
+.slot li[data-off] img { opacity: .35; }
 .slot li label input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--text-primary); }
 .slot b { display: block; font-size: 16px; font-weight: 600; line-height: 1.4; }
 .slot small { display: block; font-size: 14px; line-height: 1.45; color: var(--text-muted); }
@@ -166,6 +169,7 @@
   .covers img { aspect-ratio: 1; object-fit: cover; }
 }
 @media (max-width: 520px) {
+  .slot li label:has(img) { grid-template-columns: 24px 64px minmax(0, 1fr); } .slot li label img { width: 64px; }
   .panel { padding: 16px; }
   .files { gap: 8px; } .files b, .files span { padding: 0 8px; } .files b { font-size: 15.5px; } .files span { font-size: 13px; }
   .tools { grid-template-columns: minmax(0, 1fr); gap: 10px; }
