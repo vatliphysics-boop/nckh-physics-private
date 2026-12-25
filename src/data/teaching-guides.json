@@ -55,13 +55,13 @@
         "Thử mức năng lượng tới thấp/cao trong nhiệt hạch; ghi giới hạn của mô hình."
       ],
       "during": [
-        "Giải Δm = 0,030 u cho hạt nhân A = 4. Tính E_lk và E_lk/A, ghi đúng đơn vị.",
+        "Giải Δm = 0,030 amu cho hạt nhân A = 4. Tính E_lk và E_lk/A, ghi đúng đơn vị.",
         "Nhóm so sánh phân hạch và nhiệt hạch theo hạt ban đầu, sản phẩm, điều kiện và năng lượng.",
         "Điều chỉnh thanh hấp thụ trong mô hình; giải thích điều gì làm số neutron tiếp tục phản ứng thay đổi."
       ],
       "after": [
         "Tự tạo một phương trình còn thiếu một hạt, xác định A và Z của hạt đó.",
-        "Với m_trước − m_sau = 0,010 u, xác định dấu Q và năng lượng tỏa ra.",
+        "Với m_trước − m_sau = 0,010 amu, xác định dấu Q và năng lượng tỏa ra.",
         "Sửa phát biểu ‘năng lượng liên kết càng lớn thì mọi hạt nhân càng bền’ bằng tiêu chí phù hợp."
       ],
       "approach": "Nhóm cân bằng A và Z trước khi tìm hạt còn thiếu. Tiếp theo đối chiếu quy ước khối lượng nguyên tử/hạt nhân, tính Δm, E liên kết và E/A. Dùng cảnh phân hạch và D–T để giải thích năng lượng tỏa ra.",

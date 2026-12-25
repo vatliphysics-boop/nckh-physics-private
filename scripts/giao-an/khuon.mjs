@@ -117,5 +117,5 @@ const rubrics = bai => [h1("IV. RUBRIC ĐÁNH GIÁ CÁC HOẠT ĐỘNG"),
   ...bai.rubric.flatMap((r, i) => [p(`**Rubric ${i + 1}. ${r.ten}**`, { before: 60, after: 50, keep: true }), table([2.6, 3.1, 2.6, 2.6, 2.7, 2.9], [["Năng lực", "Biểu hiện", "Mức 1", "Mức 2", "Mức 3", "Mức 4"], ...theoHoatDong(bai, r)], { size: 11 }), gap(60)])];
 
 export const giaoAn = bai => [...dau(bai), ...mucTieu(bai), ...thietBi(bai), pageBreak(), h1("III. TIẾN TRÌNH DẠY HỌC"), ...bangTomTat(bai), ...chiTiet(bai), ...rubrics(bai)];
-export const TRO_LI = "Trợ lí AI trên web (nút Hỏi gợi ý): chỉ gợi mở từng bước, không đưa đáp án. HS ghi đã thử gì trước khi hỏi và tự kiểm chứng câu trả lời; GV xem số lần hỏi trên bảng tổng hợp.";
+export const TRO_LI = "Trợ lí trên web (nút Hỏi gợi ý): tìm trong phần gợi ý và phần chốt kiến thức do nhóm đề tài soạn, hỏi lại từng bước, không đưa đáp án bài tập. HS muốn hỏi AI thì chép lời nhắc có sẵn sang Gemini hoặc ChatGPT. HS ghi đã thử gì trước khi hỏi và tự kiểm chứng câu trả lời; GV xem số lần hỏi trên bảng tổng hợp.";
 export { list, p, table };

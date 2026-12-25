@@ -17,7 +17,13 @@
 .answer p { margin: 0 0 8px; }
 .answer a { text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
 .answer .nudge { padding-left: 14px; border-left: 4px solid var(--text-primary); font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
-.note { margin: 12px 0 0; font-size: 1rem; color: var(--text-secondary); }
+.choices { display: grid; gap: 8px; margin: 12px 0 4px; }
+.choices p { margin: 4px 0 0; }
+.choices button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--border-dark); border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text-primary); font-weight: 500; line-height: 1.4; text-align: left; }
+.choices button:hover { border-color: var(--text-primary); background: var(--color-primary-soft); }
+.model { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.nudge small { display: block; font-size: .9375rem; font-weight: 500; color: var(--text-secondary); }
+.answer .note { margin: 12px 0 0; font-size: 1rem; color: var(--text-secondary); }
 .answer details, .outside { margin-top: 12px; font-size: 1rem; }
 .answer details summary, .outside summary { min-height: 32px; font-weight: 600; cursor: pointer; }
 .answer details p, .outside p { margin: 6px 0; color: var(--text-secondary); }

@@ -16,7 +16,7 @@ const TROUBLE: [string, string][] = [
   ["Học sinh không có điện thoại hoặc hết dung lượng", "Cho làm ở phòng máy, mượn máy bạn, hoặc đọc bản chữ của phim và làm phiếu giấy. Không trừ điểm vì thiếu máy."],
   ["Nhiều em chưa làm phần trước giờ", "Dành 8 phút đầu chiếu phim ở các điểm dừng rồi làm tiếp. Ghi lại tên hoạt động đã bỏ bớt."],
   ["Bấm Nộp mà không gửi được", "Bài vẫn nằm trong máy và tự gửi khi có mạng. Cần gấp thì học sinh sao chép mã kết quả gửi Zalo."],
-  ["Trợ lí AI trả lời sai", "Trợ lí chỉ gợi ý. Đối chiếu sách giáo khoa; lấy đúng câu trả lời sai đó làm bài tập tìm lỗi."],
+  ["Trợ lí gợi ý trả lời lạc", "Trợ lí tìm theo từ khoá trong phần gợi ý soạn sẵn. Học sinh bấm “Xem mọi ý của bài” để tự chọn ý, rồi đối chiếu sách giáo khoa."],
 ];
 
 const TOOLS: { art: ArtName; name: string; about: string; href: string }[] = [
