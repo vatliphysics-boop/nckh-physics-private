@@ -120,7 +120,7 @@ export const B25: Lesson = {
       title: "Xác định chu kì bán rã từ số liệu đo", minutes: 16,
       lead: "Đây là số đo in trong sách. Vẽ đồ thị, kẻ mức một nửa, đọc thời gian. Có thể tải bảng về để vẽ bằng Excel hoặc Google Sheets.",
       product: "Đồ thị, giá trị T và một câu về sai lệch",
-      teacher: "Chấp nhận khoảng 36–42 s nếu cách làm hợp lí. Hỏi vì sao mấy điểm cuối nằm cao hơn đường lí thuyết: có thể do phông nền chưa trừ.",
+      teacher: "Chấp nhận khoảng 36–42 s nếu cách làm hợp lí. Từ 120 s trở đi số đo nằm cao hơn đường lí thuyết. Hỏi vì sao: có thể do chưa trừ phông nền, hoặc nguồn lẫn chất phân rã chậm hơn.",
     },
     {
       id: "baitap", stage: "trong", act: "2.3", period: 1, type: "exercises", kind: "cau-hoi", yc: ["YC10", "YC11"], sgk: "tr. 120–121",

@@ -19,14 +19,14 @@ export const DECAY_CASES: DecayCase[] = [
     id: "sr90", ray: "beta", label: "Phân rã β⁻",
     parent: { symbol: "Sr", name: "strontium-90", a: 90, z: 38 }, child: { symbol: "Y", name: "yttrium-90", a: 90, z: 39 },
     particle: "electron và phản neutrino",
-    equation: String.raw`{}^{90}_{38}\mathrm{Sr}\to{}^{90}_{39}\mathrm{Y}+{}^{0}_{-1}\mathrm{e}+\bar{\nu}`,
+    equation: String.raw`{}^{90}_{38}\mathrm{Sr}\to{}^{90}_{39}\mathrm{Y}+{}^{0}_{-1}\mathrm{e}+{}^{0}_{0}\tilde{\nu}`,
     note: "Trong hạt nhân, một neutron biến thành proton. Tổng số nucleon không đổi, số proton tăng 1. Electron sinh ra lúc phân rã, không nằm sẵn trong hạt nhân.",
   },
   {
     id: "f18", ray: "beta", label: "Phân rã β⁺",
     parent: { symbol: "F", name: "fluorine-18", a: 18, z: 9 }, child: { symbol: "O", name: "oxygen-18", a: 18, z: 8 },
     particle: "positron và neutrino",
-    equation: String.raw`{}^{18}_{9}\mathrm{F}\to{}^{18}_{8}\mathrm{O}+{}^{0}_{1}\mathrm{e}+\nu`,
+    equation: String.raw`{}^{18}_{9}\mathrm{F}\to{}^{18}_{8}\mathrm{O}+{}^{0}_{1}\mathrm{e}+{}^{0}_{0}\nu`,
     note: "Một proton biến thành neutron. A không đổi, Z giảm 1. Đây là đồng vị dùng khi chụp PET.",
   },
   {
@@ -58,5 +58,5 @@ export const LAB_PROMPTS: Record<string, { id: string; label: string; hint: stri
   "alpha-beta": [],
   "one-many": [{ id: "giaithich", label: "Vì sao không đoán được một hạt, mà lại đoán được tám trăm hạt? Dẫn số liệu các lượt chạy của nhóm.", hint: "Ví dụ: Với 1 hạt, ba lượt phân rã ở 0,3T; 2,1T; 0,8T, không lượt nào giống nhau. Còn với 800 hạt…" }],
   "decay-table": [{ id: "giaithich", label: "Số hạt giảm đều hay giảm theo tỉ lệ? Lấy hai cặp số trong bảng để chứng minh.", hint: "So hiệu hai lần đọc liên tiếp, rồi so thương hai lần đọc liên tiếp." }],
-  "measured-table": [{ id: "sailech", label: "Điểm đo nào lệch xa đường lí thuyết nhất? Nhóm đoán vì sao?", hint: "Nghĩ tới phông nền và sai số khi đếm." }],
+  "measured-table": [{ id: "sailech", label: "Điểm đo nào lệch xa đường lí thuyết nhất? Nhóm đoán vì sao?", hint: "Nghĩ tới phông nền, chất phóng xạ khác lẫn trong nguồn, sai số khi đếm." }],
 };
