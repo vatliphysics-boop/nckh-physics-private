@@ -1,14 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { C, clamp, mix } from "../../../../scripts/phim-hoat-hinh/hinh.mjs";
-import { NUOC, plant } from "../../../../scripts/phim-hoat-hinh/nha-may.mjs";
+import { clamp, mix, NEN } from "../../../../scripts/phim-hoat-hinh/khoi.mjs";
+import { dongHoCongSuat, LOI, loiLo, neutronTrongLoi, nhaMay } from "../../../../scripts/phim-hoat-hinh/dung-cu.mjs";
 import { chain, GENERATIONS, trendOf, type Trend } from "@/lib/lesson/sims";
-import { seconds, Stage, useCalm, useLater, type Draw } from "./Stage";
+import { backdrop, seconds, Stage, STAGE_H, useCalm, useLater, type Draw } from "./Stage";
 import lesson from "../lesson.module.css";
 import styles from "./sims.module.css";
 
-const RUN = 5;
+const RUN = 5, ZOOM = STAGE_H / 720;
+/** Đầu dưới của thanh điều khiển trên khung 720, khi rút hết và khi cắm hết. */
+const TIP = [LOI.y + 60, LOI.y + LOI.h - 72];
 const TREND: { id: Trend; name: string }[] = [{ id: "tang", name: "Tăng dần" }, { id: "giu", name: "Giữ nguyên" }, { id: "giam", name: "Giảm dần" }];
 const PRESET = [{ depth: 20, name: "Rút cao" }, { depth: 50, name: "Cắm vừa" }, { depth: 80, name: "Cắm sâu" }];
 const nameOf = (id: Trend) => TREND.find(x => x.id === id)!.name.toLowerCase();
@@ -30,29 +32,20 @@ export function Reactor() {
     return mix(run.list[i], run.list[i + 1], k - i);
   };
   const setRods = (value: number) => { setDepth(value); setShown(null); };
-  const core: Draw = (p, { t, now, w, h }) => {
-    const n = level(now), hot = clamp(n / 320), x0 = 46, x1 = w - 128, top = 118, bottom = h - 56, box = x1 - x0, gap = box / 5, high = bottom - top;
-    p.rect(0, 0, w, h, hot > .8 ? "#ecd0c6" : "#dfe8ea"); p.rect(0, h - 40, w, 40, "#b9c8c6"); p.path([[0, h - 40], [w, h - 40]], null, { line: C.ink, width: 5 });
-    p.rect(x0, top, box, high, NUOC, { r: 34, line: C.ink, width: 8 }); p.at(0, 0, q => q.rect(x0 + 8, top + 8, box - 16, high - 16, "#e58a3a", { r: 28 }), { alpha: hot * .7 });
-    for (let i = 0; i < 5; i++) p.rect(x0 + gap * (i + .5) - 20, top + 86, 40, high - 116, "#d9713c", { r: 6, line: C.ink, width: 5 });
-    const many = Math.round(clamp(n / 11, 1, 46));
-    for (let i = 0; i < many; i++) {
-      const vx = (80 + (i % 5) * 26) * (i % 2 ? 1 : -1), vy = (64 + (i % 4) * 24) * (i % 3 ? 1 : -1), bw = box - 64, bh = high - 64, fold = (v: number, size: number) => { const m = ((v % (2 * size)) + 2 * size) % (2 * size); return m > size ? 2 * size - m : m; };
-      p.hero("no", x0 + 32 + fold(i * 137.5 + t * vx, bw), top + 32 + fold(i * 83.1 + t * vy, bh), 16, t, { limbs: false, shadow: false, seed: i, still: true });
-      if (i % 4 === 0) { const f = (t * 1.1 + i * .37) % 1; if (f < .35) p.circle(x0 + gap * ((i / 4) % 5 + .5), top + 120 + ((i * 53) % (high - 190)), 10 + f * 90, null, { line: `rgba(255,111,80,${1 - f / .35})`, width: 6 }); }
-    }
-    const rods = 26 + (high - 60) * depth / 100;
-    for (let i = 0; i < 4; i++) p.rect(x0 + gap * (i + 1) - 13, 52, 26, top - 52 + rods, "#3b4a51", { r: 5, line: C.ink, width: 5 });
-    p.rect(x0 + gap - 34, 34, gap * 3 + 68, 30, "#7d8a8b", { r: 9, line: C.ink, width: 5 });
-    p.text("công suất", w - 66, 92, { size: 25, weight: 700 }); p.rect(w - 94, 112, 56, h - 176, C.white, { r: 14, line: C.ink, width: 6 });
-    const full = h - 192, tall = full * clamp(n / 420, .02, 1); p.rect(w - 86, 120 + full - tall, 40, tall, n > 320 ? C.alphaDark : C.green, { r: 8 });
-    p.path([[w - 104, 120 + full * (1 - 100 / 420)], [w - 28, 120 + full * (1 - 100 / 420)]], null, { line: C.ink, width: 4, dash: [6, 8] });
+  const core: Draw = (p, frame) => {
+    const { t, now, w } = frame, n = level(now), hot = clamp(n / 320), left = (w / ZOOM - 1180) / 2;
+    backdrop(p, NEN.tim, frame, 8);
+    p.at(left * ZOOM, 0, q => {
+      loiLo(q, t, { sau: depth / 100, nong: .12 + hot * .88 }); neutronTrongLoi(q, t, Math.round(clamp(n / 11, 1, 60)));
+      for (let i = 0; i < Math.round(clamp(n / 40, 1, 12)); i++) { const f = (t * 1.1 + i * .37) % 1; q.loe(LOI.nl[i % 5] + 23, LOI.y + 170 + ((i * 97) % 250), f, "#ff7a3c", 40); }
+      dongHoCongSuat(q, 1056, 344, n / 420, n > 320 ? 1 : 0, 40); q.net(g => { const y = 344 + 152 - 304 * 100 / 420; g.moveTo(994, y); g.lineTo(1118, y); }, "#ffffff", 5, { dash: [4, 12] });
+    }, { scale: ZOOM });
   };
-  const site: Draw = (p, { t, now, w }) => { const n = level(now), k = clamp(n / 180), s = w / 1280; p.at(0, 0, q => plant(q, t, { heat: clamp(.15 + k), steam: k, spin: k, power: n < 22 ? 0 : k, rods: .12 + depth / 100 * .8 }), { scale: s }); };
+  const site: Draw = (p, frame) => { const { t, now, w } = frame, n = level(now), k = clamp(n / 180), s = w / 1280; backdrop(p, NEN.troi, frame, 9); p.at(0, 0, q => { q.rect(0, 606, 1280, 114, "#7fd08a"); nhaMay(q, t, { den: n < 22 ? 0 : k, chay: n < 22 ? 0 : 1, hoi: n < 22 ? 0 : 1 }); }, { scale: s }); };
   const bars = run?.list ?? shown;
   return <div className={styles.sim}>
     <div className={styles.twin}>
-      <figure><Stage draw={core} label={`Lõi lò, thanh điều khiển cắm sâu ${depth} phần trăm`} onDrag={run ? undefined : (_, y, { h }) => setRods(Math.round(clamp((y - 144) / (h - 260)) * 20) * 5)} /><figcaption>Lõi lò. Hạt xám là neutron, thanh cam là nhiên liệu.</figcaption></figure>
+      <figure><Stage draw={core} label={`Lõi lò, thanh điều khiển cắm sâu ${depth} phần trăm`} onDrag={run ? undefined : (_, y) => setRods(Math.round(clamp((y / ZOOM - TIP[0]) / (TIP[1] - TIP[0])) * 20) * 5)} /><figcaption>Lõi lò. Hạt xám là neutron, thanh cam là nhiên liệu, thanh đen là thanh điều khiển.</figcaption></figure>
       <figure><Stage draw={site} tall label="Nhà máy: lò, bộ sinh hơi, tua-bin, máy phát và bóng đèn" /><figcaption>Cả nhà máy. Bóng đèn sáng theo công suất của lò.</figcaption></figure>
     </div>
     <div className={styles.panel}>

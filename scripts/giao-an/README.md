@@ -11,8 +11,8 @@ Ghi thêm tên để xuất một phần, ví dụ `bai-23 phu-luc-23`. Các tê
 | Tệp | Việc |
 |---|---|
 | `khung.mjs` | Khổ giấy, phông, bảng, phiếu, chỉ số trên dưới |
-| `khuon.mjs` | Khuôn giáo án theo cách trình bày của giảng viên hướng dẫn: bảng mục tiêu theo hoạt động, ba pha, bốn bước, phiếu, rubric |
-| `bai-2x.mjs` | Nội dung từng giáo án. `PHT` là phiếu học tập, dùng chung cho giáo án và bản in |
+| `khuon.mjs` | Khuôn giáo án theo Công văn 5512 và cách trình bày của giảng viên hướng dẫn: một bảng tóm tắt hoạt động, ba pha, bốn bước, rubric theo năng lực ở cuối bài |
+| `bai-2x.mjs` | Nội dung từng giáo án, khai báo trong `bai`; bảng tóm tắt, hoạt động, rubric cùng dựng từ đó. `PHT` là phiếu học tập, dùng chung cho giáo án và bản in |
 | `phu-luc.mjs` | Phụ lục từng bài: học liệu theo hoạt động, xử lí tình huống phát sinh, đáp án, phiếu và thẻ để in |
 | `phieu.mjs` | Phiếu in, thẻ, bài tập tình huống tiếp cận PISA |
 | `mau.mjs` | Mười chỉ báo tự học TH1–TH10 và bảng tiêu chí |
@@ -22,6 +22,6 @@ Ghi thêm tên để xuất một phần, ví dụ `bai-23 phu-luc-23`. Các tê
 | `chup-web.mjs` | Chụp ba hình của mỗi giáo án từ phim và từ web đang chạy vào `hinh/web/`. Chạy lại khi đổi phim hoặc mô phỏng: `node scripts/giao-an/chup-web.mjs http://localhost:3000` |
 | `hinh.mjs` | Vẽ đồ thị và dải ảnh phim vào `hinh/` (cần bộ công cụ phim, xem `scripts/phim-hoat-hinh/README.md`) |
 
-`tests/teacher-files.test.ts` kiểm: mỗi tiết đủ 45 phút, số hoạt động trên web trùng với giáo án, mỗi câu trong phiếu học tập đều có dòng rubric, phụ lục khớp với web.
+`tests/teacher-files.test.ts` kiểm: mỗi tiết đủ 45 phút, số hoạt động trên web trùng với giáo án, mã năng lực ở mục tiêu, hoạt động và rubric trùng nhau, mỗi câu trong phiếu học tập đều có dòng rubric, phụ lục khớp với web.
 
 Bản đầy đủ nằm ở `docs/thuc-nghiem/`. **Đề đo và đáp án không được đưa vào `public/`**: trang giáo viên không có đăng nhập nên học sinh cũng tải được. Kiểm thử trên cũng giữ điều này.

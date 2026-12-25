@@ -11,10 +11,10 @@
 .title h1 { margin: 0 0 4px; color: var(--plate-text); font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 3vw, 38px); line-height: 1.06; letter-spacing: 0; text-wrap: balance; }
 .question { margin: 0; font-size: 16px; line-height: 1.5; color: var(--plate-text); text-wrap: balance; }
 .stages { display: grid; grid-template-columns: repeat(3, minmax(0, 190px)); gap: 6px; margin-top: 12px; }
-.stages a { display: flex; flex-direction: column; justify-content: center; min-height: 52px; padding: 5px 16px; background: rgb(31 47 53 / 92%); border-radius: 12px 12px 0 0; color: var(--plate-text); }
+.stages a { display: flex; flex-direction: column; justify-content: center; min-height: 52px; padding: 5px 16px; background: rgb(39 52 107 / 92%); border-radius: 12px 12px 0 0; color: var(--plate-text); }
 .stages b { font-weight: 600; font-size: 16.5px; }
 .stages span { font-size: 13px; color: var(--plate-muted); }
-.stages a:hover { background: #2a3d44; }
+.stages a:hover { background: #33438a; }
 .stages a[aria-current="page"] { background: var(--bg-page); color: var(--text-primary); }
 .stages a[aria-current="page"] span { color: var(--text-secondary); }
 .head :where(a):focus-visible { outline: 3px solid var(--beta-glow); outline-offset: -3px; }

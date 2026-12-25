@@ -17,7 +17,7 @@ export const B24: Lesson = {
   worksheet: "/learning/B24-worksheet.pdf",
   blocks: [
     {
-      id: "dudoan", stage: "truoc", act: "1.2", type: "predict", kind: "cau-hoi", yc: ["YC8"], sgk: "tr. 114–118",
+      id: "dudoan", stage: "truoc", act: "1.1", type: "predict", kind: "cau-hoi", yc: ["YC8"], sgk: "tr. 114–118",
       title: "Phiếu dự đoán", minutes: 4,
       lead: "Trả lời theo suy nghĩ của em trước khi xem phim.",
       product: "Phiếu dự đoán có lí do",
@@ -73,7 +73,7 @@ export const B24: Lesson = {
         },
       ]),
     {
-      id: "lo", stage: "truoc", act: "1.3", type: "activity", activity: "nuclear_power_energy_flow", kind: "mo-phong", yc: ["YC8"], sgk: "tr. 114–115",
+      id: "lo", stage: "truoc", act: "1.2", type: "activity", activity: "nuclear_power_energy_flow", kind: "mo-phong", yc: ["YC8"], sgk: "tr. 114–115",
       title: "Dòng năng lượng và thanh điều khiển", minutes: 8,
       lead: "Đổi mức cắm thanh điều khiển. Đoán số phân hạch tăng hay giảm rồi mới chạy.",
       product: "Bảng ba mức cắm và xu hướng quan sát được",
@@ -84,7 +84,7 @@ export const B24: Lesson = {
       ],
     },
     {
-      id: "quiz", stage: "truoc", act: "1.3", type: "quiz", kind: "cau-hoi", yc: ["YC8", "YC15"], sgk: "tr. 114–118",
+      id: "quiz", stage: "truoc", act: "1.2", type: "quiz", kind: "cau-hoi", yc: ["YC8", "YC15"], sgk: "tr. 114–118",
       title: "Sáu câu kiểm tra nhanh", minutes: 6,
       lead: "Chọn xong bấm kiểm tra để biết ngay sai ở đâu.",
       product: "Kết quả quiz 6 câu",
@@ -128,7 +128,9 @@ export const B24: Lesson = {
         },
       ],
     },
-    askTeacher(["YC8"], "Ví dụ: Em không rõ chất thải hạt nhân để ở đâu. Em đã đọc trang 116 nhưng chưa thấy nói cất trong bao lâu."),
+    askTeacher(["YC8"], "Ví dụ: Em không rõ chất thải hạt nhân để ở đâu. Em đã đọc trang 116 nhưng chưa thấy nói cất trong bao lâu.",
+      "Trước khi đồng ý dùng một ứng dụng của phóng xạ, em cần tìm những thông tin nào?",
+      "Gợi ý: nghĩ tới lợi ích, rủi ro, cách giữ an toàn và nơi tìm thông tin."),
 
     {
       id: "bavong", stage: "trong", act: "2.2", period: 1, type: "sort", kind: "infographic", yc: ["YC8"], sgk: "tr. 115, Hình 24.3",

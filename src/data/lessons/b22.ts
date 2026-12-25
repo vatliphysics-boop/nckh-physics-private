@@ -17,7 +17,7 @@ export const B22: Lesson = {
   worksheet: "/learning/B22-worksheet.pdf",
   blocks: [
     {
-      id: "dudoan", stage: "truoc", act: "1.2", type: "predict", kind: "cau-hoi", yc: ["YC5", "YC6"], sgk: "tr. 98–100",
+      id: "dudoan", stage: "truoc", act: "1.1", type: "predict", kind: "cau-hoi", yc: ["YC5", "YC6"], sgk: "tr. 98–100",
       title: "Phiếu dự đoán", minutes: 4,
       lead: "Trả lời theo suy nghĩ của em trước khi xem phim.",
       product: "Phiếu dự đoán có lí do",
@@ -79,7 +79,7 @@ export const B22: Lesson = {
         },
       ]),
     {
-      id: "lienket", stage: "truoc", act: "1.3", type: "activity", activity: "binding_energy_lab", kind: "mo-phong", yc: ["YC6"], sgk: "tr. 98–100",
+      id: "lienket", stage: "truoc", act: "1.2", type: "activity", activity: "binding_energy_lab", kind: "mo-phong", yc: ["YC6"], sgk: "tr. 98–100",
       title: "Đọc đồ thị năng lượng liên kết riêng", minutes: 8,
       lead: "Chọn vài hạt nhân nhẹ, trung bình và nặng. Đoán hạt nào nằm cao nhất trước khi xem.",
       product: "Ba hạt nhân và năng lượng liên kết riêng của chúng",
@@ -90,7 +90,7 @@ export const B22: Lesson = {
       ],
     },
     {
-      id: "quiz", stage: "truoc", act: "1.3", type: "quiz", kind: "cau-hoi", yc: ["YC5", "YC6", "YC7"], sgk: "tr. 96–103",
+      id: "quiz", stage: "truoc", act: "1.2", type: "quiz", kind: "cau-hoi", yc: ["YC5", "YC6", "YC7"], sgk: "tr. 96–103",
       title: "Sáu câu kiểm tra nhanh", minutes: 6,
       lead: "Chọn xong bấm kiểm tra để biết ngay sai ở đâu.",
       product: "Kết quả quiz 6 câu",
@@ -134,7 +134,9 @@ export const B22: Lesson = {
         },
       ],
     },
-    askTeacher(["YC5"], "Ví dụ: Em không hiểu khối lượng hụt đi mà số hạt vẫn đủ. Em nghĩ mỗi hạt nhẹ đi một chút, có đúng không?"),
+    askTeacher(["YC5"], "Ví dụ: Em không hiểu khối lượng hụt đi mà số hạt vẫn đủ. Em nghĩ mỗi hạt nhẹ đi một chút, có đúng không?",
+      "Muốn biết dự đoán về khối lượng của em đúng hay sai, em cần những số liệu nào?",
+      "Gợi ý: ghi rõ cần khối lượng của hạt nào rồi so với hạt nào."),
 
     {
       id: "canhatnhan", stage: "trong", act: "2.2", period: 1, type: "exercises", kind: "cau-hoi", yc: ["YC5"], sgk: "tr. 99–100",

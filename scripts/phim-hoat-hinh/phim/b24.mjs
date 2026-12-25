@@ -1,157 +1,174 @@
-/** Bài 24. Công nghiệp hạt nhân. Nhà máy vẽ theo sơ đồ lò nước áp lực, đã giản lược. */
-import { C, H, W, clamp, mix, out, pop, smooth } from "../hinh.mjs";
-import { WOOD, WOOD2, arrow, confetti, cross, endCard, glow, ground, room, stars, tag, tick } from "../do-vat.mjs";
-import { HOT, LOOP1, NUOC, along, core, neutrons, plant } from "../nha-may.mjs";
-
-const HS = { coat: "#7f9fae", hair: "#2f2a28" }, KS = { coat: "#c98f3d", hair: "#3a2f29", helmet: "#eff2f0" }, BS = { coat: "#ffffff", hair: "#2f2a28", glasses: true };
-function mango(p, x, y, r, t, o = {}) { p.at(x, y, q => { const { g } = q; q.ellipse(0, r * 1.12, r * .9, r * .1, "rgba(0,0,0,.18)"); q.limbs(r, t, { arms: o.arms ?? .1, walk: o.walk }); g.beginPath(); g.moveTo(-r * .1, -r); g.bezierCurveTo(r * 1.3, -r * 1.05, r * 1.25, r * .75, r * .2, r); g.bezierCurveTo(-r * .9, r * 1.12, -r * 1.35, -r * .35, -r * .1, -r); g.closePath(); g.fillStyle = "#f2b84a"; g.fill(); g.lineWidth = r * .06; g.strokeStyle = C.ink; g.stroke(); q.ellipse(r * .45, -r * .4, r * .4, r * .34, "rgba(206,88,52,.35)"); q.path([[-r * .08, -r], [r * .02, -r * 1.25]], null, { line: "#6b4a32", width: r * .1 }); g.beginPath(); g.moveTo(0, -r * 1.2); g.quadraticCurveTo(r * .5, -r * 1.62, r * .92, -r * 1.2); g.quadraticCurveTo(r * .46, -r * 1.04, 0, -r * 1.2); g.fillStyle = "#6fa05a"; g.fill(); g.lineWidth = r * .05; g.stroke(); q.face(r * .82, t, { ...o }); }, { turn: o.turn ?? 0 }); }
-function germ(p, x, y, r, t, o = {}) { p.at(x, y, q => { const { g } = q; g.beginPath(); for (let i = 0; i <= 30; i++) { const a = i / 30 * 6.283, d = r * (1 + .16 * Math.sin(a * 7 + t * 5)); g.lineTo(Math.cos(a) * d, Math.sin(a) * d); } g.closePath(); g.fillStyle = "#7d9b57"; g.fill(); g.lineWidth = 3; g.strokeStyle = C.ink; g.stroke(); q.face(r * .85, t, { mood: "ranh", ...o }); }, { alpha: o.alpha ?? 1, turn: o.turn ?? 0 }); }
-function ward(p) { room(p, { wall: "#dcebe6", floor: "#b7c7bd", y: 590 }); p.rect(340, 505, 620, 40, C.white, { r: 12, line: C.ink, width: 6 }); p.rect(380, 545, 26, 90, C.grey, { line: C.ink, width: 5 }); p.rect(890, 545, 26, 90, C.grey, { line: C.ink, width: 5 }); }
-function patient(p, t, heart) { p.circle(410, 452, 48, C.skin, { line: C.ink, width: 5 }); p.at(410, 452, q => q.face(44, t, { mood: "ngu" }), { turn: -.2 }); p.rect(456, 420, 440, 84, "#a9c4cf", { r: 40, line: C.ink, width: 5 }); if (heart > 0) { glow(p, 540, 456, 90, C.gamma, heart * (.7 + .3 * Math.sin(t * 7))); p.at(540, 456, q => { const { g } = q; g.beginPath(); g.moveTo(0, 26); g.bezierCurveTo(-52, -8, -26, -44, 0, -18); g.bezierCurveTo(26, -44, 52, -8, 0, 26); g.fillStyle = "#c98f3d"; g.fill(); g.lineWidth = 4; g.strokeStyle = C.ink; g.stroke(); }, { scale: 1 + .08 * Math.sin(t * 7) }); } }
+/** Bài 24. Công nghiệp hạt nhân. Nhà máy vẽ theo sơ đồ lò nước áp lực; phân hạch xảy ra trong thanh nhiên liệu, nước chảy quanh thanh mang nhiệt đi. */
+import { M, NEN, clamp, mix, mo, out, pop, sang, smooth } from "../khoi.mjs";
+import { LOI, bangChuyen, banHoc, buongChieu, denPha, dongHoCongSuat, giuongBenh, khuan, loiLo, manHinh, mayDo, neutronTrongLoi, nhaMay, phongCanh, phongHoc, thanhNhienLieu, xoai } from "../dung-cu.mjs";
+import { ketPhim, phaoGiay } from "../chung.mjs";
+const TROI = NEN.troi, CHUOI = [["hạt nhân", M.do], ["nhiệt", "#ff7a2e"], ["cơ", "#5a6d93"], ["điện", "#e09a00"]];
 
 export const film = {
-  code: "B24", title: "Chuyến đi của Nơ", poster: [3, "sang", 1],
+  code: "B24", title: "Chuyến đi của Nơ", nen: TROI, poster: [3, "sang", 1],
   scenes: [
-    { music: "vui", bg: C.plate, lead: .3, tail: .5, beats: [{ cue: "ten", sfx: "mo-man", wait: 3 }],
-      draw(p, s) { stars(p, s.T, 80); p.shout("Chuyến đi", 640, 300, s.k("ten", .45, .2), { size: 140, color: C.paper }); p.shout("của Nơ", 640, 440, s.k("ten", .45, .6), { size: 140, color: C.paper }); p.text("Bài 24. Công nghiệp hạt nhân", 640, 520, { size: 32, color: C.muted, alpha: s.k("ten", .5, 1.1) }); const k = clamp((s.t - .8) / 1.6); if (k > 0) p.hero("no", mix(-80, 1000, out(k)), 610 - Math.abs(Math.sin(k * 9)) * 90 * (1 - k), 46, s.t, { limb: "#cfd8d6", shadow: false, arms: .9 }); },
+    { music: "vui", lead: .3, tail: .4, beats: [{ cue: "ten", sfx: "mo-man", wait: 2.7 }],
+      draw(p, s, c) { const k = s.since("ten"), x = mix(-160, 930, out(clamp(k / 1.5))), y = 380 + Math.sin(s.T * 2.4) * 16; p.vet(Array.from({ length: 14 }, (_, i) => [x - (13 - i) * 34, y + Math.sin(s.T * 2.4 - i * .3) * 10]), "#ffffff", 60); p.nv("n", x, y, 122, s.T, { vui: "vui", gio: [.2, 1], nhin: -.3, bong: .001 }); p.chu("Chuyến đi", 90, 320, s.k("ten", .6, .4), { size: 128, color: c.ink, align: "left" }); p.chu("của Nơ", 90, 446, s.k("ten", .6, .6), { size: 128, color: c.ink, align: "left" }); p.nhan_("Bài 24. Công nghiệp hạt nhân", 296, 526, s.k("ten", .4, 1), { size: 30 }); },
     },
     { // 1. Mất điện
+      tuNen: true, nen: NEN.cat,
       beats: [
-        { cue: "dau", wait: 1 }, { cue: "tat", sfx: "sai", wait: .4 },
-        ["hs", "Ôi không, mất điện rồi! Mai kiểm tra mà."],
-        { cue: "no", sfx: "nay", wait: .3 }, ["no", "Để mình lo! Mình là Nơ, một neutron."],
-        ["hs", "Bé xíu như bạn mà thắp được đèn á?"],
-        ["no", "Đi theo mình rồi biết!"], { cue: "di", sfx: "vut", wait: .5 },
+        { cue: "dau", wait: .9 }, { cue: "tat", sfx: "sai", wait: .4 },
+        ["hs", "Ôi không, mất điện rồi! Mai kiểm tra mà.", { cx: "sung" }], { cue: "no", sfx: "nay", wait: .3 },
+        ["no", "Để mình lo! Mình là Nơ, một neutron.", { cx: "hao" }],
+        ["hs", "Bé xíu như bạn mà thắp được đèn á?", { cx: "hoi" }],
+        ["no", "Đi theo mình rồi biết!", { cx: "hao" }], { cue: "di", sfx: "vut", wait: .5 },
       ],
       draw(p, s) {
-        room(p, { wall: "#efe3c9", floor: "#b98d5f" }); p.rect(300, 470, 680, 30, WOOD, { r: 8, line: C.ink, width: 6 }); p.rect(340, 500, 28, 150, WOOD2, { line: C.ink, width: 5 }); p.rect(910, 500, 28, 150, WOOD2, { line: C.ink, width: 5 });
-        p.path([[870, 470], [870, 330], [800, 270]], null, { line: C.ink, width: 14 }); p.path([[740, 300], [806, 226], [856, 280]], "#c98f3d", { line: C.ink, close: true, width: 6 }); p.path([[560, 470], [640, 448], [720, 470]], C.white, { line: C.ink, close: true, width: 5 });
-        p.human(480, 300, 1.05, s.t, { ...HS, talk: s.say("hs"), mood: s.since("tat") > 0 && s.since("no") < 0 ? "lo" : "vui", look: s.since("no") > 0 ? .8 : .4, arms: s.who === "hs" ? .8 : .1 }); p.rect(300, 470, 680, 30, WOOD, { r: 8, line: C.ink, width: 6 });
-        const dark = s.k("tat", .12); if (!dark) glow(p, 780, 380, 330, "#ffe9a8", .8); else { p.g.globalAlpha = .74; p.rect(-20, -20, W + 40, H + 40, "#0d1518"); p.g.globalAlpha = 1; }
-        if (s.since("no") >= 0) { const g = s.k("di", .5), x = 1070 + 320 * g; glow(p, x, 390, 250, "#cfe6ee", .55); p.hero("no", x, 400, 76, s.t, { limb: "#cfd8d6", scale: pop(s.since("no") / .4), talk: s.say("no"), arms: 1, look: -.8, shadow: false, jump: Math.abs(Math.sin(s.t * 6)) * 14 }); if (s.since("no") > .3) { glow(p, 480, 300, 190, "#cfe6ee", .16); } }
+        const toi_ = s.since("tat") > 0 ? 1 : 0, n = s.since("no"), d = s.since("di"); phongHoc(p, s.T); p.nguoi("hs", 420, 380, 1.7, s.T, { noi: s.say("hs"), vui: toi_ && n < 0 ? "lo" : n > 0 && s.since(1) < 1 ? "sung" : "vui", nhin: n > 0 ? .9 : 0 }); banHoc(p, s.T, toi_ ? 0 : 1);
+        if (toi_) { p.fill("rgba(16,18,54,.72)"); if (n > 0) { const x = 1010 + (d > 0 ? smooth(d / .5) * 500 : 0), y = 410 + Math.sin(s.T * 2.6) * 10 - (d > 0 ? smooth(d / .5) * 200 : 0); p.quang(x, y, 420, "#dff0ff", .55); p.g.save(); p.g.globalAlpha *= .5 * s.k("no", .4); p.nguoi("hs", 420, 380, 1.7, s.T, { noi: s.say("hs"), vui: "vui", nhin: .9 }); banHoc(p, s.T, 0); p.g.restore(); p.nv("n", x, y, 82, s.T, { noi: s.say("no"), gio: s.who === "no" ? [0, 1] : .1, nhin: -.7, k: s.k("no", .45), bong: .001 }); p.nhan_("Nơ, một neutron", 1010, 548, s.k(1, .4, .8) * (1 - s.on("di", .15)), { size: 27, dot: M.n }); } }
       },
     },
-    { // 2. Trong nhà máy
+    { // 2. Trong thanh nhiên liệu
       music: "hanh-dong", shake: ["vo"],
       beats: [
-        ["ke", "Nơ chui vào lõi lò phản ứng, và gặp một hạt nhân uranium 235."], { cue: "vo", sfx: "bup", wait: .7 },
-        ["ke", "Hạt nhân vỡ ra. Các mảnh văng đi, làm nước quanh đó nóng rực lên."], { cue: "nong", sfx: "lua", on: .6 },
-        ["no", "Nước nóng chạy đi kìa! Đuổi theo!"], { cue: "xem", sfx: "nuoc", wait: 1.2 },
-        ["ke", "Đố bạn: từ lõi lò tới bóng đèn, năng lượng đi theo thứ tự nào?"],
+        ["ke", "Nơ chui vào lõi lò phản ứng. Nước trong lò làm Nơ chậm lại, rồi Nơ gặp một hạt nhân uranium 235 trong thanh nhiên liệu."], { cue: "lo", sfx: "nuoc", on: .22 }, { cue: "vo", sfx: "bup", wait: .7 },
+        ["ke", "Hạt nhân vỡ ra. Các mảnh văng đi làm thanh nhiên liệu nóng rực, và thanh đun nóng nước chảy quanh nó.", { cx: "hao" }], { cue: "nong", sfx: "lua", on: .42 },
+        ["no", "Nước nóng chạy đi kìa! Đuổi theo!", { cx: "sung" }], { cue: "xem", sfx: "nuoc", wait: 1.2 },
+        ["ke", "Đố bạn: từ lõi lò tới bóng đèn, năng lượng đi theo thứ tự nào?", { cx: "hoi" }],
         { stop: "chuoi", ask: "Từ lõi lò tới bóng đèn, năng lượng\nđi theo thứ tự nào?" },
       ],
-      draw(p, s) {
-        if (s.since(2) < -.05) {
-          p.fill(NUOC); const hot = s.k("nong", 1.2); p.g.globalAlpha = hot * .75; p.rect(0, 0, W, H, HOT); p.g.globalAlpha = 1; for (const x of [90, 1120]) p.rect(x, 0, 80, H, "#7d8a8b", { line: C.ink, width: 6 }); for (let i = 0; i < 14; i++) { const x = 210 + (i * 173) % 880, y = H + 60 - ((s.t * (40 + hot * 150) + i * 97) % (H + 160)); p.wave(x, y, x, y - 90, hot > .3 ? "rgba(185,85,43,.45)" : "rgba(143,193,211,.7)", { amp: 9, width: 6, length: 44, phase: s.t * 3 + i }); }
-          const v = s.since("vo"), k = clamp((s.since(0) - .6) / 2.6);
-          if (v < 0) { p.hero("bi", 760, 370, 130, s.t, { mood: k > .9 ? "sung" : "ranh", look: -.8, limbs: false, shadow: false }); p.hero("no", mix(-60, 590, smooth(k)), 370 + Math.sin(s.t * 6) * 20, 50, s.t, { limbs: false, shadow: false, look: 1 }); }
-          else { const q = out(v / 1.1); p.hero("bi", 760 - 320 * q, 390 + 60 * q, 84, s.t, { tint: { base: "#b48ac9", proton: "#d3b5e0", neutron: "#e8dbee", face: "#c29bd4" }, limbs: false, shadow: false, mood: "sung", turn: -q * 3 }); p.hero("bi", 760 + 280 * q, 380 - 80 * q, 76, s.t, { tint: { base: "#5ea58c", proton: "#9accb9", neutron: "#d6eae2", face: "#74b69e" }, limbs: false, shadow: false, mood: "sung", turn: q * 3, seed: 2 }); [[-1.1, 260], [-2.1, 300], [1.2, 240]].forEach(([a, r], i) => p.hero("no", 760 + Math.cos(a) * r * q, 370 + Math.sin(a) * r * q, 34, s.t, { limbs: false, shadow: false, seed: i })); if (v < .4) p.circle(760, 370, 120 + v * 700, null, { line: `rgba(255,255,255,${1 - v / .4})`, width: 18 }); p.shout("nóng!", 640, 160, s.k("nong", .3), { size: 120, back: C.white }); } return;
-        }
-        const x = s.since("xem"); plant(p, s.t, { heat: clamp(.6 + x), steam: clamp((x - .2) / .5), spin: clamp((x - .6) / .5), power: 0 }); if (s.since(3) < 0) { const [a, b] = along([[290, 300], [465, 300], [465, 196], [640, 196], [640, 300], [892, 230], [1140, 230]], clamp((s.since(2) - .3) / 3.4)); p.hero("no", a, b - 34, 32, s.t, { talk: s.say("no"), arms: 1, shadow: false, look: 1 }); }
-        if (s.since(3) > 0) [[180, 400], [465, 390], [702, 310], [892, 310]].forEach(([a, b]) => { p.circle(a, b, 40, C.white, { line: C.ink, width: 5 }); p.text("?", a, b + 17, { size: 50, weight: 700 }); });
+      draw(p, s, c) {
+        const x = s.on("xem", .45);
+        if (x < 1) p.at(0, x * 760, q => {
+          const nong = s.on("nong", 1.4), v = s.since("vo"), { g } = q; q.fill(sang("#4db4f5", 0)); q.rect(0, 0, 1280, 720, q.doc(0, 0, 0, 720, nong > 0 ? [mixMau("#8fd9ff", "#ffd3a1", nong), mixMau("#3fa8f0", "#ff9a5a", nong)] : ["#8fd9ff", "#3fa8f0"]));
+          for (let i = 0; i < 34; i++) { const X = (i * 173) % 1280, Y = 760 - ((s.T * (50 + (i % 5) * 24) * (1 + nong) + i * 71) % 820); if (X < 560 || X > 900) q.circle(X + Math.sin(s.T * 2 + i) * 8, Y, 5 + (i % 4) * 3, mo("#ffffff", .34)); }
+          if (nong > 0) for (let i = 0; i < 6; i++) { const X = i < 3 ? 450 - i * 130 : 1000 + (i - 3) * 110, u = (s.T * .5 + i * .2) % 1; q.at(0, 0, h => h.mui(X, 640 - u * 260, X, 520 - u * 260, 1, { color: "#ff5a2e", w: 15 }), { alpha: nong * Math.sin(u * 3.14) }); }
+          thanhNhienLieu(q, 570, -40, 320, 800, .28 + .72 * nong); g.save(); g.beginPath(); g.rect(622, -40, 216, 800); g.clip();
+          if (v < 0) { q.nhan(730, 372, 235, 92, 92, { quay: s.T * .5, t: s.T }); } else { const e = out(clamp(v / .8)); q.quang(730, 372, 330, "#fff0a0", clamp(1.3 - v * .5)); q.nhan(730 - 22 * e, 372 - 150 * e, 92, 36, 66, { quay: 1 + v, mauP: "#35bfae", mauN: "#b8efe6", rung: 2 * clamp(1 - v) }); q.nhan(730 + 22 * e, 372 + 168 * e, 141, 56, 78, { quay: 2 + v, mauP: "#a77cf0", mauN: "#d9c8ff", rung: 2 * clamp(1 - v) }); q.no(730, 372, v / 1.1, "#ff9b2e", { r: 160 }); } g.restore();
+          const lo = s.since("lo"), T0 = s.since(0), dich = s.since(0) - s.since("vo"), u = clamp(T0 / Math.max(.5, dich)), nhanh = clamp(T0 / Math.max(.3, T0 - lo)), X = v < 0 ? (lo < 0 ? mix(-160, 150, nhanh) : mix(150, 632, clamp(lo / Math.max(.5, dich - (T0 - lo))))) : mix(700, 330, out(clamp((v - .2) / .8))), Y = v < 0 ? 372 + (lo > 0 ? Math.sin(s.T * 7) * 12 * (1 - u) : 0) : mix(372, 250, out(clamp((v - .2) / .8))); if (lo < 0) q.vet(Array.from({ length: 8 }, (_, i) => [X - (7 - i) * 40, Y]), "#ffffff", 50);
+          q.nv("n", X, Y, 62, s.T, { noi: s.say("no"), vui: v > 0 && v < 2 ? "sung" : "vui", nhin: v > 0 ? .6 : .8, gio: s.since(2) > 0 ? 1 : .2, bong: .001 }); if (v > 0) [[1040, 210], [1090, 520]].forEach(([a, b], i) => { const e = out(clamp(v / 1.1)); q.nv("n", mix(730, a, e), mix(372, b, e), 38, s.T, { tay: false, seed: i + 2, bong: .001, vui: "cuoi" }); });
+          q.nhan_("nước", 200, 110, s.k(0, .4, .8), { size: 28 }); q.nhan_("thanh nhiên liệu", 1070, 110, s.k(0, .4, 1.4), { size: 28, chi: [880, 150] }); q.nhan_("uranium-235", 1080, 372, s.k(0, .4, 3) * (1 - s.on("vo", .15)), { size: 28, chi: [812, 372], dot: M.p }); q.nhan_("thanh nóng lên, đun nóng nước", 640, 654, s.k("nong", .4, .3), { size: 32, color: "#c8380f" });
+        });
+        if (x > 0) p.at(0, (x - 1) * 760, q => { q.nen(c, s.T, 3); q.ban(40, 610, 1200, 60, c); nhaMay(q, s.T, { den: 0 }); [[184, 420], [430, 380], [708, 309], [918, 308]].forEach(([a, b], i) => q.at(a, b, h => { h.circle(3, 6, 36, "rgba(40,20,60,.2)"); h.circle(0, 0, 36, "#ffffff"); h.text("?", 0, 18, { size: 50, weight: 700, color: M.do }); }, { scale: pop(s.k(3, .35, .3 + i * .25)) })); });
       },
     },
     { // 3. Chuỗi năng lượng
       music: "vui",
       beats: [
-        ["ke", "Năng lượng hạt nhân biến thành nhiệt. Nhiệt tạo ra hơi nước. Hơi nước làm quay tua-bin. Tua-bin kéo máy phát, và ta có điện."], { sfx: "cham", on: .08 }, { sfx: "cham", on: .32 }, { sfx: "cham", on: .58 }, { cue: "sang", sfx: ["dien", "ding"], on: .88, wait: .3 },
-        ["ke", "Để ý hai vòng nước nhé. Chúng truyền nhiệt cho nhau, nhưng không trộn vào nhau."],
-        ["ke", "Còn đám trắng bay ra từ tháp làm mát chỉ là hơi nước ngưng tụ, không phải khói."],
+        ["ke", "Năng lượng hạt nhân biến thành nhiệt. Nhiệt tạo ra hơi nước. Hơi nước làm quay tua-bin. Tua-bin kéo máy phát, và ta có điện.", { cx: "hao" }], { cue: "e0", sfx: "cham", on: .03 }, { cue: "e1", sfx: "cham", on: .2 }, { cue: "e2", sfx: "cham", on: .56 }, { cue: "sang", sfx: ["dien", "ding"], on: .88, wait: .3 },
+        ["ke", "Để ý hai vòng nước nhé. Chúng truyền nhiệt cho nhau, nhưng không trộn vào nhau."], { cue: "v1", sfx: "tich", on: .1 }, { cue: "v2", sfx: "tich", on: .5 },
+        ["ke", "Còn đám trắng bay ra từ tháp làm mát chỉ là hơi nước ngưng tụ, không phải khói."], { cue: "hoi", sfx: "pop", on: .3 },
       ],
-      draw(p, s) {
-        const L = s.since(0), d = s.since(0) - s.after(0), on = f => clamp((L - d * f) / .4); plant(p, s.t, { heat: 1, steam: on(.25), spin: on(.5), power: s.k("sang", .3) });
-        [["hạt nhân", 180, .05], ["nhiệt", 465, .25], ["cơ", 702, .5], ["điện", 940, .8]].forEach(([w, x, f], i) => { tag(p, w, x, 662, on(f), { size: 34, w: 190 }); if (i) arrow(p, [0, 282, 566, 803][i], 662, [0, 362, 600, 838][i], 662, C.ink, 9, on(f)); });
-        if (s.since(1) > 0 && s.since(2) < 0) { p.path(LOOP1, null, { line: "rgba(184,54,29,.85)", width: 8, dash: [18, 14] }); tag(p, "vòng 1", 345, 246, s.k(1, .3, .6), { size: 31 }); tag(p, "vòng 2", 560, 146, s.k(1, .3, 1), { size: 31 }); } if (s.since(2) > 0) tag(p, "hơi nước ngưng tụ", 1060, 410, s.k(2, .35, 1.4), { size: 28 });
+      draw(p, s, c) {
+        p.ban(40, 610, 1200, 60, c); const vong = s.since("v1") > 0 && s.since(2) < 0 ? s.since("v2") > 0 ? 2 : 1 : 0; nhaMay(p, s.T, { den: s.on("sang", .3), vong });
+        CHUOI.forEach(([w, mau], i) => { const k = s.k(["e0", "e1", "e2", "sang"][i], .4); p.nhan_(w, 170 + i * 200, 684, k, { size: 32, color: "#ffffff", back: mau }); if (i) p.mui(48 + i * 200, 684, 88 + i * 200, 684, clamp(k * 1.4), { color: c.ink, w: 9 }); });
+        p.nhan_("vòng 1: nước chạy qua lò", 300, 76, s.k("v1", .35) * (1 - s.on(2, .25)), { size: 27, color: "#c8380f" }); p.nhan_("vòng 2: hơi làm quay tua-bin", 720, 76, s.k("v2", .35) * (1 - s.on(2, .25)), { size: 27, color: "#0f6fc2" }); p.nhan_("hơi nước ngưng tụ, không phải khói", 880, 62, s.k("hoi", .4), { size: 28, chi: [1100, 250] });
       },
     },
     { // 4. Đông quá
       music: "hanh-dong",
       beats: [
-        ["no", "Ơ, sao càng lúc càng đông bạn mình thế này?"],
+        ["no", "Ơ, sao càng lúc càng đông bạn mình thế này?", { cx: "sung" }],
         ["ke", "Mỗi phân hạch lại sinh ra hai, ba neutron mới. Nếu để mặc, phản ứng sẽ tăng lên rất nhanh."], { cue: "bao", sfx: "bao-dong", on: .7, wait: .2 },
-        ["ks", "Hạ thanh điều khiển xuống!"], { cue: "ha", sfx: "can", wait: .8 },
-        ["ke", "Thanh điều khiển làm gì với các neutron?"],
+        ["ks", "Hạ thanh điều khiển xuống!", { cx: "sung" }], { cue: "ha", sfx: "can", wait: .8 },
+        ["ke", "Thanh điều khiển làm gì với các neutron?", { cx: "hoi" }],
         { stop: "thanh", ask: "Hạ thanh điều khiển xuống sâu hơn\nđể giảm công suất. Thanh này làm gì?" },
       ],
-      draw(p, s) { core(p, s, { n: Math.round(mix(4, 46, clamp((s.t - .5) / 9))), rods: mix(.08, .3, s.on("ha", .7)), alarm: s.since("bao") > 0, gauge: clamp(s.t / 10) }); p.human(1130, 440, .95, s.t, { ...KS, talk: s.say("ks"), mood: s.since("bao") > 0 ? "sung" : "vui", look: -.8, arms: s.since(2) > -.2 ? 1 : .1 }); if (s.since(1) < 0) p.hero("no", 330, 430, 58, s.t, { talk: s.say("no"), arms: .9, mood: "lo", shadow: false, limbs: true }); },
+      draw(p, s, c) {
+        const q = clamp(s.t / 9), n = 10 + 46 * q ** 1.6, bao = s.since("bao") > 0 ? 1 : 0; if (bao && s.since("ha") < 0) p.fill(mo(M.do, .16 + .12 * Math.sin(s.T * 12)));
+        p.at(20, 40, h => { loiLo(h, s.T, { sau: .04 + .12 * s.on("ha", .6), nong: .15 + .75 * q }); const D = neutronTrongLoi(h, s.T, n); D.forEach(([x, y], i) => { const u = (s.T * .7 + i * .37) % 1; if (i % 6 === 0 && u < .2) h.loe(x, y, u / .2, "#ffd23f", 40); }); });
+        if (s.since(1) < .4) p.nv("n", 500, 420, 76, s.T, { noi: s.say("no"), vui: "sung", gio: .8, nhin: Math.sin(s.T * 3), bong: .001, k: 1 - s.on(1, .35) + .001 });
+        dongHoCongSuat(p, 980, 400, .3 + .66 * q, bao); p.nguoi("ks", 1146, 420, 1.12, s.T, { vong: M.la, noi: s.say("ks"), vui: bao ? "sung" : "vui", k: s.k(1, .4, 2.2), nhin: -.7 }); p.nhan_("thanh điều khiển", 640, 40, s.k("ha", .4, .2) * (1 - s.on(3, .3)), { size: 28 });
+      },
     },
     { // 5. Thanh điều khiển
       music: "vui",
       beats: [
-        { cue: "xuong", sfx: "ep", gain: .6, wait: .5 }, ["no", "Úi, nó nuốt mất mấy bạn mình rồi!"],
+        { cue: "xuong", sfx: "ep", gain: .6, wait: .5 },
+        ["no", "Úi, nó nuốt mất mấy bạn mình rồi!", { cx: "sung" }],
         ["ke", "Thanh điều khiển hấp thụ bớt neutron. Ít neutron hơn thì ít phân hạch hơn, và công suất giảm xuống."],
-        ["ke", "Lò chạy ổn định khi mỗi phân hạch, tính trung bình, chỉ gây ra đúng một phân hạch tiếp theo."], { cue: "on", sfx: "ding", on: .86, wait: .4 },
-        { cue: "den", sfx: "dien", wait: .3 }, ["hs", "Có điện rồi! Cảm ơn Nơ nha!"],
+        ["ke", "Lò chạy ổn định khi mỗi phân hạch, tính trung bình, chỉ gây ra đúng một phân hạch tiếp theo."], { cue: "on", sfx: "ding", on: .86, wait: .4 }, { cue: "den", sfx: "dien", wait: .3 },
+        ["hs", "Có điện rồi! Cảm ơn Nơ nha!", { cx: "sung" }],
       ],
-      draw(p, s) {
-        if (s.since("den") < 0) { const k = s.on("xuong", 2.6); core(p, s, { n: Math.round(mix(46, 12, clamp(s.t / 5))), rods: mix(.3, .82, k), gauge: mix(1, .45, clamp(s.t / 5)), eat: true }); p.human(1130, 440, .95, s.t, { ...KS, mood: "vui", look: -.8, arms: .1 }); if (s.since(0) > 0 && s.since(1) < 0) p.hero("no", 640, 560, 54, s.t, { talk: s.say("no"), arms: 1, mood: "sung", shadow: false }); if (s.since(2) > 0) { const y = 640; [320, 520, 720].forEach((x, i) => { const a = s.k(2, .3, 1.4 + i * .5); if (a) { p.circle(x, y, 24 * pop(a), C.alpha, { line: C.ink, width: 4 }); if (i) arrow(p, x - 160, y, x - 36, y, C.ink, 7, a); } }); } return; }
-        room(p, { wall: "#efe3c9", floor: "#b98d5f" }); glow(p, 780, 380, 380, "#ffe9a8", .95); p.rect(340, 500, 28, 150, WOOD2, { line: C.ink, width: 5 }); p.rect(910, 500, 28, 150, WOOD2, { line: C.ink, width: 5 }); p.path([[870, 470], [870, 330], [800, 270]], null, { line: C.ink, width: 14 }); p.path([[740, 300], [806, 226], [856, 280]], "#c98f3d", { line: C.ink, close: true, width: 6 }); p.human(480, 300, 1.05, s.t, { ...HS, talk: s.say("hs"), arms: 1, look: .7 }); p.rect(300, 470, 680, 30, WOOD, { r: 8, line: C.ink, width: 6 }); p.hero("no", 1090, 430, 66, s.t, { arms: .9, look: -.8, jump: Math.abs(Math.sin(s.t * 7)) * 20 });
+      draw(p, s, c) {
+        const d = s.on("den", .45), x = s.on("xuong", 1.6), q = 1 - .72 * smooth(clamp(s.since("xuong") / 6));
+        if (d < 1) p.at(-d * 1300, 0, h => {
+          h.at(20, 40, g => { loiLo(g, s.T, { sau: mix(.16, .66, x), nong: .15 + .72 * q }); const D = neutronTrongLoi(g, s.T, 10 + 46 * q); if (s.since("on") < 0) for (let i = 0; i < 4; i++) { const u = (s.T * 1.1 + i * .25) % 1, k = LOI.dk[i], y = LOI.y + 150 + ((i * 97 + Math.floor(s.T * 1.1 + i * .25) * 61) % 190) * x, x0 = k - 90; g.cau(mix(x0, k + 10, u), y, 11 * (1 - clamp((u - .8) / .2)), M.n); if (u > .82) g.loe(k + 17, y, (u - .82) / .18, "#9fd0ff", 30); } void D; });
+          if (s.since(1) < .3) h.nv("n", 500, 440, 76, s.T, { noi: s.say("no"), vui: "lo", gio: .6, bong: .001, k: 1 - s.on(1, .3) + .001 }); dongHoCongSuat(h, 1010, 400, .24 + .72 * q); h.nhan_("hấp thụ neutron", 640, 40, s.k(1, .4, .8) * (1 - s.on(2, .3)), { size: 30 }); if (s.since(2) > 0) { h.nhan_("1 phân hạch → 1 phân hạch tiếp theo", 500, 40, s.k(2, .4, 2), { size: 30 }); h.nhan_("ổn định", 1010, 148, s.k("on", .4), { size: 30, color: "#ffffff", back: M.la }); }
+        });
+        if (d > 0) p.at((1 - d) * 1300, 0, h => { phongHoc(h, s.T); h.nguoi("hs", 420, 380, 1.7, s.T, { noi: s.say("hs"), vui: s.since(3) > .4 ? "vui" : "sung", nhin: .9 }); banHoc(h, s.T, 1); h.nv("n", 1010, 400, 82, s.T, { vui: "cuoi", gio: 1, nhin: -.6 }); });
       },
     },
     { // 6. Bệnh viện
-      music: "am-ap",
+      nen: NEN.bacha, music: "am-ap",
       beats: [
-        ["ke", "Nhưng hạt nhân không chỉ làm ra điện. Mình ghé bệnh viện nhé."],
+        ["ke", "Nhưng hạt nhân không chỉ làm ra điện. Mình ghé bệnh viện nhé.", { cx: "hao" }],
         ["bs", "Tôi cần xem tim của bệnh nhân hoạt động ra sao, mà không phải mổ."],
         ["ke", "Bác sĩ tiêm một lượng rất nhỏ dược chất phóng xạ. Nó theo máu tới đúng chỗ cần xem, rồi phát ra tia gamma."], { cue: "tiem", sfx: "cham", on: .25 }, { cue: "toi", sfx: "ding", on: .72 },
-        ["ke", "Máy dò đặt ở bên ngoài. Vì sao nó thấy được bên trong?"], { cue: "may", sfx: "can", on: .05 },
+        ["ke", "Máy dò đặt ở bên ngoài. Vì sao nó thấy được bên trong?", { cx: "hoi" }], { cue: "may", sfx: "can", on: .05 },
         { stop: "danhdau", ask: "Máy dò đặt bên ngoài cơ thể.\nVì sao nó thấy được bên trong?" },
       ],
-      draw(p, s) { ward(p); const m = s.k("may", .5); patient(p, s.t, s.k("toi", .6)); p.human(210, 340, 1.08, s.t, { ...BS, talk: s.say("bs"), look: .8, arms: s.who === "bs" ? .8 : .2 }); const f = s.since("tiem"); if (f > 0) { const go = clamp(f / Math.max(.4, f - s.since("toi") || 2.4)); if (s.since("toi") < 0) p.circle(mix(860, 545, go), 462 + Math.sin(f * 9) * 10, 9, C.gamma, { line: C.ink, width: 3 }); p.at(872, mix(300, 392, clamp(f / .3)), q => { q.rect(-15, -92, 30, 76, C.white, { r: 5, line: C.ink, width: 5 }); q.rect(-11, -56, 22, 38, C.gamma); q.path([[0, -16], [0, 16]], null, { line: C.ink, width: 5 }); q.rect(-24, -106, 48, 12, C.grey, { r: 4, line: C.ink, width: 4 }); }, { alpha: clamp(2.2 - f) }); } detector(p, s.t, m, 0); },
+      draw(p, s, c) {
+        const chay = s.since("tiem") > 0 ? clamp(s.since("tiem") / Math.max(.5, s.since("tiem") - s.since("toi"))) : 0; giuongBenh(p, s.T, { tim: s.on("toi", .5), chay }); mayDo(p, 610, 338, s.k("may", .7));
+        p.nguoi("bs", 166, 330, 1.35, s.T, { vong: M.xanh, noi: s.say("bs"), nhin: .8, k: s.k(0, .5, 1.4) }); const t = s.k("tiem", .4, -.7) * (1 - s.on("toi", .3)); if (t > 0) p.at(884, 396 - 10 * Math.sin(clamp(s.since("tiem") / .5) * 3.14), q => { q.rect(-11, -84, 22, 66, "#eaf5ff", { r: 6, line: "#8fb0cc", width: 3 }); q.rect(-8, -56 + 24 * clamp(s.since("tiem") / 1), 16, 36 - 24 * clamp(s.since("tiem") / 1), M.g, { r: 4 }); q.rect(-18, -92, 36, 9, "#5d6f94", { r: 4 }); q.rect(-4, -122 + 24 * clamp(s.since("tiem") / 1), 8, 40, "#8a97a8", { r: 3 }); q.rect(-1.6, -18, 3.2, 44, "#8a97a8"); }, { scale: pop(t), turn: .16 });
+        p.nhan_("dược chất phóng xạ", 1060, 300, s.k("tiem", .4) * (1 - s.on("may", .3)), { size: 27, dot: M.g }); p.nhan_("tim", 760, 330, s.k("toi", .4) * (1 - s.on("may", .3)), { size: 27, chi: [612, 446] }); p.nhan_("máy dò tia γ", 930, 250, s.k("may", .4, .6) * (1 - s.on(3, .1, 3)), { size: 27, chi: [762, 318] });
+      },
     },
     { // 7. Vì tia gamma xuyên được
+      nen: NEN.bacha,
       beats: [
-        ["ga", "Vì mình xuyên qua cơ thể, bay ra tới tận máy dò!"], { cue: "bay", sfx: "vut", on: .3 },
+        ["ga", "Vì mình xuyên qua cơ thể, bay ra tới tận máy dò!", { cx: "hao" }], { cue: "bay", sfx: "vut", on: .3 },
         ["ke", "Máy ghi lại rồi dựng thành hình. Chất hay dùng là technetium 99m. Chu kì bán rã của nó khoảng sáu giờ, nên giảm nhanh sau khi chụp."], { cue: "hinh", sfx: "ding", on: .12 },
         ["ke", "Còn khi chiếu những chùm tia mạnh và tập trung, người ta dùng chính bức xạ để tiêu diệt tế bào ung thư. Đó là xạ trị."], { cue: "xt", sfx: "thinh", on: .82, gain: .6 },
       ],
-      draw(p, s) {
-        if (s.since(2) < 0) { ward(p); patient(p, s.t, 1); detector(p, s.t, 1, s.since("bay") > 0 ? 1 : 0); p.at(1100, 300, q => { q.rect(-130, -96, 260, 192, "#1f2a2e", { r: 12, line: C.ink, width: 7 }); const k = s.k("hinh", .6); if (k) { glow(q, 0, 0, 86 * k, C.gamma, .95); q.at(0, 4, r => { const { g } = r; g.beginPath(); g.moveTo(0, 30); g.bezierCurveTo(-60, -9, -30, -50, 0, -20); g.bezierCurveTo(30, -50, 60, -9, 0, 30); g.fillStyle = "#fff3cf"; g.fill(); }, { scale: k }); } q.rect(-30, 96, 60, 40, "#7d8a8b", { line: C.ink, width: 5 }); q.rect(-80, 132, 160, 18, "#7d8a8b", { r: 6, line: C.ink, width: 5 }); }); p.hero("ga", 230, 400, 84, s.t, { talk: s.say("ga"), arms: .9, look: .7 }); tag(p, "T khoảng 6 giờ", 1100, 510, s.k(1, .4, 4.4), { size: 30 }); return; }
-        p.fill("#dcebe6"); const L = s.since(2); p.circle(640, 390, 170, "#e9c9b1", { line: C.ink, width: 6 }); const hit = clamp((L - 2.6) / 3); germ(p, 640, 390, 62 * (1 - .72 * hit), s.t, { mood: hit > .3 ? "lo" : "gian" }); for (let i = 0; i < 6; i++) { const a = i * 1.047 + .3, k = clamp((L - .8 - i * .2) / .5); if (k) p.wave(640 + Math.cos(a) * 520, 390 + Math.sin(a) * 420, mix(640 + Math.cos(a) * 520, 640 + Math.cos(a) * 70, k), mix(390 + Math.sin(a) * 420, 390 + Math.sin(a) * 66, k), C.gammaDark, { amp: 8, phase: -s.t * 13, width: 7 }); } tag(p, "khối u", 930, 500, s.k(2, .35, .4), { size: 32 }); if (s.since(2) > .4) p.path([[866, 490], [716, 420]], null, { line: C.ink, width: 5 }); p.shout("Xạ trị", 640, 150, s.k("xt", .35), { size: 110, back: C.white });
+      draw(p, s, c) {
+        const e = s.on(2, .45, -.1);
+        if (e < 1) p.at(-e * 1300, 0, q => {
+          giuongBenh(q, s.T, { tim: 1 }); const b = s.since("bay"); if (b > 0) for (let i = 0; i < 5; i++) { const x = 548 + i * 22, u = clamp(b / .5 - i * .1); q.wave(588, 440, mix(588, 510 + i * 50, u), mix(440, 356, u), M.g, { amp: 7, width: 6, phase: s.T * -24 + i, length: 18 }); void x; } mayDo(q, 610, 338);
+          q.at(180, 330 + Math.sin(s.T * 3) * 8, h => { h.quang(0, 0, 160, M.g, .8); h.hinh(g => { for (let i = 0; i <= 60; i++) { const a = i / 60 * 6.283, r = 84 * (1 + .1 * Math.sin(a * 9 + s.T * 9)); g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); }, h.toa(0, 0, 96, ["#fff3b0", "#ffcf3a", "#f0a01e"], -26, -34)); h.tay(0, 0, 84, s.T, { gio: s.who === "ga" ? [0, 1] : .1 }); h.mat(0, 0, 82, s.T, { noi: s.say("ga"), nhin: .6 }); }); q.nhan_("tia γ", 180, 470, 1, { size: 28 });
+          manHinh(q, 1070, 250, h => { h.quang(0, 4, 90, M.g, .9); h.hinh(g => { g.moveTo(0, 52); g.bezierCurveTo(-80, 0, -48, -60, 0, -22); g.bezierCurveTo(48, -60, 80, 0, 0, 52); }, h.toa(0, 0, 70, ["#ffffff", "#ffd23f", "#ff7a2e"])); }, s.k("hinh", .5)); q.nhan_("technetium-99m", 1070, 462, s.k(1, .4, 1.9), { size: 28 }); q.nhan_("T khoảng 6 giờ", 1070, 524, s.k(1, .4, 3.4), { size: 28, color: "#c8283a" });
+        });
+        if (e > 0) p.at((1 - e) * 1300, 0, q => { const k = s.k(2, .8, .6), chet = s.on("xt", .7); q.at(640, 380, h => { h.bong(0, 236, 230, .2); h.cau(0, 0, 220, "#ffc9ac", { dark: .12 }); for (let i = 0; i < 9; i++) { const a = i * .698 + s.T * .16, x = Math.cos(a), y = Math.sin(a); h.g.save(); h.g.globalAlpha *= k; h.hinh(g => { g.moveTo(x * 560 - y * 26, y * 560 + x * 26); g.lineTo(x * 560 + y * 26, y * 560 - x * 26); g.lineTo(y * 13, -x * 13); g.lineTo(-y * 13, x * 13); g.closePath(); }, mo(M.g, .5)); h.wave(x * 540, y * 540, x * 40, y * 40, "#f59a1e", { amp: 6, width: 5, phase: s.T * 20 }); h.g.restore(); } h.quang(0, 0, 90, "#ffffff", .8 * k); khuan(h, 0, 0, 50 * (1 - .55 * chet), s.T, { vui: "lo", a: 1 - .6 * chet }); }); q.nhan_("khối u", 900, 560, s.k(2, .4, .8), { size: 30, chi: [676, 412] }); q.chu("Xạ trị", 640, 110, s.k("xt", .5), { size: 108, color: c.ink }); });
       },
     },
     { // 8. Quả xoài
-      music: "vui",
+      nen: NEN.cat, music: "vui",
       beats: [
-        ["xoai", "Tôi là Xoài. Tôi sắp được xuất khẩu!"],
-        ["vk", "Cho tụi này đi ké với!"],
+        ["xoai", "Tôi là Xoài. Tôi sắp được xuất khẩu!", { cx: "hao" }],
+        ["vk", "Cho tụi này đi ké với!", { cx: "sung" }],
         ["ke", "Trên vỏ xoài có nấm mốc và vi khuẩn. Người ta cho xoài đi qua phòng chiếu tia gamma."], { cue: "chay", sfx: "nuoc", on: .55, wait: 1 }, { cue: "chieu", sfx: ["bip", "dien"], wait: .7 },
-        ["vk", "Á á á!"], { cue: "ra", sfx: "pop", wait: .7 },
-        ["xoai", "Khoan. Vậy tôi có thành chất phóng xạ luôn không?"],
+        ["vk", "Á á á!", { cx: "sung" }], { cue: "ra", sfx: "pop", wait: .7 },
+        ["xoai", "Khoan. Vậy tôi có thành chất phóng xạ luôn không?", { cx: "hoi" }],
         { stop: "chieuxa", ask: "Xoài vừa đi qua chùm tia γ.\nXoài có thành chất phóng xạ không?" },
       ],
-      draw(p, s) { belt(p, s.t, s.since("chay") > 0 && s.since(4) < 0); const a = s.on("chay", 1.6), b = s.on("ra", .9), x = 260 + 420 * a + 400 * b, c = s.since("chieu"), room = c > -.5 && b < .5; chamber(p, s.t, c > 0 && b < .3); if (!room || c > 0) { mango(p, x, 446, 86, s.t, { talk: s.say("xoai"), mood: s.since(4) > 0 ? "lo" : "vui", arms: s.who === "xoai" ? .9 : .1, look: .4 }); } else mango(p, x, 446, 86, s.t, {}); if (b < .1) [[-62, -40, 20], [52, -62, 17], [70, 34, 19], [-40, 58, 16]].forEach(([dx, dy, r], i) => germ(p, x + dx, 446 + dy + (c > .5 ? (c - .5) * 240 : 0), r, s.t + i, { talk: s.say("vk"), alpha: c > .3 ? clamp(1.4 - c) : 1, turn: c > .3 ? c * 3 : 0, mood: c > 0 ? "lo" : "ranh" })); chamberFront(p, c > 0 && b < .3, s.t); },
+      draw(p, s, c) {
+        const a = s.on("chay", Math.max(.8, s.since("chay") - s.since("chieu") > 0 ? s.since("chay") - s.since("chieu") : 1.4)), b = s.on("ra", .9), X = mix(mix(280, 640, a), 1010, b), chieu = s.since("chieu"), dong = (a > 0 && a < 1) || (b > 0 && b < 1); bangChuyen(p, 556, s.T, dong ? s.T * 170 : 0);
+        const veXoai = q => { xoai(q, X, 456, 84, s.T, { noi: s.say("xoai"), gio: s.who === "xoai" ? .9 : .1, vui: chieu > 0 && b < 1 ? "sung" : s.since(4) > 0 ? "lo" : "vui", k: s.k(0, .45, -.3) }); [[-62, -54, 25], [66, -26, 22], [-70, 34, 21], [52, 52, 24], [4, -92, 20]].forEach(([x, y, r], i) => { const d = clamp((chieu - .15 - i * .1) / .5); if (d < 1) khuan(q, X + x + (d > 0 ? Math.sin(s.T * 50) * 4 : 0), 456 + y - d * 40, r * (1 - .5 * d), s.T + i, { noi: s.say("vk"), a: 1 - d, vui: d > 0 ? "sung" : "gian", k: s.k(1, .35, i * .1) }); }); };
+        buongChieu(p, 640, 556, s.T, chieu > 0 && b < .2 ? 1 : 0, a > .25 && b < .3 ? veXoai : undefined); if (!(a > .25 && b < .3)) veXoai(p); p.nhan_("nguồn cobalt-60, tia γ", 640, 132, s.k(2, .4, 2.6) * (1 - s.on(4, .2)), { size: 28 }); p.nhan_("nấm mốc, vi khuẩn", 270, 262, s.k(2, .4, .3) * (1 - s.on("chay", .2)), { size: 28, chi: [236, 396] });
+      },
     },
     { // 9. Bị chiếu khác với nhiễm
+      nen: NEN.cat,
       beats: [
-        ["ke", "Không đâu. Xoài chỉ bị tia đi xuyên qua, chứ không nhận thêm chất phóng xạ nào."], { cue: "khong", sfx: "ding", on: .06 },
+        ["ke", "Không đâu. Xoài chỉ bị tia đi xuyên qua, chứ không nhận thêm chất phóng xạ nào.", { cx: "hao" }], { cue: "khong", sfx: "ding", on: .06 },
         ["ke", "Cũng như bạn chụp X-quang xong, bạn đâu có phát ra tia X.", { say: "Cũng như bạn chụp ích-quang xong, bạn đâu có phát ra tia ích." }],
-        ["xoai", "Hú hồn!"],
+        ["xoai", "Hú hồn!", { cx: "sung" }],
       ],
-      draw(p, s) { p.fill("#e6ebe4"); ground(p, 600, "#c5cfc4"); mango(p, 330, 430, 108, s.t, { talk: s.say("xoai"), mood: s.since(2) > 0 ? "vui" : "ranh", arms: s.since(2) > 0 ? 1 : .1, look: .6 }); p.shout("Không!", 330, 190, s.k("khong", .35) * (1 - s.on(1, .3)), { size: 120, back: C.white }); tag(p, "bị chiếu xạ", 880, 150, s.k(0, .4, 1.6), { size: 38, w: 420 }); tag(p, "nhiễm chất phóng xạ", 880, 310, s.k(0, .4, 3), { size: 38, w: 420 }); p.shout("≠", 880, 254, s.k(0, .3, 3), { size: 84, font: "Noto" }); tick(p, 1140, 150, 26, s.k(0, .3, 2)); cross(p, 1140, 310, 24, s.k(0, .3, 3.4)); if (s.since(1) > 0) p.human(880, 505, .8 * s.k(1, .35), s.t, { ...HS, arms: .5, look: -.6 }); },
+      draw(p, s, c) {
+        p.ban(100, 580, 1080, 74, c); xoai(p, 290, 440, 118, s.T, { noi: s.say("xoai"), vui: s.since(2) > 0 ? "cuoi" : "vui", gio: s.since(2) > 0 ? 1 : .1 }); p.chu("Không!", 290, 190, s.k("khong", .5), { size: 116, color: "#c8283a" });
+        [["bị chiếu xạ", "tia đi xuyên qua rồi hết", 760, M.la, 1.2], ["nhiễm phóng xạ", "chất phóng xạ bám vào, ở lại", 1050, M.do, 2.6]].forEach(([t1, t2, x, mau, d], i) => { const k = s.k(0, .45, d); if (k <= 0) return; p.at(x - 40, 352, q => { q.rect(-128 + 5, -168 + 10, 256, 340, "rgba(40,20,60,.16)", { r: 24 }); q.rect(-128, -168, 256, 340, "#ffffff", { r: 24 }); q.rect(-128, -168, 256, 64, mau, { r: 24 }); q.rect(-128, -128, 256, 24, mau); q.text(t1, 0, -124, { size: 29, weight: 700, color: "#ffffff" }); q.cau(0, -10, 50, "#ffb53a"); if (i) for (let j = 0; j < 9; j++) { const a = j * .7 + 0.3, r = 32 + (j % 3) * 9; q.cau(Math.cos(a) * r, -10 + Math.sin(a) * r, 8, "#7dd63f"); } else { const u = (s.T * .9) % 1; for (const y of [-34, -10, 14]) q.wave(-112, y, 112, y, M.g, { amp: 5, width: 5, phase: s.T * -22, length: 18 }); void u; q.cau(0, -10, 50, "#ffb53a", { a: .55 }); } q.text(t2.split(", ")[0].length > 24 ? t2 : t2.split(", ")[0], 0, 100, { size: 22, weight: 700, color: M.ink, max: 232 }); if (t2.includes(", ")) q.text(t2.split(", ")[1], 0, 130, { size: 22, weight: 700, color: M.ink }); q.text(i ? "xoài không bị" : "xoài chỉ bị thế này", 0, 158, { size: 19, weight: 600, color: "#6b7890" }); }, { scale: pop(k) }); }); p.chu("≠", 866, 380, s.k(0, .4, 2.4), { size: 90, color: c.ink });
+      },
     },
     { // 10. Hai mặt
-      music: "am-ap", tail: 4.2,
+      tuNen: true, music: "am-ap", tail: 4.2,
       beats: [
-        ["ke", "Hạt nhân giúp ta nhiều việc. Nhà máy điện hạt nhân thải rất ít khí nhà kính khi vận hành."], { sfx: "cham", on: .7 },
-        ["ke", "Nhưng nó đòi hỏi an toàn rất nghiêm ngặt, và chất thải phóng xạ phải được cất giữ rất lâu."], { sfx: "cham", on: .3 }, { sfx: "cham", on: .75 },
-        ["ke", "Có nên xây một nhà máy như thế ở gần nơi bạn sống? Ở lớp, bạn sẽ ngồi vào ghế hội đồng và bảo vệ ý kiến của mình."],
-        ["no", "Xong việc rồi! Nhớ tắt đèn khi ra khỏi phòng nha!"], { cue: "ket", sfx: "tada", wait: .2 },
+        ["ke", "Hạt nhân giúp ta nhiều việc. Nhà máy điện hạt nhân thải rất ít khí nhà kính khi vận hành."], { cue: "loi", sfx: "cham", on: .62 },
+        ["ke", "Nhưng nó đòi hỏi an toàn rất nghiêm ngặt, và chất thải phóng xạ phải được cất giữ rất lâu."], { cue: "at", sfx: "cham", on: .3 }, { cue: "ct", sfx: "cham", on: .72 },
+        ["ke", "Có nên xây một nhà máy như thế ở gần nơi bạn sống? Ở lớp, bạn sẽ ngồi vào ghế hội đồng và bảo vệ ý kiến của mình.", { cx: "hoi" }],
+        ["no", "Xong việc rồi! Nhớ tắt đèn khi ra khỏi phòng nha!", { cx: "hao" }], { cue: "ket", sfx: "tada", wait: .2 },
       ],
-      draw(p, s) {
-        p.fill("#cfe0e6"); ground(p, 560, "#a8b48c"); p.path([[930, 558], [962, 440], [954, 360], [1066, 360], [1058, 440], [1090, 558]], "#dcdfd8", { line: C.ink, close: true, width: 6 }); p.rect(1110, 460, 130, 98, "#b9c3c6", { line: C.ink, width: 6 }); for (let i = 0; i < 6; i++) { const k = (s.t * .3 + i / 6) % 1; p.circle(1010 + k * 60, 344 - k * 120, 18 + k * 30, `rgba(255,255,255,${.95 * (1 - k)})`); }
-        [[120, 430, "#d9b98a"], [250, 390, "#c9a98f"], [390, 440, "#e7dfce"]].forEach(([x, y, c]) => { p.rect(x - 52, y, 104, 560 - y, c, { line: C.ink, width: 5 }); p.path([[x - 66, y], [x, y - 54], [x + 66, y]], "#a5654a", { line: C.ink, close: true, width: 5 }); p.rect(x - 16, 512, 32, 46, "#6b4a32", { line: C.ink, width: 4 }); });
-        if (s.since(2) < 0) { [["ít khí nhà kính khi vận hành", 0, 2.6, 1], ["an toàn rất nghiêm ngặt", 1, 1.2, 0], ["chất thải phải cất giữ rất lâu", 1, 3.4, 0]].forEach(([w, l, d, good], i) => { const k = s.k(l, .4, d); tag(p, w, 640, 110 + i * 82, k, { size: 34, w: 600 }); good ? tick(p, 985, 110 + i * 82, 24, k) : p.shout("!", 985, 136 + i * 82, k, { size: 76, color: C.alphaDark }); }); }
-        else { p.shout("Có nên xây không?", 640, 150, s.k(2, .4, 1.6), { size: 104, back: C.white }); if (s.since(3) > -.2) p.hero("no", 640, 450, 96, s.t, { talk: s.say("no"), arms: 1, jump: Math.abs(Math.sin(s.t * 6)) * 16 }); }
-        confetti(p, s.k("ket", 2.4)); endCard(p, s.on("ket", .5, 1), "Chuyến đi của Nơ", ["Bài 24. Công nghiệp hạt nhân", "Hình đã giản lược, không theo tỉ lệ. Nhà máy vẽ theo sơ đồ lò nước áp lực.", "Giọng đọc tổng hợp VieNeu-TTS v3 Turbo (Apache 2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
+      draw(p, s, c) {
+        phongCanh(p, s.T, { nhamay: s.k(0, .8, .5) }); p.nhan_("ít khí nhà kính khi vận hành", 380, 236, s.k("loi", .4), { size: 30, color: "#ffffff", back: M.la }); p.nhan_("an toàn nghiêm ngặt", 380, 312, s.k("at", .4), { size: 30, color: "#ffffff", back: M.dat }); p.nhan_("cất giữ chất thải rất lâu", 380, 388, s.k("ct", .4), { size: 30, color: "#ffffff", back: M.do }); p.chu("Có nên xây không?", 640, 130, s.k(2, .6, .3), { size: 96, color: "#0e2f57" });
+        if (s.since(3) > -.2) p.nv("n", 640, 560, 88, s.T, { noi: s.say("no"), gio: [.1, 1], k: s.k(3, .45, -.2) }); phaoGiay(p, s.k("ket", 2.6)); ketPhim(p, s.on("ket", .6, 1), c, "Chuyến đi của Nơ", ["Bài 24. Công nghiệp hạt nhân", "Hình đã giản lược, không theo tỉ lệ. Nhà máy vẽ theo sơ đồ lò nước áp lực.", "Giọng đọc tổng hợp VieNeu-TTS v3 Turbo (Apache 2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
       },
     },
   ],
 };
-/** Lõi lò nhìn gần: neutron chạy giữa các thanh nhiên liệu, thanh điều khiển hạ từ trên xuống. */
-function detector(p, t, k, rays) { if (k <= 0) return; p.at(620, mix(120, 290, out(k)), q => { q.rect(-10, -300, 20, 300, C.grey, { line: C.ink, width: 5 }); q.rect(-130, -6, 260, 50, "#7d8a8b", { r: 10, line: C.ink, width: 6 }); }); if (rays) for (let i = 0; i < 5; i++) { const a = (t * 1.3 + i * .2) % 1, x = 520 + i * 26; p.wave(x, 440, mix(x, 540 + i * 40, a), mix(440, 336, a), C.gammaDark, { amp: 5, phase: -t * 12, width: 5, length: 18 }); } }
-function belt(p, t, moving) { p.fill("#e9ecdf"); ground(p, 640, "#c9cdb9"); p.rect(60, 566, 1160, 44, "#55636b", { r: 22, line: C.ink, width: 6 }); for (let i = 0; i < 13; i++) p.circle(90 + i * 92, 588, 14, C.grey, { line: C.ink, width: 4 }); for (let i = 0; i < 18; i++) { const x = 80 + ((i * 66 + (moving ? t * 260 : 0)) % 1120); p.path([[x, 562], [x + 18, 562]], null, { line: "#a9b9b8", width: 5 }); } }
-function chamber(p, t, on) { p.rect(520, 220, 320, 346, on ? "#f7e7b4" : "#3b4a51", { line: C.ink, width: 7 }); if (on) for (let i = 0; i < 5; i++) p.wave(560 + i * 60, 236, 560 + i * 60, 560, C.gammaDark, { amp: 7, phase: -t * 16, width: 6, length: 30 }); }
-function chamberFront(p) { p.rect(480, 190, 400, 74, "#7d8a8b", { r: 12, line: C.ink, width: 7 }); p.rect(480, 240, 46, 340, "#7d8a8b", { line: C.ink, width: 7 }); p.rect(834, 240, 46, 340, "#7d8a8b", { line: C.ink, width: 7 }); p.trefoil(680, 227, .52); }
-/** Đạo cụ của phim, dùng lại cho hình minh hoạ trên web (minh-hoa.mjs). */
-export { plant, mango, germ, ward, patient, core, detector, belt, chamber, chamberFront, HS, KS, BS };
+function mixMau(a, b, k) { const x = [1, 3, 5].map(i => parseInt(a.slice(i, i + 2), 16)), y = [1, 3, 5].map(i => parseInt(b.slice(i, i + 2), 16)); return `#${x.map((v, i) => Math.round(mix(v, y[i], clamp(k))).toString(16).padStart(2, "0")).join("")}`; }
+void denPha;

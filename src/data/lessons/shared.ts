@@ -10,7 +10,7 @@ export function film(code: LessonCode, lead: string, teacher: string, yc: Outcom
   const timing = films[code] as FilmTiming;
   const minutes = Math.max(4, Math.round(timing.seconds / 60) + 1);
   return {
-    id: "phim", stage: "truoc", act: "1.3", type: "video", kind: "hoat-hinh", yc,
+    id: "phim", stage: "truoc", act: "1.2", type: "video", kind: "hoat-hinh", yc,
     title: timing.title ? `Phim: ${timing.title}` : "Xem phim, dừng lại trả lời", minutes, lead,
     product: "Câu trả lời ở từng điểm dừng", teacher,
     src: `/videos/phim/${code.toLowerCase()}.mp4`,
@@ -35,14 +35,15 @@ export function lecture(code: LessonCode, stage: Stage, yc: OutcomeId[], sgk: st
   };
 }
 
-export function askTeacher(yc: OutcomeId[], hint: string): BlockOf<"ask"> {
+/** check: câu hỏi yêu cầu học sinh đề xuất cách giải quyết, ứng với chỉ số hành vi T3 trong giáo án. */
+export function askTeacher(yc: OutcomeId[], hint: string, check: string, checkHint: string): BlockOf<"ask"> {
   return {
-    id: "hoi", stage: "truoc", act: "1.4", type: "ask", kind: "cau-hoi", yc,
-    title: "Gửi câu hỏi cho tiết học", minutes: 3,
+    id: "hoi", stage: "truoc", act: "1.3", type: "ask", kind: "cau-hoi", yc,
+    title: "Gửi câu hỏi và đề xuất cho tiết học", minutes: 3,
     lead: "Thầy cô đọc phần này trước giờ để chọn nội dung cần giải thích trên lớp.",
-    product: "Một câu hỏi cụ thể",
+    product: "Một câu hỏi cụ thể, một đề xuất cách giải quyết",
     teacher: "Đọc ở bảng tổng hợp, chọn 2–3 câu hỏi lặp lại nhiều nhất để mở đầu tiết học.",
-    prompts: [{ id: "cauhoi", label: "Điều em chưa rõ, và em đã thử hiểu nó bằng cách nào?", hint }],
+    prompts: [{ id: "cauhoi", label: "Điều em chưa rõ, và em đã thử hiểu nó bằng cách nào?", hint }, { id: "dexuat", label: check, hint: checkHint }],
   };
 }
 

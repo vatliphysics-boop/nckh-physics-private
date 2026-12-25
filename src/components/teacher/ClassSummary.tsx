@@ -36,8 +36,9 @@ export function ClassSummary() {
   const chosen = useMemo(() => latest.filter(s => !klass || s.klass === klass), [latest, klass]);
   const { stats, students } = useMemo(() => summarize(LESSONS[lesson], stage, chosen), [lesson, stage, chosen]);
   const ranked = stats.filter(s => s.answered > 0 && s.wrongFirst > 0).sort((a, b) => b.wrongFirst / b.answered - a.wrongFirst / a.answered).slice(0, 8);
-  const questions = chosen.filter(s => s.lesson === lesson && s.stage === "truoc" && s.last["hoi.cauhoi"]?.trim()).map(s => ({ who: s.student, text: s.last["hoi.cauhoi"].trim() }));
-  const grouped = [...questions.reduce((map, q) => map.set(q.text, [...(map.get(q.text) ?? []), q.who]), new Map<string, string[]>())].sort((a, b) => b[1].length - a[1].length);
+  /** Gom các câu viết giống nhau của cả lớp, câu nhiều em viết nhất đứng đầu. */
+  const gather = (id: string) => [...chosen.filter(s => s.lesson === lesson && s.stage === stage && s.last[id]?.trim()).reduce((map, s) => map.set(s.last[id].trim(), [...(map.get(s.last[id].trim()) ?? []), s.student]), new Map<string, string[]>())].sort((a, b) => b[1].length - a[1].length);
+  const asked = gather("hoi.cauhoi"), proposed = gather("hoi.dexuat");
   const total = Number(size), missing = Number.isInteger(total) && total > 0 && total <= 200 && klass
     ? Array.from({ length: total }, (_, i) => i + 1).filter(n => !students.some(s => Number(s.student) === n)) : null;
   const graded = students.reduce((n, s) => n + s.graded, 0), rightFirst = students.reduce((n, s) => n + s.rightFirst, 0), rightLast = students.reduce((n, s) => n + s.rightLast, 0);
@@ -93,7 +94,7 @@ export function ClassSummary() {
         <h2 id="loi">Nên giảng lại chỗ nào</h2>
         {ranked.length === 0 ? <p className={styles.note}>Phần này chưa có câu nào bị sai.</p> : <>
           <p className={styles.note}>Xếp theo tỉ lệ sai ở lần đầu. Vạch đậm dài nghĩa là sửa rồi vẫn sai, cần thầy cô giảng lại.</p>
-          <p className={styles.legend}><span><i style={{ background: "#9fb0b1" }} />Sai ở lần đầu</span><span><i style={{ background: "var(--text-primary)" }} />Vẫn sai khi nộp</span></p>
+          <p className={styles.legend}><span><i style={{ background: "#a7b4d3" }} />Sai ở lần đầu</span><span><i style={{ background: "var(--text-primary)" }} />Vẫn sai khi nộp</span></p>
           <ol className={styles.bars}>{ranked.map(item => <li key={item.id} title={`${item.wrongFirst}/${item.answered} sai lần đầu, ${item.wrongLast}/${item.answered} vẫn sai khi nộp`}>
             <h3>{item.slip}</h3>
             <p>{item.blockTitle}: {item.prompt}</p>
@@ -104,10 +105,16 @@ export function ClassSummary() {
         </>}
       </section>
 
-      {questions.length > 0 && <section className={styles.section} aria-labelledby="hoi">
+      {asked.length > 0 && <section className={styles.section} aria-labelledby="hoi">
         <h2 id="hoi">Học sinh hỏi gì</h2>
         <p className={styles.note}>Chọn hai, ba câu lặp lại nhiều nhất để mở đầu tiết học.</p>
-        <ul className={styles.asks}>{grouped.map(([text, who]) => <li key={text}>{text}<small>{who.length > 1 ? `${who.length} em hỏi, ` : ""}mã số {who.join(", ")}</small></li>)}</ul>
+        <ul className={styles.asks}>{asked.map(([text, who]) => <li key={text}>{text}<small>{who.length > 1 ? `${who.length} em hỏi, ` : ""}mã số {who.join(", ")}</small></li>)}</ul>
+      </section>}
+
+      {proposed.length > 0 && <section className={styles.section} aria-labelledby="dexuat">
+        <h2 id="dexuat">Học sinh đề xuất cách giải quyết</h2>
+        <p className={styles.note}>Dùng để chốt phương án ở hoạt động 2.1. Chấm theo dòng T3 trong Rubric 1 của giáo án.</p>
+        <ul className={styles.asks}>{proposed.map(([text, who]) => <li key={text}>{text}<small>{who.length > 1 ? `${who.length} em viết, ` : ""}mã số {who.join(", ")}</small></li>)}</ul>
       </section>}
 
       <section className={styles.section} aria-labelledby="ds">

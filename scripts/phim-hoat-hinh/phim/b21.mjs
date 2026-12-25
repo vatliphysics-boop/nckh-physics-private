@@ -1,209 +1,222 @@
 /** Bài 21. Cấu trúc hạt nhân. Thí nghiệm năm 1909 và câu ví đạn pháo của Rutherford có thật; lời thoại khác do nhóm sáng tác. */
-import { C, H, W, clamp, mix, out, pop, smooth } from "../hinh.mjs";
-import { WOOD2, arrow, confetti, cross, endCard, glow, ground, nuclide, room, stars, tag } from "../do-vat.mjs";
+import { M, NEN, clamp, lac, mix, mo, out, pop, sang, smooth } from "../khoi.mjs";
+import { TX, banhNho, buongTanXa, diemMan, duongBay, kinhLup, laVang, mangVang, muaHat, nguyenTuThomson, quyDao, sanVanDong, veMua, nhaManchester } from "../dung-cu.mjs";
+import { ketPhim, phaoGiay } from "../chung.mjs";
 
-const LIMB = "#cfd8d6", GOLD = "#d9b04c", RUTH = { coat: "#4f5d52", hair: "#6b4a32", glasses: false };
-/** Đường bay của hạt α trong lực đẩy điện, giải bằng cách bước thời gian nhỏ. b là khoảng cách ngắm lệch tâm. */
-function orbit(b, { x0 = -800, v = 4.4, q = 900 } = {}) {
-  const pts = [[x0, b]]; let x = x0, y = b, vx = v, vy = 0;
-  for (let i = 0; i < 1500; i++) { const r2 = x * x + y * y, r = Math.sqrt(r2), a = q / (r2 * r); vx += a * x * .5; vy += a * y * .5; x += vx * .5; y += vy * .5; if (i % 3 === 0) pts.push([x, y]); if (x > 760 || x < x0 - 10 || Math.abs(y) > 520) break; }
-  return pts;
-}
-const ORBITS = [-300, -170, -70, -22, 0, 34, 110, 300].map(b => orbit(b));
-function drawOrbit(p, pts, cx, cy, k, color = C.alpha, width = 5) { const n = Math.max(1, Math.floor(clamp(k) * (pts.length - 1))); p.path(pts.slice(0, n + 1).map(([x, y]) => [cx + x, cy + y]), null, { line: color, width }); return [cx + pts[n][0], cy + pts[n][1]]; }
-const CLUSTER = Array.from({ length: 14 }, (_, i) => { const a = i * 2.399963, d = Math.sqrt((i + .5) / 14) * 124; return [Math.cos(a) * d, Math.sin(a) * d * .96]; });
-const KIND = i => (i % 2 ? "no" : "p");
-function carbon(p, x, y, t, n, k = () => 1, extra = {}) {
-  for (let i = 0; i < n; i++) { const [dx, dy] = CLUSTER[i], q = k(i); if (q > 0) p.hero(i >= 12 ? "no" : KIND(i), x + dx, y + dy + Math.sin(t * 4 + i) * 2, 36, t, { limbs: false, shadow: false, seed: i, scale: pop(q), still: true, ...extra }); }
-}
-function gun(p) { p.rect(40, 300, 190, 150, "#55636b", { r: 12, line: C.ink, width: 6 }); p.rect(200, 356, 60, 38, "#1f2a2e", { line: C.ink, width: 5 }); p.trefoil(126, 372, .72); }
+/** Đường bay của hạt α quanh một hạt nhân vàng, tính bằng lực đẩy tĩnh điện. Điểm cách đều theo thời gian nên thấy được lúc hạt chậm lại rồi bật ra. */
+const HN = [800, 384], RN = 34, D0 = 52, quanh = b => quyDao(HN[1] + b, { x0: -60, q: D0 * 27.4, nut: [HN], tam: 1e4 });
+export const QD = { xa: [-300, 292].map(quanh), gan: [-92, 74].map(quanh), thang: quanh(0) };
+const MO_DAU = [-250, -170, -96, -40, 34, 90, 165, 240].map(b => quyDao(360 + b, { x0: -60, q: 150 * 27.4, nut: [[930, 360]], tam: 1e4 }));
+const MUA = muaHat(130, 9, 5), MUA2 = muaHat(150, 9, 11, .14);
+const den = (pts, u) => { const n = clamp(u) * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(n)), f = n - i; return [mix(pts[i][0], pts[i + 1][0], f), mix(pts[i][1], pts[i + 1][1], f)]; };
+const bay = (p, pts, u, color, w = 7) => { if (u <= 0) return den(pts, 0); p.duong(pts.slice(0, Math.max(2, Math.round(clamp(u) * pts.length))), 1, mo(color, .5), w * .8); const [x, y] = den(pts, u); if (u < 1) p.cau(x, y, w * 1.9, color); return [x, y]; };
+const VANG = NEN.vang, DEM = NEN.dem;
 
 export const film = {
-  code: "B21", title: "Cú bật ngược", poster: [4, "bat", .7],
+  code: "B21", title: "Cú bật ngược", nen: VANG, poster: [4, "bat", .55],
   scenes: [
-    { music: "bi-an", bg: C.plate, lead: .3, tail: .5, beats: [{ cue: "ten", sfx: "mo-man", wait: 3 }],
-      draw(p, s) { stars(p, s.T, 90); const k = s.k("ten", 2.6, .2); ORBITS.forEach((o, i) => { if (i !== 4) drawOrbit(p, o, 900, 360, k * 1.2 - i * .02, "rgba(255,111,80,.45)", 4); }); drawOrbit(p, ORBITS[4], 900, 360, k * 1.2, C.alpha, 8); glow(p, 900, 360, 60, GOLD, .8 * k); p.circle(900, 360, 9, GOLD); p.shout("Cú bật ngược", 560, 370, s.k("ten", .45, .3), { size: 150, color: C.paper }); p.text("Bài 21. Cấu trúc hạt nhân", 560, 450, { size: 32, color: C.muted, alpha: s.k("ten", .5, 1.1) }); },
+    { music: "vui", lead: .3, tail: .4, beats: [{ cue: "ten", sfx: "mo-man", wait: 2.6 }],
+      draw(p, s, c) { const k = s.k("ten", 2.4, .15); p.quang(930, 360, 330, "#fff6d0", .9 * s.on("ten", .8)); MO_DAU.forEach((o, i) => bay(p, o, k * 1.5 - i * .06, M.p, 6)); p.nhan(930, 360, 197, 79, 118 * pop(s.k("ten", .6, .1)), { quay: s.T * .5, t: s.T }); p.chu("Cú bật", 90, 330, s.k("ten", .6, .35), { size: 132, color: c.ink, align: "left" }); p.chu("ngược", 90, 460, s.k("ten", .6, .55), { size: 132, color: c.ink, align: "left" }); p.nhan_("Bài 21. Cấu trúc hạt nhân", 282, 540, s.k("ten", .4, 1), { size: 30 }); },
     },
     { // 1. Chiếc bánh
       beats: [
-        ["ke", "Manchester, nước Anh, năm 1909. Ngày ấy, nhiều người tin nguyên tử giống một chiếc bánh."], { cue: "banh", sfx: "pop", on: .62 },
-        ["ke", "Phần tích điện dương trải đều khắp bánh. Còn electron lấm tấm bên trong, như nho khô."],
-        ["ruth", "Muốn biết trong bánh có gì, cứ bắn thứ gì đó vào là biết!"],
-        ["ke", "Đó là Ernest Rutherford. Ông chọn bắn hạt alpha vào một lá vàng cực mỏng."],
+        ["ke", "Manchester, nước Anh, năm 1909. Ngày ấy, nhiều người tin nguyên tử giống một chiếc bánh.", { cx: "hao" }], { cue: "banh", sfx: "pop", on: .62 },
+        ["ke", "Phần tích điện dương trải đều khắp bánh. Còn electron lấm tấm bên trong, như nho khô."], { cue: "nt", sfx: "len", on: .1 },
+        ["ruth", "Muốn biết trong bánh có gì, cứ bắn thứ gì đó vào là biết!", { cx: "sung" }],
+        ["ke", "Đó là Ernest Rutherford. Ông chọn bắn hạt alpha vào một lá vàng cực mỏng.", { cx: "hao" }], { cue: "la", sfx: "pop", on: .68 },
         ["ke", "Người ngồi đếm là Geiger và Marsden. Marsden khi ấy mới hai mươi tuổi, còn đang là sinh viên.", { say: "Người ngồi đếm là Gai-gơ và Mát-đần. Mát-đần khi ấy mới hai mươi tuổi, còn đang là sinh viên." }],
       ],
-      draw(p, s) {
-        room(p, { wall: "#dfe3d6", floor: "#b7a58f" }); p.rect(640, 520, 560, 34, WOOD2, { r: 8, line: C.ink, width: 5 }); p.rect(690, 554, 28, 90, WOOD2, { line: C.ink, width: 5 }); p.rect(1120, 554, 28, 90, WOOD2, { line: C.ink, width: 5 });
-        p.human(270, 335, 1.3, s.t, { ...RUTH, talk: s.say("ruth"), look: .8, arms: s.since(2) > 0 && s.since(3) < 0 ? .9 : .1 });
-        p.shout("Manchester, 1909", 640, 110, s.k(0, .4, .3) * (1 - s.on(2, .3)), { size: 84, back: C.white });
-        const k = s.k("banh", .45), away = s.on(3, .4);
-        if (away < 1) p.at(910, 385, q => { q.circle(0, 0, 132, "#f3c9b4", { line: C.ink, width: 6 }); q.ellipse(-46, -60, 44, 20, "rgba(255,255,255,.4)"); for (let i = 0; i < 13; i++) { const a = i * 2.399963, d = Math.sqrt((i + .5) / 13) * 108; q.circle(Math.cos(a) * d, Math.sin(a) * d, 13, C.beta, { line: C.ink, width: 3 }); q.text("–", Math.cos(a) * d, Math.sin(a) * d + 8, { size: 24, weight: 700, color: C.white }); } }, { scale: pop(k) * (1 - away), turn: Math.sin(s.t * 2) * .03 });
-        if (s.since(1) > 0 && away < .2) { tag(p, "điện dương trải đều", 1068, 214, s.k(1, .4, .5), { size: 31, color: C.alpha }); tag(p, "electron", 1150, 480, s.k(1, .4, 2.6), { size: 31, color: C.beta }); }
-        if (s.since(3) > 0) { p.at(910, 385, q => { q.path([[-10, -130], [12, -138], [18, 128], [-6, 134]], GOLD, { line: C.ink, close: true, width: 5 }); q.path([[0, -112], [6, 100]], null, { line: "#f4df9b", width: 5 }); }, { scale: s.k(3, .4, 1.8) ? pop(s.k(3, .4, 1.8)) : 0 }); tag(p, "lá vàng", 1040, 270, s.k(3, .4, 2.3), { size: 28 }); tag(p, "Ernest Rutherford", 270, 650, s.k(3, .4, .3) * (1 - s.on(4, .2)), { size: 28 }); }
-        if (s.since(4) > 0) { p.human(700, 430, .62, s.t, { coat: "#7d8a92", hair: "#3a2f29", glasses: true, look: .8 }); p.human(1120, 430, .62, s.t, { coat: "#8b7f6b", hair: "#8a5a35", look: -.8, arms: .4 }); tag(p, "Geiger", 700, 600, s.k(4, .35, .8), { size: 31 }); tag(p, "Marsden, 20 tuổi", 1110, 600, s.k(4, .35, 1.4), { size: 31 }); }
+      draw(p, s, c) {
+        const m = s.on("nt", .7), r = s.on(2, .5), l = s.on("la", .5), e = s.on(4, .45); p.ban(120, 590, 1040, 64, c, s.k(0, .7, .1));
+        const nha = s.on("banh", .4, -.15); if (nha < 1) p.at(0, nha * 60, q => nhaManchester(q, 640, 592, 1.02, s.T, s.k(0, .55, .05)), { alpha: 1 - nha });
+        p.chu("Manchester, 1909", 640, 128, s.k(0, .5, .35) * (1 - s.on("nt", .3)), { size: 92, color: c.ink });
+        banhNho(p, mix(640, 300, m) - r * 700, mix(452, 470, m), mix(1.05, .74, m), s.k("banh", .5));
+        nguyenTuThomson(p, mix(860, 960, r) + l * 520, 380, mix(176, 150, r), s.T, s.k("nt", .6, .25)); if (m > .9 && r < .1) p.text("≈", 548, 420, { size: 110, weight: 700, color: c.ink });
+        if (r < .05) { p.nhan_("điện dương trải đều", 1080, 176, s.k("nt", .35, .9), { chi: [930, 300], dot: M.p }); p.nhan_("electron", 1130, 500, s.k("nt", .35, 3.2), { chi: [975, 440], dot: M.e }); }
+        const gx = mix(300, 250, e); if (s.since(2) > -.1) { p.nguoi("ruth", gx, 400, mix(1.75, 1.45, e), s.T, { vong: M.xanh, noi: s.say("ruth"), k: s.k(2, .5, -.1), nhin: .5, vui: "vui" }); p.nhan_("Ernest Rutherford", gx, mix(610, 590, e), s.k(3, .35, .3)); }
+        if (s.since("la") > 0 && e < 1) { laVang(p, 860 + e * 700, 380, 1.05, s.k("la", .5)); p.nhan_("lá vàng", 1080, 250, s.k("la", .35, .35) * (1 - e), { chi: [905, 330], dot: M.vang }); }
+        if (s.since(4) > 0) { p.nguoi("gei", 650, 400, 1.45, s.T, { vong: M.la, k: s.k(4, .5, .7), nhin: .4 }); p.nguoi("mar", 1040, 400, 1.45, s.T, { vong: M.dat, k: s.k(4, .5, 1.3), nhin: -.4, vui: s.since(4) > 2 ? "sung" : "vui" }); p.nhan_("Geiger", 650, 590, s.k(4, .35, .9)); p.nhan_("Marsden, 20 tuổi", 1040, 590, s.k(4, .35, 2)); }
       },
     },
-    { // 2. Lên nòng
-      music: "hanh-dong", bg: "#dfe3d6",
+    { // 2. Dựng thí nghiệm
+      music: "hanh-dong", tail: 0,
       beats: [
-        { cue: "an", sfx: "nay", wait: .3 },
-        ["an", "Mình là An, hạt alpha. Mình mang điện dương, và nặng gấp hơn bảy nghìn lần electron."],
-        ["an", "Sẵn sàng rồi. Bắn mình đi!"], { cue: "ban", sfx: ["thinh", "vut"], wait: 1.1 },
+        ["ke", "Đây là nguồn phát hạt alpha, đặt trong hộp chì, chỉ chừa một khe nhỏ cho hạt bay ra thành chùm hẹp."], { cue: "hop", sfx: "thinh", on: .04 },
+        ["ke", "Lá vàng dựng ở giữa. Màn huỳnh quang vòng quanh, hạt alpha đập vào đâu thì chỗ đó loé sáng."], { cue: "la", sfx: "pop", on: .04 }, { cue: "man", sfx: "len", on: .3 }, { cue: "thu", sfx: "ding", on: .86 },
+        ["ke", "Tất cả đặt trong buồng chân không, để không khí khỏi cản đường."], { cue: "chuong", sfx: "vut", on: .1 },
+        { cue: "an", sfx: "nay", wait: .25 },
+        ["an", "Mình là An, hạt alpha. Mình mang điện dương, và nặng gấp hơn bảy nghìn lần electron.", { cx: "hao" }],
+        ["an", "Sẵn sàng rồi. Bắn mình đi!", { cx: "sung" }], { cue: "ban", sfx: ["thinh", "vut"], wait: 1.35 },
       ],
-      draw(p, s) {
-        ground(p, 590, "#b7a58f"); gun(p); const { g } = p; g.beginPath(); g.arc(860, 372, 250, .5, 5.78); g.strokeStyle = C.ink; g.lineWidth = 20; g.stroke(); g.strokeStyle = "#7f9c8a"; g.lineWidth = 11; g.stroke();
-        p.rect(854, 262, 12, 220, GOLD, { line: C.ink, width: 4 }); tag(p, "lá vàng", 860, 220, 1, { size: 31 }); tag(p, "màn quan sát", 1010, 644, 1, { size: 31 }); tag(p, "nguồn α trong hộp chì", 214, 506, 1, { size: 30 });
-        const b = s.since("ban"), fly = b > 0 ? out(b / .7) : 0;
-        if (b < .8) { p.hero("an", mix(385, 900, fly), 330, 62, s.t, { talk: s.say("an"), scale: s.k("an", .4) ? pop(s.k("an", .4)) : 0, arms: s.since(1) > 0 ? .9 : .2, limbs: b < 0, shadow: b < 0, mood: b > 0 ? "sung" : "ranh", look: 1, sx: b > 0 ? 1.25 : 1 }); if (b > 0) for (let i = 1; i < 6; i++) p.circle(mix(385, 900, fly) - i * 46, 330, 34 - i * 5, `rgba(255,111,80,${.3 - i * .045})`); }
+      draw(p, s, c) {
+        const b = s.since("ban"), z = b > .35 ? 1 + 9 * smooth((b - .35) / 1) ** 2 : 1, dich = [mix(640, TX.x, smooth((b - .3) / .5)), mix(360, TX.y - 50, smooth((b - .3) / .5))];
+        p.may(dich[0], dich[1], z, q => {
+          q.ban(40, 430, 1200, 112, c, s.k(0, .7)); const thu = clamp(s.since("thu") / .9);
+          buongTanXa(q, c, s.T, { hop: s.k("hop", .8), la: s.k("la", .8), man: s.k("man", 1), chuong: s.k("chuong", .8) }, { chum: b > 0 ? clamp(b / .3) : 0, dem: s.since("thu") > 0 && s.since("thu") < 2.2 ? [[24, thu, 0]] : [], giua: g => { if (b > 0) { const u = clamp(b / .55); const [x, y] = duongBay(0, u); g.vet(Array.from({ length: 9 }, (_, i) => duongBay(0, Math.max(0, u - (8 - i) * .045))), M.p, 12); g.nhan(x, y, 4, 2, 11, { quay: s.T * 3 }); } } });
+          q.nhan_("nguồn α trong hộp chì", 186, 578, s.k("hop", .35, .9) * (1 - s.on("an", .2)), { chi: [150, 424] }); q.nhan_("khe hẹp", 300, 250, s.k(0, .35, 3.4) * (1 - s.on("an", .2)), { chi: [250, 340] });
+          q.nhan_("lá vàng", 640, 168, s.k("la", .35, .7) * (1 - s.on("chuong", .2)), { chi: [752, 296], dot: M.vang }); q.nhan_("màn huỳnh quang", 1060, 612, s.k("man", .35, .9) * (1 - s.on("an", .2)), { chi: [1000, 462] }); q.nhan_("buồng chân không", 1080, 46, s.k("chuong", .35, .6) * (1 - s.on("an", .2)), { chi: [930, 94] });
+          if (s.since("an") > 0 && b < .3) { const fly = b > 0 ? smooth(b / .28) : 0; q.nv("an", mix(520, 240, fly), mix(218, 345, fly), mix(74, 10, fly), s.T, { noi: s.say("an"), k: s.k("an", .5), gio: s.since(4) > 0 ? 1 : .35, vui: b > 0 ? "sung" : "vui", nhin: s.since(4) > 0 ? -.8 : 0, bong: .001 }); q.nhan_("An, hạt α", 346, 196, s.k("an", .35, .4) * (1 - s.on("ban", .15)), { dot: M.p }); }
+        });
+        if (b > .9) { p.g.globalAlpha = clamp((b - .9) / .4); p.fill(sang(VANG.light, .25)); p.g.globalAlpha = 1; }
       },
     },
     { // 3. Trống trơn
-      bg: C.plate,
+      tuNen: true,
       beats: [
-        ["an", "Ủa? Trống trơn à! Mình có đụng trúng cái gì đâu."],
+        ["an", "Ủa? Trống trơn à! Mình có đụng trúng cái gì đâu.", { cx: "sung" }],
         ["ke", "Hàng nghìn hạt alpha bay qua lá vàng, và hầu hết đi gần như thẳng tắp."], { cue: "mua", sfx: "vut", on: .1 }, { sfx: "vut", on: .45 }, { sfx: "vut", on: .75 },
-        ["ke", "Cứ như trước mặt chúng chẳng có gì. Điều đó cho biết gì về nguyên tử?"],
+        ["ke", "Cứ như trước mặt chúng chẳng có gì. Điều đó cho biết gì về nguyên tử?", { cx: "hoi" }],
         { stop: "dithang", ask: "Phần lớn hạt α đi thẳng qua lá vàng.\nĐiều đó cho biết gì về nguyên tử?" },
       ],
       draw(p, s) {
-        for (let i = 0; i < 9; i++) { const x = ((i * 330 - s.t * 260) % 2970 + 2970) % 2970 - 330, y = 220 + (i % 3) * 190; p.circle(x, y, 150, "rgba(95,162,255,.05)", { line: "rgba(169,185,184,.28)", width: 3 }); for (let j = 0; j < 7; j++) { const a = j * .9 + s.t * (1 + j * .1), r = 60 + (j * 37) % 80; p.circle(x + Math.cos(a) * r, y + Math.sin(a) * r, 4, "rgba(95,162,255,.7)"); } }
-        if (s.since("mua") > 0) for (let i = 0; i < 26; i++) { const x = ((i * 211 + s.t * 900) % 1700) - 200, y = 205 + (i * 83) % 420; for (let j = 0; j < 4; j++) p.circle(x - j * 26, y, 11 - j * 2, `rgba(255,111,80,${.9 - j * .22})`); }
-        const go = s.on("mua", 1.2); if (go < 1) p.hero("an", 420 + Math.sin(s.t * 2) * 20 + go * 1100, 390 + Math.sin(s.t * 3) * 14, 92, s.t, { talk: s.say("an"), limb: LIMB, shadow: false, mood: "sung", look: Math.sin(s.t * 3), arms: .8 });
+        p.fill("#ffdf78"); const go = s.on("mua", .9), troi = (s.t * 190 * (1 - go * .75)) % 236; p.at(-troi, 0, q => mangVang(q, s.T, { hien: 0 }));
+        if (s.since("mua") > 0) for (let i = 0; i < 24; i++) { const u = ((s.t * .95 + i * .137) % 1.25) * 1600 - 160, y = 214 + (i * 97) % 470; p.vet(Array.from({ length: 7 }, (_, j) => [u - (6 - j) * 26, y]), M.p, 10); p.nhan(u, y, 4, 2, 12, { quay: i + s.T * 3 }); }
+        if (go < 1) p.nv("an", 520 + Math.sin(s.t * 2) * 24 + smooth(go) * 1100, 390 + Math.sin(s.t * 3) * 16, 104, s.T, { noi: s.say("an"), vui: "sung", nhin: Math.sin(s.t * 3), gio: .8, bong: .001 });
       },
     },
     { // 4. Cú bật ngược
       music: "bi-an", shake: ["bat"],
       beats: [
-        ["ke", "Nguyên tử không hề đặc. Phần lớn không gian bên trong nó là khoảng trống."],
-        ["ke", "Nhưng khoan! Cứ khoảng mười nghìn hạt, lại có một hạt"], { cue: "bat", sfx: ["bup", "vut"], wait: .5 },
-        ["an", "Á! Bật ngược lại rồi!"],
-        ["ruth", "Không thể tin nổi! Y như bắn đạn pháo vào tờ giấy lụa, mà viên đạn bật ngược lại trúng mình!"],
-        ["ke", "Cái gì bên trong nguyên tử đủ sức hất ngược một hạt alpha?"],
+        ["ke", "Nguyên tử không hề đặc. Phần lớn không gian bên trong nó là khoảng trống.", { cx: "hao" }],
+        ["ke", "Nhưng khoan! Cứ khoảng mười nghìn hạt, lại có một hạt", { cx: "sung" }], { cue: "bat", sfx: ["bup", "vut"], wait: .7 },
+        ["an", "Á! Bật ngược lại rồi!", { cx: "sung" }],
+        ["ruth", "Không thể tin nổi! Y như bắn đạn pháo vào tờ giấy lụa, mà viên đạn bật ngược lại trúng mình!", { cx: "sung" }],
+        ["ke", "Cái gì bên trong nguyên tử đủ sức hất ngược một hạt alpha?", { cx: "hoi" }],
         { stop: "batnguoc", ask: "Cái gì bên trong nguyên tử đủ sức\nhất ngược một hạt alpha?" },
       ],
-      draw(p, s) {
-        p.fill("#dfe3d6"); ground(p, 600, "#b7a58f");
-        if (s.since(3) < -.05) {
-          p.rect(752, 170, 16, 420, GOLD, { line: C.ink, width: 5 });
-          if (s.since(0) > 0) for (let i = 0; i < 14; i++) { const x = ((i * 157 + s.t * 760) % 1500) - 110, y = 200 + (i * 71) % 350; if (Math.abs(y - 380) > 46) for (let j = 0; j < 4; j++) p.circle(x - j * 24, y, 10 - j * 2, `rgba(232,80,50,${.85 - j * .2})`); }
-          const b = s.since("bat"), x = b < 0 ? mix(120, 690, out(clamp((s.since(1) - .4) / 2.4))) : mix(690, 250, out(b / .9)); if (s.since(1) > .3) p.hero("an", x, 380, 58, s.t, { talk: s.say("an"), mood: b > 0 ? "sung" : "ranh", limbs: b > .9, shadow: false, turn: b > 0 && b < .9 ? -b * 12 : 0, look: b > 0 ? 1 : 1, arms: b > 0 ? 1 : 0 });
-          if (b > 0 && b < 1.6) p.shout("Boong!", 700, 190, s.k("bat", .18), { size: 118, turn: -.08, back: C.white }); if (s.since(1) > 0) tag(p, "khoảng 1 trong 10 000", 330, 655, s.k(1, .4, 1), { size: 30 });
-          if (s.since(0) > 0 && s.since(1) < 0) p.shout("Phần lớn là khoảng trống", 640, 120, s.k(0, .4, 2), { size: 82, back: C.white }); return;
-        }
-        p.human(300, 335, 1.32, s.t, { ...RUTH, talk: s.say("ruth"), mood: "sung", arms: 1, look: .6 });
-        const k = (s.t * .7) % 1; p.at(860, 390, q => { q.path([[-10, -150], [16, -160], [24, 150], [-4, 160]], "#fbfaf4", { line: C.ink, close: true, width: 5 }); const x = k < .4 ? mix(-420, -40, k / .4) : mix(-40, -420, (k - .4) / .6); q.at(x, 0, r => { r.path([[-40, -26], [22, -26], [52, 0], [22, 26], [-40, 26]], "#55636b", { line: C.ink, close: true, width: 5 }); }, { sx: k < .4 ? 1 : -1 }); if (k > .36 && k < .52) q.shout("?!", -50, -190, 1, { size: 90 }); });
-        tag(p, "giấy lụa", 880, 600, s.k(3, .4, 2.2), { size: 28 });
+      draw(p, s, c) {
+        const r = s.on(3, .45, -.1);
+        if (r < 1) p.at(-r * 1300, 0, q => {
+          q.ban(40, 430, 1200, 112, c); let dem = []; const b = s.since("bat"), u = s.since(1) > .4 ? clamp((s.since(1) - .4) / 2.1) : 0;
+          buongTanXa(q, c, s.T, { hop: 1, la: 1, man: 1, chuong: 1 }, { chum: 1, giua: g => { dem = veMua(g, MUA, s.t + 1.2); if (b > 0) { const [X, Y] = diemMan(158), v = clamp(b / .55), x = mix(TX.x, X, v), y = mix(TX.y - 47, Y, v); g.vet(Array.from({ length: 9 }, (_, i) => { const w = Math.max(0, v - (8 - i) * .06); return [mix(TX.x, X, w), mix(TX.y - 47, Y, w)]; }), "#d92c1f", 13); g.nhan(x, y, 4, 2, 15, { quay: s.T * 6 }); } } });
+          for (const [g, tuoi, cao] of dem) { const [X, Y] = diemMan(g, cao); q.loe(X, Y, clamp(tuoi), "#35e07a", 34); if (tuoi >= 1) q.circle(X, Y, 4, mo("#0fa855", .75)); }
+          if (b > .5) { const [X, Y] = diemMan(158); q.quang(X, Y, 90, "#ff5a3c", clamp((b - .5) * 4) * (.7 + .3 * Math.sin(s.T * 9))); q.circle(X, Y, 8, "#ffffff"); }
+          // bảng mười nghìn chấm, một chấm đỏ
+          const k = s.k(1, .5, .5); if (k > 0) q.at(196, 152, h => { h.rect(-116, -116, 232, 262, "rgba(40,20,60,.16)", { r: 18 }); h.rect(-120, -124, 232, 262, "#ffffff", { r: 18 }); h.hinh(g => { const n = Math.floor(clamp((s.since(1) - .8) / 1.6) * 100); for (let i = 0; i < 100; i++) for (let j = 0; j < n; j++) g.rect(-104 + i * 2, -108 + j * 2, 1.25, 1.25); }, "#8b97ad"); if (b > 0) { h.quang(38, -14, 26, M.do, 1); h.circle(38, -14, 5 * pop(clamp(b / .3)), M.do); } h.text("1 trong 10 000", -4, 124, { size: 25, weight: 700, color: M.ink }); }, { scale: pop(k) });
+          q.nhan_("Phần lớn là khoảng trống", 380, 96, s.k(0, .4, 1.6) * (1 - s.on(1, .3)), { size: 36 });
+          if (b > .1) q.nv("an", 452, 186, 70, s.T, { noi: s.say("an"), vui: "sung", gio: 1, k: s.k("bat", .45, .25), nhin: .5, bong: .001 }); void u;
+        });
+        if (r > 0) p.at((1 - r) * 1300, 0, q => {
+          q.ban(120, 560, 1040, 70, c); q.nguoi("ruth", 270, 392, 1.85, s.T, { vong: M.xanh, noi: s.say("ruth"), vui: "sung", nhin: .6 });
+          const w = (s.since(3) * .72) % 1, toi_ = w < .42, x = toi_ ? mix(480, 852, smooth(w / .42) ** 1.4) : mix(852, 500, out((w - .42) / .58)), run = w > .4 && w < .62 ? Math.sin(w * 160) * 9 * (1 - (w - .4) / .22) : 0;
+          q.bong(884, 560, 70, .24); q.hinh(g => { g.moveTo(868, 172); g.lineTo(906, 190); g.quadraticCurveTo(906 + run * 2.4, 370, 906, 552); g.lineTo(868, 534); g.quadraticCurveTo(868 + run * 2.4, 352, 868, 172); }, q.doc(860, 170, 920, 550, ["#ffffff", "#f3ecff", "#e0d6f5"])); q.tru(878, 548, 18, 16, "#8a97a8");
+          q.at(x, 368, h => { h.bong(0, 190, 60, .16); h.hinh(g => { g.moveTo(-58, -30); g.lineTo(18, -30); g.quadraticCurveTo(62, -20, 74, 0); g.quadraticCurveTo(62, 20, 18, 30); g.lineTo(-58, 30); g.closePath(); }, h.doc(0, -30, 0, 30, ["#c9d3e2", "#7d8ba1", "#4c586c"])); h.rect(-46, -31, 11, 62, "#d98f2e", { r: 3 }); h.ellipse(-58, 0, 7, 30, "#3d4759"); }, { sx: toi_ ? 1 : -1 }); if (!toi_ && w < .6) q.no(850, 368, (w - .42) / .18, "#ff7a3c");
+          q.nhan_("giấy lụa", 1060, 250, s.k(3, .4, 2.2), { chi: [908, 300] }); q.nhan_("đạn pháo", 620, 500, s.k(3, .4, 1.4));
+        });
       },
     },
     { // 5. Hạt nhân lộ diện
-      bg: C.plate,
+      nen: DEM,
       beats: [
         ["ke", "Phải có một vùng cực nhỏ, mang điện dương, và chứa gần hết khối lượng của nguyên tử."],
-        ["ke", "Hai điện tích dương thì đẩy nhau. Bay xa tâm, hạt alpha gần như không lệch. Bay gần hơn thì lệch nhiều. Còn lao thẳng vào tâm thì bị đẩy bật trở lại."], { sfx: "vut", on: .3 }, { sfx: "vut", on: .55 }, { sfx: "nay", on: .88 },
-        ["ke", "Vùng ấy chính là hạt nhân."], { cue: "ten", sfx: "tada", on: .55, wait: .9 },
+        ["ke", "Hai điện tích dương thì đẩy nhau. Bay xa tâm, hạt alpha gần như không lệch. Bay gần hơn thì lệch nhiều."], { cue: "xa", sfx: "vut", on: .34 }, { cue: "gan", sfx: "vut", on: .72 },
+        ["ke", "Còn lao thẳng vào tâm thì bị đẩy chậm dần, dừng lại, rồi bật ngược ra, chưa hề chạm tới.", { cx: "sung" }], { cue: "thang", sfx: "vut", on: .04 }, { cue: "bat", sfx: "nay", on: .52 },
+        ["ke", "Vùng ấy chính là hạt nhân.", { cx: "hao" }], { cue: "ten", sfx: "tada", on: .55, wait: .9 },
       ],
       draw(p, s) {
-        stars(p, s.T); const cx = 760, cy = 380, d = s.since(1) - s.after(1), at = f => clamp((s.since(1) - d * f) / (d * .3));
-        glow(p, cx, cy, 170, GOLD, .7 * s.k(0, .6, .6)); p.at(cx, cy, q => q.nucleus(0, 0, 60, 24, 34, { t: s.t, jitter: .4 }), { scale: pop(s.k(0, .5, .8)) });
-        if (s.since(1) > 0) { [0, 7].forEach(i => drawOrbit(p, ORBITS[i], cx, cy, at(.2), "#ffb3a0", 6)); [2, 6].forEach(i => drawOrbit(p, ORBITS[i], cx, cy, at(.45), "#ff8f75", 6)); const [x, y] = drawOrbit(p, ORBITS[4], cx, cy, at(.68), C.alpha, 9); if (at(.68) > 0) p.hero("an", x, y, 30, s.t, { limbs: false, shadow: false, mood: "sung" }); }
-        if (s.since(1) > 0 && s.since(2) < 0) { p.text("+", cx, cy + 14, { size: 44, weight: 700, color: C.white }); }
-        if (s.since(0) > 0 && s.since(1) < 0) ["cực nhỏ", "mang điện dương", "chứa gần hết khối lượng"].forEach((w, i) => tag(p, w, 300, 250 + i * 88, s.k(0, .35, [1.2, 2, 3.2][i]), { size: 32 }));
-        p.shout("Hạt nhân", 330, 610, s.k("ten", .4), { size: 118, color: C.paper });
+        const [hx, hy] = HN, k = pop(s.k(0, .6, .7)), z = mix(mix(2.1, 1, s.on(1, .7, -.1)), 2.15, s.on("thang", .8, -.15)) - 1.15 * s.on("ten", .7, -.2), lech = mix(mix(120, 0, s.on(1, .7, -.1)), 60, s.on("thang", .8, -.15)) * (1 - s.on("ten", .7, -.2));
+        p.may(mix(640, hx - lech, clamp((z - 1) / 1.1)), mix(360, hy, clamp((z - 1) / 1.1)), z, q => {
+          for (let i = 0; i < 4; i++) { const u = (s.T * .32 + i / 4) % 1; q.net(g => g.arc(hx, hy, RN + 8 + u * 170, 0, 7), mo("#ff9a7d", .55 * (1 - u) * k), 2.4, { dash: [7, 10] }); }
+          q.quang(hx, hy, 150, "#ff8a5c", .8 * k); q.nhan(hx, hy, 197, 79, RN * k, { quay: s.T * .45, t: s.T, rung: .2 }); if (k > .5) q.dau(hx, hy, 24, "+", mo("#ffffff", .95));
+          const xa = s.since("xa") / 1.5, gan = s.since("gan") / 1.6, mo_ = 1 - .65 * s.on("thang", .5); q.at(0, 0, h => { QD.xa.forEach(o => bay(h, o, xa, "#ffc9bd", 5)); QD.gan.forEach(o => bay(h, o, gan, "#ff9b86", 6)); }, { alpha: mo_ });
+          const T0 = s.since("thang"), u = T0 / (2 * Math.max(.6, T0 - s.since("bat")));
+          if (T0 > 0) { const [x, y] = den(QD.thang, u); if (u < 1) { q.vet(Array.from({ length: 9 }, (_, i) => den(QD.thang, Math.max(0, u - (8 - i) * .02))), "#ff6a50", 9); q.nv("an", x, y, 15, s.T, { tay: false, vui: "sung", bong: .001, nhin: .8 }); } const sat = clamp(1 - Math.abs(u - .5) / .17); if (sat > 0) { q.mui(hx - D0 - 22, hy - 34, hx - D0 - 22 - 70 * sat, hy - 34, sat, { color: "#ffd23f", w: 7 }); q.text("lực đẩy", hx - D0 - 56, hy - 50, { size: 17, weight: 700, color: "#ffd23f", alpha: sat }); } }
+        });
+        ["cực nhỏ", "mang điện dương", "chứa gần hết khối lượng"].forEach((w, i) => p.nhan_(w, 280, 230 + i * 92, s.k(0, .35, [1.1, 1.9, 2.9][i]) * (1 - s.on(1, .25)), { size: 32 }));
+        p.nhan_("xa: gần như không lệch", 260, 142, s.k("xa", .35, .3) * (1 - s.on("thang", .2)), { size: 27 }); p.nhan_("gần: lệch nhiều", 1090, 600, s.k("gan", .35, .9) * (1 - s.on("thang", .2)), { size: 27 });
+        p.nhan_("bật ngược, chưa hề chạm tới", 330, 600, s.k("bat", .35, .4) * (1 - s.on("ten", .2)), { size: 28 }); p.chu("Hạt nhân", 330, 420, s.k("ten", .5), { size: 132, color: "#ffffff" });
       },
     },
     { // 6. Hạt đậu giữa sân
-      music: "vui",
+      nen: NEN.troi, music: "vui",
       beats: [
-        ["ke", "Nó nhỏ tới mức nào? Nếu nguyên tử to bằng cả một sân vận động, thì hạt nhân chỉ cỡ một hạt đậu đặt giữa sân."], { cue: "dau", sfx: "pop", on: .72 },
-        ["an", "Hèn gì mười nghìn bạn mới có một bạn đâm trúng!"],
+        ["ke", "Nó nhỏ tới mức nào? Nếu nguyên tử to bằng cả một sân vận động, thì hạt nhân chỉ cỡ một hạt đậu đặt giữa sân.", { cx: "hao" }], { cue: "dau", sfx: "pop", on: .74 },
+        ["an", "Hèn gì mười nghìn bạn mới có một bạn bay trúng chỗ đó!", { cx: "hao" }],
       ],
       draw(p, s) {
-        p.fill("#cfe0e6"); const { g } = p, z = 1 + .16 * s.on("dau", 1.2); p.at(640, 380, q => {
-          q.ellipse(0, 30, 560, 250, "#9aa7a2", { line: C.ink, width: 6 }); for (let i = 0; i < 90; i++) { const a = i * .0698; q.circle(Math.cos(a) * (478 + (i % 3) * 24), 30 + Math.sin(a) * (206 + (i % 3) * 12), 8, ["#e7dfce", "#c98f3d", "#7f9fae", "#b7a58f"][i % 4]); }
-          q.ellipse(0, 30, 430, 180, "#7fae6c", { line: C.white, width: 6 }); g.save(); g.beginPath(); g.ellipse(0, 30, 427, 177, 0, 0, 7); g.clip(); for (let i = -4; i < 5; i += 2) q.rect(i * 100 - 50, -160, 100, 380, "rgba(255,255,255,.09)"); g.restore(); q.ellipse(0, 30, 74, 32, null, { line: C.white, width: 5 }); q.path([[0, -148], [0, 208]], null, { line: C.white, width: 5 });
-          const k = s.k("dau", .4); if (k) { q.ellipse(0, 26, 9 * pop(k), 7 * pop(k), C.alpha, { line: C.ink, width: 3 }); }
-        }, { scale: z });
-        const k = s.k("dau", .4, .3); if (k) { arrow(p, 860, 170, 668, 384, C.ink, 9, k); tag(p, "hạt nhân: hạt đậu", 940, 140, k, { size: 34 }); } tag(p, "nguyên tử: cả sân vận động", 330, 90, s.k(0, .4, 1.8), { size: 32 });
-        if (s.since(1) > -.2) p.hero("an", 180, 560, 74, s.t, { talk: s.say("an"), arms: .8, look: .8, scale: pop(clamp((s.since(1) + .2) / .4)) });
+        const z = s.on("dau", 1.1); p.may(640, mix(360, 372, z), 1 + .2 * z, q => { sanVanDong(q, 640, 400, .96, s.T); q.cau(640, 441, 4.6 * pop(s.k("dau", .4)), "#58b947"); });
+        kinhLup(p, 850, 306, 118, q => { q.rect(-130, -130, 260, 260, "#6fcb78"); q.rect(-130, -130, 86, 260, "#5cba6a"); q.net(g => { g.moveTo(-20, -140); g.lineTo(-20, 140); }, mo("#ffffff", .9), 9); q.bong(-18, 40, 58, .32); q.cau(-20, 0, 44, "#58b947"); }, s.k("dau", .5, .35), 2.35);
+        p.nhan_("hạt nhân: hạt đậu", 1080, 190, s.k("dau", .4, .7), { size: 30, dot: "#58b947" }); p.nhan_("nguyên tử: cả sân vận động", 270, 84, s.k(0, .4, 1.7), { size: 30 });
+        if (s.since(1) > -.2) p.nv("an", 170, 560, 82, s.T, { noi: s.say("an"), gio: .9, nhin: .8, k: clamp((s.since(1) + .2) / .45) });
       },
     },
     { // 7. Proton và neutron
-      bg: "#e6ebe4",
+      nen: NEN.bacha,
       beats: [
-        ["ke", "Giờ ta chui vào trong hạt nhân."], { cue: "vao", sfx: "vut", wait: .4 },
-        ["p", "Chào! Mình là proton, mang một điện tích dương."],
+        ["ke", "Giờ ta chui vào trong hạt nhân."], { cue: "vao", sfx: "vut", wait: .35 },
+        ["p", "Chào! Mình là proton, mang một điện tích dương.", { cx: "hao" }],
         ["no", "Còn mình là neutron. Mình trung hoà, không mang điện."],
-        ["ke", "Hai loại hạt này gọi chung là nucleon. Số proton kí hiệu là Z. Tổng số proton và neutron gọi là số khối A."],
-        ["ke", "Đây là một hạt nhân carbon, có sáu proton và sáu neutron. Số khối của nó bằng bao nhiêu?"], { cue: "c", sfx: "len", on: .08 },
+        ["ke", "Hai loại hạt này gọi chung là nucleon. Số proton kí hiệu là Z. Tổng số proton và neutron gọi là số khối A."], { cue: "z", sfx: "ding", on: .5 }, { cue: "a", sfx: "ding", on: .78 },
+        ["ke", "Đây là một hạt nhân carbon, có sáu proton và sáu neutron. Số khối của nó bằng bao nhiêu?", { cx: "hoi" }], { cue: "c", sfx: "len", on: .08 },
         { stop: "nucleon", ask: "Hạt nhân carbon có 6 proton, 6 neutron.\nSố khối A bằng bao nhiêu?" },
       ],
-      draw(p, s) {
-        ground(p, 600, "#c5cfc4");
+      draw(p, s, c) {
+        const v = s.since("vao"); if (v < .35) { const e = smooth((s.t - .3) / Math.max(.6, s.t - .3 - v)); p.nhan(640, 370, 60, 27, mix(120, 620, e ** 2.2), { quay: s.T * .5, t: s.T, a: 1 }); if (v < 0) return; }
         if (s.since("c") < 0) {
-          const k = s.k("vao", .4); if (!k) { p.nucleus(640, 380, 60, 26, 60 + 260 * s.on(0, 1.6, .5), { t: s.t, jitter: .5 }); return; }
-          p.hero("p", 420, 400, 108, s.t, { talk: s.say("p"), sign: "+", arms: s.who === "p" ? .9 : .1, look: .5, scale: pop(k) }); p.hero("no", 860, 400, 108, s.t, { talk: s.say("no"), arms: s.who === "no" ? .9 : .1, look: -.5, seed: 3, scale: pop(clamp(s.since("vao") / .4 - .4)) });
-          tag(p, "proton", 420, 650, s.k(1, .4, .5), { size: 32, color: C.alpha }); tag(p, "neutron", 860, 650, s.k(2, .4, .5), { size: 32, color: C.neutron });
-          if (s.since(3) > 0) { p.shout("Nucleon", 640, 150, s.k(3, .4, 1.4), { size: 96, back: C.white }); } return;
+          p.ban(150, 560, 980, 78, c, clamp(v / .5)); p.nv("p", 400, 410, 112, s.T, { noi: s.say("p"), dau: "+", gio: s.who === "p" ? [0, 1] : .1, nhin: .4, k: clamp(v / .5) }); p.nv("n", 880, 410, 112, s.T, { noi: s.say("no"), gio: s.who === "no" ? [1, 0] : .1, nhin: -.4, seed: 3, k: clamp(v / .5 - .35) });
+          p.nhan_("proton", 400, 606, s.k(1, .4, .4), { size: 32, dot: M.p }); p.nhan_("neutron", 880, 606, s.k(2, .4, .4), { size: 32, dot: M.n }); p.chu("Nucleon", 640, 116, s.k(3, .5, 1.2), { size: 98, color: c.ink });
+          p.the([["Z", M.do], [" = số proton", M.ink]], 640, 186, s.k("z", .7), { size: 32, pad: 24 }); p.the([["A", M.xanh], [" = số proton + số neutron", M.ink]], 640, 252, s.k("a", .8), { size: 30, pad: 22 }); return;
         }
-        carbon(p, 640, 410, s.t, 12, i => clamp((s.since("c") - i * .07) / .3));
-        const count = s.since(4) - 1.6; tag(p, "6 proton", 300, 400, clamp(count / .35), { size: 34, color: C.alpha }); tag(p, "6 neutron", 980, 400, clamp((count - .6) / .35), { size: 34, color: C.neutron });
+        p.ban(330, 560, 620, 78, c); p.bong(640, 566, 170, .24); p.nhan(640, 394, 12, 6, 158, { quay: s.T * .45, t: s.T, dau: true, hien: i => clamp((s.since("c") - i * .07) / .35) });
+        p.nhan_("6 proton", 270, 390, s.k(4, .35, 1.5), { size: 36, dot: M.p }); p.nhan_("6 neutron", 1010, 390, s.k(4, .35, 2.2), { size: 36, dot: M.n });
       },
     },
     { // 8. Kí hiệu
-      bg: "#e6ebe4",
+      nen: NEN.bacha,
       beats: [
-        ["ke", "Mười hai! Vì A bằng Z cộng N, tức là sáu cộng sáu."], { cue: "mh", sfx: "ding", on: .05 },
+        ["ke", "Mười hai! Vì A bằng Z cộng N, tức là sáu cộng sáu.", { cx: "hao" }], { cue: "mh", sfx: "ding", on: .05 },
         ["ke", "Người ta viết thế này: số khối ở trên, số proton ở dưới, bên cạnh là kí hiệu nguyên tố."],
-        ["no", "Ê, cho tụi mình vào với!"], { cue: "vao", sfx: ["nay", "pop"], wait: .8 },
-        ["ke", "Thêm hai neutron nữa. Bây giờ nó là hạt nhân gì?"],
+        ["no", "Ê, cho tụi mình vào với!", { cx: "sung" }], { cue: "vao", sfx: ["nay", "pop"], wait: .8 },
+        ["ke", "Thêm hai neutron nữa. Bây giờ nó là hạt nhân gì?", { cx: "hoi" }],
         { stop: "dongvi", ask: "Carbon-12 nhận thêm hai neutron\nthì thành hạt nhân gì?" },
       ],
-      draw(p, s) {
-        ground(p, 600, "#c5cfc4"); const v = s.since("vao"); carbon(p, 380, 400, s.t, 12); [12, 13].forEach((i, j) => { const from = [1180 + j * 90, 470 + j * 40], [dx, dy] = CLUSTER[i], k = out((v - j * .16) / .6), come = s.on(2, .5); if (come > 0) p.hero("no", mix(mix(1400, from[0], come), 380 + dx, clamp(k)), mix(from[1], 400 + dy, clamp(k)) - Math.sin(clamp(k) * 3.14) * 190, 36, s.t, { talk: v < 0 ? s.say("no") : 0, limbs: v < 0, shadow: v < 0, mood: "vui", look: -1, arms: 1, seed: j }); });
-        if (s.since(2) < 0) { p.formula("A = Z + N = 12", 880, 230, s.k("mh", .4), { size: 78, back: C.white, max: 700 }); const k = s.k(1, .4, .6); if (k) { p.at(880, 420, q => { q.text("C", 40, 60, { size: 190, weight: 700 }); q.text("12", -46, -30, { size: 72, weight: 700, align: "right" }); q.text("6", -46, 72, { size: 72, weight: 700, align: "right" }); }, { scale: pop(k) }); tag(p, "số khối A", 660, 350, s.k(1, .35, 1.5), { size: 28 }); tag(p, "số proton Z", 640, 480, s.k(1, .35, 2.6), { size: 28, color: C.alpha }); } }
-        else if (v > .8) p.text("6 proton, 8 neutron", 860, 400, { size: 52, weight: 700, alpha: s.k("vao", .3, .9) });
+      draw(p, s, c) {
+        const v = s.since("vao"); p.ban(70, 560, 1140, 78, c); p.bong(330, 566, 160, .24); p.nhan(330, 398, 14, 6, 156, { quay: s.T * .45, t: s.T, dau: true, hien: (i, la) => !la && THEM.has(i) ? clamp((v - .45) / .25) : 1 });
+        [0, 1].forEach(j => { const come = s.on(2, .5, -.15); if (come <= 0) return; const fly = smooth((v - j * .12) / .5), x = mix(mix(1420, 930 + j * 200, come), 360, fly), y = mix(440 + j * 24, 390, fly) - Math.sin(clamp(fly) * 3.14) * 210; if (fly < 1) p.nv("n", x, y, mix(72, 40, fly), s.T, { noi: v < 0 && j === 0 ? s.say("no") : 0, vui: v < 0 ? "cuoi" : "sung", gio: 1, nhin: -1, seed: j * 2, bong: v < 0 ? .2 : .001 }); });
+        if (s.since(2) < 0) { p.the([["A", M.xanh], [" = ", M.ink], ["Z", M.do], [" + ", M.ink], ["N", "#5d7390"], [" = 12", M.ink]], 860, 150, s.k("mh", .9), { size: 62 }); const k = s.k(1, .5, .5); if (k) { p.at(900, 372, q => { q.rect(-146, -118, 300, 250, "rgba(40,20,60,.16)", { r: 26 }); q.rect(-150, -128, 300, 250, "#ffffff", { r: 26 }); q.text("C", 62, 62, { size: 184, weight: 700, color: M.ink }); q.text("12", -20, -30, { size: 64, weight: 700, color: M.xanh, align: "right" }); q.text("6", -20, 84, { size: 64, weight: 700, color: M.do, align: "right" }); }, { scale: pop(k) }); p.nhan_("số khối A", 630, 268, s.k(1, .35, 1.3), { size: 26, chi: [800, 316], color: "#0f7dc2" }); p.nhan_("số proton Z", 622, 470, s.k(1, .35, 2.2), { size: 26, chi: [820, 434], color: "#c8283a" }); } }
+        else if (v > .9) { p.nhan_("6 proton", 860, 340, s.k("vao", .35, .9), { size: 42, dot: M.p }); p.nhan_("8 neutron", 868, 430, s.k("vao", .35, 1.2), { size: 42, dot: M.n }); }
       },
     },
     { // 9. Đồng vị
-      bg: "#e6ebe4",
+      nen: NEN.bacha,
       beats: [
-        ["ke", "Vẫn là carbon, vì vẫn có sáu proton. Nhưng số khối đã là mười bốn. Đó là carbon 14."], { sfx: "ding", on: .1 },
-        ["ke", "Những hạt nhân cùng số proton, khác số neutron gọi là các đồng vị."], { cue: "dv", sfx: "ding", on: .78 },
-        ["ke", "Carbon 12 thì bền, còn carbon 14 lại phóng xạ. Chỉ khác nhau hai neutron thôi đấy."],
+        ["ke", "Vẫn là carbon, vì vẫn có sáu proton. Nhưng số khối đã là mười bốn. Đó là carbon 14.", { cx: "hao" }], { cue: "muoibon", sfx: "ding", on: .1 },
+        ["ke", "Những hạt nhân cùng số proton, khác số neutron gọi là các đồng vị."], { cue: "dv", sfx: "ding", on: .72 },
+        ["ke", "Carbon 12 thì bền, còn carbon 14 lại phóng xạ. Chỉ khác nhau hai neutron thôi đấy."], { cue: "px", sfx: "tich", on: .42 },
       ],
-      draw(p, s) {
-        ground(p, 600, "#c5cfc4"); carbon(p, 330, 340, s.t, 12); carbon(p, 950, 340, s.t, 14); if (s.since(2) > 1.6) for (let i = 0; i < 8; i++) { const a = i * .785 + s.t * .6, k = (s.t * 1.2 + i * .3) % 1; p.path([[950 + Math.cos(a) * (170 + 30 * k), 340 + Math.sin(a) * (160 + 26 * k)], [950 + Math.cos(a) * (196 + 40 * k), 340 + Math.sin(a) * (184 + 36 * k)]], null, { line: C.alphaDark, width: 6 }); }
-        tag(p, "carbon-12: 6 proton, 6 neutron", 330, 547, 1, { size: 31 }); tag(p, "carbon-14: 6 proton, 8 neutron", 950, 547, s.k(0, .4, 2.6), { size: 31 }); p.shout("Đồng vị", 640, 130, s.k("dv", .4), { size: 118, back: C.white });
-        tag(p, "bền", 330, 655, s.k(2, .35, .8), { size: 32 }); tag(p, "phóng xạ", 950, 655, s.k(2, .35, 1.9), { size: 32 });
+      draw(p, s, c) {
+        p.ban(90, 520, 1100, 74, c); const px = s.since("px"); [[330, 12, 1], [950, 14, 2]].forEach(([x, A, n]) => { const run = n === 2 && px > 0 ? 1.6 : 0; if (run) { p.quang(x, 352, 230, "#ffd23f", .75 * clamp(px / .4)); for (let i = 0; i < 3; i++) { const u = (px * .8 + i / 3) % 1; p.net(g => g.arc(x, 352, 140 + u * 110, 0, 7), mo("#ff9b2e", 1 - u), 5 * (1 - u) + 1); } } p.bong(x, 526, 140, .22); p.nhan(x, 356, A, 6, n === 1 ? 126 : 134, { quay: s.T * .5 + n, t: s.T, dau: true, rung: run }); });
+        p.nhan_("carbon-12: 6 proton, 6 neutron", 330, 562, 1, { size: 27 }); p.nhan_("carbon-14: 6 proton, 8 neutron", 950, 562, s.k(0, .4, 2.6), { size: 27 }); p.chu("Đồng vị", 640, 128, s.k("dv", .5), { size: 122, color: c.ink });
+        p.nhan_("bền", 330, 648, s.k(2, .35, .7), { size: 32, color: "#ffffff", back: M.la }); p.nhan_("phóng xạ", 950, 648, s.k("px", .35), { size: 32, color: "#ffffff", back: M.do }); if (px > 0) p.bienPX(1138, 230, .62, clamp(px / .4));
       },
     },
     { // 10. Kích thước
-      bg: "#dfe8ea",
+      nen: NEN.troi,
       beats: [
-        ["ke", "Thêm nucleon thì hạt nhân to ra, nhưng to rất chậm. Số nucleon gấp tám lần, mà bán kính chỉ gấp đôi."], { sfx: "cham", on: .55 }, { sfx: "cham", on: .85 },
-        ["ke", "Vì nucleon xếp khít vào nhau thành một khối cầu, nên bán kính tỉ lệ với căn bậc ba của A."], { cue: "ct", sfx: "ding", on: .75, wait: .6 },
+        ["ke", "Thêm nucleon thì hạt nhân to ra, nhưng to rất chậm. Số nucleon gấp tám lần, mà bán kính chỉ gấp đôi."], { cue: "to", sfx: "cham", on: .5 }, { sfx: "cham", on: .85 },
+        ["ke", "Vì nucleon xếp khít vào nhau thành một khối cầu, nên bán kính tỉ lệ với căn bậc ba của A."], { cue: "ct", sfx: "ding", on: .72, wait: .7 },
       ],
-      draw(p, s) {
-        ground(p, 600, "#b9c8c6"); p.nucleus(330, 470, 8, 4, 78, { t: s.t }); p.at(840, 400, q => q.nucleus(0, 0, 64, 30, 156, { t: s.t }), { scale: pop(s.k(0, .5, 1.2)) }); [[330, 78, "R", 0], [840, 156, "2R", 1.8]].forEach(([x, r, w, d]) => { if (s.since(0) < d) return; p.path([[x, 562], [x, 584]], null, { line: C.ink, width: 5 }); p.path([[x + r, 562], [x + r, 584]], null, { line: C.ink, width: 5 }); p.path([[x, 573], [x + r, 573]], null, { line: C.ink, width: 6 }); p.text(w, x + r + 34, 586, { size: 36, weight: 700 }); });
-        tag(p, "A = 8", 330, 650, 1, { size: 32 }); tag(p, "A = 64", 840, 650, s.k(0, .4, 1.6), { size: 32 }); p.formula("R = 1,2·10^(–15)·A^(1/3) (m)", 640, 150, s.k("ct", .4), { size: 66, back: C.white });
+      draw(p, s, c) {
+        p.ban(110, 584, 1060, 66, c); const R = 80, to = s.since("to"); p.bong(320, 590, 100, .22); p.nhan(320, 590 - R - 8, 8, 4, R, { quay: s.T * .4, t: s.T }); if (to > 0) { p.bong(830, 590, 190, .24); p.nhan(830, 590 - 2 * R - 8, 64, 30, 2 * R, { quay: s.T * .3, t: s.T, hien: i => clamp((to - i * .012) / .3) }); }
+        const do_ = (x, y, r, chu, k) => { if (k <= 0) return; p.net(g => { g.moveTo(x, y); g.lineTo(x + r * out(k), y); }, "#ffffff", 7); p.circle(x, y, 8, "#ffffff"); p.nhan_(chu, x + r + 46, y, k, { size: 30 }); }; do_(320, 590 - R - 8, R, "R", s.k(0, .5, .9)); do_(830, 590 - 2 * R - 8, 2 * R, "2R", s.k("to", .5, 1.2));
+        p.nhan_("A = 8", 320, 656, 1, { size: 32 }); p.nhan_("A = 64", 830, 656, s.k("to", .4, .3), { size: 32 }); p.the([["R", M.do], [" = 1,2·10^(–15)·", M.ink], ["A^(1/3)", M.xanh], [" (m)", M.ink]], 560, 120, s.k("ct", 1), { size: 60 });
       },
     },
     { // 11. Kết
       music: "vui", tail: 4.2,
       beats: [
-        ["an", "Vậy là nhờ mình bật ngược, mà người ta tìm ra trái tim của nguyên tử!"],
-        ["ke", "Nhưng còn một chuyện lạ. Các proton đều mang điện dương, đáng lẽ phải đẩy nhau văng ra. Cái gì giữ chúng lại?"], { cue: "la", sfx: "sai", on: .7, gain: .6 },
-        ["ke", "Hẹn bạn ở lớp. Bạn sẽ tự tay bắn hạt alpha, rồi dựng một hạt nhân của riêng mình."], { cue: "ket", sfx: "tada", wait: .2 },
+        ["an", "Vậy là nhờ mình bật ngược, mà người ta tìm ra trái tim của nguyên tử!", { cx: "hao" }],
+        ["ke", "Nhưng còn một chuyện lạ. Các proton đều mang điện dương, đáng lẽ phải đẩy nhau văng ra. Cái gì giữ chúng lại?", { cx: "hoi" }], { cue: "la", sfx: "sai", on: .78, gain: .6 },
+        ["ke", "Hẹn bạn ở lớp. Bạn sẽ tự tay bắn hạt alpha, rồi dựng một hạt nhân của riêng mình.", { cx: "hao" }], { cue: "ket", sfx: "tada", wait: .2 },
       ],
-      draw(p, s) {
-        p.fill("#dfe8ea"); ground(p, 590, "#b9c8c6");
-        if (s.since(1) < 0) { p.hero("an", 640, 400, 118, s.t, { talk: s.say("an"), arms: 1, mood: "vui", jump: Math.abs(Math.sin(s.t * 5)) * 20 }); for (let i = 0; i < 6; i++) p.text("★", 250 + i * 156, 170 + (i % 2) * 40, { size: 50, color: GOLD }); }
-        else { const w = Math.sin(s.t * 26) * 4 * (1 - s.on(2, .3)); p.hero("p", 520 + w, 390, 92, s.t, { sign: "+", mood: "lo", look: 1 }); p.hero("p", 760 - w, 390, 92, s.t, { sign: "+", mood: "lo", look: -1, seed: 2 }); arrow(p, 400, 390, 250, 390, C.alphaDark, 12, s.on(1, .4, 2.4)); arrow(p, 880, 390, 1030, 390, C.alphaDark, 12, s.on(1, .4, 2.4)); p.shout("?", 640, 220, s.k("la", .3), { size: 190, back: C.white }); }
-        confetti(p, s.k("ket", 2.4)); endCard(p, s.on("ket", .5, 1), "Cú bật ngược", ["Bài 21. Cấu trúc hạt nhân", "Hình phóng to, không theo tỉ lệ. Thí nghiệm và câu ví đạn pháo có thật, lời thoại khác do nhóm sáng tác.", "Giọng đọc tổng hợp VieNeu-TTS v3 Turbo (Apache 2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
+      draw(p, s, c) {
+        if (s.since(1) < 0) { p.ban(260, 560, 760, 74, c); p.quang(640, 390, 330, "#ffffff", .7); p.nv("an", 640, 400 - Math.abs(Math.sin(s.t * 5)) * 26, 128, s.T, { noi: s.say("an"), gio: 1, vui: "cuoi" }); for (let i = 0; i < 6; i++) p.at(230 + i * 164, 170 + (i % 2) * 50, q => { q.hinh(g => { for (let j = 0; j < 10; j++) { const a = j * .6283 - 1.571, r = j % 2 ? 15 : 34; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); }, "#ffffff"); }, { scale: pop(s.k(0, .4, .3 + i * .12)), turn: Math.sin(s.t * 3 + i) * .2 }); }
+        else { p.ban(200, 560, 880, 74, c); const w = Math.sin(s.T * 27) * 4 * (1 - s.on(2, .3)), day = s.on(1, .5, 1.8), lui = day * 34; p.nv("p", 530 - lui + w, 400, 94, s.T, { dau: "+", vui: "lo", nhin: 1, gio: .3 }); p.nv("p", 750 + lui - w, 400, 94, s.T, { dau: "+", vui: "lo", nhin: -1, seed: 2, gio: .3 }); p.mui(386 - lui, 400, 246 - lui, 400, day, { color: M.do, w: 16 }); p.mui(894 + lui, 400, 1034 + lui, 400, day, { color: M.do, w: 16 }); p.chu("?", 640, 230, s.k("la", .4), { size: 200, color: c.ink }); }
+        phaoGiay(p, s.k("ket", 2.6)); ketPhim(p, s.on("ket", .6, 1), c, "Cú bật ngược", ["Bài 21. Cấu trúc hạt nhân", "Hình phóng to, không theo tỉ lệ. Thí nghiệm và câu ví đạn pháo có thật, lời thoại khác do nhóm sáng tác.", "Giọng đọc tổng hợp VieNeu-TTS v3 Turbo (Apache 2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
       },
     },
   ],
 };
-void cross; void smooth; void nuclide;
-/** Đạo cụ của phim, dùng lại cho hình minh hoạ trên web (minh-hoa.mjs). */
-export { drawOrbit, carbon, gun, orbit, ORBITS };
+/** Hai neutron tới sau, để carbon-12 thành carbon-14 mà các nucleon cũ đứng yên. */
+const THEM = (() => { const o = Array.from({ length: 14 }, (_, i) => i).sort((a, b) => Math.sin(a * 91.7) - Math.sin(b * 91.7)); return new Set(o.slice(-2)); })();
+void lac;

@@ -39,18 +39,52 @@ test("số hoạt động, số phút trên web trùng với giáo án; mỗi ti
   }
 });
 
+/** Các hoạt động trong giáo án, kèm đoạn chữ của từng hoạt động. */
+const RUBRIC = "IV. RUBRIC ĐÁNH GIÁ CÁC HOẠT ĐỘNG";
+function activities(text: string) {
+  const heads = [...text.matchAll(/^Hoạt động (\d\.\d)\. .*\((\d+) phút\)$/gm)];
+  return heads.map((m, i) => ({ so: m[1], at: m.index, body: text.slice(m.index, heads[i + 1]?.index ?? text.indexOf(RUBRIC)) }));
+}
+const codes = (text: string) => [...new Set([...text.matchAll(/\b(TH\d+|HT|[NTV]\d)\b/g)].map(m => m[1]))].sort();
+/** Cắt mục IV thành từng rubric: số thứ tự, các hoạt động dùng nó, nội dung. */
+const rubricsOf = (text: string) => text.slice(text.indexOf(RUBRIC)).split(/^(?=Rubric \d\. )/m).slice(1).map(body => { const title = body.slice(0, body.indexOf("\n")), acts: string[] = title.match(/\d\.\d/g) ?? []; return { title, acts, body }; });
+
+test("giáo án theo khuôn của giảng viên hướng dẫn: một bảng tóm tắt, đủ bốn mục mỗi hoạt động, rubric ở cuối", async () => {
+  const columns = ["Hoạt động (thời gian)", "Phương pháp dạy học", "Kĩ thuật dạy học", "Sản phẩm dự kiến", "Đánh giá"].join("\n");
+  for (const plan of LESSON_PLANS) {
+    const text = await xmlText(plan.file), acts = activities(text);
+    const xml = await (await JSZip.loadAsync(readFileSync(`public${plan.file}`))).file("word/document.xml")!.async("string");
+    assert.equal(xml.slice(0, xml.indexOf("Các hoạt động dạy học cụ thể")).match(/<w:tblHeader\/>/g)?.length, 1, `${plan.lesson}: trước phần hoạt động chỉ có một bảng`);
+    assert.ok(text.indexOf(columns) > 0 && text.indexOf(columns) < acts[0].at, `${plan.lesson}: đủ cột trong bảng tóm tắt`);
+    for (const { so, body } of acts) for (const part of ["a) Mục tiêu:", "b) Nội dung:", "c) Sản phẩm:", "d) Tổ chức thực hiện", "Bước 1. Chuyển giao nhiệm vụ", "Bước 2. Thực hiện nhiệm vụ", "Bước 3. Báo cáo, thảo luận", "Bước 4. Kết luận, nhận định"]) assert.ok(body.includes(part), `${plan.lesson}, hoạt động ${so} thiếu “${part}”`);
+    const last = text.slice(text.indexOf(RUBRIC) + RUBRIC.length);
+    assert.ok(text.indexOf(RUBRIC) > acts.at(-1)!.at && !/^[IVX]+\. /m.test(last), `${plan.lesson}: rubric là mục cuối cùng`);
+  }
+});
+
+test("mã năng lực ở mục tiêu, hoạt động và rubric trùng nhau", async () => {
+  for (const plan of LESSON_PLANS) {
+    const text = await xmlText(plan.file), rubrics = rubricsOf(text), goals = codes(text.slice(text.indexOf("2. Về năng lực"), text.indexOf("Mã N, T, V")));
+    assert.deepEqual(codes(rubrics.map(r => r.body).join("\n")), goals, `${plan.lesson}: mã trong rubric và trong mục tiêu`);
+    const used = new Set<string>();
+    for (const { so, body } of activities(text)) {
+      const mine = codes(body.slice(body.indexOf("a) Mục tiêu:"), body.indexOf("b) Nội dung:"))), scored = codes(rubrics.filter(r => r.acts.includes(so)).map(r => r.body).join("\n"));
+      for (const code of mine) { used.add(code); assert.ok(scored.includes(code), `${plan.lesson}, hoạt động ${so}: ${code} chưa có dòng rubric`); }
+    }
+    assert.deepEqual(goals.filter(code => code !== "HT" && !used.has(code)), [], `${plan.lesson}: năng lực chưa gắn với hoạt động nào`);
+  }
+});
+
 test("mỗi phiếu học tập có rubric chấm đủ từng câu", async () => {
   for (const plan of LESSON_PLANS) {
-    const text = await xmlText(plan.file), rubrics = text.slice(text.indexOf("\n2. Rubric"));
-    const sheets = [...text.matchAll(/^PHIẾU HỌC TẬP SỐ (\d)\./gm)].map(m => ({ so: m[1], at: m.index }));
-    assert.ok(sheets.length >= 1 && /Rubric \d\. Năng lực tự học/.test(rubrics) && /Rubric 1\. Nhiệm vụ trước giờ học/.test(rubrics) && /Rubric \d\. Phiếu phản tư/.test(rubrics), plan.lesson);
-    sheets.forEach(({ so, at }, i) => {
-      const end = Math.min(text.indexOf("Bước 1. Chuyển giao", at), sheets[i + 1]?.at ?? Infinity), asked = [...text.slice(at, end).matchAll(/^Câu (\d) \(/gm)].map(m => m[1]);
-      const from = rubrics.indexOf(`Phiếu học tập số ${so} `); assert.ok(from > 0, `${plan.lesson}: thiếu rubric cho phiếu số ${so}`);
-      const next = rubrics.slice(from).search(/\nRubric \d/), part = rubrics.slice(from, next < 0 ? undefined : from + next);
-      const scored = /dùng chung cho/.test(part) ? asked : [...part.matchAll(/^Câu ([\d, ]+)/gm)].flatMap(m => m[1].match(/\d/g) ?? []);
-      assert.deepEqual([...new Set(scored)].sort(), asked, `${plan.lesson}, phiếu số ${so}: câu có trong rubric`);
-    });
+    const text = await xmlText(plan.file), rubrics = rubricsOf(text), sheets = [...text.matchAll(/^PHIẾU HỌC TẬP SỐ (\d)\./gm)];
+    assert.ok(sheets.length >= 1, plan.lesson);
+    for (const m of sheets) {
+      const asked = [...text.slice(m.index, text.indexOf("c) Sản phẩm:", m.index)).matchAll(/^Câu (\d) \(/gm)].map(x => x[1]), scoring = rubrics.find(r => r.title.includes(`PHT số ${m[1]}`));
+      assert.ok(scoring, `${plan.lesson}: thiếu rubric cho phiếu số ${m[1]}`);
+      const scored = /dùng chung cho/.test(scoring.title) ? asked : [...scoring.body.matchAll(/câu (\d(?:, \d)*)/g)].flatMap(x => x[1].match(/\d/g) ?? []);
+      assert.deepEqual([...new Set(scored)].sort(), asked, `${plan.lesson}, phiếu số ${m[1]}: câu có trong rubric`);
+    }
   }
 });
 

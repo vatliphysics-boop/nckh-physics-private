@@ -1,10 +1,9 @@
 "use client";
 
 import { Fragment, useState } from "react";
-import { C, clamp, out, type Pen } from "../../../../scripts/phim-hoat-hinh/hinh.mjs";
-import { tag } from "../../../../scripts/phim-hoat-hinh/do-vat.mjs";
+import { clamp, NEN, out, type But } from "../../../../scripts/phim-hoat-hinh/khoi.mjs";
 import { REACTIONS, sum, SYMBOLS, type Particle } from "@/lib/lesson/sims";
-import { seconds, Stage, type Draw } from "./Stage";
+import { backdrop, seconds, Stage, type Draw } from "./Stage";
 import { Nuclide } from "./Nuclide";
 import lesson from "../lesson.module.css";
 import styles from "./sims.module.css";
@@ -27,24 +26,26 @@ export function Balance() {
     setTried({ a, z, at: seconds() });
     if (a === missing.a && z === missing.z && !done) setSolved(list => [...list, item.id]);
   };
-  const scale = (p: Pen, cx: number, t: number, now: number, whole: number, rightSide: number | null, kind: "no" | "p", name: string) => {
-    const left = tried ? whole : null, diff = rightSide === null ? 0 : whole - rightSide, settle = tried ? out((now - tried.at) / .8) : 1, turn = -clamp(diff / 14, -.24, .24) * settle + (diff && settle < 1 ? Math.sin((now - (tried?.at ?? 0)) * 16) * .05 * (1 - settle) : 0), arm = 168, dy = Math.sin(turn) * arm;
-    p.text(name, cx, 58, { size: 30, weight: 700 });
-    p.path([[cx, 150], [cx, 428]], null, { line: C.ink, width: 12 }); p.rect(cx - 74, 420, 148, 26, "#94693f", { r: 8, line: C.ink, width: 5 });
-    p.path([[cx - Math.cos(turn) * arm, 150 - dy], [cx + Math.cos(turn) * arm, 150 + dy]], null, { line: C.ink, width: 10 }); p.circle(cx, 150, 13, C.gamma, { line: C.ink, width: 5 });
-    for (const [s, value] of [[-1, left], [1, rightSide]] as const) {
-      const x = cx + s * Math.cos(turn) * arm, y = 150 + s * dy;
-      p.path([[x, y], [x - 62, y + 142]], null, { line: C.ink, width: 3 }); p.path([[x, y], [x + 62, y + 142]], null, { line: C.ink, width: 3 }); p.rect(x - 74, y + 140, 148, 18, "#8fa3a6", { r: 8, line: C.ink, width: 4 });
-      tag(p, value === null ? "?" : String(value), x, y + 104, 1, { size: 36, back: value === null ? C.white : diff ? "#fbeab9" : "#cfe8dd" });
+  const scale = (p: But, t: number, now: number, whole: number, rightSide: number | null, kind: "n" | "p", name: string) => {
+    const diff = rightSide === null ? 0 : whole - rightSide, settle = tried ? out((now - tried.at) / .8) : 1, turn = -clamp(diff / 14, -.24, .24) * settle + (diff && settle < 1 ? Math.sin((now - (tried?.at ?? 0)) * 16) * .05 * (1 - settle) : 0), arm = 172, dy = Math.sin(turn) * arm;
+    p.nhan_(name, 0, 52, 1, { size: 30, color: kind === "p" ? "#c8283a" : "#41506b" });
+    p.bong(0, 446, 150, .26); p.hop(-84, 414, 168, 28, 10, "#8a6be0", { r: 12 }); p.tru(-9, 150, 18, 268, "#a98cf0");
+    p.at(0, 150, q => q.rect(-arm - 8, -8, 2 * arm + 16, 16, q.doc(0, -8, 0, 8, ["#c9b5ff", "#8a6be0"]), { r: 8 }), { turn }); p.cau(0, 150, 17, "#ffd23f");
+    for (const [s, value] of [[-1, tried ? whole : null], [1, rightSide]] as const) {
+      const x = s * Math.cos(turn) * arm, y = 150 + s * dy;
+      p.net(g => { g.moveTo(x, y); g.lineTo(x - 66, y + 142); g.moveTo(x, y); g.lineTo(x + 66, y + 142); }, "#ffffff", 3.5);
+      p.hinh(g => { g.moveTo(x - 82, y + 140); g.quadraticCurveTo(x, y + 184, x + 82, y + 140); g.closePath(); }, p.doc(x - 82, 0, x + 82, 0, ["#ffe6a1", "#ffc63d", "#e39a1c"]));
+      p.nhan_(value === null ? "?" : String(value), x, y + 104, 1, { size: 40, back: value === null ? "#ffffff" : diff ? "#ffe08a" : "#b9f0cf" });
     }
-    p.hero(kind, cx, 386 - 126, 34, t, { limbs: false, shadow: false, sign: kind === "p" ? "+" : undefined, mood: diff ? "lo" : "vui", look: diff > 0 ? -1 : diff < 0 ? 1 : 0 });
+    p.nv(kind, 0, 332, 44, t, { tay: false, bong: 0, dau: kind === "p" ? "+" : undefined, vui: diff ? "lo" : tried ? "cuoi" : "vui", nhin: diff > 0 ? -1 : diff < 0 ? 1 : 0 });
   };
-  const draw: Draw = (p, { t, now, w, h }) => {
-    p.rect(0, 0, w, h, "#e6ebe4"); p.rect(0, 440, w, h - 440, "#c5cfc4"); p.path([[0, 440], [w, 440]], null, { line: C.ink, width: 5 });
+  const draw: Draw = (p, frame) => {
+    const { t, now, w } = frame;
+    backdrop(p, NEN.troi, frame, 4); p.ban(30, 424, w - 60, 62, NEN.troi);
     /* Màn hẹp thì thu nhỏ hai cân, đế vẫn đứng trên mặt bàn. */
     const s = Math.min(1, w / 1000);
-    for (const [x, whole, part, kind, name] of [[w * .25, total.la, total.ra, "no", "số nucleon A"], [w * .75, total.lz, total.rz, "p", "điện tích Z"]] as const)
-      p.at(x, 440 * (1 - s), q => { scale(q, 0, t, now, whole, part, kind, name); q.text("vế trái", -168, 500, { size: 26 }); q.text("vế phải", 168, 500, { size: 26 }); }, { scale: s });
+    for (const [x, whole, part, kind, name] of [[w * .25, total.la, total.ra, "n", "số nucleon A"], [w * .75, total.lz, total.rz, "p", "điện tích Z"]] as const)
+      p.at(x, 440 * (1 - s), q => { scale(q, t, now, whole, part, kind, name); for (const [side, dx] of [["vế trái", -168], ["vế phải", 168]] as const) q.text(side, dx, 526, { size: 28, weight: 700, color: NEN.troi.ink }); }, { scale: s });
   };
   const field = (key: "a" | "z", name: string) => <div className={styles.stepper} data-kind={key === "a" ? "no" : "p"}>
     <label htmlFor={`can-${key}`}>{name}</label><button type="button" aria-label={`Giảm ${name}`} onClick={() => step(key, -1)}>–</button>

@@ -9,6 +9,7 @@ export const SAMPLE_CLASS = "Lớp-mẫu";
 export const SAMPLE_SIZE = 30;
 const ABSENT = new Set([4, 17, 26]);
 const QUESTIONS = ["Vì sao 10 hạt mà đếm được 7 hạt phân rã, không phải 5?", "Chu kì bán rã có đổi khi đun nóng không ạ?", "Hạt nhân con có còn phóng xạ nữa không?", "Electron của tia β lấy ở đâu ra?"];
+const PROPOSALS = ["Chạy mô phỏng nhiều lượt, mỗi lượt đếm số hạt còn lại sau một chu kì.", "Chạy một lượt với 10 hạt xem có còn 5 không.", "So 10 hạt với 800 hạt, xem mẫu nào gần một nửa hơn.", "Em chưa biết."];
 
 function random(seed: number) {
   let state = seed;
@@ -34,7 +35,7 @@ export function sampleClass(): Submission[] {
         first[item.id] = answers(item, right);
         last[item.id] = fixed ? answers(item, true) : first[item.id];
       }
-      if (block.type === "ask") last["hoi.cauhoi"] = first["hoi.cauhoi"] = QUESTIONS[Math.floor(next() ** 1.6 * QUESTIONS.length)];
+      if (block.type === "ask") { last["hoi.cauhoi"] = first["hoi.cauhoi"] = QUESTIONS[Math.floor(next() ** 1.6 * QUESTIONS.length)]; last["hoi.dexuat"] = first["hoi.dexuat"] = PROPOSALS[Math.floor(next() ** 1.4 * PROPOSALS.length)]; }
     }
     return { v: 1, id: `mau-${String(number).padStart(4, "0")}`, lesson: lesson.code, stage, klass: SAMPLE_CLASS, student: String(number).padStart(2, "0"), at: new Date(Date.UTC(2027, 2, 1, 12, number)).toISOString(), first, last };
   });

@@ -2,7 +2,7 @@
 .dock { display: contents; }
 .trigger { min-height: 48px; padding: 0 18px; border: 2px solid var(--text-primary); border-radius: 12px; background: var(--gamma-glow); color: var(--text-primary); font-weight: 600; font-size: 16px; white-space: nowrap; }
 .trigger:hover { background: #ffd673; }
-.panel { position: fixed; z-index: 40; right: max(16px, calc((100vw - 1240px) / 2 + 24px)); bottom: 82px; width: min(420px, calc(100vw - 24px)); max-height: min(640px, calc(100dvh - 150px)); display: flex; flex-direction: column; overflow: hidden; border: 2px solid var(--text-primary); border-radius: 16px; background: var(--bg-surface); box-shadow: 0 18px 48px rgba(17, 27, 31, .26); }
+.panel { position: fixed; z-index: 40; right: max(16px, calc((100vw - 1240px) / 2 + 24px)); bottom: 82px; width: min(420px, calc(100vw - 24px)); max-height: min(640px, calc(100dvh - 150px)); display: flex; flex-direction: column; overflow: hidden; border: 2px solid var(--text-primary); border-radius: 16px; background: var(--bg-surface); box-shadow: 0 18px 48px rgba(23, 33, 74, .26); }
 .panel header { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 18px; background: var(--text-primary); color: #fff; }
 .panel h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 24px; letter-spacing: 0; color: #fff; }
 .panel header button { min-height: 44px; padding: 0 12px; border: 0; background: none; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }

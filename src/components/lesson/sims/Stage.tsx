@@ -1,13 +1,36 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useSyncExternalStore, type PointerEvent } from "react";
-import { Pen } from "../../../../scripts/phim-hoat-hinh/hinh.mjs";
+import { But, type KieuNhan, type Nen } from "../../../../scripts/phim-hoat-hinh/khoi.mjs";
 import styles from "./sims.module.css";
 
 /** Khung vẽ luôn cao 560 đơn vị, rộng theo màn hình. t: nhịp cử động của nhân vật (đứng yên khi máy tắt chuyển động); now: giây thật. */
 export type Frame = { t: number; now: number; w: number; h: number };
-export type Draw = (pen: Pen, frame: Frame) => void;
+export type Draw = (pen: But, frame: Frame) => void;
 export const STAGE_H = 560;
+
+/**
+ * Bút vẽ của phim, thêm bộ nhớ hình: cụm trăm nucleon chỉ vẽ một lần rồi dán lại, để điện thoại yếu vẫn chạy mượt.
+ */
+class WebPen extends But {
+  private sprites = new Map<string, HTMLCanvasElement>();
+  nhan(x: number, y: number, A: number, Z: number, r: number, o: KieuNhan = {}) {
+    if (A < 5 || r < 2 || o.rung || o.tach || o.hien || (o.a ?? 1) < 1) { super.nhan(x, y, A, Z, r, o); return; }
+    if (o.bong) this.bong(x, y + r * 1.18, r * 1.1, o.bong);
+    const m = this.g.getTransform(), size = Math.max(4, Math.ceil(r * Math.hypot(m.a, m.b) * 1.12)), key = [A, Z, size, o.mauP, o.mauN, o.dau].join("|");
+    let sprite = this.sprites.get(key);
+    if (!sprite) {
+      if (this.sprites.size > 60) this.sprites.clear();
+      sprite = document.createElement("canvas"); sprite.width = sprite.height = size * 2;
+      const g = sprite.getContext("2d"); if (!g) return;
+      new But(g).nhan(size, size, A, Z, size / 1.12, { mauP: o.mauP, mauN: o.mauN, dau: o.dau, quay: A * .7 });
+      this.sprites.set(key, sprite);
+    }
+    this.g.drawImage(sprite, x - r * 1.12, y - r * 1.12, r * 2.24, r * 2.24);
+  }
+}
+/** Nền cùng kiểu với phim, phóng cho kín khung. */
+export function backdrop(p: But, c: Nen, { t, w, h }: Frame, seed = 1) { p.at(w / 2, h / 2, q => q.at(-640, -360, z => z.nen(c, t, seed)), { scale: Math.max(w / 1280, h / 720) }); }
 
 /** Bộ hình của phim gọi phông bằng tên riêng; đổi sang phông web đã tải. Trình duyệt cũ chưa có roundRect thì tự vẽ. */
 function dress(g: CanvasRenderingContext2D) {
@@ -26,7 +49,7 @@ export function Stage({ draw, label, tall = false, onDrag }: { draw: Draw; label
     const canvas = node.current, g = canvas?.getContext("2d");
     if (!canvas || !g) return;
     dress(g);
-    const pen = new Pen(g), calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const pen = new WebPen(g), calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0, seen = false;
     const paint = (stamp: number) => {
       frame = 0;

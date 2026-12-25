@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { C, mix, out, type Point } from "../../../../scripts/phim-hoat-hinh/hinh.mjs";
+import { M, mix, NEN, out, type Point } from "../../../../scripts/phim-hoat-hinh/khoi.mjs";
 import { describe, ELEMENTS } from "@/lib/lesson/sims";
-import { seconds, Stage, type Draw } from "./Stage";
+import { backdrop, seconds, Stage, type Draw } from "./Stage";
 import { Nuclide } from "./Nuclide";
 import lesson from "../lesson.module.css";
 import styles from "./sims.module.css";
@@ -29,18 +29,17 @@ export function Builder() {
     const hit = TASKS.findIndex(task => task.z === nz && task.a === na);
     if (hit >= 0 && !done.includes(hit)) setDone([...done, hit]);
   };
-  const draw: Draw = (p, { t, now, w, h }) => {
-    const cx = w / 2, cy = h * .47, a = balls.length, r = Math.min(62, 190 / (Math.sqrt(a) + .55)), at = places(a, r * 1.02), k = move ? out((now - move.at) / .45) : 1, side = (kind: Ball): Point => kind === "p" ? [120, h * .5] : [w - 120, h * .5];
-    p.rect(0, 0, w, h, "#e6ebe4"); p.rect(0, h - 78, w, 78, "#c5cfc4"); p.path([[0, h - 78], [w, h - 78]], null, { line: C.ink, width: 5 });
-    p.ellipse(cx, h - 54, 60 + r * Math.sqrt(a) * .9, 13, "rgba(0,0,0,.16)");
-    p.hero("p", 120, h - 160, 54, t, { sign: "+", look: .8, arms: move?.kind === "p" && k < 1 ? 1 : .1, seed: 1 }); p.hero("no", w - 120, h - 160, 54, t, { look: -.8, arms: move?.kind === "no" && k < 1 ? 1 : .1, seed: 4 });
+  const draw: Draw = (p, frame) => {
+    const { t, now, w, h } = frame, cx = w / 2, cy = h * .46, a = balls.length, r = Math.min(62, 190 / (Math.sqrt(a) + .55)), at = places(a, r * 1.02), k = move ? out((now - move.at) / .45) : 1, side = (kind: Ball): Point => kind === "p" ? [76, h - 142] : [w - 76, h - 142];
+    const ball = (kind: Ball, x: number, y: number) => { p.cau(x, y, r, kind === "p" ? M.p : M.n); if (kind === "p") p.dau(x, y, r * .9, "+"); };
+    backdrop(p, NEN.bacha, frame, 7); p.ban(40, h - 92, w - 80, 60, NEN.bacha); p.bong(cx, h - 78, 70 + r * Math.sqrt(a) * 1.1, .24);
+    for (const [kind, name, flip] of [["p", "p", 1], ["no", "n", -1]] as const) { const [x, y] = side(kind); p.nv(name, x, y, 44, t, { nhin: flip * .8, gio: move?.kind === kind && k < 1 ? 1 : .15, seed: x, dau: kind === "p" ? "+" : undefined }); }
     const newest = move?.add ? balls.lastIndexOf(move.kind) : -1;
-    balls.forEach((kind, i) => {
-      const from = side(kind), s = i === newest ? k : 1, x = mix(from[0], cx + at[i][0], s), y = mix(from[1], cy + at[i][1], s) - (i === newest ? Math.sin(k * Math.PI) * 90 : 0);
-      if (a <= 16) p.hero(kind, x, y, r, t, { limbs: false, shadow: false, seed: i, sign: kind === "p" ? "+" : undefined, still: true });
-      else { p.circle(x, y, r, kind === "p" ? C.alpha : C.neutron, { line: C.ink, width: 3 }); if (kind === "p") { p.path([[x - r * .42, y], [x + r * .42, y]], null, { line: C.ink, width: 4 }); p.path([[x, y - r * .42], [x, y + r * .42]], null, { line: C.ink, width: 4 }); } }
+    [...balls.keys()].sort((i, j) => at[i][1] - at[j][1]).forEach(i => {
+      const kind = balls[i], from = side(kind), s = i === newest ? k : 1;
+      ball(kind, mix(from[0], cx + at[i][0], s), mix(from[1], cy + at[i][1], s) - (i === newest ? Math.sin(k * Math.PI) * 90 : 0));
     });
-    if (move && !move.add && k < 1) { const to = side(move.kind); p.at(mix(cx, to[0], k), mix(cy, to[1], k) - Math.sin(k * Math.PI) * 90, q => q.circle(0, 0, r, move.kind === "p" ? C.alpha : C.neutron, { line: C.ink, width: 4 }), { alpha: 1 - k * .6 }); }
+    if (move && !move.add && k < 1) { const to = side(move.kind); p.at(0, 0, () => ball(move.kind, mix(cx, to[0], k), mix(cy, to[1], k) - Math.sin(k * Math.PI) * 90), { alpha: 1 - k * .6 }); }
   };
   const stepper = (kind: Ball, name: string, value: number, min: number, max: number) => <div className={styles.stepper} data-kind={kind}>
     <span>{name}</span>

@@ -1,118 +1,116 @@
-/** Bài 25. Bài tập về vật lí hạt nhân, kể thành một vụ án định tuổi bằng carbon-14. Mẩu gỗ là hư cấu, chu kì 5 730 năm lấy theo SGK. */
-import { C, H, W, clamp, mix, out, pop, smooth } from "../hinh.mjs";
-import { WOOD, WOOD2, arrow, clock, confetti, counter, cross, endCard, glow, ground, room, stars, tag, tick } from "../do-vat.mjs";
-
-const TT = { coat: "#a5835a", hair: "#3a2f29", hat: "tham tu" }, C14 = { base: "#56666e", proton: "#8b9aa1", neutron: "#b9c7c6", face: "#6d7d85" };
-function log(p, x, y, s, t, o = {}) { p.at(x, y, q => { q.path([[-150, -46], [120, -58], [150, -20], [138, 40], [-128, 52], [-160, 10]], "#8a5d3b", { line: C.ink, close: true, width: 6 }); q.path([[-96, -34], [90, -42]], null, { line: "#6b4429", width: 5 }); q.path([[-110, 28], [60, 22]], null, { line: "#6b4429", width: 5 }); q.ellipse(138, -8, 24, 36, "#c49a6c", { line: C.ink, width: 5 }); q.ellipse(138, -8, 11, 17, null, { line: "#8a5d3b", width: 3 }); q.path([[-160, 10], [-126, -48], [-100, -30], [-118, 6], [-96, 40], [-128, 52]], "#2f2520", { close: true }); if (o.face) q.at(0, 0, r => r.face(58, t, o)); }, { scale: s, turn: o.turn ?? 0 }); }
-function tree(p, x, y, s, t, fall = 0) { p.at(x, y, q => { q.path([[-26, 0], [-20, -190], [20, -190], [28, 0]], WOOD2, { line: C.ink, close: true, width: 6 }); for (const [a, b, r] of [[-84, -230, 72], [84, -236, 74], [0, -300, 92], [0, -210, 80]]) q.circle(a + Math.sin(t * 1.4 + a) * 4, b, r, "#7fae6c", { line: C.ink, width: 6 }); for (const [a, b, r] of [[-60, -240, 58], [60, -246, 58], [0, -270, 76]]) q.circle(a, b, r, "#7fae6c"); }, { scale: s, turn: fall }); }
-function dots(p, t, n, from, to, alpha = 1) { for (let i = 0; i < n; i++) { const k = (t * .28 + i / n) % 1, x = mix(from[0] + (i % 3) * 60, to[0], k), y = mix(from[1] + (i % 4) * 34, to[1], k * k); p.at(0, 0, q => q.circle(x, y, i % 4 ? 8 : 11, i % 4 ? "#dfe5e2" : C14.base, { line: C.ink, width: 3 }), { alpha: alpha * (k < .1 ? k * 10 : k > .9 ? (1 - k) * 10 : 1) }); } }
-function rock(p, x, y, r, t, o = {}) { p.at(x, y, q => { q.ellipse(0, r * 1.02, r * 1.2, r * .13, "rgba(0,0,0,.2)"); q.limbs(r * .92, t, { arms: o.arms ?? .1 }); q.path([[-r * 1.1, r * .8], [-r * 1.2, -r * .1], [-r * .6, -r * .92], [r * .3, -r], [r * 1.05, -r * .4], [r * 1.18, r * .5], [r * .8, r * .92]], "#77777f", { line: C.ink, close: true, width: 7 }); for (const [a, b] of [[-.7, .3], [.75, .1], [.1, .72], [-.35, -.7]]) q.ellipse(a * r, b * r, r * .1, r * .07, "#5d5d66"); q.face(r * .8, t, o); }, { turn: o.turn ?? 0 }); }
-const bar = (p, x, y, h, v, label, k = 1) => { p.rect(x - 46, y - h, 92, h, "rgba(21,33,31,.08)", { r: 8, line: C.ink, width: 5 }); p.rect(x - 40, y - h * v * k + 3, 80, Math.max(0, h * v * k - 6), "#56666e", { r: 5 }); p.text(label, x, y + 38, { size: 28, weight: 700 }); };
+/** Bài 25. Bài tập về vật lí hạt nhân. Mẩu gỗ và số đếm trong phim là ví dụ do nhóm đặt ra. */
+import { M, NEN, W, clamp, lac, mix, mo, out, pop, smooth } from "../khoi.mjs";
+import { cay, denPha, dongDau, dongHoTron, hoKhaoCo, hoSo, hopDa, khucGo, kinhLup, ma, mayDem, nuiLua, ongMuc } from "../dung-cu.mjs";
+import { ketPhim, phaoGiay } from "../chung.mjs";
+const CAT = NEN.cat, C14 = { A: 14, Z: 6, mau: "#2f8f9f", mauP: "#ff7a5c", mauN: "#6fc4cf" }, MAU = "#2f8f9f";
+const c14 = (p, s, x, y, r, o = {}) => p.nv("nn", x, y, r, s.T, { ...C14, noi: s.say("c14"), ...o });
+const tt = (p, s, x, y, k, o = {}) => p.nguoi("tt", x, y, k, s.T, { vong: M.xanh, noi: s.say("tt"), ...o });
+const nam = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
 export const film = {
-  code: "B25", title: "Vụ án mẩu gỗ cổ", poster: [1, "nc", 1.2],
+  code: "B25", title: "Vụ án mẩu gỗ cổ", nen: CAT, poster: [1, "nc", 1.2],
   scenes: [
-    { music: "bi-an", bg: C.plate, lead: .3, tail: .5, beats: [{ cue: "ten", sfx: "mo-man", wait: 3 }],
-      draw(p, s) { stars(p, s.T, 60); glow(p, 640, 380, 520, "#e0c08a", .22); p.shout("Vụ án", 640, 280, s.k("ten", .45, .2), { size: 130, color: C.paper }); p.shout("mẩu gỗ cổ", 640, 420, s.k("ten", .45, .6), { size: 150, color: C.paper }); p.text("Bài 25. Bài tập về vật lí hạt nhân", 640, 500, { size: 32, color: C.muted, alpha: s.k("ten", .5, 1.1) }); },
+    { music: "bi-an", nen: NEN.toi, lead: .3, tail: .4, beats: [{ cue: "ten", sfx: "mo-man", wait: 2.7 }],
+      draw(p, s) { denPha(p, 930, -20, 560, 40, 290, "#ffe9b0", .4 * s.k("ten", .7)); khucGo(p, 930, 480, 1.3, { k: s.k("ten", .6, .3) }); p.chu("Vụ án", 80, 300, s.k("ten", .6, .4), { size: 116, color: "#ffffff", align: "left" }); p.chu("mẩu gỗ cổ", 80, 414, s.k("ten", .6, .6), { size: 116, color: "#ffd86b", align: "left" }); p.nhan_("Bài 25. Bài tập về vật lí hạt nhân", 306, 494, s.k("ten", .4, 1), { size: 28 }); },
     },
     { // 1. Hiện trường khai quật
+      tuNen: true,
       beats: [
-        ["ke", "Trong một hố khảo cổ, người ta tìm thấy một mẩu gỗ cháy dở."], { cue: "go", sfx: "pop", on: .7 },
-        ["tt", "Câu hỏi của vụ án này: mẩu gỗ bao nhiêu tuổi?"],
-        ["tt", "May quá, ta có một nhân chứng."], { cue: "nc", sfx: "nay", wait: .4 },
-        ["c14", "Chào thám tử. Tôi là carbon 14. Tôi sống trong mẩu gỗ này từ hồi nó còn là cây."],
+        ["ke", "Trong một hố khảo cổ, người ta tìm thấy một mẩu gỗ cháy dở.", { cx: "bi" }], { cue: "go", sfx: "pop", on: .7 },
+        ["tt", "Câu hỏi của vụ án này: mẩu gỗ bao nhiêu tuổi?", { cx: "hoi" }],
+        ["tt", "May quá, ta có một nhân chứng.", { cx: "hao" }], { cue: "nc", sfx: "nay", wait: .4 },
+        ["c14", "Chào thám tử. Tôi là carbon 14. Tôi sống trong mẩu gỗ này từ hồi nó còn là cây.", { cx: "hao" }],
       ],
-      draw(p, s) {
-        p.fill("#e9dcc0"); [["#d3b98f", 150], ["#bf9d70", 300], ["#a98357", 450], ["#8f6b45", 590]].forEach(([c, y], i) => p.path([[0, y], [260, y + 16], [560, y - 8], [900, y + 14], [W, y], [W, H], [0, H]], c, { close: true })); for (let i = 0; i < 26; i++) p.ellipse((i * 197) % W, 190 + (i * 83) % 400, 9 + (i % 4) * 5, 6 + (i % 3) * 3, "rgba(21,33,31,.16)");
-        p.path([[380, 640], [430, 500], [900, 500], [950, 640]], "#6d4f33", { line: C.ink, close: true, width: 6 }); log(p, 670, 545, pop(s.k("go", .4)), s.t); p.human(230, 330, 1.2, s.t, { ...TT, talk: s.say("tt"), look: .8, arms: s.who === "tt" ? .8 : .1, mood: s.since(1) > 0 && s.since(2) < 0 ? "sung" : "ranh" });
-        const k = s.k("nc", .45); p.hero("bi", 960, 350, 92, s.t, { tint: C14, scale: pop(k), talk: s.say("c14"), arms: .8, look: -.7, shadow: false, jump: Math.abs(Math.sin(s.t * 5)) * 10 }); tag(p, "carbon-14", 960, 520, s.k(3, .35, 1), { size: 30 }); if (s.since(1) > 0 && s.since("nc") < 0) p.shout("Bao nhiêu tuổi?", 760, 250, s.k(1, .4, 1.4), { size: 88, back: C.white });
-      },
+      draw(p, s) { hoKhaoCo(p, s.T); khucGo(p, 820, 606, .92, { k: s.k("go", .5) }); tt(p, s, 220, 400, 1.7, { nhin: .7, k: s.k(1, .45, -.2) }); p.chu("?", 820, 480, s.k(1, .4, 1) * (1 - s.on("nc", .2)), { size: 170, color: "#ffffff", bong: "#a06a38" }); if (s.since("nc") > 0) { const e = out(s.k("nc", .5)); c14(p, s, 830, mix(560, 372, e), 96, { k: s.k("nc", .5), gio: s.who === "c14" ? [0, 1] : .1, nhin: -.6, bong: .001 }); p.nhan_("carbon-14", 1040, 360, s.k("nc", .4, .5), { size: 30 }); } },
     },
     { // 2. Cây còn sống
-      music: "am-ap", shake: ["chat"],
+      nen: NEN.troi, music: "am-ap", shake: ["chat"],
       beats: [
         ["c14", "Bọn tôi sinh ra trên khí quyển, rồi theo khí carbonic chui vào lá cây."],
-        ["ke", "Mỗi ngày, một ít carbon 14 phân rã, nhưng cây lại hấp thụ thêm. Nhờ vậy tỉ lệ trong cây gần như không đổi."],
-        ["c14", "Rồi một hôm, cây bị chặt."], { cue: "chat", sfx: "thinh", wait: 1 },
-        ["ke", "Từ lúc đó, lượng carbon 14 trong gỗ mới bắt đầu giảm. Vì sao vậy?"],
+        ["ke", "Mỗi ngày, một ít carbon 14 phân rã, nhưng cây lại hấp thụ thêm. Nhờ vậy tỉ lệ trong cây gần như không đổi."], { cue: "ra", sfx: "tich", on: .12 }, { cue: "vao", sfx: "tich", on: .45 },
+        ["c14", "Rồi một hôm, cây bị chặt.", { cx: "bi" }], { cue: "chat", sfx: "thinh", wait: 1 },
+        ["ke", "Từ lúc đó, lượng carbon 14 trong gỗ mới bắt đầu giảm. Vì sao vậy?", { cx: "hoi" }],
         { stop: "ngunglay", ask: "Vì sao cây chết rồi, carbon-14\ntrong gỗ mới bắt đầu giảm?" },
       ],
-      draw(p, s) {
-        p.fill("#cfe0e6"); p.circle(1130, 130, 62, "#f1e6c8", { line: C.ink, width: 5 }); ground(p, 590, "#a8b48c"); const c = s.since("chat"), f = c < 0 ? 0 : smooth(c / .8) * -1.45; tree(p, 470, 594, 1.12, s.t, f); if (c < 0) dots(p, s.t, 12, [830, 60], [500, 330], s.k(0, .6, .8)); if (c > 0) p.path([[420, 594], [440, 576], [500, 576], [524, 594]], "#c49a6c", { line: C.ink, close: true, width: 5 });
-        p.hero("bi", 1010, 420, 86, s.t, { tint: C14, talk: s.say("c14"), arms: s.who === "c14" ? .8 : .1, look: -.8, mood: c > 0 ? "lo" : "vui" }); if (s.since(1) > 0 && c < 0) { arrow(p, 820, 210, 690, 250, C.ink, 9, s.k(1, .4, 2.6)); tag(p, "hấp thụ thêm", 850, 170, s.k(1, .35, 2.6), { size: 28 }); tag(p, "phân rã bớt", 200, 520, s.k(1, .35, 1.1), { size: 28 }); } if (c > 0 && c < .9) p.shout("Rắc!", 640, 230, s.k("chat", .2), { size: 120, turn: -.08, back: C.white });
+      draw(p, s, c) {
+        p.cau(1140, 110, 48, "#ffd23f", { dark: .1 }); p.quang(1140, 110, 150, "#fff3b0", .8); p.hinh(g => { g.moveTo(0, 590); g.bezierCurveTo(320, 540, 760, 640, 1280, 574); g.lineTo(1280, 720); g.lineTo(0, 720); g.closePath(); }, p.doc(0, 560, 0, 720, ["#79d183", "#4aa863"])); const n = s.since("chat"), nga = n > 0 ? clamp(n / .8) ** 2 : 0; cay(p, 470, 610, 1.12, s.T, nga);
+        if (n < 0) for (let i = 0; i < 9; i++) { const u = (s.T * .16 + i / 9) % 1, x = mix(820 + (i * 71) % 260, 520 + (i % 3) * 30, u), y = mix(60 + (i * 37) % 90, 300 + (i % 4) * 26, u) + Math.sin(s.T * 2 + i) * 8, a = clamp(u * 6) * clamp((1 - u) * 5); p.cau(x - 24, y + 5, 13, M.do, { a }); p.cau(x + 24, y + 5, 13, M.do, { a }); p.cau(x, y, 17, i % 3 === 0 ? MAU : "#3c4a66", { a }); }
+        if (s.since("ra") > 0 && n < 0) for (let i = 0; i < 4; i++) { const u = (s.T * .7 + i / 4) % 1, a = i * 1.7 + .6; p.at(0, 0, q => q.net(g => { g.moveTo(470 + Math.cos(a) * (70 + u * 130), 330 + Math.sin(a) * (60 + u * 90)); g.lineTo(470 + Math.cos(a) * (92 + u * 130), 330 + Math.sin(a) * (76 + u * 90)); }, "#ff7a3c", 7), { alpha: 1 - u }); }
+        p.nhan_("khí carbonic trong không khí", 960, 226, s.k(0, .4, 1.6) * (1 - s.on("chat", .2)), { size: 26 }); p.nhan_("phân rã bớt", 190, 420, s.k("ra", .4) * (1 - s.on("chat", .2)), { size: 30, color: "#ffffff", back: M.do }); p.nhan_("hấp thụ thêm", 780, 420, s.k("vao", .4) * (1 - s.on("chat", .2)), { size: 30, color: "#ffffff", back: M.la }); c14(p, s, 1060, 460, 92, { nhin: -.6, vui: n > 0 ? "lo" : "vui", gio: s.who === "c14" ? [1, 0] : .1 });
       },
     },
     { // 3. Đồng hồ
-      bg: "#e6ebe4",
       beats: [
         ["ke", "Vì cây không còn lấy thêm carbon từ không khí nữa. Cửa vào đã đóng, chỉ còn phân rã."], { cue: "dong", sfx: "cua", on: .62 },
-        ["ke", "Một chiếc đồng hồ bắt đầu chạy. Cứ 5 730 năm, lượng carbon 14 lại còn một nửa."], { cue: "chay", sfx: "ding", on: .2 },
+        ["ke", "Một chiếc đồng hồ bắt đầu chạy. Cứ 5 730 năm, lượng carbon 14 lại còn một nửa.", { cx: "hao" }], { cue: "chay", sfx: "ding", on: .2 },
       ],
-      draw(p, s) {
-        ground(p, 600, "#c5cfc4"); log(p, 340, 470, 1.25, s.t, { face: true, mood: "ngu" }); const d = s.k("dong", .3), y = 210; if (s.since(1) < 0) { arrow(p, 340, y - 60, 340, y + 90, "#8b9aa1", 14, 1 - d); cross(p, 340, y + 10, 46, d); tag(p, "carbon mới từ không khí", 340, 100, 1, { size: 28 }); }
-        const L = s.since("chay"); if (L > 0) { const k = clamp(L / 4.2) * 2; clock(p, 340, 200, 96, (k * .999) % 1); p.text(`${Math.round(k * 5730).toLocaleString("vi-VN").replace(/\./g, " ")} năm`, 340, 350, { size: 40, weight: 700 }); [["lúc chết", 1, 0], ["5 730 năm", .5, 1], ["11 460 năm", .25, 2]].forEach(([w, v, at], i) => { const q = clamp((k - at + .02) / .15); if (q > 0) p.at(0, 0, r => bar(r, 740 + i * 190, 526, 350, v, w, out(q)), { alpha: q }); }); }
-        else tag(p, "chỉ còn phân rã", 860, 340, s.k(0, .4, 4.4), { size: 40 });
+      draw(p, s, c) {
+        p.ban(80, 594, 1120, 66, c); khucGo(p, 330, 500, 1.1); const d = s.since("dong"), k = s.since("chay"), u = k > 0 ? clamp(k / 3.5) * 2 : 0;
+        if (k < 0) { p.mui(330, 180, 330, 372, s.k(0, .5, .4) * (1 - s.on("dong", .15)), { color: M.la, w: 18 }); p.nhan_("carbon mới từ không khí", 330, 138, s.k(0, .4, .6), { size: 27 }); if (d > 0) p.at(330, 290, q => { q.net(g => { g.moveTo(-44, -44); g.lineTo(44, 44); g.moveTo(44, -44); g.lineTo(-44, 44); }, M.do, 20); }, { scale: pop(clamp(d / .3)) }); for (let i = 0; i < 5; i++) { const w = (s.T * .8 + i / 5) % 1; if (d > 0) p.at(0, 0, q => q.net(g => { g.moveTo(510 + w * 130, 470 + (i - 2) * 26); g.lineTo(540 + w * 130, 470 + (i - 2) * 30); }, "#ff7a3c", 7), { alpha: 1 - w }); } p.nhan_("chỉ còn phân rã", 860, 470, s.k("dong", .4, .4), { size: 36, color: "#ffffff", back: M.do }); }
+        else { dongHoTron(p, 330, 250, 110, u); p.the([[nam(5730 * u), M.do], [" năm", M.ink]], 330, 408, 1, { size: 40, pad: 26 }); [0, 1, 2].forEach(i => { const v = i === 0 ? 1 : clamp((u - i + .35) / .35); if (v > 0) p.at(0, 0, q => { ongMuc(q, 720 + i * 180, 560, 104, 330, i === 0 ? 1 : mix(2 ** -(i - 1), 2 ** -i, v), MAU, ["lúc cây chết", "5 730 năm", "11 460 năm"][i]); }, { alpha: clamp(v * 3) }); }); p.text("1", 720, 200, { size: 44, weight: 700, color: c.ink }); [["1/2", 1], ["1/4", 2]].forEach(([w, i]) => p.text(w, 720 + i * 180, 200, { size: 44, weight: 700, color: c.ink, alpha: clamp((u - i + .1) / .1) })); }
       },
     },
     { // 4. Kết quả đo
-      music: "bi-an",
+      nen: NEN.tim, music: "bi-an",
       beats: [
-        ["tt", "Kết quả đo đây: mẩu gỗ chỉ còn một phần tư so với lúc cây còn sống."], { cue: "kq", sfx: "bip", on: .5 },
-        ["tt", "Vậy là bao nhiêu năm nhỉ?"],
+        ["tt", "Kết quả đo đây: mẩu gỗ chỉ còn một phần tư so với lúc cây còn sống.", { cx: "hao" }], { cue: "kq", sfx: "bip", on: .5 }, ["tt", "Vậy là bao nhiêu năm nhỉ?", { cx: "hoi" }],
         { stop: "motnua", ask: "Còn một phần tư carbon-14, T = 5 730 năm.\nMẩu gỗ khoảng bao nhiêu tuổi?" },
-        ["ke", "Một phần tư nghĩa là đã qua hai chu kì. Hai lần 5 730 là 11 460 năm."], { cue: "tinh", sfx: "tada", on: .7 },
-        ["tt", "Phá án!"],
+        ["ke", "Một phần tư nghĩa là đã qua hai chu kì. Hai lần 5 730 là 11 460 năm.", { cx: "hao" }], { cue: "tinh", sfx: "tada", on: .7 }, ["tt", "Phá án!", { cx: "sung" }],
       ],
-      draw(p, s) {
-        room(p, { wall: "#dde5e3", floor: "#b7a58f", y: 590 }); p.human(230, 345, 1.22, s.t, { ...TT, talk: s.say("tt"), look: .8, arms: s.who === "tt" ? .8 : .1, mood: s.since(3) > 0 ? "vui" : "ranh" }); const ans = s.since(2) > 0;
-        if (!ans) { p.board(820, 400, 620, 360, s.k(0, .4, .6)); bar(p, 680, 530, 260, 1, "lúc sống", s.k(0, .5, 1)); bar(p, 940, 530, 260, .25, "bây giờ", s.k("kq", .5)); p.text("còn 1/4", 940, 256, { size: 40, weight: 700, alpha: s.k("kq", .4) }); }
-        else { const L = s.since(2); [["1", 500], ["1/2", 790], ["1/4", 1080]].forEach(([w, x], i) => { const k = clamp((L - .3 - i * .8) / .35); if (k) { p.at(x, 330, q => { q.circle(0, 0, 72, C.white, { line: C.ink, width: 6 }); q.text(w, 0, 20, { size: 56, weight: 700 }); }, { scale: pop(k) }); if (i) { arrow(p, x - 206, 330, x - 84, 330, C.ink, 9, k); p.text("5 730 năm", x - 145, 298, { size: 23, weight: 700, alpha: k }); } } }); p.formula("2 × 5 730 = 11 460 năm", 780, 520, s.k("tinh", .4), { size: 62, back: C.white }); }
+      draw(p, s, c) {
+        const e = s.on(2, .45); p.ban(80, 604, 1120, 60, c); tt(p, s, 230, 420, 1.6, { nhin: .6, vui: s.since(1) > 0 && s.since(2) < 0 ? "lo" : "vui" });
+        if (e < 1) p.at(0, e * 700, q => { q.rect(500 + 6, 206 + 12, 620, 400, "rgba(40,20,60,.16)", { r: 30 }); q.rect(500, 206, 620, 400, "#ffffff", { r: 30 }); ongMuc(q, 660, 540, 116, 290, 1, MAU, "lúc còn sống"); q.rect(596, 246, 128, 298, null, { r: 18, line: "#dbe2f0", width: 4 }); ongMuc(q, 940, 540, 116, 290, mix(1, .25, s.on("kq", 1)), MAU, "bây giờ"); q.rect(876, 246, 128, 298, null, { r: 18, line: "#dbe2f0", width: 4 }); q.the([["còn 1/4", M.do]], 940, 330, s.k("kq", .5, .8), { size: 40, pad: 20 }); });
+        if (e > 0) p.at(0, (1 - e) * 700, q => { ["1", "1/2", "1/4"].forEach((v, i) => { const k = s.k(2, .4, .3 + i * .8); if (k <= 0) return; const x = 540 + i * 270; q.at(x, 330, h => { h.circle(4, 10, 74, "rgba(40,20,60,.16)"); h.circle(0, 0, 74, "#ffffff"); h.text(v, 0, 20, { size: 58, weight: 700, color: i === 2 ? M.do : M.ink }); }, { scale: pop(k) }); if (i) { q.mui(x - 186, 330, x - 88, 330, k, { color: c.ink, w: 14 }); q.text("5 730 năm", x - 137, 292, { size: 23, weight: 700, color: c.ink, alpha: k }); } }); q.the([["2 × 5 730 = ", M.ink], ["11 460 năm", M.do]], 800, 510, s.k("tinh", .8), { size: 58 }); }); dongDau(p, "PHÁ ÁN", 1060, 610, s.k(3, .4)); phaoGiay(p, clamp(s.since(3) / 2.4), 5);
       },
     },
     { // 5. Phông nền
       beats: [
-        ["ke", "Khoan đã, thám tử. Máy đếm của ông vẫn kêu, dù bên cạnh chẳng có mẫu nào."], { cue: "keu", sfx: "geiger-it", on: .4, wait: 1 },
-        ["tt", "Trời, vậy là có ma hả?"], { cue: "ma", sfx: "nay", on: .5 },
-        ["ke", "Không phải ma. Đó là phông phóng xạ tự nhiên. Vậy trước khi tính, ta phải làm gì?"],
+        ["ke", "Khoan đã, thám tử. Máy đếm của ông vẫn kêu, dù bên cạnh chẳng có mẫu nào.", { cx: "sung" }], { cue: "keu", sfx: "geiger-it", on: .4, wait: 1 },
+        ["tt", "Trời, vậy là có ma hả?", { cx: "sung" }], { cue: "ma", sfx: "nay", on: .5 },
+        ["ke", "Không phải ma. Đó là phông phóng xạ tự nhiên. Vậy trước khi tính, ta phải làm gì?", { cx: "hoi" }], { cue: "phong", sfx: "tich", on: .3 },
         { stop: "phong", ask: "Máy đếm kêu cả khi không có mẫu.\nTrước khi tính, phải làm gì?" },
       ],
-      draw(p, s) { room(p, { wall: "#c9d3d2", floor: "#9c8a74", y: 560 }); p.rect(520, 540, 660, 40, WOOD2, { r: 8, line: C.ink, width: 5 }); const on = s.since("keu") > 0; counter(p, 940, 430, 1.1, s.t, on ? .14 : .03); if (on && Math.floor(s.t * 3.1) % 3 === 0) p.text("tạch", 1120, 330, { size: 40, weight: 700, color: C.alphaDark }); for (let i = 0; i < 14; i++) { const k = (s.t * .4 + i * .618) % 1; p.circle((i * 211) % W, 560 - k * 420, 5, `rgba(90,107,116,${.6 * (1 - k)})`); } p.human(250, 335, 1.22, s.t, { ...TT, talk: s.say("tt"), mood: s.since(1) > 0 ? "lo" : "sung", look: .8, arms: s.since(1) > 0 ? 1 : .1 }); const m = s.k("ma", .4) * (1 - s.on(2, .4)); if (m > 0) p.hero("kin", 640, 300 + Math.sin(s.t * 3) * 12, 62, s.t, { scale: pop(m), alpha: .8 * m, limbs: false, shadow: false, mood: "gian", look: -.8 }); tag(p, "không có mẫu", 625, 640, s.k(0, .35, 2.4), { size: 30 }); tag(p, "phông tự nhiên", 940, 230, s.k(2, .35, 1.4), { size: 32 }); },
+      draw(p, s, c) {
+        p.ban(70, 594, 1140, 66, c); const n = s.since("keu"), g = n > 0 && Math.sin(s.T * 7.3) * Math.sin(s.T * 3.1) > .35 ? 1 : 0; mayDem(p, 900, 470, 1.12, .12 + .14 * g + .03 * Math.sin(s.T * 9), g); p.net(q => q.ellipse(500, 570, 74, 16, 0, 0, 7), "#ffffff", 5, { dash: [12, 12] }); p.nhan_("không có mẫu", 500, 640, s.k(0, .4, 1.4), { size: 27 }); if (g) p.nhan_("tạch", 1090, 300, 1, { size: 30, color: "#c8283a" });
+        tt(p, s, 220, 380, 1.6, { nhin: .7, vui: s.since(1) > 0 && s.since(2) < 1 ? "sung" : "vui" }); ma(p, 640, 330, 72, s.T, s.k("ma", .4) * (1 - s.on(2, .4))); if (s.since("phong") > 0) for (let i = 0; i < 16; i++) { const u = (s.T * .45 + i * .37) % 1, x = (i * 177) % W, y = i % 2 ? 690 - u * 160 : 130 + (i * 53) % 300; p.at(0, 0, q => q.net(h => { h.moveTo(x, y); h.lineTo(x + 18, y - 20); }, "#ff7a3c", 5), { alpha: Math.sin(u * 3.14) }); } p.nhan_("phông phóng xạ tự nhiên", 640, 290, s.k("phong", .4), { size: 34 });
+      },
     },
     { // 6. Trừ phông
-      music: "vui", bg: "#e6ebe4",
+      music: "vui",
       beats: [
-        ["ke", "Đo riêng phông, rồi trừ nó ra khỏi số đếm."], { cue: "tru", sfx: "ding", on: .55 },
-        ["ke", "Ví dụ, đo được 36 xung mỗi phút, phông là 4, thì mẫu chỉ ứng với 32."], { sfx: "cham", on: .3 }, { sfx: "cham", on: .6 }, { sfx: "tada", on: .86, wait: .5 },
+        ["ke", "Đo riêng phông, rồi trừ nó ra khỏi số đếm.", { cx: "cham" }], { cue: "tru", sfx: "ding", on: .55 },
+        ["ke", "Ví dụ, đo được 36 xung mỗi phút, phông là 4, thì mẫu chỉ ứng với 32."], { cue: "c0", sfx: "cham", on: .2 }, { cue: "c1", sfx: "cham", on: .56 }, { cue: "c2", sfx: "tada", on: .84, wait: .6 },
       ],
-      draw(p, s) { ground(p, 600, "#c5cfc4"); const L = s.since(1), d = L - s.after(1), k = f => clamp((L - d * f) / .35); [["36", "đo được", 260, .24, "#56666e"], ["4", "phông", 620, .52, "#a9b9b8"], ["32", "do mẫu", 1000, .8, C.green]].forEach(([n, w, x, f, c]) => { const q = k(f); if (L < 0 || !q) return; const h = Number(n) * 8.6; p.rect(x - 80, 590 - h * pop(q), 160, h * pop(q), c, { r: 8, line: C.ink, width: 6 }); p.text(n, x, 570 - h, { size: 74, weight: 700, alpha: q }); p.text(w, x, 650, { size: 34, weight: 700, alpha: q }); }); if (L > 0) { p.text("–", 440, 470, { size: 110, weight: 700, alpha: k(.5) }); p.text("=", 812, 470, { size: 110, weight: 700, alpha: k(.78) }); } p.shout("Trừ phông nền", 640, 150, s.k("tru", .4), { size: 110, back: C.white }); },
+      draw(p, s, c) {
+        p.ban(150, 596, 980, 66, c); const do_ = s.on("c0", .35, -.25); if (do_ < 1) p.at(0, do_ * 60, q => { const g = Math.sin(s.T * 7.3) * Math.sin(s.T * 3.1) > .3 ? 1 : 0; mayDem(q, 760, 470, 1.12, .12 + .12 * g, g); q.net(h => h.ellipse(360, 570, 74, 16, 0, 0, 7), "#ffffff", 5, { dash: [12, 12] }); q.nhan_("không có mẫu", 360, 640, s.k(0, .4, .2), { size: 27 }); q.the([["phông: ", M.ink], ["4", "#ff8a3c"], [" xung mỗi phút", M.ink]], 640, 238, s.k(0, .7, .5), { size: 38 }); }, { alpha: 1 - do_ });
+        p.chu("Trừ phông nền", 640, 130, s.k("tru", .5), { size: 104, color: c.ink }); [["đo được", 36, MAU, 330], ["phông nền", 4, "#ff8a3c", 640], ["do mẫu", 32, M.la, 950]].forEach(([w, v, mau, x], i) => { const k = s.k(`c${i}`, .5); if (k <= 0) return; const h = v * 8.6 * out(k); p.hop(x - 66, 596 - h, 132, h, 20, mau, { r: 10 }); p.text(String(v), x + 6, 596 - h - 18, { size: 62, weight: 700, color: c.ink }); p.nhan_(w, x, 648, k, { size: 28 }); }); p.text("–", 485, 500, { size: 100, weight: 700, color: c.ink, alpha: s.k("c1", .3) }); p.text("=", 795, 500, { size: 100, weight: 700, color: c.ink, alpha: s.k("c2", .3) });
+      },
     },
     { // 7. Viên đá
+      nen: { bg: "#ffb7a0", deep: "#f58f74", light: "#ffd6c6", pale: "#ffe9e0", ink: "#5a1f1a" },
       beats: [
-        ["da", "Thám tử ơi, tính tuổi cho tôi với! Tôi là đá núi lửa."],
-        ["tt", "Được thôi! Để tôi lấy carbon 14 ra đo."],
-        ["ke", "Khoan. Dùng carbon 14 cho đá núi lửa có được không?"],
+        ["da", "Thám tử ơi, tính tuổi cho tôi với! Tôi là đá núi lửa.", { cx: "hao" }], ["tt", "Được thôi! Để tôi lấy carbon 14 ra đo.", { cx: "hao" }],
+        ["ke", "Khoan. Dùng carbon 14 cho đá núi lửa có được không?", { cx: "hoi" }],
         { stop: "gioihan", ask: "Dùng carbon-14 để tính tuổi\nđá núi lửa có được không?" },
         ["ke", "Không được. Đá chưa từng sống, nên không lấy carbon từ không khí. Muốn tính tuổi đá, phải dùng đồng vị khác có chu kì dài hơn nhiều."], { cue: "khong", sfx: "sai", on: .06 },
-        ["da", "Buồn ghê. Thôi, để tôi đi tìm bạn uranium vậy."],
+        ["da", "Buồn ghê. Thôi, để tôi đi tìm bạn uranium vậy.", { cx: "bi" }],
       ],
-      draw(p, s) { p.fill("#ead9cf"); p.path([[700, 600], [930, 190], [1010, 214], [1070, 190], [1320, 600]], "#8b6f63", { line: C.ink, close: true, width: 6 }); p.path([[930, 190], [952, 236], [980, 212], [1010, 252], [1040, 210], [1070, 190]], "#d9713c", { line: C.ink, width: 5 }); for (let i = 0; i < 6; i++) { const k = (s.t * .3 + i / 6) % 1; p.circle(1000 + Math.sin(i + s.t) * 14 + k * 40, 180 - k * 150, 18 + k * 34, `rgba(120,110,108,${.6 * (1 - k)})`); } ground(p, 600, "#b59a86"); rock(p, 720, 470, 100, s.t, { talk: s.say("da"), arms: s.who === "da" ? .9 : .1, look: -.7, mood: s.since("khong") > 0 ? "lo" : "vui" }); p.human(250, 345, 1.2, s.t, { ...TT, talk: s.say("tt"), look: .8, arms: s.who === "tt" ? .9 : .1, mood: s.since("khong") > 0 ? "sung" : "vui" }); p.shout("Không!", 640, 190, s.k("khong", .3) * (1 - s.on(4, .3)), { size: 130, back: C.white }); },
+      draw(p, s, c) { nuiLua(p, s.T); p.ban(60, 594, 1160, 66, c); tt(p, s, 220, 410, 1.6, { nhin: .7 }); const di = s.on(4, 1.4, 1.6); hopDa(p, 680 + di * 760, 470, 112, s.T, { noi: s.say("da"), vui: s.since("khong") > 0 ? "lo" : "vui", gio: s.who === "da" && s.since(3) < 0 ? 1 : .1, nhin: di > 0 ? .8 : -.7 }); if (s.since(1) > .4 && s.since("khong") < .3) c14(p, s, 430, 300, 46, { k: s.k(1, .4, .5) * (1 - clamp(s.since("khong") / .3)), bong: .001, tay: false }); p.chu("Không!", 560, 190, s.k("khong", .5) * (1 - s.on(4, .3)), { size: 130, color: "#c8283a", bong: "#ffffff" }); p.nhan_("đá chưa từng sống", 700, 280, s.k("khong", .4, 1.2) * (1 - s.on(4, .3)), { size: 30 }); },
     },
     { // 8. Ba bước phá án
-      music: "vui", bg: "#e6ebe4", tail: 4.2,
+      music: "vui", nen: NEN.bacha, tail: 4.2,
       beats: [
         ["ke", "Vật quá già, trên khoảng năm mươi nghìn năm, thì carbon 14 cũng còn quá ít để đo."],
-        ["ke", "Bài tập nào của chương này cũng có thể phá án theo ba bước."],
-        ["ke", "Một, đề hỏi số còn lại hay số đã phân rã? Hai, thời gian bằng mấy chu kì? Ba, đổi đơn vị xong mới thay số."], { sfx: "cham", on: .04 }, { sfx: "cham", on: .4 }, { sfx: "cham", on: .7 },
-        ["tt", "Vụ tiếp theo, tới lượt bạn làm thám tử!"], { cue: "ket", sfx: "tada", wait: .2 },
+        ["ke", "Bài tập nào của chương này cũng có thể phá án theo ba bước.", { cx: "hao" }],
+        ["ke", "Một, đề hỏi số còn lại hay số đã phân rã? Hai, thời gian bằng mấy chu kì? Ba, đổi đơn vị xong mới thay số.", { cx: "cham" }], { cue: "b0", sfx: "cham", on: .04 }, { cue: "b1", sfx: "cham", on: .4 }, { cue: "b2", sfx: "cham", on: .7 },
+        ["tt", "Vụ tiếp theo, tới lượt bạn làm thám tử!", { cx: "hao" }], { cue: "ket", sfx: "tada", wait: .2 },
       ],
-      draw(p, s) {
-        ground(p, 610, "#c5cfc4"); if (s.since(1) < 0) { log(p, 330, 420, 1.2, s.t, { face: true, mood: "ngu" }); [["0", 1], ["10 000", .3], ["30 000", .027], ["50 000 năm", .0024]].forEach(([w, v], i) => bar(p, 640 + i * 150, 560, 340, v, w, s.k(0, .5, .5 + i * .5))); return; }
-        p.shout("Ba bước phá án", 640, 330, s.k(1, .4, .5) * (1 - s.on(2, .25)), { size: 124, back: C.white }); const L = s.since(2), d = L - s.after(2), k = f => clamp((L - d * f) / .35); [["1", "Còn lại hay", "đã phân rã?", .02], ["2", "Bằng mấy", "chu kì?", .38], ["3", "Đổi đơn vị", "rồi thay số", .68]].forEach(([n, a, b, f], i) => { const q = L > 0 ? k(f) : 0; if (q) p.at(250 + i * 390, 330, r => { r.rect(-170, -170, 340, 340, C.white, { r: 20, line: C.ink, width: 6 }); r.text(n, 0, -36, { size: 130, weight: 800, font: "Phudu" }); r.text(a, 0, 50, { size: 38, weight: 700 }); r.text(b, 0, 102, { size: 38, weight: 700 }); }, { scale: pop(q), turn: (i - 1) * .02 }); }); if (s.since(3) > -.2) { p.g.globalAlpha = .82; p.rect(0, 0, W, H, "#e6ebe4"); p.g.globalAlpha = 1; p.human(640, 340, 1.4, s.t, { ...TT, talk: s.say("tt"), arms: .9 }); }
-        confetti(p, s.k("ket", 2.4)); endCard(p, s.on("ket", .5, 1), "Vụ án mẩu gỗ cổ", ["Bài 25. Bài tập về vật lí hạt nhân", "Mẩu gỗ và số đếm trong phim là ví dụ do nhóm đặt ra, không phải số đo thật.", "Giọng đọc tổng hợp VieNeu-TTS v3 Turbo (Apache 2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
+      draw(p, s, c) {
+        const e = s.on(1, .45), t = s.on(3, .45); if (e < 1) p.at(-e * 1300, 0, q => { q.ban(90, 594, 1100, 66, c); khucGo(q, 290, 500, .98); [0, 10000, 30000, 50000].forEach((v, i) => ongMuc(q, 600 + i * 160, 560, 96, 330, 2 ** (-v / 5730) * s.on(0, .6, i * .4), MAU, i === 3 ? "50 000 năm" : nam(v))); q.nhan_("gần như không còn gì", 1080, 178, s.k(0, .4, 2.4), { size: 27, color: "#c8283a" }); });
+        if (e > 0) p.at((1 - e) * 1300, 0, q => { q.chu("Ba bước phá án", 640, 128, s.k(1, .6, .6) * (1 - t), { size: 96, color: c.ink }); [["1", "Còn lại hay", "đã phân rã?", M.do], ["2", "Bằng mấy", "chu kì?", M.xanh], ["3", "Đổi đơn vị", "rồi thay số", M.dat]].forEach(([n, a, b, mau], i) => { const k = clamp(s.since(`b${i}`) / .5), hien = s.k(1, .4, .7 + i * .22), lat = Math.abs(Math.cos(k * Math.PI)); if (hien <= 0) return; q.at(mix(240 + i * 400, 760 + i * 180, t), mix(390, 300, t), h => { h.rect(-168 + 6, -186 + 12, 336, 372, "rgba(40,20,60,.16)", { r: 30 }); h.rect(-168, -186, 336, 372, k < .5 ? mau : "#ffffff", { r: 30 }); if (k < .5) { h.circle(0, 0, 92, mo("#ffffff", .22)); h.text(n, 0, 48, { size: 140, weight: 700, color: "#ffffff" }); return; } h.circle(0, -70, 78, mau); h.text(n, 0, -34, { size: 104, weight: 700, color: "#ffffff" }); h.text(a, 0, 74, { size: 38, weight: 700, color: M.ink }); h.text(b, 0, 126, { size: 38, weight: 700, color: M.ink }); }, { scale: pop(hien) * mix(1, .5, t), sx: Math.max(.04, lat) }); }); });
+        if (t > 0) tt(p, s, 330, 400, 2 * pop(t), { nhin: .5, vui: "vui" }); phaoGiay(p, s.k("ket", 2.6)); ketPhim(p, s.on("ket", .6, 1), c, "Vụ án mẩu gỗ cổ", ["Bài 25. Bài tập về vật lí hạt nhân", "Mẩu gỗ và số đếm trong phim là ví dụ do nhóm đặt ra, không phải số đo thật.", "Giọng đọc tổng hợp VieNeu-TTS v3 Turbo (Apache 2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
       },
     },
   ],
 };
-void WOOD; void tick;
-/** Đạo cụ của phim, dùng lại cho hình minh hoạ trên web (minh-hoa.mjs). */
-export { log, tree, rock, dots, bar, C14 };
+void lac; void smooth; void hoSo; void kinhLup;

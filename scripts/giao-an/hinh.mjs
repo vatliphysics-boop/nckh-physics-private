@@ -1,20 +1,16 @@
-/** Vẽ hình cho giáo án: dải ảnh phim, lưới đồ thị, đồ thị đáp án. PHIM_TOOLS=<thư mục công cụ phim> node --import ../test-resolver.mjs hinh.mjs */
+/** Vẽ hình cho giáo án: lưới đồ thị, đồ thị đáp án, sơ đồ nhà máy, biển cảnh báo. PHIM_TOOLS=<thư mục công cụ phim> node --import ../test-resolver.mjs hinh.mjs */
 import { createRequire } from "node:module";
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { H, Pen, W } from "../phim-hoat-hinh/hinh.mjs";
-import { drawFrame } from "../phim-hoat-hinh/canh.mjs";
+import { But, H, NEN, W } from "../phim-hoat-hinh/khoi.mjs";
+import { nhaMay } from "../phim-hoat-hinh/dung-cu.mjs";
 import measured from "@/data/sgk-b25-table-25-1.json";
 import { samples, SAMPLE_TIMES } from "./tu-bai-hoc.mjs";
 const tools = process.env.PHIM_TOOLS, here = path.dirname(fileURLToPath(import.meta.url)), { createCanvas, GlobalFonts } = createRequire(path.join(tools, "film/x.js"))("@napi-rs/canvas");
 for (const [f, n] of [["BVP-400", "BVP"], ["BVP-600", "BVP"], ["BVP-700", "BVP"], ["Phudu-800", "Phudu"], ["Noto-600", "Noto"], ["NotoMath", "NotoMath"]]) GlobalFonts.registerFromPath(path.join(tools, "film/fonts", `${f}.ttf`), n);
 const save = (canvas, name) => { writeFileSync(path.join(here, "hinh", name), canvas.toBuffer("image/png")); console.log(name, canvas.width, canvas.height); };
-for (const [code, times] of [["B21", [23, 64.4, 86, 103]], ["B22", [25.5, 53.5, 94, 127]], ["B23", [28, 36.6, 172.6, 323]], ["B24", [43.5, 62, 111, 137]], ["B25", [17, 31.4, 65, 116]]]) {
-  const { film } = await import(`../phim-hoat-hinh/phim/${code.toLowerCase()}.mjs`), tl = JSON.parse(readFileSync(path.join(tools, "out", code, "timeline.json"), "utf8")), z = .5, one = createCanvas(W * z, H * z), pen = new Pen(one.getContext("2d")), strip = createCanvas(W * z * 4 + 36, H * z), g = strip.getContext("2d"); pen.zoom = z; g.fillStyle = "#fff"; g.fillRect(0, 0, strip.width, strip.height);
-  times.forEach((t, i) => { drawFrame(pen, film, tl, t); g.drawImage(one, i * (W * z + 12), 0); }); save(strip, `phim-${code.toLowerCase()}.png`);
-}
-const sheet = (w, h) => { const c = createCanvas(w, h), g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); return [c, new Pen(g)]; };
+const sheet = (w, h) => { const c = createCanvas(w, h), g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); return [c, new But(g)]; };
 /** Đồ thị N(t) hoặc H(t): lưới trống cho phiếu, có đường cho đáp án. */
 function graph(name, { maxX, stepX, maxY, stepY, xLabel, yLabel, points, T, start }) {
   const [c, p] = sheet(1500, 900), X = 130, Y = 800, w = 1300, h = 700, px = x => X + x / maxX * w, py = y => Y - y / maxY * h;
@@ -37,6 +33,6 @@ graph("dap-an-h.png", { maxX: 360, stepX: 60, maxY: 160, stepY: 20, xLabel: "th�
   p.path(data.filter(d => d[0] !== "⁴He").map(([, a, e]) => [px(a), py(e)]), null, { line: "#1f5fae", width: 5 }); const at = { "²H": [20, 12, "left"], "⁴He": [16, -92, "center"], "¹⁶O": [22, 42, "left"], "⁵⁶Fe": [0, -26, "center"], "²³⁸U": [0, -26, "center"] }; p.path([[px(4), py(7.07)], [px(4) + 10, py(7.07) - 82]], null, { line: "#15211f", width: 2.5 });
   for (const [name, a, e] of data) { p.circle(px(a), py(e), 9, "#15211f"); if (at[name]) p.text(name, px(a) + at[name][0], py(e) + at[name][1], { size: 32, align: at[name][2], weight: 700 }); } save(c, "lien-ket-rieng.png");
 }
-/** Sơ đồ nhà máy điện hạt nhân, lấy từ phim bài 24. */
-{ const { film } = await import("../phim-hoat-hinh/phim/b24.mjs"), tl = JSON.parse(readFileSync(path.join(tools, "out", "B24", "timeline.json"), "utf8")), c = createCanvas(W, H), pen = new Pen(c.getContext("2d")); pen.zoom = 1; drawFrame(pen, film, tl, 43.5); save(c, "nha-may.png"); }
-{ const [c, p] = sheet(420, 420); p.trefoil(210, 210, 3.2); save(c, "bien.png"); }
+/** Sơ đồ nhà máy điện hạt nhân, cùng hình với phim bài 24 và mô phỏng trên web. */
+{ const [c, p] = sheet(W, H); p.nen(NEN.troi, 1, 9); p.rect(0, 606, W, 114, "#7fd08a"); nhaMay(p, 1, { den: 1 }); save(c, "nha-may.png"); }
+{ const [c, p] = sheet(420, 420); p.bienPX(210, 210, 3); save(c, "bien.png"); }

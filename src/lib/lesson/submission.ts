@@ -174,7 +174,7 @@ export function stageAnswers(lesson: Lesson, stage: Stage, all: Record<string, s
 export function readableRow(lesson: Lesson, submission: Submission) {
   const { students } = summarize(lesson, submission.stage, [{ ...submission, attempts: 1 }]);
   const row = students[0];
-  const texts = Object.entries(submission.last).filter(([id, value]) => /\.(cauhoi|lido|bangchung|giaithich|gioihan|tieptheo|quandiem|kehoach|ghichu|visao|sailech)$/.test(id) && value.trim());
+  const texts = Object.entries(submission.last).filter(([id, value]) => /\.(cauhoi|dexuat|lido|bangchung|giaithich|gioihan|tieptheo|quandiem|kehoach|ghichu|visao|sailech)$/.test(id) && value.trim());
   return { done: `${row.done}/${row.total}`, first: `${row.rightFirst}/${row.graded}`, last: `${row.rightLast}/${row.graded}`, question: submission.last["hoi.cauhoi"] ?? "",
     writing: [...texts.filter(([id]) => id !== "hoi.cauhoi").map(([, value]) => value), ...(submission.last[helperKey(submission.stage)] ? [`(Đã hỏi trợ lí ${submission.last[helperKey(submission.stage)]} lần)`] : [])].join("\n---\n") };
 }

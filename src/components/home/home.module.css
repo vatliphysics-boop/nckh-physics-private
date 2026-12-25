@@ -1,7 +1,7 @@
 .hero { background: var(--plate); color: var(--plate-text); overflow: hidden; }
 .heroInner { max-width: var(--content-width); margin: 0 auto; padding: clamp(18px, 3vw, 40px) 20px clamp(28px, 4vw, 52px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: clamp(20px, 4vw, 60px); align-items: center; }
 .hero h1 { margin: 0 0 20px; color: var(--plate-text); font-family: var(--font-display); font-weight: 800; font-size: clamp(40px, 5.6vw, 78px); line-height: 1.05; letter-spacing: 0; }
-.hero h1 span { color: #7f9391; }
+.hero h1 span { color: #93a4dc; }
 .lead { margin: 0 0 24px; max-width: 44ch; font-size: clamp(16px, 1.5vw, 18px); line-height: 1.6; color: var(--plate-text); }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .main, .side { display: inline-flex; align-items: center; min-height: 50px; padding: 0 20px; border-radius: var(--radius-sm); font-weight: 600; font-size: 16px; }
@@ -10,7 +10,7 @@
 .side { border: 1px solid var(--plate-muted); color: var(--plate-text); }
 .side:hover { border-color: var(--plate-text); }
 .film { margin: 0; }
-.plate { display: block; width: 100%; aspect-ratio: 1 / .92; touch-action: manipulation; cursor: crosshair; background: #0c1417; border-radius: 18px; }
+.plate { display: block; width: 100%; aspect-ratio: 1 / .92; touch-action: manipulation; cursor: crosshair; background: #0f1738; border-radius: 18px; }
 .readout { display: flex; flex-wrap: wrap; gap: 4px 30px; margin: 14px 0 0; }
 .readout div { display: flex; flex-direction: column; }
 .readout dt { font-size: 13px; color: var(--plate-muted); }

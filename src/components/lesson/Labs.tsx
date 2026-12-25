@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LatexMath } from "@/components/learning/LatexMath";
 import measured from "@/data/sgk-b25-table-25-1.json";
@@ -11,7 +12,10 @@ import { createDecaySample } from "@/lib/radioactive-decay-model";
 import { TextAnswer } from "./Question";
 import type { WorkApi } from "./work";
 import styles from "./lesson.module.css";
+import type { DecayPhase } from "./sims/Decay";
 
+/** Vẽ bằng bộ hình của phim, chỉ tải khi mở tới bước này. */
+const Decay = dynamic(() => import("./sims/Decay").then(m => m.Decay), { ssr: false });
 type Props = { block: BlockOf<"lab">; work: WorkApi };
 const vi1 = new Intl.NumberFormat("vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const vi0 = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 });
@@ -37,7 +41,7 @@ function download(name: string, text: string) {
 const freshSeed = () => crypto.getRandomValues(new Uint32Array(1))[0] % 1_000_000;
 
 /* ---------- Phân rã α, β, γ ---------- */
-type Phase = { kind: "idle" } | { kind: "waiting"; wait: number } | { kind: "done"; wait: number };
+const clock = () => performance.now() / 1000;
 
 function AlphaBeta({ block, work }: Props) {
   const [index, setIndex] = useState(0);
@@ -58,7 +62,7 @@ function AlphaBeta({ block, work }: Props) {
 
 function DecayStage({ item, saved, onPredict }: { item: DecayCase; saved: string | undefined; onPredict: (value: string) => void }) {
   const [a, setA] = useState(""), [z, setZ] = useState("");
-  const [phase, setPhase] = useState<Phase>({ kind: "idle" });
+  const [phase, setPhase] = useState<DecayPhase>({ kind: "idle" });
   const [waits, setWaits] = useState<number[]>([]);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
@@ -67,15 +71,14 @@ function DecayStage({ item, saved, onPredict }: { item: DecayCase; saved: string
   function run() {
     // Thời gian chờ lấy từ phân bố mũ, trung bình khoảng 2 giây xem; cắt ở 6 giây để không phải đợi lâu.
     const wait = Math.min(6, createDecaySample({ initialCount: 1, halfLifeSeconds: 1.4, seed: freshSeed() }).lifetimes[0]);
-    setPhase({ kind: "waiting", wait });
-    timer.current = setTimeout(() => { setPhase({ kind: "done", wait }); setWaits(w => [...w, wait].slice(-6)); }, wait * 1000);
+    setPhase({ kind: "waiting", wait, at: clock() });
+    timer.current = setTimeout(() => { setPhase({ kind: "done", wait, at: clock() }); setWaits(w => [...w, wait].slice(-6)); }, wait * 1000);
   }
   const done = phase.kind === "done";
   const nucleus = done ? item.child : item.parent;
   return <div className={styles.decay}>
-    <div className={styles.decayView} data-phase={phase.kind} data-ray={item.ray}>
-      <NucleusDots a={nucleus.a} z={nucleus.z} shaking={phase.kind === "waiting"} />
-      <Emission key={waits.length} item={item} active={done} />
+    <div className={styles.decayView}>
+      <Decay item={item} phase={phase} />
       <p className={styles.nuclide}><LatexMath math={`{}^{${nucleus.a}}_{${nucleus.z}}\\mathrm{${nucleus.symbol.replace("*", "")}}${nucleus.symbol.includes("*") ? "^{*}" : ""}`} /></p>
     </div>
     <div>
@@ -100,33 +103,6 @@ function DecayStage({ item, saved, onPredict }: { item: DecayCase; saved: string
       </>}
     </div>
   </div>;
-}
-
-function NucleusDots({ a, z, shaking }: { a: number; z: number; shaking: boolean }) {
-  const dots = useMemo(() => Array.from({ length: a }, (_, i) => {
-    const r = Math.sqrt((i + 0.5) / a), angle = i * 2.399963;
-    // Trải đều proton giữa các neutron; vị trí chỉ là quy ước vẽ.
-    return { x: +(r * Math.cos(angle)).toFixed(4), y: +(r * Math.sin(angle)).toFixed(4), proton: Math.floor((i + 1) * z / a) > Math.floor(i * z / a) };
-  }), [a, z]);
-  const radius = 12 + 9.2 * Math.cbrt(a), dot = Math.min(8, radius / Math.sqrt(a) * 0.98);
-  return <svg viewBox="-100 -100 200 200" className={styles.nucleus} data-shaking={shaking} role="img" aria-label={`Hạt nhân có ${z} proton và ${a - z} neutron, hình minh hoạ không theo tỉ lệ`}>
-    {dots.map((d, i) => <circle key={i} cx={(d.x * radius).toFixed(2)} cy={(d.y * radius).toFixed(2)} r={dot.toFixed(2)} fill={d.proton ? "#ff8468" : "#a9b9b8"} stroke="#111b1f" strokeWidth=".7" />)}
-  </svg>;
-}
-function Emission({ item, active }: { item: DecayCase; active: boolean }) {
-  if (!active) return null;
-  return <svg viewBox="0 0 400 200" className={styles.emission} aria-hidden="true">
-    {item.ray === "alpha" && <g className={styles.fly}>
-      {[[-5, -5, 1], [5, -5, 0], [-5, 5, 0], [5, 5, 1]].map(([x, y, p], i) => <circle key={i} cx={200 + x} cy={100 + y} r="6.4" fill={p ? "#ff8468" : "#a9b9b8"} stroke="#111b1f" />)}
-      <text x="200" y="80" textAnchor="middle" fill="#ff8468" fontSize="17" fontWeight="600">α</text>
-    </g>}
-    {item.ray === "beta" && <g className={styles.fly}>
-      <circle cx="200" cy="100" r="4.5" fill="#82b8ff" /><text x="200" y="84" textAnchor="middle" fill="#82b8ff" fontSize="17" fontWeight="600">{item.id === "f18" ? "β⁺" : "β⁻"}</text>
-    </g>}
-    {item.ray === "gamma" && <g className={styles.fly}>
-      <path d="M176 100q4-10 8 0t8 0 8 0 8 0 8 0" fill="none" stroke="#f6c652" strokeWidth="3" /><text x="196" y="80" textAnchor="middle" fill="#f6c652" fontSize="17" fontWeight="600">γ</text>
-    </g>}
-  </svg>;
 }
 
 /* ---------- Một hạt và tám trăm hạt ---------- */
@@ -198,10 +174,10 @@ function OneMany({ block, work }: Props) {
         ctx.globalAlpha = gone ? 0.62 : 1; ctx.drawImage(gone ? sprites.gone : sprites.alive, x - side / 2, y - side / 2, side, side); ctx.globalAlpha = 1;
       } else {
         ctx.beginPath(); ctx.arc(x, y, size, 0, 7);
-        if (life > time) { ctx.fillStyle = "#e9efec"; ctx.fill(); } else { ctx.strokeStyle = "#4a5f66"; ctx.lineWidth = 1; ctx.stroke(); }
+        if (life > time) { ctx.fillStyle = "#ff8072"; ctx.fill(); ctx.beginPath(); ctx.arc(x - size * .3, y - size * .34, size * .26, 0, 7); ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.fill(); } else { ctx.strokeStyle = "#4c5c9b"; ctx.lineWidth = 1; ctx.stroke(); }
       }
       const k = (time - life) / 0.18;
-      if (k >= 0 && k < 1) { ctx.beginPath(); ctx.arc(x, y, size * (1 + k * 1.6), 0, 7); ctx.strokeStyle = `rgba(255,132,104,${1 - k})`; ctx.lineWidth = n <= 10 ? 5 : 2; ctx.stroke(); }
+      if (k >= 0 && k < 1) { ctx.beginPath(); ctx.arc(x, y, size * (1 + k * 1.6), 0, 7); ctx.strokeStyle = `rgba(255,216,107,${1 - k})`; ctx.lineWidth = n <= 10 ? 5 : 2; ctx.stroke(); }
     }
   }, [run, info.count, sprites]);
 
@@ -242,8 +218,8 @@ function Spread({ ten, many }: { ten: string[]; many: string[] }) {
     <svg viewBox="0 0 600 166" role="img" aria-label={rows.map(row => `${row.name}: ${row.runs.map(run => `${vi1.format(Number(run.split(",")[0]) / row.count * 100)}%`).join(", ") || "chưa chạy"}`).join(". ")}>
       <line x1={X(.5)} x2={X(.5)} y1="14" y2="138" stroke="#b8361d" strokeWidth="2" strokeDasharray="6 5" />
       {rows.map(row => <g key={row.name}>
-        <line x1={X(0)} x2={X(1)} y1={row.y} y2={row.y} stroke="#9fb0b1" strokeWidth="2" /><text x="82" y={row.y + 5} textAnchor="end">{row.name}</text>
-        {row.runs.map((run, i) => <circle key={i} cx={X(Number(run.split(",")[0]) / row.count)} cy={row.y} r="9" fill="#f6c652" fillOpacity=".78" stroke="#15211f" strokeWidth="2" />)}
+        <line x1={X(0)} x2={X(1)} y1={row.y} y2={row.y} stroke="#aab6cd" strokeWidth="2" /><text x="82" y={row.y + 5} textAnchor="end">{row.name}</text>
+        {row.runs.map((run, i) => <circle key={i} cx={X(Number(run.split(",")[0]) / row.count)} cy={row.y} r="9" fill="#ffc533" fillOpacity=".8" stroke="#22314a" strokeWidth="2" />)}
       </g>)}
       {[0, .5, 1].map(part => <text key={part} x={X(part)} y="158" textAnchor="middle">{part * 100}%</text>)}
     </svg>
@@ -265,11 +241,11 @@ function Graph({ points, start, maxT, yLabel, level, curve }: { points: Point[];
   return <svg viewBox="0 0 600 340" className={styles.graph} role="img" aria-label={`Đồ thị ${yLabel} theo thời gian, ${points.length} điểm`}>
     {[0, 0.25, 0.5, 0.75, 1].map(k => <g key={k}><line x1="62" x2="572" y1={Y(start * k)} y2={Y(start * k)} stroke="#d6deda" /><text x="54" y={Y(start * k) + 5} textAnchor="end">{vi0.format(start * k)}</text></g>)}
     {ticks.filter((_, i) => maxT <= 240 || i % 2 === 0).map(t => <g key={t}><line x1={X(t)} x2={X(t)} y1="286" y2="292" stroke="#3e4d4a" /><text x={X(t)} y="309" textAnchor="middle">{t}</text></g>)}
-    <path d="M62 30V286H580" fill="none" stroke="#15211f" strokeWidth="1.6" />
+    <path d="M62 30V286H580" fill="none" stroke="#22314a" strokeWidth="1.8" />
     <text x="62" y="20">{yLabel}</text><text x="572" y="332" textAnchor="end">thời gian (s)</text>
     {curve !== null && <path d={Array.from({ length: 121 }, (_, i) => { const t = maxT * i / 120; return `${i ? "L" : "M"}${X(t).toFixed(1)} ${Y(start * 2 ** (-t / curve)).toFixed(1)}`; }).join("")} fill="none" stroke="#1f5fae" strokeWidth="2.5" />}
     {level !== null && <><path d={`M62 ${Y(start / 2)}H${X(level)}V286`} fill="none" stroke="#b8361d" strokeWidth="2" strokeDasharray="6 5" /><circle cx={X(level)} cy={Y(start / 2)} r="5" fill="#b8361d" /></>}
-    {points.map(p => <circle key={p.t} cx={X(p.t)} cy={Y(p.y)} r="6" fill="#15211f" stroke="#fff" strokeWidth="1.5" />)}
+    {points.map(p => <circle key={p.t} cx={X(p.t)} cy={Y(p.y)} r="6.5" fill="#3b4b78" stroke="#fff" strokeWidth="1.5" />)}
   </svg>;
 }
 

@@ -15,6 +15,6 @@ export function QrCode({ text, className }: { text: string; className?: string }
     return { size: n, path: d };
   }, [text]);
   return <svg className={className} viewBox={`-4 -4 ${size + 8} ${size + 8}`} role="img" aria-label="Mã QR của link gửi lớp" shapeRendering="crispEdges">
-    <rect x={-4} y={-4} width={size + 8} height={size + 8} fill="#fff" /><path d={path} fill="#111b1f" />
+    <rect x={-4} y={-4} width={size + 8} height={size + 8} fill="#fff" /><path d={path} fill="#17214a" />
   </svg>;
 }

@@ -17,7 +17,7 @@ export const B21: Lesson = {
   worksheet: "/learning/B21-worksheet.pdf",
   blocks: [
     {
-      id: "dudoan", stage: "truoc", act: "1.2", type: "predict", kind: "cau-hoi", yc: ["YC1", "YC3"], sgk: "tr. 91–95",
+      id: "dudoan", stage: "truoc", act: "1.1", type: "predict", kind: "cau-hoi", yc: ["YC1", "YC3"], sgk: "tr. 91–95",
       title: "Phiếu dự đoán", minutes: 4,
       lead: "Trả lời theo suy nghĩ của em trước khi xem phim. Không chấm đúng sai.",
       product: "Phiếu dự đoán có lí do",
@@ -73,7 +73,7 @@ export const B21: Lesson = {
         },
       ]),
     {
-      id: "tanxa", stage: "truoc", act: "1.3", type: "activity", activity: "rutherford_alpha_scattering", kind: "mo-phong", yc: ["YC1"], sgk: "tr. 91–92",
+      id: "tanxa", stage: "truoc", act: "1.2", type: "activity", activity: "rutherford_alpha_scattering", kind: "mo-phong", yc: ["YC1"], sgk: "tr. 91–92",
       title: "Tán xạ hạt α: so sánh hai đường bay", minutes: 8,
       lead: "Đổi khoảng cách từ đường bay tới tâm hạt nhân. Trước mỗi lần chạy, chỉ tay vào chỗ em nghĩ hạt sẽ tới.",
       product: "Hai điều kiện đã thử và góc lệch tương ứng",
@@ -84,7 +84,7 @@ export const B21: Lesson = {
       ],
     },
     {
-      id: "quiz", stage: "truoc", act: "1.3", type: "quiz", kind: "cau-hoi", yc: ["YC1", "YC2", "YC3"], sgk: "tr. 91–95",
+      id: "quiz", stage: "truoc", act: "1.2", type: "quiz", kind: "cau-hoi", yc: ["YC1", "YC2", "YC3"], sgk: "tr. 91–95",
       title: "Sáu câu kiểm tra nhanh", minutes: 6,
       lead: "Chọn xong bấm kiểm tra để biết ngay sai ở đâu.",
       product: "Kết quả quiz 6 câu",
@@ -128,7 +128,9 @@ export const B21: Lesson = {
         },
       ],
     },
-    askTeacher(["YC1"], "Ví dụ: Em không hiểu vì sao electron không làm hạt α bật lại. Em nghĩ do electron nhẹ nhưng chưa chắc."),
+    askTeacher(["YC1"], "Ví dụ: Em không hiểu vì sao electron không làm hạt α bật lại. Em nghĩ do electron nhẹ nhưng chưa chắc.",
+      "Theo em, dựa vào kết quả nào của thí nghiệm để biết hạt nhân có thật?",
+      "Gợi ý: so điều mô hình bánh nho khô dự đoán với điều đã đo được."),
 
     {
       id: "mohinh", stage: "trong", act: "2.2", period: 1, type: "cases", kind: "dong-vai", yc: ["YC1", "YC3"], sgk: "tr. 91–92",

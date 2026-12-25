@@ -8,10 +8,7 @@ import giong
 SR = giong.SR
 
 def check(job):
-    line, say, x = job; k = giong.VOICES[line["who"]][1]
-    # đưa giọng nhân vật về cao độ gốc để máy nghe được như người
-    if abs(k - 1) > .02: x = giong.resample_poly(x, round(100 * k), 100)
-    heard = giong.hear(x); return line["id"], line["text"], heard, giong.distance(giong.words(say), giong.words(heard))
+    line, say, x = job; heard = giong.hear(x); return line["id"], line["text"], heard, giong.distance(giong.words(say), giong.words(heard))
 if __name__ == "__main__":
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", film, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     audio, tl, voices = np.frombuffer(raw, np.float32), json.load(open(path)), json.load(open(path.replace("timeline", "voices")))

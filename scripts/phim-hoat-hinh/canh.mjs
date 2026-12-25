@@ -1,18 +1,18 @@
 /** Biến kịch bản thành trục thời gian: lời thoại, điểm dừng, tiếng động, phụ đề. */
-import { C, H, W, clamp, pop, smooth } from "./hinh.mjs";
-export const FPS = 24;
+import { H, M, NEN, W, clamp, mix, out, pop, smooth } from "./khoi.mjs";
+export const FPS = 30;
 /** Khoảng im để lớp nghĩ khi chiếu thẳng tệp mp4. Trên web, phim nhảy qua khoảng này sau khi học sinh trả lời. */
 export const THINK = 3;
 
 export function speechOf(film) {
-  return film.scenes.flatMap((scene, si) => scene.beats.filter(Array.isArray).map(([who, text, o = {}], li) => ({ id: `${film.code}-${si}-${li}`, who, text, say: o.say, rate: o.rate, k: o.k })));
+  return film.scenes.flatMap((scene, si) => scene.beats.filter(Array.isArray).map(([who, text, o = {}], li) => ({ id: `${film.code}-${si}-${li}`, who, text, say: o.say, rate: o.rate, cx: o.cx })));
 }
 export function compile(film, voices) {
   const speech = [], sfx = [], checkpoints = {}, music = [], scenes = [], asks = [];
   let T = 0;
   film.scenes.forEach((scene, si) => {
     const start = T, lines = [], cues = {};
-    let at = start + (scene.lead ?? .5);
+    let at = start + (scene.lead ?? .4);
     for (const beat of scene.beats) {
       if (Array.isArray(beat)) {
         const [who, text, o = {}] = beat, id = `${film.code}-${si}-${lines.length}`, voice = voices[id];
@@ -20,7 +20,7 @@ export function compile(film, voices) {
         at += o.before ?? 0;
         const line = { id, who, text, start: at, end: at + voice.seconds, env: voice.env, file: voice.file };
         lines.push(line); speech.push(line);
-        at = o.cut ? line.end - o.cut : line.end + (o.gap ?? .42);
+        at = o.cut ? line.end - o.cut : line.end + (o.gap ?? .24);
         continue;
       }
       if (beat.stop) {
@@ -36,7 +36,7 @@ export function compile(film, voices) {
       if (beat.sfx) for (const name of [beat.sfx].flat()) sfx.push({ name, at: when + (beat.delay ?? 0), gain: beat.gain ?? 1 });
       at += beat.wait ?? 0;
     }
-    T = at + (scene.tail ?? .4);
+    T = at + (scene.tail ?? .35);
     scenes.push({ start, end: T, lines, cues });
     if (scene.music) music.push({ name: scene.music, start });
     if (si) sfx.push({ name: "luot", at: start - .2, gain: .35 });
@@ -61,32 +61,34 @@ function stateAt(scene, T) {
 }
 
 export function drawFrame(p, film, tl, T) {
-  const { g } = p, index = Math.max(0, tl.scenes.findIndex(s => T < s.end)), scene = film.scenes[index], s = stateAt(tl.scenes[index], T);
+  const { g } = p, index = Math.max(0, tl.scenes.findIndex(s => T < s.end)), scene = film.scenes[index], s = stateAt(tl.scenes[index], T), nen = x => x?.nen ?? film.nen ?? NEN.vang, c = nen(scene);
   g.setTransform(p.zoom, 0, 0, p.zoom, 0, 0); g.globalAlpha = 1;
-  p.fill(scene.bg ?? C.paper);
   g.save();
-  for (const name of scene.shake ?? []) { const a = s.since(name); if (a >= 0 && a < .45) { const f = (1 - a / .45) * 12; g.translate(Math.sin(a * 71) * f, Math.cos(a * 53) * f); } }
-  scene.draw(p, s);
+  for (const name of scene.shake ?? []) { const a = s.since(name); if (a >= 0 && a < .45) { const f = (1 - a / .45) * 13; g.translate(Math.sin(a * 71) * f, Math.cos(a * 53) * f); } }
+  if (!scene.tuNen) p.nen(c, T, index + 1);
+  scene.draw(p, s, c);
   g.restore();
   const ask = tl.asks.find(a => T >= a.from && T < a.to);
-  if (ask) {
-    const k = pop((T - ask.from) / .4) * (T > ask.to - .2 ? clamp((ask.to - T) / .2) : 1), lines = ask.text.split("\n"), h = 58 + lines.length * 44;
-    p.at(W / 2, 28 + h / 2, q => {
-      q.rect(-430, -h / 2 + 7, 860, h, "rgba(0,0,0,.28)", { r: 18 }); q.rect(-430, -h / 2, 860, h, C.gamma, { r: 18, line: C.ink, width: 5 });
-      lines.forEach((l, i) => q.text(l, 0, -h / 2 + 52 + i * 44, { size: 35, weight: 700, max: 810 }));
-      const wait = clamp((T - ask.stop) / (ask.to - ask.stop - .3));
-      for (let i = 0; i < 3; i++) q.circle(-26 + i * 26, h / 2 - 20, 7, T > ask.stop && wait * 3 > i ? C.ink : "rgba(21,33,31,.25)");
-    }, { scale: Math.max(.01, k) });
-  }
-  const edge = .24;
-  if (s.t < edge && index) wipe(p, s.t / edge, false);
-  if (s.left < edge && index < tl.scenes.length - 1) wipe(p, 1 - s.left / edge, true);
+  if (ask) theHoi(p, ask, T);
+  const edge = .3;
+  if (s.t < edge && index) quet(p, s.t / edge, false, c);
+  if (s.left < edge && index < tl.scenes.length - 1) quet(p, 1 - s.left / edge, true, nen(film.scenes[index + 1]));
 }
-function wipe(p, k, closing) {
-  const x = smooth(k) * (W + 90);
-  if (closing) p.path([[-90, 0], [x - 90, 0], [x, H], [-90, H]], C.plate, { close: true });
-  else p.path([[x - 90, 0], [W + 90, 0], [W + 90, H], [x, H]], C.plate, { close: true });
+/** Thẻ câu hỏi ở điểm dừng, có vòng đếm thời gian nghĩ. */
+function theHoi(p, ask, T) {
+  const k = pop((T - ask.from) / .4) * (T > ask.to - .2 ? clamp((ask.to - T) / .2) : 1), lines = ask.text.split("\n"), h = 44 + lines.length * 43, w = 880, wait = clamp((T - ask.stop) / (ask.to - ask.stop - .3));
+  p.at(W / 2, 26 + h / 2, q => {
+    q.rect(-w / 2 + 5, -h / 2 + 12, w, h, "rgba(40,20,60,.2)", { r: 24 }); q.rect(-w / 2, -h / 2, w, h, "#ffffff", { r: 24 });
+    q.circle(-w / 2 + 66, 0, 38, q.doc(0, -38, 0, 38, ["#ffd86b", "#ffb21f"])); q.text("?", -w / 2 + 66, 19, { size: 54, weight: 700, color: "#ffffff" }); if (T > ask.stop) q.net(g => g.arc(-w / 2 + 66, 0, 46, -1.571, -1.571 + 6.283 * (1 - wait)), M.do, 6);
+    lines.forEach((l, i) => q.text(l, 52, -h / 2 + 22 + 43 * (i + .76), { size: 34, weight: 700, max: w - 170, color: M.ink }));
+  }, { scale: Math.max(.01, k) });
 }
+/** Chuyển cảnh: hai lớp màu lượn sóng quét ngang, lớp sau mang màu nền của cảnh kế tiếp. */
+function quet(p, k, dong, c) {
+  const lop = (e, color) => { const x = mix(W + 160, -260, smooth(e)); p.hinh(g => { if (dong) { g.moveTo(x + 130, -10); g.bezierCurveTo(x - 60, H * .3, x + 170, H * .62, x + 20, H + 10); g.lineTo(W * 1.4, H + 10); g.lineTo(W * 1.4, -10); } else { g.moveTo(x + 130, -10); g.bezierCurveTo(x - 60, H * .3, x + 170, H * .62, x + 20, H + 10); g.lineTo(-400, H + 10); g.lineTo(-400, -10); } g.closePath(); }, color); };
+  if (dong) { lop(clamp(k * 1.35), c.deep); lop(clamp(k * 1.35 - .35), c.bg); } else { lop(clamp(k * 1.35 - .35), c.deep); lop(clamp(k * 1.35), c.bg); }
+}
+void out;
 
 /** Phụ đề: câu dài tách ở dấu câu để mỗi lần hiện không quá hai dòng. */
 export function captions(tl) {

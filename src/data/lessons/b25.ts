@@ -17,7 +17,7 @@ export const B25: Lesson = {
   worksheet: "/learning/B25-worksheet.pdf",
   blocks: [
     {
-      id: "dudoan", stage: "truoc", act: "1.2", type: "predict", kind: "cau-hoi", yc: ["YC11", "YC12"], sgk: "Bảng 25.1, tr. 121",
+      id: "dudoan", stage: "truoc", act: "1.1", type: "predict", kind: "cau-hoi", yc: ["YC11", "YC12"], sgk: "Bảng 25.1, tr. 121",
       title: "Phiếu dự đoán", minutes: 4,
       lead: "Một nguồn phóng xạ có độ phóng xạ 151 Bq lúc đầu, 85 Bq sau 30 giây, 55 Bq sau 60 giây.",
       product: "Phiếu dự đoán có lí do",
@@ -67,7 +67,7 @@ export const B25: Lesson = {
         },
       ]),
     {
-      id: "quiz", stage: "truoc", act: "1.3", type: "quiz", kind: "cau-hoi", yc: ["YC1", "YC7", "YC11", "YC12"], sgk: "tr. 119–122",
+      id: "quiz", stage: "truoc", act: "1.2", type: "quiz", kind: "cau-hoi", yc: ["YC1", "YC7", "YC11", "YC12"], sgk: "tr. 119–122",
       title: "Sáu câu ôn cả chương", minutes: 8,
       lead: "Mỗi câu thuộc một phần khác nhau. Câu nào sai, em ghi lại tên bài để ôn.",
       product: "Kết quả quiz 6 câu",
@@ -111,7 +111,9 @@ export const B25: Lesson = {
         },
       ],
     },
-    askTeacher(["YC11"], "Ví dụ: Em chưa biết khi nào dùng công thức mũ, khi nào chỉ cần chia đôi."),
+    askTeacher(["YC11"], "Ví dụ: Em chưa biết khi nào dùng công thức mũ, khi nào chỉ cần chia đôi.",
+      "Từ bảng số đo ở Phiếu dự đoán, em làm thế nào để đọc ra chu kì bán rã?",
+      "Gợi ý: vẽ gì, tìm điểm nào trên hình vẽ."),
 
     {
       id: "sodo", stage: "trong", act: "2.2", period: 1, type: "lab", lab: "measured-table", kind: "du-lieu", yc: ["YC11", "YC12"], sgk: "Bảng 25.1, tr. 121",

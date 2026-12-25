@@ -1,21 +1,20 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { C, mix, out, type Point, type Tint } from "../../../../scripts/phim-hoat-hinh/hinh.mjs";
-import { arrow, glow } from "../../../../scripts/phim-hoat-hinh/do-vat.mjs";
+import { clamp, M, mix, mo, NEN, out, type But, type Point } from "../../../../scripts/phim-hoat-hinh/khoi.mjs";
+import { buongTanXa, diemMan, duongBay } from "../../../../scripts/phim-hoat-hinh/dung-cu.mjs";
 import { BEAM, bendOf, fireBeam, markAt, MAX_B, scatterAngle, trajectory, type Bend, type Mark } from "@/lib/lesson/sims";
-import { seconds, Stage, useCalm, useLater, type Draw } from "./Stage";
+import { backdrop, seconds, Stage, useCalm, useLater, type Draw } from "./Stage";
 import lesson from "../lesson.module.css";
 import styles from "./sims.module.css";
 
-const S = 2.35, REACH = 340, HOME = 74, FLY = 2.3, POUR = 4;
-const GOLD: Tint = { base: "#c9971f", proton: "#f1cc63", neutron: "#efe3c0", face: "#e6b943" };
+const S = 2.35, REACH = 340, HOME = 74, FLY = 2.3, POUR = 4, TRACE = "#ff7a6b", GOLD = "#ffd86b";
+const line = (p: But, points: Point[], color: string, width: number, dash?: number[]) => { if (points.length > 1) p.net(g => points.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)), color, width, { dash }); };
 const GUESS: { id: Bend; name: string; about: string }[] = [
   { id: "thang", name: "Gần như đi thẳng", about: "lệch dưới 30°" }, { id: "lech", name: "Lệch sang bên", about: "từ 30° tới 90°" }, { id: "bat", name: "Bật ngược", about: "lệch quá 90°" }];
 const nameOf = (id: Bend) => GUESS.find(g => g.id === id)!.name.toLowerCase();
 type Shot = { b: number; angle: number; guess: Bend; marks: Mark[] };
 type Volley = ReturnType<typeof fireBeam>;
-const sky = (p: Parameters<Draw>[0], w: number, h: number) => { p.rect(0, 0, w, h, C.plate); for (let i = 0; i < 60; i++) p.circle((i * .7548776662) % 1 * w, (i * .5698402909) % 1 * h, 1.2 + (i % 3) * .6, "rgba(223,229,226,.28)"); };
 
 export function Scatter() {
   const [view, setView] = useState<"gan" | "ca">("gan");
@@ -39,30 +38,31 @@ function OneByOne() {
     later(() => { setShots(list => [...list, shot].slice(-6)); setRun(null); setGuess(null); }, calm ? 60 : FLY * 1000);
   };
   const lines = useMemo(() => shots.map(shot => shot.marks.filter((_, i) => i % 6 === 0)), [shots]);
-  const draw: Draw = (p, { t, now, w, h }) => {
-    const cx = w * .56, cy = h * .54, X = (x: number) => cx + x * S, Y = (y: number) => cy - y * S;
-    sky(p, w, h); glow(p, cx, cy, 190, "#f6c652", .34);
-    p.path([[0, cy], [w, cy]], null, { line: "rgba(169,185,184,.34)", width: 2, dash: [4, 12] });
-    lines.forEach((line, i) => p.at(0, 0, q => q.path(line.map((m): Point => [X(m.x), Y(m.y)]), null, { line: C.alpha, width: 5 }), { alpha: i === lines.length - 1 && !run ? 1 : .32 }));
-    const wait = !run, y = Y(b);
-    if (wait) {
-      p.path([[HOME, y], [w, y]], null, { line: "rgba(255,111,80,.6)", width: 3, dash: [12, 14] });
-      if (b > 6) { arrow(p, w * .3, (y + cy) / 2, w * .3, y + 4, C.paper, 4); arrow(p, w * .3, (y + cy) / 2, w * .3, cy - 4, C.paper, 4); }
-      p.text(`b = ${b} fm`, w * .3 + 16, (y + cy) / 2 + 10, { size: 28, weight: 700, color: C.paper, align: "left" });
-      p.hero("an", HOME, y, 25, t, { limb: C.silver, shadow: false, look: 1, arms: .3 });
+  const draw: Draw = (p, frame) => {
+    const { t, now, w, h } = frame, cx = w * .56, cy = h * .54, X = (x: number) => cx + x * S, Y = (y: number) => cy - y * S;
+    backdrop(p, NEN.dem, frame, 3); p.quang(cx, cy, 240, "#ff8a5c", .55);
+    [78, 128, 186].forEach(r => p.net(g => g.arc(cx, cy, r, 0, 7), mo("#ff9b7a", .3), 2.5, { dash: [8, 11] }));
+    line(p, [[0, cy], [w, cy]], mo("#93a6e8", .45), 2, [4, 12]);
+    lines.forEach((marks, i) => line(p, marks.map((m): Point => [X(m.x), Y(m.y)]), mo(TRACE, i === lines.length - 1 && !run ? 1 : .35), 5));
+    const y = Y(b);
+    if (!run) {
+      line(p, [[HOME, y], [w, y]], mo(TRACE, .6), 3, [12, 14]);
+      if (b > 6) for (const end of [y + 4, cy - 4]) p.mui(w * .3, (y + cy) / 2, w * .3, end, 1, { w: 5, color: GOLD });
+      p.text(`b = ${b} fm`, Math.max(196, w * .3), y - 18, { size: 29, weight: 700, color: GOLD });
+      p.nv("an", HOME, y, 29, t, { nhin: 1, bong: 0, gio: .3 });
     }
-    p.hero("bi", cx, cy, 40, t, { tint: GOLD, limbs: false, shadow: false, mood: run ? "sung" : "vui", look: -.7 });
+    p.nhan(cx, cy, 197, 79, 44); p.dau(cx, cy, 44, "+");
     if (run) {
-      const from = run.marks.findIndex(m => X(m.x) >= HOME) / run.marks.length, k = Math.min(1, (now - run.start) / FLY), at = markAt(run.marks, mix(from, 1, k));
-      p.path(run.marks.filter((m, i) => m.t <= at.t && i % 6 === 0 && X(m.x) >= HOME - 2).map((m): Point => [X(m.x), Y(m.y)]), null, { line: C.alpha, width: 5 });
-      p.hero("an", X(at.x), Y(at.y), 25, t, { limbs: false, shadow: false, mood: Math.hypot(at.x, at.y) < 90 ? "sung" : "vui", look: 1 });
+      const from = run.marks.findIndex(m => X(m.x) >= HOME) / run.marks.length, k = Math.min(1, (now - run.start) / FLY), at = markAt(run.marks, mix(from, 1, k)), near = Math.hypot(at.x, at.y) < 90;
+      line(p, run.marks.filter((m, i) => m.t <= at.t && i % 6 === 0 && X(m.x) >= HOME - 2).map((m): Point => [X(m.x), Y(m.y)]), TRACE, 5);
+      p.nv("an", X(at.x), Y(at.y), 29, t, { tay: false, bong: 0, vui: near ? "sung" : "vui", nhin: 1 });
     }
     if (last && !run) {
-      const r = 70, x = w - r - 26, base = h - 34, a = last.angle * Math.PI / 180;
-      p.path([[x - r, base], [x + r, base]], null, { line: C.muted, width: 3 });
-      p.g.beginPath(); p.g.moveTo(x, base); p.g.arc(x, base, r * .72, 0, -a, true); p.g.closePath(); p.g.fillStyle = "rgba(246,198,82,.4)"; p.g.fill();
-      arrow(p, x, base, x + Math.cos(a) * r, base - Math.sin(a) * r, C.alpha, 6);
-      p.text(`${Math.round(last.angle)}°`, x, base - r - 16, { size: 38, weight: 700, color: C.gamma });
+      const r = 74, x = w - r - 40, base = h - 40, a = last.angle * Math.PI / 180;
+      p.rect(x - r - 20, base - r - 66, 2 * r + 40, r + 88, mo("#ffffff", .96), { r: 20 }); line(p, [[x - r, base], [x + r, base]], "#c9d3e6", 4);
+      p.hinh(g => { g.moveTo(x, base); g.arc(x, base, r * .74, 0, -a, true); g.closePath(); }, mo(GOLD, .8));
+      p.mui(x, base, x + Math.cos(a) * r, base - Math.sin(a) * r, 1, { w: 8, color: M.do });
+      p.text(`${Math.round(last.angle)}°`, x, base - r - 18, { size: 40, weight: 700, color: M.ink });
     }
   };
   return <div className={styles.split} data-scene="toi">
@@ -95,23 +95,23 @@ function Beam() {
   /* Hạt đi gần thẳng quá nhiều nên chỉ vẽ một phần, phần còn lại hiện bằng vệt sáng. */
   const dots = useMemo(() => {
     let straight = 0;
-    return (run?.angles ?? []).flatMap((angle, i) => angle < 4 && ++straight > 260 ? [] : [{ angle: (i % 2 ? 1 : -1) * angle * Math.PI / 180, at: i / BEAM, back: angle > 90, r: (i * 7) % 11 - 6 }]);
+    return (run?.angles ?? []).flatMap((angle, i) => angle < 4 && ++straight > 200 ? [] : [{ angle: (i % 2 ? 1 : -1) * Math.min(158, angle), at: i / BEAM, back: angle > 90, tall: (i * 37) % 44 - 22 }]);
   }, [run]);
-  const draw: Draw = (p, { t, now, w, h }) => {
-    const cx = w * (w < 900 ? .61 : .56), cy = h * .5, R = Math.min(220, w * .3), k = run ? Math.min(1, (now - run.start) / POUR) : 0;
-    sky(p, w, h);
-    p.g.beginPath(); p.g.arc(cx, cy, R, -Math.PI * .93, Math.PI * .93); p.g.strokeStyle = "#3b4f55"; p.g.lineWidth = 26; p.g.stroke();
-    if (k > 0) glow(p, cx + R, cy, 90, "#ffd98a", .9 * Math.min(1, k * 2));
-    p.rect(cx - 7, cy - R * .44, 14, R * .88, C.gamma, { r: 3, line: C.ink, width: 4 });
-    p.rect(26, cy - 54, 116, 108, "#55636b", { r: 14, line: C.muted, width: 4 }); p.rect(138, cy - 15, 34, 30, "#7d8a8b", { r: 4, line: C.muted, width: 4 });
-    if (run && k < 1) for (let i = 0; i < 16; i++) { const f = (t * 1.4 + i / 16) % 1; p.circle(mix(176, cx, f), cy + ((i * 37) % 120 - 60) * f, 5, C.alpha); }
-    for (const dot of dots) if (dot.at <= k) p.circle(cx + Math.cos(dot.angle) * (R + dot.r), cy - Math.sin(dot.angle) * (R + dot.r), dot.back ? 8 : 3, dot.back ? C.alpha : "#ffe9a8");
-    for (const dot of dots) if (dot.back && dot.at <= k) { p.path([[cx, cy], [cx + Math.cos(dot.angle) * (R - 20), cy - Math.sin(dot.angle) * (R - 20)]], null, { line: C.alpha, width: 4 }); p.circle(cx + Math.cos(dot.angle) * R, cy - Math.sin(dot.angle) * R, 8 + 14 * out((k - dot.at) * 6), null, { line: C.alpha, width: 3 }); }
-    p.text("nguồn α", 84, cy + 90, { size: 25, color: C.muted }); p.text("lá vàng", cx, cy + R * .44 + 36, { size: 25, color: C.muted }); p.text("màn quan sát", cx, cy - R - 24, { size: 25, color: C.muted });
+  const draw: Draw = (p, frame) => {
+    const { t, now, w, h } = frame, k = run ? Math.min(1, (now - run.start) / POUR) : 0, s = Math.min(w / 1270, h / 560), size = clamp(21 / s, 26, 44), c = NEN.vang;
+    backdrop(p, c, frame, 5);
+    p.at((w - 1270 * s) / 2, (h - 560 * s) / 2 + 6 * s, q => {
+      q.ban(40, 430, 1200, 112, c);
+      buongTanXa(q, c, t, { hop: 1, la: 1, man: 1, chuong: 1 }, { chum: run && k < 1 ? 1 : 0, giua: z => { if (run && k < 1) for (let i = 0; i < 12; i++) { const f = (t * .9 + i / 12) % 1 * 2, lech = (i * 7) % 26 - 13; z.vet([-.12, -.08, -.04, 0].map(d => duongBay((i * 13) % 11 - 5, Math.max(0, f + d), lech)), M.p, 9); const [x, y] = duongBay((i * 13) % 11 - 5, f, lech); z.cau(x, y, 8, M.p); } } });
+      if (k > 0) { const [x, y] = diemMan(0); q.quang(x, y, 96, "#35e07a", Math.min(1, k * 3)); }
+      for (const dot of dots) if (dot.at <= k && !dot.back) { const [x, y] = diemMan(dot.angle, dot.tall); q.circle(x, y, 4.5, "#0fa855"); }
+      for (const dot of dots) if (dot.back && dot.at <= k) { const [x, y] = diemMan(dot.angle), [fx, fy] = duongBay(0, 1), age = (k - dot.at) * 6; line(q, [[fx, fy], [x, y]], M.do, 7); q.quang(x, y, 60, M.do, .9); q.cau(x, y, 10, M.do); if (age < 1) q.net(g => g.arc(x, y, 12 + 40 * out(age), 0, 7), mo(M.do, 1 - age), 4); }
+      q.nhan_("nguồn α", 160, 520 + size * .5, 1, { size }); q.nhan_("lá vàng", 760, 156 - size * .4, 1, { size }); q.nhan_("màn huỳnh quang", s < .7 ? 940 : 1040, 526 + size * .5, 1, { size });
+    }, { scale: s });
   };
   const show = (n: number) => busy ? "…" : n.toLocaleString("vi-VN").replace(".", " ");
-  return <div className={styles.split} data-scene="toi">
-    <Stage draw={draw} label={run && !busy ? `Trong 10 000 hạt, ${run.straight} hạt đi gần thẳng, ${run.back} hạt bật ngược.` : "Nguồn α, lá vàng và màn quan sát hình vòng cung"} />
+  return <div className={styles.split} data-scene="vang">
+    <Stage draw={draw} label={run && !busy ? `Trong 10 000 hạt, ${run.straight} hạt đi gần thẳng, ${run.back} hạt bật ngược.` : "Nguồn α, lá vàng và màn huỳnh quang đặt trong buồng chân không"} />
     <div className={styles.panel}>
       <div className={lesson.actions}><button type="button" className={lesson.primary} disabled={busy} onClick={fire}>{busy ? "Đang bắn…" : "Bắn 10 000 hạt α"}</button><span className={lesson.hint}>Đoán trước: bao nhiêu hạt bật ngược lại?</span></div>
       <dl className={styles.figures}>

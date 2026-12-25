@@ -18,7 +18,7 @@ export const B23: Lesson = {
   worksheet: "/learning/B23-worksheet.pdf",
   blocks: [
     {
-      id: "dudoan", stage: "truoc", act: "1.2", type: "predict", kind: "cau-hoi", yc: ["YC9", "YC12"], sgk: "tr. 104–108",
+      id: "dudoan", stage: "truoc", act: "1.1", type: "predict", kind: "cau-hoi", yc: ["YC9", "YC12"], sgk: "tr. 104–108",
       title: "Phiếu dự đoán", minutes: 4,
       lead: "Trả lời theo suy nghĩ của em trước khi xem phim. Không chấm đúng sai. Câu trả lời đầu tiên được giữ lại để cuối bài em so sánh.",
       product: "Phiếu dự đoán có lí do",
@@ -85,14 +85,14 @@ export const B23: Lesson = {
         },
       ]),
     {
-      id: "alphabeta", stage: "truoc", act: "1.3", type: "lab", lab: "alpha-beta", kind: "mo-phong", yc: ["YC4", "YC13"], sgk: "tr. 105–107",
+      id: "alphabeta", stage: "truoc", act: "1.2", type: "lab", lab: "alpha-beta", kind: "mo-phong", yc: ["YC4", "YC13"], sgk: "tr. 105–107",
       title: "Phân rã α và β: dự đoán trước, chạy sau", minutes: 8,
       lead: "Hạt nhân con là gì? Em phải ghi dự đoán số khối và số proton rồi nút chạy mới mở.",
       product: "Bảng dự đoán và kết quả cho ít nhất hai loại phân rã",
       teacher: "Xem các dự đoán sai để biết lớp đang nhầm quy tắc nào: α làm A giảm 4, Z giảm 2; β⁻ giữ nguyên A, Z tăng 1.",
     },
     {
-      id: "quiz", stage: "truoc", act: "1.3", type: "quiz", kind: "cau-hoi", yc: ["YC9", "YC10", "YC11", "YC12", "YC13"], sgk: "tr. 104–109",
+      id: "quiz", stage: "truoc", act: "1.2", type: "quiz", kind: "cau-hoi", yc: ["YC9", "YC10", "YC11", "YC12", "YC13"], sgk: "tr. 104–109",
       title: "Sáu câu kiểm tra nhanh", minutes: 6,
       lead: "Chọn xong bấm kiểm tra để biết ngay sai ở đâu. Em được sửa, nhưng câu trả lời đầu vẫn được ghi lại.",
       product: "Kết quả quiz 6 câu",
@@ -136,7 +136,9 @@ export const B23: Lesson = {
         },
       ],
     },
-    askTeacher(["YC9"], "Ví dụ: Em không hiểu vì sao 10 hạt thì hay lệch mà 800 hạt lại gần đúng. Em đã thử tính 10 : 2 = 5 nhưng phim lại ra 3."),
+    askTeacher(["YC9"], "Ví dụ: Em không hiểu vì sao 10 hạt thì hay lệch mà 800 hạt lại gần đúng. Em đã thử tính 10 : 2 = 5 nhưng phim lại ra 3.",
+      "Theo em, làm cách nào để kiểm tra dự đoán về 10 hạt và 800 hạt ở Phiếu dự đoán?",
+      "Gợi ý: chạy mấy lượt, đếm gì, so với gì."),
 
     {
       id: "nhieulan", stage: "trong", act: "2.2", period: 1, type: "lab", lab: "one-many", kind: "mo-phong", yc: ["YC9", "YC12"], sgk: "tr. 105, 107",

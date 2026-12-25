@@ -1,27 +1,27 @@
-/* Bảng màu lấy từ tấm kính ảnh của Becquerel: kính tối, giấy ảnh bạc, mực.
+/* Bảng màu đi cùng bộ hình của phim: xanh đêm, giấy trắng ánh xanh, mực xanh đen.
    Ba màu α, β, γ chỉ dùng cho vật lí, không dùng để trang trí. */
 :root {
   color-scheme: light;
-  --plate: #111b1f;
-  --plate-2: #1a272c;
-  --plate-line: #33454c;
-  --plate-text: #e9efec;
-  --plate-muted: #a9b9b8;
-  --silver: #dfe5e2;
+  --plate: #17214a;
+  --plate-2: #212d61;
+  --plate-line: #3d4b88;
+  --plate-text: #eef2ff;
+  --plate-muted: #b6c2e8;
+  --silver: #dde4f3;
 
-  --bg-page: #eff2f0;
+  --bg-page: #f1f4fb;
   --bg-surface: #ffffff;
-  --bg-surface-elevated: #e6ebe8;
-  --text-primary: #15211f;
-  --text-secondary: #3e4d4a;
-  --text-muted: #5b6a67;
-  --border: #ccd5d1;
-  --border-light: #d6deda;
-  --border-dark: #84938f;
+  --bg-surface-elevated: #e6ebf7;
+  --text-primary: #18213f;
+  --text-secondary: #3c4767;
+  --text-muted: #596483;
+  --border: #cbd4e7;
+  --border-light: #d9e0ef;
+  --border-dark: #8592b5;
 
-  --color-primary: #15211f;
-  --color-primary-hover: #2c3d3a;
-  --color-primary-soft: #e6ebe8;
+  --color-primary: #18213f;
+  --color-primary-hover: #2d3a6b;
+  --color-primary-soft: #e6ebf7;
   --color-accent: #1f5fae;
   --color-accent-soft: #e6effa;
   --accent-primary: var(--color-primary);
@@ -60,5 +60,5 @@
   --sidebar-width: 248px;
   --topbar-height: 60px;
   --shadow-card: none;
-  --shadow-popover: 0 16px 40px rgb(17 27 31 / 18%);
+  --shadow-popover: 0 16px 40px rgb(23 33 74 / 18%);
 }

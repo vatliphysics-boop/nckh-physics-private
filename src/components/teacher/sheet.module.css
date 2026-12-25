@@ -10,8 +10,8 @@
 .last { background: var(--gamma-soft) !important; }
 
 /* Hình phác cửa sổ của Google, chỗ cần bấm tô vàng */
-.window { align-self: stretch; height: 178px; padding: 16px 16px 0; border-bottom: 2px solid var(--text-primary); background: #dbe7eb; font-size: 13.5px; line-height: 1.4; }
-.window > i { display: block; height: 20px; border: 2px solid var(--text-primary); border-bottom: 0; border-radius: 10px 10px 0 0; background: radial-gradient(circle at 14px 50%, var(--alpha-glow) 4px, transparent 5px), radial-gradient(circle at 28px 50%, var(--gamma-glow) 4px, transparent 5px), radial-gradient(circle at 42px 50%, #3aa06b 4px, transparent 5px), #c5d3d8; }
+.window { align-self: stretch; height: 178px; padding: 16px 16px 0; border-bottom: 2px solid var(--text-primary); background: #dfe8fa; font-size: 13.5px; line-height: 1.4; }
+.window > i { display: block; height: 20px; border: 2px solid var(--text-primary); border-bottom: 0; border-radius: 10px 10px 0 0; background: radial-gradient(circle at 14px 50%, var(--alpha-glow) 4px, transparent 5px), radial-gradient(circle at 28px 50%, var(--gamma-glow) 4px, transparent 5px), radial-gradient(circle at 42px 50%, #3aa06b 4px, transparent 5px), #c9d6ee; }
 .window > div { height: calc(100% - 20px); padding: 10px 12px; border: 2px solid var(--text-primary); border-bottom: 0; background: #fff; overflow: hidden; }
 .window p { margin: 0; }
 .hot { display: inline-block; padding: 2px 8px; border: 2px solid var(--text-primary); border-radius: 7px; background: var(--gamma-glow); color: var(--text-primary); font-weight: 600; }
@@ -19,7 +19,7 @@
 .grid { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 10px; border-top: 1px solid var(--border-dark); border-left: 1px solid var(--border-dark); }
 .grid span { height: 20px; border-right: 1px solid var(--border-dark); border-bottom: 1px solid var(--border-dark); }
 .menu { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
-.drop { display: grid; justify-items: start; gap: 4px; width: fit-content; margin: 8px 0 0 !important; padding: 8px 10px; border: 1px solid var(--border-dark); border-radius: 8px; box-shadow: 0 4px 10px rgba(17, 27, 31, .14); }
+.drop { display: grid; justify-items: start; gap: 4px; width: fit-content; margin: 8px 0 0 !important; padding: 8px 10px; border: 1px solid var(--border-dark); border-radius: 8px; box-shadow: 0 4px 10px rgba(23, 33, 74, .14); }
 .code { margin: 10px 0 0; font-family: var(--font-mono); font-size: 12px; line-height: 1.6; white-space: pre; }
 .fields { display: grid; gap: 4px; margin: 0; }
 .fields dt { color: var(--text-muted); font-size: 13px; }
