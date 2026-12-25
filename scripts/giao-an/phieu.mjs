@@ -1,6 +1,7 @@
 /** Phiếu phát cho học sinh của năm bài. Câu hỏi của phiếu học tập lấy nguyên văn từ giáo án, nên số câu luôn khớp với rubric. */
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { LESSONS } from "@/data/lessons/all";
 import { box, caption, gap, h3, image, lines, list, p, pageBreak, sheet, table, WIDTH } from "./khung.mjs";
 import { pisa } from "./mau.mjs";
 import { block, branchPaper, cardsPaper, exercisePaper, predictPaper, quizPaper, reflectPaper, sampleTable, sortPaper } from "./tu-bai-hoc.mjs";
@@ -74,7 +75,15 @@ const phieuHT = (bai, so, ghi) => {
   }
   return [...out, ...xong()];
 };
-const sauGio = (bai, dau = [], dong = 2) => [...sheet("SAU GIỜ HỌC", `Bài ${bai}. ${BAI[bai].ten} (bản giấy)`), ...dau, h3(`${dau.length ? 2 : 1}. Quiz phân nhánh`), ...branchPaper(`B${bai}`), h3(`${dau.length ? 3 : 2}. Phản tư`), nho("Đọc lại phần dự đoán của em trước giờ học rồi viết."), ...reflectPaper(`B${bai}`, dong)];
+/** matSau: phần phản tư sang mặt sau, dùng khi câu hỏi nhiều không nằm gọn một trang. */
+const sauGio = (bai, { dau = [], dong = 2, matSau = false } = {}) => {
+  const vanDung = LESSONS[`B${bai}`].blocks.find(b => b.type === "infographic")?.ask.replace(/^Vận dụng: /, ""), phan = [];
+  if (dau.length) phan.push(["Bài tập (V2)", dau]);
+  phan.push(["Quiz phân nhánh", branchPaper(`B${bai}`)]);
+  if (vanDung) phan.push(["Vận dụng", hoi(vanDung[0].toUpperCase() + vanDung.slice(1), 2)]);
+  phan.push(["Phản tư", [nho("Đọc lại phần dự đoán của em trước giờ học rồi viết."), ...reflectPaper(`B${bai}`, dong)]]);
+  return [...sheet("SAU GIỜ HỌC", `Bài ${bai}. ${BAI[bai].ten} (bản giấy)`), ...phan.flatMap(([ten, noidung], i) => [...(matSau && ten === "Phản tư" ? [pageBreak()] : []), h3(`${i + 1}. ${ten}`), ...noidung])];
+};
 const tinhHuong = bai => [...sheet("BÀI TẬP", `Bài ${bai}. Bài tập tình huống tiếp cận PISA`), ...pisa(PISA[`B${bai}`])];
 const the = (bai, ...bo) => [table([3.4, 13.1], [[`**THẺ BÀI ${bai}**`, ["**Thẻ để cắt**", cut]]], { head: false, size: 13, center: [0], shade: { 0: "DDE5E2" } }), gap(100), ...bo.flatMap(([ten, t]) => cards(ten, t))];
 const doThi = w => image(hinh("lien-ket-rieng.png"), w, 860 / 1500, { alt: "Đồ thị năng lượng liên kết riêng theo số khối" });
@@ -96,7 +105,7 @@ const S = {
     ["Phiếu học tập số 1", "Mỗi nhóm một bản, tiết 1", () => phieuHT(22, 1, { 1: 3, 2: 2, 3: 2, 4: 4, 5: 4 })],
     ["Phiếu học tập số 2", "Mỗi nhóm một bản, tiết 2", () => phieuHT(22, 2, { 1: 2, 2: 3, 3: [table([4.5, 3, 3, 3, 3], [["Hạt nhân", "He-4", "O-16", "Fe-56", "U-238"], ["E_(lk)/A (MeV/nucleon)", "", "", "", ""], ["Thứ tự độ bền vững", "", "", "", ""]], { size: 12.5, center: [1, 2, 3, 4], fixedHeight: .8 }), ...lines(2)], 4: [doThi(9), sortPaper("B22", "vungbe", 1.6), gap(80)], 5: 2 })],
     ["Phiếu học tập số 3", "Mỗi nhóm một bản, tiết 3", () => phieuHT(22, 3, { 1: [table([7.2, 4.6, 4.7], [["Phương trình", "Số khối: trái = phải", "Điện tích: trái = phải"], ["a) ⁴₂He + ¹⁴₇N → … + ¹₁H", "", ""], ["b) ¹₀n + ²³⁵₉₂U → ⁹⁵₃₉Y + ¹³⁸₅₃I + k ¹₀n;  k = …", "", ""], ["c) ²₁H + ³₁H → ⁴₂He + …", "", ""], ["d) ²³⁸₉₂U → ²³⁴₉₀Th + …", "", ""]], { size: 12.5, fixedHeight: 1.1 }), gap(80)], 2: [sortPaper("B22", "phanhach", 3.2), gap(80)], 3: 3, 4: 2, 5: 5 })],
-    ["Phiếu sau giờ học bản giấy", "HS không dùng được máy", () => sauGio(22)],
+    ["Phiếu sau giờ học bản giấy", "HS không dùng được máy", () => sauGio(22, { dong: 1 })],
     ["Bài tập tình huống", "Mỗi HS một bản, bài về nhà hoặc kiểm tra 15 phút", () => tinhHuong(22)],
     ["Thẻ bài 22", "Mỗi nhóm một bộ, cắt sẵn", () => the(22, ["Vị trí hạt nhân trên đồ thị (hoạt động 2.5)", cardsPaper("B22", "vungbe", 4)], ["Phân hạch và tổng hợp hạt nhân (hoạt động 2.7)", cardsPaper("B22", "phanhach", 2)])],
   ],
@@ -107,7 +116,7 @@ const S = {
     ["Số liệu dự phòng cho hoạt động 2.2 và 2.3", "Dùng khi thiếu máy hoặc mất mạng", () => [...sheet("DỰ PHÒNG", "Bài 23. Tung đồng xu và bảng số liệu của mười nhóm", "nhom"), box("TUNG ĐỒNG XU THAY MÔ PHỎNG (HOẠT ĐỘNG 2.2)", ["Mỗi HS chuẩn bị 20 miếng bìa hai mặt khác màu, hoặc đồng xu. Mặt sấp là chưa phân rã, mặt ngửa là đã phân rã. Mỗi lần tung ứng với một chu kì bán rã.", "- **Mẫu nhỏ:** mỗi nhóm lấy 10 miếng, tung một lần, bỏ các miếng ngửa, đếm số còn lại. Làm 3 lượt.", "- **Mẫu lớn:** cả lớp 40 HS, mỗi HS 20 miếng, tất cả là 800 “hạt”. Cùng tung, cùng bỏ miếng ngửa, cộng số còn lại của cả lớp. Tung tiếp lần 2, 3, 4.", "- Lớp không đủ 40 HS thì ghi số hạt ban đầu thực có, rồi tính phần trăm còn lại.", "- Khác hạt nhân thật: chỉ đếm được ở cuối mỗi chu kì, không theo dõi được từng giây."], { size: 12.5 }), gap(120), h3("Số hạt còn lại của mười nhóm (hoạt động 2.3, trùng với số liệu trên web)"), sampleTable(), nho("//Số liệu do mô hình tạo ra, không phải số đo từ nguồn phóng xạ thật.//", { before: 60 })]],
     ["Phiếu học tập số 2", "Mỗi nhóm một bản, tiết 2", () => phieuHT(23, 2, { 1: 4, 2: 4, 3: 5, 4: 5 })],
     ["Phiếu học tập số 3", "Mỗi nhóm một bản, tiết 2", () => phieuHT(23, 3, { 1: [sortPaper("B23", "the", 3.2), gap(80)], 2: [image(hinh("bien.png"), 2.2, 1, { alt: "Biển cảnh báo phóng xạ: ba cánh đen trên nền vàng" }), nho("Tình huống nhóm bốc được: ……………………………………………   Nguyên tắc đã dùng: ☐ thời gian  ☐ khoảng cách  ☐ che chắn"), ...lines(5)] })],
-    ["Phiếu sau giờ học bản giấy", "HS không dùng được máy", () => sauGio(23, [], 1)],
+    ["Phiếu sau giờ học bản giấy", "HS không dùng được máy", () => sauGio(23, { matSau: true })],
     ["Bài tập tình huống", "Mỗi HS một bản, bài về nhà hoặc kiểm tra 15 phút", () => tinhHuong(23)],
     ["Thẻ bài 23", "Mỗi nhóm một bộ, cắt sẵn", () => the(23, ["Phân biệt tia α, β, γ (hoạt động 2.5)", cardsPaper("B23", "the")])],
   ],
@@ -124,7 +133,7 @@ const S = {
     ["Phiếu tự học bản giấy", "HS không dùng được máy", () => tuHoc(25)],
     ["Phiếu tự đánh giá kết quả tự học", "Mỗi HS nửa trang, đầu tiết", () => tuDanhGiaIn(25)],
     ["Phiếu học tập số 1", "Mỗi nhóm một bản", () => phieuHT(25, 1, { 1: [BANG_H(), nho("//Nguồn: Bảng 25.1, SGK trang 121.//", { size: 11.5, before: 40 }), image(hinh("luoi-h.png"), 13, .6, { alt: "Lưới trống để vẽ đồ thị độ phóng xạ theo thời gian" }), nho("Một nửa của 151 Bq là ………… Bq.   Chu kì bán rã đọc được: T = ………… s.")], 2: 3, 3: 5, 4: 4 })],
-    ["Phiếu sau giờ học bản giấy", "HS không dùng được máy", () => sauGio(25, [h3("1. Bài tập (V2)"), ...exercisePaper("B25", "vandung", 2)], 1)],
+    ["Phiếu sau giờ học bản giấy", "HS không dùng được máy", () => sauGio(25, { dau: exercisePaper("B25", "vandung", 2), dong: 1 })],
   ],
 };
 /** Bốn vai trong hội đồng, đúng theo yêu cầu đóng vai của hd.docx. */

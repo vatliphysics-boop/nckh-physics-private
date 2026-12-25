@@ -14,7 +14,7 @@ export function InfographicBlock({ block, work, lesson }: { block: BlockOf<"info
     {block.view === "rays" && <Rays />}
     {block.view === "history" && <History />}
     {block.view === "sheet" && <Sheet code={lesson.code} />}
-    <TextAnswer label={block.product} rows={2} value={work.last[id] ?? ""} onType={v => work.type(id, v)} onSettle={() => work.settle(id)} />
+    <TextAnswer label={block.ask} rows={3} value={work.last[id] ?? ""} onType={v => work.type(id, v)} onSettle={() => work.settle(id)} />
   </div>;
 }
 

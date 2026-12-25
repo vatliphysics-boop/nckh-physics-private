@@ -23,7 +23,7 @@ const nhieu = text => Array.isArray(text) ? text : [text];
 /* ---------- Mục I, II ---------- */
 const VAT_LI = { N: "Nhận thức vật lí", T: "Tìm hiểu thế giới tự nhiên dưới góc độ vật lí", V: "Vận dụng kiến thức, kĩ năng đã học" };
 const dau = ({ so, ten, trang, thoigian }) => [
-  table([8.6, 7.9], [[["**Trường:** ……………………………", "**Tổ:** …………………………………"], ["**Giáo viên:** …………………………", "**Lớp:** ………   **Ngày dạy:** …………"]]], { head: false, borders: false, size: 12.5 }),
+  table([8.6, 7.9], [[["**Trường:** ……………………………", "**Tổ:** …………………………………"], ["**Họ và tên giáo viên:** …………………", "**Lớp:** ………   **Ngày dạy:** …………"]]], { head: false, borders: false, size: 12.5 }),
   gap(140), title("KẾ HOẠCH BÀI DẠY", 15), title(`BÀI ${so}. ${ten.toUpperCase()}`, 16),
   p(`Môn học: Vật lí; lớp 12. SGK Kết nối tri thức với cuộc sống, trang ${trang}`, { align: "center", after: 30 }), p("Mô hình tổ chức: lớp học đảo ngược", { align: "center", after: 30 }), p(`Thời gian thực hiện: ${thoigian}`, { align: "center", after: 140 }),
 ];
@@ -58,8 +58,11 @@ function bangTomTat(bai) {
 const BUOC = [["giao", "Chuyển giao nhiệm vụ"], ["lam", "Thực hiện nhiệm vụ"], ["baocao", "Báo cáo, thảo luận"], ["ketluan", "Kết luận, nhận định"]];
 /** Nhiều câu trả lời thì nhãn đứng riêng một dòng, các câu thụt vào bên dưới. */
 const muc = (nhan, text) => { const dong = nhieu(text), rieng = /^\*\*/.test(dong[0]), [first, ...rest] = rieng ? ["", ...dong] : dong; return [p(`**${nhan}:** ${first}`.trim(), { after: 50, before: 40, keep: rieng }), ...rest.map(x => typeof x === "string" ? p(x, { indent: .8, after: 50 }) : [x, gap(80)])]; };
-/** Một hoạt động. phieu nằm trong mục nội dung. Pha 2 trình bày bốn bước thành bảng cho dễ nhìn khi đứng lớp. */
-function hoatDong(h) {
+/** Một hoạt động. phieu nằm trong mục nội dung. Pha 2 trình bày bốn bước thành bảng cho dễ nhìn khi đứng lớp.
+ *  hotro: khó khăn dự kiến và cách giúp, nối vào bước 2. nhanxet: câu GV đánh giá kết quả của HS, mở đầu bước 4, bắt buộc với hoạt động trên lớp. */
+function hoatDong(bai, goc) {
+  if (goc.pha === 2 && !goc.nhanxet) throw new Error(`Bài ${bai.so}: hoạt động ${goc.so} thiếu câu GV nhận xét, đánh giá ở bước 4`);
+  const h = { ...goc, lam: [...nhieu(goc.lam), ...nhieu(goc.hotro ?? [])], ketluan: [...(goc.nhanxet ? [`${goc.nhanxet} (${tenRubric(bai, goc)}).`] : []), ...nhieu(goc.ketluan)] };
   return [h3(`Hoạt động ${h.so}. ${h.ten} (${h.phut} phút)`), p(`**a) Mục tiêu:** ${nhieu(h.muctieu).join(" ")}`, { after: 50, keep: true }), ...muc("b) Nội dung", h.noidung), ...(h.phieu ? [h.phieu, gap(90)] : []), ...muc("c) Sản phẩm", h.sanpham),
     p("**d) Tổ chức thực hiện**", { after: 50, before: 40, keep: true }),
     ...(h.pha === 2 ? [table([4, 12.5], [["Bước thực hiện", "Nội dung các bước"], ...BUOC.map(([k, ten], i) => [`**Bước ${i + 1}. ${ten}**`, h[k]])], { size: 12 }), gap(90)]
@@ -71,7 +74,7 @@ function chiTiet(bai) {
     const moi = [];
     if (nhom[0] !== String(h.pha)) moi.push(p(`**PHA ${h.pha}. ${PHA[h.pha].toUpperCase()}**`, { before: 160, after: 60, keep: true }));
     if (h.tiet && nhom !== `${h.pha}.${h.tiet}`) moi.push(p(`**${bai.hoatDong.some(x => x.tiet > 1) ? `Tiết ${h.tiet}. ` : ""}${bai.tiet[h.tiet - 1]}**`, { align: "center", before: 100, after: 60, keep: true }));
-    nhom = `${h.pha}.${h.tiet ?? ""}`; return [...moi, ...hoatDong(h)];
+    nhom = `${h.pha}.${h.tiet ?? ""}`; return [...moi, ...hoatDong(bai, h)];
   })];
 }
 export const phieuDanDo = (bai, ten, muc) => box(`PHIẾU DẶN DÒ NHIỆM VỤ TRƯỚC KHI ĐẾN LỚP. BÀI ${bai}: ${ten.toUpperCase().replace(/ (?=\S+$)/, "\u00A0")}`, muc, { size: 12, split: false });
@@ -88,10 +91,25 @@ export const mucDuDoan = canCu => ["Chỉ chọn phương án, không nêu lí d
 export const mucQuiz = ["Đúng dưới 3 câu ở lần đầu, hoặc không làm lại câu sai.", "Đúng 3–4 câu ở lần đầu, sửa được sau khi đọc giải thích.", "Đúng 5 câu ở lần đầu, sửa đúng câu còn lại.", "Đúng cả 6 câu ngay lần đầu."];
 export const mucNhanh = n => { const nua = Math.ceil(n / 2); return [`Vững dưới ${nua} nội dung, kể cả sau khi xem học liệu bù.`, `Vững ${nua === n - 1 ? nua : `${nua}–${n - 1}`} nội dung sau khi xem học liệu bù.`, `Vững cả ${n} nội dung, có phần phải nhờ học liệu bù.`, `Vững cả ${n} nội dung ngay ở câu thứ nhất.`]; };
 /** rows: [mã, biểu hiện, bốn mức]. Mã TH để trống bốn mức thì lấy từ bộ mười chỉ báo của đề tài; các mã khác phải ghi mức riêng theo việc HS làm ở hoạt động đó. */
+const maTrong = text => [...new Set(nhieu(text).join(" ").match(/\b(?:TH|HT|N|T|V)\d{0,2}(?=\. )/g) ?? [])];
+/** Xếp các dòng của một rubric dưới tên hoạt động mà dòng ấy chấm, như phụ lục rubric trong luận án. Dòng chấm hai hoạt động thì nằm ở phần chung. */
+function theoHoatDong(bai, r) {
+  const hd = r.hd.map(so => bai.hoatDong.find(h => h.so === so)), nhom = new Map(r.hd.map(so => [so, []]));
+  for (const dong of r.dong) {
+    const rieng = dong.find(x => x?.o)?.o, noi = rieng ? [rieng] : hd.filter(h => maTrong(h.muctieu).includes(dong[0])).map(h => h.so);
+    if (!noi.length) throw new Error(`Bài ${bai.so}: dòng rubric ${dong[0]} "${dong[1]}" không thuộc hoạt động nào`);
+    const khoa = noi.join(" và "); nhom.set(khoa, [...(nhom.get(khoa) ?? []), dong]);
+  }
+  for (const h of hd) if (![...nhom].some(([khoa, dong]) => dong.length && khoa.split(" và ").includes(h.so))) throw new Error(`Bài ${bai.so}: hoạt động ${h.so} chưa có dòng rubric`);
+  return [...nhom].filter(([, dong]) => dong.length).flatMap(([khoa, dong]) => {
+    const h = hd.find(x => x.so === khoa);
+    return [[{ span: 6, text: h ? `Hoạt động ${h.so}. ${h.ten}` : `Chung cho hoạt động ${khoa}`, fill: "EEF2F0", bold: true }], ...dong.map(d => d.filter(x => !x?.o)).map(([ma, bieuhien, ...bon]) => [tenNangLuc(ma), bieuhien, ...(bon.length ? bon.flat() : TH[ma].slice(2).map(x => `${x}.`))])];
+  });
+}
 const rubrics = bai => [h1("IV. RUBRIC ĐÁNH GIÁ CÁC HOẠT ĐỘNG"),
-  p("Mỗi rubric dùng cho một nhóm hoạt động, mỗi dòng chấm một biểu hiện năng lực của HS. Mức 1, 2, 3, 4 ứng với 1, 2, 3, 4 điểm; điểm quy về thang 10 = tổng điểm : (4 × số dòng) × 10. GV công bố tiêu chí trước khi giao nhiệm vụ. Mỗi tiết GV quan sát kĩ 6–8 HS theo vòng, các HS khác chấm qua phiếu và dữ liệu trên web."),
+  p("Trong mỗi rubric, các dòng chấm được xếp theo từng hoạt động; mỗi dòng là một biểu hiện năng lực của HS, ghi kèm mã chỉ số và câu hỏi trong phiếu. Mức 1, 2, 3, 4 ứng với 1, 2, 3, 4 điểm; điểm quy về thang 10 = tổng điểm : (4 × số dòng) × 10. GV công bố tiêu chí trước khi giao nhiệm vụ. Mỗi tiết GV quan sát kĩ 6–8 HS theo vòng, các HS khác chấm qua phiếu và dữ liệu trên web."),
   ...(bai.ghiChuRubric ? [p(bai.ghiChuRubric)] : []),
-  ...bai.rubric.flatMap((r, i) => [p(`**Rubric ${i + 1}. ${r.ten}**`, { before: 60, after: 50, keep: true }), table([2.6, 3.1, 2.6, 2.6, 2.7, 2.9], [["Năng lực", "Biểu hiện", "Mức 1", "Mức 2", "Mức 3", "Mức 4"], ...r.dong.map(([ma, bieuhien, ...bon]) => [tenNangLuc(ma), bieuhien, ...(bon.length ? bon.flat() : TH[ma].slice(2).map(x => `${x}.`))])], { size: 11 }), gap(60)])];
+  ...bai.rubric.flatMap((r, i) => [p(`**Rubric ${i + 1}. ${r.ten}**`, { before: 60, after: 50, keep: true }), table([2.6, 3.1, 2.6, 2.6, 2.7, 2.9], [["Năng lực", "Biểu hiện", "Mức 1", "Mức 2", "Mức 3", "Mức 4"], ...theoHoatDong(bai, r)], { size: 11 }), gap(60)])];
 
 export const giaoAn = bai => [...dau(bai), ...mucTieu(bai), ...thietBi(bai), pageBreak(), h1("III. TIẾN TRÌNH DẠY HỌC"), ...bangTomTat(bai), ...chiTiet(bai), ...rubrics(bai)];
 export const TRO_LI = "Trợ lí AI trên web (nút Hỏi gợi ý): chỉ gợi mở từng bước, không đưa đáp án. HS ghi đã thử gì trước khi hỏi và tự kiểm chứng câu trả lời; GV xem số lần hỏi trên bảng tổng hợp.";

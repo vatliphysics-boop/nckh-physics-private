@@ -6,6 +6,7 @@ import { LESSON_LIST, LESSONS } from "@/data/lessons/all";
 import { blockArt, COVER, type ArtName } from "@/data/lessons/art";
 import { Art } from "@/components/lesson/Art";
 import { setIdentity, useIdentity } from "@/components/lesson/work";
+import { tidyClass } from "@/lib/lesson/class-view";
 import { CLASS_PATTERN, classLink, deploymentId } from "@/lib/lesson/submission";
 import { STAGES, type LessonCode, type Stage } from "@/lib/lesson/types";
 import { LESSON_PLANS } from "./plans";
@@ -13,70 +14,99 @@ import { QrCode } from "./QrCode";
 import styles from "./teacher.module.css";
 
 const noop = () => () => {};
+/** Tin nhắn soạn sẵn để dán vào nhóm lớp. Thầy cô sửa lại được trước khi chép. */
+function message(code: LessonCode, stage: Stage, link: string, sheet: boolean) {
+  const lesson = LESSONS[code], name = `bài ${code.slice(1)}, ${lesson.title}`, end = sheet ? "Làm xong các em bấm Nộp bài." : "Làm xong các em bấm Nộp bài, rồi gửi mã kết quả cho thầy cô.";
+  if (stage === "trong") return `Các em mở link này để làm việc nhóm trong tiết học ${name}:\n${link}`;
+  if (stage === "sau") return `Các em làm phần sau giờ của ${name} (${lesson.minutes.sau}):\n${link}\n${end}`;
+  return `Các em làm phần trước giờ của ${name} (${lesson.minutes.truoc}), xong trước buổi học tới:\n${link}\n${end}\nBạn nào không có máy thì đọc bài ${code.slice(1)} trong sách giáo khoa và làm phiếu giấy.`;
+}
+
 export function PrepareLesson() {
   const [code, setCode] = useState<LessonCode>("B23");
   const [stage, setStage] = useState<Stage>("truoc");
   const [klass, setKlass] = useState("");
   const [sheet, setSheet] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"tin" | "link" | "tay" | null>(null);
+  const [taken, setTaken] = useState<string | null>(null);
   const [identity] = useIdentity();
-  const big = useRef<HTMLDialogElement>(null);
+  const big = useRef<HTMLDialogElement>(null), draft = useRef<HTMLTextAreaElement>(null);
   const origin = useSyncExternalStore(noop, () => window.location.origin, () => "");
   const lesson = LESSONS[code], number = code.slice(1), plan = LESSON_PLANS.find(p => p.lesson === code)!;
   const sheetText = sheet ?? identity.deployment, id = sheetText.trim() ? deploymentId(sheetText) : null;
   const wrongSheet = sheetText.trim() !== "" && !id;
-  const link = origin && CLASS_PATTERN.test(klass) && !wrongSheet ? classLink(origin, code, stage, klass, id ?? undefined) : "";
+  const room = tidyClass(klass);
+  const link = origin && CLASS_PATTERN.test(room) && !wrongSheet ? classLink(origin, code, stage, room, id ?? undefined) : "";
   const stageName = STAGES.find(s => s.id === stage)!.name;
   const files: { art: ArtName; name: string; about: string; href: string; print?: boolean }[] = [
     { art: "giao-an", name: "Giáo án", about: `Word, ${plan.periods} tiết, có rubric`, href: plan.file },
     { art: "phu-luc", name: "Phụ lục", about: "Word, có đáp án và thẻ", href: plan.appendix },
     { art: "phieu-in", name: "Phiếu in", about: "PDF, dùng khi mất mạng", href: lesson.worksheet!, print: true },
   ];
+  async function copy(what: "tin" | "link") {
+    try { await navigator.clipboard.writeText(what === "tin" ? draft.current!.value : link); setCopied(what); }
+    catch { draft.current?.select(); setCopied("tay"); }
+  }
 
   return <div>
     <div className={styles.covers} role="group" aria-label="Chọn bài">
-      {LESSON_LIST.map(l => <button key={l.code} type="button" aria-pressed={l.code === code} onClick={() => { setCode(l.code); setCopied(false); }}>
+      {LESSON_LIST.map(l => <button key={l.code} type="button" aria-pressed={l.code === code} onClick={() => { setCode(l.code); setCopied(null); setTaken(null); }}>
         <Art name={COVER[l.code]} plain eager /><span><small>Bài {l.code.slice(1)}</small>{l.title}</span></button>)}
     </div>
+    <h3 className={styles.now}>Bài {number}. {lesson.title}</h3>
     <div className={styles.prep}>
-      <div className={styles.panel}>
-        <h3>Bài {number}. {lesson.title}</h3>
-        <ul className={styles.files}>{files.map(file => <li key={file.name}><a href={file.href} {...(file.print ? { target: "_blank", rel: "noreferrer" } : { download: true })}>
+      <section className={styles.panel} aria-labelledby="viec-1">
+        <h4 id="viec-1"><i>1</i>Tải giáo án<small>Trước tiết học một tuần</small></h4>
+        <ul className={styles.files}>{files.map(file => <li key={file.name}><a href={file.href} onClick={() => setTaken(file.print ? null : file.name)} {...(file.print ? { target: "_blank", rel: "noreferrer" } : { download: true })}>
           <Art name={file.art} plain /><b>{file.name}</b><span>{file.about}</span></a></li>)}</ul>
-      </div>
-      <div className={`${styles.panel} ${styles.inside}`}>
-        <h3>Các hoạt động của bài</h3>
-        {STAGES.map(s => <section key={s.id} className={styles.stage}>
-          <h4>{s.name}<small>{lesson.minutes[s.id]}</small></h4>
-          <ol>{lesson.blocks.filter(b => b.stage === s.id && !b.extra).map(b => <li key={b.id}><Link href={`/bai-hoc/${code}?giai-doan=${s.id}&gv=1#${b.id}`}><Art name={blockArt(code, b.id)} plain />{b.title}</Link></li>)}</ol>
-        </section>)}
-        <p className={styles.small}>Bấm vào một hoạt động để mở trên web kèm gợi ý cho giáo viên. Số hoạt động trong giáo án trùng với số ghi trên web.</p>
-      </div>
-      <form className={`${styles.panel} ${styles.form} ${styles.stick}`} onSubmit={e => e.preventDefault()}>
-        <h3>Gửi bài {number} cho lớp</h3>
+        <p role="status" className={styles.done} hidden={!taken}>{taken && `Đang tải ${taken.toLowerCase()} bài ${number}. Tệp nằm trong thư mục Tải xuống (Downloads) của máy, mở bằng Word.`}</p>
+      </section>
+      <form className={`${styles.panel} ${styles.form}`} aria-labelledby="viec-2" onSubmit={e => e.preventDefault()}>
+        <h4 id="viec-2"><i>2</i>Gửi bài cho lớp<small>Trước 2–3 ngày</small></h4>
         <div className={styles.pair}>
-          <label>Tên lớp<input value={klass} placeholder="12A1" maxLength={24} onChange={e => { setKlass(e.target.value.replace(/\s+/g, "")); setCopied(false); }} /></label>
-          <label>Phần cần làm<select value={stage} onChange={e => { setStage(e.target.value as Stage); setCopied(false); }}>{STAGES.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
+          <label>Tên lớp<input value={klass} placeholder="12A1" maxLength={24} onChange={e => { setKlass(e.target.value); setCopied(null); }} /></label>
+          <label>Phần cần làm<select value={stage} onChange={e => { setStage(e.target.value as Stage); setCopied(null); }}>{STAGES.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
         </div>
-        {link ? <div className={styles.share}>
-          <button type="button" className={styles.qr} onClick={() => big.current?.showModal()} aria-label="Phóng to mã QR"><QrCode text={link} /></button>
-          <div>
-            <button type="button" className={styles.main} onClick={async () => { try { await navigator.clipboard.writeText(link); setCopied(true); } catch { setCopied(false); } }}>{copied ? "Đã sao chép" : "Sao chép link"}</button>
-            <button type="button" className={styles.ghost} onClick={() => big.current?.showModal()}>Phóng to mã QR</button>
+        {link ? <>
+          <label>Tin nhắn gửi lớp, thầy cô sửa lại được<textarea key={link} ref={draft} rows={stage === "truoc" ? 9 : 5} defaultValue={message(code, stage, link, !!id)} onChange={() => setCopied(null)} /></label>
+          <button type="button" className={styles.go} onClick={() => copy("tin")}>{copied === "tin" ? "Đã chép tin nhắn" : "Chép tin nhắn"}</button>
+          <p role="status" className={styles.done} hidden={!copied}>{copied === "tay" ? "Máy không cho chép tự động. Chữ đã được bôi đen, thầy cô nhấn Ctrl và C để chép." : copied && "Đã chép. Mở nhóm Zalo của lớp, bấm vào ô nhắn tin, nhấn Ctrl và V rồi gửi."}</p>
+          <div className={styles.share}>
+            <button type="button" className={styles.qr} onClick={() => big.current?.showModal()} aria-label="Phóng to mã QR"><QrCode text={link} /></button>
+            <div>
+              <p className={styles.small}>Hoặc chiếu mã này cho cả lớp quét.</p>
+              <button type="button" className={styles.ghost} onClick={() => big.current?.showModal()}>Phóng to mã QR</button>
+              <button type="button" className={styles.ghost} onClick={() => copy("link")}>{copied === "link" ? "Đã sao chép" : "Sao chép link"}</button>
+            </div>
           </div>
-          <textarea className={styles.link} readOnly rows={3} aria-label="Link gửi lớp" value={link} onFocus={e => e.currentTarget.select()} />
-        </div> : <p className={styles.waiting}>Nhập tên lớp để có link và mã QR.</p>}
+        </> : <p className={styles.waiting}>Gõ tên lớp vào ô trên. Tin nhắn soạn sẵn và mã QR sẽ hiện ở đây.</p>}
         <details className={styles.ownBox} open={wrongSheet || undefined}>
           <summary>{id ? "Đã gắn Google Sheet" : "Nhận bài vào Google Sheet"}</summary>
-          <label>Đường dẫn nhận bài<input value={sheetText} placeholder="https://script.google.com/macros/s/…/exec" aria-invalid={wrongSheet} onChange={e => { setSheet(e.target.value); setCopied(false); const next = deploymentId(e.target.value); if (next || !e.target.value.trim()) setIdentity({ deployment: next ?? "" }); }} /></label>
+          <label>Đường dẫn nhận bài<input value={sheetText} placeholder="https://script.google.com/macros/s/…/exec" aria-invalid={wrongSheet} onChange={e => { setSheet(e.target.value); setCopied(null); const next = deploymentId(e.target.value); if (next || !e.target.value.trim()) setIdentity({ deployment: next ?? "" }); }} /></label>
           {wrongSheet && <p className={styles.alert} role="alert">Đường dẫn cần bắt đầu bằng https://script.google.com/macros/s/ và kết thúc bằng /exec.</p>}
           <p className={styles.small}><Link className={styles.inline} href="/giao-vien/nhan-bai">Cách tạo đường dẫn này, làm một lần</Link></p>
         </details>
-        <p className={styles.small}>{id ? "Học sinh bấm Nộp là bài vào thẳng bảng tính của thầy cô." : "Chưa gắn Google Sheet thì học sinh gửi lại mã kết quả qua Zalo, thầy cô dán vào bảng tổng hợp."}</p>
+        <p className={styles.small}>{id ? "Học sinh bấm Nộp là bài vào thẳng bảng tính của thầy cô." : "Không cần cài gì: học sinh gửi mã kết quả qua Zalo, thầy cô dán vào bảng tổng hợp ở việc 3."}</p>
       </form>
+      <section className={styles.panel} aria-labelledby="viec-3">
+        <h4 id="viec-3"><i>3</i>Xem lớp vướng ở đâu<small>Tối hôm trước</small></h4>
+        <div className={styles.step}><p>Biết em nào chưa làm, lớp dự đoán thế nào, câu nào nhiều em sai để giảng lại.</p><Link className={styles.ghost} href="/giao-vien/tong-hop">Mở bảng tổng hợp</Link></div>
+      </section>
+      <section className={styles.panel} aria-labelledby="viec-4">
+        <h4 id="viec-4"><i>4</i>Lên lớp<small>{lesson.minutes.trong}</small></h4>
+        <div className={styles.step}><p>Chiếu từng hoạt động theo đúng thứ tự trong giáo án. Cuối tiết, quay lại việc 2 để gửi phần Sau giờ.</p><Link className={styles.go} href={`/bai-hoc/${code}?giai-doan=trong&gv=1&chieu=1`}>Trình chiếu bài {number}</Link></div>
+      </section>
     </div>
+    <section className={`${styles.panel} ${styles.inside}`} aria-labelledby="rieng">
+      <h3 id="rieng">Mở riêng từng hoạt động</h3>
+      <p className={styles.small}>Bấm vào hình để xem trước, có gợi ý cho giáo viên. Số hoạt động trong giáo án trùng với số ghi trên web.</p>
+      {STAGES.map(s => <section key={s.id} className={styles.stage}>
+        <h4>{s.name}<small>{lesson.minutes[s.id]}</small></h4>
+        <ol>{lesson.blocks.filter(b => b.stage === s.id && !b.extra).map(b => <li key={b.id}><Link href={`/bai-hoc/${code}?giai-doan=${s.id}&gv=1#${b.id}`}><Art name={blockArt(code, b.id)} plain />{b.title}</Link></li>)}</ol>
+      </section>)}
+    </section>
     <dialog ref={big} className={styles.poster} aria-label="Mã QR để chiếu cho lớp" onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
-      <p>Lớp {klass}. Bài {number}, phần {stageName.toLowerCase()}</p>
+      <p>Lớp {room}. Bài {number}, phần {stageName.toLowerCase()}</p>
       {link && <QrCode text={link} />}
       <button type="button" className={styles.main} onClick={() => big.current?.close()}>Đóng</button>
     </dialog>

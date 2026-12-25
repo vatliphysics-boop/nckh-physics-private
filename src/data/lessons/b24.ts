@@ -288,7 +288,8 @@ export const B24: Lesson = {
       id: "infographic", stage: "sau", act: "3.1", type: "infographic", view: "sheet", kind: "infographic", yc: ["YC8"], sgk: "tr. 114–118",
       title: "Infographic: từ phân hạch tới bóng đèn", minutes: 4,
       lead: "Chạm vào từng phần của hình, rồi kể lại cho người nhà nghe trong một phút.",
-      product: "Một câu hỏi người nhà đã hỏi em",
+      product: "Câu hỏi của người nhà và câu trả lời của em",
+      ask: "Vận dụng: kể lại cho người nhà nghe. Người nhà hỏi gì, em trả lời thế nào?",
       teacher: "In khổ A3 dán ở lớp.",
     },
     {

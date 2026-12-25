@@ -1,5 +1,15 @@
 /* Bảng màu đi cùng bộ hình của phim: xanh đêm, giấy trắng ánh xanh, mực xanh đen.
    Ba màu α, β, γ chỉ dùng cho vật lí, không dùng để trang trí. */
+/* Mọi cỡ chữ tính theo rem, nên đổi cỡ ở đây là đổi cả trang. Thầy cô mắt kém bấm “Chữ to” trên đầu trang. */
+html { font-size: 100%; }
+html[data-chu="to"] { font-size: 119%; }
+/* Khi trình chiếu, trang bài học đã tự phóng to, không phóng hai lần. */
+html[data-chu="to"]:has([data-present="true"]) { font-size: 104%; }
+@media (max-width: 640px) {
+  html { font-size: 94.5%; }
+  html[data-chu="to"] { font-size: 110%; }
+}
+
 :root {
   color-scheme: light;
   --plate: #17214a;
@@ -59,6 +69,11 @@
   --content-width: 1240px;
   --sidebar-width: 248px;
   --topbar-height: 60px;
+  /* Phần đầu trang luôn dính trên cùng. Màn hình thấp thì thôi dính, xem dưới cùng tệp này. */
+  --sticky-top: var(--topbar-height);
   --shadow-card: none;
   --shadow-popover: 0 16px 40px rgb(23 33 74 / 18%);
 }
+
+/* Máy chiếu cũ, laptop nhỏ hoặc trình duyệt phóng 150%: màn hình thấp, nhường chỗ cho nội dung. */
+@media (max-height: 560px) { :root { --sticky-top: 0px; } }

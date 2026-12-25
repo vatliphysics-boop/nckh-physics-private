@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { STAGES, type Lesson, type Stage } from "@/lib/lesson/types";
+import { tidyClass } from "@/lib/lesson/class-view";
 import { blockDone, countedBlocks, CLASS_PATTERN, deploymentUrl, encodeSubmission, readableRow, stageAnswers, STUDENT_PATTERN, type Submission } from "@/lib/lesson/submission";
 import { Art } from "./Art";
 import { setIdentity, useIdentity, type WorkApi } from "./work";
@@ -25,6 +26,8 @@ async function post(item: Waiting) {
   const answer: unknown = await response.json();
   if (!answer || typeof answer !== "object" || (answer as { ok?: unknown }).ok !== true) throw new Error("Bảng tính từ chối bài nộp.");
 }
+/** Điện thoại mở được bảng chia sẻ thì gửi thẳng sang Zalo, khỏi chép rồi dán. */
+const canShare = () => typeof navigator.share === "function", still = () => () => {};
 const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 let flushing = false;
 /** Gửi lần lượt các bài đang chờ. Cả lớp bấm nộp cùng lúc thì mỗi máy tự giãn ra rồi thử lại. */
@@ -53,6 +56,7 @@ export function SubmitPanel({ lesson, stage, work, headingId }: { lesson: Lesson
   const [state, setState] = useState<"idle" | "sending" | "sent" | "waiting">("idle");
   const [code, setCode] = useState("");
   const [copied, setCopied] = useState(false);
+  const share = useSyncExternalStore(still, canShare, () => false);
   const queue = parseQueue(useSyncExternalStore(subscribe, readQueue, () => "[]"));
   const blocks = countedBlocks(lesson, stage);
   const left = blocks.filter(block => !blockDone(block, work.last));
@@ -89,7 +93,7 @@ export function SubmitPanel({ lesson, stage, work, headingId }: { lesson: Lesson
     {left.length > 0 && <ul className={styles.left}>{left.map(block => <li key={block.id}><a href={`#${block.id}`}>{block.title}</a></li>)}</ul>}
     </div><Art name="nop-bai" plain /></div>
     <div className={styles.who}>
-      <label htmlFor={`${id}-k`}>Lớp<input id={`${id}-k`} value={identity.klass} maxLength={24} autoComplete="off" placeholder="12A1" onChange={e => setIdentity({ klass: e.target.value.replace(/\s+/g, "") })} /></label>
+      <label htmlFor={`${id}-k`}>Lớp<input id={`${id}-k`} value={identity.klass} maxLength={24} autoComplete="off" placeholder="12A1" onChange={e => setIdentity({ klass: tidyClass(e.target.value) })} /></label>
       <label htmlFor={`${id}-s`}>Mã số của em<input id={`${id}-s`} value={identity.student} maxLength={24} autoComplete="off" placeholder="07" onChange={e => setIdentity({ student: e.target.value.replace(/\s+/g, "") })} /></label>
       <button type="button" className={styles.primary} disabled={!valid || empty || state === "sending"} onClick={submit}>{state === "sending" ? "Đang nộp…" : identity.deployment ? "Nộp cho thầy cô" : "Lấy mã kết quả"}</button>
     </div>
@@ -99,9 +103,12 @@ export function SubmitPanel({ lesson, stage, work, headingId }: { lesson: Lesson
       {(state === "waiting" || (state === "idle" && queue.length > 0)) && <p className={styles.feedback} data-state="note"><strong>Chưa gửi được vì mạng.</strong> Bài vẫn được giữ trên máy và sẽ tự gửi khi có mạng. Cần nộp gấp thì gửi mã bên dưới qua Zalo.</p>}
     </div>
     {code && (state !== "sent") && state !== "sending" && <div className={styles.code}>
-      <label htmlFor={`${id}-code`}>Mã kết quả. Sao chép cả đoạn rồi gửi cho thầy cô.</label>
+      <label htmlFor={`${id}-code`}>{share ? "Mã kết quả. Bấm Gửi cho thầy cô, chọn Zalo rồi chọn nhóm lớp." : "Mã kết quả. Sao chép cả đoạn rồi gửi cho thầy cô."}</label>
       <textarea id={`${id}-code`} readOnly rows={3} value={code} onFocus={e => e.currentTarget.select()} />
-      <button type="button" className={styles.primary} onClick={copy}>{copied ? "Đã sao chép" : "Sao chép mã"}</button>
+      <div className={styles.actions}>
+        {share && <button type="button" className={styles.primary} onClick={() => { navigator.share({ text: code }).catch(() => { /* Em đóng bảng chia sẻ: mã vẫn nằm trên màn hình. */ }); }}>Gửi cho thầy cô</button>}
+        <button type="button" className={share ? styles.quiet : styles.primary} onClick={copy}>{copied ? "Đã sao chép" : "Sao chép mã"}</button>
+      </div>
     </div>}
   </div>;
 }

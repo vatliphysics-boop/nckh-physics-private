@@ -8,7 +8,9 @@ test("lớp mẫu đọc được như bài nộp thật, có tên riêng để 
   const all = sampleClass();
   for (const item of all) assert.deepEqual(validateSubmission(item), item);
   assert.deepEqual(new Set(all.map(item => item.klass)), new Set([SAMPLE_CLASS]));
-  assert.ok(all.length < SAMPLE_SIZE && all.length > SAMPLE_SIZE - 6);
+  const before = all.filter(item => item.stage === "truoc");
+  assert.ok(before.length < SAMPLE_SIZE && before.length > SAMPLE_SIZE - 6 && all.some(item => item.stage === "sau"));
+  assert.equal(new Set(all.map(item => item.id)).size, all.length);
   assert.deepEqual(all, sampleClass());
 });
 

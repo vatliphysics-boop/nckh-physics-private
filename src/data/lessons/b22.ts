@@ -386,9 +386,10 @@ export const B22: Lesson = {
     },
     {
       id: "infographic", stage: "sau", act: "3.1", type: "infographic", view: "sheet", kind: "infographic", yc: ["YC6", "YC7"], sgk: "tr. 96–103",
-      title: "Infographic: phản ứng hạt nhân", minutes: 3,
-      lead: "Chạm vào từng phần của hình, rồi tự che lại và kể cho bạn nghe.",
-      product: "Lời kể ngắn không nhìn hình",
+      title: "Infographic: phản ứng hạt nhân", minutes: 4,
+      lead: "Chạm vào từng phần của hình để xem vì sao phản ứng toả năng lượng.",
+      product: "Một ví dụ phản ứng hạt nhân ngoài đời, kèm giải thích",
+      ask: "Vận dụng: kể một nơi trong tự nhiên hoặc đời sống có phản ứng hạt nhân toả năng lượng. Đó là phân hạch hay tổng hợp hạt nhân, vì sao toả năng lượng?",
       teacher: "In khổ A3 dán ở lớp.",
     },
     {

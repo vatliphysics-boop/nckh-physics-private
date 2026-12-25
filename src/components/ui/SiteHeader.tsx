@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SiteBrand } from "./SiteBrand";
 import { SITE_LINKS } from "./site-navigation";
+import { TextSize } from "./TextSize";
 import styles from "./SiteChrome.module.css";
 
 export function SiteHeader() {
@@ -16,6 +17,7 @@ export function SiteHeader() {
         return <Link key={item.href} href={item.href} className={styles.navLink} aria-current={active ? "page" : undefined}>{item.label}</Link>;
       })}
     </nav>
+    <TextSize />
   </div></header>;
 }
 

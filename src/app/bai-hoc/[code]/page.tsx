@@ -19,6 +19,6 @@ export default async function Page({ params, searchParams }: Props) {
   const wanted = one(query["giai-doan"]);
   const stage: Stage = STAGES.find(s => s.id === wanted)?.id ?? "truoc";
   return <PublicShell hideFooter>
-    <LessonPage key={`${code}-${stage}`} code={code} stage={stage} klass={one(query.lop)} deployment={one(query.nop)} teacherView={one(query.gv) === "1"} />
+    <LessonPage key={`${code}-${stage}`} code={code} stage={stage} klass={one(query.lop)} deployment={one(query.nop)} teacherView={one(query.gv) === "1"} startPresent={one(query.chieu) === "1"} />
   </PublicShell>;
 }

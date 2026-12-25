@@ -10,8 +10,9 @@ import styles from "@/components/teacher/teacher.module.css";
 export const metadata: Metadata = { title: "Giáo viên", description: "Chọn bài, gửi link cho lớp, xem lớp sai ở đâu, tải giáo án." };
 
 const TROUBLE: [string, string][] = [
+  ["Chữ nhỏ, khó đọc", "Bấm “Chữ to” ở góc trên bên phải, cả trang phóng to và máy nhớ cho lần sau. Cần to hơn nữa thì giữ phím Ctrl rồi nhấn dấu cộng."],
   ["Trường mất mạng", "Phát phiếu giấy (PDF). Phần mô phỏng thay bằng tung đồng xu hoặc hạt đậu hai màu, cách làm ghi trong phụ lục giáo án."],
-  ["Chỉ có một máy chiếu", "Bấm “Trình chiếu” trong bài. Lớp đoán trước bằng giơ tay, một bạn lên thao tác, cả lớp ghi vào phiếu."],
+  ["Chỉ có một máy chiếu", "Bấm “Trình chiếu” ở việc 4. Lớp đoán trước bằng giơ tay, một bạn lên thao tác, cả lớp ghi vào phiếu."],
   ["Học sinh không có điện thoại hoặc hết dung lượng", "Cho làm ở phòng máy, mượn máy bạn, hoặc đọc bản chữ của phim và làm phiếu giấy. Không trừ điểm vì thiếu máy."],
   ["Nhiều em chưa làm phần trước giờ", "Dành 8 phút đầu chiếu phim ở các điểm dừng rồi làm tiếp. Ghi lại tên hoạt động đã bỏ bớt."],
   ["Bấm Nộp mà không gửi được", "Bài vẫn nằm trong máy và tự gửi khi có mạng. Cần gấp thì học sinh sao chép mã kết quả gửi Zalo."],
@@ -33,7 +34,7 @@ export default function TeacherPage() {
       <a className={styles.start} href={GUIDE} target="_blank" rel="noreferrer">Mới dùng lần đầu? Mở cuốn hướng dẫn có hình từng bước</a>
     </div></header>
     <div className={styles.wrap}>
-      <section className={styles.section} aria-labelledby="tl"><h2 id="tl">Chuẩn bị một bài</h2><p className={styles.note}>Gửi link phần trước giờ khoảng hai, ba ngày trước tiết học.</p><PrepareLesson /></section>
+      <section className={styles.section} aria-labelledby="tl"><h2 id="tl">Chuẩn bị một bài</h2><p className={styles.note}>Chọn bài, rồi làm lần lượt bốn việc bên dưới.</p><PrepareLesson /></section>
 
       <section className={styles.section} aria-labelledby="cc"><h2 id="cc">Công cụ</h2>
         <ul className={styles.tools}>{TOOLS.map(tool => <li key={tool.href}><Link href={tool.href}><Art name={tool.art} plain /><b>{tool.name}</b><span>{tool.about}</span></Link></li>)}</ul>

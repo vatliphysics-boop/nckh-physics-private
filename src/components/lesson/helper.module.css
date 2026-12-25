@@ -1,28 +1,28 @@
 /* Nút nằm trong thanh dưới của trang bài học, khung trả lời mở ngay phía trên. */
 .dock { display: contents; }
-.trigger { min-height: 48px; padding: 0 18px; border: 2px solid var(--text-primary); border-radius: 12px; background: var(--gamma-glow); color: var(--text-primary); font-weight: 600; font-size: 16px; white-space: nowrap; }
+.trigger { min-height: 48px; padding: 0 18px; border: 2px solid var(--text-primary); border-radius: 12px; background: var(--gamma-glow); color: var(--text-primary); font-weight: 600; font-size: 1.0625rem; white-space: nowrap; }
 .trigger:hover { background: #ffd673; }
 .panel { position: fixed; z-index: 40; right: max(16px, calc((100vw - 1240px) / 2 + 24px)); bottom: 82px; width: min(420px, calc(100vw - 24px)); max-height: min(640px, calc(100dvh - 150px)); display: flex; flex-direction: column; overflow: hidden; border: 2px solid var(--text-primary); border-radius: 16px; background: var(--bg-surface); box-shadow: 0 18px 48px rgba(23, 33, 74, .26); }
 .panel header { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 18px; background: var(--text-primary); color: #fff; }
-.panel h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 24px; letter-spacing: 0; color: #fff; }
+.panel h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; letter-spacing: 0; color: #fff; }
 .panel header button { min-height: 44px; padding: 0 12px; border: 0; background: none; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-.body { overflow-y: auto; overscroll-behavior: contain; padding: 14px 18px 18px; font-size: 16px; line-height: 1.55; }
+.body { overflow-y: auto; overscroll-behavior: contain; padding: 14px 18px 18px; font-size: 1.0625rem; line-height: 1.55; }
 .body > p { margin: 0 0 12px; color: var(--text-secondary); }
-.body label { display: block; margin-bottom: 12px; font-weight: 600; font-size: 15.5px; }
-.body textarea { display: block; width: 100%; margin-top: 5px; padding: 10px 12px; border: 1px solid var(--border-dark); border-radius: var(--radius-sm); background: #fff; color: var(--text-primary); font: inherit; font-weight: 400; font-size: 16px; resize: vertical; }
-.main { min-height: 48px; width: 100%; border: 0; border-radius: var(--radius-sm); background: var(--text-primary); color: #fff; font-weight: 600; font-size: 16px; }
+.body label { display: block; margin-bottom: 12px; font-weight: 600; font-size: 1.0312rem; }
+.body textarea { display: block; width: 100%; margin-top: 5px; padding: 10px 12px; border: 1px solid var(--border-dark); border-radius: var(--radius-sm); background: #fff; color: var(--text-primary); font: inherit; font-weight: 400; font-size: 1.0625rem; resize: vertical; }
+.main { min-height: 48px; width: 100%; border: 0; border-radius: var(--radius-sm); background: var(--text-primary); color: #fff; font-weight: 600; font-size: 1.0625rem; }
 .main:disabled { background: var(--border-light); color: var(--text-muted); }
 .error { margin: 12px 0 0; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--semantic-danger-soft); color: var(--semantic-danger); }
 .answer { margin-top: 16px; padding-top: 14px; border-top: 2px solid var(--text-primary); overflow-wrap: anywhere; }
 .answer p { margin: 0 0 8px; }
 .answer a { text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
-.answer .nudge { padding-left: 14px; border-left: 4px solid var(--text-primary); font-size: 17.5px; font-weight: 600; line-height: 1.5; }
-.note { margin: 12px 0 0; font-size: 14.5px; color: var(--text-secondary); }
-.answer details, .outside { margin-top: 12px; font-size: 15px; }
+.answer .nudge { padding-left: 14px; border-left: 4px solid var(--text-primary); font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
+.note { margin: 12px 0 0; font-size: 1rem; color: var(--text-secondary); }
+.answer details, .outside { margin-top: 12px; font-size: 1rem; }
 .answer details summary, .outside summary { min-height: 32px; font-weight: 600; cursor: pointer; }
 .answer details p, .outside p { margin: 6px 0; color: var(--text-secondary); }
 .outside { padding-top: 12px; border-top: 1px solid var(--border); }
 .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.row button, .row a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--border-dark); border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text-primary); font-weight: 600; font-size: 15px; }
-@media (max-width: 620px) { .panel { right: 12px; bottom: 76px; } .trigger { padding: 0 14px; font-size: 15.5px; } }
+.row button, .row a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--border-dark); border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text-primary); font-weight: 600; font-size: 1rem; }
+@media (max-width: 620px) { .panel { right: 12px; bottom: 76px; } .trigger { padding: 0 14px; font-size: 1.0312rem; } }
 @media print { .dock { display: none; } }

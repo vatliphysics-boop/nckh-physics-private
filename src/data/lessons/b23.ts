@@ -361,7 +361,8 @@ export const B23: Lesson = {
       id: "infographic", stage: "sau", act: "3.1", type: "infographic", view: "rays", kind: "infographic", yc: ["YC13", "YC15"], sgk: "tr. 105–113",
       title: "Infographic: ba loại tia, ba cách giữ an toàn", minutes: 4,
       lead: "Chạm vào từng tia để đọc bản chất, khả năng đâm xuyên và một ứng dụng.",
-      product: "Ghi chú một điều em chưa biết trước đó",
+      product: "Một nơi có nguồn phóng xạ và cách giữ an toàn",
+      ask: "Vận dụng: ngoài đời em có thể gặp nguồn phóng xạ hoặc biển cảnh báo ở đâu? Chọn một nơi, cho biết nơi đó dùng tia nào và em giữ an toàn bằng cách nào.",
       teacher: "In khổ A3 dán ở lớp, hoặc chiếu lại trong 2 phút đầu tiết sau.",
     },
     {

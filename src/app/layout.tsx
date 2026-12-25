@@ -46,6 +46,9 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${fontSans.variable} ${fontMono.variable} ${fontDisplay.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("vlhn12.v1.chu")==="to")document.documentElement.dataset.chu="to"}catch(e){}` }} />
+      </head>
       <body>{children}</body>
     </html>
   );

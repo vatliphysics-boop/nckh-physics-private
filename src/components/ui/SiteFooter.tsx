@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LESSON_LIST } from "@/data/lessons/all";
 import { OUTCOME_SOURCE, TEXTBOOK, TEXTBOOK_NOTE } from "@/lib/lesson/outcomes";
+import { TextSize } from "./TextSize";
 import styles from "./SiteChrome.module.css";
 
 export function SiteFooter({ compact = false }: { compact?: boolean }) {
@@ -21,6 +22,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
         <p>Võ Đoàn Đăng Khôi, Nguyễn Bảo Thy, Bùi Ngọc Xuân Phương</p>
         <p>Giảng viên hướng dẫn: PGS.TS. Nguyễn Thị Nhị</p>
         <p>Khoa Sư phạm Khoa học Tự nhiên, Trường Đại học Sài Gòn. <Link href="/gioi-thieu">Về đề tài</Link></p>
+        <TextSize />
       </div>
     </div>
   </footer>;
