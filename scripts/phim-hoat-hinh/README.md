@@ -14,6 +14,8 @@ Mỗi phim là một tệp kịch bản trong `phim/`: lời thoại, tiếng đ
 2. Chạy `PHIM_TOOLS=<thư mục> node scripts/phim-hoat-hinh/dung.mjs B23 giong` để đọc lời và xem mốc dừng.
 3. Chạy với chữ `ve` để dựng phim từ giọng đã có, hoặc bỏ trống để làm cả hai việc.
 
+Mỗi phim có hai tệp: `b23.mp4` cho máy tính, máy chiếu và `b23-nhe.mp4` cho điện thoại, dung lượng chưa tới một nửa. Dựng phim xong thì bản nhẹ tự làm theo; muốn làm lại riêng bản nhẹ thì chạy với chữ `nhe`.
+
 Đọc lời mất khoảng 20 giây một câu trên máy bốn nhân. Câu nào không đổi thì dùng lại bản đã đọc; chỉ đổi cảm xúc hay nhịp thì chỉnh lại từ bản thô, không phải đọc lại từ đầu.
 
 `xem.mjs` in một bảng hình để soát nhanh, `nghe-lai.py` cho máy nghe lại phim đã trộn và chỉ ra câu nào bị nhạc che mất lời.

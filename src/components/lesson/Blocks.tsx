@@ -77,8 +77,11 @@ export function VideoBlock({ block, work }: Omit<Props<"video">, "code">) {
   return <div>
     <div className={styles.film} data-waiting={active !== null}>
     {!cues && !failed && <div className={styles.cinema} data-waiting={active !== null}>
-      <video ref={video} controls playsInline preload="metadata" poster={block.poster} src={block.src} controlsList="nodownload"
-        onTimeUpdate={guard} onSeeking={guard} onError={() => setFailed(true)}>
+      <video ref={video} controls playsInline preload="metadata" poster={block.poster} controlsList="nodownload"
+        onTimeUpdate={guard} onSeeking={guard}>
+        {/* Màn hình nhỏ lấy bản nhẹ để đỡ tốn dung lượng. Tệp cuối cùng cũng không mở được thì mới báo hỏng. */}
+        <source src={block.src} media="(min-width: 701px)" type="video/mp4" />
+        <source src={block.light} type="video/mp4" onError={() => setFailed(true)} />
         <track kind="captions" srcLang="vi" label="Tiếng Việt" src={block.captions} />
       </video>
       {active !== null && <p className={styles.waiting}>Phim đang chờ em trả lời</p>}

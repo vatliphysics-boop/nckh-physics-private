@@ -1,4 +1,4 @@
-/** Dựng phim từ kịch bản tới tệp mp4. PHIM_TOOLS=<thư mục công cụ> node dung.mjs B23 [giong|ve]. KHUC=2,3 chỉ vẽ lại vài khúc trong bốn khúc của phim. */
+/** Dựng phim từ kịch bản tới tệp mp4. PHIM_TOOLS=<thư mục công cụ> node dung.mjs B23 [giong|ve|nhe]. KHUC=2,3 chỉ vẽ lại vài khúc trong bốn khúc của phim; nhe chỉ làm lại bản nhẹ. */
 import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
 import path from "node:path";
@@ -12,6 +12,12 @@ const work = path.join(tools, "out", code); mkdirSync(work, { recursive: true })
 const python = path.join(tools, "giong/venv/bin/python"), at = name => path.join(work, name);
 const run = (cmd, args, env = {}) => new Promise((ok, bad) => spawn(cmd, args, { stdio: "inherit", env: { ...process.env, ...env } }).on("close", c => c ? bad(new Error(`${path.basename(cmd)} ${args[0]} dừng với mã ${c}`)) : ok()));
 
+/** Bản nhẹ cho điện thoại: khung nhỏ hơn, dung lượng chưa tới một nửa, mốc thời gian giữ nguyên. */
+function light() {
+  const name = path.join(root, "public/videos/phim", code.toLowerCase());
+  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", `${name}.mp4`, "-vf", "scale=960:540:flags=lanczos", "-c:v", "libx264", "-preset", "medium", "-tune", "animation", "-crf", "28", "-pix_fmt", "yuv420p", "-c:a", "aac", "-aac_coder", "fast", "-b:a", "80k", "-movflags", "+faststart", `${name}-nhe.mp4`], { stdio: "inherit" });
+}
+if (step === "nhe") { light(); process.exit(0); }
 writeFileSync(at("lines.json"), JSON.stringify(speechOf(film)));
 if (step !== "ve") await run(python, [path.join(here, "giong.py"), tools, at("lines.json"), path.join(tools, "out/giong-moi")]);
 if (step !== "ve") copyFileSync(path.join(tools, "out/giong-moi/voices.json"), at("voices.json"));
@@ -23,12 +29,14 @@ if (step === "phim" || step === "ve") {
   const khuc = process.env.KHUC?.split(",").map(Number) ?? Array.from({ length: n }, (_, i) => i);
   await Promise.all([...khuc.map(i => run("node", [path.join(here, "ve.mjs"), code, at("timeline.json"), "doan", String(cuts[i]), String(cuts[i + 1]), at(`d${i}.mp4`)])), run(python, [path.join(here, "am-thanh.py"), at("timeline.json"), at("tieng.wav")])]);
   writeFileSync(at("noi.txt"), Array.from({ length: n }, (_, i) => `file '${at(`d${i}.mp4`)}'`).join("\n"));
+  /* Tiếng lách cách của máy đếm rất gắt: lọc bớt phần trên 15 kHz và dùng bộ mã hoá đơn giản để tệp AAC không vọt quá ngưỡng. */
   const [ps, pc, po] = film.poster, poster = tl.scenes[ps].cues[pc] + po;
   const target = path.join(root, "public/videos/phim"), name = code.toLowerCase(); mkdirSync(target, { recursive: true });
-  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", at("noi.txt"), "-i", at("tieng.wav"), "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-2:LRA=9,alimiter=limit=0.56:level=false", "-ar", "48000", "-c:a", "aac", "-b:a", "112k", "-shortest", "-movflags", "+faststart", "-metadata", `title=${film.title}`, path.join(target, `${name}.mp4`)], { stdio: "inherit" });
+  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", at("noi.txt"), "-i", at("tieng.wav"), "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-2:LRA=9,lowpass=f=15000,alimiter=limit=0.56:level=false", "-ar", "48000", "-c:a", "aac", "-aac_coder", "fast", "-b:a", "112k", "-shortest", "-movflags", "+faststart", "-metadata", `title=${film.title}`, path.join(target, `${name}.mp4`)], { stdio: "inherit" });
   execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-ss", String(poster), "-i", path.join(target, `${name}.mp4`), "-frames:v", "1", "-q:v", "5", path.join(target, `${name}.jpg`)]);
   writeFileSync(path.join(target, `${name}.vi.vtt`), captions(tl));
   const file = path.join(root, "src/data/lessons/films.json"), films = JSON.parse(readFileSync(file, "utf8")), near = x => Math.round(x * 100) / 100;
   films[code] = { title: film.title, seconds: near(tl.seconds), checkpoints: Object.fromEntries(Object.entries(tl.checkpoints).map(([id, c]) => [id, near(c.at)])), resume: Object.fromEntries(Object.entries(tl.checkpoints).map(([id, c]) => [id, near(c.resume)])) };
   writeFileSync(file, `${JSON.stringify(films, null, 2)}\n`);
+  light();
 }

@@ -170,7 +170,7 @@ export function LessonPage({ code, stage, klass, deployment, teacherView }: { co
     </div>
 
     <div className={shell.bar}><div className={shell.barInner}>
-      <button type="button" className={shell.back} disabled={index === 0} onClick={() => move(steps[index - 1].id)}><span aria-hidden="true">←</span><span>Quay lại</span></button>
+      <button type="button" className={shell.back} aria-label="Quay lại" disabled={index === 0} onClick={() => move(steps[index - 1].id)}><span aria-hidden="true">←</span><span>Quay lại</span></button>
       {present ? <button type="button" className={shell.back} onClick={() => setPresent(false)}><span>Thoát trình chiếu</span></button> : <Helper lesson={lesson} stage={stage} work={work} />}
       <span className={shell.where} role="status">{current.block?.extra ? "Xem thêm" : `Bước ${index + 1}/${steps.length - extras.length}`}</span>
       {!onward ? <button type="button" className={shell.next} data-quiet={!finished(current)} onClick={() => move(following.id)}><span>Bước tiếp theo</span><span aria-hidden="true">→</span></button>

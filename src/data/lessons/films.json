@@ -35,20 +35,20 @@
   },
   "B23": {
     "title": "Bí mật trong ngăn kéo",
-    "seconds": 458.95,
+    "seconds": 433.84,
     "checkpoints": {
-      "tuphat": 46.96,
-      "mothat": 114.64,
-      "nuaconlai": 182.55,
-      "hoatdo": 284.36,
-      "batia": 344.12
+      "tuphat": 39.59,
+      "mothat": 111.82,
+      "nuaconlai": 169.86,
+      "hoatdo": 258.89,
+      "batia": 306.37
     },
     "resume": {
-      "tuphat": 49.96,
-      "mothat": 117.64,
-      "nuaconlai": 185.55,
-      "hoatdo": 287.36,
-      "batia": 347.12
+      "tuphat": 42.59,
+      "mothat": 114.82,
+      "nuaconlai": 172.86,
+      "hoatdo": 261.89,
+      "batia": 309.37
     }
   },
   "B24": {

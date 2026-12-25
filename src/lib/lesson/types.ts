@@ -83,7 +83,7 @@ type Base = {
   extra?: boolean;
 };
 export type Block = Base & (
-  | { type: "video"; src: string; poster: string; captions: string; seconds: number; checkpoints: Checkpoint[]; credit: string }
+  | { type: "video"; src: string; /** Bản nhẹ cho màn hình nhỏ. */ light: string; poster: string; captions: string; seconds: number; checkpoints: Checkpoint[]; credit: string }
   | { type: "predict"; items: Prediction[] }
   | { type: "quiz"; items: Choice[] }
   | { type: "exercises"; items: Exercise[] }

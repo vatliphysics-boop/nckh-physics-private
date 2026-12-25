@@ -14,6 +14,7 @@ export function film(code: LessonCode, lead: string, teacher: string, yc: Outcom
     title: timing.title ? `Phim: ${timing.title}` : "Xem phim, dừng lại trả lời", minutes, lead,
     product: "Câu trả lời ở từng điểm dừng", teacher,
     src: `/videos/phim/${code.toLowerCase()}.mp4`,
+    light: `/videos/phim/${code.toLowerCase()}-nhe.mp4`,
     poster: `/videos/phim/${code.toLowerCase()}.jpg`,
     captions: `/videos/phim/${code.toLowerCase()}.vi.vtt`,
     seconds: timing.seconds,

@@ -1,8 +1,9 @@
 .guide { list-style: none; counter-reset: buoc; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .guide li { counter-increment: buoc; display: flex; flex-direction: column; align-items: flex-start; padding: 0 0 18px; border: 2px solid var(--text-primary); border-radius: 18px; overflow: hidden; background: var(--bg-surface); }
-.guide h3 { margin: 16px 18px 4px; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
-.guide h3::before { content: counter(buoc) ". "; }
+.guide h2 { margin: 16px 18px 4px; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.guide h2::before { content: counter(buoc) ". "; }
 .guide li > p { margin: 0 18px; font-size: 15.5px; line-height: 1.55; color: var(--text-secondary); }
+.guide li > .tip { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 14.5px; }
 .guide li > p a { text-decoration: underline; text-underline-offset: 3px; }
 .guide li > input { max-width: calc(100% - 36px); min-width: 0; min-height: 46px; margin: 4px 18px 0; padding: 0 12px; border: 2px solid var(--border-dark); border-radius: 10px; background: var(--bg-surface); color: var(--text-primary); font: inherit; font-size: 14.5px; }
 .do { min-height: 46px; margin: 12px 18px; padding: 0 18px; border: 2px solid var(--text-primary); border-radius: 10px; background: var(--text-primary); color: #fff; font-weight: 600; font-size: 15.5px; }

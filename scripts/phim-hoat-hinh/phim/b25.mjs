@@ -1,7 +1,7 @@
 /** Bài 25. Bài tập về vật lí hạt nhân. Mẩu gỗ và số đếm trong phim là ví dụ do nhóm đặt ra. */
 import { M, NEN, W, clamp, lac, mix, mo, out, pop, smooth } from "../khoi.mjs";
 import { cay, denPha, dongDau, dongHoTron, hoKhaoCo, hoSo, hopDa, khucGo, kinhLup, ma, mayDem, nuiLua, ongMuc } from "../dung-cu.mjs";
-import { ketPhim, phaoGiay } from "../chung.mjs";
+import { ketPhim, phaoGiay, theLat } from "../chung.mjs";
 const CAT = NEN.cat, C14 = { A: 14, Z: 6, mau: "#2f8f9f", mauP: "#ff7a5c", mauN: "#6fc4cf" }, MAU = "#2f8f9f";
 const c14 = (p, s, x, y, r, o = {}) => p.nv("nn", x, y, r, s.T, { ...C14, noi: s.say("c14"), ...o });
 const tt = (p, s, x, y, k, o = {}) => p.nguoi("tt", x, y, k, s.T, { vong: M.xanh, noi: s.say("tt"), ...o });
@@ -107,7 +107,7 @@ export const film = {
       ],
       draw(p, s, c) {
         const e = s.on(1, .45), t = s.on(3, .45); if (e < 1) p.at(-e * 1300, 0, q => { q.ban(90, 594, 1100, 66, c); khucGo(q, 290, 500, .98); [0, 10000, 30000, 50000].forEach((v, i) => ongMuc(q, 600 + i * 160, 560, 96, 330, 2 ** (-v / 5730) * s.on(0, .6, i * .4), MAU, i === 3 ? "50 000 năm" : nam(v))); q.nhan_("gần như không còn gì", 1080, 178, s.k(0, .4, 2.4), { size: 27, color: "#c8283a" }); });
-        if (e > 0) p.at((1 - e) * 1300, 0, q => { q.chu("Ba bước phá án", 640, 128, s.k(1, .6, .6) * (1 - t), { size: 96, color: c.ink }); [["1", "Còn lại hay", "đã phân rã?", M.do], ["2", "Bằng mấy", "chu kì?", M.xanh], ["3", "Đổi đơn vị", "rồi thay số", M.dat]].forEach(([n, a, b, mau], i) => { const k = clamp(s.since(`b${i}`) / .5), hien = s.k(1, .4, .7 + i * .22), lat = Math.abs(Math.cos(k * Math.PI)); if (hien <= 0) return; q.at(mix(240 + i * 400, 760 + i * 180, t), mix(390, 300, t), h => { h.rect(-168 + 6, -186 + 12, 336, 372, "rgba(40,20,60,.16)", { r: 30 }); h.rect(-168, -186, 336, 372, k < .5 ? mau : "#ffffff", { r: 30 }); if (k < .5) { h.circle(0, 0, 92, mo("#ffffff", .22)); h.text(n, 0, 48, { size: 140, weight: 700, color: "#ffffff" }); return; } h.circle(0, -70, 78, mau); h.text(n, 0, -34, { size: 104, weight: 700, color: "#ffffff" }); h.text(a, 0, 74, { size: 38, weight: 700, color: M.ink }); h.text(b, 0, 126, { size: 38, weight: 700, color: M.ink }); }, { scale: pop(hien) * mix(1, .5, t), sx: Math.max(.04, lat) }); }); });
+        if (e > 0) p.at((1 - e) * 1300, 0, q => { q.chu("Ba bước phá án", 640, 128, s.k(1, .6, .6) * (1 - t), { size: 96, color: c.ink }); [["1", "Còn lại hay", "đã phân rã?", M.do], ["2", "Bằng mấy", "chu kì?", M.xanh], ["3", "Đổi đơn vị", "rồi thay số", M.dat]].forEach(([n, a, b, mau], i) => { theLat(q, mix(240 + i * 400, 760 + i * 180, t), mix(390, 300, t), 336, 372, { hien: s.k(1, .4, .7 + i * .22), lat: clamp(s.since(`b${i}`) / .5), mau, mat: n, scale: mix(1, .5, t) }, h => { h.circle(0, -70, 78, mau); h.text(n, 0, -34, { size: 104, weight: 700, color: "#ffffff" }); h.text(a, 0, 74, { size: 38, weight: 700, color: M.ink }); h.text(b, 0, 126, { size: 38, weight: 700, color: M.ink }); }); }); });
         if (t > 0) tt(p, s, 330, 400, 2 * pop(t), { nhin: .5, vui: "vui" }); phaoGiay(p, s.k("ket", 2.6)); ketPhim(p, s.on("ket", .6, 1), c, "Vụ án mẩu gỗ cổ", ["Bài 25. Bài tập về vật lí hạt nhân", "Mẩu gỗ và số đếm trong phim là ví dụ do nhóm đặt ra, không phải số đo thật.", "Giọng đọc tổng hợp VieNeu-TTS v3 Turbo (Apache 2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
       },
     },

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import films from "@/data/lessons/films.json";
 import { LESSON_LIST } from "@/data/lessons/all";
 
@@ -15,6 +15,8 @@ for (const lesson of LESSON_LIST) test(`phim bài ${lesson.code}: tệp, mốc d
   const block = lesson.blocks.find(b => b.type === "video")!;
   const timing = films[lesson.code], length = seconds(`public${block.src}`);
   assert.ok(Math.abs(length - timing.seconds) < .5, `tệp dài ${length} giây, films.json ghi ${timing.seconds}`);
+  assert.ok(Math.abs(seconds(`public${block.light}`) - length) < .3, "bản nhẹ dài bằng bản đầy đủ");
+  assert.ok(statSync(`public${block.light}`).size < statSync(`public${block.src}`).size * .6, "bản nhẹ phải nhẹ hơn hẳn");
   assert.deepEqual(Object.keys(timing.checkpoints), block.checkpoints.map(c => c.id), "đủ và đúng thứ tự câu hỏi nhúng");
   let last = 0;
   for (const point of block.checkpoints) { assert.ok(point.at > last && point.resume > point.at && point.resume < timing.seconds, point.id); last = point.resume; }
