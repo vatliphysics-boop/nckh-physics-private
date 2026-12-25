@@ -10,6 +10,9 @@
 .title a { text-decoration: underline; text-underline-offset: 3px; }
 .title h1 { margin: 0 0 4px; color: var(--plate-text); font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 3vw, 38px); line-height: 1.06; letter-spacing: 0; text-wrap: balance; }
 .question { margin: 0; font-size: 16px; line-height: 1.5; color: var(--plate-text); text-wrap: balance; }
+.owner { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; margin-top: 6px; font-size: 14px; color: var(--plate-muted); }
+.owner button { min-height: 40px; padding: 0; border: 0; background: none; color: var(--plate-text); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.owner button:focus-visible { outline: 3px solid var(--beta-glow); outline-offset: 2px; }
 .stages { display: grid; grid-template-columns: repeat(3, minmax(0, 190px)); gap: 6px; margin-top: 12px; }
 .stages a { display: flex; flex-direction: column; justify-content: center; min-height: 52px; padding: 5px 16px; background: rgb(39 52 107 / 92%); border-radius: 12px 12px 0 0; color: var(--plate-text); }
 .stages b { font-weight: 600; font-size: 16.5px; }
@@ -112,4 +115,4 @@
   .back span:last-child:not(:only-child) { display: none; }
   .next { flex: 1; max-width: none; min-width: 0; padding: 0 14px; }
 }
-@media print { .bar, .rail, .head :is(.cover, .stages) { display: none; } .layout { display: block; } }
+@media print { .bar, .rail, .head :is(.cover, .stages, .owner) { display: none; } .layout { display: block; } }

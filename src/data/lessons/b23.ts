@@ -255,10 +255,10 @@ export const B23: Lesson = {
         },
         {
           id: "nguoinha", slip: "Nhầm bị chiếu xạ với nhiễm chất phóng xạ",
-          scene: "Bà em vừa điều trị bằng iốt phóng xạ. Bác sĩ dặn mấy ngày đầu cả nhà ngồi cách bà vài mét và không ngồi lâu.",
+          scene: "Bà em vừa điều trị tuyến giáp bằng iodine phóng xạ. Bác sĩ dặn mấy ngày đầu cả nhà ngồi cách bà vài mét và không ngồi lâu.",
           prompt: "Lời dặn này nhằm mục đích gì?",
-          options: ["Vì người bà nay đã độc hại mãi mãi", "Giảm liều chiếu xạ cho người nhà trong lúc thuốc còn hoạt độ cao", "Vì bệnh tuyến giáp dễ lây"],
-          answer: 1, explain: "Iốt phóng xạ trong người bà giảm dần theo thời gian. Ngồi xa và ngắn trong vài ngày đầu giúp người nhà nhận liều thấp nhất.",
+          options: ["Vì người bà nay đã độc hại mãi mãi", "Giảm liều chiếu xạ cho người nhà trong lúc độ phóng xạ của thuốc còn cao", "Vì bệnh tuyến giáp dễ lây"],
+          answer: 1, explain: "Iodine phóng xạ trong người bà giảm dần theo thời gian. Ngồi xa và ngắn trong vài ngày đầu giúp người nhà nhận liều thấp nhất.",
           principles: [
             { id: "tg", label: "Giảm thời gian ở gần", right: true },
             { id: "kc", label: "Tăng khoảng cách", right: true },

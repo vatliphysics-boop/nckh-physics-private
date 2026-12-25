@@ -168,7 +168,7 @@ export const B21: Lesson = {
     {
       id: "kichthuoc", stage: "trong", act: "2.3", period: 1, type: "exercises", kind: "cau-hoi", yc: ["YC1"], sgk: "tr. 92–94",
       title: "Ước lượng kích thước hạt nhân", minutes: 23,
-      lead: "Ghi phép tính vào phiếu rồi nhập đáp số.",
+      lead: "Gần mười nghìn hạt α mới có một hạt bật ngược, vậy hạt nhân phải rất nhỏ. Nhỏ cỡ nào? Ghi phép tính vào phiếu rồi nhập đáp số.",
       product: "Ba phép tính có đơn vị",
       teacher: "Bài 3 cho kết quả khác Bảng 21.1 của bản mẫu sách. Để học sinh ghi nhận sự lệch và bàn về giới hạn của công thức gần đúng, không sửa số cho khớp.",
       items: [

@@ -87,12 +87,25 @@ export function useWork(code: LessonCode): WorkApi {
   return { ...work, ...actions };
 }
 
+const EMPTY_DRAFT: Record<string, string> = {};
+/** Phần đang làm dở, chưa chốt. Giữ trong máy để tải lại trang không mất; không tính là đã làm và không đưa vào bài nộp. */
+export function useDraft(code: LessonCode, block: string): [Record<string, string>, (next: Record<string, string>) => void] {
+  const key = `${workKey(code)}.nhap.${block}`;
+  return [useSyncExternalStore(subscribe, () => load(key, strings), () => EMPTY_DRAFT), next => save(key, next)];
+}
+
 export function useIdentity(): [Identity, (next: Partial<Identity>) => void] {
   const identity = useSyncExternalStore(subscribe, readIdentity, () => EMPTY_IDENTITY);
   return [identity, setIdentity];
 }
 export function setIdentity(next: Partial<Identity>) {
   save(IDENTITY_KEY, { ...readIdentity(), ...next });
+}
+/** Em khác dùng cùng máy: bỏ mọi bài làm và mã số của em trước. Giữ lớp, nơi nhận bài và các bài đang chờ gửi. */
+export function resetDevice() {
+  try { for (const key of Object.keys(localStorage)) if (/^vlhn12\.v1\.B\d\d/.test(key)) localStorage.removeItem(key); } catch { /* Trình duyệt chặn lưu thì chỉ còn phần trong bộ nhớ. */ }
+  for (const key of [...memory.keys()]) if (key !== IDENTITY_KEY) memory.delete(key);
+  setIdentity({ student: "" });
 }
 
 const noop = () => () => {};
