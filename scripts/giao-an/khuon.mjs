@@ -88,10 +88,25 @@ export const mucDuDoan = canCu => ["Chỉ chọn phương án, không nêu lí d
 export const mucQuiz = ["Đúng dưới 3 câu ở lần đầu, hoặc không làm lại câu sai.", "Đúng 3–4 câu ở lần đầu, sửa được sau khi đọc giải thích.", "Đúng 5 câu ở lần đầu, sửa đúng câu còn lại.", "Đúng cả 6 câu ngay lần đầu."];
 export const mucNhanh = n => { const nua = Math.ceil(n / 2); return [`Vững dưới ${nua} nội dung, kể cả sau khi xem học liệu bù.`, `Vững ${nua === n - 1 ? nua : `${nua}–${n - 1}`} nội dung sau khi xem học liệu bù.`, `Vững cả ${n} nội dung, có phần phải nhờ học liệu bù.`, `Vững cả ${n} nội dung ngay ở câu thứ nhất.`]; };
 /** rows: [mã, biểu hiện, bốn mức]. Mã TH để trống bốn mức thì lấy từ bộ mười chỉ báo của đề tài; các mã khác phải ghi mức riêng theo việc HS làm ở hoạt động đó. */
+const maTrong = text => [...new Set(nhieu(text).join(" ").match(/\b(?:TH|HT|N|T|V)\d{0,2}(?=\. )/g) ?? [])];
+/** Xếp các dòng của một rubric dưới tên hoạt động mà dòng ấy chấm, như phụ lục rubric trong luận án. Dòng chấm hai hoạt động thì nằm ở phần chung. */
+function theoHoatDong(bai, r) {
+  const hd = r.hd.map(so => bai.hoatDong.find(h => h.so === so)), nhom = new Map(r.hd.map(so => [so, []]));
+  for (const dong of r.dong) {
+    const rieng = dong.find(x => x?.o)?.o, noi = rieng ? [rieng] : hd.filter(h => maTrong(h.muctieu).includes(dong[0])).map(h => h.so);
+    if (!noi.length) throw new Error(`Bài ${bai.so}: dòng rubric ${dong[0]} "${dong[1]}" không thuộc hoạt động nào`);
+    const khoa = noi.join(" và "); nhom.set(khoa, [...(nhom.get(khoa) ?? []), dong]);
+  }
+  for (const h of hd) if (![...nhom].some(([khoa, dong]) => dong.length && khoa.split(" và ").includes(h.so))) throw new Error(`Bài ${bai.so}: hoạt động ${h.so} chưa có dòng rubric`);
+  return [...nhom].filter(([, dong]) => dong.length).flatMap(([khoa, dong]) => {
+    const h = hd.find(x => x.so === khoa);
+    return [[{ span: 6, text: h ? `Hoạt động ${h.so}. ${h.ten}` : `Chung cho hoạt động ${khoa}`, fill: "EEF2F0", bold: true }], ...dong.map(d => d.filter(x => !x?.o)).map(([ma, bieuhien, ...bon]) => [tenNangLuc(ma), bieuhien, ...(bon.length ? bon.flat() : TH[ma].slice(2).map(x => `${x}.`))])];
+  });
+}
 const rubrics = bai => [h1("IV. RUBRIC ĐÁNH GIÁ CÁC HOẠT ĐỘNG"),
-  p("Mỗi rubric dùng cho một nhóm hoạt động, mỗi dòng chấm một biểu hiện năng lực của HS. Mức 1, 2, 3, 4 ứng với 1, 2, 3, 4 điểm; điểm quy về thang 10 = tổng điểm : (4 × số dòng) × 10. GV công bố tiêu chí trước khi giao nhiệm vụ. Mỗi tiết GV quan sát kĩ 6–8 HS theo vòng, các HS khác chấm qua phiếu và dữ liệu trên web."),
+  p("Trong mỗi rubric, các dòng chấm được xếp theo từng hoạt động; mỗi dòng là một biểu hiện năng lực của HS, ghi kèm mã chỉ số và câu hỏi trong phiếu. Mức 1, 2, 3, 4 ứng với 1, 2, 3, 4 điểm; điểm quy về thang 10 = tổng điểm : (4 × số dòng) × 10. GV công bố tiêu chí trước khi giao nhiệm vụ. Mỗi tiết GV quan sát kĩ 6–8 HS theo vòng, các HS khác chấm qua phiếu và dữ liệu trên web."),
   ...(bai.ghiChuRubric ? [p(bai.ghiChuRubric)] : []),
-  ...bai.rubric.flatMap((r, i) => [p(`**Rubric ${i + 1}. ${r.ten}**`, { before: 60, after: 50, keep: true }), table([2.6, 3.1, 2.6, 2.6, 2.7, 2.9], [["Năng lực", "Biểu hiện", "Mức 1", "Mức 2", "Mức 3", "Mức 4"], ...r.dong.map(([ma, bieuhien, ...bon]) => [tenNangLuc(ma), bieuhien, ...(bon.length ? bon.flat() : TH[ma].slice(2).map(x => `${x}.`))])], { size: 11 }), gap(60)])];
+  ...bai.rubric.flatMap((r, i) => [p(`**Rubric ${i + 1}. ${r.ten}**`, { before: 60, after: 50, keep: true }), table([2.6, 3.1, 2.6, 2.6, 2.7, 2.9], [["Năng lực", "Biểu hiện", "Mức 1", "Mức 2", "Mức 3", "Mức 4"], ...theoHoatDong(bai, r)], { size: 11 }), gap(60)])];
 
 export const giaoAn = bai => [...dau(bai), ...mucTieu(bai), ...thietBi(bai), pageBreak(), h1("III. TIẾN TRÌNH DẠY HỌC"), ...bangTomTat(bai), ...chiTiet(bai), ...rubrics(bai)];
 export const TRO_LI = "Trợ lí AI trên web (nút Hỏi gợi ý): chỉ gợi mở từng bước, không đưa đáp án. HS ghi đã thử gì trước khi hỏi và tự kiểm chứng câu trả lời; GV xem số lần hỏi trên bảng tổng hợp.";
