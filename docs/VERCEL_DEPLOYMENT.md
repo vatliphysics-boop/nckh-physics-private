@@ -1,5 +1,7 @@
 # Triển khai Vercel và xuất bản GitHub private
 
+> Bản web từ tháng 12/2026 không cần Supabase, không cần biến môi trường. Làm theo mục “Đưa web lên mạng bằng Vercel” trong README. Phần dưới là ghi chép cho cổng đăng nhập cũ.
+
 ## Trạng thái
 
 Chưa triển khai thật. Build local không đồng nghĩa Supabase, đăng nhập, Storage và các thao tác giáo viên hoạt động trên Vercel. Xem kết quả thực tế trong BAO_CAO_CHUAN_BI_GITHUB.md.

@@ -1,44 +1,15 @@
-import Link from "next/link";
-import { PortalShell } from "@/components/PortalShell";
-import { LearningLibrary } from "@/components/learning/LearningLibrary";
-export default async function OpenLearningPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ type?: string; bai?: string; resource?: string }>;
-}) {
-  const { type, bai, resource } = await searchParams;
-  return (
-    <PortalShell
-      role="student"
-      active="materials"
-      publicLibrary
-      account={
-        <Link href="/login" className="btn small">
-          Đăng nhập lớp học
-        </Link>
-      }
-    >
-      <header className="page-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "16px" }}>
-        <div>
-          <p className="page-kicker">Vật lí 12 · B21–B25</p>
-          <h1>Chương 4: Vật lí hạt nhân</h1>
-          <p className="page-description">
-            B21–B25: thí nghiệm 3D nhiều góc nhìn, kiến thức, video, phiếu học
-            tập và hoạt động nhóm. Kết quả ở đây dùng tự luyện; nộp bài qua lớp
-            học sau khi đăng nhập.
-          </p>
-        </div>
-        <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-          <Link className="btn" href="/hoc-lieu/phong-hat-nhan">Mô hình và video B21–B25</Link>
-          <Link className="btn" href="/hoc-lieu/lop-hoc-dao-nguoc">
-            Cách tổ chức lớp học · Việc của GV &amp; HS
-          </Link>
-          <Link className="btn primary" href="/demo-lesson">
-            Tiến trình 3 giai đoạn →
-          </Link>
-        </div>
-      </header>
-      <LearningLibrary key={`${type}-${bai}-${resource}`} initialType={type} initialLesson={bai} initialResource={resource} />
-    </PortalShell>
-  );
+import type { Metadata } from "next";
+import { PublicShell } from "@/app/PublicShell";
+import { Library } from "@/components/library/Library";
+import { LIBRARY_KINDS } from "@/data/lessons/library";
+import { isLessonCode } from "@/lib/lesson/types";
+import styles from "@/components/teacher/teacher.module.css";
+export const metadata: Metadata = { title: "Kho học liệu", description: "Phim, mô phỏng, quiz, infographic, tình huống, trò chơi và tài liệu in cho năm bài." };
+export default async function LibraryPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const query = await searchParams, one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
+  const lesson = one(query.bai), kind = one(query.loai);
+  return <PublicShell>
+    <header className={styles.band}><div className={styles.bandInner}><h1>Kho học liệu</h1><p>Mở một ngăn để lấy phim, mô phỏng hay tờ phiếu. Muốn dạy trọn bài thì vào mục Bài học.</p></div></header>
+    <div className={styles.wrap}><Library lesson={isLessonCode(lesson) ? lesson : ""} kind={kind in LIBRARY_KINDS ? kind : ""} all={one(query["tat-ca"]) === "1"} /></div>
+  </PublicShell>;
 }

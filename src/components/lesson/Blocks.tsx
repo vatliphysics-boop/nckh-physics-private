@@ -1,0 +1,377 @@
+"use client";
+
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
+import dynamic from "next/dynamic";
+import { blockArt, itemArt } from "@/data/lessons/art";
+import { SELF_LEVELS } from "@/data/lessons/shared";
+import { withinTolerance } from "@/lib/lesson/scoring";
+import { qid, type BlockOf, type Lesson, type LessonCode, type Stage } from "@/lib/lesson/types";
+import { Art } from "./Art";
+import { Pager, type PageState } from "./Pager";
+import { Question, TextAnswer } from "./Question";
+import { Rich } from "./Rich";
+import { hasSim, LessonSim } from "./sims";
+import type { WorkApi } from "./work";
+import styles from "./lesson.module.css";
+
+const PhysicsActivity = dynamic(() => import("@/components/physics/FixedPhysicsActivityRenderer").then(m => m.FixedPhysicsActivityRenderer), {
+  ssr: false,
+  loading: () => <p className={styles.hint}>Đang mở mô phỏng…</p>,
+});
+
+type Props<T extends import("@/lib/lesson/types").Block["type"]> = { block: BlockOf<T>; work: WorkApi; code: LessonCode };
+
+const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, "0")}`;
+
+type Cue = { start: number; text: string };
+function parseCaptions(vtt: string): Cue[] {
+  return vtt.split(/\r?\n\r?\n/).flatMap(part => {
+    const lines = part.split(/\r?\n/), at = lines.findIndex(line => line.includes("-->"));
+    if (at < 0) return [];
+    const time = lines[at].split("-->")[0].trim().split(":").map(Number);
+    return [{ start: time.reduce((sum, n) => sum * 60 + n, 0), text: lines.slice(at + 1).join(" ") }];
+  });
+}
+
+/* ---------- Phim có điểm dừng ---------- */
+export function VideoBlock({ block, work }: Omit<Props<"video">, "code">) {
+  const video = useRef<HTMLVideoElement>(null), panel = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<number | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [cues, setCues] = useState<Cue[] | null>(null);
+  const [message, setMessage] = useState("");
+  const points = block.checkpoints;
+  const answered = (index: number) => work.last[qid(block.id, points[index].id)] !== undefined;
+  const nextOpen = points.findIndex((_, index) => !answered(index));
+
+  function guard() {
+    const player = video.current;
+    if (!player || nextOpen < 0) return;
+    const at = points[nextOpen].at;
+    if (at > 0 && player.currentTime >= at - 0.05) {
+      player.pause();
+      if (player.currentTime > at + 0.4) player.currentTime = at;
+      if (active !== nextOpen) {
+        if (document.fullscreenElement) void document.exitFullscreen();
+        setActive(nextOpen);
+      }
+    }
+  }
+  useEffect(() => { if (active !== null) panel.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [active]);
+
+  async function openText() {
+    if (cues) { setCues(null); return; }
+    try {
+      const response = await fetch(block.captions);
+      if (!response.ok) throw new Error();
+      setCues(parseCaptions(await response.text()));
+      setMessage("");
+    } catch { setMessage("Chưa tải được bản chữ. Kiểm tra mạng rồi bấm lại."); }
+  }
+  /* Trình duyệt có thể chặn phát tự động; khi đó học sinh bấm nút phát của phim. */
+  const play = () => { video.current?.play().catch(() => {}); };
+  const current = active === null ? null : points[active];
+  const done = points.filter((_, index) => answered(index)).length;
+
+  return <div>
+    <div className={styles.film} data-waiting={active !== null}>
+    {!cues && !failed && <div className={styles.cinema} data-waiting={active !== null}>
+      <video ref={video} controls playsInline preload="metadata" poster={block.poster} controlsList="nodownload"
+        onTimeUpdate={guard} onSeeking={guard}>
+        {/* Màn hình nhỏ lấy bản nhẹ để đỡ tốn dung lượng. Tệp cuối cùng cũng không mở được thì mới báo hỏng. */}
+        <source src={block.src} media="(min-width: 701px)" type="video/mp4" />
+        <source src={block.light} type="video/mp4" onError={() => setFailed(true)} />
+        <track kind="captions" srcLang="vi" label="Tiếng Việt" src={block.captions} />
+      </video>
+      {active !== null && <p className={styles.waiting}>Phim đang chờ em trả lời</p>}
+    </div>}
+    <div ref={panel}>
+      {current && <div className={styles.stop}>
+        <Question key={current.id} item={current} value={work.last[qid(block.id, current.id)]} onCheck={value => work.commit({ [qid(block.id, current.id)]: value })} />
+        {answered(active!) && <div className={styles.actions}>
+          <button type="button" className={styles.primary} onClick={() => { if (video.current) video.current.currentTime = points[active!].resume; setActive(null); play(); }}>Xem tiếp</button>
+          <button type="button" className={styles.quiet} onClick={() => {
+            if (video.current) video.current.currentTime = active! > 0 ? points[active! - 1].resume : 0;
+            setActive(null);
+            play();
+          }}>Xem lại đoạn vừa rồi</button>
+        </div>}
+      </div>}
+    </div>
+    </div>
+    {failed && <p className={styles.notice} role="alert">Máy chưa phát được phim. Em đọc bản chữ và trả lời các câu hỏi bên dưới, kết quả vẫn được ghi như xem phim.</p>}
+    <ol className={styles.beats} aria-label="Các điểm dừng của phim">
+      {points.map((point, index) => <li key={point.id} data-done={answered(index)} data-now={active === index}>
+        <span>{point.at ? clock(point.at) : `Câu ${index + 1}`}</span>
+      </li>)}
+    </ol>
+    <div className={styles.actions}>
+      <button type="button" className={styles.quiet} onClick={openText}>{cues ? "Quay lại xem phim" : "Mạng yếu? Đọc bản chữ"}</button>
+      <span className={styles.hint}>Đã trả lời {done}/{points.length} điểm dừng. {block.credit}</span>
+    </div>
+    {message && <p className={styles.notice} role="alert">{message}</p>}
+    {(cues || failed) && <div className={styles.transcript}>
+      {points.map((point, index) => {
+        const from = index === 0 ? -1 : points[index - 1].at;
+        const text = cues?.filter(cue => cue.start > from && cue.start <= point.at).map(cue => cue.text).join(" ");
+        return <section key={point.id}>
+          {text && <p>{text}</p>}
+          <Question item={point} value={work.last[qid(block.id, point.id)]} onCheck={value => work.commit({ [qid(block.id, point.id)]: value })} />
+        </section>;
+      })}
+      {cues && <p>{cues.filter(cue => cue.start > (points.at(-1)?.at ?? 0)).map(cue => cue.text).join(" ")}</p>}
+    </div>}
+  </div>;
+}
+
+/* ---------- Phiếu dự đoán: chốt rồi mới xem ---------- */
+export function PredictBlock({ block, work, code }: Props<"predict">) {
+  const name = useId();
+  const locked = block.items.every(item => work.last[qid(block.id, item.id)] !== undefined);
+  const [draft, setDraft] = useState<Record<string, string>>({});
+  const filled = (item: BlockOf<"predict">["items"][number]) => draft[item.id] !== undefined && (!item.reason || !!draft[`${item.id}.lido`]?.trim());
+  if (locked) return <div>
+    <ol className={styles.kept}>{block.items.map(item => {
+      const id = qid(block.id, item.id), reason = work.first[`${id}.lido`] ?? work.last[`${id}.lido`], art = itemArt(code, block.id, item.id);
+      return <li key={item.id}>
+        {art && <Art name={art} plain />}
+        <div><h3><Rich text={item.prompt} /></h3><p><b>Em đoán:</b> <Rich text={item.options[Number(work.first[id] ?? work.last[id])]} />{reason && `. ${reason}`}</p><p className={styles.hint}><Rich text={item.after} /></p></div>
+      </li>;
+    })}</ol>
+    <p className={styles.hint} role="status">Đã chốt. Cuối bài em sẽ đọc lại những dự đoán này.</p>
+  </div>;
+  const ready = block.items.every(filled), open = block.items.flatMap((item, i) => filled(item) ? [] : [i + 1]);
+  return <Pager states={block.items.map((item): PageState => filled(item) ? "filled" : "open")} last={<>
+    <button type="button" className={styles.primary} disabled={!ready} onClick={() => work.commit(Object.fromEntries(Object.entries(draft).map(([key, value]) => [qid(block.id, key), value.trim()])))}>Chốt phiếu dự đoán</button>
+    <span className={styles.hint}>{ready ? "Chốt rồi thì không sửa được nữa." : `Còn câu ${open.join(", ")} chưa trả lời đủ.`}</span>
+  </>}>{index => {
+    const item = block.items[index], art = itemArt(code, block.id, item.id);
+    return <div key={item.id} className={styles.question} data-art={!!art}>
+      {art && <Art name={art} className={styles.art} />}
+      <div className={styles.say}>
+        <fieldset>
+          <legend><h3 className={styles.prompt}><Rich text={item.prompt} /></h3></legend>
+          <div className={styles.options}>
+            {item.options.map((option, i) => <label key={option} className={styles.option} data-selected={draft[item.id] === String(i)}>
+              <input type="radio" name={`${name}-${item.id}`} checked={draft[item.id] === String(i)} onChange={() => setDraft(d => ({ ...d, [item.id]: String(i) }))} />
+              <span><Rich text={option} /></span>
+            </label>)}
+          </div>
+        </fieldset>
+        {item.reason && <TextAnswer label="Vì sao em nghĩ vậy?" rows={2} value={draft[`${item.id}.lido`] ?? ""} onType={v => setDraft(d => ({ ...d, [`${item.id}.lido`]: v }))} onSettle={() => {}} />}
+      </div>
+    </div>;
+  }}</Pager>;
+}
+
+/* ---------- Quiz ---------- */
+export function QuizBlock({ block, work, code }: Props<"quiz">) {
+  const id = (i: number) => qid(block.id, block.items[i].id);
+  const states = block.items.map((q, i): PageState => work.last[id(i)] === undefined ? "open" : work.last[id(i)] === String(q.answer) ? "right" : "wrong");
+  const done = states.every(state => state !== "open"), firstRight = block.items.filter((q, i) => work.first[id(i)] === String(q.answer)).length;
+  return <div>
+    <Pager states={states}>{index => <Question key={block.items[index].id} item={block.items[index]} art={itemArt(code, block.id, block.items[index].id)} value={work.last[id(index)]} onCheck={value => work.commit({ [id(index)]: value })} />}</Pager>
+    {done && <p className={styles.score} role="status">Đúng ngay lần đầu <b>{firstRight}/{block.items.length}</b></p>}
+  </div>;
+}
+
+/* ---------- Bài tập có gợi ý từng nấc ---------- */
+export function ExerciseBlock({ block, work, code }: Props<"exercises">) {
+  const states = block.items.map((item): PageState => { const saved = work.last[qid(block.id, item.id)]; return saved === undefined ? "open" : withinTolerance(saved, item.answer, item.tolerance) ? "right" : "wrong"; });
+  return <Pager states={states}>{index => { const item = block.items[index]; return <ExerciseItem key={item.id} id={qid(block.id, item.id)} item={item} work={work} art={itemArt(code, block.id, item.id)} />; }}</Pager>;
+}
+function ExerciseItem({ id, item, work, art }: { id: string; item: BlockOf<"exercises">["items"][number]; work: WorkApi; art?: import("@/data/lessons/art").ArtName }) {
+  const field = useId();
+  const [draft, setDraft] = useState<string | null>(null);
+  const saved = work.last[id], value = draft ?? saved ?? "";
+  const checked = saved !== undefined && (draft === null || draft === saved);
+  const right = checked && withinTolerance(saved, item.answer, item.tolerance);
+  const hints = Number(work.last[`${id}.goiy`] ?? 0);
+  const [solution, setSolution] = useState(false);
+  return <div className={styles.question} data-art={!!art}>
+    {art && <Art name={art} className={styles.art} />}
+    <div className={`${styles.say} ${styles.exercise}`}>
+    <h3>{item.title}{item.source && <small>{item.source}</small>}</h3>
+    <p><Rich text={item.context} /></p>
+    <form onSubmit={event => { event.preventDefault(); if (value.trim()) { work.commit({ [id]: value.trim() }); setDraft(null); } }}>
+      <label htmlFor={field}><Rich text={item.ask} /></label>
+      <div className={styles.numeric}>
+        <input id={field} inputMode="decimal" autoComplete="off" value={value} onChange={event => setDraft(event.target.value)} />
+        {item.unit && <span>{item.unit}</span>}
+        <button type="submit" className={styles.primary} disabled={!value.trim()}>Kiểm tra</button>
+      </div>
+    </form>
+    <div role="status">{checked && <p className={styles.feedback} data-state={right ? "right" : "wrong"}>
+      {right ? <><strong>Đúng.</strong> Ghi đủ các bước vào phiếu nhé.</> : <><strong>Chưa khớp.</strong> Kiểm tra lại phép tính và đơn vị. Dấu phẩy là dấu thập phân.</>}
+    </p>}</div>
+    {item.hints.slice(0, hints).map((hint, index) => <p key={hint} className={styles.hintBox}><b>Gợi ý {index + 1}.</b> <Rich text={hint} /></p>)}
+    <div className={styles.actions}>
+      {hints < item.hints.length && !right && <button type="button" className={styles.quiet} onClick={() => work.type(`${id}.goiy`, String(hints + 1))}>Xem gợi ý {hints + 1}</button>}
+      {(right || (checked && hints >= item.hints.length)) && <button type="button" className={styles.quiet} aria-expanded={solution} onClick={() => setSolution(!solution)}>{solution ? "Ẩn lời giải" : "Xem lời giải"}</button>}
+    </div>
+    {solution && <p className={styles.solution}><Rich text={item.solution} /></p>}
+    </div>
+  </div>;
+}
+
+/* ---------- Phân loại thẻ: cầm từng thẻ, chạm hoặc kéo vào cột ---------- */
+export function SortBlock({ block, work }: Omit<Props<"sort">, "code">) {
+  const [placed, setPlaced] = useState<Record<string, string>>({});
+  const [held, setHeld] = useState<string | null>(null);
+  const at = (card: string) => placed[card] ?? work.last[qid(block.id, card)];
+  const loose = block.cards.filter(card => !at(card.id)), now = loose.find(card => card.id === held) ?? loose[0];
+  const checked = loose.length === 0 && Object.keys(placed).length === 0;
+  const wrong = checked ? block.cards.filter(card => at(card.id) !== card.bin) : [];
+  const put = (bin: string, card = now?.id) => {
+    if (!card) return;
+    const after = loose.slice(loose.findIndex(x => x.id === card) + 1)[0] ?? loose.find(x => x.id !== card);
+    setPlaced(p => ({ ...p, [card]: bin }));
+    setHeld(after?.id ?? null);
+  };
+  const back = (card: string) => { setPlaced(p => ({ ...p, [card]: "" })); setHeld(card); };
+  return <div>
+    {now && <div className={styles.hand}>
+      <p className={styles.hint}>Thẻ {block.cards.length - loose.length + 1}/{block.cards.length}. Chạm vào cột đúng, hoặc kéo thẻ thả vào cột.</p>
+      <p key={now.id} className={styles.card} draggable onDragStart={event => { event.dataTransfer.setData("text/plain", now.id); }}><Rich text={now.text} /></p>
+      {loose.length > 1 && <button type="button" className={styles.textButton} onClick={() => { const k = loose.indexOf(now); setHeld(loose[(k + 1) % loose.length].id); }}>Để thẻ này lại sau</button>}
+    </div>}
+    <div className={styles.bins} data-count={block.bins.length} data-checked={checked}>
+      {block.bins.map(bin => {
+        const mine = block.cards.filter(card => at(card.id) === bin.id);
+        return <section key={bin.id} data-ray={bin.ray} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); const card = event.dataTransfer.getData("text/plain"); if (block.cards.some(c => c.id === card)) put(bin.id, card); }}>
+          <button type="button" className={styles.drop} disabled={!now} onClick={() => put(bin.id)}><b>{bin.label}</b><span>{mine.length} thẻ</span></button>
+          <ul>{mine.map(card => {
+            const state = checked ? (card.bin === bin.id ? "right" : "wrong") : undefined;
+            return <li key={card.id} data-state={state}>
+              <button type="button" onClick={() => back(card.id)} aria-label={`Lấy lại thẻ: ${card.text}`}><Rich text={card.text} /></button>
+              {checked && <small>{state === "right" ? <Rich text={card.why} /> : "Chưa đúng cột. Chạm để lấy lại."}</small>}
+            </li>;
+          })}</ul>
+        </section>;
+      })}
+    </div>
+    <div className={styles.actions}>
+      {!checked && !now && <button type="button" className={styles.primary} onClick={() => {
+        work.commit(Object.fromEntries(block.cards.map(card => [qid(block.id, card.id), at(card.id)])));
+        setPlaced({}); setHeld(null);
+      }}>Kiểm tra</button>}
+      <span className={styles.score} role="status">{checked && (wrong.length ? <>Còn <b>{wrong.length}</b> thẻ chưa đúng</> : "Xếp đúng hết")}</span>
+    </div>
+  </div>;
+}
+
+/* ---------- Tình huống ---------- */
+export function CasesBlock({ block, work, code }: Props<"cases">) {
+  const states = block.items.map((item): PageState => { const saved = work.last[qid(block.id, item.id)]; return saved === undefined ? "open" : saved === String(item.answer) ? "right" : "wrong"; });
+  return <Pager states={states}>{index => {
+    const item = block.items[index], id = qid(block.id, item.id), chosen = (work.last[`${id}.nt`] ?? "").split(",").filter(Boolean), answered = work.last[id] !== undefined;
+    return <Question key={item.id} item={item} art={itemArt(code, block.id, item.id)} value={work.last[id]} onCheck={value => work.commit({ [id]: value })} before={<p className={styles.scene}><Rich text={item.scene} /></p>}>
+      <fieldset className={styles.basis}>
+        <legend>Căn cứ em dùng</legend>
+        {item.principles.map(p => <label key={p.id} data-state={answered ? (p.right === chosen.includes(p.id) ? "right" : "wrong") : undefined}>
+          <input type="checkbox" checked={chosen.includes(p.id)} onChange={event => work.type(`${id}.nt`, item.principles.map(x => x.id).filter(x => x === p.id ? event.target.checked : chosen.includes(x)).join(","))} />
+          <span><Rich text={p.label} />{answered && <em>{p.right ? " (dùng được)" : " (không dùng ở đây)"}</em>}</span>
+        </label>)}
+      </fieldset>
+    </Question>;
+  }}</Pager>;
+}
+
+/* ---------- Quiz phân nhánh ---------- */
+export function BranchBlock({ block, work, lesson }: Omit<Props<"branch">, "code"> & { lesson: Lesson }) {
+  const value = (id: string) => work.last[qid(block.id, id)];
+  const status = block.nodes.map(node => {
+    const first = work.first[qid(block.id, node.first.id)];
+    if (first === undefined) return "open";
+    if (first === String(node.first.answer)) return "right";
+    const second = value(node.second.id);
+    return second === undefined ? "repair" : second === String(node.second.answer) ? "fixed" : "again";
+  });
+  const step = status.findIndex(s => s === "open" || s === "repair");
+  const [seen, setSeen] = useState<number | null>(null);
+  const now = seen ?? (step < 0 ? block.nodes.length : step);
+  const node = block.nodes[now];
+  const label = { open: "chưa tới", right: "đúng ngay", repair: "đang ôn lại", fixed: "ôn xong", again: "cần học lại" };
+  return <div>
+    <ol className={styles.path} aria-label="Đường đi của em">
+      {block.nodes.map((n, i) => <li key={n.id} data-state={status[i]} data-now={i === now}><b>{n.skill}</b><span>{label[status[i] as keyof typeof label]}</span></li>)}
+    </ol>
+    {node && <div key={node.id}>
+      <Question item={node.first} art={itemArt(lesson.code, block.id, node.id)} value={work.first[qid(block.id, node.first.id)]} onCheck={v => { work.commit({ [qid(block.id, node.first.id)]: v }); setSeen(now); }} />
+      {status[now] !== "open" && status[now] !== "right" && <>
+        <div className={styles.repair}>
+          <h3>{node.repair.title}</h3>
+          <p><Rich text={node.repair.text} /></p>
+          <Repair lesson={lesson} here={block.stage} goto={node.repair.goto}>{node.repair.gotoLabel}</Repair>
+        </div>
+        <Question item={node.second} value={value(node.second.id)} onCheck={v => work.commit({ [qid(block.id, node.second.id)]: v })} />
+      </>}
+      {["right", "fixed", "again"].includes(status[now]) && <div className={styles.actions}>
+        <button type="button" className={styles.primary} onClick={() => setSeen(now + 1 >= block.nodes.length ? block.nodes.length : now + 1)}>{now + 1 >= block.nodes.length ? "Xem kết quả" : "Đi tiếp"}</button>
+      </div>}
+    </div>}
+    {!node && <div className={styles.result} role="status">
+      <p className={styles.score}>Đúng ngay <b>{status.filter(s => s === "right").length}/{block.nodes.length}</b> phần</p>
+      {status.every(s => s === "right" || s === "fixed")
+        ? <p>Em nắm được các ý chính của bài. {status.includes("fixed") && "Phần đã ôn lại nên làm thêm một lần nữa vào ngày mai."}</p>
+        : <><p>Phần cần học lại:</p><ul>{block.nodes.filter((_, i) => status[i] === "again").map(n => <li key={n.id}>{n.skill}: <Repair lesson={lesson} here={block.stage} goto={n.repair.goto}>{n.repair.gotoLabel}</Repair></li>)}</ul></>}
+      <button type="button" className={styles.quiet} onClick={() => { work.clear([block.id]); setSeen(0); }}>Làm lại từ đầu</button>
+    </div>}
+  </div>;
+}
+/** Link tới đúng bước cần học lại. Cùng chặng thì chỉ đổi bước, khác chặng thì mở chặng đó. */
+function Repair({ lesson, here, goto, children }: { lesson: Lesson; here: Stage; goto: string; children: ReactNode }) {
+  if (goto.startsWith("/")) return <Link href={goto}>{children}</Link>;
+  const target = lesson.blocks.find(block => block.id === goto), stage = target?.stage ?? "truoc";
+  return stage === here ? <a href={`#${goto}`}>{children}</a> : <Link href={`/bai-hoc/${lesson.code}?giai-doan=${stage}#${goto}`}>{children}</Link>;
+}
+
+/* ---------- Phản tư, câu hỏi, mô phỏng có sẵn, video tóm tắt ---------- */
+export function ReflectBlock({ block, work, lesson }: Omit<Props<"reflect">, "code"> & { lesson: Lesson }) {
+  const recalled = (block.recall ?? []).flatMap(id => {
+    const text = work.first[id];
+    if (text === undefined) return [];
+    const [blockId, item, extra] = id.split(".");
+    const source = lesson.blocks.find(b => b.id === blockId && b.type === "predict") as BlockOf<"predict"> | undefined;
+    const question = source?.items.find(q => q.id === item);
+    return question ? [{ id, prompt: extra ? "Lí do" : question.prompt, answer: extra ? text : question.options[Number(text)] ?? text }] : [];
+  });
+  return <div>
+    <div className={styles.recall}>
+      <h3>Dự đoán ban đầu của em</h3>
+      {recalled.length ? <dl>{recalled.map(r => <div key={r.id}><dt><Rich text={r.prompt} /></dt><dd><Rich text={r.answer} /></dd></div>)}</dl>
+        : <p>Máy này chưa lưu phiếu dự đoán của em. Mở phiếu giấy hoặc nhớ lại rồi viết.</p>}
+    </div>
+    {block.prompts.map(p => <TextAnswer key={p.id} label={p.label} hint={p.hint} rows={4} value={work.last[qid(block.id, p.id)] ?? ""}
+      onType={v => work.type(qid(block.id, p.id), v)} onSettle={() => work.settle(qid(block.id, p.id))} />)}
+    <h3 className={styles.sub}>Em tự đánh giá</h3>
+    {block.self.map(item => <SelfRating key={item.id} label={item.label} value={work.last[qid(block.id, item.id)]} onPick={v => work.commit({ [qid(block.id, item.id)]: v })} />)}
+  </div>;
+}
+function SelfRating({ label, value, onPick }: { label: string; value: string | undefined; onPick: (value: string) => void }) {
+  const name = useId();
+  return <fieldset className={styles.rating}>
+    <legend>{label}</legend>
+    {SELF_LEVELS.map((level, index) => <label key={level} data-selected={value === String(index + 1)}>
+      <input type="radio" name={name} checked={value === String(index + 1)} onChange={() => onPick(String(index + 1))} /><span>{level}</span>
+    </label>)}
+  </fieldset>;
+}
+export function PromptList({ block, work }: { block: BlockOf<"ask"> | BlockOf<"activity">; work: WorkApi }) {
+  return <>{block.prompts.map(p => <TextAnswer key={p.id} label={p.label} hint={p.hint} value={work.last[qid(block.id, p.id)] ?? ""}
+    onType={v => work.type(qid(block.id, p.id), v)} onSettle={() => work.settle(qid(block.id, p.id))} />)}</>;
+}
+export function ActivityBlock({ block, work, code }: Props<"activity">) {
+  const [open, setOpen] = useState(false);
+  return <div>
+    {hasSim(block.activity) ? <LessonSim name={block.activity} /> : open ? <div className={styles.stage}><PhysicsActivity activityKey={block.activity} /></div>
+      : <button type="button" className={styles.launch} onClick={() => setOpen(true)}><Art name={blockArt(code, block.id)} plain /><b>Mở mô phỏng</b></button>}
+    <PromptList block={block} work={work} />
+  </div>;
+}
+export function ClipBlock({ block }: { block: BlockOf<"clip"> }) {
+  return <div className={styles.cinema}><video controls playsInline preload="none" poster={block.poster} src={block.src} aria-label={block.title}>
+    <track kind="captions" srcLang="vi" label="Tiếng Việt" src={block.captions} />
+  </video></div>;
+}

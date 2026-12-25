@@ -1,0 +1,43 @@
+/** Kiểu của bộ hình mới, để mô phỏng trên web dùng chung với phim. */
+import { Pen, type Point } from "./hinh.mjs";
+export { H, W, clamp, mix, out, pop, rng, smooth, type Point } from "./hinh.mjs";
+export type Nen = { bg: string; deep: string; light: string; pale?: string; ink?: string };
+export const NEN: Record<"vang" | "tim" | "bacha" | "troi" | "cat" | "dem" | "toi", Required<Nen>>;
+export const M: Record<"p" | "n" | "e" | "g" | "pos" | "chi" | "vang" | "xanh" | "la" | "do" | "trang" | "ink" | "dat" | "tim", string>;
+export function pha(a: string, b: string, k: number): string;
+export function sang(color: string, k: number): string;
+export function toi(color: string, k: number): string;
+export function mo(color: string, alpha: number): string;
+export function lac(t: number, dur?: number, n?: number): number;
+type Stops = (string | [number, string])[];
+type Trace = (g: CanvasRenderingContext2D) => void;
+export type MauHat = { mau?: string; mauP?: string; mauN?: string };
+export type KieuNhan = MauHat & { quay?: number; nghieng?: number; rung?: number; t?: number; tach?: number; hien?: (i: number, proton: boolean) => number; dau?: boolean; a?: number; bong?: number };
+export type KieuMat = { noi?: number; nhin?: number; nhinY?: number; vui?: "vui" | "sung" | "gian" | "lo" | "cuoi"; seed?: number };
+export type KieuNv = KieuMat & MauHat & { k?: number; yen?: boolean; bong?: number; tay?: boolean; gio?: number | [number, number]; A?: number; Z?: number; rung?: number; dau?: "+" | "-"; co?: number; nghieng?: number; a?: number };
+export class But extends Pen {
+  at(x: number, y: number, draw: (pen: this) => void, o?: { scale?: number; sx?: number; sy?: number; turn?: number; alpha?: number }): void;
+  doc(x1: number, y1: number, x2: number, y2: number, stops: Stops): CanvasGradient;
+  toa(x: number, y: number, r: number, stops: Stops, fx?: number, fy?: number): CanvasGradient;
+  rect(x: number, y: number, w: number, h: number, color: string | CanvasGradient | null, o?: { line?: string; width?: number; r?: number }): void;
+  circle(x: number, y: number, r: number, color: string | CanvasGradient | null, o?: { line?: string; width?: number }): void;
+  hinh(draw: Trace, color: string | CanvasGradient): void;
+  net(draw: Trace, color: string, width: number, o?: { dash?: number[]; cap?: CanvasLineCap }): void;
+  nen(c: Nen, t?: number, seed?: number): void;
+  ban(x: number, y: number, w: number, h: number, c: Nen, k?: number): void;
+  bong(x: number, y: number, w: number, a?: number): void;
+  quang(x: number, y: number, r: number, color: string, a?: number): void;
+  hop(x: number, y: number, w: number, h: number, d: number, color: string, o?: { r?: number; face?: string | CanvasGradient }): void;
+  tru(x: number, y: number, w: number, h: number, color: string, o?: { e?: number }): void;
+  cau(x: number, y: number, r: number, color: string, o?: { a?: number; dark?: number }): void;
+  dau(x: number, y: number, r: number, sign: "+" | "-", color?: string): void;
+  nhan(x: number, y: number, A: number, Z: number, r: number, o?: KieuNhan): void;
+  mat(x: number, y: number, r: number, t: number, o?: KieuMat): void;
+  nv(kind: "p" | "n" | "e" | "an" | "nn", x: number, y: number, r: number, t: number, o?: KieuNv): void;
+  nhan_(text: string, x: number, y: number, k: number, o?: { chi?: Point; size?: number; color?: string; back?: string; dot?: string }): void;
+  dai(text: string, size: number, weight?: number): number;
+  mui(x1: number, y1: number, x2: number, y2: number, k: number, o?: { w?: number; color?: string }): void;
+  loe(x: number, y: number, k: number, color: string, r?: number): void;
+  vet(points: Point[], color: string, width: number): void;
+  bienPX(x: number, y: number, s: number, k?: number): void;
+}

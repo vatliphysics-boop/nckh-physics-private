@@ -1,0 +1,132 @@
+/** Kế hoạch bài dạy bài 21. Cấu trúc hạt nhân, 2 tiết. */
+import { daiPhim, giaoAn, mucDuDoan, mucNhanh, mucQuiz, phieuDanDo, phieuHocTap, phutPhim, TRO_LI, tuDanhGia } from "./khuon.mjs";
+
+export const meta = { file: "giao-an-bai-21-cau-truc-hat-nhan.docx", footer: "Kế hoạch bài dạy. Bài 21: Cấu trúc hạt nhân", titleText: "Kế hoạch bài dạy bài 21: Cấu trúc hạt nhân" };
+/** Phiếu học tập của bài. Giáo án và bản in trong phụ lục cùng lấy từ đây. */
+export const PHT = {
+  1: { ten: "Bằng chứng và kích thước của hạt nhân", cau: [
+    "**A. Lựa chọn mô hình nguyên tử**",
+    "**Câu 1 (N3).** Theo Thomson, điện tích dương trải đều khắp nguyên tử, electron nằm xen kẽ. Nếu mô hình này đúng, bắn hạt α vào lá vàng sẽ thu được kết quả gì? Kết quả thực tế có phù hợp không?",
+    "**Câu 2 (N4).** Kết quả của Rutherford: phần lớn hạt α đi thẳng, một số bị lệch, rất ít bị bật ngược lại. Kết luận nào về nguyên tử giải thích được cả ba kết quả? Viết theo mẫu “Vì thấy … nên …”.",
+    "**B. Kích thước hạt nhân**",
+    "**Câu 3 (V1).** Nguyên tử có bán kính cỡ 10⁻¹⁰ m, hạt nhân cỡ 10⁻¹⁴ m. Phóng hạt nhân thành viên bi bán kính 1 cm thì nguyên tử có bán kính bao nhiêu mét?",
+    "**Câu 4 (V1).** Bán kính hạt nhân tính gần đúng bằng R = 1,2·10⁻¹⁵·A^(1/3) (m). Tính bán kính hạt nhân nhôm, A = 27.",
+    "**Câu 5 (T6).** Tính bán kính hạt nhân uranium-238 theo công thức trên, so sánh với giá trị trong Bảng 21.1 SGK và nêu nhận xét.",
+  ] },
+  2: { ten: "Kí hiệu hạt nhân và đồng vị", cau: [
+    "**A. Dựng hạt nhân**",
+    "**Câu 1 (N2).** Dựng ba hạt nhân trên web hoặc bằng hạt đậu hai màu. Ghi Z, N, A, tên nguyên tố và kí hiệu của từng hạt nhân.",
+    "**Câu 2 (N4).** Bớt một neutron thì tên nguyên tố có thay đổi không? Bớt một proton thì sao? Giải thích.",
+    "**B. Đồng vị**",
+    "**Câu 3 (N3).** Xếp chín thẻ hạt nhân vào ba nhóm carbon (Z = 6), nitrogen (Z = 7), oxygen (Z = 8) và nêu căn cứ.",
+    "**C. Hạt nhân dùng trong thực tiễn**",
+    "**Câu 4 (V1).** Iodine-131 có kí hiệu ¹³¹₅₃I. Hạt nhân này có bao nhiêu neutron?",
+    "**Câu 5 (V1).** Carbon có Z = 6. Hạt nhân carbon-14 có nhiều hơn carbon-12 bao nhiêu neutron?",
+    "**Câu 6 (V1).** Hạt nhân fluorine-18 có điện tích 1,44·10⁻¹⁸ C, điện tích một proton là 1,6·10⁻¹⁹ C. Hạt nhân này có bao nhiêu neutron?",
+  ] },
+};
+export const TU_DANH_GIA = ["Em kể lại được thí nghiệm bắn hạt α vào lá vàng.", "Em nêu được căn cứ cho thấy nguyên tử có hạt nhân.", "Em đọc được A, Z, N từ kí hiệu hạt nhân.", "Em nhận ra được hai hạt nhân có phải đồng vị hay không."];
+const TU_HOC = phutPhim("B21") + 14;
+
+export const bai = {
+  so: 21, ten: "Cấu trúc hạt nhân", trang: "91–95", thoigian: "2 tiết trên lớp, 25–30 phút trước giờ học, 15–20 phút sau giờ học",
+  yc: ["YC1", "YC3", "YC2"],
+  vatLi: {
+    N1: "Nêu được cách làm và các kết quả chính của thí nghiệm tán xạ hạt α; nêu được số khối A, số proton Z, số neutron N.",
+    N2: "Biểu diễn được hạt nhân bằng kí hiệu.",
+    N3: "Chỉ ra được điểm chưa phù hợp của mô hình Thomson; phân loại được các đồng vị và nêu căn cứ.",
+    N4: "Suy luận được sự tồn tại của hạt nhân từ kết quả tán xạ; giải thích được vai trò của số proton và số neutron.",
+    T1: "Nhận ra vấn đề: không quan sát trực tiếp được hạt nhân, cần bằng chứng gián tiếp để biết hạt nhân có thật.",
+    T2: "Nêu được dự đoán có lí do về đường đi của hạt α khi bắn vào lá vàng mỏng.",
+    T3: "Nêu được cách dùng kết quả tán xạ để lựa chọn mô hình nguyên tử.",
+    T6: "Nêu được giới hạn của công thức gần đúng; chỉ ra được bằng chứng làm thay đổi hoặc củng cố cách hiểu về nguyên tử.",
+    V1: "Ước lượng được kích thước hạt nhân; xác định được cấu tạo của các hạt nhân dùng trong y học và khảo cổ.",
+  },
+  tuHoc: { TH2: "Nhận ra được điều mình chưa rõ sau khi tự học.", TH5: "Ghi chép chọn lọc khi xem video: tách điều quan sát được và điều suy ra.", TH8: "Kiểm chứng được số liệu bằng công thức và nguồn khác.", TH10: "Đặt được câu hỏi cụ thể, kèm cách đã thử." },
+  hopTac: "Hoàn thành nhiệm vụ của mình trong nhóm; lắng nghe và phản biện có căn cứ.",
+  phamChat: ["Trung thực: ghi nhận chỗ số liệu không khớp với công thức, không sửa số cho phù hợp.", "Chăm chỉ: hoàn thành nhiệm vụ tự học trước và sau giờ học."],
+  hinh: ["Phim “Cú bật ngược”, dừng lại để hỏi", "Mô phỏng bắn hạt α vào hạt nhân vàng", "Công cụ dựng hạt nhân từ proton và neutron"],
+  gv: ["Bài học số “Bài 21” trên web của đề tài; GV tạo link lớp ở mục Giáo viên và gửi HS qua Zalo.", `Trước giờ học: video “Cú bật ngược” (${daiPhim("B21")}, 4 câu hỏi nhúng); mô phỏng tán xạ hạt α, kèm PhET Rutherford Scattering; quiz 6 câu.`,
+    "Trong giờ học: công cụ dựng hạt nhân, kèm PhET Build a Nucleus; bộ 9 thẻ đồng vị; máy chiếu; PHT số 1, 2.", "Sau giờ học: quiz phân nhánh, dòng thời gian tìm ra hạt nhân, phiếu phản tư.", TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: hạt đậu hai màu thay công cụ dựng hạt nhân; hộp giấy úp kín một vật và viên bi để minh hoạ cách tìm hiểu một vật không nhìn thấy."],
+  hs: ["Hoàn thành Phiếu dặn dò trước khi đến lớp.", "SGK, máy tính cầm tay; điện thoại hoặc máy tính, hai HS dùng chung một máy."],
+  tiet: ["Bằng chứng về hạt nhân và kích thước hạt nhân", "Kí hiệu hạt nhân và đồng vị"],
+  hoatDong: [
+    { so: "1.1", ten: "Xác định vấn đề và nêu dự đoán", phut: 4, pha: 1, loai: "Mở đầu", kt: "Đặt câu hỏi, dự đoán có lí do", sp: "Phiếu dự đoán của HS",
+      muctieu: ["T1. Nhận ra vấn đề về bằng chứng cho sự tồn tại của hạt nhân.", "T2. Nêu được dự đoán có lí do về đường đi của hạt α."],
+      noidung: "HS mở link bài học, đọc tình huống và trả lời Phiếu dự đoán (mục I, II của Phiếu dặn dò).",
+      phieu: phieuDanDo(21, "Cấu trúc hạt nhân", ["**I.** Mở link bài học, nhập lớp và mã số của em (không ghi họ tên). (T1) Ghi vào vở một điều em chưa biết về hạt nhân và muốn trả lời được sau khi tự học.", "**II.** Trả lời Phiếu dự đoán (4 phút):", "- (T2) Bắn một chùm hạt α vào lá vàng rất mỏng. Phần lớn hạt α sẽ ra sao? Nêu lí do.", "- (T2) Nếu phóng nguyên tử to bằng một sân vận động thì hạt nhân to cỡ nào?", "- (T2) Than chì và mẫu gỗ cổ đều có carbon. Các hạt nhân carbon có giống hệt nhau không?",
+        `**III.** Xem video “Cú bật ngược” (${phutPhim("B21")} phút), trả lời bốn câu hỏi ở các điểm dừng. (TH5) Ghi vở hai cột: điều quan sát được, điều suy ra.`, "**IV.** Mô phỏng tán xạ hạt α (8 phút): dự đoán góc lệch, chạy với hai khoảng cách khác nhau, ghi kết quả.", "**V.** Làm quiz 6 câu (6 phút). Câu nào sai thì đọc giải thích và làm lại.", "**VI.** Gửi cho GV (3 phút): (TH10) điều em chưa rõ, em đã thử hiểu bằng cách nào? (T3) Theo em, dựa vào kết quả nào của thí nghiệm để biết hạt nhân có thật?", "**VII.** Thời hạn: trước ……… giờ, ngày ……………. Không có máy: đọc SGK trang 91–95 và làm phiếu tự học bản giấy."]),
+      sanpham: ["Phiếu dự đoán có lí do. Dự đoán thường gặp: hạt α bị lá vàng chặn lại, hoặc bật ngược hết."],
+      giao: "GV gửi link bài học và Phiếu dặn dò qua nhóm lớp trước 2–3 ngày.", lam: "HS trả lời Phiếu dự đoán, nêu lí do. Hệ thống lưu câu trả lời đầu tiên để đối chiếu ở hoạt động 3.2.", baocao: "GV xem dự đoán của cả lớp trên bảng tổng hợp.", ketluan: "GV chưa công bố đáp án, chỉ nêu vấn đề của bài: không nhìn thấy hạt nhân, làm thế nào biết hạt nhân tồn tại và lớn cỡ nào?" },
+    { so: "1.2", ten: "Tự học về thí nghiệm tán xạ hạt α", phut: TU_HOC, pha: 1, loai: "Hình thành kiến thức mới", pp: "Tự học có hướng dẫn (trực tuyến), dạy học trực quan", kt: "Video có câu hỏi dừng; dự đoán – quan sát – giải thích", sp: "Câu trả lời ở 4 điểm dừng, hai góc lệch, kết quả quiz, vở ghi hai cột",
+      muctieu: ["N1. Nêu được các kết quả chính của thí nghiệm tán xạ hạt α, các số A, Z, N.", "TH5. Ghi chép chọn lọc."],
+      noidung: "HS xem video, trả lời ở từng điểm dừng; chạy mô phỏng tán xạ; làm quiz 6 câu (mục III, IV, V của Phiếu dặn dò).",
+      sanpham: ["Vở ghi hai cột. Điều quan sát được: phần lớn hạt α đi gần như thẳng; một số bị lệch; khoảng một trên mười nghìn hạt bật ngược lại. Điều suy ra: hạt α đi càng gần hạt nhân thì bị lệch càng nhiều.", "Hai góc lệch ghi từ mô phỏng, kết quả quiz. Số khối A = Z + N."],
+      giao: "HS thực hiện mục III, IV, V của Phiếu dặn dò (nhiệm vụ cá nhân).", lam: "HS trả lời câu hỏi thì video chạy tiếp; chạy mô phỏng với hai khoảng cách từ đường bay tới tâm hạt nhân, mỗi lần chỉ thay đổi một yếu tố; làm lại câu quiz sai.", baocao: "GV theo dõi trên bảng tổng hợp, ghi lại câu sai nhiều và nhắc HS chưa làm.", ketluan: "Hệ thống phản hồi ngay sau từng câu; GV chọn lỗi phổ biến để chữa ở hoạt động 2.1." },
+    { so: "1.3", ten: "Đặt câu hỏi, đề xuất cách giải quyết", phut: 3, pha: 1, loai: "Mở đầu", kt: "Đặt câu hỏi", sp: "Câu hỏi của HS, đề xuất cách giải quyết",
+      muctieu: ["T3. Nêu được cách dùng kết quả tán xạ để lựa chọn mô hình nguyên tử.", "TH10. Đặt được câu hỏi cụ thể."], noidung: "HS viết điều còn chưa rõ và đề xuất căn cứ để biết hạt nhân có thật (mục VI của Phiếu dặn dò).",
+      sanpham: ["Câu hỏi có kèm cách đã thử. Đề xuất, ví dụ: dựa vào số ít hạt α bật ngược; so sánh kết quả mà từng mô hình dự kiến với kết quả đo."],
+      giao: "HS thực hiện mục VI của Phiếu dặn dò.", lam: "HS viết và gửi trên web.", baocao: "GV đọc trên bảng tổng hợp, chọn 1–2 câu hỏi cho hoạt động 2.1.", ketluan: "Hướng giải quyết: so sánh kết quả mà mỗi mô hình dự kiến với kết quả thực tế." },
+
+    { so: "2.1", ten: "Tổng kết kiến thức tự học", phut: 5, pha: 2, tiet: 1, loai: "Mở đầu", pp: "Đàm thoại gợi mở", kt: "Nghĩ – bắt cặp – chia sẻ", sp: "Phiếu tự đánh giá, phần trình bày miệng",
+      muctieu: "N1. Trình bày lại được thí nghiệm lá vàng.", noidung: "HS tự đánh giá kết quả tự học, nêu lại ba kết quả của thí nghiệm lá vàng.", phieu: tuDanhGia(TU_DANH_GIA),
+      sanpham: ["Phiếu tự đánh giá. Ba kết quả: phần lớn hạt α đi gần như thẳng, một số bị lệch, rất ít bật ngược lại."],
+      giao: "GV nêu tỉ lệ các dự đoán của lớp, hỏi: “Video và mô phỏng cho thấy điều gì? Từ đó suy ra điều gì?”. HS điền Phiếu tự đánh giá.", lam: "HS tự đánh giá (1 phút), trao đổi cặp đôi (1 phút).", baocao: "1–2 HS nêu lại ba kết quả; GV giải đáp câu hỏi HS đã gửi trước.", ketluan: "Nhiệm vụ của tiết: dùng kết quả tán xạ để lựa chọn mô hình nguyên tử." },
+    { so: "2.2", ten: "Lựa chọn mô hình nguyên tử", phut: 17, pha: 2, tiet: 1, loai: "Hình thành kiến thức mới", pp: "Dạy học giải quyết vấn đề, dạy học hợp tác", kt: "Khăn trải bàn", sp: "PHT số 1, phần A",
+      muctieu: ["N3. Chỉ ra được điểm chưa phù hợp của mô hình Thomson.", "N4. Suy luận được sự tồn tại của hạt nhân."], noidung: "Nhóm 4–6 HS làm phần A của PHT số 1: đối chiếu hai mô hình nguyên tử với kết quả tán xạ.", phieu: phieuHocTap(1, PHT[1]),
+      sanpham: ["**Câu 1.** Điện tích dương trải đều thì lực đẩy ở mọi chỗ đều yếu, hạt α chỉ lệch rất ít, không hạt nào bật ngược. Thực tế có hạt bật ngược nên mô hình Thomson không phù hợp.", "**Câu 2.** Vì thấy phần lớn hạt đi thẳng nên phần lớn không gian trong nguyên tử là khoảng trống. Vì thấy một số ít hạt lệch nhiều, có hạt bật ngược nên điện tích dương và gần hết khối lượng tập trung ở một vùng rất nhỏ."],
+      giao: "Chia nhóm, phát PHT số 1 và giấy khổ lớn. HS viết ý kiến cá nhân ở góc, ý kiến chung ở giữa.", lam: "Cá nhân viết (2 phút), nhóm thống nhất (6 phút). GV gợi hỏi: “Đây là điều quan sát được hay điều suy luận?”.", baocao: "Hai nhóm trình bày, các nhóm khác phản biện.", ketluan: "Nguyên tử gồm hạt nhân mang điện dương ở tâm, chứa gần hết khối lượng của nguyên tử, và các electron chuyển động xung quanh hạt nhân." },
+    { so: "2.3", ten: "Ước lượng kích thước hạt nhân", phut: 23, pha: 2, tiet: 1, loai: "Hình thành kiến thức mới, luyện tập", pp: "Dạy học giải quyết vấn đề", kt: "Cặp đôi, gợi ý theo bậc", sp: "PHT số 1, phần B",
+      muctieu: ["V1. Ước lượng được kích thước hạt nhân.", "T6. Nêu được giới hạn của công thức gần đúng.", "TH8. Kiểm chứng số liệu."], noidung: "HS dự đoán: nếu hạt nhân là viên bi thì nguyên tử lớn bằng vật nào? Sau đó làm phần B của PHT số 1.",
+      sanpham: ["**Câu 3.** 10⁻¹⁰ : 10⁻¹⁴ = 10⁴; 1 cm × 10⁴ = 10⁴ cm = 100 m.", "**Câu 4.** R = 1,2·10⁻¹⁵ × 27^(1/3) = 1,2·10⁻¹⁵ × 3 = 3,6·10⁻¹⁵ m.", "**Câu 5.** R ≈ 7,44·10⁻¹⁵ m, khác giá trị 5,9·10⁻¹⁵ m trong bản mẫu SGK. HS đề xuất cách kiểm tra: xem bản in đang dùng, tìm thêm nguồn."],
+      giao: "GV nêu câu hỏi dự đoán, sau đó HS tính theo cặp.", lam: "HS tính (12 phút), nhập đáp số trên web để kiểm tra; khi vướng dùng gợi ý theo bậc.", baocao: "Hai HS báo cáo lời giải, cả lớp so với dự đoán và nhận xét số liệu ở câu 5.", ketluan: ["Hạt nhân nhỏ hơn nguyên tử khoảng 10⁴ đến 10⁵ lần. Công thức R = 1,2·10⁻¹⁵·A^(1/3) (m) chỉ gần đúng.", "Số liệu trong bảng cũng cần được kiểm tra nguồn."] },
+
+    { so: "2.4", ten: "Dựng hạt nhân và viết kí hiệu", phut: 16, pha: 2, tiet: 2, loai: "Hình thành kiến thức mới", pp: "Dạy học khám phá, dạy học trực quan", kt: "Đặt câu hỏi, kiểm tra chéo", sp: "PHT số 2, phần A",
+      muctieu: ["N2. Biểu diễn được hạt nhân bằng kí hiệu.", "N4. Giải thích được vai trò của số proton và số neutron."], noidung: "HS dựng ba hạt nhân trên web hoặc bằng hạt đậu hai màu, viết kí hiệu, trả lời câu 1 và 2 của PHT số 2.", phieu: phieuHocTap(2, PHT[2]),
+      sanpham: ["**Câu 1.** Bảng Z, N, A và kí hiệu của ba hạt nhân, ví dụ Z = 6, N = 6 là ¹²₆C.", "**Câu 2.** Bớt một neutron, nguyên tố không đổi vì Z không đổi. Bớt một proton, hạt nhân trở thành hạt nhân của nguyên tố khác."],
+      giao: "GV đưa 6 hạt đậu đỏ (proton) và 6 hạt đậu trắng (neutron), hỏi đây là hạt nhân nào; thêm một hạt trắng hoặc một hạt đỏ thì thành hạt nhân nào. Phát PHT số 2.", lam: "Nhóm dựng hạt nhân, ghi bảng (8 phút). GV gợi hỏi: “Số hạt nào quyết định tên nguyên tố?”.", baocao: "Hai nhóm kiểm tra chéo kí hiệu của nhau, một nhóm trình bày câu 2.", ketluan: "Hạt nhân gồm proton và neutron, gọi chung là nucleon. Kí hiệu hạt nhân: ᴬ_Z X, với A = Z + N." },
+    { so: "2.5", ten: "Phân loại đồng vị", phut: 12, pha: 2, tiet: 2, loai: "Hình thành kiến thức mới", pp: "Dạy học hợp tác", kt: "Phân loại thẻ (card sorting)", sp: "PHT số 2, phần B; bảng xếp 9 thẻ",
+      muctieu: "N3. Phân loại được các đồng vị và nêu căn cứ.", noidung: "Nhóm xếp chín thẻ hạt nhân vào ba nhóm carbon, nitrogen, oxygen (câu 3 của PHT số 2).",
+      sanpham: ["**Câu 3.** Carbon: 6, 7, 8 neutron. Nitrogen: 6, 7, 8 neutron. Oxygen: 8, 9, 10 neutron. Căn cứ là số proton. Hai hạt nhân cùng A = 13 không phải đồng vị của nhau vì khác số proton."],
+      giao: "Phát bộ chín thẻ đã xáo trộn.", lam: "Nhóm xếp thẻ (5 phút). GV lưu ý thẻ “A = 13, có 6 neutron”: nhiều nhóm lấy số 13 làm căn cứ xếp nhóm.", baocao: "Các nhóm đổi chỗ kiểm tra chéo, nêu căn cứ.", ketluan: "Đồng vị là các hạt nhân có cùng số proton, khác số neutron. Ví dụ: ¹²₆C và ¹⁴₆C." },
+    { so: "2.6", ten: "Hạt nhân dùng trong y học và khảo cổ", phut: 17, pha: 2, tiet: 2, loai: "Luyện tập, vận dụng", pp: "Dạy học theo trạm", kt: "Luân chuyển trạm, hỏi và trả lời", sp: "PHT số 2, phần C",
+      muctieu: "V1. Xác định được số neutron, số proton của hạt nhân trong tình huống thực tiễn.", noidung: "HS luân phiên qua ba trạm, mỗi trạm một câu của phần C.",
+      sanpham: ["**Câu 4.** N = 131 – 53 = 78.", "**Câu 5.** (14 – 6) – (12 – 6) = 8 – 6 = 2 neutron.", "**Câu 6.** Z = 1,44·10⁻¹⁸ : 1,6·10⁻¹⁹ = 9; N = 18 – 9 = 9."],
+      giao: "Tổ chức ba trạm, 4 phút mỗi trạm; GV phổ biến cách luân chuyển.", lam: "Các nhóm giải và nhập đáp số để kiểm tra ở từng trạm.", baocao: "Ba HS trình bày, HS khác nhận xét.", ketluan: "Số neutron N = A – Z; số proton Z = q/e. GV giao nhiệm vụ sau giờ học và Phiếu dặn dò bài 22." },
+
+    { so: "3.1", ten: "Kiểm tra lại và mở rộng kiến thức", phut: 12, pha: 3, loai: "Vận dụng", kt: "Quiz phân nhánh có phản hồi", sp: "Điểm quiz, phần cần ôn",
+      muctieu: ["N1. Củng cố kiến thức của bài.", "TH2. Tự nhận ra phần cần ôn."], noidung: "HS làm quiz phân nhánh (7 phút) và đọc dòng thời gian Becquerel, Curie, Rutherford, Chadwick (5 phút) trên web.",
+      sanpham: ["Kết quả quiz theo ba nội dung: suy luận từ tán xạ hạt α, kích thước hạt nhân, kí hiệu và đồng vị; một mốc lịch sử HS thấy bất ngờ nhất kèm lí do."],
+      giao: "GV giao nhiệm vụ cá nhân trên web cuối tiết 2.", lam: "Trả lời sai câu thứ nhất thì hệ thống dẫn tới đúng học liệu bù, sau đó HS làm câu thứ hai.", baocao: "GV xem bảng tổng hợp theo ba nội dung.", ketluan: "GV phản hồi, giao học liệu bù theo nhóm lỗi." },
+    { so: "3.2", ten: "Phản tư", phut: 6, pha: 3, loai: "Vận dụng", pp: "Tự học có hướng dẫn, HS tự đánh giá", kt: "Viết phản tư", sp: "Phiếu phản tư",
+      muctieu: ["T6. Chỉ ra được bằng chứng làm thay đổi hoặc củng cố cách hiểu về nguyên tử.", "TH2. Nêu được phần còn chưa chắc."], noidung: ["HS đọc lại dự đoán ở hoạt động 1.1 và viết phản tư:", "1. (T6) Bằng chứng nào làm thay đổi hoặc củng cố cách hiểu ban đầu của em về nguyên tử?", "2. (TH2) Phần nào em còn chưa chắc, bài sau em sẽ thay đổi cách tự học thế nào?"],
+      sanpham: ["Bài phản tư 5–7 dòng, có một bằng chứng cụ thể, ví dụ: “Em nghĩ hạt α bị chặn lại, nhưng phần lớn đi thẳng nên nguyên tử gần như rỗng”."],
+      giao: "GV giao câu hỏi phản tư trên web.", lam: "HS viết và nộp trên web, tự đánh giá mức độ của bản thân.", baocao: "GV đọc phản tư, phản hồi những bài chưa nêu bằng chứng.", ketluan: "Vấn đề tiếp theo: các proton đẩy nhau, vì sao hạt nhân vẫn bền vững?" },
+  ],
+  rubric: [
+    { ten: "Nhiệm vụ trước khi đến lớp (hoạt động 1.1, 1.2, 1.3)", hd: ["1.1", "1.2", "1.3"], dong: [
+      ["T1", "Nêu điều cần tìm hiểu về hạt nhân (mục I)", "Chưa nêu được, hoặc chép lại tên bài.", "Nêu chung chung, chưa gắn với hạt nhân.", "Nêu được vấn đề: không nhìn thấy hạt nhân, cần bằng chứng để biết hạt nhân có thật.", "Như mức 3; nêu thêm một câu hỏi cụ thể, ví dụ về kích thước."],
+      ["T2", "Dự đoán có lí do (Phiếu dự đoán)", ...mucDuDoan("kiến thức về điện tích hoặc cấu tạo nguyên tử")],
+      ["N1", "Trả lời quiz về thí nghiệm tán xạ và các số A, Z, N", ...mucQuiz],
+      ["T3", "Đề xuất căn cứ để biết hạt nhân có thật (mục VI)", "Chưa nêu được căn cứ.", "Nêu “làm thí nghiệm” nhưng chưa chỉ ra kết quả nào.", "Chỉ ra được kết quả cần dựa vào: số ít hạt α bật ngược.", "Như mức 3; nêu cách so sánh dự kiến của từng mô hình với kết quả đo."],
+      ["TH5", "Vở ghi hai cột khi xem video", ["Không ghi, hoặc chép rời rạc.", "Có ghi nhưng còn lẫn điều quan sát được với điều suy ra.", "Ghi chọn lọc, tách đúng hai cột.", "Như mức 3; nối từng điều suy ra với điều quan sát làm căn cứ."]], ["TH10", "Câu hỏi gửi trước giờ, số lần hỏi trợ lí"]] },
+    { ten: "Bằng chứng và kích thước của hạt nhân (hoạt động 2.1, 2.2, 2.3; PHT số 1)", hd: ["2.1", "2.2", "2.3"], dong: [
+      ["N1", "Trình bày lại thí nghiệm lá vàng (hoạt động 2.1)", "Chưa nêu được kết quả nào.", "Nêu được một, hai kết quả khi có gợi ý.", "Tự nêu đủ ba kết quả của thí nghiệm.", "Như mức 3; mô tả được cách bố trí thí nghiệm và tách điều quan sát với điều suy luận."],
+      ["N3", "So sánh mô hình Thomson với thực tế (câu 1)", "Chưa nêu được kết quả theo mô hình Thomson, hoặc nêu sai.", "Nêu được hạt α lệch ít nhưng chưa giải thích.", "Nêu đúng kết quả dự kiến và chỉ ra mâu thuẫn với thực tế.", "Như mức 3; giải thích chặt chẽ bằng lực đẩy của điện tích phân bố đều."],
+      ["N4", "Suy luận về hạt nhân (câu 2)", "Chưa chọn được mô hình, hoặc chọn không có căn cứ.", "Chọn đúng mô hình, mới giải thích được một kết quả.", "Giải thích được cả ba kết quả theo mẫu “vì thấy … nên …”.", "Giải thích chặt chẽ cả ba kết quả và trả lời được phản biện."],
+      ["V1", "Tính kích thước (câu 3, 4)", "Chưa lập được phép tính, hoặc sai bản chất.", "Lập được phép tính khi có gợi ý, còn sai luỹ thừa hoặc đơn vị.", "Tính đúng, đủ đơn vị.", "Như mức 3; ước lượng trước khi tính và nêu được ý nghĩa của kết quả."],
+      ["T6", "Nhận xét về công thức gần đúng (câu 5)", "Chỉ tính, không so sánh.", "Nêu có sự khác nhau, chưa có nhận xét.", "Nêu được công thức chỉ gần đúng.", "Như mức 3; giải thích vì sao kết quả tính và số liệu đo có thể khác nhau."],
+      ["TH8", "Kiểm tra số liệu trong bảng (câu 5)", ["Dùng số liệu mà không kiểm tra.", "Chỉ kiểm tra khi GV nhắc, hoặc chỉ nhận xét “hợp lí”.", "Tự thay số vào công thức để kiểm tra và kết luận đúng.", "Như mức 3; đối chiếu thêm nguồn khác, giải thích được chỗ lệch."]], ["HT", "Thảo luận nhóm ở hoạt động 2.2"]] },
+    { ten: "Kí hiệu hạt nhân và đồng vị (hoạt động 2.4, 2.5, 2.6; PHT số 2)", hd: ["2.4", "2.5", "2.6"], dong: [
+      ["N2", "Viết kí hiệu hạt nhân (câu 1)", "Chưa viết được kí hiệu, hoặc nhầm vị trí A và Z.", "Viết đúng một kí hiệu, còn cần gợi ý.", "Tự viết đúng cả ba kí hiệu.", "Như mức 3; tự kiểm tra bằng A = Z + N và giải thích được cách viết."],
+      ["N4", "Giải thích vai trò của proton, neutron (câu 2)", "Chưa trả lời được, hoặc trả lời sai.", "Trả lời đúng nhưng chưa giải thích.", "Giải thích đúng bằng số proton Z.", "Như mức 3; nêu được ví dụ hai nguyên tố khác nhau có cùng số khối."],
+      ["N3", "Phân loại đồng vị (câu 3)", "Xếp đúng dưới 5 thẻ.", "Xếp đúng 5–7 thẻ, căn cứ chưa rõ.", "Xếp đúng từ 8 thẻ, nêu được căn cứ là số proton.", "Xếp đúng cả 9 thẻ, giải thích được các thẻ chỉ cho số khối và số neutron."],
+      ["V1", "Tìm cấu tạo hạt nhân trong thực tiễn (câu 4, 5, 6)", "Chưa dùng được N = A – Z.", "Dùng được khi có gợi ý, tính còn sai.", "Tự tính đúng cả ba câu, ghi rõ phép tính.", "Như mức 3; giải thích lại được cho bạn cách tìm Z từ điện tích."],
+      ["HT", "Phối hợp khi xếp thẻ và làm việc theo trạm"]] },
+    { ten: "Nhiệm vụ sau giờ học (hoạt động 3.1, 3.2)", hd: ["3.1", "3.2"], dong: [
+      ["N1", "Kết quả quiz phân nhánh", ...mucNhanh(3)],
+      ["T6", "Nêu bằng chứng trong phản tư (câu 1)", "Chỉ ghi “em đã hiểu”, không có bằng chứng.", "Nêu được điều thay đổi, bằng chứng còn chung chung.", "Dẫn được một kết quả cụ thể làm thay đổi hoặc củng cố cách hiểu.", "Như mức 3; so sánh với dự đoán ban đầu và giải thích vì sao đã hiểu chưa đúng."],
+      ["TH2", "Phiếu tự đánh giá; câu 2 của phản tư", ["Không chỉ ra được điều chưa rõ, hoặc chỉ ghi “em hiểu hết”.", "Nêu chung chung, GV phải hỏi dẫn.", "Nêu đúng khái niệm hoặc bước làm mình chưa chắc.", "Như mức 3; nêu cách tìm hiểu tiếp cho từng chỗ."]]] },
+  ],
+};
+export const build = () => giaoAn(bai);

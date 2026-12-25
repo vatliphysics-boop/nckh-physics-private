@@ -131,8 +131,9 @@ export function PortalShell({ role, active, children, account, publicLibrary = f
     };
   }, [mobileOpen]);
 
-  if (publicLibrary) return <PublicShell floatingTutor={floatingTutor} aiLessonCode={aiLessonCode}>
+  if (publicLibrary) return <PublicShell>
     <div className="public-workspace"><PublicWorkspaceContext />{children}</div>
+    {floatingTutor && <AIStudyHelp publicLibrary defaultLessonCode={aiLessonCode} />}
   </PublicShell>;
 
   const label = sidebarOpen ? "Ẩn menu" : "Hiện menu";

@@ -1,0 +1,31 @@
+.guide { list-style: none; counter-reset: buoc; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.guide li { counter-increment: buoc; display: flex; flex-direction: column; align-items: flex-start; padding: 0 0 18px; border: 2px solid var(--text-primary); border-radius: 18px; overflow: hidden; background: var(--bg-surface); }
+.guide h2 { margin: 16px 18px 4px; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.guide h2::before { content: counter(buoc) ". "; }
+.guide li > p { margin: 0 18px; font-size: 15.5px; line-height: 1.55; color: var(--text-secondary); }
+.guide li > .tip { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 14.5px; }
+.guide li > p a { text-decoration: underline; text-underline-offset: 3px; }
+.guide li > input { max-width: calc(100% - 36px); min-width: 0; min-height: 46px; margin: 4px 18px 0; padding: 0 12px; border: 2px solid var(--border-dark); border-radius: 10px; background: var(--bg-surface); color: var(--text-primary); font: inherit; font-size: 14.5px; }
+.do { min-height: 46px; margin: 12px 18px; padding: 0 18px; border: 2px solid var(--text-primary); border-radius: 10px; background: var(--text-primary); color: #fff; font-weight: 600; font-size: 15.5px; }
+.do:disabled { border-color: var(--border); background: var(--silver); color: var(--text-muted); cursor: not-allowed; }
+.last { background: var(--gamma-soft) !important; }
+
+/* Hình phác cửa sổ của Google, chỗ cần bấm tô vàng */
+.window { align-self: stretch; height: 178px; padding: 16px 16px 0; border-bottom: 2px solid var(--text-primary); background: #dfe8fa; font-size: 13.5px; line-height: 1.4; }
+.window > i { display: block; height: 20px; border: 2px solid var(--text-primary); border-bottom: 0; border-radius: 10px 10px 0 0; background: radial-gradient(circle at 14px 50%, var(--alpha-glow) 4px, transparent 5px), radial-gradient(circle at 28px 50%, var(--gamma-glow) 4px, transparent 5px), radial-gradient(circle at 42px 50%, #3aa06b 4px, transparent 5px), #c9d6ee; }
+.window > div { height: calc(100% - 20px); padding: 10px 12px; border: 2px solid var(--text-primary); border-bottom: 0; background: #fff; overflow: hidden; }
+.window p { margin: 0; }
+.hot { display: inline-block; padding: 2px 8px; border: 2px solid var(--text-primary); border-radius: 7px; background: var(--gamma-glow); color: var(--text-primary); font-weight: 600; }
+.sheetName { font-size: 14.5px; }
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 10px; border-top: 1px solid var(--border-dark); border-left: 1px solid var(--border-dark); }
+.grid span { height: 20px; border-right: 1px solid var(--border-dark); border-bottom: 1px solid var(--border-dark); }
+.menu { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.drop { display: grid; justify-items: start; gap: 4px; width: fit-content; margin: 8px 0 0 !important; padding: 8px 10px; border: 1px solid var(--border-dark); border-radius: 8px; box-shadow: 0 4px 10px rgba(23, 33, 74, .14); }
+.code { margin: 10px 0 0; font-family: var(--font-mono); font-size: 12px; line-height: 1.6; white-space: pre; }
+.fields { display: grid; gap: 4px; margin: 0; }
+.fields dt { color: var(--text-muted); font-size: 13px; }
+.fields dd { margin: 0 0 6px; }
+.url { margin-top: 26px !important; padding: 8px 10px; border: 1px solid var(--border-dark); border-radius: 8px; font-family: var(--font-mono); font-size: 11.5px; white-space: nowrap; }
+
+@media (max-width: 1000px) { .guide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .guide { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 20px; } }

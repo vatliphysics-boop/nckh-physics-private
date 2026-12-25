@@ -1,0 +1,126 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import JSZip from "jszip";
+import { LESSONS } from "@/data/lessons/all";
+import { GUIDE, LESSON_PLANS, PROJECT_FILES } from "@/components/teacher/plans";
+import { SAMPLE_HALF_LIVES, samplePoints } from "@/lib/lesson/decays";
+import { LESSON_CODES } from "@/lib/lesson/types";
+
+/** Bỏ khác biệt về cách ghi chỉ số để so chữ trên web với chữ trong Word. */
+const flat = (text: string) => text.normalize("NFKC").replace(/\^\(([^)]*)\)|_\(([^)]*)\)/g, "$1$2").replace(/_(?=[A-Za-z])/g, "").replace(/−/g, "–").replace(/\s+/g, "");
+const xmlText = async (file: string) => {
+  const zip = await JSZip.loadAsync(readFileSync(`public${file}`));
+  const xml = await zip.file("word/document.xml")!.async("string");
+  return xml.replace(/<\/w:p>/g, "\n").replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+};
+const wordText = async (file: string) => flat(await xmlText(file));
+
+test("mỗi bài có đúng một giáo án và một phụ lục, mọi tệp mời tải đều có thật", () => {
+  assert.deepEqual(LESSON_PLANS.map(p => p.lesson), [...LESSON_CODES]);
+  const offered = [...LESSON_PLANS.flatMap(p => [p.file, p.appendix]), ...PROJECT_FILES.map(f => f.file)];
+  for (const file of offered) assert.ok(existsSync(`public${file}`), file);
+  const left = readdirSync("public/giao-vien").filter(name => name.endsWith(".docx") && !offered.includes(`/giao-vien/${name}`));
+  assert.deepEqual(left, [], "còn tệp Word cũ không được dẫn tới");
+});
+
+test("số hoạt động, số phút trên web trùng với giáo án; mỗi tiết đủ 45 phút", async () => {
+  for (const plan of LESSON_PLANS) {
+    const lesson = LESSONS[plan.lesson], text = await xmlText(plan.file);
+    assert.equal(plan.periods, lesson.periods, plan.lesson);
+    const minutes = new Map([...text.matchAll(/^Hoạt động (\d\.\d)(?: và (\d\.\d))?\. .*\((\d+) phút\)$/gm)].flatMap(m => [m[1], m[2]].filter(Boolean).map(act => [act, Number(m[3])] as const)));
+    const inClass = [...minutes].filter(([act]) => act.startsWith("2.")).reduce((sum, [, n]) => sum + n, 0);
+    assert.equal(inClass, 45 * plan.periods, `${plan.lesson}: tổng số phút trên lớp`);
+    for (const block of lesson.blocks) {
+      if (block.extra) continue;
+      assert.ok(block.act && minutes.has(block.act), `${plan.lesson}: “${block.title}” chưa có hoạt động trong giáo án`);
+      if (block.stage === "trong") assert.equal(block.minutes, minutes.get(block.act), `${plan.lesson}, hoạt động ${block.act}: số phút`);
+    }
+  }
+});
+
+/** Các hoạt động trong giáo án, kèm đoạn chữ của từng hoạt động. */
+const RUBRIC = "IV. RUBRIC ĐÁNH GIÁ CÁC HOẠT ĐỘNG";
+function activities(text: string) {
+  const heads = [...text.matchAll(/^Hoạt động (\d\.\d)\. .*\((\d+) phút\)$/gm)];
+  return heads.map((m, i) => ({ so: m[1], at: m.index, body: text.slice(m.index, heads[i + 1]?.index ?? text.indexOf(RUBRIC)) }));
+}
+const codes = (text: string) => [...new Set([...text.matchAll(/\b(TH\d+|HT|[NTV]\d)\b/g)].map(m => m[1]))].sort();
+/** Cắt mục IV thành từng rubric: số thứ tự, các hoạt động dùng nó, nội dung. */
+const rubricsOf = (text: string) => text.slice(text.indexOf(RUBRIC)).split(/^(?=Rubric \d\. )/m).slice(1).map(body => { const title = body.slice(0, body.indexOf("\n")), acts: string[] = title.match(/\d\.\d/g) ?? []; return { title, acts, body }; });
+
+test("giáo án theo khuôn của giảng viên hướng dẫn: một bảng tóm tắt, đủ bốn mục mỗi hoạt động, rubric ở cuối", async () => {
+  const columns = ["Hoạt động (thời gian)", "Phương pháp dạy học", "Kĩ thuật dạy học", "Sản phẩm dự kiến", "Đánh giá"].join("\n");
+  for (const plan of LESSON_PLANS) {
+    const text = await xmlText(plan.file), acts = activities(text);
+    const xml = await (await JSZip.loadAsync(readFileSync(`public${plan.file}`))).file("word/document.xml")!.async("string");
+    assert.equal(xml.slice(0, xml.indexOf("Các hoạt động dạy học cụ thể")).match(/<w:tblHeader\/>/g)?.length, 1, `${plan.lesson}: trước phần hoạt động chỉ có một bảng`);
+    assert.ok(text.indexOf(columns) > 0 && text.indexOf(columns) < acts[0].at, `${plan.lesson}: đủ cột trong bảng tóm tắt`);
+    for (const { so, body } of acts) for (const part of ["a) Mục tiêu:", "b) Nội dung:", "c) Sản phẩm:", "d) Tổ chức thực hiện", "Bước 1. Chuyển giao nhiệm vụ", "Bước 2. Thực hiện nhiệm vụ", "Bước 3. Báo cáo, thảo luận", "Bước 4. Kết luận, nhận định"]) assert.ok(body.includes(part), `${plan.lesson}, hoạt động ${so} thiếu “${part}”`);
+    const last = text.slice(text.indexOf(RUBRIC) + RUBRIC.length);
+    assert.ok(text.indexOf(RUBRIC) > acts.at(-1)!.at && !/^[IVX]+\. /m.test(last), `${plan.lesson}: rubric là mục cuối cùng`);
+  }
+});
+
+test("mã năng lực ở mục tiêu, hoạt động và rubric trùng nhau", async () => {
+  for (const plan of LESSON_PLANS) {
+    const text = await xmlText(plan.file), rubrics = rubricsOf(text), goals = codes(text.slice(text.indexOf("2. Về năng lực"), text.indexOf("Mã N, T, V")));
+    assert.deepEqual(codes(rubrics.map(r => r.body).join("\n")), goals, `${plan.lesson}: mã trong rubric và trong mục tiêu`);
+    const used = new Set<string>();
+    for (const { so, body } of activities(text)) {
+      const mine = codes(body.slice(body.indexOf("a) Mục tiêu:"), body.indexOf("b) Nội dung:"))), scored = codes(rubrics.filter(r => r.acts.includes(so)).map(r => r.body).join("\n"));
+      for (const code of mine) { used.add(code); assert.ok(scored.includes(code), `${plan.lesson}, hoạt động ${so}: ${code} chưa có dòng rubric`); }
+    }
+    assert.deepEqual(goals.filter(code => code !== "HT" && !used.has(code)), [], `${plan.lesson}: năng lực chưa gắn với hoạt động nào`);
+  }
+});
+
+test("mỗi phiếu học tập có rubric chấm đủ từng câu", async () => {
+  for (const plan of LESSON_PLANS) {
+    const text = await xmlText(plan.file), rubrics = rubricsOf(text), sheets = [...text.matchAll(/^PHIẾU HỌC TẬP SỐ (\d)\./gm)];
+    assert.ok(sheets.length >= 1, plan.lesson);
+    for (const m of sheets) {
+      const asked = [...text.slice(m.index, text.indexOf("c) Sản phẩm:", m.index)).matchAll(/^Câu (\d) \(/gm)].map(x => x[1]), scoring = rubrics.find(r => r.title.includes(`PHT số ${m[1]}`));
+      assert.ok(scoring, `${plan.lesson}: thiếu rubric cho phiếu số ${m[1]}`);
+      const scored = /dùng chung cho/.test(scoring.title) ? asked : [...scoring.body.matchAll(/câu (\d(?:, \d)*)/g)].flatMap(x => x[1].match(/\d/g) ?? []);
+      assert.deepEqual([...new Set(scored)].sort(), asked, `${plan.lesson}, phiếu số ${m[1]}: câu có trong rubric`);
+    }
+  }
+});
+
+test("phụ lục khớp với web: hoạt động, câu hỏi, thẻ và đáp án", async () => {
+  for (const plan of LESSON_PLANS) {
+    const text = await wordText(plan.appendix);
+    for (const block of LESSONS[plan.lesson].blocks) {
+      if (block.extra) continue;
+      assert.ok(text.includes(flat(block.title)), `Phụ lục ${plan.lesson} thiếu “${block.title}”`);
+      if (block.type === "exercises") for (const item of block.items) assert.ok(text.includes(flat(item.solution)), `Phụ lục ${plan.lesson}: lời giải “${item.title}” đã cũ, chạy lại scripts/giao-an/xuat.mjs`);
+      if (block.type === "sort") for (const card of block.cards) assert.ok(text.includes(flat(card.text)), `Phụ lục ${plan.lesson} thiếu thẻ “${card.text}”`);
+      if (block.type === "cases") for (const item of block.items) assert.ok(text.includes(flat(item.options[item.answer])), `Phụ lục ${plan.lesson}: ${item.id}`);
+      if (block.type === "video") for (const stop of block.checkpoints) assert.ok(text.includes(flat(stop.prompt)), `Phụ lục ${plan.lesson}: điểm dừng ${stop.id}`);
+    }
+  }
+});
+
+test("bảng số liệu in trong phụ lục bài 23 trùng với web", async () => {
+  const text = await wordText(LESSON_PLANS.find(p => p.lesson === "B23")!.appendix);
+  for (const [group, halfLife] of Object.entries(SAMPLE_HALF_LIVES)) assert.ok(text.includes(`${group}${samplePoints(Number(group)).map(p => p.y).join("")}${halfLife}`), `Nhóm ${group}`);
+});
+
+test("cuốn hướng dẫn: có đủ hình, tên nút trùng với chữ trên web", async () => {
+  assert.ok(existsSync(`public${GUIDE}`));
+  type Part = { anh?: string; cap?: string[]; dienThoai?: [string, string][]; buoc?: string[]; y?: string[]; mau?: string[]; chu?: string; nho?: string };
+  const script = "../scripts/huong-dan/noi-dung.mjs", pages = (await import(script)).TRANG as { dan: string; khoi: Part[] }[];
+  const parts = pages.flatMap(page => page.khoi);
+  for (const name of parts.flatMap(k => [k.anh, ...(k.cap ?? []), ...(k.dienThoai ?? []).map(d => d[0])])) if (name) assert.ok(existsSync(`scripts/huong-dan/hinh/${name}.jpg`), name);
+  const web = ["src/app", "src/components", "src/lib/lesson"].flatMap(dir => readdirSync(dir, { recursive: true, encoding: "utf8" }).filter(f => /\.tsx?$/.test(f)).map(f => readFileSync(`${dir}/${f}`, "utf8"))).join("\n").toLowerCase();
+  /* Chữ in đậm trong sách là tên nút, tên mục trên web, trừ các nút của Google. */
+  const google = ["nâng cao", "đi tới", "cho phép"], text = [...pages.map(page => page.dan), ...parts.flatMap(k => [...(k.buoc ?? []), ...(k.y ?? []), ...(k.dienThoai ?? []).map(d => d[1]), k.chu ?? "", k.nho ?? ""])].join("\n");
+  for (const [, name] of text.matchAll(/\*\*(.+?):?\*\*/g)) { const label = name.toLowerCase(); if (!google.includes(label)) assert.ok(web.includes(label), `Web không có chữ “${name}”`); }
+});
+
+test("bản phương án trên web không lộ đề đo và đáp án", async () => {
+  const text = await wordText("/giao-vien/phuong-an-thuc-nghiem-su-pham.docx");
+  assert.ok(text.includes(flat("không kèm đề TH, VL và đáp án")));
+  for (const secret of ["Voyager", "strontium-90", "7,01436", "11,99671", "693 Bq"]) assert.ok(!text.includes(flat(secret)), secret);
+});

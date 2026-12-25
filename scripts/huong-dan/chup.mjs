@@ -1,0 +1,94 @@
+/**
+ * Chụp hình từng bước cho cuốn hướng dẫn sử dụng web, tự khoanh đỏ và đánh số đúng chỗ cần bấm.
+ * Dùng: npm run dev, rồi
+ *   node --experimental-strip-types --import ./scripts/test-resolver.mjs scripts/huong-dan/chup.mjs http://localhost:3000 [tên hình…]
+ * Cần Playwright. Chụp xong thì chạy dung.mjs để ra bản PDF và bản Word.
+ */
+import { mkdirSync } from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+import { sampleClass } from "@/lib/lesson/sample-class";
+const { chromium } = createRequire(import.meta.url)("playwright"), dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "hinh"), base = process.argv[2] ?? "http://localhost:3000", only = process.argv.slice(3);
+mkdirSync(dir, { recursive: true });
+const HIDE = "nextjs-portal{display:none!important} *{caret-color:transparent!important;scroll-behavior:auto!important} header[class*=SiteChrome]{position:static!important}";
+
+/** Vẽ khung đỏ và số thứ tự lên trang. marks: [chỗ cần khoanh, lề thêm quanh khung, chỗ đặt số: "phai", "trai", "duoi", "canh", "giua" (giữa cạnh trái)]. */
+async function number(page, marks, dots) {
+  const boxes = [];
+  for (const [i, mark] of marks.entries()) {
+    const [spot, pad = 5, side = "phai"] = Array.isArray(mark) ? mark : [mark], box = await spot.boundingBox();
+    if (!box) throw new Error(`Không thấy chỗ số ${i + 1}`);
+    boxes.push({ n: i + 1, x: box.x - pad, y: box.y - pad, w: box.width + 2 * pad, h: box.height + 2 * pad, side });
+  }
+  await page.evaluate(([list, dots]) => {
+    const layer = document.createElement("div");
+    layer.style.cssText = "position:fixed;inset:0;z-index:2147483647;pointer-events:none;font:700 17px/30px 'Be Vietnam Pro',Arial,sans-serif";
+    const host = document.querySelector("dialog[open]") ?? document.body;
+    for (const b of list) {
+      const frame = document.createElement("i"), dot = document.createElement("b");
+      frame.style.cssText = `position:fixed;left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;box-sizing:border-box;border:3px solid #ea3b52;border-radius:11px`;
+      dot.style.cssText = `position:fixed;left:${b.side === "phai" ? b.x + b.w - 15 : b.side === "canh" ? b.x + b.w + 6 : b.side === "duoi" ? b.x + b.w / 2 - 15 : b.x - 15}px;top:${b.side === "duoi" ? b.y + b.h - 15 : b.side === "canh" || b.side === "giua" ? b.y + b.h / 2 - 15 : b.y - 15}px;width:30px;height:30px;border-radius:50%;background:#ea3b52;color:#fff;text-align:center;box-shadow:0 0 0 3px #fff,0 3px 8px rgba(23,33,74,.35)`;
+      dot.textContent = b.n; layer.append(frame); if (dots) layer.append(dot);
+    }
+    host.append(layer);
+  }, [boxes, dots]);
+}
+const browser = await chromium.launch();
+/** size: "ban" màn hình máy tính, "tay" điện thoại. act trả về { clip, marks }. */
+async function shot(name, url, size, act) {
+  if (only.length && !only.includes(name)) return;
+  const phone = size === "tay", [w, h] = Array.isArray(size) ? size : phone ? [390, 780] : [1280, 760];
+  const context = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: phone, hasTouch: phone, reducedMotion: "no-preference" });
+  const page = await context.newPage(); page.setDefaultTimeout(15000);
+  try {
+    await page.goto(`${base}${url}`); await page.addStyleTag({ content: HIDE }); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(900);
+    const { clip, marks = [], pad = 18 } = await act(page) ?? {};
+    await page.waitForTimeout(200); await number(page, marks, !phone);
+    const box = clip ? await clip.boundingBox() : null, view = page.viewportSize();
+    const area = box ? { x: Math.max(0, box.x - pad), y: Math.max(0, box.y - pad) } : { x: 0, y: 0 };
+    const picture = await page.screenshot({ clip: box ? { ...area, width: Math.min(view.width, box.x + box.width + pad) - area.x, height: Math.min(view.height, box.y + box.height + pad) - area.y } : { x: 0, y: 0, width: view.width, height: view.height } });
+    await sharp(picture).resize({ width: phone ? 780 : 1700, withoutEnlargement: true }).jpeg({ quality: 84, chromaSubsampling: "4:4:4" }).toFile(path.join(dir, `${name}.jpg`)); console.log(name);
+  } catch (reason) { console.error(`HỎNG ${name}: ${String(reason.message).slice(0, 300)}`); process.exitCode = 1; }
+  await context.close();
+}
+const wait = (page, ms) => page.waitForTimeout(ms), button = (at, name) => at.getByRole("button", { name }).first(), link = (at, name) => at.getByRole("link", { name }).first();
+const step = (page, id) => page.locator(`section[data-step]#${id}`);
+/** Nạp sẵn bài làm của một em trong lớp mẫu, rồi mở tới bước nộp bài. */
+async function submitted(page) {
+  const { first, last } = sampleClass()[1];
+  await page.evaluate(work => localStorage.setItem("vlhn12.v1.B23", JSON.stringify(work)), { first, last });
+  await page.goto(`${page.url().split("#")[0]}#nop`); await page.reload(); await page.addStyleTag({ content: HIDE }); await wait(page, 900);
+  const klass = page.getByLabel("Lớp", { exact: true }), who = page.getByLabel("Mã số của em"); await klass.fill("12A1"); await who.fill("07"); await who.blur();
+  return klass;
+}
+
+const JOBS = [
+  () => shot("menu", "/", [1280, 700], async page => { await wait(page, 1500); const nav = page.locator("header nav").first(); return { marks: ["Bài học", "Kho học liệu", "Giáo viên"].map(name => [link(nav, name), 0, "duoi"]) }; }),
+  () => shot("chuan-bi", "/giao-vien", [1280, 1180], async page => { const covers = page.getByRole("group", { name: "Chọn bài" }), files = page.locator("ul[class*=files]").first(), acts = page.locator("section[class*=stage]").first(); await button(covers, /Bài 23/).click(); await page.mouse.move(0, 0); const end = await acts.boundingBox(); await page.setViewportSize({ width: 1280, height: Math.round(end.y + end.height + 22) }); return { clip: page.locator("section[aria-labelledby=tl]"), marks: [button(covers, /Bài 23/), files, [acts, 6]] }; }),
+  () => shot("gui-link", "/giao-vien", [1280, 1360], async page => { const form = page.locator("form").first(); await form.getByLabel("Tên lớp").fill("12A1"); await wait(page, 300); await form.getByLabel("Tên lớp").blur(); await form.locator("textarea").evaluate(node => { node.value = "https://…/bai-hoc/B23?giai-doan=truoc&lop=12A1"; }); return { clip: form, marks: [[form.getByLabel("Tên lớp"), 5, "giua"], form.getByLabel("Phần cần làm"), button(form, "Sao chép link"), [form.getByRole("button", { name: "Phóng to mã QR" }).first(), 5, "trai"]] }; }),
+  () => shot("ma-qr", "/giao-vien", [1280, 760], async page => { const form = page.locator("form").first(); await form.getByLabel("Tên lớp").fill("12A1"); await wait(page, 300); await form.locator("button", { hasText: "Phóng to mã QR" }).click(); await wait(page, 300); return {}; }),
+  () => shot("google-sheet", "/giao-vien/nhan-bai", [1280, 1300], async page => ({ clip: page.locator("ol[class*=guide]").first() })),
+  () => shot("len-lop", "/bai-hoc/B23?giai-doan=trong", "ban", async page => { const rail = page.getByRole("navigation", { name: "Các bước của phần này" }); await wait(page, 700); return { marks: [[link(page.getByRole("navigation", { name: "Ba chặng của bài" }), /Trên lớp/), 2], [rail.locator("button").nth(1), 3], [button(page, /Bước tiếp theo/), 4]] }; }),
+  () => shot("cong-cu-gv", "/bai-hoc/B23?giai-doan=trong", [1280, 1500], async page => { const rail = page.getByRole("navigation", { name: "Các bước của phần này" }), tools = rail.locator("[class*=tools]"); await button(tools, "Gợi ý cho giáo viên").click(); await wait(page, 500); await page.setViewportSize({ width: 1280, height: 930 }); await page.locator("[class*=layout]").first().evaluate(node => node.scrollIntoView({ block: "start" })); await wait(page, 300); return { marks: [[button(tools, "Trình chiếu"), 3, "canh"], [button(tools, /gợi ý giáo viên/i), 3, "canh"], [link(tools, /Phiếu giấy/), 3, "canh"], [page.getByRole("complementary", { name: "Gợi ý cho giáo viên" }).first(), 6]] }; }),
+  () => shot("trinh-chieu", "/bai-hoc/B23?giai-doan=trong", "ban", async page => { await button(page, "Trình chiếu").click(); await wait(page, 900); return { marks: [[button(page, "Quay lại"), 4], [button(page, "Thoát trình chiếu"), 4], [button(page, /Bước tiếp theo/), 4]] }; }),
+  () => shot("dan-ma", "/giao-vien/tong-hop", "ban", async page => { await page.locator("#ma").fill("VLHN1.eyJ2IjoxLCJpZCI6Im1hdS0wMDAxIiwibGVzc29uIjoiQjIzIi…\nVLHN1.eyJ2IjoxLCJpZCI6Im1hdS0wMDAyIiwibGVzc29uIjoiQjIzIi…"); return { clip: page.locator("section[class*=intake]").first(), marks: [[page.locator("#ma"), 4], [button(page, "Xem kết quả lớp"), 3], [button(page, "Xem thử với lớp mẫu"), 3]] }; }),
+  () => shot("ket-qua", "/giao-vien/tong-hop", [1280, 1500], async page => { await button(page, "Xem thử với lớp mẫu").click(); await wait(page, 600); const first = page.locator("section[aria-labelledby=kq]"); await first.evaluate(node => node.scrollIntoView({ block: "start" })); await page.evaluate(() => scrollBy(0, -20)); await wait(page, 300); return { clip: first, pad: 9, marks: [[first.locator("[class*=filters]"), 6], [first.locator("dl"), 6], [first.locator("[class*=alert]").first(), 3]] }; }),
+  () => shot("giang-lai", "/giao-vien/tong-hop", [1280, 1100], async page => { await button(page, "Xem thử với lớp mẫu").click(); await wait(page, 600); const part = page.locator("section[aria-labelledby=loi]"); await part.evaluate(node => { for (const li of [...node.querySelectorAll("ol > li")].slice(2)) li.remove(); node.scrollIntoView({ block: "start" }); }); await page.evaluate(() => scrollBy(0, -20)); await wait(page, 300); return { clip: part }; }),
+  () => shot("tung-em", "/giao-vien/tong-hop", [1280, 1100], async page => { await button(page, "Xem thử với lớp mẫu").click(); await wait(page, 600); const part = page.locator("section[aria-labelledby=ds]"); await part.evaluate(node => { for (const tr of [...node.querySelectorAll("tbody tr")].slice(6)) tr.remove(); node.scrollIntoView({ block: "start" }); }); await page.evaluate(() => scrollBy(0, -20)); await wait(page, 300); return { clip: part }; }),
+  () => shot("soan-ke-hoach", "/giao-vien/soan-ke-hoach?bai=B23", [1280, 1500], async page => { const slot = page.locator("section[class*=slot]").nth(1), row = slot.locator("li").first(), side = page.locator("form").first(); await slot.evaluate(node => node.scrollIntoView({ block: "start" })); await page.evaluate(() => scrollBy(0, -330)); await wait(page, 400); return { clip: page.locator("[class*=compose]").first(), marks: [[row.locator("input[type=checkbox]"), 6, "trai"], [row.locator("input[type=number]"), 4, "trai"], [row.locator("select"), 4], [button(side, /Tải Word/), 4]] }; }),
+  () => shot("tao-de", "/giao-vien/tao-de", [1280, 1150], async page => { const side = page.getByRole("complementary", { name: "Tóm tắt đề" }); await button(side, "Chọn câu").click(); await wait(page, 1200); await page.evaluate(() => scrollTo(0, 0)); await wait(page, 300); const exam = page.locator("[class*=exam]").first(); await exam.evaluate(node => node.scrollIntoView({ block: "start" })); await page.evaluate(() => scrollBy(0, -20)); await wait(page, 300); const end = await side.boundingBox(); await page.setViewportSize({ width: 1280, height: Math.round(end.y + end.height + 14) }); await wait(page, 300); return { clip: exam, marks: [[page.getByRole("group", { name: "Cỡ đề" }), 5], [page.locator("table").first(), 5], [side.locator("[class*=downloads]"), 5]] }; }),
+  () => shot("doi-cau", "/giao-vien/tao-de", [1280, 900], async page => { const side = page.getByRole("complementary", { name: "Tóm tắt đề" }); await button(side, "Chọn câu").click(); await wait(page, 1200); const paper = page.locator("section[aria-labelledby=xemde]"); await button(paper, "Hiện đáp án").click(); await paper.evaluate(node => node.scrollIntoView({ block: "start" })); await page.evaluate(() => scrollBy(0, -20)); await wait(page, 500); const second = paper.locator("ol > li").nth(1), end = await second.boundingBox(); await page.setViewportSize({ width: 1280, height: Math.round(end.y + end.height + 14) }); await wait(page, 200); return { clip: paper, marks: [[button(paper, "Ẩn đáp án"), 4], [button(paper, "Đổi câu khác"), 4]] }; }),
+  () => shot("kho", "/hoc-lieu", [1280, 1230], async page => { const nav = page.getByRole("navigation", { name: "Lọc theo bài" }), kinds = page.locator("ul[class*=kinds]"); return { clip: page.locator("main").first(), pad: 0, marks: [[nav, 4], [page.getByPlaceholder(/Tìm:/), 4], [kinds.locator("li").first(), 4]] }; }),
+
+  () => shot("hs-mo", "/bai-hoc/B23?giai-doan=truoc&lop=12A1", "tay", async page => { await wait(page, 500); return { marks: [[button(page, /Bước tiếp theo/), 4, "trai"]] }; }),
+  () => shot("hs-phim", "/bai-hoc/B23?giai-doan=truoc#phim", "tay", async page => { const at = step(page, "phim"), film = at.locator("video"); await film.waitFor(); const stop = await at.locator("[aria-label='Các điểm dừng của phim'] li span").first().textContent(), [m, s] = stop.split(":").map(Number); await film.evaluate((node, t) => { node.muted = true; node.currentTime = t; }, m * 60 + s + .9); await at.getByText("Phim đang chờ em trả lời").waitFor(); await at.evaluate(node => node.querySelector("video").scrollIntoView({ block: "start" })); await page.evaluate(() => scrollBy(0, -16)); await wait(page, 700); return {}; }),
+  () => shot("hs-doan", "/bai-hoc/B23?giai-doan=truoc#alphabeta", "tay", async page => { const at = step(page, "alphabeta"); await at.locator("canvas").waitFor(); const [a, z] = [at.locator("form input").nth(0), at.locator("form input").nth(1)]; await a.fill("231"); await z.fill("90"); await z.blur(); await a.evaluate(node => node.scrollIntoView({ block: "center" })); await wait(page, 900); return { marks: [[button(at, "Ghi dự đoán"), 4]] }; }),
+  () => shot("hs-goi-y", "/bai-hoc/B23?giai-doan=truoc", "tay", async page => { await button(page, "Hỏi gợi ý").click(); await page.getByLabel("Em đã thử gì?").fill("Em lấy 800 – 400 – 400 = 0."); await page.getByLabel("Em vướng ở đâu?").fill("Vì sao phim nói còn 200 hạt?"); await page.getByLabel("Em vướng ở đâu?").blur(); await wait(page, 300); return { marks: [[button(page, "Xin gợi ý"), 4]] }; }),
+  () => shot("hs-nop", `/bai-hoc/B23?giai-doan=truoc&lop=12A1&nop=${"AKfycbx".padEnd(56, "vidu0123")}`, "tay", async page => { const klass = await submitted(page); await klass.evaluate(node => node.scrollIntoView({ block: "center" })); await wait(page, 300); return { marks: [[page.getByLabel("Mã số của em"), 4], [button(page, "Nộp cho thầy cô"), 4]] }; }),
+  () => shot("hs-ma", "/bai-hoc/B23?giai-doan=truoc&lop=12A1", "tay", async page => { await submitted(page); await button(page, "Lấy mã kết quả").click(); const copy = button(page, "Sao chép mã"); await copy.waitFor(); await copy.evaluate(node => node.scrollIntoView({ block: "center" })); await wait(page, 300); return { marks: [[copy, 4]] }; }),
+];
+/* Ba trang một lúc để không quá tải máy. */
+const queue = [...JOBS]; await Promise.all(Array.from({ length: 3 }, async () => { while (queue.length) await queue.shift()(); }));
+await browser.close();

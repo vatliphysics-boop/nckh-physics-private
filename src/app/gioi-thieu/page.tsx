@@ -1,205 +1,28 @@
-"use client";
-
-import React, { useState } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { PublicShell } from "../PublicShell";
-import { getSectionInfographicsByLesson } from "@/data/infographic-reels-all";
-import { InfographicGallery } from "@/components/learning/InfographicReels";
-import { NuclearHistory } from "@/components/learning/NuclearHistory";
-import { VideoShowcase } from "@/components/learning/VideoShowcase";
-import { LatexMath } from "@/components/learning/LatexMath";
-
-const LESSON_TABS = [
-  {
-    code: "B21",
-    label: "Bài 21 · Cấu trúc hạt nhân",
-    latex: "A = Z + N, \\quad R \\approx 1{,}2 \\times 10^{-15} \\cdot A^{1/3}\\text{ m}",
-  },
-  {
-    code: "B22",
-    label: "Bài 22 · Năng lượng liên kết & Phản ứng hạt nhân",
-    latex: "\\Delta m = Z m_p + (A - Z) m_n - m_X, \\quad E_{\\text{lk}} = \\Delta m \\cdot c^2",
-  },
-  {
-    code: "B23",
-    label: "Bài 23 · Hiện tượng phóng xạ",
-    latex: "N(t) = N_0 \\cdot 2^{-\\frac{t}{T}} = N_0 \\cdot e^{-\\lambda t}, \\quad H(t) = \\lambda N(t)",
-  },
-  {
-    code: "B24",
-    label: "Bài 24 · Công nghiệp hạt nhân",
-    latex: "{}_{0}^{1}\\mathrm{n} + {}_{92}^{235}\\mathrm{U} \\rightarrow {}_{56}^{141}\\mathrm{Ba} + {}_{36}^{92}\\mathrm{Kr} + 3\\,{}_{0}^{1}\\mathrm{n} + 200\\text{ MeV}",
-  },
-  {
-    code: "B25",
-    label: "Bài 25 · Bài tập & Thực hành hạt nhân",
-    latex: "t = \\frac{T}{\\ln 2}\\ln\\!\\left(\\frac{H_0}{H(t)}\\right), \\quad I \\propto \\frac{1}{r^2}",
-  },
-] as const;
-
-export default function GioiThieuPage() {
-  const [activeTab, setActiveTab] = useState<string>("B21");
-  const currentMeta =
-    LESSON_TABS.find((t) => t.code === activeTab) ?? LESSON_TABS[0];
-
-  return (
-    <PublicShell>
-      <div
-        style={{
-          maxWidth: "1200px",
-          margin: "0 auto",
-          padding: "40px 24px 64px",
-        }}
-      >
-        {/* Editorial Header */}
-        <header
-          style={{
-            borderBottom: "1px solid var(--border-light)",
-            paddingBottom: "28px",
-            marginBottom: "32px",
-          }}
-        >
-          <p
-            className="mono-tag"
-            style={{
-              margin: "0 0 8px",
-              fontSize: "11.5px",
-              fontWeight: 600,
-              textTransform: "uppercase",
-              letterSpacing: "0.06em",
-              color: "var(--text-muted)",
-            }}
-          >
-            SGK VẬT LÍ 12 KẾT NỐI TRI THỨC · TƯ LIỆU TRỰC QUAN &amp; LỊCH SỬ KHOA HỌC
-          </p>
-          <h1
-            style={{
-              margin: "0 0 12px",
-              fontSize: "clamp(26px, 3.2vw, 36px)",
-              fontWeight: 700,
-              color: "var(--text-primary)",
-            }}
-          >
-            Infographic Sơ đồ hóa và Hồ sơ Nhà khoa học theo Bài học
-          </h1>
-          <p
-            style={{
-              margin: "0 0 20px",
-              fontSize: "15.5px",
-              lineHeight: 1.65,
-              color: "var(--text-secondary)",
-              maxWidth: "860px",
-            }}
-          >
-            Tổng hợp hệ thống sơ đồ kiến thức theo từng mục sách giáo khoa và tư liệu lưu trữ về các nhà vật lí gắn liền với lịch sử phát triển Vật lí Hạt nhân từ Bài 21 đến Bài 25.
-          </p>
-
-          {/* Lesson Tabs */}
-          <div
-            style={{
-              display: "flex",
-              gap: "8px",
-              flexWrap: "wrap",
-              marginBottom: "16px",
-            }}
-          >
-            {LESSON_TABS.map((tab) => {
-              const isActive = activeTab === tab.code;
-              return (
-                <button
-                  key={tab.code}
-                  type="button"
-                  className="btn"
-                  aria-pressed={isActive}
-                  onClick={() => setActiveTab(tab.code)}
-                  style={{
-                    maxWidth: "100%",
-                    whiteSpace: "normal",
-                    textAlign: "left",
-                    background: isActive ? "var(--color-primary)" : "var(--bg-surface)",
-                    color: isActive ? "#ffffff" : "var(--text-primary)",
-                    border: isActive
-                      ? "1px solid var(--color-primary)"
-                      : "1px solid var(--border-dark)",
-                    fontWeight: isActive ? 600 : 500,
-                  }}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Crisp LaTeX Formula Bar for the Selected Lesson */}
-          <div
-            className="editorial-surface"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              flexWrap: "wrap",
-              gap: "16px",
-              padding: "14px 18px",
-              background: "var(--bg-surface)",
-            }}
-          >
-            <div>
-              <span
-                className="mono-tag"
-                style={{
-                  fontSize: "12px",
-                  fontWeight: 600,
-                  color: "var(--text-muted)",
-                  marginRight: "12px",
-                }}
-              >
-                HỆ THỨC TRỌNG TÂM ({currentMeta.code}):
-              </span>
-              <LatexMath math={currentMeta.latex} />
-            </div>
-
-            <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-              <Link
-                href={`/hoc-lieu/truc-quan?bai=${activeTab}`}
-                className="btn primary"
-                style={{
-                  padding: "8px 14px",
-                  fontSize: "13px",
-                }}
-              >
-                Mở Phòng thí nghiệm 3D ({activeTab}) →
-              </Link>
-              <Link
-                href="/demo-lesson"
-                className="btn"
-                style={{
-                  padding: "8px 14px",
-                  fontSize: "13px",
-                  color: "var(--text-primary)",
-                }}
-              >
-                Tiến trình 3 giai đoạn
-              </Link>
-            </div>
-          </div>
-        </header>
-
-        <InfographicGallery reels={getSectionInfographicsByLesson(activeTab)} />
-
-        <NuclearHistory lessonCode={activeTab} />
-
-        <section style={{ marginTop: "36px" }}>
-          <details className="visual-detail">
-            <summary>
-              Tư liệu Video minh họa: Sự tiến hóa của Mô hình Nguyên tử &amp; Liên kết Hóa học
-            </summary>
-            <p style={{ margin: "8px 0 16px", color: "var(--text-secondary)" }}>
-              Tư liệu trực quan tóm tắt quá trình phát triển nhận thức về cấu tạo nguyên tử (Dalton, Thomson, Rutherford, Bohr, Schrödinger) và các dạng tương tác vi mô.
-            </p>
-            <VideoShowcase />
-          </details>
-        </section>
-      </div>
-    </PublicShell>
-  );
+import { PublicShell } from "@/app/PublicShell";
+import { OUTCOME_SOURCE, TEXTBOOK, TEXTBOOK_NOTE } from "@/lib/lesson/outcomes";
+import { GUIDE } from "@/components/teacher/plans";
+import styles from "@/components/teacher/teacher.module.css";
+export const metadata: Metadata = { title: "Về đề tài" };
+export default function AboutPage() {
+  return <PublicShell>
+    <header className={styles.band}><div className={styles.bandInner}><h1>Về đề tài</h1><p>Xây dựng và sử dụng học liệu số có hỗ trợ trí tuệ nhân tạo trong tổ chức dạy học theo mô hình lớp học đảo ngược nhằm phát triển năng lực tự học của học sinh qua chủ đề “Vật lí hạt nhân” môn Vật lí lớp 12 ở trường THPT.</p></div></header>
+    <div className={styles.wrap}>
+      <section className={styles.section}><h2>Mục tiêu</h2><p className={styles.note}>Xây dựng và sử dụng bộ học liệu số được thiết kế với sự hỗ trợ của AI tạo sinh theo mô hình lớp học đảo ngược, nhằm phát triển năng lực tự học của học sinh trong dạy học chủ đề Vật lí hạt nhân lớp 12.</p></section>
+      <section className={styles.section}><h2>Năm sản phẩm của đề tài</h2><ul className={styles.rules}>
+        <li>Quy trình thiết kế học liệu số và <Link className={styles.inline} href="/hoc-lieu">bộ học liệu số</Link> theo Chương trình giáo dục phổ thông 2018, kèm <a className={styles.inline} href={GUIDE} target="_blank" rel="noreferrer">cuốn hướng dẫn sử dụng</a>.</li>
+        <li><a className={styles.inline} href="/giao-vien/huong-dan-dung-ai-tao-hoc-lieu.docx" download>Hướng dẫn dùng AI tạo sinh</a> để tạo học liệu số ở trường THPT.</li>
+        <li><Link className={styles.inline} href="/giao-vien#tl">Ba kế hoạch dạy học</Link> chương Vật lí hạt nhân theo tiến trình ba giai đoạn, soạn thành năm giáo án, mỗi bài một giáo án.</li>
+        <li>Bộ công cụ đánh giá năng lực tự học, nằm trong <a className={styles.inline} href="/giao-vien/phuong-an-thuc-nghiem-su-pham.docx" download>phương án thực nghiệm</a>.</li>
+        <li>Kết quả thử nghiệm tại một trường THPT. Chưa có, sẽ bổ sung sau khi dạy thật.</li></ul></section>
+      <section className={styles.section}><h2>Đang ở đâu</h2><p className={styles.note}>Học liệu và giáo án đã có, đang chờ giảng viên hướng dẫn duyệt. Chưa tổ chức thực nghiệm, nên trang này chưa đưa ra nhận định nào về hiệu quả đối với học sinh.</p></section>
+      <section className={styles.section}><h2>AI được dùng ở đâu</h2><ul className={styles.rules}>
+        <li>Hỗ trợ soạn nháp câu hỏi, kịch bản phim, mã mô phỏng. Nhóm đối chiếu với sách giáo khoa và kiểm tra lại từng phép tính.</li>
+        <li>Giọng đọc trong phim là giọng tổng hợp tiếng Việt.</li>
+        <li>Trợ lí trong bài học chỉ gợi ý. Giáo viên kiểm duyệt nội dung, học sinh chịu trách nhiệm về bài làm của mình.</li></ul></section>
+      <section className={styles.section}><h2>Căn cứ</h2><ul className={styles.rules}><li>{TEXTBOOK}. {TEXTBOOK_NOTE}</li><li>{OUTCOME_SOURCE}.</li><li>Số liệu hạt nhân đối chiếu với IAEA và NIST. Mô phỏng ghi rõ là dữ liệu mô hình, không phải số đo.</li></ul></section>
+      <section className={styles.section}><h2>Nhóm thực hiện</h2><p className={styles.note}>Võ Đoàn Đăng Khôi (chủ nhiệm), Nguyễn Bảo Thy, Bùi Ngọc Xuân Phương. Giảng viên hướng dẫn: PGS.TS. Nguyễn Thị Nhị. Khoa Sư phạm Khoa học Tự nhiên, Trường Đại học Sài Gòn.</p></section>
+    </div>
+  </PublicShell>;
 }

@@ -46,7 +46,9 @@ export async function runLocalAI(messages: { role: string; content: string }[], 
 }
 
 export function verifyAIRequest(request: Request) {
-  if (request.headers.get("origin") !== new URL(request.url).origin) throw new Error("Yêu cầu cần được gửi từ trang học tập.");
+  // So tên miền, không so cả giao thức: sau máy chủ trung gian, request.url có thể là http trong khi trang chạy https.
+  const origin = request.headers.get("origin"), host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? new URL(request.url).host;
+  if (!origin || !URL.canParse(origin) || new URL(origin).host !== host) throw new Error("Yêu cầu cần được gửi từ trang học tập.");
   if (Number(request.headers.get("content-length") || 0) > 250000) throw new Error("Nội dung gửi quá lớn.");
 }
 export async function readAIJSON(request: Request, maximumBytes: number) {
