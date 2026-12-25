@@ -44,7 +44,7 @@ export const B25: Lesson = {
         {
           id: "ngunglay", slip: "Chưa hiểu nguyên tắc định tuổi bằng carbon-14",
           prompt: "Vì sao lượng carbon-14 trong gỗ chỉ bắt đầu giảm sau khi cây chết?",
-          options: ["Vì cây chết thì carbon-14 mới phóng xạ", "Vì cây không lấy thêm carbon từ không khí nữa", "Vì gỗ khô nhẹ hơn"],
+          options: ["Vì khi còn sống, carbon-14 trong cây không phân rã", "Vì cây chết rồi thì không lấy thêm carbon từ không khí", "Vì gỗ khô đi nên carbon-14 bay bớt ra ngoài"],
           answer: 1, explain: "Khi sống, cây liên tục lấy carbon mới nên tỉ lệ carbon-14 giữ ổn định. Chết rồi thì chỉ còn phân rã.",
         },
         {
@@ -56,14 +56,14 @@ export const B25: Lesson = {
         {
           id: "phong", slip: "Quên trừ phông nền khi dùng số đếm",
           prompt: "Máy đếm vẫn kêu khi không có mẫu nào bên cạnh. Trước khi tính, ta phải làm gì?",
-          options: ["Trừ số đếm phông nền", "Nhân đôi số đếm", "Tắt máy đi"],
+          options: ["Trừ đi số đếm phông nền", "Cộng thêm số đếm phông nền", "Đo lại cho tới khi máy im"],
           answer: 0, explain: "Bức xạ tự nhiên có ở khắp nơi. Phải trừ phần đó ra khỏi số đếm.",
         },
         {
           id: "gioihan", slip: "Áp dụng carbon-14 cho mọi vật cổ",
           prompt: "Có thể dùng carbon-14 để tính tuổi một viên đá núi lửa không?",
-          options: ["Có, vật nào cũng được", "Không, vì đá không từng sống và không lấy carbon từ không khí"],
-          answer: 1, explain: "Carbon-14 chỉ dùng cho vật có nguồn gốc sinh vật và không quá già. Đá dùng đồng vị khác có chu kì dài hơn nhiều.",
+          options: ["Có, vật nào cũng có carbon-14", "Có, miễn là đá còn phóng xạ", "Không, vì đá chưa từng sống"],
+          answer: 2, explain: "Carbon-14 chỉ dùng cho vật có nguồn gốc sinh vật và không quá già. Đá dùng đồng vị khác có chu kì dài hơn nhiều.",
         },
       ]),
     {
@@ -76,14 +76,14 @@ export const B25: Lesson = {
         {
           id: "q1", slip: "Nhầm lực làm lệch hạt α",
           prompt: "Lực nào làm đổi phương chuyển động của hạt α khi bắn vào lá vàng mỏng?",
-          options: ["Lực hấp dẫn giữa hai hạt nhân", "Lực hạt nhân", "Lực đẩy tĩnh điện giữa hai hạt nhân mang điện dương", "Lực ma sát"],
+          options: ["Lực hạt nhân, do hạt nhân vàng đẩy hạt α", "Lực hạt nhân, do hạt nhân vàng hút hạt α", "Lực đẩy tĩnh điện giữa hạt nhân vàng và hạt α", "Lực hút tĩnh điện giữa các electron và hạt α"],
           answer: 2, explain: "Bài 21. Hạt α và hạt nhân vàng đều mang điện dương nên đẩy nhau.",
         },
         {
           id: "q2", slip: "Chưa liên hệ khả năng ion hoá của tia phóng xạ",
           prompt: "Đưa mẫu phóng xạ lại gần tĩnh điện kế đã tích điện, kim tụt nhanh về 0. Vì sao?",
-          options: ["Mẫu phóng xạ hút hết electron", "Tia phóng xạ ion hoá không khí, không khí dẫn điện nên điện tích thoát đi", "Kim bị nóng lên", "Mẫu phóng xạ có từ tính"],
-          answer: 1, explain: "Bài 23. Tia phóng xạ tạo ra các ion trong không khí quanh tĩnh điện kế.",
+          options: ["Tia phóng xạ ion hoá làm không khí dẫn điện", "Mẫu phóng xạ hút hết electron của tĩnh điện kế", "Tia phóng xạ nung nóng làm kim dãn ra", "Mẫu phóng xạ có từ tính nên kéo kim về"],
+          answer: 0, explain: "Bài 23. Tia phóng xạ tạo ra các ion trong không khí quanh tĩnh điện kế, điện tích theo không khí thoát đi.",
         },
         {
           id: "q3", slip: "Cân bằng sai số khối hoặc điện tích",
@@ -100,14 +100,14 @@ export const B25: Lesson = {
         {
           id: "q5", slip: "Đọc sai chu kì bán rã trên đồ thị",
           prompt: "Trên cùng đồ thị H(t), đường A dốc xuống nhanh hơn đường B, hai đường cùng xuất phát từ một điểm. Nguồn nào có chu kì bán rã dài hơn?",
-          options: ["Nguồn A", "Nguồn B", "Bằng nhau", "Không biết được"],
-          answer: 1, explain: "Bài 23. Giảm chậm hơn thì cần nhiều thời gian hơn để còn một nửa.",
+          options: ["Nguồn A, vì đường của nó dốc hơn", "Bằng nhau, vì cùng xuất phát một điểm", "Nguồn B, vì đường của nó giảm chậm hơn", "Chưa biết, vì thiếu khối lượng hai nguồn"],
+          answer: 2, explain: "Bài 23. Giảm chậm hơn thì cần nhiều thời gian hơn để còn một nửa.",
         },
         {
           id: "q6", slip: "Chưa vận dụng chu kì bán rã vào lịch dùng thuốc",
           prompt: "Hai bệnh nhân cùng cân nặng dùng chung một lô FDG chứa ¹⁸F (T = 110 phút). Người tiêm sau 60 phút cần lượng thuốc thế nào để có cùng độ phóng xạ?",
-          options: ["Ít hơn", "Bằng nhau", "Nhiều hơn", "Không tiêm được nữa"],
-          answer: 2, explain: "Bài 24. Độ phóng xạ của thuốc đã giảm nên phải lấy nhiều hơn, khoảng 1,46 lần.",
+          options: ["Ít hơn, vì thuốc để lâu mạnh lên", "Bằng nhau, vì cùng một lô thuốc", "Bằng nhau, vì cùng cân nặng", "Nhiều hơn, vì thuốc đã phân rã bớt"],
+          answer: 3, explain: "Bài 24. Độ phóng xạ của thuốc đã giảm nên phải lấy nhiều hơn, khoảng 1,46 lần.",
         },
       ],
     },
@@ -132,8 +132,8 @@ export const B25: Lesson = {
         {
           id: "go", title: "Tuổi của mẩu gỗ", source: "SGK tr. 121",
           context: "Mẩu gỗ chứa 25 g carbon, ghi nhận 240 phân rã mỗi phút. ¹⁴C có T = 5 730 năm. Lúc cây còn sống, 25 g carbon chứa 1,255·10¹² hạt ¹⁴C.",
-          ask: "Mẩu gỗ khoảng bao nhiêu năm tuổi?",
-          answer: 1529, tolerance: 40, unit: "năm", slip: "Chưa dùng được x = x₀e^(–λt) khi thời gian không chẵn chu kì",
+          ask: "Mẩu gỗ khoảng bao nhiêu năm tuổi? Làm tròn đến hàng chục.",
+          answer: 1530, tolerance: 40, unit: "năm", slip: "Chưa dùng được x = x₀e^(–λt) khi thời gian không chẵn chu kì",
           hints: ["Độ phóng xạ hiện nay H = 240 : 60 = 4 Bq. Tính N = H/λ, nhớ đổi T ra giây.", "λ = 0,693/(5 730 × 365 × 86 400) ≈ 3,836·10⁻¹² s⁻¹ nên N ≈ 1,043·10¹² hạt."],
           solution: "t = T·log₂(N₀/N) = 5 730 × log₂(1,255 : 1,043) ≈ 5 730 × 0,267 ≈ 1 530 năm.",
         },
@@ -232,15 +232,15 @@ export const B25: Lesson = {
           first: {
             id: "n4", slip: "Chưa rõ vì sao dùng tia γ để chụp ảnh trong cơ thể",
             prompt: "Vì sao xạ trị từ bên ngoài dùng nguồn phát tia γ thay vì tia α?",
-            options: ["Tia γ rẻ hơn", "Tia α không xuyên được qua da để tới khối u bên trong", "Tia α không ion hoá"],
+            options: ["Vì tia α không làm ion hoá được tế bào", "Vì tia α bị da chặn, không tới được khối u", "Vì nguồn tia γ nhẹ và dễ mang theo hơn"],
             answer: 1, explain: "Tia α bị lớp da ngoài chặn lại.",
           },
           repair: { title: "Về bài 24", text: "Xem lại các ứng dụng và loại tia đi kèm.", goto: "/bai-hoc/B24?giai-doan=trong#tinhhuong", gotoLabel: "Mở phần tình huống ở bài 24" },
           second: {
             id: "n4b", slip: "Nhầm khả năng đâm xuyên của α, β, γ",
             prompt: "Phòng máy xạ trị xây tường bê tông rất dày để",
-            options: ["Chặn tia α", "Làm yếu tia γ", "Giữ nhiệt độ phòng"],
-            answer: 1, explain: "Tia γ đâm xuyên mạnh nên cần bê tông dày hoặc chì.",
+            options: ["chặn hết các tia α", "giữ phòng luôn mát", "làm yếu tia γ đi"],
+            answer: 2, explain: "Tia γ đâm xuyên mạnh nên cần bê tông dày hoặc chì.",
           },
         },
       ],

@@ -20,7 +20,7 @@ const CASES: [LessonCode, string, string][] = [
   ["B23", "Chạy 10 hạt mà còn 7 hạt, em tưởng phải còn 5", "Tưởng mẫu nhỏ luôn còn đúng một nửa"],
   ["B23", "đề hỏi số hạt đã phân rã mà em ghi số còn lại", "Nhầm số hạt còn lại với số hạt đã phân rã"],
   ["B22", "Em so tổng năng lượng liên kết thấy uranium lớn hơn nên bền hơn", "So độ bền bằng tổng năng lượng liên kết"],
-  ["B22", "tính ra 0,0304 u rồi nhưng đề hỏi MeV", "Quên đổi u sang MeV"],
+  ["B22", "tính ra 0,0304 amu rồi nhưng đề hỏi MeV", "Quên đổi amu sang MeV"],
   ["B21", "carbon 12 thêm 2 neutron em tưởng thành nguyên tố khác", "Nhầm đồng vị là cùng số neutron"],
   ["B24", "hạ thanh điều khiển xuống để làm gì, em nghĩ là làm lạnh nước", "Chưa rõ vai trò thanh điều khiển"],
   ["B22", "em chia năng lượng liên kết cho số proton có đúng không", "Chia cho Z thay vì A"],

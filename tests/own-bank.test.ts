@@ -21,7 +21,7 @@ test("ngân hàng nhóm tự soạn hợp lệ, không lẫn câu chép từ sá
 
 test("câu trả lời ngắn đứng riêng vẫn đủ dữ kiện, không nhắc tới câu trước", () => {
   for (const q of bank.filter(q => q.kind === "numeric")) assert.doesNotMatch(q.prompt, /vừa tính|câu trên|bài trước|câu trước|\(bài \d+\)|bản mẫu/, q.id);
-  assert.match(bank.find(q => q.id === "nhom-B22-canhatnhan-elkr")!.prompt, /4,00151 u.*931,5 MeV/);
+  assert.match(bank.find(q => q.id === "nhom-B22-canhatnhan-elkr")!.prompt, /4,00151 amu.*931,5 MeV/);
 });
 
 test("kí hiệu trong ngân hàng tách được thành chỉ số, không còn dấu gạch dưới hay dấu mũ thô", () => {

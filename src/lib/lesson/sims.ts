@@ -77,8 +77,9 @@ export const REACTIONS: Reaction[] = [
   { id: "al27", name: "Phóng xạ nhân tạo, 1934", story: "Irène và Frédéric Joliot-Curie bắn hạt α vào nhôm.", left: [alpha, { symbol: "Al", a: 27, z: 13 }], right: [{ symbol: "P", a: 30, z: 15 }, neutron], note: "Phosphorus-30 không có sẵn trong tự nhiên, nó phóng xạ β⁺." },
   { id: "dt", name: "Tổng hợp hạt nhân", story: "Hai đồng vị nặng của hydrogen nhập lại.", left: [{ symbol: "H", a: 2, z: 1 }, { symbol: "H", a: 3, z: 1 }], right: [alpha, neutron], note: "Mỗi lần toả khoảng 17,6 MeV. Các lò thử nghiệm tổng hợp hạt nhân nhắm tới phản ứng này." },
   { id: "u235", name: "Phân hạch", story: "Một kiểu vỡ của uranium-235 sau khi nhận neutron.", left: [neutron, { symbol: "U", a: 235, z: 92 }], right: [{ symbol: "Kr", a: 89, z: 36 }, { symbol: "Ba", a: 144, z: 56 }, { ...neutron, count: 3 }], note: "Ba neutron mới có thể gây phân hạch tiếp theo." },
+  { id: "u238", name: "Tự phát", story: "Không có hạt nào bắn vào, uranium-238 tự biến đổi.", left: [{ symbol: "U", a: 238, z: 92 }], right: [{ symbol: "Th", a: 234, z: 90 }, alpha], note: "Vế trái chỉ có một hạt nhân: đó là phản ứng tự phát. Các phản ứng kia đều phải có hạt bắn vào, gọi là phản ứng kích thích." },
 ];
-export const SYMBOLS: Record<number, string> = { 0: "n", ...Object.fromEntries(ELEMENTS.map(([symbol], i) => [i + 1, symbol])), 30: "Zn", 31: "Ga", 32: "Ge", 33: "As", 34: "Se", 35: "Br", 36: "Kr", 37: "Rb", 38: "Sr", 39: "Y", 40: "Zr", 41: "Nb", 42: "Mo" };
+export const SYMBOLS: Record<number, string> = { 0: "n", ...Object.fromEntries(ELEMENTS.map(([symbol], i) => [i + 1, symbol])), 30: "Zn", 31: "Ga", 32: "Ge", 33: "As", 34: "Se", 35: "Br", 36: "Kr", 37: "Rb", 38: "Sr", 39: "Y", 40: "Zr", 41: "Nb", 42: "Mo", 88: "Ra", 89: "Ac", 90: "Th", 91: "Pa", 92: "U" };
 export const sum = (side: Particle[], key: "a" | "z") => side.reduce((total, p) => total + p[key] * (p.count ?? 1), 0);
 
 /* ---------- Thanh điều khiển ---------- */

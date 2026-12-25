@@ -50,14 +50,14 @@ export const B21: Lesson = {
         {
           id: "dithang", slip: "Nghĩ nguyên tử là khối đặc",
           prompt: "Phần lớn hạt α đi gần như thẳng qua lá vàng. Điều đó cho biết gì về nguyên tử?",
-          options: ["Nguyên tử đặc như viên bi", "Phần lớn không gian trong nguyên tử là khoảng trống", "Hạt α không có điện tích"],
-          answer: 1, explain: "Nếu nguyên tử đặc, hạt α đã bị chặn hoặc lệch nhiều. Phần lớn đi thẳng nghĩa là phần lớn đường đi không gặp gì.",
+          options: ["Phần lớn không gian trong nguyên tử là khoảng trống", "Nguyên tử đặc nhưng mềm nên hạt α xuyên qua được", "Trong nguyên tử không có hạt nào mang điện"],
+          answer: 0, explain: "Nếu nguyên tử đặc, hạt α đã bị chặn hoặc lệch nhiều. Phần lớn đi thẳng nghĩa là phần lớn đường đi không gặp gì.",
         },
         {
           id: "batnguoc", slip: "Chưa rút ra được hạt nhân từ hạt α bật ngược",
           prompt: "Khoảng một trên mười nghìn hạt α bị bật ngược lại. Phải có gì bên trong nguyên tử mới làm được việc đó?",
-          options: ["Các electron bay rất nhanh", "Một vùng rất nhỏ, mang điện dương, chứa gần hết khối lượng", "Một lớp vỏ cứng ở ngoài cùng"],
-          answer: 1, explain: "Chỉ một vùng rất nhỏ, tích điện dương và rất nặng mới đẩy được hạt α quay đầu. Đó là hạt nhân.",
+          options: ["Rất nhiều electron cùng lúc đẩy hạt α quay đầu", "Một lớp vỏ cứng bao quanh, hạt α đập vào thì dội ra", "Một vùng rất nhỏ, mang điện dương, chứa gần hết khối lượng"],
+          answer: 2, explain: "Chỉ một vùng rất nhỏ, tích điện dương và rất nặng mới đẩy được hạt α quay đầu. Đó là hạt nhân.",
         },
         {
           id: "nucleon", slip: "Nhầm số khối với số proton hoặc số neutron",
@@ -68,8 +68,8 @@ export const B21: Lesson = {
         {
           id: "dongvi", slip: "Nhầm đồng vị là cùng số neutron",
           prompt: "Thêm hai neutron vào carbon-12 thì được gì?",
-          options: ["Carbon-14, vẫn là nguyên tố carbon", "Oxygen-14", "Nitrogen-14"],
-          answer: 0, explain: "Số proton vẫn là 6 nên vẫn là carbon. Khác số neutron, đó là hai đồng vị.",
+          options: ["Oxygen-14, vì thêm hai hạt", "Nitrogen-14, vì số khối là 14", "Carbon-14, vì vẫn có 6 proton"],
+          answer: 2, explain: "Số proton quyết định tên nguyên tố. Hai hạt nhân cùng số proton, khác số neutron là hai đồng vị.",
         },
       ]),
     {
@@ -93,14 +93,14 @@ export const B21: Lesson = {
         {
           id: "q1", slip: "Nghĩ nguyên tử là khối đặc",
           prompt: "Trong thí nghiệm lá vàng, đốm sáng xuất hiện nhiều nhất ở vị trí đối diện nguồn phát. Kết luận nào đúng?",
-          options: ["Lá vàng phát ra hạt α", "Phần lớn thể tích nguyên tử là khoảng trống", "Hạt α nhẹ hơn electron", "Điện tích dương trải đều khắp nguyên tử"],
-          answer: 1, explain: "Đa số hạt α không gặp vật cản nào đáng kể trên đường đi.",
+          options: ["Hạt α bị hạt nhân vàng hút về phía sau", "Hạt α nặng hơn nguyên tử vàng nên đi xuyên qua", "Phần lớn thể tích nguyên tử là khoảng trống", "Điện tích dương trải đều khắp nguyên tử"],
+          answer: 2, explain: "Đa số hạt α không gặp vật cản nào đáng kể trên đường đi.",
         },
         {
           id: "q2", slip: "Nhầm lực làm lệch hạt α",
           prompt: "Lực nào làm hạt α đổi hướng khi tới gần hạt nhân vàng?",
-          options: ["Lực hấp dẫn", "Lực đẩy tĩnh điện giữa hai điện tích dương", "Lực hạt nhân", "Lực ma sát với không khí"],
-          answer: 1, explain: "Hạt α mang điện +2e, hạt nhân vàng mang điện +79e nên chúng đẩy nhau.",
+          options: ["Lực đẩy tĩnh điện", "Lực hút tĩnh điện", "Lực hạt nhân", "Lực hấp dẫn"],
+          answer: 0, explain: "Hạt α mang điện +2e, hạt nhân vàng mang điện +79e. Hai điện tích dương đẩy nhau.",
         },
         {
           id: "q3", slip: "Nhầm số khối với số proton hoặc số neutron",
@@ -111,8 +111,8 @@ export const B21: Lesson = {
         {
           id: "q4", slip: "Viết ngược A và Z trong kí hiệu hạt nhân",
           prompt: "Một hạt nhân có 17 proton và 18 neutron. Kí hiệu đúng là",
-          options: ["¹⁷₃₅Cl", "³⁵₁₇Cl", "¹⁸₁₇Cl", "³⁵₁₈Ar"],
-          answer: 1, explain: "Z = 17 là chlorine. A = 17 + 18 = 35, viết ở trên.",
+          options: ["¹⁷₃₅Cl", "¹⁸₁₇Cl", "³⁵₁₈Ar", "³⁵₁₇Cl"],
+          answer: 3, explain: "Z = 17 là chlorine. A = 17 + 18 = 35, viết ở trên.",
         },
         {
           id: "q5", slip: "Nhầm đồng vị là cùng số neutron",
@@ -123,14 +123,14 @@ export const B21: Lesson = {
         {
           id: "q6", slip: "Nhầm nơi tập trung khối lượng nguyên tử",
           prompt: "Khối lượng của nguyên tử tập trung ở đâu?",
-          options: ["Ở lớp vỏ electron", "Chia đều khắp nguyên tử", "Gần như hoàn toàn ở hạt nhân", "Ở khoảng trống giữa vỏ và hạt nhân"],
+          options: ["Ở lớp vỏ electron", "Chia đều khắp nguyên tử", "Gần như toàn bộ ở hạt nhân", "Nửa ở vỏ, nửa ở hạt nhân"],
           answer: 2, explain: "Proton và neutron nặng hơn electron khoảng 1 800 lần, và chúng nằm cả trong hạt nhân.",
         },
       ],
     },
     askTeacher(["YC1"], "Ví dụ: Em không hiểu vì sao electron không làm hạt α bật lại. Em nghĩ do electron nhẹ nhưng chưa chắc.",
       "Theo em, dựa vào kết quả nào của thí nghiệm để biết hạt nhân có thật?",
-      "Gợi ý: so điều mô hình bánh nho khô dự đoán với điều đã đo được."),
+      "Gợi ý: so điều mô hình cũ (điện dương trải đều) dự đoán với điều đã đo được."),
 
     {
       id: "mohinh", stage: "trong", act: "2.2", period: 1, type: "cases", kind: "dong-vai", yc: ["YC1", "YC3"], sgk: "tr. 91–92",
@@ -141,26 +141,26 @@ export const B21: Lesson = {
       items: [
         {
           id: "thomson", slip: "Chưa dùng bằng chứng để bác bỏ mô hình Thomson",
-          scene: "Trước năm 1911, Thomson hình dung nguyên tử như chiếc bánh nho: điện tích dương trải đều như bột bánh, electron cài vào như nho khô.",
+          scene: "Trước năm 1911, nhiều người theo Thomson hình dung nguyên tử như chiếc bánh ngọt có mận khô: phần tích điện dương trải đều như bánh, các electron nằm lấm tấm bên trong như mận khô.",
           prompt: "Nếu mô hình này đúng, bắn hạt α vào lá vàng sẽ thấy gì?",
-          options: ["Hạt α chỉ lệch rất ít, không hạt nào bật ngược", "Một số ít hạt α bật ngược", "Mọi hạt α đều bật ngược"],
-          answer: 0, explain: "Điện tích dương trải đều thì lực đẩy ở mọi chỗ đều yếu, không đủ làm hạt α quay đầu. Thực tế lại có hạt bật ngược, nên mô hình này phải bỏ.",
+          options: ["Một số rất ít hạt α bật ngược trở lại", "Phần lớn hạt α bị giữ lại, kẹt trong lớp vàng mỏng", "Hạt α chỉ lệch rất ít, không hạt nào bật ngược"],
+          answer: 2, explain: "Điện tích dương trải đều thì lực đẩy ở mọi chỗ đều yếu, không đủ làm hạt α quay đầu. Thực tế khoảng 1 trên 10 000 hạt lại bật ngược, nên mô hình này phải bỏ.",
           principles: [
-            { id: "a", label: "Có khoảng 1 trên 10 000 hạt α bật lại", right: true },
+            { id: "a", label: "Điện tích dương trải đều, không dồn vào đâu", right: true },
             { id: "b", label: "Electron nhẹ hơn hạt α hàng nghìn lần", right: true },
-            { id: "c", label: "Lá vàng có màu vàng óng", right: false },
+            { id: "c", label: "Vàng là kim loại dẫn điện tốt", right: false },
           ],
         },
         {
           id: "rutherford", slip: "Chưa ghép được hai dữ kiện tán xạ thành mô hình hạt nhân",
           scene: "Kết quả của Rutherford: phần lớn hạt α đi thẳng, một số lệch, rất ít bật ngược.",
           prompt: "Kết luận nào giải thích được cả ba dữ kiện cùng lúc?",
-          options: ["Nguyên tử là khối cầu đặc", "Điện tích dương và gần hết khối lượng dồn vào một vùng rất nhỏ ở tâm", "Hạt α tự đổi hướng ngẫu nhiên"],
-          answer: 1, explain: "Vùng rất nhỏ nên phần lớn hạt α không gặp nó. Vùng ấy tích điện dương và nặng nên hạt nào tới gần thì bị đẩy mạnh.",
+          options: ["Điện tích dương và gần hết khối lượng dồn vào một vùng rất nhỏ", "Điện tích dương trải đều khắp nguyên tử, nhưng có vài chỗ dày hơn", "Các electron tụ lại thành một khối nặng ở giữa nguyên tử"],
+          answer: 0, explain: "Vùng rất nhỏ nên phần lớn hạt α không gặp nó. Vùng ấy tích điện dương và nặng nên hạt nào tới gần thì bị đẩy mạnh. Đó là mô hình hành tinh nguyên tử: hạt nhân ở tâm, các electron chuyển động xung quanh.",
           principles: [
             { id: "a", label: "Phần lớn hạt α đi thẳng", right: true },
             { id: "b", label: "Hạt đi càng gần tâm càng lệch nhiều", right: true },
-            { id: "c", label: "Thí nghiệm làm trong phòng tối", right: false },
+            { id: "c", label: "Hạt α đập vào màn huỳnh quang thì loé sáng", right: false },
           ],
         },
       ],
@@ -170,7 +170,7 @@ export const B21: Lesson = {
       title: "Ước lượng kích thước hạt nhân", minutes: 23,
       lead: "Gần mười nghìn hạt α mới có một hạt bật ngược, vậy hạt nhân phải rất nhỏ. Nhỏ cỡ nào? Ghi phép tính vào phiếu rồi nhập đáp số.",
       product: "Ba phép tính có đơn vị",
-      teacher: "Bài 3 cho kết quả khác Bảng 21.1 của bản mẫu sách. Để học sinh ghi nhận sự lệch và bàn về giới hạn của công thức gần đúng, không sửa số cho khớp.",
+      teacher: "Bài 3 cho kết quả khác Bảng 21.1 của sách. Hai số đo hai thứ: bảng ghi bán kính trung bình của phần tích điện, công thức coi hạt nhân là quả cầu đặc có mép rõ. Nhân số trong bảng với 1,29 thì hai bên gần nhau: uranium 7,6 fm so với 7,4 fm.",
       items: [
         {
           id: "vienbi", title: "Phóng to nguyên tử",
@@ -190,11 +190,11 @@ export const B21: Lesson = {
         },
         {
           id: "urani", title: "So với bảng số liệu", source: "Câu hỏi SGK tr. 94",
-          context: "Uranium-238 có A = 238. Bảng 21.1 trong bản mẫu ghi bán kính 5,9 fm.",
+          context: "Uranium-238 có A = 238. Bảng 21.1 ghi bán kính 5,9 fm.",
           ask: "Theo công thức, bán kính hạt nhân uranium-238 là bao nhiêu femtômét?",
           answer: 7.44, tolerance: 0.06, unit: "fm", slip: "Bấm sai căn bậc ba của số khối",
           hints: ["Bấm máy căn bậc ba của 238.", "∛238 ≈ 6,20."],
-          solution: "R = 1,2 × 6,20 ≈ 7,44 fm, lệch khá xa số 5,9 fm trong bảng. Ghi lại sự lệch này: công thức chỉ gần đúng, và số liệu trong bảng cũng cần kiểm tra nguồn.",
+          solution: "R = 1,2 × 6,20 ≈ 7,44 fm, lớn hơn số 5,9 fm trong bảng. Công thức coi hạt nhân là quả cầu đặc có mép rõ, còn bảng ghi bán kính trung bình của phần tích điện nên nhỏ hơn. Hai số cùng cỡ 10⁻¹⁵ m, không số nào sai.",
         },
       ],
     },
@@ -235,9 +235,9 @@ export const B21: Lesson = {
     {
       id: "kihieu", stage: "trong", act: "2.6", period: 2, type: "exercises", kind: "cau-hoi", yc: ["YC2"], sgk: "tr. 94–95",
       title: "Hạt nhân dùng trong y học và khảo cổ", minutes: 17,
-      lead: "Ba hạt nhân dùng thật trong y học và khảo cổ.",
-      product: "Lời giải có công thức N = A – Z",
-      teacher: "Bài 3 đi từ điện tích ngược về số proton. Học sinh yếu có thể làm bài 1 và 2.",
+      lead: "Ba hạt nhân dùng thật trong y học và khảo cổ. Đơn vị amu là một phần mười hai khối lượng nguyên tử carbon-12.",
+      product: "Lời giải có công thức N = A – Z và phép đổi ra amu",
+      teacher: "Bài 2 cho thấy vì sao số khối A gần bằng khối lượng hạt nhân tính theo amu. Bài 3 đi từ điện tích ngược về số proton.",
       items: [
         {
           id: "iot", title: "Iodine-131 chữa bệnh tuyến giáp",
@@ -247,9 +247,10 @@ export const B21: Lesson = {
         },
         {
           id: "c14", title: "Carbon-14 trong mẫu gỗ cổ",
-          context: "Carbon có Z = 6.", ask: "Carbon-14 nhiều hơn carbon-12 mấy neutron?",
-          answer: 2, tolerance: 0, unit: "neutron", slip: "Nhầm đồng vị là cùng số neutron",
-          hints: ["Tính N của từng hạt nhân rồi trừ."], solution: "Carbon-12 có 6 neutron, carbon-14 có 8 neutron. Hơn 2.",
+          source: "Theo câu hỏi SGK tr. 93",
+          context: "Hạt nhân carbon-14 nặng 2,325·10⁻²⁶ kg. Cho 1 amu = 1,66054·10⁻²⁷ kg.", ask: "Khối lượng hạt nhân này là bao nhiêu amu? Lấy một chữ số thập phân.",
+          answer: 14, tolerance: 0.05, unit: "amu", slip: "Đổi sai kilôgam ra amu",
+          hints: ["Lấy khối lượng tính bằng kilôgam chia cho khối lượng của 1 amu.", "2,325·10⁻²⁶ = 23,25·10⁻²⁷."], solution: "2,325·10⁻²⁶ : 1,66054·10⁻²⁷ ≈ 14,0 amu, đúng bằng số khối A = 14. Lí do: proton nặng 1,00728 amu, neutron nặng 1,00866 amu, hạt nào cũng gần bằng 1 amu.",
         },
         {
           id: "f18", title: "Fluorine-18 trong máy chụp PET",
@@ -273,14 +274,14 @@ export const B21: Lesson = {
           first: {
             id: "n1", slip: "Chưa rút ra được hạt nhân từ hạt α bật ngược",
             prompt: "Nếu không có hạt α nào bật ngược, Rutherford có thể kết luận có hạt nhân không?",
-            options: ["Vẫn kết luận được", "Không, vì thiếu bằng chứng về vùng nhỏ tích điện dương rất mạnh", "Có, nhờ các hạt đi thẳng"],
-            answer: 1, explain: "Hạt đi thẳng chỉ cho biết nguyên tử rỗng. Hạt bật ngược mới cho biết có vùng nhỏ, nặng, tích điện dương.",
+            options: ["Có, vì phần lớn hạt α vẫn đi thẳng qua lá vàng", "Có, vì nguyên tử nào cũng phải có hạt nhân", "Không, vì chưa gì chứng tỏ điện dương dồn một chỗ"],
+            answer: 2, explain: "Hạt đi thẳng chỉ cho biết nguyên tử rỗng. Hạt bật ngược mới cho biết có vùng nhỏ, nặng, tích điện dương.",
           },
           repair: { title: "Xem lại hai đường bay", text: "Chạy mô phỏng với đường bay đi sát tâm rồi đi xa tâm. So góc lệch.", goto: "tanxa", gotoLabel: "Mở mô phỏng tán xạ" },
           second: {
             id: "n1b", slip: "Chưa rút ra được hạt nhân từ hạt α bật ngược",
             prompt: "Vì sao chỉ rất ít hạt α bật ngược?",
-            options: ["Vì hạt nhân rất nhỏ nên ít hạt đi đúng vào gần nó", "Vì hạt α quá nhẹ", "Vì lá vàng quá dày"],
+            options: ["Vì hạt nhân rất nhỏ, ít hạt đi trúng gần nó", "Vì hạt α nhẹ nên bay vòng qua hạt nhân", "Vì lá vàng dày nên giữ lại phần lớn hạt α"],
             answer: 0, explain: "Hạt nhân nhỏ hơn nguyên tử khoảng mười nghìn lần, nên hiếm hạt α đi trúng gần nó.",
           },
         },
@@ -295,9 +296,9 @@ export const B21: Lesson = {
           repair: { title: "Viên bi giữa sân vận động", text: "Nhớ hình ảnh này: hạt nhân là viên bi, nguyên tử là cả sân vận động.", goto: "kichthuoc", gotoLabel: "Xem lại bài phóng to nguyên tử" },
           second: {
             id: "n2b", slip: "Tính sai tỉ lệ kích thước nguyên tử và hạt nhân",
-            prompt: "Hình vẽ hạt nhân to bằng nửa nguyên tử trong tranh minh hoạ là",
-            options: ["Đúng tỉ lệ", "Đã phóng to hạt nhân để dễ nhìn"],
-            answer: 1, explain: "Vẽ đúng tỉ lệ thì không ai thấy được hạt nhân.",
+            prompt: "Vẽ hạt nhân là một chấm rộng 1 mm. Muốn đúng tỉ lệ thì phải vẽ nguyên tử rộng khoảng",
+            options: ["10 m", "1 m", "10 cm"],
+            answer: 0, explain: "1 mm × 10⁴ = 10 000 mm = 10 m. Vì vậy hình trong sách luôn phải phóng to hạt nhân.",
           },
         },
         {

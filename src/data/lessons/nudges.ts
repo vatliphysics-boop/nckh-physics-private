@@ -14,6 +14,7 @@ export const NUDGES: Record<string, string> = {
   "Tính sai tỉ lệ kích thước nguyên tử và hạt nhân": "Viết cỡ bán kính của nguyên tử và của hạt nhân ra lũy thừa của 10. Lấy số nào chia số nào? Kết quả là 10 mũ mấy?",
   "Bấm sai căn bậc ba của số khối": "A mũ 1/3 là căn bậc ba, không phải chia cho 3. Thử máy tính với A = 8 trước, kết quả phải là bao nhiêu?",
   "Chưa liên hệ được điện tích hạt nhân với số proton": "Điện tích của hạt nhân do hạt nào mang? Lấy điện tích đã cho chia cho điện tích một hạt ấy thì được số gì?",
+  "Đổi sai kilôgam ra amu": "1 amu nặng 1,66054·10⁻²⁷ kg. Muốn biết vật nặng bằng mấy lần 1 amu, em chia hay nhân? Hai số mũ trừ nhau ra mấy?",
   // Bài 22
   "Nghĩ khối lượng luôn được bảo toàn": "Trước và sau khi ghép, cái cân trong phim chỉ hai số khác nhau. Số hạt có đổi không? Vậy đại lượng nào đổi?",
   "Hiểu E = mc² là khối lượng biến mất": "Các hạt có mất đi không? Khi nhóm hạt toả năng lượng ra ngoài thì năng lượng của cả nhóm tăng hay giảm, khối lượng đi theo thế nào?",
@@ -24,7 +25,7 @@ export const NUDGES: Record<string, string> = {
   "Nhầm phản ứng hạt nhân với phản ứng hoá học": "Khi đốt than, carbon có biến thành nguyên tố khác không? Trong phản ứng hạt nhân thì sao?",
   "Dùng sai công thức độ hụt khối": "Viết riêng ba số: khối lượng các proton rời, các neutron rời, và hạt nhân. Phía nào nặng hơn? Lấy cái nào trừ cái nào để Δm dương?",
   "Cân bằng sai số khối hoặc điện tích": "Cộng số khối vế trái. Vế phải đã có bao nhiêu, còn thiếu bao nhiêu? Làm lại y như vậy với số proton.",
-  "Quên đổi u sang MeV": "Δm của em đang tính bằng đơn vị gì? Đề hỏi MeV, vậy phải nhân với số nào?",
+  "Quên đổi amu sang MeV": "Δm của em đang tính bằng đơn vị gì? Đề hỏi MeV, vậy phải nhân với số nào?",
   "Chia cho Z thay vì A": "“Riêng” nghĩa là tính cho một nucleon. Nucleon gồm những hạt nào, tổng cộng có bao nhiêu hạt?",
   "Nghĩ mọi khối lượng đều dễ đổi thành năng lượng": "Nếu dễ như vậy thì hòn đá bên đường đã ra sao? Phản ứng nào mới làm khối lượng nghỉ giảm đáng kể?",
   "Sai số hạt nhân trong 1 kg hoặc sai đổi đơn vị": "Một mol ²³⁵U nặng bao nhiêu gam? 1 kg là mấy mol, mỗi mol có bao nhiêu hạt nhân?",

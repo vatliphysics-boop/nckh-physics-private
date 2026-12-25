@@ -28,10 +28,18 @@ fieldset:disabled .option { cursor: default; }
 .quiet:disabled { color: var(--text-muted); cursor: not-allowed; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 12px 0; }
 .feedback { margin: 12px 0 0; padding: 12px 16px; border-radius: 12px; font-size: 1.0625rem; line-height: 1.6; }
+.say > .quiet, .stop .quiet { margin-top: 10px; }
 .feedback[data-state="right"] { background: var(--semantic-success-soft); }
 .feedback[data-state="wrong"] { background: var(--semantic-danger-soft); }
 .feedback[data-state="note"] { background: var(--bg-surface-elevated); }
 .hint { margin: 6px 0; font-size: 1rem; line-height: 1.55; color: var(--text-muted); }
+/* Phần chốt kiến thức: khung vở, chữ lớn để cả lớp chép. */
+.chot { margin-top: 18px; }
+.chot[data-open="true"] { padding: 18px 22px 20px; border: 2px solid var(--text-primary); border-radius: 16px; background: var(--bg-surface); }
+.chot h3 { margin: 0 0 6px; font-size: 1.25rem; font-weight: 700; letter-spacing: 0; }
+.chot button + h3 { margin-top: 16px; }
+.chot ul { margin: 0; padding-left: 1.25em; list-style: disc; }
+.chot li { margin: 8px 0; font-size: 1.125rem; line-height: 1.65; }
 .notice { margin: 10px 0; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--gamma-soft); font-size: 1rem; }
 .kept { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .kept li { display: grid; grid-template-columns: minmax(120px, 220px) minmax(0, 1fr); gap: 18px; align-items: center; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-surface); }
@@ -358,3 +366,7 @@ fieldset:disabled .option { cursor: default; }
 :global([data-present="true"]) .basis label { padding: 5px 0; }
 :global([data-present="true"]) .scene { margin-bottom: 8px; line-height: 1.45; }
 :global([data-present="true"]) .actions { margin: 8px 0; }
+:global([data-present="true"]) .chot { padding: 24px 32px 28px; }
+:global([data-present="true"]) .chot:not([data-open="true"]) { display: none; }
+:global([data-present="true"]) .chot h3 { font-size: 1.5rem; }
+:global([data-present="true"]) .chot li { margin: 12px 0; font-size: 1.5rem; line-height: 1.5; }

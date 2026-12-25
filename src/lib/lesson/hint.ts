@@ -7,7 +7,7 @@ type Entry = { slip: string; words: Set<string>; keys: Set<string>; explain: str
 const STOP = new Set("la va cua thi ma co khong mot hai ba cac nhung duoc em cho voi de khi nao gi sao vi nhu the nay ay do trong ngoai tren duoi ra vao tu den toi cung da dang se roi con lai hay hoac bao nhieu bang hon nen phai rat qua lam bi tai ve moi neu a o u b c d thay hoi thu hieu biet dung sai cau bai".split(" "));
 /** Từ khoá học sinh hay dùng mà lời đề không có. */
 const EXTRA: Record<string, string> = {
-  "Quên đổi u sang MeV": "MeV, 931,5, đổi đơn vị, đổi sang MeV, đề hỏi MeV",
+  "Quên đổi amu sang MeV": "MeV, amu, 931,5, đổi đơn vị, đổi sang MeV, đề hỏi MeV",
   "Chia cho Z thay vì A": "chia cho Z, chia cho số proton, chia năng lượng, chia sai",
   "So độ bền bằng tổng năng lượng liên kết": "bền hơn, bền vững, so sánh hai hạt nhân",
   "Dùng sai công thức độ hụt khối": "công thức độ hụt khối, delta m, Δm âm",

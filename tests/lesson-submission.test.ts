@@ -42,7 +42,7 @@ test("chỉ nhận địa chỉ Apps Script, không nhận nơi khác", () => {
 });
 
 test("nộp lại nhiều lần: giữ bản đầu, tính theo bản cuối, không đếm trùng", () => {
-  const second = make({ id: "def67890", at: "2027-03-01T02:00:00.000Z", first: { "quiz.q1": "2", "quiz.q3": "2" }, last: { "quiz.q1": "2", "quiz.q3": "2" } });
+  const second = make({ id: "def67890", at: "2027-03-01T02:00:00.000Z", first: { "quiz.q1": "2", "quiz.q3": "3" }, last: { "quiz.q1": "2", "quiz.q3": "3" } });
   const latest = latestSubmissions([second, make(), make()]);
   assert.equal(latest.length, 1);
   assert.equal(latest[0].attempts, 2);
@@ -50,7 +50,7 @@ test("nộp lại nhiều lần: giữ bản đầu, tính theo bản cuối, kh
   const { stats, students } = summarize(LESSONS.B23, "truoc", latest);
   const q1 = stats.find(s => s.id === "quiz.q1")!;
   assert.deepEqual([q1.answered, q1.wrongFirst, q1.wrongLast], [1, 1, 0]);
-  assert.equal(q1.topWrong[0].text, "Ngắn lại vì hạt nhân chuyển động nhanh hơn");
+  assert.equal(q1.topWrong[0].text, "Ngắn lại, vì hạt nhân chuyển động nhanh hơn");
   assert.equal(students[0].rightLast, 2);
 });
 

@@ -23,7 +23,7 @@ test("đáp số bài tập khớp phép tính độc lập", () => {
     ["B21", "kichthuoc", "nhom", 1.2 * Math.cbrt(27)],
     ["B21", "kichthuoc", "urani", 1.2 * Math.cbrt(238)],
     ["B21", "kihieu", "iot", 131 - 53],
-    ["B21", "kihieu", "c14", (14 - 6) - (12 - 6)],
+    ["B21", "kihieu", "c14", 2.325e-26 / 1.66054e-27],
     ["B21", "kihieu", "f18", 18 - 1.44e-18 / 1.6e-19],
     ["B22", "canhatnhan", "dm", 2 * mp + 2 * mn - 4.00151],
     ["B22", "canhatnhan", "elk", (2 * mp + 2 * mn - 4.00151) * amu],
