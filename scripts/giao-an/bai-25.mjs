@@ -96,12 +96,12 @@ export const bai = {
       ["N2", "Đọc chu kì bán rã (câu 1)", "Chưa biết đọc ở mức nào.", "Đọc được khi có gợi ý, T còn sai nhiều.", "Tự đọc được T trong khoảng 36–42 s.", "Như mức 3; kiểm tra lại T bằng một cặp điểm khác trên đồ thị."],
       ["T6", "Nêu nguyên nhân sai lệch (câu 2)", "Không nhận ra điểm lệch, hoặc sửa số liệu.", "Chỉ ra điểm lệch, chưa nêu được nguyên nhân.", "Nêu được một nguyên nhân hợp lí (phông nền, sai số đếm).", "Như mức 3; đề xuất được cách đo để giảm sai lệch."],
       ["V1", "Giải bài toán thực tiễn (câu 3, 4)", "Chưa chọn được hệ thức, hoặc sai bản chất.", "Chọn đúng khi có gợi ý, biến đổi hoặc đổi đơn vị còn sai.", "Tự giải đúng, ghi giả thiết, đủ đơn vị.", "Như mức 3; ước lượng được kết quả trước khi tính."],
-      ["TH9", "Lời giải đã sửa sau khi kiểm tra chéo"], ["HT", "Làm đúng vai trong nhóm, trong đội chơi"]] },
+      ["TH9", "Lời giải đã sửa sau khi kiểm tra chéo", ["Không sửa, hoặc sửa không có căn cứ.", "Sửa được đáp án nhưng không nêu lí do.", "Sửa đúng bước sai và giải thích nguyên nhân.", "Như mức 3; nêu cách kiểm tra để lần sau không lặp lại."]], ["HT", "Làm đúng vai trong nhóm, trong đội chơi"]] },
     { ten: "Nhiệm vụ sau giờ học (hoạt động 3.1, 3.2)", hd: ["3.1", "3.2"], dong: [
       ["V2", "Bài tập chiếu xạ", "Chưa nêu được quan hệ giữa nguồn yếu đi và thời gian chiếu.", "Nêu được phải chiếu lâu hơn, tính còn sai.", "Tính đúng khoảng 206 phút, nêu được lí do.", "Như mức 3; nêu được khi nào nên thay nguồn."],
       ["N1", "Kết quả quiz phân nhánh ôn bốn bài", ...mucNhanh(4)],
       ["T6", "Nêu điều làm thay đổi cách hiểu (câu 1)", "Chỉ ghi “em đã hiểu”, không có bằng chứng.", "Nêu được điều thay đổi, bằng chứng còn chung chung.", "Dẫn được mô phỏng hoặc số liệu cụ thể làm thay đổi cách hiểu.", "Như mức 3; so sánh cách hiểu trước và sau khi học chương."],
-      ["TH3", "Kế hoạch ôn tập (câu 2)"]] },
+      ["TH3", "Kế hoạch ôn tập (câu 2)", ["Chưa lập được kế hoạch, hoặc chỉ ghi “ôn hết”.", "Nêu được phần cần ôn nhưng thiếu thời gian hoặc cách ôn.", "Có thứ tự, thời gian và cách ôn cho từng phần.", "Như mức 3; ưu tiên phần hay sai theo kết quả quiz, có cách tự kiểm tra."]]] },
   ],
 };
 export const build = () => giaoAn(bai);

@@ -161,7 +161,7 @@ export function LessonPage({ code, stage, klass, deployment, teacherView }: { co
               </div>
               {["ask", "reflect"].includes(step.block.type) && <Art name={step.art} plain />}
             </div>
-            {teacher && <TeacherNote block={step.block} />}
+            {teacher && !present && <TeacherNote block={step.block} />}
             <Body block={step.block} work={work} lesson={lesson} />
           </> : <SubmitPanel lesson={lesson} stage={stage} work={work} headingId={`${step.id}-t`} />}
         </section>)}

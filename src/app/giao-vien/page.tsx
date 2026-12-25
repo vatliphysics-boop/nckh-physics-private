@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PublicShell } from "@/app/PublicShell";
 import { PrepareLesson } from "@/components/teacher/PrepareLesson";
-import { PROJECT_FILES } from "@/components/teacher/plans";
+import { GUIDE, PROJECT_FILES } from "@/components/teacher/plans";
 import { Art } from "@/components/lesson/Art";
 import type { ArtName } from "@/data/lessons/art";
 import styles from "@/components/teacher/teacher.module.css";
@@ -30,6 +30,7 @@ export default function TeacherPage() {
     <header className={styles.band}><div className={styles.bandInner}>
       <h1>Dành cho giáo viên</h1>
       <p>Chọn bài, tải giáo án, gửi link cho lớp. Không cần tài khoản.</p>
+      <a className={styles.start} href={GUIDE} target="_blank" rel="noreferrer">Mới dùng lần đầu? Mở cuốn hướng dẫn có hình từng bước</a>
     </div></header>
     <div className={styles.wrap}>
       <section className={styles.section} aria-labelledby="tl"><h2 id="tl">Chuẩn bị một bài</h2><p className={styles.note}>Gửi link phần trước giờ khoảng hai, ba ngày trước tiết học.</p><PrepareLesson /></section>

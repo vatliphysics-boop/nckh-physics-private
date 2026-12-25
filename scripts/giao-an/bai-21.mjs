@@ -109,14 +109,14 @@ export const bai = {
       ["T2", "Dự đoán có lí do (Phiếu dự đoán)", ...mucDuDoan("kiến thức về điện tích hoặc cấu tạo nguyên tử")],
       ["N1", "Trả lời quiz về thí nghiệm tán xạ và các số A, Z, N", ...mucQuiz],
       ["T3", "Đề xuất căn cứ để biết hạt nhân có thật (mục VI)", "Chưa nêu được căn cứ.", "Nêu “làm thí nghiệm” nhưng chưa chỉ ra kết quả nào.", "Chỉ ra được kết quả cần dựa vào: số ít hạt α bật ngược.", "Như mức 3; nêu cách so sánh dự kiến của từng mô hình với kết quả đo."],
-      ["TH5", "Vở ghi hai cột khi xem video"], ["TH10", "Câu hỏi gửi trước giờ, số lần hỏi trợ lí"]] },
+      ["TH5", "Vở ghi hai cột khi xem video", ["Không ghi, hoặc chép rời rạc.", "Có ghi nhưng còn lẫn điều quan sát được với điều suy ra.", "Ghi chọn lọc, tách đúng hai cột.", "Như mức 3; nối từng điều suy ra với điều quan sát làm căn cứ."]], ["TH10", "Câu hỏi gửi trước giờ, số lần hỏi trợ lí"]] },
     { ten: "Bằng chứng và kích thước của hạt nhân (hoạt động 2.1, 2.2, 2.3; PHT số 1)", hd: ["2.1", "2.2", "2.3"], dong: [
       ["N1", "Trình bày lại thí nghiệm lá vàng (hoạt động 2.1)", "Chưa nêu được kết quả nào.", "Nêu được một, hai kết quả khi có gợi ý.", "Tự nêu đủ ba kết quả của thí nghiệm.", "Như mức 3; mô tả được cách bố trí thí nghiệm và tách điều quan sát với điều suy luận."],
       ["N3", "So sánh mô hình Thomson với thực tế (câu 1)", "Chưa nêu được kết quả theo mô hình Thomson, hoặc nêu sai.", "Nêu được hạt α lệch ít nhưng chưa giải thích.", "Nêu đúng kết quả dự kiến và chỉ ra mâu thuẫn với thực tế.", "Như mức 3; giải thích chặt chẽ bằng lực đẩy của điện tích phân bố đều."],
       ["N4", "Suy luận về hạt nhân (câu 2)", "Chưa chọn được mô hình, hoặc chọn không có căn cứ.", "Chọn đúng mô hình, mới giải thích được một kết quả.", "Giải thích được cả ba kết quả theo mẫu “vì thấy … nên …”.", "Giải thích chặt chẽ cả ba kết quả và trả lời được phản biện."],
       ["V1", "Tính kích thước (câu 3, 4)", "Chưa lập được phép tính, hoặc sai bản chất.", "Lập được phép tính khi có gợi ý, còn sai luỹ thừa hoặc đơn vị.", "Tính đúng, đủ đơn vị.", "Như mức 3; ước lượng trước khi tính và nêu được ý nghĩa của kết quả."],
       ["T6", "Nhận xét về công thức gần đúng (câu 5)", "Chỉ tính, không so sánh.", "Nêu có sự khác nhau, chưa có nhận xét.", "Nêu được công thức chỉ gần đúng.", "Như mức 3; giải thích vì sao kết quả tính và số liệu đo có thể khác nhau."],
-      ["TH8", "Kiểm tra số liệu trong bảng (câu 5)"], ["HT", "Thảo luận nhóm ở hoạt động 2.2"]] },
+      ["TH8", "Kiểm tra số liệu trong bảng (câu 5)", ["Dùng số liệu mà không kiểm tra.", "Chỉ kiểm tra khi GV nhắc, hoặc chỉ nhận xét “hợp lí”.", "Tự thay số vào công thức để kiểm tra và kết luận đúng.", "Như mức 3; đối chiếu thêm nguồn khác, giải thích được chỗ lệch."]], ["HT", "Thảo luận nhóm ở hoạt động 2.2"]] },
     { ten: "Kí hiệu hạt nhân và đồng vị (hoạt động 2.4, 2.5, 2.6; PHT số 2)", hd: ["2.4", "2.5", "2.6"], dong: [
       ["N2", "Viết kí hiệu hạt nhân (câu 1)", "Chưa viết được kí hiệu, hoặc nhầm vị trí A và Z.", "Viết đúng một kí hiệu, còn cần gợi ý.", "Tự viết đúng cả ba kí hiệu.", "Như mức 3; tự kiểm tra bằng A = Z + N và giải thích được cách viết."],
       ["N4", "Giải thích vai trò của proton, neutron (câu 2)", "Chưa trả lời được, hoặc trả lời sai.", "Trả lời đúng nhưng chưa giải thích.", "Giải thích đúng bằng số proton Z.", "Như mức 3; nêu được ví dụ hai nguyên tố khác nhau có cùng số khối."],
@@ -126,7 +126,7 @@ export const bai = {
     { ten: "Nhiệm vụ sau giờ học (hoạt động 3.1, 3.2)", hd: ["3.1", "3.2"], dong: [
       ["N1", "Kết quả quiz phân nhánh", ...mucNhanh(3)],
       ["T6", "Nêu bằng chứng trong phản tư (câu 1)", "Chỉ ghi “em đã hiểu”, không có bằng chứng.", "Nêu được điều thay đổi, bằng chứng còn chung chung.", "Dẫn được một kết quả cụ thể làm thay đổi hoặc củng cố cách hiểu.", "Như mức 3; so sánh với dự đoán ban đầu và giải thích vì sao đã hiểu chưa đúng."],
-      ["TH2", "Phiếu tự đánh giá; câu 2 của phản tư"]] },
+      ["TH2", "Phiếu tự đánh giá; câu 2 của phản tư", ["Không chỉ ra được điều chưa rõ, hoặc chỉ ghi “em hiểu hết”.", "Nêu chung chung, GV phải hỏi dẫn.", "Nêu đúng khái niệm hoặc bước làm mình chưa chắc.", "Như mức 3; nêu cách tìm hiểu tiếp cho từng chỗ."]]] },
   ],
 };
 export const build = () => giaoAn(bai);

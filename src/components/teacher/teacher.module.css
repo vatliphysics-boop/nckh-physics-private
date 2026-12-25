@@ -2,9 +2,15 @@
 .bandInner { max-width: var(--content-width); margin: 0 auto; padding: 34px 20px 36px; }
 .band h1 { margin: 0 0 10px; color: var(--plate-text); font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 5vw, 60px); line-height: 1.05; letter-spacing: 0; }
 .band p { margin: 0; max-width: 62ch; font-size: 17px; line-height: 1.6; color: var(--plate-text); }
+.start { display: inline-flex; align-items: center; min-height: 46px; margin-top: 18px; padding: 8px 18px; border-radius: var(--radius-sm); background: var(--gamma-glow); color: var(--text-primary); font-weight: 600; font-size: 15.5px; line-height: 1.35; }
+.start:hover { background: #ffd673; }
 .crumb { font-size: 14px !important; margin-bottom: 8px !important; color: var(--plate-muted) !important; }
 .crumb a { text-decoration: underline; text-underline-offset: 3px; }
 .wrap { max-width: var(--content-width); margin: 0 auto; padding: 0 20px 72px; }
+.lost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; max-width: var(--content-width); margin: 0 auto; padding: clamp(32px, 9vh, 88px) 20px; }
+.lost h1 { margin: 0 0 12px; font-family: var(--font-display); font-weight: 800; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.08; }
+.lost p { margin: 0 0 22px; max-width: 52ch; font-size: 17px; line-height: 1.6; color: var(--text-secondary); }
+.lost img { display: block; width: 100%; height: auto; border: 2px solid var(--text-primary); border-radius: 18px; }
 .section { padding-top: 46px; }
 .section > h2 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.1; letter-spacing: 0; }
 .note { margin: 0 0 18px; max-width: 68ch; font-size: 16px; line-height: 1.6; color: var(--text-secondary); }
@@ -165,6 +171,7 @@
   .folds { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
+  .lost { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .covers { gap: 6px; } .covers button { border-radius: 12px; } .covers span { padding: 6px 2px 8px; font-size: 0; text-align: center; } .covers small { font-size: 14px; font-weight: 600; }
   .covers img { aspect-ratio: 1; object-fit: cover; }
 }

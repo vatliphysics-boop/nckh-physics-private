@@ -10,7 +10,7 @@ export const dynamic = "force-static";
 export default async function CollectPage() {
   const script = await readFile(path.join(process.cwd(), "public/giao-vien/nop-bai.gs"), "utf8");
   return <PublicShell>
-    <header className={styles.band}><div className={styles.bandInner}><p className={styles.crumb}><Link href="/giao-vien">Giáo viên</Link> / Nhận bài</p><h1>Nhận bài vào Google Sheet</h1><p>Làm một lần, khoảng năm phút. Học sinh bấm Nộp là bài hiện thành một dòng trong bảng tính của thầy cô.</p></div></header>
+    <header className={styles.band}><div className={styles.bandInner}><p className={styles.crumb}><Link href="/giao-vien">Giáo viên</Link> / Nhận bài</p><h1>Nhận bài vào Google Sheet</h1><p>Làm một lần, dùng cho mọi lớp. Học sinh bấm Nộp là bài hiện thành một dòng trong bảng tính của thầy cô.</p></div></header>
     <div className={styles.wrap}>
       <SheetSetup script={script} />
       <p className={styles.small} style={{ marginTop: 16 }}>Xong thì tự mở link lớp, làm thử một câu với mã số 00 và bấm Nộp. Thấy dòng mới trong bảng tính là dùng được.</p>

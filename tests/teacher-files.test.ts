@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import JSZip from "jszip";
 import { LESSONS } from "@/data/lessons/all";
-import { LESSON_PLANS, PROJECT_FILES } from "@/components/teacher/plans";
+import { GUIDE, LESSON_PLANS, PROJECT_FILES } from "@/components/teacher/plans";
 import { SAMPLE_HALF_LIVES, samplePoints } from "@/lib/lesson/decays";
 import { LESSON_CODES } from "@/lib/lesson/types";
 
@@ -105,6 +105,18 @@ test("phụ lục khớp với web: hoạt động, câu hỏi, thẻ và đáp 
 test("bảng số liệu in trong phụ lục bài 23 trùng với web", async () => {
   const text = await wordText(LESSON_PLANS.find(p => p.lesson === "B23")!.appendix);
   for (const [group, halfLife] of Object.entries(SAMPLE_HALF_LIVES)) assert.ok(text.includes(`${group}${samplePoints(Number(group)).map(p => p.y).join("")}${halfLife}`), `Nhóm ${group}`);
+});
+
+test("cuốn hướng dẫn: có đủ hình, tên nút trùng với chữ trên web", async () => {
+  assert.ok(existsSync(`public${GUIDE}`));
+  type Part = { anh?: string; cap?: string[]; dienThoai?: [string, string][]; buoc?: string[]; y?: string[]; mau?: string[]; chu?: string; nho?: string };
+  const script = "../scripts/huong-dan/noi-dung.mjs", pages = (await import(script)).TRANG as { dan: string; khoi: Part[] }[];
+  const parts = pages.flatMap(page => page.khoi);
+  for (const name of parts.flatMap(k => [k.anh, ...(k.cap ?? []), ...(k.dienThoai ?? []).map(d => d[0])])) if (name) assert.ok(existsSync(`scripts/huong-dan/hinh/${name}.jpg`), name);
+  const web = ["src/app", "src/components", "src/lib/lesson"].flatMap(dir => readdirSync(dir, { recursive: true, encoding: "utf8" }).filter(f => /\.tsx?$/.test(f)).map(f => readFileSync(`${dir}/${f}`, "utf8"))).join("\n").toLowerCase();
+  /* Chữ in đậm trong sách là tên nút, tên mục trên web, trừ các nút của Google. */
+  const google = ["nâng cao", "đi tới", "cho phép"], text = [...pages.map(page => page.dan), ...parts.flatMap(k => [...(k.buoc ?? []), ...(k.y ?? []), ...(k.dienThoai ?? []).map(d => d[1]), k.chu ?? "", k.nho ?? ""])].join("\n");
+  for (const [, name] of text.matchAll(/\*\*(.+?):?\*\*/g)) { const label = name.toLowerCase(); if (!google.includes(label)) assert.ok(web.includes(label), `Web không có chữ “${name}”`); }
 });
 
 test("bản phương án trên web không lộ đề đo và đáp án", async () => {

@@ -125,7 +125,7 @@ export const bai = {
       ["N2", "Lập sơ đồ tư duy (câu 1)", "Chỉ liệt kê tên ứng dụng.", "Có ứng dụng ở hai lĩnh vực, cơ chế còn thiếu.", "Đủ ba lĩnh vực; mỗi ứng dụng có cơ chế và yêu cầu an toàn.", "Như mức 3; bố cục logic, có liên hệ giữa các nhánh."],
       ["N5", "Nêu nghề liên quan (câu 1)", "Chưa nêu được nghề nào.", "Nêu được một nghề, chưa rõ công việc.", "Nêu được ít nhất hai nghề và công việc chính.", "Như mức 3; nêu được yêu cầu về kiến thức hoặc an toàn của nghề."],
       ["V3", "Căn cứ khoa học của quan điểm (câu 2)", "Không có căn cứ, hoặc căn cứ sai.", "Có một căn cứ đúng, còn chung chung.", "Có đủ hai căn cứ đúng về năng lượng và an toàn, gắn với vai.", "Như mức 3; có số liệu, nêu điều kiện của số liệu."],
-      ["TH4", "Nguồn thông tin ghi trong phiếu (câu 2)"],
+      ["TH4", "Nguồn thông tin ghi trong phiếu (câu 2)", ["Không ghi nguồn, hoặc chỉ ghi “trên mạng”.", "Ghi tên nguồn nhưng chưa nêu vì sao tin được.", "Chọn nguồn phù hợp (SGK, cơ quan nhà nước, tổ chức khoa học), nêu căn cứ chọn.", "Như mức 3; so sánh hai nguồn, nêu giới hạn của từng nguồn."]],
       ["T5", "Trình bày, phản biện (câu 2)", "Trình bày rời rạc, không trả lời được câu hỏi.", "Trình bày được ý chính, trả lời câu hỏi đơn giản.", "Trình bày mạch lạc, trả lời đúng câu hỏi bằng căn cứ.", "Như mức 3; chủ động đặt câu hỏi cho nhóm khác."],
       ["V5", "Phân biệt bị chiếu xạ với nhiễm phóng xạ (câu 3a)", "Nhầm bị chiếu xạ với nhiễm phóng xạ.", "Trả lời đúng, giải thích còn thiếu.", "Giải thích đúng: tia γ đi qua, trái cây không chứa thêm chất phóng xạ.", "Như mức 3; diễn đạt dễ hiểu, nêu được lời khuyên phù hợp."],
       ["V2", "Giải thích việc hẹn giờ chụp (câu 3b)", "Chưa giải thích được.", "Nêu “thuốc hết tác dụng”, chưa rõ lí do.", "Giải thích đúng bằng chu kì bán rã của fluorine-18.", "Như mức 3; ước lượng được phần còn lại khi đến muộn một chu kì."],
@@ -134,7 +134,7 @@ export const bai = {
       ["N1", "Kết quả quiz phân nhánh", ...mucNhanh(3)],
       ["T6", "Nêu điều làm thay đổi hoặc củng cố ý kiến (câu 1)", "Chỉ ghi “em đã hiểu”, không có bằng chứng.", "Nêu được điều thay đổi, bằng chứng còn chung chung.", "Dẫn được một kiến thức hoặc số liệu làm thay đổi hoặc củng cố ý kiến.", "Như mức 3; so sánh với dự đoán ban đầu và giải thích vì sao đã hiểu chưa đúng."],
       ["V3", "Nêu quan điểm có căn cứ (câu 2)", "Nêu quan điểm, không có căn cứ.", "Có một căn cứ.", "Có hai căn cứ đúng.", "Như mức 3; xem xét cả lợi ích và rủi ro."],
-      ["TH8", "Nguồn và điều chưa chắc chắn (câu 2)"]] },
+      ["TH8", "Nguồn và điều chưa chắc chắn (câu 2)", ["Nêu ý kiến như sự thật, không có nguồn.", "Có nguồn nhưng chưa nêu điều còn chưa chắc.", "Ghi nguồn và nêu được một điều còn chưa chắc chắn.", "Như mức 3; nêu cách tìm thông tin để kiểm tra điều đó."]]] },
   ],
 };
 export const build = () => giaoAn(bai);

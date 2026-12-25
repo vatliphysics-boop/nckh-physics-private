@@ -136,7 +136,7 @@ export const bai = {
     { ten: "Độ hụt khối và năng lượng liên kết (hoạt động 2.1, 2.2, 2.3; PHT số 1)", hd: ["2.1", "2.2", "2.3"], dong: [
       ["N1", "Trình bày lại khái niệm đã tự học (hoạt động 2.1)", "Chưa phát biểu được khái niệm nào.", "Phát biểu được khi có gợi ý, còn nhầm hai khái niệm.", "Phát biểu đúng độ hụt khối và năng lượng liên kết.", "Như mức 3; nêu được liên hệ giữa hai khái niệm."],
       ["V1", "Tính Δm, E_lk, E_lk/A (câu 1, 2, 3)", "Chưa lập được công thức, hoặc sai bản chất.", "Lập đúng công thức khi có gợi ý, còn sai số hạt.", "Tự tính đúng cả ba câu.", "Như mức 3; kiểm tra lại được bằng cách khác và nêu ý nghĩa của từng đại lượng."],
-      ["TH6", "Lời giải ba bước, có đơn vị"],
+      ["TH6", "Lời giải ba bước, có đơn vị", ["Chưa làm được bước nào.", "Làm được một, hai bước khi có gợi ý; còn thiếu đơn vị.", "Làm đúng ba bước, ghi đủ đơn vị u và MeV.", "Như mức 3; ước lượng để kiểm tra kết quả."]],
       ["N3", "Sửa phát biểu về E = mc² (câu 4)", "Không nhận ra chỗ sai.", "Nhận ra chỗ sai nhưng chưa giải thích.", "Sửa đúng: số nucleon không đổi, khối lượng nghỉ của hệ giảm.", "Như mức 3; dẫn số liệu của câu 1 để giải thích."],
       ["T5", "Bảo vệ ý kiến khi tranh luận (câu 5)", "Đồng ý hoặc bác bỏ mà không có căn cứ.", "Nêu nhận xét đúng một phần.", "Phân biệt được “tương ứng với” và “lấy ra dùng được”.", "Như mức 3; trả lời được câu hỏi phản biện."],
       ["HT", "Phối hợp trong nhóm ba ở hoạt động 2.2"]] },
@@ -144,17 +144,17 @@ export const bai = {
       ["V1", "Tính năng lượng liên kết riêng (câu 1, 2)", "Chưa biết chia cho số nucleon.", "Tính được khi có gợi ý, còn nhầm A với Z hoặc sai đơn vị.", "Tự tính đúng, đủ đơn vị.", "Như mức 3; giảng lại được cho bạn trong nhóm ghép."],
       ["N4", "Giải thích độ bền vững và chiều toả năng lượng (câu 3, 5)", "Xếp theo năng lượng liên kết tổng, trả lời sai chiều.", "Xếp đúng nhưng chưa giải thích; đúng một trường hợp ở câu 5.", "Xếp đúng, giải thích bằng năng lượng liên kết riêng; đúng cả hai trường hợp.", "Như mức 3; dự đoán được loại phản ứng ứng với mỗi trường hợp."],
       ["N2", "Xác định vị trí hạt nhân trên đồ thị (câu 4)", "Xếp đúng dưới 4 thẻ.", "Xếp đúng 4–6 thẻ.", "Xếp đúng từ 7 thẻ, chỉ được vị trí trên đồ thị.", "Xếp đúng cả 8 thẻ, nêu được dạng chung của đồ thị."],
-      ["TH8", "Kiểm chứng thứ tự xếp hạng bằng đồ thị (câu 3)"], ["HT", "Giảng lại cho bạn trong nhóm ghép"]] },
+      ["TH8", "Kiểm chứng thứ tự xếp hạng bằng đồ thị (câu 3)", ["Chấp nhận thứ tự, không kiểm tra.", "Chỉ đối chiếu đồ thị khi GV nhắc.", "Tự đối chiếu từng giá trị tính được với đồ thị rồi kết luận.", "Như mức 3; tìm được nguyên nhân khi hai kết quả lệch nhau."]], ["HT", "Giảng lại cho bạn trong nhóm ghép"]] },
     { ten: "Phản ứng hạt nhân (hoạt động 2.6, 2.7, 2.8; PHT số 3)", hd: ["2.6", "2.7", "2.8"], dong: [
       ["N2", "Hoàn thành phương trình (câu 1)", "Chưa dùng được bảo toàn số khối và điện tích.", "Đúng 1–2 phương trình, còn cần gợi ý.", "Đúng cả bốn, viết đủ hai phép cộng.", "Như mức 3; giải thích được vì sao khối lượng nghỉ không bảo toàn."],
       ["N3", "Phân loại hai loại phản ứng (câu 2)", "Xếp đúng dưới 4 thẻ.", "Xếp đúng 4–6 thẻ.", "Xếp đúng từ 7 thẻ, nêu được điểm khác nhau.", "Xếp đúng cả 8 thẻ, nêu được điều kiện xảy ra của từng loại."],
       ["N4", "Giải thích vì sao toả năng lượng (câu 3)", "Chưa giải thích được.", "Nêu “vì mất khối lượng”, chưa rõ căn cứ.", "Giải thích được: hạt nhân tạo thành bền vững hơn.", "Như mức 3; chỉ được trên đồ thị năng lượng liên kết riêng."],
       ["V1", "Tính năng lượng phân hạch (câu 4, 5)", "Chưa lập được các bước tính.", "Lập được các bước khi có gợi ý, sai luỹ thừa hoặc đơn vị.", "Tính đúng, đủ các bước và đơn vị.", "Như mức 3; nêu được điều kiện của kết quả."],
-      ["TH9", "Tìm và sửa bước sai trong lời giải (câu 5)"], ["HT", "Phối hợp khi xếp thẻ và giải theo cặp"]] },
+      ["TH9", "Tìm và sửa bước sai trong lời giải (câu 5)", ["Không sửa, hoặc sửa không có căn cứ.", "Sửa được đáp án nhưng không nêu lí do.", "Sửa đúng bước sai và giải thích nguyên nhân.", "Như mức 3; nêu cách kiểm tra để lần sau không lặp lại."]], ["HT", "Phối hợp khi xếp thẻ và giải theo cặp"]] },
     { ten: "Nhiệm vụ sau giờ học (hoạt động 3.1, 3.2)", hd: ["3.1", "3.2"], dong: [
       ["N1", "Kết quả quiz phân nhánh", ...mucNhanh(4)],
       ["T6", "Nêu bằng chứng trong phản tư (câu 1)", "Chỉ ghi “em đã hiểu”, không có bằng chứng.", "Nêu được điều thay đổi, bằng chứng còn chung chung.", "Dẫn được phép tính hoặc giá trị trên đồ thị làm thay đổi hoặc củng cố cách hiểu.", "Như mức 3; so sánh với dự đoán ban đầu và giải thích vì sao đã hiểu chưa đúng."],
-      ["TH9", "Kế hoạch luyện thêm (câu 2 của phản tư)"]] },
+      ["TH9", "Kế hoạch luyện thêm (câu 2 của phản tư)", ["Không nêu, hoặc chỉ ghi “em sẽ cố gắng hơn”.", "Nêu phần cần luyện nhưng chưa rõ luyện bằng cách nào.", "Nêu đúng phần còn yếu theo kết quả quiz và cách luyện cụ thể.", "Như mức 3; nêu cách tự kiểm tra việc luyện có hiệu quả không."]]] },
   ],
 };
 export const build = () => giaoAn(bai);

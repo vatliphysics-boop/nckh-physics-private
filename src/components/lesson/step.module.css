@@ -53,7 +53,7 @@
 .lead { margin: 0; max-width: 66ch; font-size: 16.5px; line-height: 1.55; color: var(--text-secondary); }
 
 /* ---------- Thanh dưới ---------- */
-.bar { position: sticky; bottom: 0; z-index: 30; background: rgb(239 242 240 / 94%); border-top: 2px solid var(--text-primary); backdrop-filter: blur(8px); }
+.bar { position: sticky; bottom: 0; z-index: 30; background: rgb(236 240 250 / 94%); border-top: 2px solid var(--text-primary); backdrop-filter: blur(8px); }
 .barInner { max-width: 1240px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 12px; }
 .where { margin-left: auto; font-size: 14.5px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .back, .next { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 18px; border: 2px solid var(--text-primary); border-radius: 12px; font-weight: 600; font-size: 16px; }

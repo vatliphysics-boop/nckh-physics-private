@@ -1,17 +1,20 @@
-node_modules
+# Những thứ không đưa lên Vercel. Dấu / ở đầu dòng nghĩa là chỉ tính ở thư mục gốc:
+# tệp Word trong public/giao-vien và bộ vẽ trong scripts/phim-hoat-hinh thì web cần dùng.
+/node_modules
 .next*
-tmp
-output
-data/book-bank
-Sachgiaokhoavl12vlhn
-sao_luu_nckh
-docs
-scripts
-tests
-video-mophong
-public/learning/SGK-chuong-IV.pdf
-public/videos/5-types-chemical-bonds.mp4
-public/videos/evolution-atomic-model.mp4
-*.docx
-*.ris
+/tmp
+/output
+/data/book-bank
+/Sachgiaokhoavl12vlhn
+/sao_luu_nckh
+/docs
+/tests
+/video-mophong
+/scripts/*
+!/scripts/phim-hoat-hinh
+/public/learning/SGK-chuong-IV.pdf
+/public/videos/5-types-chemical-bonds.mp4
+/public/videos/evolution-atomic-model.mp4
+/*.docx
+/*.ris
 .env*

@@ -94,7 +94,7 @@ export const bai = {
     { so: "2.4", ten: "Bài tập về độ phóng xạ và chu kì bán rã", phut: 19, pha: 2, tiet: 2, loai: "Luyện tập, vận dụng", pp: "Dạy học giải quyết vấn đề", kt: "Mảnh ghép", sp: "PHT số 2",
       muctieu: ["V1. Vận dụng được H = λN, chu kì bán rã và x = x₀e^(–λt).", "TH9. Tìm và sửa được bước sai trong lời giải."], noidung: "HS giải bốn bài toán gắn với y học và phép đo ở PHT số 2.", phieu: phieuHocTap(2, PHT[2]),
       sanpham: ["**Câu 1.** Còn 25% = (1/2)² nên t = 2T, T = 122 s.", "**Câu 2.** t = 110·log₂10 ≈ 365 phút.", "**Câu 3.** λ = ln2/T ≈ 1,003·10⁻⁶ s⁻¹; N = H/λ ≈ 3,69·10¹⁵ hạt.", "**Câu 4.** Trừ phông nền còn 400 và 100 xung/phút nên t = 2T, T = 15 phút."],
-      giao: "Cả lớp làm câu 1 (4 phút). Sau đó chia ba cụm nhóm chuyên gia, mỗi cụm một câu (2, 3, 4), rồi ghép nhóm để trình bày lại cho nhau.", lam: "HS giải vào PHT số 2, nhập đáp số để kiểm tra; khi vướng dùng gợi ý theo bậc (7 phút).", baocao: "GV chiếu một lời giải đúng cạnh một lời giải có lỗi tiêu biểu; HS chỉ ra dòng sai và nêu cách sửa (5 phút).",
+      giao: "Cả lớp làm câu 1 (4 phút). Sau đó chia nhóm chuyên gia, mỗi nhóm một câu trong ba câu 2, 3, 4.", lam: ["Vòng 1, nhóm chuyên gia (5 phút): giải câu của nhóm vào PHT số 2, nhập đáp số trên web để kiểm tra; khi vướng dùng gợi ý theo bậc.", "Vòng 2, nhóm ghép (4 phút): mỗi HS trình bày lại cách giải câu của mình cho bạn."], baocao: "GV chiếu một lời giải đúng cạnh một lời giải có lỗi tiêu biểu; HS chỉ ra dòng sai và nêu cách sửa (4 phút).",
       ketluan: ["Các bước giải: xác định đề cho số còn lại hay số đã phân rã; so sánh với chu kì bán rã; đổi đơn vị rồi mới thay số.", "Tốc độ đếm của máy tỉ lệ với độ phóng xạ, phải trừ phông nền trước khi tính."] },
     { so: "2.5", ten: "Phân biệt tia α, β, γ", phut: 11, pha: 2, tiet: 2, loai: "Hình thành kiến thức mới", pp: "Dạy học hợp tác", kt: "Phân loại thẻ (card sorting)", sp: "PHT số 3, phần A; bảng xếp 12 thẻ",
       muctieu: "N3. Phân loại được ba loại tia theo bản chất, điện tích và khả năng đâm xuyên tương đối.", noidung: "Nhóm xếp 12 thẻ vào ba cột tia α, tia β, tia γ (câu 1 của PHT số 3).", phieu: phieuHocTap(3, PHT[3]),
@@ -122,20 +122,20 @@ export const bai = {
       ["N1", "Trả lời quiz về tính ngẫu nhiên, λ, H, T", ...mucQuiz],
       ["N3", "Dự đoán hạt nhân con (mục IV)", "Dự đoán sai cả số khối và số proton.", "Đúng một trong hai số, hoặc đúng sau khi chạy mô phỏng.", "Dự đoán đúng cả phân rã α và phân rã β trước khi chạy.", "Như mức 3; giải thích được bằng bảo toàn số khối và điện tích."],
       ["T3", "Đề xuất cách kiểm tra dự đoán (mục VI)", "Chưa nêu được cách kiểm tra.", "Nêu “chạy mô phỏng” nhưng chưa rõ chạy thế nào.", "Nêu được cần chạy nhiều lượt, đếm số hạt còn lại rồi so với dự đoán.", "Như mức 3; giải thích vì sao phải so sánh mẫu nhỏ với mẫu lớn."],
-      ["TH1", "Câu mục tiêu ghi trong vở (mục I)"], ["TH7", "Câu trả lời lần đầu và lần sửa ở điểm dừng, quiz"], ["TH10", "Câu hỏi gửi trước giờ, số lần hỏi trợ lí"]] },
+      ["TH1", "Câu mục tiêu ghi trong vở (mục I)"], ["TH7", "Câu trả lời lần đầu và lần sửa ở điểm dừng, quiz", ["Bỏ qua câu sai.", "Làm lại câu sai khi được nhắc, chưa rõ vì sao sai.", "Tự làm lại câu sai, chỉ ra được chỗ mình hiểu chưa đúng.", "Như mức 3; xem lại đúng đoạn phim hoặc trang SGK rồi mới học tiếp."]], ["TH10", "Câu hỏi gửi trước giờ, số lần hỏi trợ lí"]] },
     { ten: "Từ dữ liệu đến quy luật phân rã (hoạt động 2.1, 2.2, 2.3; PHT số 1)", hd: ["2.1", "2.2", "2.3"], dong: [
       ["N1", "Trình bày lại khái niệm đã tự học (hoạt động 2.1)", "Chưa phát biểu được khái niệm nào.", "Phát biểu được khi có gợi ý, còn nhầm hai khái niệm.", "Phát biểu đúng tính ngẫu nhiên và chu kì bán rã.", "Như mức 3; phân biệt được số hạt nhân N và độ phóng xạ H."],
       ["T4", "Chạy mô phỏng, ghi số liệu (câu 1)", "Chưa chạy đủ các loại mẫu; số liệu rời rạc, không dùng được.", "Chạy được các mẫu khi GV hỗ trợ; bảng còn thiếu lượt hoặc bỏ lượt lệch.", "Tự chạy đủ 9 lượt, ghi đủ mọi lượt vào bảng.", "Như mức 3; tính độ lệch theo phần trăm, đề xuất chạy thêm khi số liệu chưa rõ."],
       ["N4", "Giải thích một hạt và số lượng lớn (câu 2)", "Chưa giải thích được, hoặc cho rằng các hạt nhân phân rã lần lượt.", "Nêu được từng hạt là ngẫu nhiên, chưa nói tới số lượng lớn.", "Giải thích đúng cả tính ngẫu nhiên và quy luật thống kê, có dẫn số liệu.", "Như mức 3; so sánh độ lệch của hai mẫu bằng số liệu của nhóm."],
       ["N2", "Vẽ và đọc đồ thị (câu 3)", "Chưa vẽ được đồ thị, hoặc sai trục, sai tỉ lệ.", "Vẽ được các điểm nhưng thiếu nhãn trục; đọc T còn sai.", "Vẽ đúng, đủ nhãn; đọc T lệch không quá 5 s.", "Như mức 3; tự kiểm tra lại T bằng mức một phần tư số hạt."],
-      ["TH6", "Tính λ, ghi đơn vị (câu 3)"],
+      ["TH6", "Tính λ, ghi đơn vị (câu 3)", ["Chưa tính được λ.", "Tính được khi có gợi ý, hoặc thiếu đơn vị.", "Tính đúng λ = ln2/T, ghi đơn vị s^(–1).", "Như mức 3; ước lượng để kiểm tra độ lớn của λ."]],
       ["T5", "Dùng số liệu để bảo vệ kết luận (câu 4)", "Chưa nhận xét được, hoặc kết luận “giảm đều”.", "Nêu “giảm theo tỉ lệ” nhưng chưa dẫn số liệu.", "Dẫn hai cặp số liệu, tính hiệu và thương, kết luận đúng.", "Như mức 3; liên hệ được với x = x₀e^(–λt) và trả lời được phản biện."],
       ["HT", "Làm đúng vai, đổi vai khi chạy mô phỏng"]] },
     { ten: "Bài toán thực tiễn về phóng xạ (hoạt động 2.4; PHT số 2, dùng chung cho bốn câu)", hd: ["2.4"], dong: [
       ["V1", "Phân tích đề", "Chưa phân biệt được số hạt còn lại với số hạt đã phân rã.", "Phân biệt được khi có gợi ý.", "Tự xác định đúng đại lượng đã cho và đại lượng cần tìm.", "Như mức 3; nhận ra dữ kiện phải xử lí trước (phông nền, đơn vị thời gian)."],
       ["V1", "Chọn và dùng hệ thức", "Chưa chọn được hoặc chọn sai hệ thức.", "Chọn đúng hệ thức khi có gợi ý, biến đổi còn sai.", "Tự chọn và biến đổi đúng hệ thức.", "Như mức 3; giải thích được vì sao dùng số chu kì hay dùng logarit."],
       ["V1", "Kết quả, đơn vị", "Kết quả sai.", "Kết quả đúng nhưng thiếu hoặc sai đơn vị.", "Kết quả đúng, đủ đơn vị.", "Kết quả đúng, có ước lượng để tự kiểm tra."],
-      ["TH9", "Tìm và sửa bước sai trong lời giải"], ["HT", "Trình bày lại cho bạn trong nhóm ghép"]] },
+      ["TH9", "Tìm và sửa bước sai trong lời giải", ["Không sửa, hoặc sửa không có căn cứ.", "Sửa được đáp án nhưng không nêu lí do.", "Sửa đúng bước sai và giải thích nguyên nhân.", "Như mức 3; nêu cách kiểm tra để lần sau không lặp lại."]], ["HT", "Trình bày lại cho bạn trong nhóm ghép"]] },
     { ten: "Ba loại tia và an toàn phóng xạ (hoạt động 2.5, 2.6; PHT số 3)", hd: ["2.5", "2.6"], dong: [
       ["N3", "Phân loại tia α, β, γ (câu 1)", "Xếp đúng dưới 6 thẻ, không nêu được lí do.", "Xếp đúng 6–9 thẻ, lí do còn thiếu.", "Xếp đúng từ 10 thẻ, nêu được lí do theo bản chất và khả năng đâm xuyên.", "Xếp đúng cả 12 thẻ, giải thích được các thẻ dễ nhầm."],
       ["V5", "Xử lí tình huống an toàn (câu 2)", "Chưa nêu được cách xử lí, hoặc cách xử lí không an toàn.", "Nêu được cách xử lí an toàn nhưng chưa gọi được tên nguyên tắc.", "Nêu cách xử lí an toàn, gọi đúng nguyên tắc, có căn cứ.", "Như mức 3; nêu được khuyến nghị cho người khác trong tình huống tương tự."],
@@ -144,7 +144,7 @@ export const bai = {
       ["N1", "Kết quả quiz phân nhánh", ...mucNhanh(5)],
       ["T6", "Nêu bằng chứng từ mô phỏng (câu 1)", "Chỉ ghi “em đã hiểu”, không có bằng chứng.", "Nêu được điều thay đổi, bằng chứng còn chung chung.", "Dẫn được số liệu của lượt chạy làm thay đổi hoặc củng cố cách hiểu.", "Như mức 3; so sánh với dự đoán ban đầu và giải thích vì sao đã hiểu chưa đúng."],
       ["T6", "Nêu giới hạn của mô phỏng (câu 2)", "Chưa nêu được giới hạn của mô phỏng.", "Nêu chung chung “mô phỏng khác thực tế”.", "Nêu đúng một giới hạn (số hạt, phông nền, máy đếm, hạt nhân con).", "Nêu từ hai giới hạn và ảnh hưởng của chúng tới kết luận."],
-      ["TH9", "Kế hoạch thay đổi cách tự học (câu 3)"]] },
+      ["TH9", "Kế hoạch thay đổi cách tự học (câu 3)", ["Không nêu, hoặc chỉ ghi “em sẽ cố gắng hơn”.", "Nêu điều sẽ thay đổi nhưng chưa rõ làm gì.", "Nêu việc cụ thể sẽ làm khác, gắn với chỗ đã vướng ở bài này.", "Như mức 3; nêu cách tự kiểm tra thay đổi đó có hiệu quả không."]]] },
   ],
 };
 export const build = () => giaoAn(bai);

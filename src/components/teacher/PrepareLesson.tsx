@@ -70,7 +70,7 @@ export function PrepareLesson() {
           <summary>{id ? "Đã gắn Google Sheet" : "Nhận bài vào Google Sheet"}</summary>
           <label>Đường dẫn nhận bài<input value={sheetText} placeholder="https://script.google.com/macros/s/…/exec" aria-invalid={wrongSheet} onChange={e => { setSheet(e.target.value); setCopied(false); const next = deploymentId(e.target.value); if (next || !e.target.value.trim()) setIdentity({ deployment: next ?? "" }); }} /></label>
           {wrongSheet && <p className={styles.alert} role="alert">Đường dẫn cần bắt đầu bằng https://script.google.com/macros/s/ và kết thúc bằng /exec.</p>}
-          <p className={styles.small}><Link className={styles.inline} href="/giao-vien/nhan-bai">Cách tạo đường dẫn này, làm một lần khoảng 5 phút</Link></p>
+          <p className={styles.small}><Link className={styles.inline} href="/giao-vien/nhan-bai">Cách tạo đường dẫn này, làm một lần</Link></p>
         </details>
         <p className={styles.small}>{id ? "Học sinh bấm Nộp là bài vào thẳng bảng tính của thầy cô." : "Chưa gắn Google Sheet thì học sinh gửi lại mã kết quả qua Zalo, thầy cô dán vào bảng tổng hợp."}</p>
       </form>

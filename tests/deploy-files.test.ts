@@ -1,0 +1,34 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import ignore from "ignore";
+
+const left = ignore().add(readFileSync(".vercelignore", "utf8"));
+const walk = (dir: string) => readdirSync(dir, { recursive: true, encoding: "utf8" }).map(file => path.posix.join(dir, file));
+
+test("đưa lên Vercel không mất tệp nào web đang dùng", () => {
+  const needed = new Set<string>();
+  const code = [...walk("src"), "next.config.ts", "package.json", "tsconfig.json"].filter(file => /\.(tsx?|css|json)$/.test(file));
+  for (const file of code) {
+    needed.add(file);
+    if (!/\.tsx?$/.test(file)) continue;
+    const text = readFileSync(file, "utf8");
+    /* Tệp trong public mà mã nguồn gọi tới. */
+    for (const [, asset] of text.matchAll(/["'`(]\/((?:giao-vien|learning|minh-hoa|videos|scientists|illustrations)\/[\w./-]+\.\w{2,5})/g)) if (existsSync(`public/${asset}`)) needed.add(`public/${asset}`);
+    /* Mã dùng chung với bộ dựng phim. */
+    for (const [, target] of text.matchAll(/from "(\.[^"]+\.mjs)"/g)) needed.add(path.posix.normalize(path.posix.join(path.posix.dirname(file), target)));
+  }
+  /* Các tệp mjs gọi lẫn nhau. */
+  for (const file of needed) if (file.endsWith(".mjs")) {
+    assert.ok(existsSync(file), file); needed.add(file.replace(/\.mjs$/, ".d.mts"));
+    for (const [, target] of readFileSync(file, "utf8").matchAll(/from "(\.[^"]+\.mjs)"/g)) needed.add(path.posix.normalize(path.posix.join(path.posix.dirname(file), target)));
+  }
+  for (const file of walk("public/giao-vien")) needed.add(file);
+  assert.ok([...needed].some(file => file.endsWith(".docx")) && [...needed].some(file => file.startsWith("scripts/")));
+  assert.deepEqual([...needed].filter(file => left.ignores(file)), []);
+});
+
+test("tài liệu nội bộ, đề đo và biến môi trường không lên Vercel", () => {
+  for (const file of ["docs/thuc-nghiem/phuong-an-thuc-nghiem-su-pham.docx", "hd.docx", ".env.local", "scripts/giao-an/cong-cu-do.mjs", "tests/teacher-files.test.ts"]) assert.ok(left.ignores(file), file);
+});

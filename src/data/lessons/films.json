@@ -1,36 +1,36 @@
 {
   "B21": {
     "title": "Cú bật ngược",
-    "seconds": 211.36,
+    "seconds": 188.71,
     "checkpoints": {
-      "dithang": 52.94,
-      "batnguoc": 76.34,
-      "nucleon": 133.32,
-      "dongvi": 153.93
+      "dithang": 56.32,
+      "batnguoc": 76.49,
+      "nucleon": 124.72,
+      "dongvi": 141.61
     },
     "resume": {
-      "dithang": 55.94,
-      "batnguoc": 79.34,
-      "nucleon": 136.32,
-      "dongvi": 156.93
+      "dithang": 59.32,
+      "batnguoc": 79.49,
+      "nucleon": 127.72,
+      "dongvi": 144.61
     }
   },
   "B22": {
     "title": "Vụ mất trộm trên bàn cân",
-    "seconds": 224.38,
+    "seconds": 191.14,
     "checkpoints": {
-      "hutkhoi": 35.34,
-      "emc": 59.8,
-      "rieng": 107.45,
-      "phanhach": 155.48,
-      "mattroi": 189.96
+      "hutkhoi": 29.1,
+      "emc": 49.79,
+      "rieng": 89.18,
+      "phanhach": 128.85,
+      "mattroi": 156.17
     },
     "resume": {
-      "hutkhoi": 38.34,
-      "emc": 62.8,
-      "rieng": 110.45,
-      "phanhach": 158.48,
-      "mattroi": 192.96
+      "hutkhoi": 32.1,
+      "emc": 52.79,
+      "rieng": 92.18,
+      "phanhach": 131.85,
+      "mattroi": 159.17
     }
   },
   "B23": {
@@ -53,18 +53,18 @@
   },
   "B24": {
     "title": "Chuyến đi của Nơ",
-    "seconds": 196.89,
+    "seconds": 170.88,
     "checkpoints": {
-      "chuoi": 34.87,
-      "thanh": 72.53,
-      "danhdau": 113.72,
-      "chieuxa": 156.33
+      "chuoi": 33.91,
+      "thanh": 65.04,
+      "danhdau": 99.72,
+      "chieuxa": 135.26
     },
     "resume": {
-      "chuoi": 37.87,
-      "thanh": 75.53,
-      "danhdau": 116.72,
-      "chieuxa": 159.33
+      "chuoi": 36.91,
+      "thanh": 68.04,
+      "danhdau": 102.72,
+      "chieuxa": 138.26
     }
   },
   "B25": {
