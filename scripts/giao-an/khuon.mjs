@@ -74,25 +74,24 @@ function chiTiet(bai) {
     nhom = `${h.pha}.${h.tiet ?? ""}`; return [...moi, ...hoatDong(h)];
   })];
 }
-export const phieuDanDo = (bai, ten, muc) => box(`PHIẾU DẶN DÒ NHIỆM VỤ TRƯỚC KHI ĐẾN LỚP. BÀI ${bai}: ${ten.toUpperCase()}`, muc, { size: 12, split: false });
+export const phieuDanDo = (bai, ten, muc) => box(`PHIẾU DẶN DÒ NHIỆM VỤ TRƯỚC KHI ĐẾN LỚP. BÀI ${bai}: ${ten.toUpperCase().replace(/ (?=\S+$)/, "\u00A0")}`, muc, { size: 12, split: false });
 /** Phiếu luôn nằm trọn trên một trang để chụp lại hoặc in riêng được. */
 export const phieuHocTap = (so, { ten, cau }) => box(`PHIẾU HỌC TẬP SỐ ${so}. ${ten.toUpperCase()}`, cau, { size: 12, split: false });
 /** Phiếu tự đánh giá kết quả tự học, thang 1 đến 4 theo mẫu trong luận án. */
 export const tuDanhGia = cau => table([12.1, 1.1, 1.1, 1.1, 1.1], [["PHIẾU TỰ ĐÁNH GIÁ KẾT QUẢ TỰ HỌC", "1", "2", "3", "4"], ...cau.map(c => [c, "", "", "", ""]), [{ span: 5, text: "//1: chưa tự thực hiện được; 2: thực hiện được nhưng còn nhiều thiếu sót; 3: thực hiện được nhờ thảo luận hoặc GV hỗ trợ; 4: tự thực hiện được đầy đủ.//" }]], { size: 11.5, center: [1, 2, 3, 4], together: true });
 
 /* ---------- Mục IV ---------- */
-const HOP_TAC = ["Đứng ngoài việc chung, hoặc để bạn làm thay.", "Làm phần của mình khi được nhắc, ít nghe ý kiến của bạn.", "Làm đúng vai, lắng nghe, góp ý có lí do.", "Như mức 3; giúp nhóm đi tới thống nhất, trả lời phản biện bằng căn cứ."];
 const NANG_LUC = { N: "Nhận thức vật lí", T: "Tìm hiểu thế giới tự nhiên", V: "Vận dụng kiến thức, kĩ năng", TH: "Tự chủ và tự học", HT: "Giao tiếp và hợp tác" };
 const tenNangLuc = ma => `**${NANG_LUC[/^(TH|HT)/.exec(ma)?.[0] ?? ma[0]]}** (${ma})`;
 /** Các bộ bốn mức dùng chung cho năm bài. */
 export const mucDuDoan = canCu => ["Chỉ chọn phương án, không nêu lí do.", "Nêu lí do theo cảm tính, chưa có căn cứ.", `Nêu lí do hợp lí, dựa vào ${canCu}.`, "Nêu lí do chặt chẽ, liên kết từ hai kiến thức trở lên."];
 export const mucQuiz = ["Đúng dưới 3 câu ở lần đầu, hoặc không làm lại câu sai.", "Đúng 3–4 câu ở lần đầu, sửa được sau khi đọc giải thích.", "Đúng 5 câu ở lần đầu, sửa đúng câu còn lại.", "Đúng cả 6 câu ngay lần đầu."];
 export const mucNhanh = n => { const nua = Math.ceil(n / 2); return [`Vững dưới ${nua} nội dung, kể cả sau khi xem học liệu bù.`, `Vững ${nua === n - 1 ? nua : `${nua}–${n - 1}`} nội dung sau khi xem học liệu bù.`, `Vững cả ${n} nội dung, có phần phải nhờ học liệu bù.`, `Vững cả ${n} nội dung ngay ở câu thứ nhất.`]; };
-/** rows: [mã, biểu hiện, bốn mức]. Mã TH lấy bốn mức từ bộ mười chỉ báo của đề tài, mã HT lấy từ HOP_TAC. */
+/** rows: [mã, biểu hiện, bốn mức]. Mã TH để trống bốn mức thì lấy từ bộ mười chỉ báo của đề tài; các mã khác phải ghi mức riêng theo việc HS làm ở hoạt động đó. */
 const rubrics = bai => [h1("IV. RUBRIC ĐÁNH GIÁ CÁC HOẠT ĐỘNG"),
   p("Mỗi rubric dùng cho một nhóm hoạt động, mỗi dòng chấm một biểu hiện năng lực của HS. Mức 1, 2, 3, 4 ứng với 1, 2, 3, 4 điểm; điểm quy về thang 10 = tổng điểm : (4 × số dòng) × 10. GV công bố tiêu chí trước khi giao nhiệm vụ. Mỗi tiết GV quan sát kĩ 6–8 HS theo vòng, các HS khác chấm qua phiếu và dữ liệu trên web."),
   ...(bai.ghiChuRubric ? [p(bai.ghiChuRubric)] : []),
-  ...bai.rubric.flatMap((r, i) => [p(`**Rubric ${i + 1}. ${r.ten}**`, { before: 60, after: 50, keep: true }), table([2.6, 3.1, 2.6, 2.6, 2.7, 2.9], [["Năng lực", "Biểu hiện", "Mức 1", "Mức 2", "Mức 3", "Mức 4"], ...r.dong.map(([ma, bieuhien, ...bon]) => [tenNangLuc(ma), bieuhien, ...(bon.length ? bon.flat() : ma === "HT" ? HOP_TAC : TH[ma].slice(2).map(x => `${x}.`))])], { size: 11 }), gap(60)])];
+  ...bai.rubric.flatMap((r, i) => [p(`**Rubric ${i + 1}. ${r.ten}**`, { before: 60, after: 50, keep: true }), table([2.6, 3.1, 2.6, 2.6, 2.7, 2.9], [["Năng lực", "Biểu hiện", "Mức 1", "Mức 2", "Mức 3", "Mức 4"], ...r.dong.map(([ma, bieuhien, ...bon]) => [tenNangLuc(ma), bieuhien, ...(bon.length ? bon.flat() : TH[ma].slice(2).map(x => `${x}.`))])], { size: 11 }), gap(60)])];
 
 export const giaoAn = bai => [...dau(bai), ...mucTieu(bai), ...thietBi(bai), pageBreak(), h1("III. TIẾN TRÌNH DẠY HỌC"), ...bangTomTat(bai), ...chiTiet(bai), ...rubrics(bai)];
 export const TRO_LI = "Trợ lí AI trên web (nút Hỏi gợi ý): chỉ gợi mở từng bước, không đưa đáp án. HS ghi đã thử gì trước khi hỏi và tự kiểm chứng câu trả lời; GV xem số lần hỏi trên bảng tổng hợp.";

@@ -216,11 +216,11 @@ export const B24: Lesson = {
           id: "pet", slip: "Chưa vận dụng chu kì bán rã vào lịch dùng thuốc",
           scene: "Bệnh viện hẹn ông em tiêm thuốc chứa fluorine-18 lúc 8 giờ và chụp lúc 9 giờ. Họ dặn đi muộn là phải hẹn ngày khác.",
           prompt: "Vì sao không thể đến muộn vài tiếng?",
-          options: ["Vì bác sĩ hết giờ làm", "Vì ¹⁸F có chu kì bán rã khoảng 110 phút, để lâu thuốc không còn đủ hoạt độ", "Vì thuốc sẽ độc hơn theo thời gian"],
+          options: ["Vì bác sĩ hết giờ làm", "Vì ¹⁸F có chu kì bán rã khoảng 110 phút, để lâu độ phóng xạ của thuốc không còn đủ", "Vì thuốc sẽ độc hơn theo thời gian"],
           answer: 1, explain: "Sau 110 phút chỉ còn khoảng một nửa. Trễ vài tiếng thì ảnh chụp không đủ rõ.",
           principles: [
             { id: "a", label: "Độ phóng xạ giảm theo x = x₀e^(–λt)", right: true },
-            { id: "b", label: "Chu kì ngắn cũng giúp thuốc hết hoạt độ sớm trong cơ thể", right: true },
+            { id: "b", label: "Chu kì ngắn cũng giúp thuốc mau hết phóng xạ trong cơ thể", right: true },
             { id: "c", label: "Máy chụp chỉ chạy buổi sáng", right: false },
           ],
         },

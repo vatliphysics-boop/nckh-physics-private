@@ -5,8 +5,8 @@ import { AlignmentType, BorderStyle, Document, Footer, HeadingLevel, ImageRun, L
 const FONT = "Times New Roman", CM = 567;
 export const WIDTH = 16.5; // bề rộng phần chữ, cm
 const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", SUB = "₀₁₂₃₄₅₆₇₈₉₊₋", PLAIN = "0123456789+–";
-/** Không để dòng ngắt giữa một số (5 730) hoặc giữa số và đơn vị (180 s). */
-const lienSo = text => text.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00A0").replace(/(\d) (?=(?:s|Bq|MeV|MW|MJ|J|u|kg|g|m|cm|mm|C|%)(?![\p{L}\d]))/gu, "$1\u00A0");
+/** Không để dòng ngắt giữa một số (5 730), giữa số và đơn vị (180 s) hoặc giữa hai vế một đẳng thức ngắn (Z = 79). */
+const lienSo = text => text.replace(/([A-Za-zλ]) = (?=\d)/g, "$1\u00A0=\u00A0").replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00A0").replace(/(\d) (?=(?:s|Bq|MeV|MW|MJ|J|u|kg|g|m|cm|mm|C|%)(?![\p{L}\d]))/gu, "$1\u00A0");
 /** Chữ có đánh dấu: **đậm**, //nghiêng//, ^(trên), _(dưới), \\_ là gạch dưới thật. Chỉ số Unicode đổi thành chỉ số thật để in rõ. */
 export function runs(text, base = {}) {
   const out = []; let bold = false, italics = false;

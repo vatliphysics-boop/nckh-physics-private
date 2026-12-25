@@ -107,7 +107,7 @@ export const B25: Lesson = {
           id: "q6", slip: "Chưa vận dụng chu kì bán rã vào lịch dùng thuốc",
           prompt: "Hai bệnh nhân cùng cân nặng dùng chung một lô FDG chứa ¹⁸F (T = 110 phút). Người tiêm sau 60 phút cần lượng thuốc thế nào để có cùng độ phóng xạ?",
           options: ["Ít hơn", "Bằng nhau", "Nhiều hơn", "Không tiêm được nữa"],
-          answer: 2, explain: "Bài 24. Thuốc đã giảm hoạt độ nên phải lấy nhiều hơn, khoảng 1,46 lần.",
+          answer: 2, explain: "Bài 24. Độ phóng xạ của thuốc đã giảm nên phải lấy nhiều hơn, khoảng 1,46 lần.",
         },
       ],
     },

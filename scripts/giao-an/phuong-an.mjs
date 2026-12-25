@@ -107,7 +107,7 @@ export const build = ({ web = false } = {}) => [
       ["Phụ huynh hoặc học sinh không đồng ý", "Thư ngỏ dễ hiểu, có người trả lời thắc mắc", "Em vẫn học cùng lớp, nhóm không dùng dữ liệu. Quá một phần tư lớp từ chối thì đổi cặp lớp trước tiền kiểm", "Số em không tham gia"],
       ["Học sinh rút lui giữa chừng", "Nói rõ quyền này từ đầu", "Dừng thu, xoá dữ liệu nếu em yêu cầu", "Số em rút lui, không nêu tên"],
       ["Quá nửa lớp không làm phần trước giờ", "Việc ngắn, nhóm trưởng nhắc, hạn nộp trước một ngày", "Dạy theo mục B của phụ lục giáo án. Lặp lại hai tiết liền thì hỏi nhanh 5 em, rút còn phim và quiz. Không phạt điểm", "Tỉ lệ hoàn thành từng tiết, đây cũng là kết quả"],
-      ["Em không có điện thoại, không có mạng", "Hỏi thiết bị trong tuần tiền kiểm", "Phát phiếu giấy; ghép đôi; xin mở phòng máy 20 phút trước giờ", "Số em làm bản giấy"],
+      ["Em không có điện thoại, không có mạng", "Hỏi thiết bị trong tuần tiền kiểm", "Phát phiếu giấy; ghép đôi; xin mở phòng máy 20 phút trước giờ, em sau bấm “Em là bạn khác” trên web để làm từ đầu", "Số em làm bản giấy"],
       ["Vắng buổi tiền kiểm hoặc hậu kiểm", "Báo lịch trước một tuần", "Làm bù trong 5 ngày. Quá hạn thì để trống, không điền số", "Số em thiếu dữ liệu và lí do"],
       ["Em đã học thêm chương này từ trước", "Hỏi trong phiếu TB", "Phân tích thêm một lần khi bỏ các em này ra", "Kết quả của cả hai cách"],
       ["Em mệt vì ôn thi tốt nghiệp", "Trước giờ không quá 30 phút, sau giờ không quá 20 phút", "Cắt phần sau giờ còn quiz và phản tư", "Phần đã cắt"],

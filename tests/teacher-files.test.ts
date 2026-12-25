@@ -71,7 +71,7 @@ test("mã năng lực ở mục tiêu, hoạt động và rubric trùng nhau", a
       const mine = codes(body.slice(body.indexOf("a) Mục tiêu:"), body.indexOf("b) Nội dung:"))), scored = codes(rubrics.filter(r => r.acts.includes(so)).map(r => r.body).join("\n"));
       for (const code of mine) { used.add(code); assert.ok(scored.includes(code), `${plan.lesson}, hoạt động ${so}: ${code} chưa có dòng rubric`); }
     }
-    assert.deepEqual(goals.filter(code => code !== "HT" && !used.has(code)), [], `${plan.lesson}: năng lực chưa gắn với hoạt động nào`);
+    assert.deepEqual(goals.filter(code => !used.has(code)), [], `${plan.lesson}: năng lực chưa gắn với hoạt động nào`);
   }
 });
 
