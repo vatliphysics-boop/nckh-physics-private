@@ -35,7 +35,7 @@ export const TRANG = [
     { cap: ["gui-link", "ma-qr"], chia: [47, 53] },
     { buoc: ["Gõ tên lớp, ví dụ 12A1.", "Chọn phần học sinh cần làm: Trước giờ, Trên lớp hoặc Sau giờ.", "Bấm **Chép tin nhắn**.", "Hoặc bấm vào mã QR để phóng to, chiếu lên cho cả lớp quét."] },
     { muc: "Dán vào nhóm Zalo" },
-    { y: ["Mở nhóm Zalo của lớp, bấm vào ô nhắn tin, nhấn phím Ctrl và phím V cùng lúc, rồi gửi.", "Tin nhắn soạn sẵn đã có link, thời lượng và cách nộp. Muốn thêm ngày giờ hạn nộp thì bấm vào khung chữ, sửa rồi mới chép."] },
+    { y: ["Mở nhóm Zalo của lớp, bấm vào ô nhắn tin, nhấn phím Ctrl và phím V cùng lúc, rồi gửi. Dùng điện thoại thì bấm **Gửi vào nhóm lớp** rồi chọn Zalo.", "Tin nhắn soạn sẵn đã có link, thời lượng và cách nộp. Muốn thêm ngày giờ hạn nộp thì bấm vào khung chữ, sửa rồi mới chép."] },
     { nho: "Phát trước cho mỗi em một mã số, ví dụ số thứ tự trong sổ. Mã QR trong hình này chỉ để minh hoạ." }] },
   { phan: "Giáo viên", ten: "Nhận bài của học sinh", dan: "Có hai cách. Mới dùng thì chọn cách 1.", khoi: [
     { muc: "Cách 1. Qua Zalo, không cần chuẩn bị" },
@@ -59,7 +59,8 @@ export const TRANG = [
     { anh: "dan-ma", rong: 100 },
     { buoc: ["Dán cả cột “Mã kết quả” trong Google Sheet, hoặc dán các tin nhắn Zalo. Lẫn chữ khác cũng không sao.", "Bấm **Xem kết quả lớp**.", "Chưa có bài nào thì bấm **Xem thử với lớp mẫu** để làm quen."] },
     { anh: "ket-qua", rong: 100 },
-    { buoc: ["Chọn lớp, bài, phần rồi gõ sĩ số.", "Bốn con số cho biết lớp làm tới đâu, đúng bao nhiêu ở lần đầu và khi nộp.", "Mã số những em chưa nộp."] }] },
+    { buoc: ["Chọn lớp, bài, phần rồi gõ sĩ số.", "Bốn con số cho biết lớp làm tới đâu, đúng bao nhiêu ở lần đầu và khi nộp.", "Mã số những em chưa nộp."] },
+    { nho: "Thích xem trên giấy thì bấm **In ra giấy**. Bản in chỉ có số liệu, không có nút và menu." }] },
   { phan: "Giáo viên", ten: "Đọc bảng để chuẩn bị tiết học", dan: "Kéo xuống dưới trang vừa mở. Số trong hình là của lớp mẫu do máy tạo.", khoi: [
     { anh: "du-doan", rong: 100 },
     { y: ["Đây là lần chốt đầu tiên của Phiếu dự đoán. Lấy hai ý kiến trái ngược nhiều em chọn để mở đầu tiết học.", "Bấm **Đọc lí do các em viết** để xem các em nghĩ gì."] },

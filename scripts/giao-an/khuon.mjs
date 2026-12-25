@@ -3,7 +3,8 @@
  *  - mỗi bài một kế hoạch, không gộp bài;
  *  - trước phần hoạt động chỉ có một bảng tóm tắt: hoạt động, phương pháp, kĩ thuật dạy học, sản phẩm dự kiến, đánh giá;
  *  - ba pha của lớp học đảo ngược, mỗi hoạt động đủ mục tiêu, nội dung, sản phẩm và bốn bước tổ chức;
- *  - cuối bài là rubric theo từng nhóm hoạt động, mỗi dòng chấm một biểu hiện năng lực của học sinh, bốn mức.
+ *  - bước 4 của hoạt động trên lớp mở đầu bằng câu giáo viên nhận xét, đánh giá, sau đó chốt kiến thức;
+ *  - cuối bài là rubric bốn mức, các dòng chấm xếp dưới tên từng hoạt động, mỗi dòng một biểu hiện năng lực của học sinh.
  * Tệp bai-2x.mjs chỉ khai báo dữ liệu `bai`. Bảng tóm tắt, phần hoạt động và rubric cùng dựng từ dữ liệu đó nên luôn khớp nhau.
  */
 import films from "@/data/lessons/films.json" with { type: "json" };

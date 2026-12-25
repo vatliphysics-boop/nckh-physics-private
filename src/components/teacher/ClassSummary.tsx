@@ -60,7 +60,7 @@ export function ClassSummary() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  return <div>
+  return <div className={styles.report}>
     <section className={`${styles.section} ${styles.intake}`}>
       <div>
       <label htmlFor="ma" className={styles.big}>Dán mã kết quả của cả lớp</label>
@@ -91,7 +91,9 @@ export function ClassSummary() {
           <label>Bài<select value={lesson} onChange={e => setLesson(e.target.value as LessonCode)}>{LESSON_LIST.map(l => <option key={l.code} value={l.code}>{l.code.slice(1)}. {l.title}</option>)}</select></label>
           <label>Phần<select value={stage} onChange={e => setStage(e.target.value as Stage)}>{STAGES.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
           <label>Sĩ số<input inputMode="numeric" value={size} placeholder="45" onChange={e => setSize(e.target.value)} /></label>
+          <button type="button" className={styles.ghost} onClick={() => window.print()}>In ra giấy</button>
         </div>
+        <p className={styles.printed}>{sample ? "Lớp mẫu, số do máy tạo." : klass ? `Lớp ${klass}.` : "Tất cả các lớp."} Bài {lesson.slice(1)}, {LESSONS[lesson].title}. Phần {STAGES.find(s => s.id === stage)!.name.toLowerCase()}.</p>
         <dl className={styles.figures}>
           <div><dt>học sinh đã nộp</dt><dd>{students.length}</dd></div>
           <div><dt>làm đủ mọi hoạt động</dt><dd>{complete}</dd></div>

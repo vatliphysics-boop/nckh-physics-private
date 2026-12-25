@@ -14,6 +14,8 @@ import { QrCode } from "./QrCode";
 import styles from "./teacher.module.css";
 
 const noop = () => () => {};
+/** Điện thoại: gửi thẳng tin nhắn sang Zalo bằng bảng chia sẻ của máy. Máy tính thì chép rồi dán. */
+const onPhone = () => window.matchMedia("(pointer: coarse)").matches, canSend = () => onPhone() && typeof navigator.share === "function";
 /** Tin nhắn soạn sẵn để dán vào nhóm lớp. Thầy cô sửa lại được trước khi chép. */
 function message(code: LessonCode, stage: Stage, link: string, sheet: boolean) {
   const lesson = LESSONS[code], name = `bài ${code.slice(1)}, ${lesson.title}`, end = sheet ? "Làm xong các em bấm Nộp bài." : "Làm xong các em bấm Nộp bài, rồi gửi mã kết quả cho thầy cô.";
@@ -32,6 +34,7 @@ export function PrepareLesson() {
   const [identity] = useIdentity();
   const big = useRef<HTMLDialogElement>(null), draft = useRef<HTMLTextAreaElement>(null);
   const origin = useSyncExternalStore(noop, () => window.location.origin, () => "");
+  const phone = useSyncExternalStore(noop, onPhone, () => false), send = useSyncExternalStore(noop, canSend, () => false);
   const lesson = LESSONS[code], number = code.slice(1), plan = LESSON_PLANS.find(p => p.lesson === code)!;
   const sheetText = sheet ?? identity.deployment, id = sheetText.trim() ? deploymentId(sheetText) : null;
   const wrongSheet = sheetText.trim() !== "" && !id;
@@ -69,8 +72,9 @@ export function PrepareLesson() {
         </div>
         {link ? <>
           <label>Tin nhắn gửi lớp, thầy cô sửa lại được<textarea key={link} ref={draft} rows={stage === "truoc" ? 9 : 5} defaultValue={message(code, stage, link, !!id)} onChange={() => setCopied(null)} /></label>
-          <button type="button" className={styles.go} onClick={() => copy("tin")}>{copied === "tin" ? "Đã chép tin nhắn" : "Chép tin nhắn"}</button>
-          <p role="status" className={styles.done} hidden={!copied}>{copied === "tay" ? "Máy không cho chép tự động. Chữ đã được bôi đen, thầy cô nhấn Ctrl và C để chép." : copied && "Đã chép. Mở nhóm Zalo của lớp, bấm vào ô nhắn tin, nhấn Ctrl và V rồi gửi."}</p>
+          {send && <button type="button" className={styles.go} onClick={() => { navigator.share({ text: draft.current!.value }).catch(() => { /* Thầy cô đóng bảng chia sẻ: tin nhắn vẫn còn trong khung. */ }); }}>Gửi vào nhóm lớp</button>}
+          <button type="button" className={send ? styles.ghost : styles.go} onClick={() => copy("tin")}>{copied === "tin" ? "Đã chép tin nhắn" : "Chép tin nhắn"}</button>
+          <p role="status" className={styles.done} hidden={!copied}>{copied === "tay" ? (phone ? "Máy không cho chép tự động. Thầy cô chạm giữ vào khung chữ, chọn tất cả rồi sao chép." : "Máy không cho chép tự động. Chữ đã được bôi đen, thầy cô nhấn Ctrl và C để chép.") : copied && (phone ? "Đã chép. Mở nhóm Zalo của lớp, chạm giữ ô nhắn tin, chọn Dán rồi gửi." : "Đã chép. Mở nhóm Zalo của lớp, bấm vào ô nhắn tin, nhấn Ctrl và V rồi gửi.")}</p>
           <div className={styles.share}>
             <button type="button" className={styles.qr} onClick={() => big.current?.showModal()} aria-label="Phóng to mã QR"><QrCode text={link} /></button>
             <div>
