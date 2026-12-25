@@ -12,7 +12,7 @@ import { Pager, type PageState } from "./Pager";
 import { Question, TextAnswer } from "./Question";
 import { Rich } from "./Rich";
 import { hasSim, LessonSim } from "./sims";
-import type { WorkApi } from "./work";
+import { useDraft, type WorkApi } from "./work";
 import styles from "./lesson.module.css";
 
 const PhysicsActivity = dynamic(() => import("@/components/physics/FixedPhysicsActivityRenderer").then(m => m.FixedPhysicsActivityRenderer), {
@@ -129,7 +129,7 @@ export function VideoBlock({ block, work }: Omit<Props<"video">, "code">) {
 export function PredictBlock({ block, work, code }: Props<"predict">) {
   const name = useId();
   const locked = block.items.every(item => work.last[qid(block.id, item.id)] !== undefined);
-  const [draft, setDraft] = useState<Record<string, string>>({});
+  const [draft, setDraft] = useDraft(code, block.id);
   const filled = (item: BlockOf<"predict">["items"][number]) => draft[item.id] !== undefined && (!item.reason || !!draft[`${item.id}.lido`]?.trim());
   if (locked) return <div>
     <ol className={styles.kept}>{block.items.map(item => {
@@ -143,7 +143,7 @@ export function PredictBlock({ block, work, code }: Props<"predict">) {
   </div>;
   const ready = block.items.every(filled), open = block.items.flatMap((item, i) => filled(item) ? [] : [i + 1]);
   return <Pager states={block.items.map((item): PageState => filled(item) ? "filled" : "open")} last={<>
-    <button type="button" className={styles.primary} disabled={!ready} onClick={() => work.commit(Object.fromEntries(Object.entries(draft).map(([key, value]) => [qid(block.id, key), value.trim()])))}>Chốt phiếu dự đoán</button>
+    <button type="button" className={styles.primary} disabled={!ready} onClick={() => { work.commit(Object.fromEntries(Object.entries(draft).map(([key, value]) => [qid(block.id, key), value.trim()]))); setDraft({}); }}>Chốt phiếu dự đoán</button>
     <span className={styles.hint}>{ready ? "Chốt rồi thì không sửa được nữa." : `Còn câu ${open.join(", ")} chưa trả lời đủ.`}</span>
   </>}>{index => {
     const item = block.items[index], art = itemArt(code, block.id, item.id);
@@ -154,12 +154,12 @@ export function PredictBlock({ block, work, code }: Props<"predict">) {
           <legend><h3 className={styles.prompt}><Rich text={item.prompt} /></h3></legend>
           <div className={styles.options}>
             {item.options.map((option, i) => <label key={option} className={styles.option} data-selected={draft[item.id] === String(i)}>
-              <input type="radio" name={`${name}-${item.id}`} checked={draft[item.id] === String(i)} onChange={() => setDraft(d => ({ ...d, [item.id]: String(i) }))} />
+              <input type="radio" name={`${name}-${item.id}`} checked={draft[item.id] === String(i)} onChange={() => setDraft({ ...draft, [item.id]: String(i) })} />
               <span><Rich text={option} /></span>
             </label>)}
           </div>
         </fieldset>
-        {item.reason && <TextAnswer label="Vì sao em nghĩ vậy?" rows={2} value={draft[`${item.id}.lido`] ?? ""} onType={v => setDraft(d => ({ ...d, [`${item.id}.lido`]: v }))} onSettle={() => {}} />}
+        {item.reason && <TextAnswer label="Vì sao em nghĩ vậy?" rows={2} value={draft[`${item.id}.lido`] ?? ""} onType={v => setDraft({ ...draft, [`${item.id}.lido`]: v })} onSettle={() => {}} />}
       </div>
     </div>;
   }}</Pager>;

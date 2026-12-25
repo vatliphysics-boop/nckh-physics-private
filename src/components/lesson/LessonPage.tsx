@@ -15,6 +15,7 @@ import { Helper } from "./Helper";
 import { InfographicBlock } from "./Infographics";
 import { LabBlock } from "./Labs";
 import { Rich } from "./Rich";
+import { SharedDevice } from "./SharedDevice";
 import { goTo, useHash } from "./steps";
 import { SubmitPanel } from "./SubmitPanel";
 import { savedWork, setIdentity, useWork, type WorkApi } from "./work";
@@ -132,6 +133,7 @@ export function LessonPage({ code, stage, klass, deployment, teacherView }: { co
           <p><Link href="/bai-hoc">Bài học</Link> / Bài {code.slice(1)}, SGK trang {lesson.pages}</p>
           <h1>{lesson.title}</h1>
           <p className={shell.question}>{lesson.question}</p>
+          {!teacher && <SharedDevice code={code} />}
         </div>
         <nav className={shell.stages} aria-label="Ba chặng của bài">
           {STAGES.map(item => {
