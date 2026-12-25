@@ -11,9 +11,9 @@ import sharp from "sharp";
 const { chromium } = createRequire(import.meta.url)("playwright"), root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), dir = path.join(root, "scripts/giao-an/hinh/web"), base = process.argv[2] ?? "http://localhost:3000", only = process.argv.slice(3);
 mkdirSync(dir, { recursive: true });
 const films = JSON.parse(readFileSync(path.join(root, "src/data/lessons/films.json"), "utf8")), out = name => path.join(dir, `${name}.jpg`);
-/** Khung phim ngay trước điểm dừng, khi câu hỏi đang hiện. */
-for (const [code, point] of [["B21", "batnguoc"], ["B22", "hutkhoi"], ["B23", "tuphat"], ["B24", "chieuxa"], ["B25", "motnua"]])
-  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-ss", String(films[code].checkpoints[point] - .3), "-i", path.join(root, `public/videos/phim/${code.toLowerCase()}.mp4`), "-frames:v", "1", "-vf", "scale=960:540", "-q:v", "4", out(`${code.toLowerCase()}-1`)]);
+/** Khung phim ngay trước điểm dừng, khi câu hỏi đang hiện. Số cuối là số giây lùi lại, chọn lúc nhân vật không chớp mắt. */
+for (const [code, point, back] of [["B21", "batnguoc", .3], ["B22", "hutkhoi", .3], ["B23", "tuphat", .3], ["B24", "chieuxa", .3], ["B25", "motnua", .9]])
+  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-ss", String(films[code].checkpoints[point] - back), "-i", path.join(root, `public/videos/phim/${code.toLowerCase()}.mp4`), "-frames:v", "1", "-vf", "scale=960:540", "-q:v", "4", out(`${code.toLowerCase()}-1`)]);
 
 const browser = await chromium.launch(), context = await browser.newContext({ viewport: { width: 1366, height: 1000 }, deviceScaleFactor: 1.4 });
 async function shot(name, url, play, find) {

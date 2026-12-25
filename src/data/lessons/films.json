@@ -69,18 +69,18 @@
   },
   "B25": {
     "title": "Vụ án mẩu gỗ cổ",
-    "seconds": 153.3,
+    "seconds": 132.75,
     "checkpoints": {
-      "ngunglay": 40.97,
-      "motnua": 64.32,
-      "phong": 89.53,
-      "gioihan": 113.7
+      "ngunglay": 35.87,
+      "motnua": 55.87,
+      "phong": 77.49,
+      "gioihan": 99
     },
     "resume": {
-      "ngunglay": 43.97,
-      "motnua": 67.32,
-      "phong": 92.53,
-      "gioihan": 116.7
+      "ngunglay": 38.87,
+      "motnua": 58.87,
+      "phong": 80.49,
+      "gioihan": 102
     }
   }
 }

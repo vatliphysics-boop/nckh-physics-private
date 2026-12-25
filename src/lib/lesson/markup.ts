@@ -5,11 +5,12 @@ const swap = (piece: string, from: string) => [...piece].map(c => PLAIN[from.ind
 export type Piece = { text: string; as?: "sup" | "sub" };
 export function pieces(text: string): Piece[] {
   const out: Piece[] = [];
-  for (const piece of text.split(/(\^\([^()]*\)|ᴬ|(?<=[A-Za-zᴬ])_(?:lk|[A-Za-z])(?![A-Za-z])|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+|[₀₁₂₃₄₅₆₇₈₉₊₋]+)/)) {
+  for (const piece of text.split(/(\^\([^()]*\)|ᴬ|_(?:lk|[A-Za-z])(?![A-Za-z])|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+|[₀₁₂₃₄₅₆₇₈₉₊₋]+)/)) {
     if (!piece) continue;
     if (piece.startsWith("^(")) out.push({ text: piece.slice(2, -1), as: "sup" });
     else if (piece === "ᴬ") out.push({ text: "A", as: "sup" });
-    else if (/^_[A-Za-z]/.test(piece)) out.push({ text: piece.slice(1), as: "sub" });
+    /* Gạch dưới chỉ là chỉ số khi đứng ngay sau một chữ cái. Không dùng (?<=…): iPhone trước iOS 16.4 không đọc được, cả trang sẽ trắng. */
+    else if (/^_[A-Za-z]/.test(piece)) out.push(/[A-Za-z]$/.test(out.at(-1)?.text ?? "") ? { text: piece.slice(1), as: "sub" } : { text: piece });
     else if (SUP.includes(piece[0])) out.push({ text: swap(piece, SUP), as: "sup" });
     else if (SUB.includes(piece[0])) out.push({ text: swap(piece, SUB), as: "sub" });
     else out.push({ text: piece });

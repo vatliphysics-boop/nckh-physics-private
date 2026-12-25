@@ -124,7 +124,7 @@ export async function matrixSpecificationDocx(matrix: ExamMatrixSpec, questions:
   const requirements = (list: typeof rows) => EVALUATION_LEVELS.flatMap(level => {
     const same = at(list, null, level); if (!same.length) return [];
     // Mỗi yêu cầu cần đạt là một câu; cùng mức độ mà trùng thì chỉ ghi một lần.
-    const texts = [...new Set(same.flatMap(x => x.row.requirement!.split(/(?<=\.)\s+(?=\p{Lu})/u)))], skills = [...new Set(same.map(x => x.row.competency!))];
+    const texts = [...new Set(same.flatMap(x => x.row.requirement!.replace(/\.\s+(?=\p{Lu})/gu, ".\n").split("\n")))], skills = [...new Set(same.map(x => x.row.competency!))];
     return [[run(`${level}: `, true, 20), ...runs(texts.join(" "), false, 20), run(` (${skills.join("; ")})`, false, 20)]];
   });
   const specTable = table([...left.map(([, w]) => w), ...Array(12).fill(M)], [...headers(left, M, []), ...groups.map((list, i) => new TableRow({ cantSplit: true, children: [c(String(i + 1), 450), cell(unit(list), { width: 2100 }), cell(requirements(list), { width: 5868 }), ...combos.map(x => c(at(list, x.kind, x.level).flatMap(y => y.numbers).sort((a, b) => a - b).join(", "), M))] }))]);

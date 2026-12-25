@@ -32,8 +32,11 @@ function draw(canvas: HTMLCanvasElement, dots: readonly PlateDot[], time: number
   for (const dot of dots) {
     const x = dot.x * width, y = dot.y * height, since = time - dot.life;
     if (since < 0) {
-      ctx.fillStyle = "#eef2ff";
-      ctx.beginPath(); ctx.arc(x, y, dot.r * unit, 0, 7); ctx.fill();
+      const r = dot.r * unit * 1.12;
+      ctx.fillStyle = "#ff8072";
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.78)";
+      ctx.beginPath(); ctx.arc(x - r * 0.3, y - r * 0.34, r * 0.28, 0, 7); ctx.fill();
       continue;
     }
     ctx.strokeStyle = "rgba(147,166,232,.34)";
@@ -41,7 +44,7 @@ function draw(canvas: HTMLCanvasElement, dots: readonly PlateDot[], time: number
     ctx.beginPath(); ctx.arc(x, y, dot.r * unit * 0.8, 0, 7); ctx.stroke();
     if (since < 0.09) {
       const k = since / 0.09;
-      ctx.strokeStyle = `rgba(255,132,104,${1 - k})`;
+      ctx.strokeStyle = `rgba(255,216,107,${1 - k})`;
       ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.arc(x, y, dot.r * unit + k * unit * 9, 0, 7); ctx.stroke();
     }

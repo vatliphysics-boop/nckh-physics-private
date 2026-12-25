@@ -32,3 +32,9 @@ test("đưa lên Vercel không mất tệp nào web đang dùng", () => {
 test("tài liệu nội bộ, đề đo và biến môi trường không lên Vercel", () => {
   for (const file of ["docs/thuc-nghiem/phuong-an-thuc-nghiem-su-pham.docx", "hd.docx", ".env.local", "scripts/giao-an/cong-cu-do.mjs", "tests/teacher-files.test.ts"]) assert.ok(left.ignores(file), file);
 });
+
+test("mã chạy trên điện thoại không dùng (?<=…): iPhone trước iOS 16.4 gặp là trắng trang", () => {
+  const files = [...walk("src/components"), ...walk("src/lib"), ...walk("src/data"), ...["khoi", "hinh", "dung-cu", "ve-minh-hoa"].map(name => `scripts/phim-hoat-hinh/${name}.mjs`)].filter(file => /\.(tsx?|mjs)$/.test(file));
+  const found = files.filter(file => /\(\?<[=!]/.test(readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "")));
+  assert.deepEqual(found, []);
+});

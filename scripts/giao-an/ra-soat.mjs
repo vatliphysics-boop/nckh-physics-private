@@ -3,16 +3,16 @@ import { box, gap, h1, h2, list, p, table, title } from "./khung.mjs";
 import { LESSON_LIST } from "@/data/lessons/all";
 import { MATERIAL_KINDS } from "@/lib/lesson/types";
 import { daiPhim } from "./khuon.mjs";
-export const meta = { file: "bang-ra-soat.docx", web: false, footer: "Bảng rà soát ngày 24/12/2026", titleText: "Bảng rà soát thuyết minh, hd.docx, Bảng 3" };
+export const meta = { file: "bang-ra-soat.docx", web: false, footer: "Bảng rà soát ngày 25/12/2026", titleText: "Bảng rà soát thuyết minh, hd.docx, Bảng 3" };
 const T = (w, r, o) => table(w, r, { size: 11.5, ...o });
 const count = kind => LESSON_LIST.flatMap(l => l.blocks.filter(b => b.kind === kind).map(b => `B${l.code.slice(1)}: ${b.title.replace(/^Phim: /, "")}`));
 const where = kind => count(kind).map(x => `- ${x}`);
 export const build = () => [
-  title("BẢNG RÀ SOÁT", 16), p("Thuyết minh, hd.docx, Bảng 3 của cô Nhị so với web, giáo án, phương án thực nghiệm. Ngày 24/12/2026.", { align: "center", after: 160 }),
+  title("BẢNG RÀ SOÁT", 16), p("Thuyết minh, hd.docx, Bảng 3 của cô Nhị so với web, giáo án, phương án thực nghiệm. Ngày 25/12/2026.", { align: "center", after: 160 }),
   box("ĐỌC NHANH", ["- **Đủ:** 9/9 loại học liệu của hd.docx; đủ bốn giai đoạn của Bảng 3; năm giáo án phủ trọn chương, mỗi giáo án có rubric; 15/15 yêu cầu cần đạt.", "- **Chưa có và không được viết là đã có:** cô Nhị duyệt giáo án; ý kiến thẩm định của giáo viên; chấp thuận của trường; số liệu thực nghiệm; khảo sát thực trạng (mục 12.3 của thuyết minh).", "- **Cần bạn hoặc cô Nhị quyết định:** bảy chỗ ở mục 6."], { size: 12.5 }), gap(120),
   h1("1. Năm đóng góp trong thuyết minh (mục 9)"),
   T([5.4, 7.6, 3.5], [["Đóng góp", "Đang nằm ở đâu", "Còn thiếu"],
-    ["1. Quy trình thiết kế và bộ học liệu số", "Web: 5 bài, 5 phim hoạt hình, kho học liệu. Quy trình 6 bước: Hướng dẫn dùng AI, mục 1", "Thẩm định"],
+    ["1. Quy trình thiết kế và bộ học liệu số", "Web: 5 bài, 5 phim hoạt hình, kho học liệu. Quy trình 6 bước: Hướng dẫn dùng AI, mục 1. Cách dùng web: cuốn hướng dẫn 16 trang, có hình từng bước", "Thẩm định"],
     ["2. Hướng dẫn dùng AI tạo sinh", "Tệp Hướng dẫn dùng AI tạo sinh để tạo học liệu số: câu lệnh mẫu cho 9 loại, bảng kiểm, hồ sơ kiểm duyệt", "Cô Nhị góp ý"],
     ["3. Ba kế hoạch dạy học", ["Năm giáo án, mỗi bài một giáo án, xếp vào ba kế hoạch bài dạy:", "- KHBD 1: bài 21; bài 22 (tiết 1, 2)", "- KHBD 2: bài 23", "- KHBD 3: bài 22 (tiết 3); bài 24; bài 25"], "Cô Nhị duyệt, giáo viên dạy thử"],
     ["4. Bộ công cụ đánh giá năng lực tự học", "Phương án thực nghiệm, Phụ lục 1–9; các dòng TH1–TH10 trong rubric ở cuối từng giáo án", "Bốn bước thẩm định ở mục III.5"],
@@ -59,8 +59,15 @@ export const build = () => [
     ["5", "Đề đo trong đề cương có câu trùng câu luyện trên web", "Đã thay bằng câu mới, giữ ma trận và rubric TH1–TH10", "Cô Nhị"],
     ["6", "Bản mẫu SGK 01/2024 có hai số lệch: bán kính U-238, khối lượng He-4", "Dùng giá trị chuẩn, ghi chú cho giáo viên", "Bạn đối chiếu bản in"],
     ["7", "Bài báo về bài tập thực tiễn năm 2026 của cô chỉ đọc được phần tóm tắt", "Chưa trích dẫn trong giáo án", "Bạn xin cô toàn văn"]], { center: [0] }),
-  h1("7. Tin nhắn mẫu gửi cô Nhị"),
+  h1("7. Kiểm chứng khoa học năm phim"),
+  p("Từng thí nghiệm trong phim đã được so lại với SGK và tài liệu gốc. Dưới đây là các chỗ sai ở bản phim đầu và cách sửa. Phim 25 không có chỗ sai về vật lí."),
+  T([1.6, 7.3, 7.6], [["Phim", "Bản đầu sai ở đâu", "Bản hiện nay"],
+    ["Bài 21", ["- Khe hở của màn huỳnh quang quay ngược hướng nguồn", "- Hạt α bật lại ngay ở mặt lá vàng", "- Thiếu khe hẹp và buồng chân không"], ["- Khe hở quay về phía nguồn, mọi chấm sáng nằm đúng trên màn", "- Hạt α chậm dần khi tới gần hạt nhân rồi mới bị đẩy ra, đường bay tính theo lực Coulomb", "- Nguồn, khe hẹp, lá vàng, màn đều nằm trong buồng chân không"]],
+    ["Bài 22", "Hai proton nhập lại thành một proton và một neutron, không nói vì sao", "Có thêm positron, neutrino và phương trình ¹H + ¹H → ²H + e⁺ + ν"],
+    ["Bài 23", ["- Muối uranium phát sáng xanh", "- Nói tia α bị chặn vì “to và nặng”", "- Dùng cân nghiêng để nói về bảo toàn số khối"], ["- Muối màu vàng xỉn, bức xạ mắt không nhìn thấy", "- Tia α mang hai điện tích dương, ion hoá mạnh nên mất năng lượng nhanh", "- Viết thành phép cộng số khối và điện tích ở hai vế"]],
+    ["Bài 24", "Hạt nhân uranium vỡ ngay trong nước", "Phân hạch xảy ra trong thanh nhiên liệu; nước làm chậm neutron và mang nhiệt đi"]], { center: [0] }),
+  h1("8. Tin nhắn mẫu gửi cô Nhị"),
   box("", ["Dạ em chào cô ạ. Em đã soạn lại giáo án theo góp ý của cô: mỗi bài một giáo án theo Công văn 5512; trước phần hoạt động chỉ còn một bảng tóm tắt gồm tên hoạt động, phương pháp, kĩ thuật dạy học, sản phẩm dự kiến; cuối bài là rubric đánh giá các hoạt động theo năng lực của học sinh. Em chưa cho thực nghiệm, khi nào cô duyệt em mới làm ạ.", "Em gửi cô trước giáo án bài 23, Hiện tượng phóng xạ, các học liệu số em làm đủ theo Bảng 3 của cô. Bốn giáo án còn lại làm cùng khuôn, em gửi kèm ạ.", "Em xin cô chỉ giúp em những chỗ chưa được trong giáo án bài 23. Em sửa xong bài này rồi sửa các bài còn lại theo ạ. Em cảm ơn cô."], { size: 12.5 }),
-  h1("8. Việc chỉ bạn làm được"),
+  h1("9. Việc chỉ bạn làm được"),
   ...list(["Đối chiếu số trang SGK với bản in năm 2026.", "Nghe lại năm phim, ghi chỗ giọng đọc chưa rõ.", "Dán mã vào Google Sheet và thử nộp một bài thật.", "Nối kho mã với Vercel để có địa chỉ web gửi cô.", "Gửi cô Nhị giáo án bài 23 trước, ghi lại từng chỗ cô bảo sửa.", "Sau khi cô duyệt mới nộp đơn và gặp Ban Giám hiệu, hạn 13/01."]),
 ];
