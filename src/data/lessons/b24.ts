@@ -97,7 +97,7 @@ export const B24: Lesson = {
           answer: 3, explain: "Lò chỉ sinh nhiệt. Điện được tạo ra ở máy phát.",
         },
         {
-          id: "q2", slip: "Chưa rõ vai trò thanh điều khiển",
+          id: "q2", slip: "Chưa rõ điều kiện để phản ứng dây chuyền ổn định",
           prompt: "Để phản ứng dây chuyền duy trì ổn định, trung bình mỗi phân hạch phải có bao nhiêu neutron gây phân hạch tiếp theo?",
           options: ["Không neutron nào", "Đúng một neutron", "Ít nhất hai neutron", "Càng nhiều càng tốt"],
           answer: 1, explain: "Ít hơn một thì phản ứng tắt dần, nhiều hơn một thì tăng dần.",
@@ -182,9 +182,9 @@ export const B24: Lesson = {
     {
       id: "bando", stage: "trong", act: "2.4", period: 2, type: "group", tool: "mindmap", kind: "tu-duy", yc: ["YC8"], sgk: "tr. 116–118",
       title: "Sơ đồ tư duy: ứng dụng của đồng vị phóng xạ", minutes: 13,
-      lead: "Mỗi bạn phụ trách một nhánh: y học, nông nghiệp, công nghiệp. Mỗi ý phải ghi cơ chế, không chỉ ghi tên ứng dụng.",
+      lead: "Mỗi bạn phụ trách một nhánh: y học; nông nghiệp, thực phẩm; công nghiệp. Mỗi ý phải ghi cơ chế, không chỉ ghi tên ứng dụng.",
       product: "Bản đồ tư duy của nhóm",
-      teacher: "Khen ý có ghi cơ chế, ví dụ “tia γ phá DNA của vi khuẩn”, hơn ý chỉ ghi “bảo quản thực phẩm”.",
+      teacher: "Khen ý có ghi cơ chế, ví dụ “tia γ phá DNA của vi khuẩn”, hơn ý chỉ ghi “bảo quản thực phẩm”. Sách giáo khoa tr. 117–118 yêu cầu đánh giá cả ưu điểm và nhược điểm, nên mỗi nhánh cần ít nhất một ý có ghi hạn chế.",
     },
     {
       id: "hoidong", stage: "trong", act: "2.5", period: 2, type: "group", tool: "roleplay", kind: "dong-vai", yc: ["YC8", "YC15"], sgk: "tr. 114–116",
@@ -260,7 +260,7 @@ export const B24: Lesson = {
           },
           repair: { title: "Đếm neutron", text: "Hỏi một câu duy nhất: sau thao tác này, còn nhiều hay ít neutron gây phân hạch tiếp?", goto: "lo", gotoLabel: "Chỉnh lại thanh điều khiển" },
           second: {
-            id: "n2b", slip: "Chưa rõ vai trò thanh điều khiển",
+            id: "n2b", slip: "Chưa rõ điều kiện để phản ứng dây chuyền ổn định",
             prompt: "Trung bình mỗi phân hạch chỉ có 0,8 neutron gây phân hạch tiếp. Phản ứng sẽ",
             options: ["Tăng dần", "Giữ nguyên", "Tắt dần"],
             answer: 2, explain: "Nhỏ hơn 1 nên mỗi thế hệ ít phân hạch hơn thế hệ trước.",

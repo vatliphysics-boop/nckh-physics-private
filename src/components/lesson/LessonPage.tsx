@@ -126,7 +126,7 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
     return <li key={step.id} data-label={label ?? undefined}>
       {label && <p className={shell.label}>{label}</p>}
       <button type="button" className={shell.stop} aria-current={step.id === current.id ? "step" : undefined} data-done={done} onClick={() => move(step.id)}>
-        <span className={shell.thumb}><Art name={step.art} plain /></span>
+        <span className={shell.thumb}><Art name={step.art} plain wide="80px" /></span>
         <span className={shell.name}><b>{step.title}</b><small>{done ? "Đã xong" : step.block ? `${step.block.minutes} phút` : "Gửi thầy cô"}</small></span>
       </button>
     </li>;
@@ -142,7 +142,7 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
 
   return <div ref={page} className={shell.page} data-present={present}>
     <header className={shell.head}>
-      <Art name={COVER[code]} plain eager className={shell.cover} />
+      <Art name={COVER[code]} plain eager wide="(max-width: 700px) 100px, 560px" className={shell.cover} />
       <div className={shell.headInner}>
         <div className={shell.title}>
           <p><Link href="/bai-hoc">Bài học</Link> / Bài {code.slice(1)}, SGK <span className={shell.whole}>trang {lesson.pages}</span></p>

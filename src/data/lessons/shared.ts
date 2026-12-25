@@ -1,6 +1,6 @@
 import type { BlockOf, Choice, LessonCode, Stage } from "@/lib/lesson/types";
 import type { OutcomeId } from "@/lib/lesson/outcomes";
-import { NUCLEAR_VIDEO_METADATA } from "@/lib/nuclear-lab-lessons";
+import clips from "@/data/nuclear-video-metadata.json";
 import films from "./films.json";
 
 type FilmTiming = { title?: string; seconds: number; checkpoints: Record<string, number>; resume?: Record<string, number> };
@@ -25,7 +25,7 @@ export function film(code: LessonCode, lead: string, teacher: string, yc: Outcom
 
 export function lecture(code: LessonCode, stage: Stage, yc: OutcomeId[], sgk: string, period?: number): BlockOf<"clip"> {
   const base = `/videos/nuclear-lessons/${code.toLowerCase()}`;
-  const seconds = Math.round(NUCLEAR_VIDEO_METADATA[code].durationSeconds);
+  const seconds = Math.round(clips[code].durationSeconds);
   return {
     id: "baigiang", stage, period, type: "clip", kind: "bai-giang", yc, sgk,
     title: "Xem lại bài giảng tóm tắt", minutes: 3,

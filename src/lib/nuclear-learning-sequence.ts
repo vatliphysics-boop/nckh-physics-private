@@ -62,7 +62,7 @@ export const NUCLEAR_SEQUENCES = {
       after_class: {
         title: "Giải thích độ hụt khối và năng lượng liên kết",
         goal: "Dùng đúng đại lượng và đơn vị trong bài tính năng lượng.",
-        work: String.raw`Một hạt nhân có độ hụt khối \(0{,}020\,\mathrm{u}\). Dùng \(1\,\mathrm{u}\,c^2\approx931{,}5\,\mathrm{MeV}\) để tính năng lượng liên kết. Phân biệt năng lượng liên kết và năng lượng liên kết riêng. Tự soát đơn vị và ghi điều cần sửa.`,
+        work: String.raw`Một hạt nhân có độ hụt khối \(0{,}020\,\mathrm{amu}\). Dùng \(1\,\mathrm{amu}\,c^2\approx931{,}5\,\mathrm{MeV}\) để tính năng lượng liên kết. Phân biệt năng lượng liên kết và năng lượng liên kết riêng. Tự soát đơn vị và ghi điều cần sửa.`,
         product: "Phép tính có đơn vị và một lời giải thích phân biệt hai đại lượng.",
         criterion: "Đổi đúng từ độ hụt khối sang năng lượng; nêu cần chia cho A để tính năng lượng liên kết riêng.",
       },

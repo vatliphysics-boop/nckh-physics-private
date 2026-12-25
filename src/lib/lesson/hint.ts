@@ -17,6 +17,8 @@ const EXTRA: Record<string, string> = {
   "Nhầm khả năng đâm xuyên của α, β, γ": "alpha, beta, gamma, tia nào mạnh nhất, xuyên qua",
   "Viết sai A hoặc Z của hạt nhân con": "hạt nhân con, alpha, beta, trừ 4, trừ 2, tăng 1, phương trình phân rã",
   "Cân bằng sai số khối hoặc điện tích": "cân bằng phương trình, bảo toàn, tìm X",
+  "Chưa dùng đồ thị để giải thích vì sao toả năng lượng": "vì sao toả năng lượng, đỉnh đồ thị, sắt 56, liên kết riêng tăng",
+  "Chưa rõ điều kiện để phản ứng dây chuyền ổn định": "hệ số nhân, đúng một neutron, tắt dần, tăng dần, bùng lên, duy trì",
 };
 const fold = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
 /** Từ đơn và cặp từ liền nhau, bỏ dấu để học sinh gõ không dấu vẫn tìm được. */

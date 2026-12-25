@@ -49,7 +49,7 @@ export const B23: Lesson = {
       "Xem tỉ lệ sai ở từng điểm dừng để biết đoạn nào cần chiếu lại trên lớp.",
       ["YC9", "YC10", "YC12", "YC13"], [
         {
-          id: "tuphat", slip: "Nghĩ nhiệt độ, áp suất điều khiển được phóng xạ",
+          id: "tuphat", slip: "Nghĩ phóng xạ cần tác động từ bên ngoài",
           prompt: "Muối uranium để trong ngăn kéo tối vẫn làm đen tấm phim. Điều đó cho biết gì?",
           options: ["Muối uranium tự phát ra bức xạ, không cần kích thích", "Muối uranium đã tích ánh sáng Mặt Trời từ trước đó", "Tấm phim bị hơi ẩm trong ngăn kéo làm đen đi"],
           answer: 0,
@@ -254,7 +254,7 @@ export const B23: Lesson = {
           ],
         },
         {
-          id: "nguoinha", slip: "Nhầm bị chiếu xạ với nhiễm chất phóng xạ",
+          id: "nguoinha", slip: "Chưa rõ vì sao phải giữ khoảng cách với người dùng thuốc phóng xạ",
           scene: "Bà em vừa điều trị tuyến giáp bằng iodine phóng xạ. Bác sĩ dặn mấy ngày đầu cả nhà ngồi cách bà vài mét và không ngồi lâu.",
           prompt: "Lời dặn này nhằm mục đích gì?",
           options: ["Tránh cho cả nhà bị lây bệnh tuyến giáp của bà", "Giảm liều cho cả nhà khi thuốc còn phóng xạ mạnh", "Tránh xa bà suốt đời vì bà đã thành nguồn phóng xạ"],

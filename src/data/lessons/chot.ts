@@ -36,7 +36,7 @@ export const CHOT: Record<LessonCode, Record<string, string[]>> = {
       "Khi tạo hạt nhân, số nucleon không đổi, khối lượng nghỉ của hệ giảm ứng với năng lượng toả ra.",
     ],
     "2.4": [
-      "Năng lượng liên kết riêng E_lk/A là năng lượng liên kết tính cho một nucleon. E_lk/A càng lớn thì hạt nhân càng bền vững.",
+      "Năng lượng liên kết riêng E_lkr = E_lk/A là năng lượng liên kết tính cho một nucleon. E_lkr càng lớn thì hạt nhân càng bền vững.",
       "Không so độ bền vững bằng năng lượng liên kết E_lk của cả hạt nhân.",
     ],
     "2.5": [
@@ -93,7 +93,8 @@ export const CHOT: Record<LessonCode, Record<string, string[]>> = {
     "2.4": [
       "Y học hạt nhân: theo dõi dược chất phóng xạ trong cơ thể để chẩn đoán, dùng tia phóng xạ diệt tế bào ung thư.",
       "Công nghệ sinh học và thực phẩm: gây đột biến để tạo giống cây mới, đánh dấu phóng xạ, chiếu xạ diệt vi sinh vật để bảo quản.",
-      "Công nghiệp: đo độ dày, dò khuyết tật mối hàn, tìm chỗ rò của ống ngầm. Ứng dụng nào cũng đi kèm yêu cầu an toàn.",
+      "Công nghiệp: đo độ dày, dò khuyết tật mối hàn, tìm chỗ rò của ống ngầm.",
+      "Ứng dụng nào cũng có hai mặt: xạ trị có thể ảnh hưởng tế bào lành; thực phẩm chiếu xạ giữ được lâu nhưng có thể đổi màu, mùi vị và giá cao hơn. Mọi ứng dụng đều phải bảo đảm an toàn phóng xạ.",
     ],
     "2.5": ["Đánh giá một dự án phải nêu cả lợi ích, giới hạn và điều kiện an toàn. Mỗi ý cần có căn cứ và nguồn."],
     "2.6": [
@@ -110,6 +111,10 @@ export const CHOT: Record<LessonCode, Record<string, string[]>> = {
       "Thời gian phân rã: t = T·log₂(N₀/N) = T·log₂(H₀/H). Thời gian bằng số nguyên lần T thì chỉ cần chia đôi liên tiếp. Kết quả luôn đi kèm giả thiết.",
       "Carbon-14 chỉ dùng để định tuổi vật có nguồn gốc sinh vật. Nguồn phóng xạ yếu dần theo thời gian nên phải chỉnh máy, chiếu lâu hơn hoặc thay nguồn.",
     ],
-    "2.4": ["Mạch của chương: cấu trúc hạt nhân, năng lượng liên kết, phản ứng hạt nhân, phóng xạ, ứng dụng và an toàn."],
+    "2.4": [
+      "Mạch của chương: cấu trúc hạt nhân, năng lượng liên kết, phản ứng hạt nhân, phóng xạ, ứng dụng và an toàn.",
+      "Hạt nhân: A = Z + N; R = 1,2·10⁻¹⁵ · A^(1/3) (m). Năng lượng liên kết: Δm = Z·m_p + (A – Z)·m_n – m_X; E_lk = Δm·c²; so độ bền vững bằng E_lkr = E_lk/A.",
+      "Phóng xạ: N = N₀·2^(–t/T) = N₀e^(–λt); λ = ln2/T; H = λN. Phản ứng hạt nhân: số nucleon và điện tích được bảo toàn.",
+    ],
   },
 };

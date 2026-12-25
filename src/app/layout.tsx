@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import "katex/dist/katex.min.css";
 import "./globals.css";
-import "./design-system.css";
 
 /* Phông nằm sẵn trong kho (giấy phép OFL, xem src/app/fonts), nên dựng web không phải tải gì từ mạng. */
 const fontSans = localFont({
@@ -21,7 +19,6 @@ const fontMono = localFont({ src: "./fonts/jetbrains-mono-400.woff2", variable: 
 /** Chữ tiêu đề do người Việt thiết kế, lấy cảm hứng từ biển hiệu kẻ tay. */
 const fontDisplay = localFont({
   src: [
-    { path: "./fonts/phudu-500.woff2", weight: "500" },
     { path: "./fonts/phudu-700.woff2", weight: "700" },
     { path: "./fonts/phudu-800.woff2", weight: "800" },
   ],

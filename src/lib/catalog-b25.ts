@@ -58,7 +58,7 @@ PHẦN 1 – HỆ THỐNG HÓA CÔNG THỨC
 |----------------------------------|---------|--------|---------|
 | Kí hiệu hạt nhân                | ᴬZX     |        | Z = số proton; A = số khối |
 | Số neutron                       |         |        | N = A − Z |
-| Đơn vị khối lượng nguyên tử      | u       | kg     | 1u ≈ 1,66×10⁻²⁷ kg; 1u = 931,5 MeV/c² |
+| Đơn vị khối lượng nguyên tử      | amu     | kg     | 1 amu ≈ 1,66×10⁻²⁷ kg; 1 amu = 931,5 MeV/c² |
 | Độ hụt khối                      | Δm      | u      | Δm = [Zmp + (A−Z)mn] − mx |
 | Năng lượng liên kết              | Elk     | MeV    | Elk = Δm × 931,5 |
 | Năng lượng liên kết riêng        | Elkr    | MeV/nu | Elkr = Elk / A |
@@ -368,7 +368,7 @@ b) Bệnh nhân nặng 60 kg, cần liều 0,1 mCi/kg. Tính tổng liều cần
       difficulty: "van_dung",
       content: {
         prompt:
-          "Khối lượng nguyên tử trung hòa ¹²C bằng 12 u. Cho khối lượng nguyên tử hydrogen bằng 1,007825 u, khối lượng neutron bằng 1,008665 u và 1 u tương đương 931,5 MeV/c². Bỏ qua hiệu chỉnh năng lượng liên kết electron. Năng lượng liên kết của hạt nhân ¹²C gần nhất với giá trị nào?",
+          "Khối lượng nguyên tử trung hòa ¹²C bằng 12 amu. Cho khối lượng nguyên tử hydrogen bằng 1,007825 amu, khối lượng neutron bằng 1,008665 amu và 1 amu tương đương 931,5 MeV/c². Bỏ qua hiệu chỉnh năng lượng liên kết electron. Năng lượng liên kết của hạt nhân ¹²C gần nhất với giá trị nào?",
         options: [
           "89,1 MeV.",
           "92,16 MeV.",

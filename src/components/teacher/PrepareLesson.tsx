@@ -54,14 +54,14 @@ export function PrepareLesson() {
   return <div>
     <div className={styles.covers} role="group" aria-label="Chọn bài">
       {LESSON_LIST.map(l => <button key={l.code} type="button" aria-pressed={l.code === code} onClick={() => { setCode(l.code); setCopied(null); setTaken(null); }}>
-        <Art name={COVER[l.code]} plain eager /><span><small>Bài {l.code.slice(1)}</small>{l.title}</span></button>)}
+        <Art name={COVER[l.code]} plain eager wide="(max-width: 700px) 60px, 230px" /><span><small>Bài {l.code.slice(1)}</small>{l.title}</span></button>)}
     </div>
     <h3 className={styles.now}>Bài {number}. {lesson.title}</h3>
     <div className={styles.prep}>
       <section className={styles.panel} aria-labelledby="viec-1">
         <h4 id="viec-1"><i>1</i>Tải giáo án<small>Trước tiết học một tuần</small></h4>
         <ul className={styles.files}>{files.map(file => <li key={file.name}><a href={file.href} onClick={() => setTaken(file.print ? null : file.name)} {...(file.print ? { target: "_blank", rel: "noreferrer" } : { download: true })}>
-          <Art name={file.art} plain /><b>{file.name}</b><span>{file.about}</span></a></li>)}</ul>
+          <Art name={file.art} plain wide="(max-width: 700px) 100px, 200px" /><b>{file.name}</b><span>{file.about}</span></a></li>)}</ul>
         <p role="status" className={styles.done} hidden={!taken}>{taken && `Đang tải ${taken.toLowerCase()} bài ${number}. Tệp nằm trong thư mục Tải xuống (Downloads) của máy, mở bằng Word.`}</p>
       </section>
       <form className={`${styles.panel} ${styles.form}`} aria-labelledby="viec-2" onSubmit={e => e.preventDefault()}>
@@ -106,7 +106,7 @@ export function PrepareLesson() {
       <p className={styles.small}>Bấm vào hình để xem trước, có gợi ý cho giáo viên. Số hoạt động trong giáo án trùng với số ghi trên web.</p>
       {STAGES.map(s => <section key={s.id} className={styles.stage}>
         <h4>{s.name}<small>{lesson.minutes[s.id]}</small></h4>
-        <ol>{lesson.blocks.filter(b => b.stage === s.id && !b.extra).map(b => <li key={b.id}><Link href={`/bai-hoc/${code}?giai-doan=${s.id}&gv=1#${b.id}`}><Art name={blockArt(code, b.id)} plain />{b.title}</Link></li>)}</ol>
+        <ol>{lesson.blocks.filter(b => b.stage === s.id && !b.extra).map(b => <li key={b.id}><Link href={`/bai-hoc/${code}?giai-doan=${s.id}&gv=1#${b.id}`}><Art name={blockArt(code, b.id)} plain wide="180px" />{b.title}</Link></li>)}</ol>
       </section>)}
     </section>
     <dialog ref={big} className={styles.poster} aria-label="Mã QR để chiếu cho lớp" onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>

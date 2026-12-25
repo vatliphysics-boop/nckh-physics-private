@@ -1281,7 +1281,7 @@ export function Card3DSimulationCanvas({
             );
           }
           drawBadgePill(ctx, cx + 105, cy - 18, "Điện tích: q = +e ≈ +1,6·10⁻¹⁹ C", "#b91c1c");
-          drawBadgePill(ctx, cx + 105, cy + 14, "Khối lượng: Proton ≈ 1,00728 u", "#1e293b");
+          drawBadgePill(ctx, cx + 105, cy + 14, "Khối lượng: Proton ≈ 1,00728 amu", "#1e293b");
           break;
         }
 
@@ -1307,7 +1307,7 @@ export function Card3DSimulationCanvas({
             );
           }
           drawBadgePill(ctx, cx + 105, cy - 18, "Trung hoà điện (q = 0) · Phát hiện 1932", "#1d4ed8");
-          drawBadgePill(ctx, cx + 105, cy + 14, "Khối lượng: Neutron ≈ 1,00866 u", "#1e293b");
+          drawBadgePill(ctx, cx + 105, cy + 14, "Khối lượng: Neutron ≈ 1,00866 amu", "#1e293b");
           break;
         }
 
@@ -1364,7 +1364,7 @@ export function Card3DSimulationCanvas({
         }
 
         case "nuc_amu_unit": {
-          // One twelfth of the neutral carbon-12 atom mass defines 1 u.
+          // One twelfth of the neutral carbon-12 atom mass defines 1 amu.
           const leftX = cx - 95;
           drawFloorShadow(ctx, leftX, floorY, 36, 0.26);
           drawTiltedOrbitWithElectrons(ctx, leftX, cy, 42, 16, Math.PI / 6, 3, t, 2.4);
@@ -1376,7 +1376,7 @@ export function Card3DSimulationCanvas({
           const sx = lerp(leftX + 35, cx + 85, easeInOutCubic(sliceT));
           const sy = cy - Math.sin(sliceT * Math.PI) * 18;
           drawSphere3D(ctx, sx, sy, 18, "teal", {
-            label: "1 u",
+            label: "1 amu",
             glow: true,
           });
           drawBadgePill(ctx, cx + 95, floorY - 12, "1 amu ≈ 1,66054 · 10⁻²⁷ kg", "#0d9488");

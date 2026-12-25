@@ -56,7 +56,7 @@ export function PlanComposer({ initial }: { initial?: LessonCode }) {
 
   return <div className={styles.section}>
     <div className={styles.covers} role="group" aria-label="Chọn bài">
-      {LESSON_LIST.map(l => <button key={l.code} type="button" aria-pressed={l.code === code} onClick={() => { setCode(l.code); setStatus(""); }}><Art name={COVER[l.code]} plain eager /><span><small>Bài {l.code.slice(1)}</small>{l.title}</span></button>)}
+      {LESSON_LIST.map(l => <button key={l.code} type="button" aria-pressed={l.code === code} onClick={() => { setCode(l.code); setStatus(""); }}><Art name={COVER[l.code]} plain eager wide="(max-width: 700px) 60px, 230px" /><span><small>Bài {l.code.slice(1)}</small>{l.title}</span></button>)}
     </div>
     <div className={styles.compose}>
       <div className={styles.panel}>
@@ -67,7 +67,7 @@ export function PlanComposer({ initial }: { initial?: LessonCode }) {
             <ul>{list.map(i => {
               const on = !draft.off.includes(i.id);
               return <li key={i.id} data-off={!on || undefined}>
-                <label><input type="checkbox" checked={on} onChange={() => change({ off: on ? [...draft.off, i.id] : draft.off.filter(x => x !== i.id) })} />{!i.own && <Art name={blockArt(code, i.id)} plain />}<span><b>{i.title}</b><small>{i.own ? i.lead : i.product}</small></span></label>
+                <label><input type="checkbox" checked={on} onChange={() => change({ off: on ? [...draft.off, i.id] : draft.off.filter(x => x !== i.id) })} />{!i.own && <Art name={blockArt(code, i.id)} plain wide="80px" />}<span><b>{i.title}</b><small>{i.own ? i.lead : i.product}</small></span></label>
                 <input type="number" min={1} max={90} value={i.minutes} aria-label={`Số phút của ${i.title}`} onChange={e => change({ minutes: { ...draft.minutes, [i.id]: clampMinutes(e.target.value) } })} /><span aria-hidden="true">phút</span>
                 <select value={i.place} aria-label={`Đặt ${i.title} vào`} onChange={e => change({ place: { ...draft.place, [i.id]: e.target.value as Place } })}>{places.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
                 {i.own && <button type="button" className={styles.remove} aria-label={`Xoá ${i.title}`} onClick={() => change({ own: draft.own.filter(x => x.id !== i.id) })}>Xoá</button>}

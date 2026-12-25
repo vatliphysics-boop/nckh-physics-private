@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import JSZip from "jszip";
 import { LESSONS } from "@/data/lessons/all";
+import { CHOT } from "@/data/lessons/chot";
 import { GUIDE, LESSON_PLANS, PROJECT_FILES } from "@/components/teacher/plans";
 import { SAMPLE_HALF_LIVES, samplePoints } from "@/lib/lesson/decays";
 import { LESSON_CODES } from "@/lib/lesson/types";
@@ -12,7 +13,7 @@ const flat = (text: string) => text.normalize("NFKC").replace(/\^\(([^)]*)\)|_\(
 const xmlText = async (file: string) => {
   const zip = await JSZip.loadAsync(readFileSync(`public${file}`));
   const xml = await zip.file("word/document.xml")!.async("string");
-  return xml.replace(/<\/w:p>/g, "\n").replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+  return xml.replace(/<\/w:p>/g, "\n").replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&apos;/g, "'").replace(/&amp;/g, "&").replace(/\u00a0/g, " ");
 };
 const wordText = async (file: string) => flat(await xmlText(file));
 
@@ -123,4 +124,27 @@ test("bản phương án trên web không lộ đề đo và đáp án", async (
   const text = await wordText("/giao-vien/phuong-an-thuc-nghiem-su-pham.docx");
   assert.ok(text.includes(flat("không kèm đề TH, VL và đáp án")));
   for (const secret of ["Voyager", "strontium-90", "7,01436", "11,99671", "693 Bq"]) assert.ok(!text.includes(flat(secret)), secret);
+});
+
+test("phần chốt kiến thức: hoạt động nào trên lớp cũng có, web và giáo án dùng cùng một câu chữ", async () => {
+  for (const plan of LESSON_PLANS) {
+    const lesson = LESSONS[plan.lesson], inClass = [...new Set(lesson.blocks.filter(b => b.stage === "trong").map(b => b.act))].sort();
+    assert.deepEqual(Object.keys(CHOT[plan.lesson]).sort(), inClass, `${plan.lesson}: hoạt động có phần chốt`);
+    const text = await xmlText(plan.file);
+    for (const { so, body } of activities(text)) for (const line of CHOT[plan.lesson][so] ?? []) {
+      const step = flat(body.slice(body.indexOf("Bước 4. Kết luận, nhận định")));
+      assert.ok(step.includes(flat(line)), `${plan.lesson}, hoạt động ${so}: giáo án chưa có “${line}”, chạy lại scripts/giao-an/xuat.mjs`);
+    }
+  }
+});
+
+test("phần chốt kiến thức phủ các ý trong mục “Em đã học” của sách giáo khoa", () => {
+  const need: Record<string, string[]> = {
+    B21: ["khoảng trống", "mô hình hành tinh", "10⁴ lần", "nucleon", "amu", "1,66054·10⁻²⁷ kg", "Đồng vị"],
+    B22: ["Lực hạt nhân", "Độ hụt khối", "E = mc²", "năng lượng tối thiểu", "E_lk/A", "phản ứng kích thích", "phản ứng tự phát", "số khối) và điện tích được bảo toàn", "Phân hạch", "dây chuyền", "Tổng hợp hạt nhân", "10⁸ K"],
+    B23: ["tự phát", "ngẫu nhiên", "hạt nhân mẹ", "Chu kì bán rã", "N₀e^(–λt)", "λ = ln2/T", "1 Bq", "1 Ci", "⁴₂He", "positron", "sóng điện từ", "khoảng cách", "che chắn", "thời gian"],
+    B24: ["tua-bin", "Thanh điều khiển", "Chu trình thứ nhất", "hàng trăm năm", "chẩn đoán", "ung thư", "đột biến", "bảo quản", "Nhiễm phóng xạ"],
+    B25: ["đồ thị H(t)", "log₂", "Carbon-14"],
+  };
+  for (const [code, words] of Object.entries(need)) { const text = Object.values(CHOT[code as keyof typeof CHOT]).flat().join("\n").toLowerCase(); for (const word of words) assert.ok(text.includes(word.toLowerCase()), `${code} thiếu “${word}”`); }
 });

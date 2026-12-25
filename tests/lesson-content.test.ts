@@ -30,7 +30,7 @@ test("đáp số bài tập khớp phép tính độc lập", () => {
     ["B22", "canhatnhan", "elkr", (2 * mp + 2 * mn - 4.00151) * amu / 4],
     ["B22", "bangben", "fe", 492.3 / 56],
     ["B22", "bangben", "u", 1801.7 / 238],
-    ["B22", "bangben", "o", (8 * mp + 8 * mn - 15.99052) * amu / 16],
+    ["B22", "bangben", "o", (8 * mp + 8 * mn - 15.99053) * amu / 16],
     ["B22", "nangluong", "mo", 235 + 1 - 99 - 3],
     ["B22", "nangluong", "than", fission / 30e6 / 1000],
     ["B23", "baitap", "oxy", 244 / Math.log2(1 / 0.25)],

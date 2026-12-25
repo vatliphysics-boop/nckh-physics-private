@@ -100,8 +100,8 @@ export function GuidedFissionLab({ onProgress }: { onProgress?: (done: boolean) 
     <details className="fission-chain">
       <summary>Tính năng lượng tỏa ra của kênh Y-95 và I-138</summary>
       <p>So sánh tổng khối lượng nghỉ của hệ trước phản ứng và các sản phẩm ở trạng thái cơ bản. Tổng điện tích hai vế đều bằng {totals.inputZ} điện tích nguyên tố nên có thể dùng bảng khối lượng nguyên tử trung hòa cho phép tính gần đúng.</p>
-      <LatexMath block math={String.raw`m_{\text{trước}}\approx ${formatMass(FISSION_ENERGY.beforeMassU, 6)}\,\mathrm{u}`} />
-      <LatexMath block math={String.raw`m_{\text{sau}}\approx ${formatMass(FISSION_ENERGY.afterMassU, 6)}\,\mathrm{u}`} />
+      <LatexMath block math={String.raw`m_{\text{trước}}\approx ${formatMass(FISSION_ENERGY.beforeMassU, 6)}\,\mathrm{amu}`} />
+      <LatexMath block math={String.raw`m_{\text{sau}}\approx ${formatMass(FISSION_ENERGY.afterMassU, 6)}\,\mathrm{amu}`} />
       <LatexMath block math={String.raw`Q=(m_{\text{trước}}-m_{\text{sau}})c^2\approx ${formatMass(FISSION_ENERGY.qMeV, 1)}\,\mathrm{MeV}`} />
       <p>Đây là năng lượng ứng với chênh lệch khối lượng của kênh đã chọn. Mô hình không chia giá trị này cho từng mảnh, neutron và photon. <a href={FISSION_MASS_SOURCE} target="_blank" rel="noreferrer">Bảng khối lượng AME2020 ↗</a></p>
     </details>

@@ -7,7 +7,7 @@ import { pieces } from "@/lib/lesson/markup";
 import { answersOf, defaultItems, planDocument } from "@/lib/lesson/plan-word";
 
 test("chỉ số trên và chỉ số dưới tách đúng", () => {
-  assert.deepEqual(pieces("E_lk = Δm·c², x₀e^(–λt)"), [{ text: "E" }, { text: "lk", as: "sub" }, { text: " = Δm·c" }, { text: "2", as: "sup" }, { text: ", x" }, { text: "0", as: "sub" }, { text: "e" }, { text: "–λt", as: "sup" }]);
+  assert.deepEqual(pieces("E_lk = Δm·c², x₀e^(–λt)"), [{ text: "E" }, { text: "lk", as: "sub" }, { text: " = Δm·c" }, { text: "2", as: "sup" }, { text: ", x" }, { text: "0", as: "sub" }, { text: "e" }, { text: "−λt", as: "sup" }]);
   assert.deepEqual(pieces("tb_hoc"), [{ text: "tb_hoc" }]);
 });
 
@@ -20,5 +20,5 @@ test("bàn soạn tạo được bản Word cho cả năm bài, đúng hoạt đ
     for (const item of items) assert.ok(text.includes(item.title.replace(/&/g, "&amp;")), `${lesson.code}: ${item.title}`);
     assert.ok(!text.includes(defaultItems(lesson).at(-1)!.title), "hoạt động đã bỏ không được xuất hiện");
   }
-  assert.deepEqual(answersOf(LESSONS.B23.blocks.find(b => b.id === "quiz")!), ["1C, 2A, 3C, 4A, 5B, 6C."]);
+  assert.deepEqual(answersOf(LESSONS.B23.blocks.find(b => b.id === "quiz")!), ["1C, 2A, 3D, 4B, 5B, 6C."]);
 });

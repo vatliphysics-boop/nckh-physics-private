@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { LatexMath } from "@/components/learning/LatexMath";
 import measured from "@/data/sgk-b25-table-25-1.json";
 import { DECAY_CASES, LAB_PROMPTS, SAMPLE_COUNT, SAMPLE_HALF_LIVES, samplePoints, type DecayCase } from "@/lib/lesson/decays";
 import { parseNumber } from "@/lib/lesson/scoring";
@@ -10,6 +9,8 @@ import { csv } from "@/lib/lesson/submission";
 import { qid, type BlockOf } from "@/lib/lesson/types";
 import { createDecaySample } from "@/lib/radioactive-decay-model";
 import { TextAnswer } from "./Question";
+import { Rich } from "./Rich";
+import { Nuclide } from "./sims/Nuclide";
 import type { WorkApi } from "./work";
 import styles from "./lesson.module.css";
 import type { DecayPhase } from "./sims/Decay";
@@ -79,7 +80,7 @@ function DecayStage({ item, saved, onPredict }: { item: DecayCase; saved: string
   return <div className={styles.decay}>
     <div className={styles.decayView}>
       <Decay item={item} phase={phase} />
-      <p className={styles.nuclide}><LatexMath math={`{}^{${nucleus.a}}_{${nucleus.z}}\\mathrm{${nucleus.symbol.replace("*", "")}}${nucleus.symbol.includes("*") ? "^{*}" : ""}`} /></p>
+      <p className={styles.nuclide}><Nuclide a={nucleus.a} z={nucleus.z} symbol={nucleus.symbol} /></p>
     </div>
     <div>
       {saved === undefined ? <form onSubmit={event => { event.preventDefault(); if (parseNumber(a) !== null && parseNumber(z) !== null) onPredict(`${parseNumber(a)}/${parseNumber(z)}`); }}>
@@ -97,7 +98,7 @@ function DecayStage({ item, saved, onPredict }: { item: DecayCase; saved: string
         </div>
         <div role="status">{done && <>
           <p className={styles.feedback} data-state={right ? "right" : "wrong"}><strong>{right ? "Đúng như em đoán." : `Thực tế A = ${item.child.a}, Z = ${item.child.z}.`}</strong> {item.note}</p>
-          <LatexMath block math={item.equation} />
+          <p className={styles.decayLaw}><Rich text={item.equation} /></p>
           <p className={styles.hint}>Phát ra {item.particle}. Hạt nhân này chờ {vi1.format(phase.wait)} giây.{waits.length > 1 && ` Các lần trước: ${waits.slice(0, -1).map(w => vi1.format(w)).join("; ")} giây. Cùng một loại hạt nhân, thời gian chờ vẫn khác nhau.`}</p>
         </>}</div>
       </>}

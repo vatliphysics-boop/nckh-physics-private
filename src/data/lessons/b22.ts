@@ -225,11 +225,11 @@ export const B22: Lesson = {
         },
         {
           id: "o", title: "Oxygen-16", source: "Theo bài SGK tr. 99",
-          context: "Khối lượng hạt nhân ¹⁶₈O là 15,99052 amu. m_p = 1,00728 amu, m_n = 1,00866 amu, 1 amu·c² = 931,5 MeV.",
+          context: "Khối lượng hạt nhân ¹⁶₈O là 15,99053 amu. m_p = 1,00728 amu, m_n = 1,00866 amu, 1 amu·c² = 931,5 MeV.",
           ask: "Năng lượng liên kết riêng của ¹⁶O là bao nhiêu MeV/nucleon?",
           answer: 7.98, tolerance: 0.04, unit: "MeV/nucleon", slip: "Dùng sai công thức độ hụt khối",
-          hints: ["Δm = 8·1,00728 + 8·1,00866 – 15,99052.", "Δm = 0,13700 amu, E_lk ≈ 127,6 MeV."],
-          solution: "Δm = 16,12752 – 15,99052 = 0,13700 amu. E_lk ≈ 127,6 MeV. Chia 16 được ≈ 7,98 MeV/nucleon.",
+          hints: ["Δm = 8·1,00728 + 8·1,00866 – 15,99053.", "Δm = 0,13699 amu, E_lk ≈ 127,6 MeV."],
+          solution: "Δm = 16,12752 – 15,99053 = 0,13699 amu. E_lk ≈ 127,6 MeV. Chia 16 được ≈ 7,98 MeV/nucleon.",
         },
       ],
     },
@@ -322,7 +322,7 @@ export const B22: Lesson = {
         {
           id: "khoiluong", skill: "Độ hụt khối",
           first: {
-            id: "n1", slip: "Dùng sai công thức độ hụt khối",
+            id: "n1", slip: "Quên đổi amu sang MeV",
             prompt: "Hạt nhân có độ hụt khối 0,10 amu thì năng lượng liên kết khoảng",
             options: ["0,1 MeV", "93 MeV", "931 MeV"],
             answer: 1, explain: "0,10 × 931,5 ≈ 93 MeV.",
@@ -370,14 +370,14 @@ export const B22: Lesson = {
         {
           id: "loai", skill: "Phân hạch và tổng hợp",
           first: {
-            id: "n4", slip: "Nhầm phân hạch với tổng hợp hạt nhân",
+            id: "n4", slip: "Chưa dùng đồ thị để giải thích vì sao toả năng lượng",
             prompt: "Vì sao cả phân hạch hạt nhân nặng lẫn tổng hợp hạt nhân nhẹ đều toả năng lượng?",
             options: ["Vì cả hai đều làm tăng tổng số nucleon", "Vì cả hai đều cần nhiệt độ rất cao", "Vì nucleon trong sản phẩm liên kết chặt hơn"],
             answer: 2, explain: "Sản phẩm có năng lượng liên kết riêng lớn hơn: cả hai đều đưa hạt nhân tiến về vùng đỉnh của đồ thị.",
           },
           repair: { title: "Nhìn lại đồ thị", text: "Từ trái đi lên đỉnh là tổng hợp. Từ phải đi lên đỉnh là phân hạch.", goto: "vungbe", gotoLabel: "Xếp lại hạt nhân lên đồ thị" },
           second: {
-            id: "n4b", slip: "Nhầm phân hạch với tổng hợp hạt nhân",
+            id: "n4b", slip: "Chưa dùng đồ thị để giải thích vì sao toả năng lượng",
             prompt: "Sắt-56 có toả năng lượng được bằng phân hạch hoặc tổng hợp không?",
             options: ["Không, vì nó nằm ở vùng đỉnh đồ thị", "Có, nếu vỡ thành hai hạt nhân nhẹ hơn", "Có, nếu ghép thành hạt nhân nặng hơn"],
             answer: 0, explain: "Quanh đỉnh, đi hướng nào năng lượng liên kết riêng cũng giảm.",

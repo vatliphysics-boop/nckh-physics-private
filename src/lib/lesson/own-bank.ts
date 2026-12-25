@@ -17,7 +17,7 @@ const FULL: Record<string, string> = {
   "B22-canhatnhan-elkr": "Hạt nhân ⁴₂He có khối lượng 4,00151 amu. Cho m_p = 1,00728 amu; m_n = 1,00866 amu; 1 amu·c² = 931,5 MeV. Năng lượng liên kết riêng của hạt nhân này là bao nhiêu MeV/nucleon? Lấy hai chữ số thập phân.",
   "B22-bangben-fe": "Năng lượng liên kết của ⁵⁶Fe là 492,3 MeV. Năng lượng liên kết riêng là bao nhiêu MeV/nucleon? Lấy hai chữ số thập phân.",
   "B22-bangben-u": "Năng lượng liên kết của ²³⁸U là 1801,7 MeV. Năng lượng liên kết riêng là bao nhiêu MeV/nucleon? Lấy hai chữ số thập phân.",
-  "B22-bangben-o": "Hạt nhân ¹⁶₈O có khối lượng 15,99052 amu. Cho m_p = 1,00728 amu; m_n = 1,00866 amu; 1 amu·c² = 931,5 MeV. Năng lượng liên kết riêng của hạt nhân này là bao nhiêu MeV/nucleon? Lấy hai chữ số thập phân.",
+  "B22-bangben-o": "Hạt nhân ¹⁶₈O có khối lượng 15,99053 amu. Cho m_p = 1,00728 amu; m_n = 1,00866 amu; 1 amu·c² = 931,5 MeV. Năng lượng liên kết riêng của hạt nhân này là bao nhiêu MeV/nucleon? Lấy hai chữ số thập phân.",
   "B22-nangluong-than": "Mỗi hạt nhân ²³⁵U phân hạch toả 200 MeV. N_A = 6,022·10²³ mol⁻¹, 1 MeV = 1,602·10⁻¹³ J. Đốt 1 kg than toả 30 MJ. Phân hạch hết 1 kg ²³⁵U toả năng lượng bằng đốt bao nhiêu tấn than? Làm tròn đến hàng trăm.",
   "B23-baitap-flo": "Dược chất Flortaucipir chứa ¹⁸F có chu kì bán rã khoảng 110 phút, dùng khi chụp PET não. Sau bao nhiêu phút lượng ¹⁸F còn 10% so với lúc đầu? Làm tròn đến phút.",
   "B23-baitap-iot": "Một liều ¹³¹I có độ phóng xạ 3,7·10⁹ Bq. Chu kì bán rã là 8,0 ngày. Số hạt nhân ¹³¹I trong liều đó là k·10¹⁵. Tìm k, làm tròn hai chữ số thập phân.",

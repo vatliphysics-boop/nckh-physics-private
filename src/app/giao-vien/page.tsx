@@ -37,7 +37,7 @@ export default function TeacherPage() {
       <section className={styles.section} aria-labelledby="tl"><h2 id="tl">Chuẩn bị một bài</h2><p className={styles.note}>Chọn bài, rồi làm lần lượt bốn việc bên dưới.</p><PrepareLesson /></section>
 
       <section className={styles.section} aria-labelledby="cc"><h2 id="cc">Công cụ</h2>
-        <ul className={styles.tools}>{TOOLS.map(tool => <li key={tool.href}><Link href={tool.href}><Art name={tool.art} plain /><b>{tool.name}</b><span>{tool.about}</span></Link></li>)}</ul>
+        <ul className={styles.tools}>{TOOLS.map(tool => <li key={tool.href}><Link href={tool.href}><Art name={tool.art} plain wide="(max-width: 700px) 130px, 280px" /><b>{tool.name}</b><span>{tool.about}</span></Link></li>)}</ul>
       </section>
 
       <section className={styles.section} aria-labelledby="tt"><h2 id="tt">Khi gặp trục trặc</h2>

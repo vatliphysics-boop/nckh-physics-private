@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { AIResponseText } from "@/components/learning/AIResponseText";
-import { AI_SERVICES } from "@/lib/ai-learning";
+import { AI_SERVICES } from "@/lib/ai-services";
 import { findHint, type Hint } from "@/lib/lesson/hint";
 import { helperKey } from "@/lib/lesson/submission";
 import type { Lesson, Stage } from "@/lib/lesson/types";
@@ -11,6 +11,8 @@ import { Rich } from "./Rich";
 import type { WorkApi } from "./work";
 import styles from "./helper.module.css";
 
+/** Bộ hiện công thức khá nặng, chỉ tải khi có câu trả lời từ mô hình AI. */
+const AIResponseText = dynamic(() => import("@/components/learning/AIResponseText").then(m => m.AIResponseText), { ssr: false, loading: () => <p>Đang mở câu trả lời…</p> });
 type Answer = { mode: "hint" | "explain"; written: boolean; hint?: Hint; reply?: string; sources: { id: string; text: string }[] };
 /** Lời soạn sẵn của máy chủ có dấu nhấn và mã nguồn chỉ hợp với trang cũ. */
 const tidy = (text: string) => text.replace(/\*\*/g, "").replace(/\s*\[H\d+\]/g, "");

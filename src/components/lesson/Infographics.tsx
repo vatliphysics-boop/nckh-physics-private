@@ -20,7 +20,7 @@ export function InfographicBlock({ block, work, lesson }: { block: BlockOf<"info
 
 const RAYS = [
   { id: "alpha", sign: "α", name: "Tia alpha", stop: 236, y: 92, color: "#ff7a6b", what: "Hạt nhân helium-4: 2 proton, 2 neutron", charge: "+2e, lệch về bản âm", through: "Kém nhất. Một tờ giấy hoặc lớp da ngoài đã chặn được.", use: "Đầu báo khói; một số thuốc diệt tế bào ung thư ở cự li rất gần.", care: "Nguy hiểm nhất khi lọt vào trong cơ thể qua đường thở hoặc ăn uống." },
-  { id: "beta", sign: "β", name: "Tia beta", stop: 356, y: 172, color: "#6aa6ff", what: "Electron (β⁻) hoặc positron (β⁺)", charge: "–e hoặc +e, lệch về hai phía ngược nhau", through: "Vừa. Qua được giấy, bị tấm nhôm vài milimét chặn.", use: "Đo độ dày giấy, chữa bệnh tuyến giáp bằng iodine-131.", care: "Có thể làm tổn thương da và mắt khi ở gần." },
+  { id: "beta", sign: "β", name: "Tia beta", stop: 356, y: 172, color: "#6aa6ff", what: "Electron (β⁻) hoặc positron (β⁺)", charge: "–e hoặc +e, lệch về hai phía ngược nhau", through: "Vừa. Qua được giấy, bị tấm nhôm cỡ milimét chặn.", use: "Đo độ dày giấy, chữa bệnh tuyến giáp bằng iodine-131.", care: "Có thể làm tổn thương da và mắt khi ở gần." },
   { id: "gamma", sign: "γ", name: "Tia gamma", stop: 560, y: 252, color: "#ffd23f", what: "Photon năng lượng cao", charge: "Không mang điện, đi thẳng", through: "Mạnh nhất. Chì hoặc bê tông dày làm yếu dần, không chặn hết.", use: "Chụp ảnh trong cơ thể, xạ trị, chiếu xạ bảo quản thực phẩm.", care: "Cần che chắn dày và giữ khoảng cách." },
 ] as const;
 function Rays() {

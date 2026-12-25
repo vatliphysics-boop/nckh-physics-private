@@ -5,6 +5,7 @@ import Image from "next/image";
 import { GAME_COLUMNS } from "@/data/lessons/game";
 import { qid, type BlockOf } from "@/lib/lesson/types";
 import { TextAnswer } from "./Question";
+import { Rich } from "./Rich";
 import type { WorkApi } from "./work";
 import styles from "./lesson.module.css";
 
@@ -18,14 +19,14 @@ export function GroupBlock({ block, work }: Props) {
 
 /* ---------- Bản đồ tư duy: mỗi ý gồm ứng dụng và cơ chế ---------- */
 const BRANCHES = [
-  { id: "yhoc", face: "y-hoc", name: "Y học", start: "Ví dụ: chữa ung thư, chụp PET", hint: "tia γ phá huỷ DNA của tế bào ung thư" },
-  { id: "nongnghiep", face: "nong-nghiep", name: "Nông nghiệp", start: "Ví dụ: chiếu xạ bảo quản trái cây", hint: "tia γ diệt vi khuẩn, nấm mốc" },
-  { id: "congnghiep", face: "cong-nghiep", name: "Công nghiệp", start: "Ví dụ: soi mối hàn, đo độ dày", hint: "tia đi qua chỗ dày bị yếu nhiều hơn" },
+  { id: "yhoc", face: "y-hoc", name: "Y học", start: "Ví dụ: chữa ung thư, chụp PET", hint: "tia γ phá huỷ DNA của tế bào ung thư", limit: "có thể ảnh hưởng tế bào lành" },
+  { id: "nongnghiep", face: "nong-nghiep", name: "Nông nghiệp, thực phẩm", start: "Ví dụ: chiếu xạ bảo quản trái cây", hint: "tia γ diệt vi khuẩn, nấm mốc", limit: "có thể đổi màu, mùi vị" },
+  { id: "congnghiep", face: "cong-nghiep", name: "Công nghiệp", start: "Ví dụ: soi mối hàn, đo độ dày", hint: "tia đi qua chỗ dày bị yếu nhiều hơn", limit: "phải che chắn, giữ khoảng cách" },
 ] as const;
 function Mindmap({ block, work }: Props) {
-  const list = (id: string) => (work.last[qid(block.id, id)] ?? "").split("\n").filter(Boolean).map(line => { const [use, how] = line.split(" | "); return { use, how }; });
-  const save = (id: string, items: { use: string; how: string }[]) => {
-    const text = items.map(i => `${i.use} | ${i.how}`).join("\n");
+  const list = (id: string) => (work.last[qid(block.id, id)] ?? "").split("\n").filter(Boolean).map(line => { const [use, how, limit = ""] = line.split(" | "); return { use, how, limit }; });
+  const save = (id: string, items: Idea[]) => {
+    const text = items.map(i => [i.use, i.how, i.limit].filter(Boolean).join(" | ")).join("\n");
     const enough = BRANCHES.every(b => (b.id === id ? items : list(b.id)).length >= 2);
     work.commit({ [qid(block.id, id)]: text, ...(enough ? { [qid(block.id, "xong")]: "1" } : {}) });
   };
@@ -34,28 +35,30 @@ function Mindmap({ block, work }: Props) {
     <div className={styles.mapBranches}>
       {BRANCHES.map(branch => <section key={branch.id}>
         <h3><Face name={branch.face} />{branch.name}</h3>
-        <ul>{list(branch.id).map((item, index) => <li key={`${item.use}-${index}`}><b>{item.use}</b><span>vì {item.how}</span>
+        <ul>{list(branch.id).map((item, index) => <li key={`${item.use}-${index}`}><b>{item.use}</b><span>vì {item.how}{item.limit && `. Hạn chế, an toàn: ${item.limit}`}</span>
           <button type="button" aria-label={`Xoá ý ${item.use}`} onClick={() => save(branch.id, list(branch.id).filter((_, i) => i !== index))}>Xoá</button></li>)}</ul>
-        <AddIdea start={branch.start} hint={branch.hint} onAdd={idea => save(branch.id, [...list(branch.id), idea])} />
+        <AddIdea start={branch.start} hint={branch.hint} limit={branch.limit} onAdd={idea => save(branch.id, [...list(branch.id), idea])} />
       </section>)}
     </div>
-    <p className={styles.hint} role="status">{BRANCHES.every(b => list(b.id).length >= 2) ? "Mỗi nhánh đã có ít nhất hai ý. Nhóm có thể trình bày." : "Mỗi nhánh cần ít nhất hai ý, ý nào cũng phải ghi cơ chế."}</p>
+    <p className={styles.hint} role="status">{BRANCHES.every(b => list(b.id).length >= 2) ? "Mỗi nhánh đã có ít nhất hai ý. Kiểm tra lại: mỗi nhánh nên có một ý ghi hạn chế. Rồi nhóm trình bày." : "Mỗi nhánh cần ít nhất hai ý, ý nào cũng phải ghi cơ chế."}</p>
   </div>;
 }
-function AddIdea({ start, hint, onAdd }: { start: string; hint: string; onAdd: (idea: { use: string; how: string }) => void }) {
+type Idea = { use: string; how: string; limit: string };
+function AddIdea({ start, hint, limit, onAdd }: { start: string; hint: string; limit: string; onAdd: (idea: Idea) => void }) {
   const id = useId();
-  const [use, setUse] = useState(""), [how, setHow] = useState("");
+  const [use, setUse] = useState(""), [how, setHow] = useState(""), [care, setCare] = useState("");
   const clean = (text: string) => text.replace(/[\n|]/g, " ").trim().slice(0, 120);
-  return <form className={styles.idea} onSubmit={event => { event.preventDefault(); if (clean(use) && clean(how)) { onAdd({ use: clean(use), how: clean(how) }); setUse(""); setHow(""); } }}>
+  return <form className={styles.idea} onSubmit={event => { event.preventDefault(); if (clean(use) && clean(how)) { onAdd({ use: clean(use), how: clean(how), limit: clean(care) }); setUse(""); setHow(""); setCare(""); } }}>
     <label htmlFor={`${id}-u`}>Ứng dụng</label><input id={`${id}-u`} value={use} maxLength={120} placeholder={start} onChange={e => setUse(e.target.value)} />
     <label htmlFor={`${id}-h`}>Cơ chế</label><input id={`${id}-h`} value={how} maxLength={120} placeholder={hint} onChange={e => setHow(e.target.value)} />
+    <label htmlFor={`${id}-l`}>Hạn chế hoặc điều phải giữ an toàn</label><input id={`${id}-l`} value={care} maxLength={120} placeholder={limit} onChange={e => setCare(e.target.value)} />
     <button type="submit" className={styles.quiet} disabled={!clean(use) || !clean(how)}>Thêm ý</button>
   </form>;
 }
 
 /* ---------- Hội đồng: bốn vai theo hd.docx ---------- */
 const ROLES = [
-  { id: "khoahoc", face: "khoa-hoc", name: "Nhà khoa học", ask: "Giải thích phản ứng phân hạch toả năng lượng vì sao, và nhà máy giữ phản ứng ổn định bằng cách nào.", check: "So 1 kg uranium-235 với khoảng 2 740 tấn than (bài 22). Nói rõ con số này tính cho phân hạch hoàn toàn." },
+  { id: "khoahoc", face: "khoa-hoc", name: "Nhà khoa học", ask: "Giải thích phản ứng phân hạch toả năng lượng vì sao, và nhà máy giữ phản ứng ổn định bằng cách nào.", check: "So 1 kg uranium-235 với khoảng 2 700 tấn than (bài 22). Nói rõ con số này tính cho phân hạch hoàn toàn." },
   { id: "nguoidan", face: "nguoi-dan", name: "Người dân địa phương", ask: "Nêu điều khiến gia đình lo nhất, và thông tin nào cần được công khai để yên tâm.", check: "Phân biệt chiếu xạ với nhiễm xạ. Hỏi về phương án sơ tán, trạm đo phóng xạ, nguồn nước." },
   { id: "kinhte", face: "kinh-te", name: "Chuyên gia kinh tế", ask: "Cân nhắc chi phí xây dựng, thời gian xây, giá nhiên liệu và độ ổn định của nguồn điện.", check: "Số liệu chi phí phải ghi nguồn và năm. Không có nguồn thì ghi “cần kiểm chứng”." },
   { id: "moitruong", face: "moi-truong", name: "Nhà môi trường", ask: "So phát thải khi vận hành với điện than, và nêu vấn đề nước làm mát, chất thải phóng xạ.", check: "Dùng chu kì bán rã để nói vì sao có chất thải phải cất giữ rất lâu." },
@@ -134,12 +137,12 @@ function Arena({ block, work }: Props) {
     </>}
     {question && <div className={styles.ask}>
       <p className={styles.hint}>{GAME_COLUMNS[cell!.column].name}, {question.points} điểm. {over ? "" : tried.length === 0 ? `Đội ${TEAM_NAMES[answering]} trả lời.` : `Sai rồi. Đội ${TEAM_NAMES[answering]} được cướp ${question.points / 2} điểm.`}</p>
-      <h3>{question.prompt}</h3>
+      <h3><Rich text={question.prompt} /></h3>
       <div className={styles.options}>{question.options.map((option, i) => {
         const mine = tried.find(t => t.option === i);
-        return <button key={option} type="button" className={styles.option} disabled={!!over || !!mine} data-state={over && i === question.answer ? "right" : mine ? "wrong" : undefined} onClick={() => answer(i)}>{option}</button>;
+        return <button key={option} type="button" className={styles.option} disabled={!!over || !!mine} data-state={over && i === question.answer ? "right" : mine ? "wrong" : undefined} onClick={() => answer(i)}><Rich text={option} /></button>;
       })}</div>
-      {over && <div role="status"><p className={styles.feedback} data-state={solved ? "right" : "wrong"}><strong>{solved ? `Đội ${TEAM_NAMES[tried.at(-1)!.team]} ghi điểm.` : "Không đội nào đúng."}</strong> {question.explain}</p>
+      {over && <div role="status"><p className={styles.feedback} data-state={solved ? "right" : "wrong"}><strong>{solved ? `Đội ${TEAM_NAMES[tried.at(-1)!.team]} ghi điểm.` : "Không đội nào đúng."}</strong> <Rich text={question.explain} /></p>
         <button type="button" className={styles.primary} onClick={close}>Về bảng điểm</button></div>}
     </div>}
   </div>;

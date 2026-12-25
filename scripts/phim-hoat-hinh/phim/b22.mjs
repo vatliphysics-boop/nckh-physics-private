@@ -11,27 +11,27 @@ export const film = {
   code: "B22", title: "Vụ mất trộm trên bàn cân", nen: TIM, poster: [1, "om", .9],
   scenes: [
     { music: "bi-an", nen: TOI, lead: .3, tail: .4, beats: [{ cue: "ten", sfx: "mo-man", wait: 2.7 }],
-      draw(p, s, c) { denPha(p, 960, -20, 600, 40, 300, "#ffe9b0", .4 * s.k("ten", .7)); canDienTu(p, 960, 470, "?,???? u"); HAI.forEach(([k], i) => p.nv(k, 810 + i * 100, 408, 42, s.T, { seed: i, k: s.k("ten", .5, .7 + i * .12), bong: .001, dau: k === "p" ? "+" : undefined, nhin: -.6 })); p.chu("Vụ mất trộm", 70, 300, s.k("ten", .6, .3), { size: 96, color: "#ffffff", align: "left" }); p.chu("trên bàn cân", 70, 402, s.k("ten", .6, .55), { size: 96, color: "#ffd86b", align: "left" }); p.nhan_("Bài 22. Phản ứng hạt nhân và năng lượng liên kết", 344, 480, s.k("ten", .4, 1), { size: 23 }); },
+      draw(p, s, c) { denPha(p, 960, -20, 600, 40, 300, "#ffe9b0", .4 * s.k("ten", .7)); canDienTu(p, 960, 470, "?,???? amu"); HAI.forEach(([k], i) => p.nv(k, 810 + i * 100, 408, 42, s.T, { seed: i, k: s.k("ten", .5, .7 + i * .12), bong: .001, dau: k === "p" ? "+" : undefined, nhin: -.6 })); p.chu("Vụ mất trộm", 70, 300, s.k("ten", .6, .3), { size: 96, color: "#ffffff", align: "left" }); p.chu("trên bàn cân", 70, 402, s.k("ten", .6, .55), { size: 96, color: "#ffd86b", align: "left" }); p.nhan_("Bài 22. Phản ứng hạt nhân và năng lượng liên kết", 344, 480, s.k("ten", .4, 1), { size: 23 }); },
     },
     { // 1. Hiện trường
       nen: TOI,
       beats: [
         ["ke", "Đêm nọ, ở phòng cân hạt nhân xảy ra một vụ mất trộm kì lạ.", { cx: "bi" }],
         ["tt", "Bốn nghi phạm: hai proton, hai neutron. Tất cả bước lên cân!", { cx: "hao" }], { cue: "len", sfx: ["len", "can"], wait: .7 },
-        ["ke", "Bốn hạt rời nhau, tổng khối lượng là 4,0319 u."],
+        ["ke", "Bốn hạt rời nhau, tổng khối lượng là 4,0319 amu.", { say: "Bốn hạt rời nhau, tổng khối lượng là 4,0319 a mu." }],
         ["tt", "Giờ thì nắm tay nhau, thành hạt nhân helium. Cân lại!", { cx: "hao" }], { cue: "om", sfx: ["nay", "can"], wait: .9 },
-        ["ke", "Chỉ còn 4,0015 u.", { cx: "bi" }],
-        ["tt", "Thiếu mất 0,0304 u! Ai lấy?", { cx: "sung" }], { cue: "thieu", sfx: "sai", on: .1 },
+        ["ke", "Chỉ còn 4,0015 amu.", { say: "Chỉ còn 4,0015 a mu.", cx: "bi" }],
+        ["tt", "Thiếu mất 0,0304 amu! Ai lấy?", { say: "Thiếu mất 0,0304 a mu! Ai lấy?", cx: "sung" }], { cue: "thieu", sfx: "sai", on: .1 },
         ["p", "Không phải em! Tụi em vẫn đủ bốn đứa đây mà!", { cx: "sung" }],
         ["ke", "Số hạt vẫn đủ, mà khối lượng lại nhỏ đi. Phần chênh lệch ấy gọi là gì?", { cx: "hoi" }],
         { stop: "hutkhoi", ask: "Bốn nucleon rời nặng hơn hạt nhân helium.\nPhần chênh lệch ấy gọi là gì?" },
       ],
       draw(p, s, c) {
         const len = s.since("len"), om = s.on("om", .5), so = om >= 1 ? mix(4.0319, 4.0015, clamp((s.since("om") - .5) / .5)) : len > .45 ? mix(0, 4.0319, clamp((len - .45) / .4)) : 0, X = 800, Y = 474;
-        denPha(p, X, -20, 640, 46, 330, "#ffe9b0", .36); p.ban(70, 600, 1140, 60, c); canDienTu(p, X, Y, `${viet(so, 4)} u`, { nhun: len > .4 ? 8 * lac(len - .4) : 0, bao: s.since("thieu") > 0 ? 1 : 0 });
+        denPha(p, X, -20, 640, 46, 330, "#ffe9b0", .36); p.ban(70, 600, 1140, 60, c); canDienTu(p, X, Y, `${viet(so, 4)} amu`, { nhun: len > .4 ? 8 * lac(len - .4) : 0, bao: s.since("thieu") > 0 ? 1 : 0 });
         const roi_ = len < 0 ? 0 : clamp(len / .5), y = mix(236 + Math.sin(s.T * 2) * 8, Y - 62, roi_ ** 2); if (s.since(1) > -.1) bonNguoi(p, X, y, 48, om, s.T, s, { k: i => s.k(1, .4, i * .28), vui: s.since("thieu") > 0 ? "lo" : om > 0 ? "cuoi" : "vui", gio: s.since(6) > 0 ? 1 : 0 });
         p.nguoi("tt", 250, 380, 1.75, s.T, { vong: M.dat, noi: s.say("tt"), nhin: .7, vui: s.since("thieu") > 0 ? "sung" : "vui", k: s.k(0, .5, .8) });
-        p.nhan_("– 0,0304 u", 1106, 236, s.k("thieu", .4), { size: 42, color: "#ffffff", back: M.do }); p.nhan_("4 hạt rời: 4,0319 u", 1090, 312, s.k("thieu", .4, .5), { size: 25 }); p.nhan_("helium-4: 4,0015 u", 1090, 368, s.k("thieu", .4, .7), { size: 25 });
+        p.nhan_("– 0,0304 amu", 1086, 236, s.k("thieu", .4), { size: 42, color: "#ffffff", back: M.do }); p.nhan_("4 hạt rời: 4,0319 amu", 1086, 312, s.k("thieu", .4, .5), { size: 25 }); p.nhan_("helium-4: 4,0015 amu", 1086, 368, s.k("thieu", .4, .7), { size: 25 });
         for (const [a, b] of [[-.05, 690], [.035, 668]]) p.at(640, b, q => { q.rect(-760, -17, 1520, 34, "#ffd23f"); for (let i = 0; i < 24; i++) q.hinh(g => { g.moveTo(-760 + i * 64, 17); g.lineTo(-728 + i * 64, 17); g.lineTo(-710 + i * 64, -17); g.lineTo(-742 + i * 64, -17); g.closePath(); }, "#2b2233"); }, { turn: a, alpha: .95 * s.k(0, .5, .3) });
       },
     },
@@ -102,7 +102,7 @@ export const film = {
       draw(p, s, c) {
         const d = s.on("doi", .5);
         if (d < 1) p.at(-d * 1350, 0, q => {
-          q.the([["ε", M.do], [" = ", M.ink], ["E_(lk)", M.xanh], [" / ", M.ink], ["A", "#5d7390"]], 640, 112, s.k(0, .9, .5), { size: 66 }); q.ban(200, 588, 880, 62, c);
+          q.the([["E_(lkr)", M.do], [" = ", M.ink], ["E_(lk)", M.xanh], [" / ", M.ink], ["A", "#5d7390"]], 640, 112, s.k(0, .9, .5), { size: 66 }); q.ban(200, 588, 880, 62, c);
           const chia = s.k(0, 1, 2.1) * (1 - s.on(1, .35)); if (chia > 0) { q.nhan(420, 380, 56, 26, 104, { quay: s.T * .4, tach: .55 * out(chia), mauP: XAM.mauP, mauN: XAM.mauN, a: 1 }); q.nhan_("chia đều cho 56 nucleon", 860, 380, chia, { size: 34 }); }
           [["helium-4", 7.07, "#ff9f8f", 360], ["uranium-235", 7.59, M.p, 640], ["sắt-56", 8.79, "#7d92ad", 920]].forEach(([ten, v, mau, x], i) => { const k = s.since(`c${i}`); if (k < 0 && s.since(1) < 0) return; const h = v * 40 * smooth(k / .7), hien = s.k(1, .35, .1 + i * .1); q.nhan_(ten, x, 636, hien, { size: 26 }); if (k <= 0) return; q.hop(x - 60, 588 - h, 120, h, 20, mau, { r: 10 }); q.text(viet(v * smooth(k / .7), 1), x + 6, 588 - h - 18, { size: 52, weight: 700, color: c.ink }); });
           if (s.since(2) > -.1) { q.nv("nn", 1128, 330, 74, s.T, { A: 56, Z: 26, ...XAM, vui: "cuoi", noi: s.say("fe"), gio: 1, k: s.k(2, .4, -.1), bong: .001 }); phaoGiay(q, clamp((s.since("c2") - .1) / 2.4), 3); }

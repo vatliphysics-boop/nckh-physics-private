@@ -77,7 +77,7 @@ export const B21: Lesson = {
       title: "Tán xạ hạt α: so sánh hai đường bay", minutes: 8,
       lead: "Đổi khoảng cách từ đường bay tới tâm hạt nhân. Trước mỗi lần chạy, chỉ tay vào chỗ em nghĩ hạt sẽ tới.",
       product: "Hai điều kiện đã thử và góc lệch tương ứng",
-      teacher: "Kiểm tra học sinh có đổi một yếu tố mỗi lần hay không.",
+      teacher: "Kiểm tra học sinh có đổi một yếu tố mỗi lần hay không. Nếu lớp hỏi con số 1 trên 10 000: đó là cỡ độ lớn, giá trị đo được còn tuỳ bề dày lá vàng và năng lượng hạt α.",
       prompts: [
         { id: "haidk", label: "Hai điều kiện em đã thử và góc lệch em đọc được", hint: "Ví dụ: b = 90 fm lệch ít; b = 10 fm lệch nhiều." },
         { id: "visao", label: "Vì sao hạt đi gần tâm lệch nhiều hơn?", hint: "Nghĩ tới lực giữa hai điện tích dương." },

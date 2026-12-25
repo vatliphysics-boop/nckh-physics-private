@@ -139,14 +139,14 @@ function BindingEnergyCalculator({ onSubDone }: { onSubDone: (done: boolean) => 
         <p><strong>Ví dụ {nuc.name}</strong></p>
         <LatexMath block math={String.raw`A=${nuc.a},\quad Z=${nuc.z},\quad N=${nuc.a - nuc.z}`} />
         <LatexMath block math={String.raw`\Delta m=Z m({}^{1}\mathrm{H})+N m_n-m_{\mathrm{nguyên\ tử}}`} />
-        <LatexMath block math={String.raw`\Delta m=\left(${sumFree.toFixed(6)}-${nuc.mx}\right)\,\mathrm{u}`} />
+        <LatexMath block math={String.raw`\Delta m=\left(${sumFree.toFixed(6)}-${nuc.mx}\right)\,\mathrm{amu}`} />
         <LatexMath block math={String.raw`E_{\mathrm{lk}}=\Delta m\,c^2\approx${elk.toFixed(1)}\,\mathrm{MeV}`} />
         <LatexMath block math={String.raw`\frac{E_{\mathrm{lk}}}{A}\approx${elkr.toFixed(2)}\,\mathrm{MeV}\,\mathrm{nucleon}^{-1}`} />
       </div>
 
       <p className="physics-note">Các bước khối lượng hiển thị 6 chữ số thập phân. Phép tính giữ đủ độ chính xác trong bộ nhớ; chỉ làm tròn kết quả hiển thị.</p>
       <Metrics items={[
-        { label: 'Δm (độ hụt khối)', value: `${deltaM.toFixed(6)} u` },
+        { label: 'Δm (độ hụt khối)', value: `${deltaM.toFixed(6)} amu` },
         { label: 'Elk (năng lượng liên kết)', value: `${elk.toFixed(1)} MeV` },
         { label: 'Elkr (liên kết riêng)', value: `${elkr.toFixed(2)} MeV/nucleon` },
       ]} />

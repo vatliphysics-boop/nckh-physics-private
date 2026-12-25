@@ -50,7 +50,7 @@ export const TRANG = [
     { muc: "Chiếu cho cả lớp xem" },
     { chu: "Bấm nút vàng **Trình chiếu** ở đầu trang, hoặc nút Trình chiếu ở việc 4 của trang Giáo viên. Chữ to hơn, menu được ẩn đi." },
     { anh: "trinh-chieu", rong: 57 },
-    { buoc: ["Lùi một bước.", "Thoát trình chiếu, hoặc bấm phím Esc.", "Phóng kín màn hình, giấu thanh địa chỉ của trình duyệt.", "Sang bước kế. Phím mũi tên và bút trình chiếu cũng dùng được."] }] },
+    { buoc: ["Lùi một bước.", "**Chốt kiến thức**: cả màn hình thành phần ghi vở, cùng câu chữ với Bước 4 trong giáo án. Bấm lần nữa để về hoạt động.", "Thoát trình chiếu, hoặc bấm phím Esc.", "Phóng kín màn hình, giấu thanh địa chỉ của trình duyệt.", "Sang bước kế. Phím mũi tên và bút trình chiếu cũng dùng được."] }] },
   { phan: "Giáo viên", ten: "Xem gợi ý khi đang dạy", dan: "Hoạt động nào cũng có gợi ý riêng cho giáo viên.", khoi: [
     { anh: "cong-cu-gv", rong: 100 },
     { buoc: ["Mở chế độ trình chiếu.", "Hiện hoặc ẩn gợi ý. Lúc trình chiếu, web tự ẩn phần này.", "Mở phiếu giấy khi thiếu máy hoặc mất mạng.", "Khung gợi ý: thầy cô làm gì, sản phẩm cần có, trang sách giáo khoa, yêu cầu cần đạt."] },
@@ -89,8 +89,8 @@ export const TRANG = [
 
   { phan: "Học sinh", ten: "Làm bài trên điện thoại", dan: "Hai trang này in ra phát cho lớp được.", khoi: [
     { dienThoai: [["hs-mo", "Mở link thầy cô gửi, hoặc quét mã QR. Làm xong một bước thì bấm **Bước tiếp theo**."], ["hs-phim", "Xem phim. Phim tự dừng để hỏi. Em trả lời, đọc phản hồi rồi bấm **Xem tiếp**."], ["hs-doan", "Với mô phỏng, em ghi dự đoán trước rồi mới chạy. Đoán sai cũng không sao."]] },
-    { muc: "Năm điều nên biết" },
-    { y: ["Link mở ngay trong Zalo thì bấm dấu ba chấm ở góc trên, chọn mở bằng trình duyệt của máy. Phim chạy tốt hơn, bài cũng lưu chắc hơn.", "Bài tự lưu trên máy em đang dùng. Tắt web rồi mở lại vẫn còn, miễn là cùng máy và cùng trình duyệt.", "Câu trả lời đầu tiên được giữ lại, để cuối bài em so với lần sửa và thấy mình đổi cách hiểu ở đâu.", "Phim không chạy hoặc mạng yếu thì bấm **Đọc bản chữ**.", "Nghe phim nên đeo tai nghe. Phim có phụ đề, bật ở góc dưới khung phim."] }] },
+    { muc: "Sáu điều nên biết" },
+    { y: ["Chọn sai lần đầu, web hỏi lại một câu để em tự nghĩ rồi chọn lại. Sai lần nữa, hoặc bấm **Xem giải thích**, mới có lời giải.", "Link mở ngay trong Zalo thì bấm dấu ba chấm ở góc trên, chọn mở bằng trình duyệt của máy. Phim chạy tốt hơn, bài cũng lưu chắc hơn.", "Bài tự lưu trên máy em đang dùng. Tắt web rồi mở lại vẫn còn, miễn là cùng máy và cùng trình duyệt.", "Câu trả lời đầu tiên được giữ lại, để cuối bài em so với lần sửa và thấy mình đổi cách hiểu ở đâu.", "Phim không chạy hoặc mạng yếu thì bấm **Đọc bản chữ**.", "Nghe phim nên đeo tai nghe. Phim có phụ đề, bật ở góc dưới khung phim."] }] },
   { phan: "Học sinh", ten: "Hỏi gợi ý và nộp bài", dan: "", khoi: [
     { dienThoai: [["hs-goi-y", "Vướng thì bấm **Hỏi gợi ý**. Em ghi điều đã thử, chỗ còn vướng, rồi bấm **Xin gợi ý**."], ["hs-nop", "Tới bước **Nộp bài**: gõ tên lớp, mã số thầy cô phát, rồi bấm nút nộp."], ["hs-ma", "Nếu web hiện **mã kết quả**, bấm **Gửi cho thầy cô** rồi chọn Zalo, hoặc bấm **Sao chép mã** rồi tự dán."]] },
     { muc: "Khi nộp bài" },

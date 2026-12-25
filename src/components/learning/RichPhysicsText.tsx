@@ -2,6 +2,8 @@
 
 import React from "react";
 import katex from "katex";
+import "katex/dist/katex.min.css";
+import "./rich-physics.css";
 
 export const STEP_TYPE_LABELS_VI: Record<string, string> = {
   lecture_video: "Video bài giảng",

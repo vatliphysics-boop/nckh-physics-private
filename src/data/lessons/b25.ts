@@ -230,7 +230,7 @@ export const B25: Lesson = {
         {
           id: "b24", skill: "Bài 24: ứng dụng",
           first: {
-            id: "n4", slip: "Chưa rõ vì sao dùng tia γ để chụp ảnh trong cơ thể",
+            id: "n4", slip: "Nhầm khả năng đâm xuyên của α, β, γ",
             prompt: "Vì sao xạ trị từ bên ngoài dùng nguồn phát tia γ thay vì tia α?",
             options: ["Vì tia α không làm ion hoá được tế bào", "Vì tia α bị da chặn, không tới được khối u", "Vì nguồn tia γ nhẹ và dễ mang theo hơn"],
             answer: 1, explain: "Tia α bị lớp da ngoài chặn lại.",

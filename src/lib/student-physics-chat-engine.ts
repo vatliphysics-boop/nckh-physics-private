@@ -21,7 +21,7 @@ const LESSON_SUMMARY_LATEX: Record<
     coreLatex:
       "$$A = Z + N, \\qquad R = R_0 \\cdot A^{1/3} \\quad (R_0 \\approx 1{,}2 \\times 10^{-15}\\text{ m})$$",
     conceptSummary:
-      "[H1] Hạt nhân nguyên tử có điện tích $+Ze$, cấu tạo từ $Z$ hạt proton ($m_p \\approx 1{,}00728\\text{ u}$) và $N = A - Z$ hạt neutron không mang điện ($m_n \\approx 1{,}00866\\text{ u}$). Kí hiệu hạt nhân là ${}_{Z}^{A}\\mathrm{X}$. Đồng vị là các hạt nhân có cùng số proton $Z$ nhưng khác số neutron $N$.",
+      "[H1] Hạt nhân nguyên tử có điện tích $+Ze$, cấu tạo từ $Z$ hạt proton ($m_p \\approx 1{,}00728\\text{ amu}$) và $N = A - Z$ hạt neutron không mang điện ($m_n \\approx 1{,}00866\\text{ amu}$). Kí hiệu hạt nhân là ${}_{Z}^{A}\\mathrm{X}$. Đồng vị là các hạt nhân có cùng số proton $Z$ nhưng khác số neutron $N$.",
     socraticQuestion:
       "Từ kí hiệu hạt nhân ${}_{Z}^{A}\\mathrm{X}$, em hãy xác định chỉ số nào cho biết số proton $Z$ và làm thế nào để tìm số neutron $N$?",
     simLinkLabel: "Thí nghiệm tán xạ hạt α & Xây dựng hạt nhân 3D (B21)",
@@ -148,7 +148,7 @@ export function generateSmartStudentPhysicsReply(
           "**Gợi mở từng bước (Độ hụt khối & Năng lượng liên kết [H1]):**",
           "Để giải bài toán năng lượng liên kết của hạt nhân ${}_{Z}^{A}\\mathrm{X}$, em thực hiện theo 3 bước:",
           "$$\\text{Bước 1: } \\Delta m = \\left[Z \\cdot m_p + (A - Z) \\cdot m_n\\right] - m_X$$",
-          "$$\\text{Bước 2: } E_{\\text{lk}} = \\Delta m \\cdot c^2 \\quad \\left(1\\text{ u}c^2 \\approx 931{,}5\\text{ MeV}\\right)$$",
+          "$$\\text{Bước 2: } E_{\\text{lk}} = \\Delta m \\cdot c^2 \\quad \\left(1\\text{ amu}c^2 \\approx 931{,}5\\text{ MeV}\\right)$$",
           "$$\\text{Bước 3: } E_{\\text{lkr}} = \\frac{E_{\\text{lk}}}{A}\\text{ (MeV/nucleon)}$$",
           "**Câu hỏi dẫn dắt:** Em hãy xác định số proton $Z$, số neutron $N = A - Z$ của hạt nhân trong đề bài và tính tổng khối lượng các nucleon tạo thành trước nhé?",
         ].join("\n\n"),
@@ -163,7 +163,7 @@ export function generateSmartStudentPhysicsReply(
         "$$\\Delta m = Z m_p + (A - Z) m_n - m_X$$",
         "- **Năng lượng liên kết ($E_{\\text{lk}}$):** Là năng lượng tỏa ra khi các nucleon hợp thành hạt nhân (hoặc năng lượng tối thiểu cần cung cấp để tách hạt nhân thành các nucleon riêng rẽ):",
         "$$E_{\\text{lk}} = \\Delta m \\cdot c^2, \\qquad E_{\\text{lkr}} = \\frac{E_{\\text{lk}}}{A}$$",
-        "- **Ví dụ chuẩn:** Với hạt nhân ${}_{2}^{4}\\mathrm{He}$ ($Z=2, N=2$), $\\Delta m \\approx 0{,}0304\\text{ u} \\implies E_{\\text{lk}} \\approx 28{,}3\\text{ MeV} \\implies E_{\\text{lkr}} \\approx 7{,}07\\text{ MeV/nucleon}$. Hạt nhân có $E_{\\text{lkr}}$ càng lớn thì càng bền vững.",
+        "- **Ví dụ chuẩn:** Với hạt nhân ${}_{2}^{4}\\mathrm{He}$ ($Z=2, N=2$), $\\Delta m \\approx 0{,}0304\\text{ amu} \\implies E_{\\text{lk}} \\approx 28{,}3\\text{ MeV} \\implies E_{\\text{lkr}} \\approx 7{,}07\\text{ MeV/nucleon}$. Hạt nhân có $E_{\\text{lkr}}$ càng lớn thì càng bền vững.",
       ].join("\n\n"),
     };
   }
