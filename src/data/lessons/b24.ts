@@ -182,7 +182,7 @@ export const B24: Lesson = {
     {
       id: "bando", stage: "trong", act: "2.4", period: 2, type: "group", tool: "mindmap", kind: "tu-duy", yc: ["YC8"], sgk: "tr. 116–118",
       title: "Sơ đồ tư duy: ứng dụng của đồng vị phóng xạ", minutes: 13,
-      lead: "Mỗi bạn phụ trách một nhánh: y học; nông nghiệp, thực phẩm; công nghiệp. Mỗi ý phải ghi cơ chế, không chỉ ghi tên ứng dụng.",
+      lead: "Mỗi bạn phụ trách một nhánh: y học; nông nghiệp, thực phẩm; công nghiệp. Mỗi ý ghi rõ cơ chế và mặt hạn chế, không chỉ ghi tên ứng dụng.",
       product: "Bản đồ tư duy của nhóm",
       teacher: "Khen ý có ghi cơ chế, ví dụ “tia γ phá DNA của vi khuẩn”, hơn ý chỉ ghi “bảo quản thực phẩm”. Sách giáo khoa tr. 117–118 yêu cầu đánh giá cả ưu điểm và nhược điểm, nên mỗi nhánh cần ít nhất một ý có ghi hạn chế.",
     },

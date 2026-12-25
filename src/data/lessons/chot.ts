@@ -11,7 +11,7 @@ export const CHOT: Record<LessonCode, Record<string, string[]>> = {
     "2.3": [
       "Hạt nhân nhỏ hơn nguyên tử khoảng 10⁴ lần, bán kính cỡ 10⁻¹⁵ m đến 10⁻¹⁴ m.",
       "Công thức gần đúng: R = 1,2·10⁻¹⁵ · A^(1/3) (m), với A là số khối.",
-      "Số trong Bảng 21.1 nhỏ hơn kết quả tính vì bảng ghi bán kính trung bình của phần tích điện, còn công thức coi hạt nhân là quả cầu đặc có mép rõ.",
+      "Kết quả tính lớn hơn số ghi trong Bảng 21.1 vì hai bên định nghĩa bán kính hạt nhân khác nhau.",
     ],
     "2.4": [
       "Hạt nhân gồm proton (điện tích +e) và neutron (không mang điện), gọi chung là nucleon.",

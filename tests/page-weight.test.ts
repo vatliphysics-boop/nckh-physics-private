@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
+import { LESSON_LIST } from "@/data/lessons/all";
 import { ART_ALT, artSrc, type ArtName } from "@/data/lessons/art";
 
 /** Các tệp và gói mà một trang phải tải ngay, không kể phần import() tải sau. */
@@ -46,4 +47,13 @@ test("mỗi hình minh hoạ có đủ hai cỡ, bản nhỏ thật sự nhẹ",
     assert.equal((await sharp(small).metadata()).width, 480, small);
     assert.ok(statSync(small).size < Math.max(18_000, statSync(large).size * .45), `${small} nặng ${statSync(small).size} byte`);
   }));
+});
+
+test("ảnh bìa phim và bài giảng có thật, đủ nhẹ để hiện nhanh trên mạng yếu", async () => {
+  for (const lesson of LESSON_LIST) for (const block of lesson.blocks) if (block.type === "video" || block.type === "clip") {
+    const file = `public${block.poster}`;
+    assert.ok(existsSync(file), file);
+    assert.ok(statSync(file).size < 100_000, `${file} nặng ${statSync(file).size} byte`);
+    assert.equal((await sharp(file).metadata()).width, 1280, file);
+  }
 });

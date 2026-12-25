@@ -269,7 +269,7 @@ function Reader({ block, work, points, start, maxT, yLabel, accept, explain, ran
   const saved = work.last[id], value = draft ?? saved ?? "", checked = saved !== undefined && (draft === null || draft === saved);
   const ok = checked && parseNumber(saved) !== null && accept(parseNumber(saved)!);
   const middle = Math.round((range[0] + range[1]) / 2);
-  return <div>
+  return <div className={styles.measure}>
     <Graph points={points} start={start} maxT={maxT} yLabel={yLabel} level={level} curve={curve} />
     <div className={styles.reader}>
       <label>Kéo vạch đỏ tới chỗ còn một nửa: <b>{level === null ? "chưa đặt" : `${level} s`}</b>
@@ -303,7 +303,7 @@ function SampleGraph({ block, work }: Props) {
           <tr><th scope="row">N (hạt)</th>{visible.map(p => <td key={p.t}>{p.y}</td>)}</tr>
         </tbody>
       </table></div>
-      <div className={styles.actions}>
+      <div className={styles.actions} data-off-stage={visible.length === points.length || undefined}>
         {visible.length < points.length && <button type="button" className={styles.primary} onClick={() => setShown(n => n + 1)}>Đọc số tiếp theo (t = {points[visible.length].t} s)</button>}
         {visible.length === points.length && <button type="button" className={styles.quiet} onClick={() => download(`mau-${number}.csv`, csv([["t (s)", "N con lai", "nguon"], ...points.map(p => [p.t, p.y, "mo phong"])]))}>Tải bảng cho Excel hoặc Google Sheets</button>}
       </div>
@@ -326,7 +326,7 @@ function MeasuredGraph({ block, work }: Props) {
         <tr><th scope="row">H (Bq)</th>{points.map(p => <td key={p.t}>{p.y}</td>)}</tr>
       </tbody>
     </table></div>
-    <div className={styles.actions}><button type="button" className={styles.quiet} onClick={() => download("bang-25-1.csv", csv([["t (s)", "H (Bq)", "nguon"], ...points.map(p => [p.t, p.y, "SGK Vat li 12, Bang 25.1"])]))}>Tải bảng cho Excel hoặc Google Sheets</button></div>
+    <div className={styles.actions} data-off-stage><button type="button" className={styles.quiet} onClick={() => download("bang-25-1.csv", csv([["t (s)", "H (Bq)", "nguon"], ...points.map(p => [p.t, p.y, "SGK Vat li 12, Bang 25.1"])]))}>Tải bảng cho Excel hoặc Google Sheets</button></div>
     <Reader block={block} work={work} points={points} start={151} maxT={360} yLabel="H (Bq)" range={[25, 90]}
       accept={value => value >= 36 && value <= 42}
       explain={ok => ok ? "Một nửa của 151 là 75,5 Bq, nằm giữa mốc 30 s và 60 s. Các nhóm có thể lệch nhau vài giây vì đọc bằng mắt." : "Một nửa của 151 là 75,5 Bq. Mốc 30 s còn 85 Bq, mốc 60 s còn 55 Bq, vậy T nằm giữa hai mốc này."} />

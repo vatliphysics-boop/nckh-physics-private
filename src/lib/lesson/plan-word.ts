@@ -1,4 +1,5 @@
 import type { Document, ParagraphChild } from "docx";
+import { CHOT } from "@/data/lessons/chot";
 import { pieces } from "./markup";
 import { OUTCOMES, type OutcomeId } from "./outcomes";
 import type { Block, Lesson, LessonCode } from "./types";
@@ -27,6 +28,16 @@ export function answersOf(block: Block): string[] {
     default: return [];
   }
 }
+/** Phần chốt kiến thức của các hoạt động trên lớp mà giáo viên giữ lại, cùng câu chữ với nút Chốt kiến thức trên web. */
+export function keyPoints(lesson: Lesson, items: PlanItem[]) {
+  const seen = new Set<string>();
+  return items.flatMap(item => {
+    const act = lesson.blocks.find(b => b.id === item.id && b.stage === "trong")?.act, lines = act ? CHOT[lesson.code][act] : undefined;
+    if (!act || !lines || seen.has(act)) return [];
+    seen.add(act);
+    return [{ title: item.title, lines }];
+  });
+}
 export const defaultItems = (lesson: Lesson): PlanItem[] => lesson.blocks.filter(b => !b.extra).map(b => ({
   id: b.id, title: b.title, minutes: b.minutes, place: b.stage === "trong" ? `t${b.period ?? 1}` as Place : b.stage, lead: b.lead, product: b.product, teacher: b.teacher, answers: answersOf(b), yc: b.yc,
 }));
@@ -40,7 +51,7 @@ export const PAPER_WAYS: Record<LessonCode, string> = {
   B25: "Vẽ đồ thị trên lưới có sẵn trong phiếu học tập số 1. Giáo viên đọc câu hỏi trò chơi từ phụ lục giáo án, kẻ bảng điểm.",
 };
 
-/** Bản kế hoạch rút gọn, hai đến ba trang, tạo ngay trên máy của giáo viên. */
+/** Bản kế hoạch rút gọn, ba đến bốn trang, tạo ngay trên máy của giáo viên. */
 export async function planDocument(lesson: Lesson, items: PlanItem[], info: PlanInfo): Promise<Document> {
   const { AlignmentType, BorderStyle, Document, HeadingLevel, Paragraph, ShadingType, Table, TableCell, TableRow, TextRun, WidthType } = await import("docx");
   const FONT = "Times New Roman", CM = 567, dots = "…………………………";
@@ -54,7 +65,8 @@ export async function planDocument(lesson: Lesson, items: PlanItem[], info: Plan
 
   const used = [...new Set(items.flatMap(i => i.yc))].sort((a, b) => Number(a.slice(2)) - Number(b.slice(2)));
   const number = lesson.code.slice(1);
-  let order = 0;
+  let order = 0, section = 3;
+  const next = (name: string) => h(`${["I", "II", "III", "IV", "V", "VI"][section++]}. ${name}`), notes = keyPoints(lesson, items);
   const parts = placesOf(lesson).map(place => ({ place, list: items.filter(i => i.place === place.id) })).filter(x => x.list.length);
   const body = [
     p(`Trường: ${info.school || dots}    Giáo viên: ${info.teacher || dots}`, { size: 25, after: 20 }), p(`Lớp: ${info.klass || "…………"}    Ngày dạy: ${info.date || "……………"}`, { size: 25, after: 160 }),
@@ -66,8 +78,9 @@ export async function planDocument(lesson: Lesson, items: PlanItem[], info: Plan
       p(`${place.name}: ${list.reduce((sum, i) => sum + i.minutes, 0)} phút`, { bold: true, after: 60, keep: true }),
       table([3.8, 5.1, 2.9, 4.7], [["Hoạt động", "Học sinh làm", "Sản phẩm", "Giáo viên chú ý"], ...list.map(i => [`${++order}. ${i.title} (${i.minutes} phút)`, i.lead, i.product, i.teacher])]), p("", { after: 80, size: 12 }),
     ]),
-    ...(info.answers && items.some(i => i.answers.length) ? [h("IV. Đáp án"), ...items.filter(i => i.answers.length).flatMap(i => [p(i.title, { bold: true, size: 24, after: 30, keep: true }), ...i.answers.map(a => li(a, 24))])] : []),
-    h(`${info.answers && items.some(i => i.answers.length) ? "V" : "IV"}. Điều chỉnh sau bài dạy`), p(dots.repeat(5)), p(dots.repeat(5)),
+    ...(notes.length ? [next("Chốt kiến thức, học sinh ghi vở"), ...notes.flatMap(n => [p(n.title, { bold: true, size: 24, after: 30, keep: true }), ...n.lines.map(l => li(l, 24))])] : []),
+    ...(info.answers && items.some(i => i.answers.length) ? [next("Đáp án"), ...items.filter(i => i.answers.length).flatMap(i => [p(i.title, { bold: true, size: 24, after: 30, keep: true }), ...i.answers.map(a => li(a, 24))])] : []),
+    next("Điều chỉnh sau bài dạy"), p(dots.repeat(5)), p(dots.repeat(5)),
   ];
   return new Document({
     creator: "Vật lí hạt nhân 12", title: `Kế hoạch bài dạy bài ${number}`,

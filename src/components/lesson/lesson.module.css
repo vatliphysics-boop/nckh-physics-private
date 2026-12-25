@@ -113,6 +113,8 @@ fieldset:disabled .option { cursor: default; }
 
 /* ---------- Tình huống ---------- */
 .scene { margin: 0 0 12px; font-size: 1.125rem; line-height: 1.55; }
+.tale { display: grid; gap: 12px; min-width: 0; }
+.tale .scene { margin: 0; }
 .basis { margin: 0 0 14px !important; }
 .basis legend { font-weight: 600; font-size: 1.0312rem; margin-bottom: 4px; }
 .basis label { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; font-size: 1.0312rem; line-height: 1.45; cursor: pointer; }
@@ -317,7 +319,7 @@ fieldset:disabled .option { cursor: default; }
 .code textarea { font-family: var(--font-mono); font-size: .9062rem; word-break: break-all; }
 .submit :where(a, button, input, textarea):focus-visible { outline: 3px solid var(--beta-glow); outline-offset: 2px; }
 @media (max-width: 860px) {
-  .question[data-art="true"], .film[data-waiting="true"] { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .question[data-art="true"], .film[data-waiting="true"], :global([data-present="true"]) .measure { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .decay { grid-template-columns: minmax(0, 1fr); padding: 12px; }
   .tables, .safety, .mapBranches { grid-template-columns: minmax(0, 1fr); }
   .mapBranches { margin-top: 14px; }
@@ -336,6 +338,7 @@ fieldset:disabled .option { cursor: default; }
   .hand .card { font-size: 1.1875rem; min-height: 96px; }
   .segments button { flex-basis: 40%; }
   .segments button[data-ray] { flex: 1 1 0; padding-inline: 10px; }
+  .segments:has(> :nth-child(4)) button[data-ray] { flex-basis: 40%; }
   /* Hình co lại theo màn hình nhỏ nên chữ trong hình phải đặt to hơn mới đọc được. */
   .graph text { font-size: 1.4375rem; }
   .info > svg text { font-size: 1.75rem; } .info > svg .ray text { font-size: 2.75rem; }
@@ -356,13 +359,23 @@ fieldset:disabled .option { cursor: default; }
 @media print { .submit { display: none; } }
 
 /* Khi trình chiếu: câu hỏi, căn cứ và nút kiểm tra cùng nằm trong một màn hình. */
-:global([data-present="true"]) .question { padding: 16px 18px; }
+:global([data-present="true"]) .question { padding: 13px 18px; }
 :global([data-present="true"]) .question[data-art="true"] { grid-template-columns: minmax(0, 7fr) minmax(0, 13fr); gap: 20px; }
 :global([data-present="true"]) .prompt { margin-bottom: 8px; line-height: 1.4; }
 :global([data-present="true"]) .options { gap: 6px; margin-bottom: 8px; }
 :global([data-present="true"]) .option { min-height: 44px; padding: 8px 14px; }
 :global([data-present="true"]) .tabs { margin-bottom: 8px; }
 :global([data-present="true"]) .graph { max-height: 42dvh; }
+/* Đồ thị nằm cạnh phần đọc số, để thầy cô không phải cuộn khi đang chiếu. Nút tải bảng dành cho máy của học sinh. */
+:global([data-present="true"]) .measure { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 0 18px; align-items: start; }
+:global([data-present="true"]) .measure .graph { max-height: none; }
+:global([data-present="true"]) .measure .reader { margin-top: 12px; }
+:global([data-present="true"]) .actions[data-off-stage] { display: none; }
+:global([data-present="true"]) .groups { padding: 8px 16px; margin-bottom: 10px; }
+:global([data-present="true"]) .groups legend { width: auto; margin: 0 16px 0 0; line-height: 44px; }
+:global([data-present="true"]) .groups > div { clear: none; }
+:global([data-present="true"]) .groups button { width: 44px; height: 44px; min-height: 44px; }
+:global([data-present="true"]) .groups p { display: none; }
 :global([data-present="true"]) .basis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; margin-bottom: 4px !important; }
 :global([data-present="true"]) .basis label { padding: 5px 0; }
 :global([data-present="true"]) .scene { margin-bottom: 8px; line-height: 1.45; }

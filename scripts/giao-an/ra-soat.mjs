@@ -84,6 +84,7 @@ export const build = () => [
     ["154 câu nhiều lựa chọn trên web", ["- Đáp án đúng nằm ở B tới 80 câu", "- 43 câu có đáp án đúng dài hơn hẳn, HS đoán được mà không cần hiểu"], ["- Đáp án chia đều: A 43, B 45, C 52, D 14 câu (hơn nửa số câu chỉ có ba phương án)", "- Không câu nào có đáp án dài nhất hẳn. Phương án nhiễu viết theo lỗi HS hay mắc"]],
     ["15 câu đúng, sai; 42 câu trả lời ngắn", ["- Ý a luôn đúng ở cả 15 câu", "- Có đáp số quá bốn ô, có câu chưa ghi cách làm tròn"], ["- Ý a đúng ở 5 câu, sai ở 10 câu", "- Mọi đáp số vừa bốn ô của phiếu tô; đề ghi rõ làm tròn"]],
     ["Phản hồi khi HS chọn sai", "Sai lần đầu là hiện luôn lời giải", "Lần đầu chỉ có câu gợi ý để HS nghĩ lại; sai lần nữa hoặc bấm Xem giải thích mới có lời giải"],
+    ["Câu gợi ý đi kèm từng câu hỏi", "Bảy câu có gợi ý không ăn nhập với câu đang hỏi", "Viết lại cả bảy, mỗi gợi ý hỏi đúng chỗ HS vướng"],
     ["Bốn đề luyện tập (giữa chương, cuối chương)", "8/10 đáp án là B, có câu đòi mở mô phỏng 3D, số thập phân viết bằng dấu chấm", "Dựng lại cả bốn đề theo cấu trúc đề tốt nghiệp: 12–4–6 câu, 45 phút; 18–4–6 câu, 50 phút; mỗi đề có trang đáp án"],
     ["Thuật ngữ, số trang SGK", "Dùng u, bánh nho; dẫn nhầm Hình 24.3 khi nói về sơ đồ nhà máy", "amu (trang 93), bánh ngọt có mận khô (trang 91), Hình 24.1 trang 114"],
     ["Khối lượng hạt nhân, năng lượng liên kết", "Khối lượng O-16 lệch một đơn vị ở chữ số cuối", "15,99053 amu. Các số còn lại tính lại đều khớp"],

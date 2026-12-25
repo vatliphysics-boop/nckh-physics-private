@@ -116,7 +116,7 @@ export const bai = {
       ["TH10", "Câu hỏi gửi trước giờ, số lần hỏi trợ lí"]] },
     { ten: "Nhà máy điện hạt nhân (hoạt động 2.1, 2.2, 2.3; PHT số 1)", hd: ["2.1", "2.2", "2.3"], dong: [
       ["N1", "Nêu lại chuỗi chuyển hoá năng lượng", "Chưa nêu được khâu nào.", "Nêu được một vài khâu khi có gợi ý.", "Nêu đủ các khâu, chỉ đúng bộ phận trên sơ đồ.", "Như mức 3; nêu được dạng năng lượng ở từng khâu."],
-      ["N3", "Phân biệt ba dòng nước (câu 1)", "Xếp đúng dưới 4 thẻ, chưa chỉ được dòng nước trên sơ đồ.", "Xếp đúng 4–6 thẻ, còn nhầm hai vòng nước.", "Xếp đúng từ 7 thẻ, chỉ đúng ba dòng nước trên sơ đồ.", "Xếp đúng cả 8 thẻ, trình bày được đường đi của từng dòng nước."],
+      ["N3", "Phân biệt ba dòng nước (câu 1)", "Xếp đúng dưới 4 thẻ, chưa chỉ được dòng nước trên sơ đồ.", "Xếp đúng 4–6 thẻ, còn nhầm hai chu trình.", "Xếp đúng từ 7 thẻ, chỉ đúng ba dòng nước trên sơ đồ.", "Xếp đúng cả 8 thẻ, trình bày được đường đi của từng dòng nước."],
       ["N4", "Giải thích vì sao các dòng nước tách rời (câu 2)", "Chưa giải thích được.", "Nêu được “để an toàn” nhưng chưa rõ lí do.", "Giải thích đúng: nước của chu trình thứ nhất có thể mang chất phóng xạ.", "Như mức 3; nêu được hệ quả khi ống bị thủng và cách phát hiện."],
       ["V1", "Tính công suất nhiệt, khối lượng uranium-235 (câu 3, 4)", "Chưa hiểu hiệu suất, hoặc lập sai phép tính.", "Lập được phép tính khi có gợi ý, còn sai đơn vị hoặc luỹ thừa.", "Tự tính đúng, đủ đơn vị.", "Như mức 3; giải thích được phần năng lượng còn lại trở thành nhiệt thải."],
       ["V3", "So sánh với điện than (câu 5)", "Chưa tính được lượng than.", "Tính được nhưng chưa nhận xét.", "Tính đúng và nêu được một nhận xét có căn cứ.", "Như mức 3; nêu được cả ưu điểm về nhiên liệu và vấn đề chất thải."],

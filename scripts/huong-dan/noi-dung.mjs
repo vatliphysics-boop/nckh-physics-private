@@ -45,7 +45,7 @@ export const TRANG = [
     { anh: "google-sheet", rong: 92 },
     { nho: "Lúc cấp quyền, Google có thể báo “Google chưa xác minh ứng dụng này”. Đoạn mã này do chính thầy cô dán và chạy trong tài khoản của thầy cô. Bấm **Nâng cao**, bấm dòng **Đi tới** tên dự án, rồi **Cho phép**." }] },
   { phan: "Giáo viên", ten: "Dạy trên lớp", dan: "Vào **Bài học**, mở bài sắp dạy.", khoi: [
-    { anh: "len-lop", rong: 71 },
+    { anh: "len-lop", rong: 63 },
     { buoc: ["Chọn phần **Trên lớp**.", "Chọn hoạt động ở cột trái, đã xếp sẵn theo tiết.", "Bấm **Bước tiếp theo** để sang việc kế."] },
     { muc: "Chiếu cho cả lớp xem" },
     { chu: "Bấm nút vàng **Trình chiếu** ở đầu trang, hoặc nút Trình chiếu ở việc 4 của trang Giáo viên. Chữ to hơn, menu được ẩn đi." },
@@ -77,11 +77,11 @@ export const TRANG = [
     { buoc: ["Bỏ dấu ở hoạt động không dạy.", "Sửa số phút. Tổng của từng tiết hiện ở góc phải, quá 45 phút thì web báo.", "Chuyển hoạt động sang tiết khác.", "Điền thông tin lớp rồi tải bản Word."] },
     { nho: "Đây là bản rút gọn để mang lên lớp. Giáo án đầy đủ theo Công văn 5512 tải ở trang 4." }] },
   { phan: "Giáo viên", ten: "Tạo đề kiểm tra", dan: "Vào **Giáo viên**, chọn **Tạo đề kiểm tra**.", khoi: [
-    { anh: "tao-de", rong: 84 },
+    { anh: "tao-de", rong: 73 },
     { buoc: ["Chọn cỡ đề có sẵn, hoặc tự đặt từ đầu.", "Sửa số câu theo bài và theo mức. Số nhỏ bên dưới là số câu đang có.", "Bấm **Chọn câu**, rồi tải đề, đáp án, ma trận và bản đặc tả."] },
     { anh: "doi-cau", rong: 54 },
     { buoc: ["Hiện đáp án để đọc lại.", "Câu nào chưa ưng thì bấm **Đổi câu khác**."] },
-    { nho: "Đọc lại từng câu trước khi in. Muốn sửa chữ thì sửa trong tệp Word." }] },
+    { nho: "Đọc lại từng câu trước khi in. Muốn sửa chữ thì sửa trong tệp Word. Cần đề ôn nhanh thì vào **Kho học liệu**, ngăn **Tài liệu in**: có sẵn bốn đề luyện tập kèm đáp án." }] },
   { phan: "Giáo viên", ten: "Tìm riêng một học liệu", dan: "Vào **Kho học liệu**.", khoi: [
     { anh: "kho", rong: 92 },
     { buoc: ["Lọc theo bài.", "Gõ từ cần tìm, không cần gõ dấu.", "Hoặc mở một ngăn: phim, mô phỏng, infographic, tình huống, trò chơi, tài liệu in."] },

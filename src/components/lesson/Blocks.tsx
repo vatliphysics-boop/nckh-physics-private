@@ -149,7 +149,7 @@ export function PredictBlock({ block, work, code }: Props<"predict">) {
   </>}>{index => {
     const item = block.items[index], art = itemArt(code, block.id, item.id);
     return <div key={item.id} className={styles.question} data-art={!!art}>
-      {art && <Art name={art} className={styles.art} />}
+      {art && <Art name={art} eager={index === 0} className={styles.art} />}
       <div className={styles.say}>
         <fieldset>
           <legend><h3 className={styles.prompt}><Rich text={item.prompt} /></h3></legend>

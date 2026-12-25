@@ -15,7 +15,7 @@ export function film(code: LessonCode, lead: string, teacher: string, yc: Outcom
     product: "Câu trả lời ở từng điểm dừng", teacher,
     src: `/videos/phim/${code.toLowerCase()}.mp4`,
     light: `/videos/phim/${code.toLowerCase()}-nhe.mp4`,
-    poster: `/videos/phim/${code.toLowerCase()}.jpg`,
+    poster: `/videos/phim/${code.toLowerCase()}.webp`,
     captions: `/videos/phim/${code.toLowerCase()}.vi.vtt`,
     seconds: timing.seconds,
     checkpoints: questions.map(q => ({ ...q, at: timing.checkpoints[q.id] ?? 0, resume: timing.resume?.[q.id] ?? timing.checkpoints[q.id] ?? 0 })),

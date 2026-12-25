@@ -14,7 +14,7 @@ export function Question({ item, value, onCheck, children, before, art, headingL
   value: string | undefined;
   onCheck: (value: string) => void;
   children?: ReactNode;
-  /** Lời dẫn đặt trước câu hỏi, ví dụ phần kể của một tình huống. */
+  /** Lời dẫn đặt trước câu hỏi, ví dụ phần kể của một tình huống. Có hình thì lời kể nằm ngay dưới hình. */
   before?: ReactNode;
   art?: ArtName;
   headingLevel?: 3 | 4;
@@ -36,9 +36,9 @@ export function Question({ item, value, onCheck, children, before, art, headingL
   };
   const Heading = `h${headingLevel}` as "h3" | "h4";
   return <div className={styles.question} data-art={!!art}>
-    {art && <Art name={art} className={styles.art} />}
+    {art && (before ? <div className={styles.tale}><Art name={art} className={styles.art} />{before}</div> : <Art name={art} className={styles.art} />)}
     <div className={styles.say}>
-    {before}
+    {!art && before}
     <fieldset>
       <legend><Heading className={styles.prompt}><Rich text={item.prompt} /></Heading></legend>
       <div className={styles.options}>

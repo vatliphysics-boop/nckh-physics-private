@@ -51,7 +51,7 @@ function AddIdea({ start, hint, limit, onAdd }: { start: string; hint: string; l
   return <form className={styles.idea} onSubmit={event => { event.preventDefault(); if (clean(use) && clean(how)) { onAdd({ use: clean(use), how: clean(how), limit: clean(care) }); setUse(""); setHow(""); setCare(""); } }}>
     <label htmlFor={`${id}-u`}>Ứng dụng</label><input id={`${id}-u`} value={use} maxLength={120} placeholder={start} onChange={e => setUse(e.target.value)} />
     <label htmlFor={`${id}-h`}>Cơ chế</label><input id={`${id}-h`} value={how} maxLength={120} placeholder={hint} onChange={e => setHow(e.target.value)} />
-    <label htmlFor={`${id}-l`}>Hạn chế hoặc điều phải giữ an toàn</label><input id={`${id}-l`} value={care} maxLength={120} placeholder={limit} onChange={e => setCare(e.target.value)} />
+    <label htmlFor={`${id}-l`}>Hạn chế, an toàn</label><input id={`${id}-l`} value={care} maxLength={120} placeholder={limit} onChange={e => setCare(e.target.value)} />
     <button type="submit" className={styles.quiet} disabled={!clean(use) || !clean(how)}>Thêm ý</button>
   </form>;
 }
