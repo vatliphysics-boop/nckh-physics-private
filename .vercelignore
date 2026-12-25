@@ -12,6 +12,7 @@
 /video-mophong
 /scripts/*
 !/scripts/phim-hoat-hinh
+!/scripts/kiem-ban-dung.mjs
 /public/learning/SGK-chuong-IV.pdf
 /public/videos/5-types-chemical-bonds.mp4
 /public/videos/evolution-atomic-model.mp4

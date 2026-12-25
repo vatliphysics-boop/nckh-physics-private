@@ -25,6 +25,7 @@ test("đưa lên Vercel không mất tệp nào web đang dùng", () => {
     for (const [, target] of readFileSync(file, "utf8").matchAll(/from "(\.[^"]+\.mjs)"/g)) needed.add(path.posix.normalize(path.posix.join(path.posix.dirname(file), target)));
   }
   for (const file of walk("public/giao-vien")) needed.add(file);
+  needed.add("scripts/kiem-ban-dung.mjs");
   assert.ok([...needed].some(file => file.endsWith(".docx")) && [...needed].some(file => file.startsWith("scripts/")));
   assert.deepEqual([...needed].filter(file => left.ignores(file)), []);
 });
@@ -37,4 +38,12 @@ test("mã chạy trên điện thoại không dùng (?<=…): iPhone trước iO
   const files = [...walk("src/components"), ...walk("src/lib"), ...walk("src/data"), ...["khoi", "hinh", "dung-cu", "ve-minh-hoa"].map(name => `scripts/phim-hoat-hinh/${name}.mjs`)].filter(file => /\.(tsx?|mjs)$/.test(file));
   const found = files.filter(file => /\(\?<[=!]/.test(readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "")));
   assert.deepEqual(found, []);
+});
+
+test("mốc trình duyệt cũ không làm bộ dựng chuyển sai mã", () => {
+  /* Đặt Safari thấp hơn 16.3 thì bộ dựng đổi (...args) => super(...args) thành hàm thường, thư viện tạo tệp Word hỏng cú pháp và nút tải đề im lặng.
+     Đặt từ 16.4 trở lên thì mã còn khối static, iPhone chạy iOS 15 gặp là trắng trang. */
+  const { browserslist, scripts } = JSON.parse(readFileSync("package.json", "utf8"));
+  assert.deepEqual(browserslist, ["chrome 90", "edge 90", "firefox 90", "safari 16.3", "ios_saf 16.3"]);
+  assert.equal(scripts.postbuild, "node scripts/kiem-ban-dung.mjs");
 });
