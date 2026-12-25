@@ -1,9 +1,9 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { clamp, NEN, out, type But } from "../../../../scripts/phim-hoat-hinh/khoi.mjs";
 import { REACTIONS, sum, SYMBOLS, type Particle } from "@/lib/lesson/sims";
-import { backdrop, seconds, Stage, type Draw } from "./Stage";
+import { backdrop, reveal, seconds, Stage, useCalm, type Draw } from "./Stage";
 import { Nuclide } from "./Nuclide";
 import lesson from "../lesson.module.css";
 import styles from "./sims.module.css";
@@ -14,6 +14,9 @@ const Disc = ({ part }: { part: Particle }) => <span className={styles.disc} dat
 
 export function Balance() {
   const [index, setIndex] = useState(0), [draft, setDraft] = useState({ a: "", z: "" }), [tried, setTried] = useState<Try | null>(null), [solved, setSolved] = useState<string[]>([]);
+  const verdict = useRef<HTMLDivElement>(null), calm = useCalm();
+  /* Bấm cân xong thì cái cân và lời nhận xét cùng nằm trong màn hình. */
+  useEffect(() => { if (tried) reveal(verdict.current, calm); }, [tried, calm]);
   const item = REACTIONS[index], missing = item.right[0], a = Number(draft.a), z = Number(draft.z), ready = draft.a !== "" && draft.z !== "";
   const side = tried ? [{ ...missing, a: tried.a, z: tried.z }, ...item.right.slice(1)] : null;
   const total = { la: sum(item.left, "a"), lz: sum(item.left, "z"), ra: side ? sum(side, "a") : null, rz: side ? sum(side, "z") : null };
@@ -63,7 +66,7 @@ export function Balance() {
       <div className={lesson.actions}><button type="button" className={lesson.primary} disabled={!ready || !!tried} onClick={weigh}>Cân hai vế</button>{!tried && <span className={lesson.hint}>Cộng A hai vế, cộng Z hai vế, rồi mới cân.</span>}</div></div>
     <Stage draw={draw} label={tried ? `Số nucleon: trái ${total.la}, phải ${total.ra}. Điện tích: trái ${total.lz}, phải ${total.rz}.` : "Hai cân chưa cân, vế phải còn thiếu một hạt nhân"} />
     <div className={styles.panel}>
-      <div role="status">{tried && <p className={lesson.feedback} data-state={right ? "right" : "wrong"}><strong>{right ? "Cân bằng." : "Chưa cân bằng."}</strong> Số nucleon: {total.la} {total.la === total.ra ? "=" : "≠"} {total.ra}. Điện tích: {total.lz} {total.lz === total.rz ? "=" : "≠"} {total.rz}.{right && ` ${item.note}`}</p>}</div>
+      <div ref={verdict} role="status" className={styles.reveal}>{tried && <p className={lesson.feedback} data-state={right ? "right" : "wrong"}><strong>{right ? "Cân bằng." : "Chưa cân bằng."}</strong> Số nucleon: {total.la} {total.la === total.ra ? "=" : "≠"} {total.ra}. Điện tích: {total.lz} {total.lz === total.rz ? "=" : "≠"} {total.rz}.{right && ` ${item.note}`}</p>}</div>
       {right && index < REACTIONS.length - 1 && <div className={lesson.actions}><button type="button" className={lesson.quiet} onClick={() => open(index + 1)}>Phản ứng tiếp theo</button></div>}
       <p className={lesson.hint}>Đã cân bằng {solved.length}/{REACTIONS.length} phản ứng. Chép hai phương trình vào phiếu.</p>
     </div>

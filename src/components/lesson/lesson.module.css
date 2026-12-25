@@ -169,6 +169,8 @@ fieldset:disabled .option { cursor: default; }
 
 .dish { position: relative; border-radius: var(--radius-md); overflow: hidden; background: var(--plate); }
 .dish canvas { display: block; width: 100%; height: clamp(210px, calc(100dvh - 478px), 400px); padding: 10px; box-sizing: border-box; }
+/* Khi trình chiếu, trang phóng 1,2 lần: chừa chỗ để nút chạy vẫn nằm trong màn hình. */
+:global([data-present="true"]) .dish canvas { height: clamp(170px, calc((100dvh - 528px) / 1.2), 440px); }
 .dish dl { display: flex; gap: 28px; margin: 0; padding: 10px 18px 14px; border-top: 1px solid var(--plate-line); color: var(--plate-text); }
 .dish dt { font-size: 13px; color: var(--plate-muted); }
 .dish dd { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }

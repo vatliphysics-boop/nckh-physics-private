@@ -128,7 +128,15 @@ function useSprites() {
 function OneMany({ block, work }: Props) {
   const [mode, setMode] = useState<ModeId>("n1");
   const [run, setRun] = useState<{ lifetimes: readonly number[]; time: number } | null>(null);
-  const canvas = useRef<HTMLCanvasElement>(null), sprites = useSprites();
+  const canvas = useRef<HTMLCanvasElement>(null), sprites = useSprites(), [box, setBox] = useState("");
+  /* Xoay điện thoại hay mở trình chiếu thì khung đổi cỡ: vẽ lại để hình không bị kéo méo. */
+  useEffect(() => {
+    const node = canvas.current;
+    if (!node) return;
+    const watch = new ResizeObserver(() => setBox(`${node.clientWidth}x${node.clientHeight}`));
+    watch.observe(node);
+    return () => watch.disconnect();
+  }, []);
   const info = MODES.find(m => m.id === mode)!;
   const key = (id: ModeId) => qid(block.id, id);
   const runs = (id: ModeId) => (work.last[key(id)] ?? "").split(";").filter(Boolean);
@@ -179,7 +187,7 @@ function OneMany({ block, work }: Props) {
       const k = (time - life) / 0.18;
       if (k >= 0 && k < 1) { ctx.beginPath(); ctx.arc(x, y, size * (1 + k * 1.6), 0, 7); ctx.strokeStyle = `rgba(255,216,107,${1 - k})`; ctx.lineWidth = n <= 10 ? 5 : 2; ctx.stroke(); }
     }
-  }, [run, info.count, sprites]);
+  }, [run, info.count, sprites, box]);
 
   const alive = run && run.lifetimes.length === info.count ? run.lifetimes.filter(l => l > run.time).length : info.count;
   return <div>

@@ -82,8 +82,8 @@ export const TRANG = [
 
   { phan: "Học sinh", ten: "Làm bài trên điện thoại", dan: "Hai trang này in ra phát cho lớp được.", khoi: [
     { dienThoai: [["hs-mo", "Mở link thầy cô gửi, hoặc quét mã QR. Làm xong một bước thì bấm **Bước tiếp theo**."], ["hs-phim", "Xem phim. Phim tự dừng để hỏi. Em trả lời, đọc phản hồi rồi bấm **Xem tiếp**."], ["hs-doan", "Với mô phỏng, em ghi dự đoán trước rồi mới chạy. Đoán sai cũng không sao."]] },
-    { muc: "Bốn điều nên biết" },
-    { y: ["Bài tự lưu trên máy em đang dùng. Tắt web rồi mở lại vẫn còn, miễn là cùng máy và cùng trình duyệt.", "Câu trả lời đầu tiên được giữ lại, để cuối bài em so với lần sửa và thấy mình đổi cách hiểu ở đâu.", "Phim không chạy hoặc mạng yếu thì bấm **Đọc bản chữ**.", "Nghe phim nên đeo tai nghe. Phim có phụ đề, bật ở góc dưới khung phim."] }] },
+    { muc: "Năm điều nên biết" },
+    { y: ["Link mở ngay trong Zalo thì bấm dấu ba chấm ở góc trên, chọn mở bằng trình duyệt của máy. Phim chạy tốt hơn, bài cũng lưu chắc hơn.", "Bài tự lưu trên máy em đang dùng. Tắt web rồi mở lại vẫn còn, miễn là cùng máy và cùng trình duyệt.", "Câu trả lời đầu tiên được giữ lại, để cuối bài em so với lần sửa và thấy mình đổi cách hiểu ở đâu.", "Phim không chạy hoặc mạng yếu thì bấm **Đọc bản chữ**.", "Nghe phim nên đeo tai nghe. Phim có phụ đề, bật ở góc dưới khung phim."] }] },
   { phan: "Học sinh", ten: "Hỏi gợi ý và nộp bài", dan: "", khoi: [
     { dienThoai: [["hs-goi-y", "Vướng thì bấm **Hỏi gợi ý**. Em ghi điều đã thử, chỗ còn vướng, rồi bấm **Xin gợi ý**."], ["hs-nop", "Tới bước **Nộp bài**: gõ tên lớp, mã số thầy cô phát, rồi bấm nút nộp."], ["hs-ma", "Nếu web hiện **mã kết quả**, bấm **Sao chép mã** rồi gửi cho thầy cô qua Zalo."]] },
     { muc: "Khi nộp bài" },
@@ -93,6 +93,7 @@ export const TRANG = [
       ["Trường mất mạng", "Phát phiếu in (PDF). Mô phỏng thay bằng tung đồng xu hoặc hạt đậu hai màu, cách làm ghi trong phụ lục giáo án."],
       ["Chỉ có một máy chiếu", "Bấm Trình chiếu. Lớp giơ tay đoán trước, một bạn lên thao tác, cả lớp ghi vào phiếu."],
       ["Nhiều em chưa làm phần trước giờ", "Dành 8 phút đầu giờ chiếu phim ở các điểm dừng rồi làm tiếp."],
+      ["Bấm tải giáo án mà không thấy tệp", "Trang đang mở bên trong Zalo hoặc Messenger. Bấm dấu ba chấm, chọn mở bằng trình duyệt rồi tải lại."],
       ["Học sinh nộp mà không gửi được", "Bài vẫn nằm trong máy. Cần gấp thì em sao chép mã kết quả gửi Zalo."],
       ["Bảng tính không nhận bài", "Mở trang Nhận bài vào Google Sheet, bấm Kiểm tra. Hay gặp nhất là chưa chọn quyền “Bất kỳ ai”."],
       ["Mã kết quả báo bị cắt", "Nhờ em bấm Sao chép mã rồi gửi lại cả đoạn, không tự bôi đen."],

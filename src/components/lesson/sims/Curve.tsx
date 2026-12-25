@@ -51,11 +51,11 @@ export function Curve() {
       p.nv("nn", x, y, r, t, { ...TINT[hang.item.id], A: hang.item.a, Z: hang.item.z, tay: false, bong: 0, vui: pick ? "vui" : "sung", nhin: -.6 });
       if (pick) p.nhan_(say(hang.e), Math.min(w - 70, x + r + 50), y, 1, { size: 32, color: "#ffffff", back: M.do });
     }
-    if (!hang && !placed.length) p.nhan_("Chọn một hạt nhân ở bên dưới", w / 2, h / 2, 1, { size: 30 });
+    if (!hang && !placed.length) p.nhan_("Chọn một hạt nhân để bắt đầu", w / 2, h / 2, 1, { size: 30 });
   };
   const rest = BOUND.filter(item => !placed.some(x => x.item.id === item.id) && drop?.item.id !== item.id);
   return <div className={`${styles.sim} ${styles.split}`} data-scene="giay">
-    <Stage draw={draw} label={`Đồ thị năng lượng liên kết riêng theo số khối. ${placed.map(x => `${x.item.name}: ${say(x.item.e)}`).join("; ") || "Chưa có hạt nhân nào"}.`}
+    <Stage draw={draw} started={joined ?? drop?.at} label={`Đồ thị năng lượng liên kết riêng theo số khối. ${placed.map(x => `${x.item.name}: ${say(x.item.e)}`).join("; ") || "Chưa có hạt nhân nào"}.`}
       onDrag={pick ? (_, y, { h }) => setGuess(Math.round(Math.min(MAX_E, Math.max(0, (h - 74 - y) / (h - 156) * MAX_E)) * 10) / 10) : undefined} />
     <div className={styles.panel}>
       <div className={styles.tray} role="group" aria-label="Chọn hạt nhân">{rest.map(item => <button key={item.id} type="button" aria-pressed={pick?.id === item.id} disabled={!!drop} onClick={() => choose(item)}><Nuclide a={item.a} z={item.z} symbol={item.symbol} /><span>{item.name}</span></button>)}</div>

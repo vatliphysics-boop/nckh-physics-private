@@ -27,5 +27,5 @@ export function Decay({ item, phase }: { item: DecayCase; phase: DecayPhase }) {
     p.nhan_(item.ray === "alpha" ? "hạt α" : item.ray === "beta" ? positron ? "positron β⁺" : "electron β⁻" : "photon γ", Math.min(w - 96, x), y + 92, Math.min(1, age / 1.2), { size: 28 });
     if (item.ray === "beta") { const [nx, ny] = [mix(from[0], w * .84, k), mix(cy, h * .8, k)]; p.circle(nx, ny, 7, "#ffffff"); p.nhan_(positron ? "neutrino" : "phản neutrino", Math.min(w - 108, nx), ny + 38, Math.max(0, Math.min(1, age / 1.2 - .3)), { size: 24, color: "#51607a", back: mo("#ffffff", .92) }); }
   };
-  return <Stage draw={draw} label={phase.kind === "done" ? `Hạt nhân ${item.parent.name} đã phân rã, phát ra ${item.particle}` : `Hạt nhân ${item.parent.name} có ${item.parent.z} proton và ${item.parent.a - item.parent.z} neutron, chưa phân rã`} />;
+  return <Stage draw={draw} started={phase.kind === "waiting" ? phase.at : undefined} label={phase.kind === "done" ? `Hạt nhân ${item.parent.name} đã phân rã, phát ra ${item.particle}` : `Hạt nhân ${item.parent.name} có ${item.parent.z} proton và ${item.parent.a - item.parent.z} neutron, chưa phân rã`} />;
 }

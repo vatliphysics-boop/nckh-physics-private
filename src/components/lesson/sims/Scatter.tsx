@@ -66,7 +66,7 @@ function OneByOne() {
     }
   };
   return <div className={styles.split} data-scene="toi">
-    <Stage draw={draw} label={`Hạt α bay cách tâm hạt nhân vàng ${b} fm. ${last ? `Lần bắn gần nhất lệch ${Math.round(last.angle)} độ.` : ""}`} onDrag={run ? undefined : (_, y, { h }) => setB(Math.round(Math.min(MAX_B, Math.max(0, (h * .54 - y) / S))))} />
+    <Stage draw={draw} started={run?.start} label={`Hạt α bay cách tâm hạt nhân vàng ${b} fm. ${last ? `Lần bắn gần nhất lệch ${Math.round(last.angle)} độ.` : ""}`} onDrag={run ? undefined : (_, y, { h }) => setB(Math.round(Math.min(MAX_B, Math.max(0, (h * .54 - y) / S))))} />
     <div className={styles.panel}>
       <label className={styles.slider}>Đường bay cách tâm hạt nhân <b>b = {b} fm</b>
         <input type="range" min={0} max={MAX_B} value={b} disabled={!!run} onChange={event => setB(+event.target.value)} /></label>
@@ -111,7 +111,7 @@ function Beam() {
   };
   const show = (n: number) => busy ? "…" : n.toLocaleString("vi-VN").replace(".", " ");
   return <div className={styles.split} data-scene="vang">
-    <Stage draw={draw} label={run && !busy ? `Trong 10 000 hạt, ${run.straight} hạt đi gần thẳng, ${run.back} hạt bật ngược.` : "Nguồn α, lá vàng và màn huỳnh quang đặt trong buồng chân không"} />
+    <Stage draw={draw} started={run?.start} label={run && !busy ? `Trong 10 000 hạt, ${run.straight} hạt đi gần thẳng, ${run.back} hạt bật ngược.` : "Nguồn α, lá vàng và màn huỳnh quang đặt trong buồng chân không"} />
     <div className={styles.panel}>
       <div className={lesson.actions}><button type="button" className={lesson.primary} disabled={busy} onClick={fire}>{busy ? "Đang bắn…" : "Bắn 10 000 hạt α"}</button><span className={lesson.hint}>Đoán trước: bao nhiêu hạt bật ngược lại?</span></div>
       <dl className={styles.figures}>

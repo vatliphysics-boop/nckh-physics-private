@@ -42,8 +42,16 @@ function dress(g: CanvasRenderingContext2D) {
     g.moveTo(x + k, y); g.arcTo(x + w, y, x + w, y + h, k); g.arcTo(x + w, y + h, x, y + h, k); g.arcTo(x, y + h, x, y, k); g.arcTo(x, y, x + w, y, k); g.closePath();
   };
 }
-export function Stage({ draw, label, tall = false, onDrag }: { draw: Draw; label: string; tall?: boolean; onDrag?: (x: number, y: number, frame: { w: number; h: number }) => void }) {
-  const node = useRef<HTMLCanvasElement>(null), latest = useRef(draw);
+const watchCalm = (notify: () => void) => { const media = window.matchMedia("(prefers-reduced-motion: reduce)"); media.addEventListener("change", notify); return () => media.removeEventListener("change", notify); };
+/** Máy đặt giảm chuyển động thì các lượt chạy chỉ mất một phần giây. */
+export const useCalm = () => useSyncExternalStore(watchCalm, () => window.matchMedia("(prefers-reduced-motion: reduce)").matches, () => false);
+/** Đưa một phần vào tầm mắt khi vừa bấm chạy; đang thấy đủ rồi thì không cuộn. */
+export const reveal = (node: Element | null | undefined, calm = false) => { node?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" }); };
+
+/** started: mốc của lượt chạy hiện tại; đổi mốc thì khung vẽ tự vào tầm mắt. */
+export function Stage({ draw, label, tall = false, started, onDrag }: { draw: Draw; label: string; tall?: boolean; started?: number | null; onDrag?: (x: number, y: number, frame: { w: number; h: number }) => void }) {
+  const node = useRef<HTMLCanvasElement>(null), latest = useRef(draw), still = useCalm();
+  useEffect(() => { if (started) reveal(node.current, still); }, [started, still]);
   useEffect(() => { latest.current = draw; });
   useEffect(() => {
     const canvas = node.current, g = canvas?.getContext("2d");
@@ -85,6 +93,3 @@ export function useLater() {
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   return useCallback((run: () => void, ms: number) => { if (timer.current) clearTimeout(timer.current); timer.current = setTimeout(run, ms); }, []);
 }
-const watchCalm = (notify: () => void) => { const media = window.matchMedia("(prefers-reduced-motion: reduce)"); media.addEventListener("change", notify); return () => media.removeEventListener("change", notify); };
-/** Máy đặt giảm chuyển động thì các lượt chạy chỉ mất một phần giây. */
-export const useCalm = () => useSyncExternalStore(watchCalm, () => window.matchMedia("(prefers-reduced-motion: reduce)").matches, () => false);

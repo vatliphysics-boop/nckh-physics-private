@@ -33,3 +33,7 @@
   .mark i { width: 9px; height: 9px; }
   .navLink { padding: 0 9px; font-size: 14px; }
 }
+
+.inApp { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--gamma-soft); border-bottom: 2px solid var(--gamma-glow); }
+.inApp p { flex: 1; margin: 0; font-size: 14.5px; line-height: 1.5; }
+.inApp button { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--border-dark); border-radius: 10px; background: var(--bg-surface); color: var(--text-primary); font-weight: 600; font-size: 14.5px; }

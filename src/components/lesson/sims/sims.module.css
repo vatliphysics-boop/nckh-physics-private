@@ -5,6 +5,8 @@
 .canvas[data-drag="true"] { cursor: grab; touch-action: none; }
 .canvas[data-drag="true"]:active { cursor: grabbing; }
 .canvas[data-tall="true"] { height: auto; aspect-ratio: 16 / 9; }
+/* Chừa chỗ cho thanh trên và thanh dưới khi tự cuộn. */
+.reveal, .canvas { scroll-margin: calc(var(--topbar-height) + 12px) 0 86px; }
 .panel { display: grid; gap: 14px; padding: 16px 20px; }
 .panel :global(p) { margin: 0; }
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 14px; border-bottom: 2px solid var(--text-primary); background: var(--bg-page); }
