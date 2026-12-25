@@ -4,11 +4,15 @@ import { NUDGES } from "@/data/lessons/nudges";
 import { useMemo, useState } from "react";
 import { LESSONS, LESSON_LIST } from "@/data/lessons/all";
 import { decodeSubmissions, latestSubmissions, spssCsv, summarize, type Submission } from "@/lib/lesson/submission";
+import { predictions, tidyClass, writings } from "@/lib/lesson/class-view";
 import { SAMPLE_CLASS, SAMPLE_SIZE, sampleClass } from "@/lib/lesson/sample-class";
 import { STAGES, type LessonCode, type Stage } from "@/lib/lesson/types";
 import { Art } from "@/components/lesson/Art";
+import { Rich } from "@/components/lesson/Rich";
 import styles from "./teacher.module.css";
 
+/** Bỏ dấu ghi chỉ số, vì trong ô chọn của trình duyệt chỉ có chữ thường. */
+const plain = (text: string) => text.replace(/\^\(([^)]*)\)|_\(([^)]*)\)/g, "$1$2");
 const percent = (part: number, whole: number) => (whole ? Math.round(part / whole * 100) : 0);
 
 export function ClassSummary() {
@@ -21,9 +25,10 @@ export function ClassSummary() {
   const [klass, setKlass] = useState("");
   const [size, setSize] = useState("");
   const [sample, setSample] = useState(false);
+  const [asking, setAsking] = useState("");
 
   async function analyse(input: string) {
-    const result = await decodeSubmissions(input);
+    const decoded = await decodeSubmissions(input), result = { ...decoded, submissions: decoded.submissions.map(s => ({ ...s, klass: tidyClass(s.klass) || s.klass })) };
     if (sample) setSize("");
     setSample(false); setAll(result.submissions); setDamaged(result.damaged); setRead(true);
     const newest = [...result.submissions].sort((a, b) => b.at.localeCompare(a.at))[0];
@@ -39,6 +44,10 @@ export function ClassSummary() {
   /** Gom các câu viết giống nhau của cả lớp, câu nhiều em viết nhất đứng đầu. */
   const gather = (id: string) => [...chosen.filter(s => s.lesson === lesson && s.stage === stage && s.last[id]?.trim()).reduce((map, s) => map.set(s.last[id].trim(), [...(map.get(s.last[id].trim()) ?? []), s.student]), new Map<string, string[]>())].sort((a, b) => b[1].length - a[1].length);
   const asked = gather("hoi.cauhoi"), proposed = gather("hoi.dexuat");
+  const polls = useMemo(() => predictions(LESSONS[lesson], stage, chosen), [lesson, stage, chosen]);
+  /* Câu hỏi và đề xuất trước giờ học đã có mục riêng ở trên. */
+  const written = useMemo(() => writings(LESSONS[lesson], stage, chosen).filter(w => !w.id.startsWith("hoi.")), [lesson, stage, chosen]);
+  const reading = written.find(w => w.id === asking) ?? written[0];
   const total = Number(size), missing = Number.isInteger(total) && total > 0 && total <= 200 && klass
     ? Array.from({ length: total }, (_, i) => i + 1).filter(n => !students.some(s => Number(s.student) === n)) : null;
   const graded = students.reduce((n, s) => n + s.graded, 0), rightFirst = students.reduce((n, s) => n + s.rightFirst, 0), rightLast = students.reduce((n, s) => n + s.rightLast, 0);
@@ -62,6 +71,9 @@ export function ClassSummary() {
         <label className={styles.ghost} style={{ cursor: "pointer" }}>Mở tệp CSV<input type="file" accept=".csv,.txt" className="sr-only" onChange={async e => { const file = e.target.files?.[0]; if (file && file.size < 5_000_000) { const content = await file.text(); setText(content); await analyse(content); } }} /></label>
         {!sample && <button type="button" className={styles.ghost} onClick={trySample}>Xem thử với lớp mẫu</button>}
       </div>
+      <details className={styles.reasons}><summary>Chép mã từ Zalo sao cho nhanh?</summary>
+        <p className={styles.note}>Mở Zalo trên máy tính. Bấm chuột phải vào một tin có mã, chọn “Chọn nhiều tin nhắn”, đánh dấu các tin còn lại rồi sao chép. Dán một lần vào ô trên, không cần xoá tên hay lời chào.</p>
+      </details>
       <div role="status">
         {read && all.length === 0 && <p className={styles.alert}>Chưa tìm thấy mã nào đọc được. Mã bắt đầu bằng VLHN1 và phải chép đủ cả đoạn.</p>}
         {damaged > 0 && <p className={styles.alert}>Có {damaged} mã bị cắt mất một phần. Nhờ học sinh bấm “Sao chép mã” rồi gửi lại.</p>}
@@ -90,6 +102,23 @@ export function ClassSummary() {
         {size && !klass && <p className={styles.small}>Chọn một lớp để tìm mã số chưa nộp.</p>}
       </section>
 
+      {polls.length > 0 && <section className={styles.section} aria-labelledby="doan">
+        <h2 id="doan">Lớp dự đoán thế nào</h2>
+        <p className={styles.note}>Đếm theo lần chốt đầu tiên. Lấy hai ý kiến trái ngược nhiều em chọn nhất để mở đầu tiết học, chưa vội nói ý nào đúng.</p>
+        <ol className={styles.polls}>{polls.map(poll => <li key={poll.id}>
+          <h3><Rich text={poll.prompt} /></h3>
+          <ul>{poll.options.map(option => <li key={option.text}>
+            <span className={styles.choice}><Rich text={option.text} /></span>
+            <span className={styles.meter} aria-hidden="true"><i style={{ width: `${percent(option.who.length, poll.total)}%` }} /></span>
+            <b>{option.who.length} em<small>{percent(option.who.length, poll.total)}%</small></b>
+          </li>)}</ul>
+          {poll.options.some(option => option.reasons.length > 0) && <details className={styles.reasons}><summary>Đọc lí do các em viết</summary>
+            {poll.options.filter(option => option.reasons.length > 0).map(option => <div key={option.text}><h4><Rich text={option.text} /></h4>
+              <ul>{[...option.reasons.reduce((map, r) => map.set(r.text, [...(map.get(r.text) ?? []), r.student]), new Map<string, string[]>())].map(([text, who]) => <li key={text}>{text}<small>mã số {who.join(", ")}</small></li>)}</ul></div>)}
+          </details>}
+        </li>)}</ol>
+      </section>}
+
       <section className={styles.section} aria-labelledby="loi">
         <h2 id="loi">Nên giảng lại chỗ nào</h2>
         {ranked.length === 0 ? <p className={styles.note}>Phần này chưa có câu nào bị sai.</p> : <>
@@ -115,6 +144,14 @@ export function ClassSummary() {
         <h2 id="dexuat">Học sinh đề xuất cách giải quyết</h2>
         <p className={styles.note}>Dùng để chốt phương án ở hoạt động 2.1. Chấm theo dòng T3 trong Rubric 1 của giáo án.</p>
         <ul className={styles.asks}>{proposed.map(([text, who]) => <li key={text}>{text}<small>{who.length > 1 ? `${who.length} em viết, ` : ""}mã số {who.join(", ")}</small></li>)}</ul>
+      </section>}
+
+      {reading && <section className={styles.section} aria-labelledby="viet">
+        <h2 id="viet">Học sinh viết gì</h2>
+        <p className={styles.note}>{stage === "sau" ? "Chọn hai bài có dẫn bằng chứng rõ để đọc ở đầu tiết sau, không nêu mã số. Bài chỉ ghi “em đã hiểu” thì hỏi lại: số liệu nào cho em thấy điều đó?" : "Đọc để biết các em giải thích tới đâu. Mức chấm ghi trong rubric của giáo án."}</p>
+        {written.length > 1 && <div className={styles.filters}><label className={styles.long}>Câu hỏi<select value={reading.id} onChange={e => setAsking(e.target.value)}>{written.map(w => <option key={w.id} value={w.id}>{plain(w.label)} ({w.count} em)</option>)}</select></label></div>}
+        <h3 className={styles.asking}><Rich text={reading.label} /></h3>
+        <ul className={styles.asks}>{reading.answers.map(({ text, who }) => <li key={who[0]}>{text}<small>{who.length > 1 ? `${who.length} em viết giống nhau, ` : ""}mã số {who.join(", ")}</small></li>)}</ul>
       </section>}
 
       <section className={styles.section} aria-labelledby="ds">

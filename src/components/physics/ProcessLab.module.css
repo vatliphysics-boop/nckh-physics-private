@@ -27,14 +27,14 @@
 .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
 .figure { margin: 0; min-width: 0; }
 .figure svg { width: 100%; display: block; background: #0c2434; border-radius: 12px; }
-.figure figcaption { margin-top: 8px; font-size: 14px; line-height: 1.6; }
+.figure figcaption { margin-top: 8px; font-size: .9688rem; line-height: 1.6; }
 .metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(135px,1fr)); gap: 10px; padding: 0; }
 .metrics div { background: #e5f2f2; border-radius: 10px; padding: 12px; }
-.metrics dt { font-size: 13px; }
-.metrics dd { margin: 5px 0 0; font-size: 19px; font-weight: 650; }
-.note { font-size: 14px; line-height: 1.7; padding: 12px 0; }
+.metrics dt { font-size: .9062rem; }
+.metrics dd { margin: 5px 0 0; font-size: 1.25rem; font-weight: 650; }
+.note { font-size: .9688rem; line-height: 1.7; padding: 12px 0; }
 .table { overflow-x: auto; margin: 16px 0; }
-.table table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.table table { border-collapse: collapse; width: 100%; font-size: .9688rem; }
 .table :is(th,td) { text-align: left; padding: 9px; border-bottom: 1px solid #c5d8e0; }
 .prompt { background: #fff4df; border-left: 4px solid #b87722; padding: 12px 16px; line-height: 1.7; }
 .lab :global(.physics-note) { color: #385262; }
@@ -42,12 +42,12 @@
 
 .responsiveVisual { container: process-visual / inline-size; min-width: 0; }
 .visualPanel { margin: 0 0 16px; padding: 12px; border-radius: 12px; background: #0c2434; color: #e5f4fa; min-width: 0; }
-.chartTitle { margin: 0 0 10px; color: #effbff; font-size: 16px; font-weight: 650; line-height: 1.5; }
-.axisCaption { margin: 0 0 10px; text-align: center; color: #d3e4ed; font-size: 14px; line-height: 1.5; }
-.visualLegend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; line-height: 1.5; color: #d9eaf2; }
+.chartTitle { margin: 0 0 10px; color: #effbff; font-size: 1.0625rem; font-weight: 650; line-height: 1.5; }
+.axisCaption { margin: 0 0 10px; text-align: center; color: #d3e4ed; font-size: .9688rem; line-height: 1.5; }
+.visualLegend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .9688rem; line-height: 1.5; color: #d9eaf2; }
 .visualLegend span { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .visualLegend i { flex: 0 0 14px; width: 14px; height: 10px; border-radius: 2px; }
-.visualPanel .chartCaption { margin: 10px 0 0; color: #d3e4ed; font-size: 14px; line-height: 1.5; }
+.visualPanel .chartCaption { margin: 10px 0 0; color: #d3e4ed; font-size: .9688rem; line-height: 1.5; }
 .responsiveVisual .compactSvg { display: block; max-width: 360px; margin-inline: auto; }
 .responsiveVisual .wideSvg { display: none; }
 @container process-visual (min-width: 560px) {

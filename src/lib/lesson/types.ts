@@ -96,7 +96,7 @@ export type Block = Base & (
   | { type: "clip"; src: string; poster: string; captions: string; seconds: number }
   | { type: "activity"; activity: CanonicalActivityKey; prompts: ReflectPrompt[] }
   | { type: "group"; tool: "mindmap" | "roleplay" | "game" }
-  | { type: "infographic"; view: "rays" | "sheet" | "history" }
+  | { type: "infographic"; view: "rays" | "sheet" | "history"; /** Câu vận dụng vào đời sống, học sinh trả lời sau khi xem hình. */ ask: string }
 );
 export type BlockOf<T extends Block["type"]> = Extract<Block, { type: T }>;
 

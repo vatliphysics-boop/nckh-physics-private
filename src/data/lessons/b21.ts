@@ -322,7 +322,8 @@ export const B21: Lesson = {
       id: "lichsu", stage: "sau", act: "3.1", type: "infographic", view: "history", kind: "infographic", yc: ["YC1", "YC3"],
       title: "Dòng thời gian tìm ra hạt nhân", minutes: 5,
       lead: "Bốn mốc, mỗi mốc có một bằng chứng làm người ta đổi ý.",
-      product: "Một mốc em thấy bất ngờ nhất và lí do",
+      product: "Một ví dụ dùng đồng vị ngoài đời, kèm kí hiệu hạt nhân",
+      ask: "Vận dụng: ngày nay người ta dùng đồng vị vào việc gì? Nêu một ví dụ ngoài đời, ghi kí hiệu hạt nhân, số proton và số neutron của đồng vị đó.",
       teacher: "Dùng để bàn về cách khoa học thay đổi khi có bằng chứng mới.",
     },
     {

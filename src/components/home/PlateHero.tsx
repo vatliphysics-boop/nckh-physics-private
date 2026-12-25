@@ -106,10 +106,10 @@ export function PlateHero() {
     <div className={styles.heroInner}>
       <div className={styles.copy}>
         <h1 id="hero-title"><span>Một hạt thì không đoán được.</span> Tám trăm hạt thì được.</h1>
-        <p className={styles.lead}>Học liệu chương Vật lí hạt nhân lớp 12. Mỗi bài có sẵn việc trước giờ, trên lớp và sau giờ. Mở là dùng, không cần tài khoản.</p>
+        <p className={styles.lead}>Học liệu chương Vật lí hạt nhân lớp 12: phim, mô phỏng, giáo án cho năm bài. Mở là dùng, không cần tài khoản.</p>
         <div className={styles.actions}>
-          <Link href="/bai-hoc/B23" className={styles.main}>Mở bài Hiện tượng phóng xạ</Link>
-          <Link href="/giao-vien" className={styles.side}>Dành cho giáo viên</Link>
+          <Link href="/giao-vien" className={styles.main}><b>Dành cho giáo viên</b><small>Tải giáo án, gửi bài cho lớp</small></Link>
+          <Link href="/bai-hoc" className={styles.side}><b>Học sinh vào học</b><small>Chọn một trong năm bài</small></Link>
         </div>
       </div>
       <figure className={styles.film}>

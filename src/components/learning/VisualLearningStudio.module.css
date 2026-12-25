@@ -10,10 +10,10 @@
 .studio .lessonCard > span { color: var(--color-primary); }
 .studio .lessonCard[aria-current="page"] { border: 2px solid var(--color-primary); padding: 13px; background: var(--color-primary-soft); color: var(--text-primary); }
 .studio:global(.projection-mode) .lessons { display: none; }
-.studio:global(.projection-mode) .header h1 { font-size: 24px; }
+.studio:global(.projection-mode) .header h1 { font-size: 1.5rem; }
 .introCard { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 12px; padding: clamp(16px, 2vw, 22px); margin-bottom: 18px; }
-.introHeading { margin: 0 0 4px; font-size: 20px; color: var(--text-primary); }
-.introGoal { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--text-secondary); }
+.introHeading { margin: 0 0 4px; font-size: 1.25rem; color: var(--text-primary); }
+.introGoal { margin: 0; font-size: 1rem; line-height: 1.65; color: var(--text-secondary); }
 .intro {
   display: flex;
   align-items: flex-start;

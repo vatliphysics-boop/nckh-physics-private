@@ -23,7 +23,7 @@ const nhieu = text => Array.isArray(text) ? text : [text];
 /* ---------- Mục I, II ---------- */
 const VAT_LI = { N: "Nhận thức vật lí", T: "Tìm hiểu thế giới tự nhiên dưới góc độ vật lí", V: "Vận dụng kiến thức, kĩ năng đã học" };
 const dau = ({ so, ten, trang, thoigian }) => [
-  table([8.6, 7.9], [[["**Trường:** ……………………………", "**Tổ:** …………………………………"], ["**Giáo viên:** …………………………", "**Lớp:** ………   **Ngày dạy:** …………"]]], { head: false, borders: false, size: 12.5 }),
+  table([8.6, 7.9], [[["**Trường:** ……………………………", "**Tổ:** …………………………………"], ["**Họ và tên giáo viên:** …………………", "**Lớp:** ………   **Ngày dạy:** …………"]]], { head: false, borders: false, size: 12.5 }),
   gap(140), title("KẾ HOẠCH BÀI DẠY", 15), title(`BÀI ${so}. ${ten.toUpperCase()}`, 16),
   p(`Môn học: Vật lí; lớp 12. SGK Kết nối tri thức với cuộc sống, trang ${trang}`, { align: "center", after: 30 }), p("Mô hình tổ chức: lớp học đảo ngược", { align: "center", after: 30 }), p(`Thời gian thực hiện: ${thoigian}`, { align: "center", after: 140 }),
 ];
@@ -58,8 +58,11 @@ function bangTomTat(bai) {
 const BUOC = [["giao", "Chuyển giao nhiệm vụ"], ["lam", "Thực hiện nhiệm vụ"], ["baocao", "Báo cáo, thảo luận"], ["ketluan", "Kết luận, nhận định"]];
 /** Nhiều câu trả lời thì nhãn đứng riêng một dòng, các câu thụt vào bên dưới. */
 const muc = (nhan, text) => { const dong = nhieu(text), rieng = /^\*\*/.test(dong[0]), [first, ...rest] = rieng ? ["", ...dong] : dong; return [p(`**${nhan}:** ${first}`.trim(), { after: 50, before: 40, keep: rieng }), ...rest.map(x => typeof x === "string" ? p(x, { indent: .8, after: 50 }) : [x, gap(80)])]; };
-/** Một hoạt động. phieu nằm trong mục nội dung. Pha 2 trình bày bốn bước thành bảng cho dễ nhìn khi đứng lớp. */
-function hoatDong(h) {
+/** Một hoạt động. phieu nằm trong mục nội dung. Pha 2 trình bày bốn bước thành bảng cho dễ nhìn khi đứng lớp.
+ *  hotro: khó khăn dự kiến và cách giúp, nối vào bước 2. nhanxet: câu GV đánh giá kết quả của HS, mở đầu bước 4, bắt buộc với hoạt động trên lớp. */
+function hoatDong(bai, goc) {
+  if (goc.pha === 2 && !goc.nhanxet) throw new Error(`Bài ${bai.so}: hoạt động ${goc.so} thiếu câu GV nhận xét, đánh giá ở bước 4`);
+  const h = { ...goc, lam: [...nhieu(goc.lam), ...nhieu(goc.hotro ?? [])], ketluan: [...(goc.nhanxet ? [`${goc.nhanxet} (${tenRubric(bai, goc)}).`] : []), ...nhieu(goc.ketluan)] };
   return [h3(`Hoạt động ${h.so}. ${h.ten} (${h.phut} phút)`), p(`**a) Mục tiêu:** ${nhieu(h.muctieu).join(" ")}`, { after: 50, keep: true }), ...muc("b) Nội dung", h.noidung), ...(h.phieu ? [h.phieu, gap(90)] : []), ...muc("c) Sản phẩm", h.sanpham),
     p("**d) Tổ chức thực hiện**", { after: 50, before: 40, keep: true }),
     ...(h.pha === 2 ? [table([4, 12.5], [["Bước thực hiện", "Nội dung các bước"], ...BUOC.map(([k, ten], i) => [`**Bước ${i + 1}. ${ten}**`, h[k]])], { size: 12 }), gap(90)]
@@ -71,7 +74,7 @@ function chiTiet(bai) {
     const moi = [];
     if (nhom[0] !== String(h.pha)) moi.push(p(`**PHA ${h.pha}. ${PHA[h.pha].toUpperCase()}**`, { before: 160, after: 60, keep: true }));
     if (h.tiet && nhom !== `${h.pha}.${h.tiet}`) moi.push(p(`**${bai.hoatDong.some(x => x.tiet > 1) ? `Tiết ${h.tiet}. ` : ""}${bai.tiet[h.tiet - 1]}**`, { align: "center", before: 100, after: 60, keep: true }));
-    nhom = `${h.pha}.${h.tiet ?? ""}`; return [...moi, ...hoatDong(h)];
+    nhom = `${h.pha}.${h.tiet ?? ""}`; return [...moi, ...hoatDong(bai, h)];
   })];
 }
 export const phieuDanDo = (bai, ten, muc) => box(`PHIẾU DẶN DÒ NHIỆM VỤ TRƯỚC KHI ĐẾN LỚP. BÀI ${bai}: ${ten.toUpperCase().replace(/ (?=\S+$)/, "\u00A0")}`, muc, { size: 12, split: false });

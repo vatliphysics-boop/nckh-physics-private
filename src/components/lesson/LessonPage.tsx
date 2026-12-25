@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { LESSONS, LESSON_LIST } from "@/data/lessons/all";
 import { blockArt, COVER, type ArtName } from "@/data/lessons/art";
 import { OUTCOMES } from "@/lib/lesson/outcomes";
+import { tidyClass } from "@/lib/lesson/class-view";
 import { blockDone, CLASS_PATTERN, deploymentId } from "@/lib/lesson/submission";
 import { requiredIds } from "@/lib/lesson/scoring";
 import { MATERIAL_KINDS, STAGES, type Block, type Lesson, type LessonCode, type Stage } from "@/lib/lesson/types";
@@ -21,6 +22,12 @@ import { SubmitPanel } from "./SubmitPanel";
 import { savedWork, setIdentity, useWork, type WorkApi } from "./work";
 import styles from "./lesson.module.css";
 import shell from "./step.module.css";
+
+/** Toàn màn hình của trình duyệt. Máy không có chức năng này thì vẫn trình chiếu trong cửa sổ. */
+const onFull = (notify: () => void) => { document.addEventListener("fullscreenchange", notify); return () => document.removeEventListener("fullscreenchange", notify); };
+const fullState = () => (document.fullscreenElement ? "full" : document.fullscreenEnabled ? "window" : "none");
+const enterFull = () => { document.documentElement.requestFullscreen?.().catch(() => { /* Trình duyệt từ chối: giữ nguyên cửa sổ. */ }); };
+const leaveFull = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => { /* Đã thoát từ trước. */ }); };
 
 const SUBMIT = "nop";
 type Step = { id: string; title: string; art: ArtName; block?: Block };
@@ -55,10 +62,12 @@ function TeacherNote({ block }: { block: Block }) {
 }
 
 /** Mỗi chặng là một chuỗi bước. Màn hình chỉ hiện một bước, bước đã mở vẫn được giữ nguyên khi quay lại. */
-export function LessonPage({ code, stage, klass, deployment, teacherView }: { code: LessonCode; stage: Stage; klass?: string; deployment?: string; teacherView?: boolean }) {
+export function LessonPage({ code, stage, klass, deployment, teacherView, startPresent }: { code: LessonCode; stage: Stage; klass?: string; deployment?: string; teacherView?: boolean; /** Mở ra là trình chiếu ngay, dùng cho nút ở trang giáo viên. */ startPresent?: boolean }) {
   const lesson = LESSONS[code], work = useWork(code), hash = useHash();
   const [teacher, setTeacher] = useState(!!teacherView);
-  const [present, setPresent] = useState(false);
+  const [present, setPresent] = useState(!!startPresent);
+  const screen = useSyncExternalStore(onFull, fullState, () => "none");
+  const start = () => { setPresent(true); enterFull(); }, stop = () => { setPresent(false); leaveFull(); };
   const steps = useMemo<Step[]>(() => {
     const blocks = lesson.blocks.filter(b => b.stage === stage), step = (b: Block): Step => ({ id: b.id, title: b.title, art: blockArt(code, b.id), block: b });
     return [...blocks.filter(b => !b.extra).map(step), { id: SUBMIT, title: "Nộp bài", art: "nop-bai" }, ...blocks.filter(b => b.extra).map(step)];
@@ -71,7 +80,8 @@ export function LessonPage({ code, stage, klass, deployment, teacherView }: { co
 
   useEffect(() => {
     const id = deployment ? deploymentId(deployment) : null;
-    if (klass && CLASS_PATTERN.test(klass)) setIdentity({ klass, ...(id ? { deployment: id } : {}) });
+    const room = tidyClass(klass ?? "");
+    if (CLASS_PATTERN.test(room)) setIdentity({ klass: room, ...(id ? { deployment: id } : {}) });
   }, [klass, deployment]);
   /* Mở lại bài đang làm dở thì vào đúng bước chưa xong. */
   useEffect(() => {
@@ -96,7 +106,7 @@ export function LessonPage({ code, stage, klass, deployment, teacherView }: { co
     const key = (event: KeyboardEvent) => {
       if ((event.target as Element).closest("input, textarea, select, video")) return;
       const to = event.key === "ArrowRight" || event.key === "PageDown" ? index + 1 : event.key === "ArrowLeft" || event.key === "PageUp" ? index - 1 : null;
-      if (event.key === "Escape") setPresent(false);
+      if (event.key === "Escape") { setPresent(false); leaveFull(); }
       if (to !== null && steps[to]) { moved.current = true; goTo(steps[to].id); }
     };
     window.addEventListener("keydown", key);
@@ -118,8 +128,10 @@ export function LessonPage({ code, stage, klass, deployment, teacherView }: { co
       </button>
     </li>;
   };
+  /* Thầy cô đang đứng lớp thì nút trình chiếu nằm ngay đầu trang. Học sinh tự học ở nhà thì các nút này nằm dưới danh sách bước. */
+  const leading = stage === "trong" || !!teacherView;
   const tools = <>
-    <button type="button" onClick={() => setPresent(true)}>Trình chiếu</button>
+    <button type="button" className={shell.show} onClick={start}>Trình chiếu</button>
     <button type="button" aria-pressed={teacher} onClick={() => setTeacher(!teacher)}>{teacher ? "Ẩn gợi ý giáo viên" : "Gợi ý cho giáo viên"}</button>
     {lesson.worksheet && <a href={lesson.worksheet} target="_blank" rel="noreferrer">Phiếu giấy (PDF)</a>}
   </>;
@@ -130,12 +142,12 @@ export function LessonPage({ code, stage, klass, deployment, teacherView }: { co
       <Art name={COVER[code]} plain eager className={shell.cover} />
       <div className={shell.headInner}>
         <div className={shell.title}>
-          <p><Link href="/bai-hoc">Bài học</Link> / Bài {code.slice(1)}, SGK trang {lesson.pages}</p>
+          <p><Link href="/bai-hoc">Bài học</Link> / Bài {code.slice(1)}, SGK <span className={shell.whole}>trang {lesson.pages}</span></p>
           <h1>{lesson.title}</h1>
           <p className={shell.question}>{lesson.question}</p>
           {!teacher && <SharedDevice code={code} />}
         </div>
-        <nav className={shell.stages} aria-label="Ba chặng của bài">
+        <div className={shell.headRow}><nav className={shell.stages} aria-label="Ba chặng của bài">
           {STAGES.map(item => {
             const list = lesson.blocks.filter(b => b.stage === item.id && counts(b)), done = list.filter(b => blockDone(b, work.last)).length;
             return <Link key={item.id} href={`/bai-hoc/${code}?giai-doan=${item.id}`} aria-current={item.id === stage ? "page" : undefined}>
@@ -143,13 +155,14 @@ export function LessonPage({ code, stage, klass, deployment, teacherView }: { co
             </Link>;
           })}
         </nav>
+        {leading && <div className={shell.headTools}>{tools}</div>}</div>
       </div>
     </header>
 
     <div className={shell.layout}>
       <nav className={shell.rail} aria-label="Các bước của phần này">
         <ol>{steps.map(row)}</ol>
-        <div className={shell.tools}>{tools}</div>
+        {!leading && <div className={shell.tools}>{tools}</div>}
         <details className={shell.goals}><summary>Học xong em làm được gì?</summary>{goals}</details>
       </nav>
       <div className={shell.stage} ref={top}>
@@ -173,7 +186,7 @@ export function LessonPage({ code, stage, klass, deployment, teacherView }: { co
 
     <div className={shell.bar}><div className={shell.barInner}>
       <button type="button" className={shell.back} aria-label="Quay lại" disabled={index === 0} onClick={() => move(steps[index - 1].id)}><span aria-hidden="true">←</span><span>Quay lại</span></button>
-      {present ? <button type="button" className={shell.back} onClick={() => setPresent(false)}><span>Thoát trình chiếu</span></button> : <Helper lesson={lesson} stage={stage} work={work} />}
+      {present ? <><button type="button" className={shell.back} onClick={stop}><span>Thoát trình chiếu</span></button>{screen === "window" && <button type="button" className={shell.back} onClick={enterFull}><span>Toàn màn hình</span></button>}</> : <Helper lesson={lesson} stage={stage} work={work} />}
       <span className={shell.where} role="status">{current.block?.extra ? "Xem thêm" : `Bước ${index + 1}/${steps.length - extras.length}`}</span>
       {!onward ? <button type="button" className={shell.next} data-quiet={!finished(current)} onClick={() => move(following.id)}><span>Bước tiếp theo</span><span aria-hidden="true">→</span></button>
         : nextStage ? <Link className={shell.next} data-quiet={current.id === SUBMIT} href={`/bai-hoc/${code}?giai-doan=${nextStage.id}`}><span>Phần {nextStage.name.toLowerCase()}</span><span aria-hidden="true">→</span></Link>
