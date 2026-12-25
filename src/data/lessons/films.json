@@ -17,20 +17,20 @@
   },
   "B22": {
     "title": "Vụ mất trộm trên bàn cân",
-    "seconds": 191.14,
+    "seconds": 191.69,
     "checkpoints": {
-      "hutkhoi": 29.1,
-      "emc": 49.79,
-      "rieng": 89.18,
-      "phanhach": 128.85,
-      "mattroi": 156.17
+      "hutkhoi": 29.65,
+      "emc": 50.34,
+      "rieng": 89.73,
+      "phanhach": 129.4,
+      "mattroi": 156.72
     },
     "resume": {
-      "hutkhoi": 32.1,
-      "emc": 52.79,
-      "rieng": 92.18,
-      "phanhach": 131.85,
-      "mattroi": 159.17
+      "hutkhoi": 32.65,
+      "emc": 53.34,
+      "rieng": 92.73,
+      "phanhach": 132.4,
+      "mattroi": 159.72
     }
   },
   "B23": {

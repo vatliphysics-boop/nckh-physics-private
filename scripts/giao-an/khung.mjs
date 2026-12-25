@@ -4,17 +4,17 @@ import { AlignmentType, BorderStyle, Document, Footer, HeadingLevel, ImageRun, L
 
 const FONT = "Times New Roman", CM = 567;
 export const WIDTH = 16.5; // bề rộng phần chữ, cm
-const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", SUB = "₀₁₂₃₄₅₆₇₈₉₊₋", PLAIN = "0123456789+–";
+const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", SUB = "₀₁₂₃₄₅₆₇₈₉₊₋", PLAIN = "0123456789+−";
 /** Không để dòng ngắt giữa một số (5 730), giữa số và đơn vị (180 s) hoặc giữa hai vế một đẳng thức ngắn (Z = 79). */
-const lienSo = text => text.replace(/([A-Za-zλ]) = (?=\d)/g, "$1\u00A0=\u00A0").replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00A0").replace(/(\d) (?=(?:s|Bq|MeV|MW|MJ|J|u|kg|g|m|cm|mm|C|%)(?![\p{L}\d]))/gu, "$1\u00A0");
+const lienSo = text => text.replace(/([A-Za-zλ]) = (?=\d)/g, "$1\u00A0=\u00A0").replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00A0").replace(/(\d) (?=(?:s|Bq|MeV|MW|MJ|J|amu|fm|kg|g|m|cm|mm|C|%|năm|giờ|phút|ngày|giây|tấn)(?![\p{L}\d]))/gu, "$1\u00A0");
 /** Chữ có đánh dấu: **đậm**, //nghiêng//, ^(trên), _(dưới), \\_ là gạch dưới thật. Chỉ số Unicode đổi thành chỉ số thật để in rõ. */
 export function runs(text, base = {}) {
   const out = []; let bold = false, italics = false;
   const push = (t, extra = {}) => { if (t) out.push(new TextRun({ text: t.replaceAll("\uE000", "_"), font: FONT, ...base, ...(bold ? { bold: true } : {}), ...(italics ? { italics: true } : {}), ...extra })); };
-  for (const piece of lienSo(String(text)).replaceAll("\\_", "\uE000").split(/(\*\*|\/\/|\^\([^)]*\)|_\([^)]*\)|ᴬ|(?<=[A-Za-z\u1D2C])_(?:lk|[A-Za-z])(?![A-Za-z])|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+|[₀₁₂₃₄₅₆₇₈₉₊₋]+)/)) {
+  for (const piece of lienSo(String(text)).replaceAll("\\_", "\uE000").split(/(\*\*|\/\/|\^\([^)]*\)|_\([^)]*\)|ᴬ|(?<=[A-Za-z\u1D2C])_(?:lkr|lk|[A-Za-z])(?![A-Za-z])|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+|[₀₁₂₃₄₅₆₇₈₉₊₋]+)/)) {
     if (piece === "**") bold = !bold;
     else if (piece === "//") italics = !italics;
-    else if (/^\^\(/.test(piece)) push(piece.slice(2, -1), { superScript: true });
+    else if (/^\^\(/.test(piece)) push(piece.slice(2, -1).replaceAll("–", "−"), { superScript: true });
     else if (/^_\(/.test(piece)) push(piece.slice(2, -1), { subScript: true });
     else if (piece === "ᴬ") push("A", { superScript: true });
     else if (/^_[A-Za-z]/.test(piece)) push(piece.slice(1), { subScript: true });

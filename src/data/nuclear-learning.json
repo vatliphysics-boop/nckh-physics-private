@@ -79,7 +79,7 @@
       "Phản ứng hạt nhân biến đổi hạt nhân. Trong các phương trình phổ thông phải bảo toàn tổng số khối A và tổng điện tích Z; không suy ra từng nguyên tố hay số neutron đều bất biến.",
       "Ví dụ: ⁴₂He + ¹⁴₇N → ¹⁷₈O + ¹₁p. Hai vế có tổng A = 18 và Z = 9.",
       "Độ hụt khối Δm = Zm_p + (A − Z)m_n − m_hạt_nhân. Nếu bảng cho khối lượng nguyên tử trung hòa cần dùng khối lượng nguyên tử hydrogen và xử lí electron nhất quán.",
-      "Năng lượng liên kết E_lk = Δm c². Khi Δm tính theo u thì E_lk(MeV) ≈ Δm(u) × 931,5. Năng lượng liên kết riêng = E_lk/A, không phải E_lk/Z.",
+      "Năng lượng liên kết E_lk = Δm c². Khi Δm tính theo amu thì E_lk (MeV) ≈ Δm (amu) × 931,5. Năng lượng liên kết riêng = E_lk/A, không phải E_lk/Z.",
       "Vùng hạt nhân trung bình quanh sắt và nickel có năng lượng liên kết riêng lớn. Không dùng duy nhất số khối để kết luận mọi hạt nhân đều bền.",
       "Phân hạch: hạt nhân nặng tách thành các mảnh nhẹ hơn và có thể sinh neutron tiếp tục gây phân hạch. k < 1: giảm; k ≈ 1: duy trì; k > 1: tăng trong mô hình dây chuyền.",
       "Nhiệt hạch: các hạt nhân nhẹ kết hợp. Ví dụ D–T cho helium-4, neutron và khoảng 17,6 MeV. Mặt trời chủ yếu dùng chuỗi proton–proton, khác ví dụ D–T.",
@@ -91,18 +91,18 @@
       "Thử mức năng lượng tới thấp/cao trong nhiệt hạch; ghi giới hạn của mô hình."
     ],
     "during": [
-      "Giải Δm = 0,030 u cho hạt nhân A = 4. Tính E_lk và E_lk/A, ghi đúng đơn vị.",
+      "Giải Δm = 0,030 amu cho hạt nhân A = 4. Tính E_lk và E_lk/A, ghi đúng đơn vị.",
       "Nhóm so sánh phân hạch và nhiệt hạch theo hạt ban đầu, sản phẩm, điều kiện và năng lượng.",
       "Điều chỉnh thanh hấp thụ trong mô hình; giải thích điều gì làm số neutron tiếp tục phản ứng thay đổi."
     ],
     "after": [
       "Tự tạo một phương trình còn thiếu một hạt, xác định A và Z của hạt đó.",
-      "Với m_trước − m_sau = 0,010 u, xác định dấu Q và năng lượng tỏa ra.",
+      "Với m_trước − m_sau = 0,010 amu, xác định dấu Q và năng lượng tỏa ra.",
       "Sửa phát biểu ‘năng lượng liên kết càng lớn thì mọi hạt nhân càng bền’ bằng tiêu chí phù hợp."
     ],
     "quiz": [
       {
-        "question": "Độ hụt khối 0,010 u tương ứng năng lượng liên kết bao nhiêu?",
+        "question": "Độ hụt khối 0,010 amu tương ứng năng lượng liên kết bao nhiêu?",
         "options": [
           "0,010 MeV",
           "9,315 MeV",
@@ -292,7 +292,7 @@
       "Với dữ liệu H(t), H giảm một nửa sau T trong mô hình một đồng vị. H₀ = 151 Bq, H(30 s) = 85 Bq và H(60 s) = 55 Bq nên thời điểm đạt H₀/2 = 75,5 Bq nằm giữa 30 và 60 s.",
       "Có thể nội suy giữa hai điểm để có ước lượng sơ bộ, rồi thử đường cong mũ và xem sai khác. Nội suy không phải kết quả đo chính xác tuyệt đối.",
       "Biến đổi ln(H/H₀) = −λt khi H > 0; đồ thị log có hệ số góc −λ, T = ln2/λ. Phải nêu cách xử lí sai số và nền đếm nếu có dữ liệu thực.",
-      "1 u c² ≈ 931,5 MeV; 1 MeV ≈ 1,602 × 10^(−13) J. Cộng khối lượng nhất quán, tránh trộn khối lượng nguyên tử với khối lượng hạt nhân.",
+      "1 amu·c² ≈ 931,5 MeV; 1 MeV ≈ 1,602 × 10^(−13) J. Cộng khối lượng nhất quán, tránh trộn khối lượng nguyên tử với khối lượng hạt nhân.",
       "Sản phẩm bài học gồm bảng số liệu, đồ thị có trục/đơn vị, phép tính và lời giải thích. Điểm trò chơi chỉ dùng tự kiểm tra, không tự chuyển thành điểm chính thức.",
       "Với một đồng vị, N(t) = N₀·2^(−t/T) và H(t) = λN(t), λ = ln2/T. N là số hạt chưa phân rã; H là số phân rã mỗi giây (Bq). Khi λ không đổi, N và H cùng giảm một nửa sau T; không nhầm số hạt với tốc độ phân rã."
     ],

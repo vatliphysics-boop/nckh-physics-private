@@ -45,12 +45,12 @@ export const TRANG = [
     { anh: "google-sheet", rong: 92 },
     { nho: "Lúc cấp quyền, Google có thể báo “Google chưa xác minh ứng dụng này”. Đoạn mã này do chính thầy cô dán và chạy trong tài khoản của thầy cô. Bấm **Nâng cao**, bấm dòng **Đi tới** tên dự án, rồi **Cho phép**." }] },
   { phan: "Giáo viên", ten: "Dạy trên lớp", dan: "Vào **Bài học**, mở bài sắp dạy.", khoi: [
-    { anh: "len-lop", rong: 71 },
+    { anh: "len-lop", rong: 63 },
     { buoc: ["Chọn phần **Trên lớp**.", "Chọn hoạt động ở cột trái, đã xếp sẵn theo tiết.", "Bấm **Bước tiếp theo** để sang việc kế."] },
     { muc: "Chiếu cho cả lớp xem" },
     { chu: "Bấm nút vàng **Trình chiếu** ở đầu trang, hoặc nút Trình chiếu ở việc 4 của trang Giáo viên. Chữ to hơn, menu được ẩn đi." },
     { anh: "trinh-chieu", rong: 57 },
-    { buoc: ["Lùi một bước.", "Thoát trình chiếu, hoặc bấm phím Esc.", "Phóng kín màn hình, giấu thanh địa chỉ của trình duyệt.", "Sang bước kế. Phím mũi tên và bút trình chiếu cũng dùng được."] }] },
+    { buoc: ["Lùi một bước.", "**Chốt kiến thức**: cả màn hình thành phần ghi vở, cùng câu chữ với Bước 4 trong giáo án. Bấm lần nữa để về hoạt động.", "Thoát trình chiếu, hoặc bấm phím Esc.", "Phóng kín màn hình, giấu thanh địa chỉ của trình duyệt.", "Sang bước kế. Phím mũi tên và bút trình chiếu cũng dùng được."] }] },
   { phan: "Giáo viên", ten: "Xem gợi ý khi đang dạy", dan: "Hoạt động nào cũng có gợi ý riêng cho giáo viên.", khoi: [
     { anh: "cong-cu-gv", rong: 100 },
     { buoc: ["Mở chế độ trình chiếu.", "Hiện hoặc ẩn gợi ý. Lúc trình chiếu, web tự ẩn phần này.", "Mở phiếu giấy khi thiếu máy hoặc mất mạng.", "Khung gợi ý: thầy cô làm gì, sản phẩm cần có, trang sách giáo khoa, yêu cầu cần đạt."] },
@@ -77,11 +77,11 @@ export const TRANG = [
     { buoc: ["Bỏ dấu ở hoạt động không dạy.", "Sửa số phút. Tổng của từng tiết hiện ở góc phải, quá 45 phút thì web báo.", "Chuyển hoạt động sang tiết khác.", "Điền thông tin lớp rồi tải bản Word."] },
     { nho: "Đây là bản rút gọn để mang lên lớp. Giáo án đầy đủ theo Công văn 5512 tải ở trang 4." }] },
   { phan: "Giáo viên", ten: "Tạo đề kiểm tra", dan: "Vào **Giáo viên**, chọn **Tạo đề kiểm tra**.", khoi: [
-    { anh: "tao-de", rong: 84 },
+    { anh: "tao-de", rong: 73 },
     { buoc: ["Chọn cỡ đề có sẵn, hoặc tự đặt từ đầu.", "Sửa số câu theo bài và theo mức. Số nhỏ bên dưới là số câu đang có.", "Bấm **Chọn câu**, rồi tải đề, đáp án, ma trận và bản đặc tả."] },
     { anh: "doi-cau", rong: 54 },
     { buoc: ["Hiện đáp án để đọc lại.", "Câu nào chưa ưng thì bấm **Đổi câu khác**."] },
-    { nho: "Đọc lại từng câu trước khi in. Muốn sửa chữ thì sửa trong tệp Word." }] },
+    { nho: "Đọc lại từng câu trước khi in. Muốn sửa chữ thì sửa trong tệp Word. Cần đề ôn nhanh thì vào **Kho học liệu**, ngăn **Tài liệu in**: có sẵn bốn đề luyện tập kèm đáp án." }] },
   { phan: "Giáo viên", ten: "Tìm riêng một học liệu", dan: "Vào **Kho học liệu**.", khoi: [
     { anh: "kho", rong: 92 },
     { buoc: ["Lọc theo bài.", "Gõ từ cần tìm, không cần gõ dấu.", "Hoặc mở một ngăn: phim, mô phỏng, infographic, tình huống, trò chơi, tài liệu in."] },
@@ -89,12 +89,12 @@ export const TRANG = [
 
   { phan: "Học sinh", ten: "Làm bài trên điện thoại", dan: "Hai trang này in ra phát cho lớp được.", khoi: [
     { dienThoai: [["hs-mo", "Mở link thầy cô gửi, hoặc quét mã QR. Làm xong một bước thì bấm **Bước tiếp theo**."], ["hs-phim", "Xem phim. Phim tự dừng để hỏi. Em trả lời, đọc phản hồi rồi bấm **Xem tiếp**."], ["hs-doan", "Với mô phỏng, em ghi dự đoán trước rồi mới chạy. Đoán sai cũng không sao."]] },
-    { muc: "Năm điều nên biết" },
-    { y: ["Link mở ngay trong Zalo thì bấm dấu ba chấm ở góc trên, chọn mở bằng trình duyệt của máy. Phim chạy tốt hơn, bài cũng lưu chắc hơn.", "Bài tự lưu trên máy em đang dùng. Tắt web rồi mở lại vẫn còn, miễn là cùng máy và cùng trình duyệt.", "Câu trả lời đầu tiên được giữ lại, để cuối bài em so với lần sửa và thấy mình đổi cách hiểu ở đâu.", "Phim không chạy hoặc mạng yếu thì bấm **Đọc bản chữ**.", "Nghe phim nên đeo tai nghe. Phim có phụ đề, bật ở góc dưới khung phim."] }] },
+    { muc: "Sáu điều nên biết" },
+    { y: ["Chọn sai lần đầu, web hỏi lại một câu để em tự nghĩ rồi chọn lại. Sai lần nữa, hoặc bấm **Xem giải thích**, mới có lời giải.", "Link mở ngay trong Zalo thì bấm dấu ba chấm ở góc trên, chọn mở bằng trình duyệt của máy. Phim chạy tốt hơn, bài cũng lưu chắc hơn.", "Bài tự lưu trên máy em đang dùng. Tắt web rồi mở lại vẫn còn, miễn là cùng máy và cùng trình duyệt.", "Câu trả lời đầu tiên được giữ lại, để cuối bài em so với lần sửa và thấy mình đổi cách hiểu ở đâu.", "Phim không chạy hoặc mạng yếu thì bấm **Đọc bản chữ**.", "Nghe phim nên đeo tai nghe. Phim có phụ đề, bật ở góc dưới khung phim."] }] },
   { phan: "Học sinh", ten: "Hỏi gợi ý và nộp bài", dan: "", khoi: [
-    { dienThoai: [["hs-goi-y", "Vướng thì bấm **Hỏi gợi ý**. Em ghi điều đã thử, chỗ còn vướng, rồi bấm **Xin gợi ý**."], ["hs-nop", "Tới bước **Nộp bài**: gõ tên lớp, mã số thầy cô phát, rồi bấm nút nộp."], ["hs-ma", "Nếu web hiện **mã kết quả**, bấm **Gửi cho thầy cô** rồi chọn Zalo, hoặc bấm **Sao chép mã** rồi tự dán."]] },
+    { dienThoai: [["hs-goi-y", "Vướng thì bấm **Hỏi gợi ý**. Em ghi điều đã thử, chỗ còn vướng, rồi bấm **Xin gợi ý**. Chưa trúng thì chọn ý khác trong danh sách."], ["hs-nop", "Tới bước **Nộp bài**: gõ tên lớp, mã số thầy cô phát, rồi bấm nút nộp."], ["hs-ma", "Nếu web hiện **mã kết quả**, bấm **Gửi cho thầy cô** rồi chọn Zalo, hoặc bấm **Sao chép mã** rồi tự dán."]] },
     { muc: "Khi nộp bài" },
-    { y: ["Chỉ ghi lớp và mã số. Không ghi họ tên, số điện thoại hay email.", "Chưa làm hết vẫn nộp được. Làm thêm thì nộp lại, thầy cô lấy lần mới nhất.", "Đang nộp mà mất mạng thì bài vẫn nằm trong máy. Có mạng, em mở lại trang này là bài tự gửi.", "Gợi ý có lúc lệch câu hỏi. Em đối chiếu sách giáo khoa trước khi ghi vào bài."] }] },
+    { y: ["Chỉ ghi lớp và mã số. Không ghi họ tên, số điện thoại hay email.", "Chưa làm hết vẫn nộp được. Làm thêm thì nộp lại, thầy cô lấy lần mới nhất.", "Đang nộp mà mất mạng thì bài vẫn nằm trong máy. Có mạng, em mở lại trang này là bài tự gửi.", "Trợ lí tìm theo từ khoá nên có lúc hiểu chưa trúng. Em đối chiếu sách giáo khoa trước khi ghi vào bài."] }] },
   { phan: "Khi cần", ten: "Khi gặp trục trặc", dan: "", khoi: [
     { bang: [["Chuyện gì", "Làm thế này"],
       ["Chữ nhỏ, khó đọc", "Bấm **Chữ to** ở góc trên bên phải. Cần to hơn nữa thì giữ phím Ctrl rồi nhấn dấu cộng."],

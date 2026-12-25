@@ -21,7 +21,7 @@ export const film = {
     { // 1. Chiếc bánh
       beats: [
         ["ke", "Manchester, nước Anh, năm 1909. Ngày ấy, nhiều người tin nguyên tử giống một chiếc bánh.", { cx: "hao" }], { cue: "banh", sfx: "pop", on: .62 },
-        ["ke", "Phần tích điện dương trải đều khắp bánh. Còn electron lấm tấm bên trong, như nho khô."], { cue: "nt", sfx: "len", on: .1 },
+        ["ke", "Phần tích điện dương trải đều khắp bánh. Còn electron lấm tấm bên trong, như mận khô."], { cue: "nt", sfx: "len", on: .1 },
         ["ruth", "Muốn biết trong bánh có gì, cứ bắn thứ gì đó vào là biết!", { cx: "sung" }],
         ["ke", "Đó là Ernest Rutherford. Ông chọn bắn hạt alpha vào một lá vàng cực mỏng.", { cx: "hao" }], { cue: "la", sfx: "pop", on: .68 },
         ["ke", "Người ngồi đếm là Geiger và Marsden. Marsden khi ấy mới hai mươi tuổi, còn đang là sinh viên.", { say: "Người ngồi đếm là Gai-gơ và Mát-đần. Mát-đần khi ấy mới hai mươi tuổi, còn đang là sinh viên." }],

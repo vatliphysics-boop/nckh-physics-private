@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef } from "react";
 import dynamic from "next/dynamic";
+import "./physics-lab.css";
 const Simulation3D = dynamic(() => import("./Simulation3D"), { ssr: false, loading: () => <p role="status">Đang tải không gian 3D…</p> });
 import {
   CANONICAL_PHASE2_ACTIVITY_KEYS,

@@ -4,7 +4,7 @@ import alt from "./minh-hoa.json";
 /** Hình minh hoạ vẽ bằng bộ hình của phim, xem scripts/phim-hoat-hinh/minh-hoa.mjs. */
 export type ArtName = keyof typeof alt;
 export const ART_ALT: Record<ArtName, string> = alt;
-export const artSrc = (name: ArtName) => `/minh-hoa/${name}.webp`;
+export const artSrc = (name: ArtName, small = false) => `/minh-hoa/${small ? "nho/" : ""}${name}.webp`;
 
 export const COVER: Record<LessonCode, ArtName> = { B21: "bia-21", B22: "bia-22", B23: "bia-23", B24: "bia-24", B25: "bia-25" };
 

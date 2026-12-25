@@ -2,7 +2,7 @@
 
 Mỗi phim là một tệp kịch bản trong `phim/`: lời thoại, tiếng động, điểm dừng và hàm vẽ từng cảnh. Máy đọc lời, nghe lại lời để chọn bản rõ và có cảm xúc nhất, vẽ khung hình, trộn tiếng rồi ghi:
 
-- `public/videos/phim/b2x.mp4`, `.jpg`, `.vi.vtt`
+- `public/videos/phim/b2x.mp4`, `.webp`, `.vi.vtt`
 - `src/data/lessons/films.json`: độ dài phim và mốc dừng để web hiện câu hỏi đúng chỗ
 
 ## Sửa lời thoại

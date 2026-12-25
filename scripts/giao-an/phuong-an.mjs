@@ -124,7 +124,7 @@ export const build = ({ web = false } = {}) => [
     ]],
     ["Nội dung và an toàn", [
       ["Phát hiện lỗi kiến thức khi đang dạy", "Cô Nhị và giáo viên duyệt trước", "Đính chính ngay tiết sau cho cả lớp, sửa web, ghi phiên bản", "Lỗi gì, sửa ngày nào"],
-      ["Trợ lí trên web trả lời sai", "Giữ một chế độ; giáo viên thử trước 20 câu", "Tắt chế độ mô hình AI, dùng gợi ý soạn sẵn; đính chính", "Số lần sai và cách sửa"],
+      ["Trợ lí trên web trả lời lạc", "Giữ một chế độ suốt đợt dạy (mặc định chỉ dùng gợi ý soạn sẵn, không bật mô hình AI); giáo viên thử trước 20 câu", "HS chọn ý khác trong danh sách; GV đính chính trước lớp", "Câu hỏi bị lạc và cách sửa"],
       ["Học sinh hiểu nhầm số liệu mô phỏng là số đo thật", "Web và phiếu đều ghi rõ", "Giáo viên nhắc lại, cho so với Bảng 25.1 là số đo thật", "Có trong phần giới hạn"],
       ["Có tin sự cố hạt nhân trong tuần dạy", "Theo dõi tin", "Dành 3 phút nói về nguồn tin; không suy đoán", "Sự kiện ngoài lớp học"],
     ]],

@@ -53,3 +53,7 @@ Lượt thử sinh văn bản tự do đã đổi N₀ = 800 thành 80.000 và d
 Trong không gian giáo viên, mục “Đọc tài liệu với AI cục bộ” chỉ xuất hiện khi dịch vụ sẵn sàng; thành phần chỉ nạp khi mở. Các gợi ý AI trong chuẩn bị giờ học cũng dùng trạng thái này. Khi chưa kết nối, giáo viên vẫn soạn phiếu, kế hoạch, đề và tải Word bằng quy tắc. Sau khi khởi động AI ở một phiên đang mở, tải lại trang để kiểm tra lại trạng thái.
 
 Bản nháp tự do vẫn có lỗi: diễn đạt phân rã alpha thành “Z giảm −2” thay vì “Z giảm 2”; một lượt phản hồi còn có mã nguồn viết sai. Không coi mã trích dẫn hoặc trạng thái kết nối là xác nhận kiến thức đúng. Giáo viên phải đối chiếu học liệu và sửa trước khi dùng. Bài báo hiện tại ghi rõ các lỗi này và giới hạn kiểm tra.
+
+## Trang bài học
+
+Nút **Hỏi gợi ý** trong trang bài học trả lời ngay trên máy học sinh, từ phần gợi ý và phần chốt kiến thức do nhóm soạn (`src/lib/lesson/hint.ts`, `src/data/lessons/topics.ts`). Nút này chỉ gọi mô hình AI trên máy chủ khi đặt `NEXT_PUBLIC_TRO_LI_AI=1`.

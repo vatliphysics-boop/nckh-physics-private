@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { EXTRA_CHOICE, EXTRA_NUMBER } from "@/data/lessons/exam-extra";
+import { TRUE_FALSE } from "@/data/lessons/true-false";
 import { stock } from "@/lib/lesson/exam-draft";
 import { pieces } from "@/lib/lesson/markup";
 import { ownQuestionBank } from "@/lib/lesson/own-bank";
@@ -37,4 +38,15 @@ test("ngân hàng đủ rộng để đổi câu và không đụng số liệu 
   for (const topic of ["B21", "B22", "B23", "B24", "B25"]) { for (const level of ["Biết", "Hiểu", "Vận dụng"]) { assert.ok((have[`${topic}|choice|${level}`] ?? 0) >= 2, `${topic} trắc nghiệm ${level}`); assert.equal(have[`${topic}|true_false|${level}`], 1, `${topic} đúng sai ${level}`); } assert.ok((have[`${topic}|numeric|Vận dụng`] ?? 0) >= 3); }
   for (const secret of ["Voyager", "7,01436", "11,99671", "1,0·10⁵", "0,200 u", "0,180 u", "strontium-90 phân rã"]) assert.ok(!all.includes(secret), secret);
   const spread = [0, 1, 2, 3].map(k => EXTRA_CHOICE.filter(q => q.answer === k).length); assert.ok(Math.min(...spread) >= 6, `vị trí đáp án ${spread}`);
+});
+
+test("số liệu trong câu đúng sai khớp phép tính độc lập", () => {
+  const near = (value: number, stated: number, error = .01) => assert.ok(Math.abs(value - stated) <= Math.abs(stated) * error, `ghi ${stated}, tính ra ${value}`);
+  const free = 4 * 1.00728 + 5 * 1.00866, lost = free - 9.00999, lambda = Math.LN2 / (6 * 3600);
+  near(free, 9.07242, 1e-6); near(lost * 931.5, 58.2); near(lost * 931.5 / 9, 6.46); near(lost * 931.5 / 4, 14.5);
+  near(8e8 / lambda, 2.5e13); near(8e8 / 2 ** (12 / 6), 2e8);
+  near(4800 / 2 ** 3, 600); near(5730 * Math.log2(1 / .25), 11460); near(800 / 2 ** (120 / 30), 50); near(60 / Math.log2(800 / 200), 30);
+  near(1200 / .32, 3750); near(3.75e9 * 86400 / 8.21e13, 3.9, .02); near(Math.cbrt(125 / 27), 5 / 3);
+  const text = JSON.stringify(TRUE_FALSE);
+  for (const stated of ["9,07242 amu", "58,2 MeV", "14,5 MeV/nucleon", "2,5·10¹³", "600 hạt", "11 460 năm", "50 Bq", "3 750 MW", "3,9 kg"]) assert.ok(text.includes(stated), stated);
 });

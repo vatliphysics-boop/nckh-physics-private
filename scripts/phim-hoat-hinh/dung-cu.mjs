@@ -79,7 +79,7 @@ export function kinhLup(p, x, y, r, trong, k = 1, goc = .8) { if (k <= 0) return
 export const NEN_LUA = { bg: "#ff9f4f", deep: "#f37a2b", light: "#ffc684", pale: "#ffe1bd", ink: "#5a2208" };
 /** Cân điện tử: mặt cân tròn, màn hình hiện số. */
 export function canDienTu(p, x, y, chu, { nhun = 0, bao = 0 } = {}) {
-  p.bong(x, y + 118, 230, .34); p.hop(x - 170, y + 20, 340, 92, 22, "#5b6fd8", { r: 22 }); p.rect(x - 128, y + 38, 236, 56, "#10183a", { r: 12 }); p.text(chu, x + 92, y + 82, { size: 44, weight: 700, color: bao ? "#ff8a7a" : "#7dffb0", align: "right" }); p.circle(x + 142, y + 66, 9, bao ? M.do : "#7dffb0");
+  p.bong(x, y + 118, 230, .34); p.hop(x - 190, y + 20, 380, 92, 22, "#5b6fd8", { r: 22 }); p.rect(x - 156, y + 38, 284, 56, "#10183a", { r: 12 }); p.text(chu, x + 114, y + 82, { size: 43, weight: 700, color: bao ? "#ff8a7a" : "#7dffb0", align: "right" }); p.circle(x + 160, y + 66, 9, bao ? M.do : "#7dffb0");
   p.tru(x - 26, y - 14 + nhun, 52, 40 - nhun, "#aab8f5"); p.ellipse(x, y - 6 + nhun, 214, 34, "#8596e8"); p.ellipse(x, y - 16 + nhun, 214, 34, p.doc(x - 214, 0, x + 214, 0, ["#dfe6ff", "#ffffff", "#c3cef8"]));
 }
 export function denPha(p, x, y1, y2, r1, r2, color = "#fff3c9", a = .34) { p.hinh(g => { g.moveTo(x - r1, y1); g.lineTo(x + r1, y1); g.lineTo(x + r2, y2); g.quadraticCurveTo(x, y2 + 60, x - r2, y2); g.closePath(); }, p.doc(0, y1, 0, y2, [mo(color, a), mo(color, a * .25)])); }

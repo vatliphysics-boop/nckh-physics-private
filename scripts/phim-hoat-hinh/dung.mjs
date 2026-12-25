@@ -33,7 +33,7 @@ if (step === "phim" || step === "ve") {
   const [ps, pc, po] = film.poster, poster = tl.scenes[ps].cues[pc] + po;
   const target = path.join(root, "public/videos/phim"), name = code.toLowerCase(); mkdirSync(target, { recursive: true });
   execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", at("noi.txt"), "-i", at("tieng.wav"), "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-2:LRA=9,lowpass=f=15000,alimiter=limit=0.56:level=false", "-ar", "48000", "-c:a", "aac", "-aac_coder", "fast", "-b:a", "112k", "-shortest", "-movflags", "+faststart", "-metadata", `title=${film.title}`, path.join(target, `${name}.mp4`)], { stdio: "inherit" });
-  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-ss", String(poster), "-i", path.join(target, `${name}.mp4`), "-frames:v", "1", "-q:v", "5", path.join(target, `${name}.jpg`)]);
+  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-ss", String(poster), "-i", path.join(target, `${name}.mp4`), "-frames:v", "1", "-vf", "scale=1280:-2:flags=lanczos", "-c:v", "libwebp", "-quality", "76", path.join(target, `${name}.webp`)]);
   writeFileSync(path.join(target, `${name}.vi.vtt`), captions(tl));
   const file = path.join(root, "src/data/lessons/films.json"), films = JSON.parse(readFileSync(file, "utf8")), near = x => Math.round(x * 100) / 100;
   films[code] = { title: film.title, seconds: near(tl.seconds), checkpoints: Object.fromEntries(Object.entries(tl.checkpoints).map(([id, c]) => [id, near(c.at)])), resume: Object.fromEntries(Object.entries(tl.checkpoints).map(([id, c]) => [id, near(c.resume)])) };

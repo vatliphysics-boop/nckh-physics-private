@@ -3,10 +3,12 @@
  *  - mỗi bài một kế hoạch, không gộp bài;
  *  - trước phần hoạt động chỉ có một bảng tóm tắt: hoạt động, phương pháp, kĩ thuật dạy học, sản phẩm dự kiến, đánh giá;
  *  - ba pha của lớp học đảo ngược, mỗi hoạt động đủ mục tiêu, nội dung, sản phẩm và bốn bước tổ chức;
- *  - bước 4 của hoạt động trên lớp mở đầu bằng câu giáo viên nhận xét, đánh giá, sau đó chốt kiến thức;
+ *  - bước 4 của hoạt động trên lớp mở đầu bằng câu giáo viên nhận xét, đánh giá, sau đó chốt kiến thức. Phần chốt lấy từ src/data/lessons/chot.ts,
+ *    cũng là phần web chiếu cho lớp ghi vở; ketluan trong tệp bài chỉ ghi thêm việc GV làm;
  *  - cuối bài là rubric bốn mức, các dòng chấm xếp dưới tên từng hoạt động, mỗi dòng một biểu hiện năng lực của học sinh.
  * Tệp bai-2x.mjs chỉ khai báo dữ liệu `bai`. Bảng tóm tắt, phần hoạt động và rubric cùng dựng từ dữ liệu đó nên luôn khớp nhau.
  */
+import { CHOT } from "@/data/lessons/chot";
 import films from "@/data/lessons/films.json" with { type: "json" };
 import { OUTCOMES } from "@/lib/lesson/outcomes";
 import path from "node:path";
@@ -63,7 +65,9 @@ const muc = (nhan, text) => { const dong = nhieu(text), rieng = /^\*\*/.test(don
  *  hotro: khó khăn dự kiến và cách giúp, nối vào bước 2. nhanxet: câu GV đánh giá kết quả của HS, mở đầu bước 4, bắt buộc với hoạt động trên lớp. */
 function hoatDong(bai, goc) {
   if (goc.pha === 2 && !goc.nhanxet) throw new Error(`Bài ${bai.so}: hoạt động ${goc.so} thiếu câu GV nhận xét, đánh giá ở bước 4`);
-  const h = { ...goc, lam: [...nhieu(goc.lam), ...nhieu(goc.hotro ?? [])], ketluan: [...(goc.nhanxet ? [`${goc.nhanxet} (${tenRubric(bai, goc)}).`] : []), ...nhieu(goc.ketluan)] };
+  const chot = goc.pha === 2 ? CHOT[`B${bai.so}`][goc.so] ?? [] : [];
+  if (!chot.length && !goc.ketluan) throw new Error(`Bài ${bai.so}: hoạt động ${goc.so} chưa có phần kết luận`);
+  const h = { ...goc, lam: [...nhieu(goc.lam), ...nhieu(goc.hotro ?? [])], ketluan: [...(goc.nhanxet ? [`${goc.nhanxet} (${tenRubric(bai, goc)}).`] : []), ...(chot.length ? ["**GV chốt kiến thức, HS ghi vở:**", ...chot.map(x => `– ${x}`)] : []), ...nhieu(goc.ketluan ?? [])] };
   return [h3(`Hoạt động ${h.so}. ${h.ten} (${h.phut} phút)`), p(`**a) Mục tiêu:** ${nhieu(h.muctieu).join(" ")}`, { after: 50, keep: true }), ...muc("b) Nội dung", h.noidung), ...(h.phieu ? [h.phieu, gap(90)] : []), ...muc("c) Sản phẩm", h.sanpham),
     p("**d) Tổ chức thực hiện**", { after: 50, before: 40, keep: true }),
     ...(h.pha === 2 ? [table([4, 12.5], [["Bước thực hiện", "Nội dung các bước"], ...BUOC.map(([k, ten], i) => [`**Bước ${i + 1}. ${ten}**`, h[k]])], { size: 12 }), gap(90)]
@@ -89,7 +93,7 @@ const NANG_LUC = { N: "Nhận thức vật lí", T: "Tìm hiểu thế giới t�
 const tenNangLuc = ma => `**${NANG_LUC[/^(TH|HT)/.exec(ma)?.[0] ?? ma[0]]}** (${ma})`;
 /** Các bộ bốn mức dùng chung cho năm bài. */
 export const mucDuDoan = canCu => ["Chỉ chọn phương án, không nêu lí do.", "Nêu lí do theo cảm tính, chưa có căn cứ.", `Nêu lí do hợp lí, dựa vào ${canCu}.`, "Nêu lí do chặt chẽ, liên kết từ hai kiến thức trở lên."];
-export const mucQuiz = ["Đúng dưới 3 câu ở lần đầu, hoặc không làm lại câu sai.", "Đúng 3–4 câu ở lần đầu, sửa được sau khi đọc giải thích.", "Đúng 5 câu ở lần đầu, sửa đúng câu còn lại.", "Đúng cả 6 câu ngay lần đầu."];
+export const mucQuiz = ["Đúng dưới 3 câu ở lần đầu, hoặc không làm lại câu sai.", "Đúng 3–4 câu ở lần đầu, sửa được sau khi đọc gợi ý.", "Đúng 5 câu ở lần đầu, sửa đúng câu còn lại.", "Đúng cả 6 câu ngay lần đầu."];
 export const mucNhanh = n => { const nua = Math.ceil(n / 2); return [`Vững dưới ${nua} nội dung, kể cả sau khi xem học liệu bù.`, `Vững ${nua === n - 1 ? nua : `${nua}–${n - 1}`} nội dung sau khi xem học liệu bù.`, `Vững cả ${n} nội dung, có phần phải nhờ học liệu bù.`, `Vững cả ${n} nội dung ngay ở câu thứ nhất.`]; };
 /** rows: [mã, biểu hiện, bốn mức]. Mã TH để trống bốn mức thì lấy từ bộ mười chỉ báo của đề tài; các mã khác phải ghi mức riêng theo việc HS làm ở hoạt động đó. */
 const maTrong = text => [...new Set(nhieu(text).join(" ").match(/\b(?:TH|HT|N|T|V)\d{0,2}(?=\. )/g) ?? [])];
@@ -113,5 +117,5 @@ const rubrics = bai => [h1("IV. RUBRIC ĐÁNH GIÁ CÁC HOẠT ĐỘNG"),
   ...bai.rubric.flatMap((r, i) => [p(`**Rubric ${i + 1}. ${r.ten}**`, { before: 60, after: 50, keep: true }), table([2.6, 3.1, 2.6, 2.6, 2.7, 2.9], [["Năng lực", "Biểu hiện", "Mức 1", "Mức 2", "Mức 3", "Mức 4"], ...theoHoatDong(bai, r)], { size: 11 }), gap(60)])];
 
 export const giaoAn = bai => [...dau(bai), ...mucTieu(bai), ...thietBi(bai), pageBreak(), h1("III. TIẾN TRÌNH DẠY HỌC"), ...bangTomTat(bai), ...chiTiet(bai), ...rubrics(bai)];
-export const TRO_LI = "Trợ lí AI trên web (nút Hỏi gợi ý): chỉ gợi mở từng bước, không đưa đáp án. HS ghi đã thử gì trước khi hỏi và tự kiểm chứng câu trả lời; GV xem số lần hỏi trên bảng tổng hợp.";
+export const TRO_LI = "Trợ lí trên web (nút Hỏi gợi ý): tìm trong phần gợi ý và phần chốt kiến thức do nhóm đề tài soạn, hỏi lại từng bước, không đưa đáp án bài tập. HS muốn hỏi AI thì chép lời nhắc có sẵn sang Gemini hoặc ChatGPT. HS ghi đã thử gì trước khi hỏi và tự kiểm chứng câu trả lời; GV xem số lần hỏi trên bảng tổng hợp.";
 export { list, p, table };

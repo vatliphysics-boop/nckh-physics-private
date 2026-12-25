@@ -256,19 +256,19 @@ const SETTINGS: Record<BasicActivityKey, Activity3DConfig> = {
       "Kéo thanh trượt độ tách nucleon từ 0% (hạt nhân liên kết chặt) lên 100% (các nucleon rời nhau hoàn toàn) để so sánh tổng khối lượng các nucleon tự do với khối lượng hạt nhân.",
     buildLatex: (p) => {
       if (p.mode === 1) {
-        return `\\Delta m({}_{6}^{12}\\mathrm{C}) = 6m_p + 6m_n - m_{\\mathrm{C}} = 0{,}0989\\text{ u} \\implies E_{\\text{lk}} \\approx 92{,}16\\text{ MeV} \\; (7{,}68\\text{ MeV/nucleon})`;
+        return `\\Delta m({}_{6}^{12}\\mathrm{C}) = 6m_p + 6m_n - m_{\\mathrm{C}} = 0{,}0989\\text{ amu} \\implies E_{\\text{lk}} \\approx 92{,}16\\text{ MeV} \\; (7{,}68\\text{ MeV/nucleon})`;
       }
       if (p.mode === 2) {
-        return `\\Delta m({}_{26}^{56}\\mathrm{Fe}) = 26m_p + 30m_n - m_{\\mathrm{Fe}} = 0{,}5285\\text{ u} \\implies E_{\\text{lkr}} = \\frac{E_{\\text{lk}}}{56} \\approx 8{,}79\\text{ MeV/nucleon}`;
+        return `\\Delta m({}_{26}^{56}\\mathrm{Fe}) = 26m_p + 30m_n - m_{\\mathrm{Fe}} = 0{,}5285\\text{ amu} \\implies E_{\\text{lkr}} = \\frac{E_{\\text{lk}}}{56} \\approx 8{,}79\\text{ MeV/nucleon}`;
       }
-      return `\\Delta m({}_{2}^{4}\\mathrm{He}) = 2m_p + 2m_n - m_{\\mathrm{He}} = 0{,}0304\\text{ u} \\implies E_{\\text{lk}} = \\Delta m \\cdot c^2 \\approx 28{,}3\\text{ MeV}`;
+      return `\\Delta m({}_{2}^{4}\\mathrm{He}) = 2m_p + 2m_n - m_{\\mathrm{He}} = 0{,}0304\\text{ amu} \\implies E_{\\text{lk}} = \\Delta m \\cdot c^2 \\approx 28{,}3\\text{ MeV}`;
     },
     buildMetrics: (p) => {
       const split = p.amount > 50;
       if (p.mode === 1) {
         return [
           { label: "Hạt nhân", value: "¹²₆C (6p + 6n)" },
-          { label: "Độ hụt khối Δm", value: "0,0989 u" },
+          { label: "Độ hụt khối Δm", value: "0,0989 amu" },
           { label: "Năng lượng liên kết", value: "92,16 MeV" },
           { label: "Trạng thái 3D", value: split ? "Nucleon tự do (m lớn hơn)" : "Hạt nhân liên kết (hụt khối Δm)" },
         ];
@@ -276,14 +276,14 @@ const SETTINGS: Record<BasicActivityKey, Activity3DConfig> = {
       if (p.mode === 2) {
         return [
           { label: "Hạt nhân", value: "Sắt-56" },
-          { label: "Độ hụt khối Δm", value: "0,5285 u" },
+          { label: "Độ hụt khối Δm", value: "0,5285 amu" },
           { label: "Năng lượng liên kết riêng", value: "8,79 MeV/nucleon" },
           { label: "Trạng thái 3D", value: split ? "Nucleon tự do" : "Liên kết cực kỳ bền vững" },
         ];
       }
       return [
         { label: "Hạt nhân", value: "⁴₂He (2p + 2n)" },
-        { label: "Độ hụt khối Δm", value: "0,0304 u" },
+        { label: "Độ hụt khối Δm", value: "0,0304 amu" },
         { label: "Năng lượng liên kết", value: "28,30 MeV (7,07 MeV/nu)" },
         { label: "Trạng thái 3D", value: split ? "Các nucleon rời nhau" : "Liên kết thành hạt nhân He-4" },
       ];
@@ -798,8 +798,8 @@ function makeExperiment(
         Math.min(size, 0.66 * scale),
         group,
         isProton
-          ? `${infoPrefix}Proton (điện tích +e, khối lượng xấp xỉ 1,0073 u)`
-          : `${infoPrefix}Neutron (điện tích bằng 0, khối lượng xấp xỉ 1,0087 u)`
+          ? `${infoPrefix}Proton (điện tích +e, khối lượng xấp xỉ 1,0073 amu)`
+          : `${infoPrefix}Neutron (điện tích bằng 0, khối lượng xấp xỉ 1,0087 amu)`
       );
       b.position.set(particle.x * scale, particle.y * scale, particle.z * scale);
     }

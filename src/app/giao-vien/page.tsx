@@ -16,7 +16,7 @@ const TROUBLE: [string, string][] = [
   ["Học sinh không có điện thoại hoặc hết dung lượng", "Cho làm ở phòng máy, mượn máy bạn, hoặc đọc bản chữ của phim và làm phiếu giấy. Không trừ điểm vì thiếu máy."],
   ["Nhiều em chưa làm phần trước giờ", "Dành 8 phút đầu chiếu phim ở các điểm dừng rồi làm tiếp. Ghi lại tên hoạt động đã bỏ bớt."],
   ["Bấm Nộp mà không gửi được", "Bài vẫn nằm trong máy và tự gửi khi có mạng. Cần gấp thì học sinh sao chép mã kết quả gửi Zalo."],
-  ["Trợ lí AI trả lời sai", "Trợ lí chỉ gợi ý. Đối chiếu sách giáo khoa; lấy đúng câu trả lời sai đó làm bài tập tìm lỗi."],
+  ["Trợ lí gợi ý trả lời lạc", "Trợ lí tìm theo từ khoá trong phần gợi ý soạn sẵn. Học sinh bấm “Xem mọi ý của bài” để tự chọn ý, rồi đối chiếu sách giáo khoa."],
 ];
 
 const TOOLS: { art: ArtName; name: string; about: string; href: string }[] = [
@@ -37,7 +37,7 @@ export default function TeacherPage() {
       <section className={styles.section} aria-labelledby="tl"><h2 id="tl">Chuẩn bị một bài</h2><p className={styles.note}>Chọn bài, rồi làm lần lượt bốn việc bên dưới.</p><PrepareLesson /></section>
 
       <section className={styles.section} aria-labelledby="cc"><h2 id="cc">Công cụ</h2>
-        <ul className={styles.tools}>{TOOLS.map(tool => <li key={tool.href}><Link href={tool.href}><Art name={tool.art} plain /><b>{tool.name}</b><span>{tool.about}</span></Link></li>)}</ul>
+        <ul className={styles.tools}>{TOOLS.map(tool => <li key={tool.href}><Link href={tool.href}><Art name={tool.art} plain wide="(max-width: 700px) 130px, 280px" /><b>{tool.name}</b><span>{tool.about}</span></Link></li>)}</ul>
       </section>
 
       <section className={styles.section} aria-labelledby="tt"><h2 id="tt">Khi gặp trục trặc</h2>

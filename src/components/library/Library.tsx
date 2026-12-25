@@ -32,7 +32,7 @@ export function Library({ lesson, kind, all }: { lesson: string; kind: string; a
     </div>
     {gallery ? <ul className={styles.kinds}>
       {KINDS.map(([id, name], index) => <li key={id}><Link href={url("", id)}>
-        <Art name={KIND_ART[id]} plain eager={index < 4} /><b>{name}</b><span>{LIBRARY.filter(item => item.kind === id).length} học liệu</span>
+        <Art name={KIND_ART[id]} plain eager={index < 4} wide="(max-width: 700px) 45vw, 280px" /><b>{name}</b><span>{LIBRARY.filter(item => item.kind === id).length} học liệu</span>
       </Link></li>)}
       <li><Link href="/hoc-lieu?tat-ca=1" className={styles.every}><b>{LIBRARY.length}</b><span>Xem tất cả học liệu</span></Link></li>
     </ul> : <>
@@ -42,7 +42,7 @@ export function Library({ lesson, kind, all }: { lesson: string; kind: string; a
       </nav>
       <p className={styles.count} role="status">{shown.length} học liệu. <Link href="/hoc-lieu" onClick={() => setSearch("")}>Về các ngăn</Link></p>
       <ul className={styles.cards}>{shown.map((item, index) => {
-        const body = <><span className={styles.shot}><Art name={item.art} plain eager={index < 4} />{item.lesson !== lesson && <i>{item.lesson === "chung" ? "Cả chương" : `Bài ${item.lesson.slice(1)}`}</i>}</span>
+        const body = <><span className={styles.shot}><Art name={item.art} plain eager={index < 4} wide="(max-width: 700px) 45vw, 280px" />{item.lesson !== lesson && <i>{item.lesson === "chung" ? "Cả chương" : `Bài ${item.lesson.slice(1)}`}</i>}</span>
           <span className={styles.text}>{!kind && <small>{LIBRARY_KINDS[item.kind]}</small>}<b>{item.title}{item.external && <span className="sr-only"> (mở trang mới)</span>}</b><span><Rich text={item.about} /></span></span></>;
         return <li key={`${item.href}-${item.title}`}>{item.external ? <a href={item.href} target="_blank" rel="noreferrer">{body}</a> : <Link href={item.href}>{body}</Link>}</li>;
       })}</ul>

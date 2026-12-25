@@ -1,4 +1,5 @@
 import katex from "katex";
+import "katex/dist/katex.min.css";
 import { Rich } from "@/components/lesson/Rich";
 import { mathSegments } from "@/lib/unified-question-bank";
 

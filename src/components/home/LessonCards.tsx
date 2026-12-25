@@ -11,7 +11,7 @@ export function LessonCards({ level = 3, last }: { level?: 2 | 3; last?: ReactNo
   const Heading = `h${level}` as "h2" | "h3";
   return <ol className={styles.cards}>
     {LESSON_LIST.map((lesson, index) => <li key={lesson.code} className={styles.card}>
-      <Link href={`/bai-hoc/${lesson.code}`} className={styles.cover} tabIndex={-1} aria-hidden="true"><Art name={COVER[lesson.code]} plain eager={index < 3} /></Link>
+      <Link href={`/bai-hoc/${lesson.code}`} className={styles.cover} tabIndex={-1} aria-hidden="true"><Art name={COVER[lesson.code]} plain eager={index < 3} wide="(max-width: 700px) 140px, 380px" /></Link>
       <div className={styles.about}>
         <Heading><Link href={`/bai-hoc/${lesson.code}`}><small>Bài {lesson.code.slice(1)}</small>{lesson.title}</Link></Heading>
         <p>{lesson.hook}</p>

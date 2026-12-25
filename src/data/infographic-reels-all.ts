@@ -73,7 +73,7 @@ export const B22_SECTION_INFOGRAPHICS: B21SectionInfographic[] = [
         subtitle: "Công thức (22.3) liên hệ năng lượng nghỉ với khối lượng.",
         phaseLabels: ["XÁC ĐỊNH KHỐI LƯỢNG m...", "NHÂN VỚI VẬN TỐC c²...", "ĐỔI ĐƠN VỊ NĂNG LƯỢNG"],
         takeaway: "Một đơn vị khối lượng nguyên tử nhân với bình phương tốc độ ánh sáng tương ứng khoảng 931,5 MeV.",
-        formula: String.raw`E=mc^2,\quad (1\,\mathrm{u})c^2\approx931{,}5\,\mathrm{MeV}`,
+        formula: String.raw`E=mc^2,\quad (1\,\mathrm{amu})c^2\approx931{,}5\,\mathrm{MeV}`,
         sceneKey: "b22_binding_energy",
       },
       {
@@ -387,7 +387,7 @@ export const B25_SECTION_INFOGRAPHICS: B21SectionInfographic[] = [
         stepNumber: 2, badgeColor: "#b45309", title: "ĐỔI ĐỘ HỤT KHỐI THÀNH NĂNG LƯỢNG",
         subtitle: "Dùng nhất quán khối lượng hạt nhân hoặc khối lượng nguyên tử đã hiệu chỉnh.",
         phaseLabels: ["CHỌN DỮ KIỆN", "TÍNH ĐỘ HỤT KHỐI", "KIỂM TRA ĐƠN VỊ"],
-        formula: String.raw`E_{\mathrm{lk}}=\Delta m\,c^2\qquad (1\,\mathrm{u})c^2\approx 931{,}5\,\mathrm{MeV}`,
+        formula: String.raw`E_{\mathrm{lk}}=\Delta m\,c^2\qquad (1\,\mathrm{amu})c^2\approx 931{,}5\,\mathrm{MeV}`,
         takeaway: "Năng lượng liên kết riêng là năng lượng liên kết tính trên một nucleon.",
         sceneKey: "b22_binding_energy",
       },

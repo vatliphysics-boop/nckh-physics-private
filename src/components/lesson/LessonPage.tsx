@@ -14,6 +14,7 @@ import { ActivityBlock, BranchBlock, CasesBlock, ClipBlock, ExerciseBlock, Predi
 import { GroupBlock } from "./Groups";
 import { Helper } from "./Helper";
 import { InfographicBlock } from "./Infographics";
+import { KeyPoints, keyPointsOf } from "./KeyPoints";
 import { LabBlock } from "./Labs";
 import { Rich } from "./Rich";
 import { SharedDevice } from "./SharedDevice";
@@ -47,7 +48,7 @@ function Body({ block, work, lesson }: { block: Block; work: WorkApi; lesson: Le
     case "ask": return <PromptList block={block} work={work} />;
     case "activity": return <ActivityBlock block={block} work={work} code={code} />;
     case "lab": return <LabBlock block={block} work={work} />;
-    case "clip": return <ClipBlock block={block} />;
+    case "clip": return <ClipBlock block={block} code={code} />;
     case "group": return <GroupBlock block={block} work={work} />;
     case "infographic": return <InfographicBlock block={block} work={work} lesson={lesson} />;
   }
@@ -74,6 +75,8 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
   }, [lesson, stage, code]);
   const index = Math.max(0, steps.findIndex(s => s.id === hash)), current = steps[index];
   const [opened, setOpened] = useState<string[]>([]);
+  /** Bước đang mở phần chốt kiến thức. Sang bước khác thì tự đóng. */
+  const [closing, setClosing] = useState<string | null>(null), toggleClosing = () => { setClosing(closing === current.id ? null : current.id); top.current?.scrollIntoView({ block: "start" }); };
   if (!opened.includes(current.id)) setOpened([...opened, current.id]);
   const page = useRef<HTMLDivElement>(null), top = useRef<HTMLDivElement>(null), moved = useRef(false);
   const finished = (step: Step) => step.block ? !counts(step.block) || blockDone(step.block, work.last) : false;
@@ -123,7 +126,7 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
     return <li key={step.id} data-label={label ?? undefined}>
       {label && <p className={shell.label}>{label}</p>}
       <button type="button" className={shell.stop} aria-current={step.id === current.id ? "step" : undefined} data-done={done} onClick={() => move(step.id)}>
-        <span className={shell.thumb}><Art name={step.art} plain /></span>
+        <span className={shell.thumb}><Art name={step.art} plain wide="80px" /></span>
         <span className={shell.name}><b>{step.title}</b><small>{done ? "Đã xong" : step.block ? `${step.block.minutes} phút` : "Gửi thầy cô"}</small></span>
       </button>
     </li>;
@@ -139,7 +142,7 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
 
   return <div ref={page} className={shell.page} data-present={present}>
     <header className={shell.head}>
-      <Art name={COVER[code]} plain eager className={shell.cover} />
+      <Art name={COVER[code]} plain eager wide="(max-width: 700px) 100px, 560px" className={shell.cover} />
       <div className={shell.headInner}>
         <div className={shell.title}>
           <p><Link href="/bai-hoc">Bài học</Link> / Bài {code.slice(1)}, SGK <span className={shell.whole}>trang {lesson.pages}</span></p>
@@ -177,7 +180,8 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
               {["ask", "reflect"].includes(step.block.type) && <Art name={step.art} plain />}
             </div>
             {teacher && !present && <TeacherNote block={step.block} />}
-            <Body block={step.block} work={work} lesson={lesson} />
+            <div hidden={present && closing === step.id}><Body block={step.block} work={work} lesson={lesson} /></div>
+            {keyPointsOf(code, step.block) && <KeyPoints lines={keyPointsOf(code, step.block)!} leader={teacher || present} open={closing === step.id} done={finished(step)} onToggle={present ? undefined : () => setClosing(closing === step.id ? null : step.id)} />}
           </> : <SubmitPanel lesson={lesson} stage={stage} work={work} headingId={`${step.id}-t`} />}
         </section>)}
         <details className={shell.more}><summary>Mục tiêu bài học và công cụ cho thầy cô</summary>{goals}<div className={shell.tools}>{tools}</div></details>
@@ -186,7 +190,7 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
 
     <div className={shell.bar}><div className={shell.barInner}>
       <button type="button" className={shell.back} aria-label="Quay lại" disabled={index === 0} onClick={() => move(steps[index - 1].id)}><span aria-hidden="true">←</span><span>Quay lại</span></button>
-      {present ? <><button type="button" className={shell.back} onClick={stop}><span>Thoát trình chiếu</span></button>{screen === "window" && <button type="button" className={shell.back} onClick={enterFull}><span>Toàn màn hình</span></button>}</> : <Helper lesson={lesson} stage={stage} work={work} />}
+      {present ? <>{keyPointsOf(code, current.block) && <button type="button" className={`${shell.back} ${shell.key}`} aria-pressed={closing === current.id} onClick={toggleClosing}><span>{closing === current.id ? "Về hoạt động" : "Chốt kiến thức"}</span></button>}<button type="button" className={shell.back} onClick={stop}><span>Thoát trình chiếu</span></button>{screen === "window" && <button type="button" className={shell.back} onClick={enterFull}><span>Toàn màn hình</span></button>}</> : <Helper lesson={lesson} stage={stage} work={work} />}
       <span className={shell.where} role="status">{current.block?.extra ? "Xem thêm" : `Bước ${index + 1}/${steps.length - extras.length}`}</span>
       {!onward ? <button type="button" className={shell.next} data-quiet={!finished(current)} onClick={() => move(following.id)}><span>Bước tiếp theo</span><span aria-hidden="true">→</span></button>
         : nextStage ? <Link className={shell.next} data-quiet={current.id === SUBMIT} href={`/bai-hoc/${code}?giai-doan=${nextStage.id}`}><span>Phần {nextStage.name.toLowerCase()}</span><span aria-hidden="true">→</span></Link>

@@ -59,7 +59,7 @@ export async function seedB22Catalog(
 
 [07:00 – 10:00] Năng lượng liên kết và độ hụt khối
 • Khối lượng hạt nhân LUÔN nhỏ hơn tổng khối lượng nucleon tạo thành nó.
-• Ví dụ ²He: 2mp + 2mn = 4,03188 u > m(He) = 4,00150 u → Δm = 0,03038 u
+• Ví dụ ²He: 2mp + 2mn = 4,03188 amu > m(He) = 4,00150 amu → Δm = 0,03038 amu
 • Δm = [Z·mp + (A−Z)·mn] − mx (công thức SGK 22.2)
 • Einstein E = mc²: Năng lượng liên kết Elk = Δm·c²
 • Năng lượng liên kết riêng Elkr = Elk/A → Đặc trưng độ bền.
@@ -163,11 +163,11 @@ Câu 7: Nếu ²³⁵U vỡ thành hai mảnh có A trung bình (mảnh bền h�
 PHẦN 3 – CÔNG THỨC CẦN GHI NHỚ
 
 □ Độ hụt khối: Δm = [Z·mp + (A−Z)·mn] − mx
-  (mp ≈ 1,00728 u; mn ≈ 1,00866 u; 1u = 931,5 MeV/c²)
+  (mp ≈ 1,00728 amu; mn ≈ 1,00866 amu; 1 amu = 931,5 MeV/c²)
 □ Năng lượng liên kết: Elk = Δm·c² (đơn vị MeV nếu Δm tính bằng u, nhân 931,5)
 □ Năng lượng liên kết riêng: Elkr = Elk / A (MeV/nucleon)
 
-Bài tập nhanh: Tính Δm của ⁴He (m_He = 4,00150 u; mp = 1,00728 u; mn = 1,00866 u):
+Bài tập nhanh: Tính Δm của ⁴He (m_He = 4,00150 amu; mp = 1,00728 amu; mn = 1,00866 amu):
 Δm = [2×1,00728 + 2×1,00866] − 4,00150 = 4,03188 − 4,00150 = ______ u
 
 ──────────────────────────────────────────────────
@@ -269,8 +269,8 @@ Câu hỏi:
 HOẠT ĐỘNG 4 – TÍNH TOÁN NĂNG LƯỢNG (5 phút, cá nhân)
 
 Cho phản ứng nhiệt hạch: ²H + ³H → ⁴He + ¹n
-Biết: Δm(²H) = 0,00239 u; Δm(³H) = 0,00909 u; Δm(⁴He) = 0,03038 u; Δm(¹n) ≈ 0
-1u = 931,5 MeV/c²
+Biết: Δm(²H) = 0,00239 amu; Δm(³H) = 0,00909 amu; Δm(⁴He) = 0,03038 amu; Δm(¹n) ≈ 0
+1 amu = 931,5 MeV/c²
 
 a) Tính Elk của ⁴He: Elk = 0,03038 × 931,5 ≈ _____ MeV
 b) Năng lượng tỏa ra Q = (Δm_sản_phẩm − Δm_đầu_vào) × 931,5
@@ -348,7 +348,7 @@ a) Phản ứng phân hạch tỏa năng lượng (gợi ý: so sánh Elkr của
 b) Phản ứng nhiệt hạch của D-T cũng tỏa năng lượng (gợi ý: Elkr của ⁴He > ²H và ³H).
 
 Bài 3 (Vận dụng – Tính độ hụt khối và năng lượng liên kết):
-Cho hạt nhân ¹⁶O có khối lượng 15,9949 u; mp = 1,00728 u; mn = 1,00866 u.
+Cho hạt nhân ¹⁶O có khối lượng 15,9949 amu; mp = 1,00728 amu; mn = 1,00866 amu.
 a) Tính độ hụt khối Δm.
 b) Tính năng lượng liên kết Elk (đơn vị MeV).
 c) Tính năng lượng liên kết riêng Elkr (đơn vị MeV/nucleon).
@@ -410,14 +410,14 @@ Giải thích tại sao lò phản ứng hạt nhân dùng thanh điều khiển
       difficulty: "van_dung",
       content: {
         prompt:
-          "Tính độ hụt khối của ⁴He (mp = 1,00728 u; mn = 1,00866 u; m(He) = 4,00150 u). Kết quả Δm bằng:",
+          "Tính độ hụt khối của ⁴He (mp = 1,00728 amu; mn = 1,00866 amu; m(He) = 4,00150 amu). Kết quả Δm bằng:",
         options: [
-          "Δm = 0,03038 u",
-          "Δm = 0,02870 u",
-          "Δm = 0,04010 u",
-          "Δm = 0,01500 u",
+          "Δm = 0,03038 amu",
+          "Δm = 0,02870 amu",
+          "Δm = 0,04010 amu",
+          "Δm = 0,01500 amu",
         ],
-        correctAnswer: "Δm = 0,03038 u",
+        correctAnswer: "Δm = 0,03038 amu",
       },
       sort_order: 3,
       is_published: true,
@@ -428,7 +428,7 @@ Giải thích tại sao lò phản ứng hạt nhân dùng thanh điều khiển
       difficulty: "van_dung_cao",
       content: {
         prompt:
-          "Cho phản ứng ²H + ³H → ⁴He + ¹n. Biết khối lượng các hạt: m(²H) = 2,01410 u; m(³H) = 3,01605 u; m(⁴He) = 4,00260 u; m(n) = 1,00866 u. Năng lượng tỏa ra của phản ứng là (1u = 931,5 MeV/c²):",
+          "Cho phản ứng ²H + ³H → ⁴He + ¹n. Biết khối lượng các hạt: m(²H) = 2,01410 amu; m(³H) = 3,01605 amu; m(⁴He) = 4,00260 amu; m(n) = 1,00866 amu. Năng lượng tỏa ra của phản ứng là (1 amu = 931,5 MeV/c²):",
         options: [
           "Q ≈ 17,6 MeV",
           "Q ≈ 7,0 MeV",

@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { LatexMath } from "@/components/learning/LatexMath";
 import measured from "@/data/sgk-b25-table-25-1.json";
 import { DECAY_CASES, LAB_PROMPTS, SAMPLE_COUNT, SAMPLE_HALF_LIVES, samplePoints, type DecayCase } from "@/lib/lesson/decays";
 import { parseNumber } from "@/lib/lesson/scoring";
@@ -10,6 +9,8 @@ import { csv } from "@/lib/lesson/submission";
 import { qid, type BlockOf } from "@/lib/lesson/types";
 import { createDecaySample } from "@/lib/radioactive-decay-model";
 import { TextAnswer } from "./Question";
+import { Rich } from "./Rich";
+import { Nuclide } from "./sims/Nuclide";
 import type { WorkApi } from "./work";
 import styles from "./lesson.module.css";
 import type { DecayPhase } from "./sims/Decay";
@@ -79,7 +80,7 @@ function DecayStage({ item, saved, onPredict }: { item: DecayCase; saved: string
   return <div className={styles.decay}>
     <div className={styles.decayView}>
       <Decay item={item} phase={phase} />
-      <p className={styles.nuclide}><LatexMath math={`{}^{${nucleus.a}}_{${nucleus.z}}\\mathrm{${nucleus.symbol.replace("*", "")}}${nucleus.symbol.includes("*") ? "^{*}" : ""}`} /></p>
+      <p className={styles.nuclide}><Nuclide a={nucleus.a} z={nucleus.z} symbol={nucleus.symbol} /></p>
     </div>
     <div>
       {saved === undefined ? <form onSubmit={event => { event.preventDefault(); if (parseNumber(a) !== null && parseNumber(z) !== null) onPredict(`${parseNumber(a)}/${parseNumber(z)}`); }}>
@@ -97,7 +98,7 @@ function DecayStage({ item, saved, onPredict }: { item: DecayCase; saved: string
         </div>
         <div role="status">{done && <>
           <p className={styles.feedback} data-state={right ? "right" : "wrong"}><strong>{right ? "Đúng như em đoán." : `Thực tế A = ${item.child.a}, Z = ${item.child.z}.`}</strong> {item.note}</p>
-          <LatexMath block math={item.equation} />
+          <p className={styles.decayLaw}><Rich text={item.equation} /></p>
           <p className={styles.hint}>Phát ra {item.particle}. Hạt nhân này chờ {vi1.format(phase.wait)} giây.{waits.length > 1 && ` Các lần trước: ${waits.slice(0, -1).map(w => vi1.format(w)).join("; ")} giây. Cùng một loại hạt nhân, thời gian chờ vẫn khác nhau.`}</p>
         </>}</div>
       </>}
@@ -268,7 +269,7 @@ function Reader({ block, work, points, start, maxT, yLabel, accept, explain, ran
   const saved = work.last[id], value = draft ?? saved ?? "", checked = saved !== undefined && (draft === null || draft === saved);
   const ok = checked && parseNumber(saved) !== null && accept(parseNumber(saved)!);
   const middle = Math.round((range[0] + range[1]) / 2);
-  return <div>
+  return <div className={styles.measure}>
     <Graph points={points} start={start} maxT={maxT} yLabel={yLabel} level={level} curve={curve} />
     <div className={styles.reader}>
       <label>Kéo vạch đỏ tới chỗ còn một nửa: <b>{level === null ? "chưa đặt" : `${level} s`}</b>
@@ -302,7 +303,7 @@ function SampleGraph({ block, work }: Props) {
           <tr><th scope="row">N (hạt)</th>{visible.map(p => <td key={p.t}>{p.y}</td>)}</tr>
         </tbody>
       </table></div>
-      <div className={styles.actions}>
+      <div className={styles.actions} data-off-stage={visible.length === points.length || undefined}>
         {visible.length < points.length && <button type="button" className={styles.primary} onClick={() => setShown(n => n + 1)}>Đọc số tiếp theo (t = {points[visible.length].t} s)</button>}
         {visible.length === points.length && <button type="button" className={styles.quiet} onClick={() => download(`mau-${number}.csv`, csv([["t (s)", "N con lai", "nguon"], ...points.map(p => [p.t, p.y, "mo phong"])]))}>Tải bảng cho Excel hoặc Google Sheets</button>}
       </div>
@@ -325,7 +326,7 @@ function MeasuredGraph({ block, work }: Props) {
         <tr><th scope="row">H (Bq)</th>{points.map(p => <td key={p.t}>{p.y}</td>)}</tr>
       </tbody>
     </table></div>
-    <div className={styles.actions}><button type="button" className={styles.quiet} onClick={() => download("bang-25-1.csv", csv([["t (s)", "H (Bq)", "nguon"], ...points.map(p => [p.t, p.y, "SGK Vat li 12, Bang 25.1"])]))}>Tải bảng cho Excel hoặc Google Sheets</button></div>
+    <div className={styles.actions} data-off-stage><button type="button" className={styles.quiet} onClick={() => download("bang-25-1.csv", csv([["t (s)", "H (Bq)", "nguon"], ...points.map(p => [p.t, p.y, "SGK Vat li 12, Bang 25.1"])]))}>Tải bảng cho Excel hoặc Google Sheets</button></div>
     <Reader block={block} work={work} points={points} start={151} maxT={360} yLabel="H (Bq)" range={[25, 90]}
       accept={value => value >= 36 && value <= 42}
       explain={ok => ok ? "Một nửa của 151 là 75,5 Bq, nằm giữa mốc 30 s và 60 s. Các nhóm có thể lệch nhau vài giây vì đọc bằng mắt." : "Một nửa của 151 là 75,5 Bq. Mốc 30 s còn 85 Bq, mốc 60 s còn 55 Bq, vậy T nằm giữa hai mốc này."} />

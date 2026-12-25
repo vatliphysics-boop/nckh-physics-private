@@ -1,9 +1,6 @@
 import lessons from "../data/nuclear-learning.json" with { type: "json" };
 
-export const AI_SERVICES = [
-  { id: "gemini", label: "Gemini", url: "https://gemini.google.com/app" },
-  { id: "chatgpt", label: "ChatGPT", url: "https://chatgpt.com/" },
-] as const;
+export { AI_SERVICES } from "./ai-services";
 export function aiWindowFeatures(availableWidth: number, availableHeight: number, left = 0, top = 0) {
   const width = Math.max(280, Math.min(480, availableWidth)), height = Math.max(320, Math.min(740, availableHeight));
   return `popup,width=${width},height=${height},left=${Math.round(left + Math.max(0, availableWidth - width))},top=${Math.round(top + Math.max(0, (availableHeight - height) / 2))},noopener,noreferrer`;

@@ -5,6 +5,7 @@ export type DecayCase = {
   id: string; ray: "alpha" | "beta" | "gamma"; label: string;
   parent: { symbol: string; name: string; a: number; z: number };
   child: { symbol: string; name: string; a: number; z: number };
+  /** Phương trình viết bằng chữ số nhỏ như trong cả bài học, thành phần Rich xếp chồng A và Z. */
   particle: string; equation: string; note: string;
 };
 export const DECAY_CASES: DecayCase[] = [
@@ -12,28 +13,28 @@ export const DECAY_CASES: DecayCase[] = [
     id: "u235", ray: "alpha", label: "Phân rã α",
     parent: { symbol: "U", name: "uranium-235", a: 235, z: 92 }, child: { symbol: "Th", name: "thorium-231", a: 231, z: 90 },
     particle: "hạt α (hạt nhân helium-4)",
-    equation: String.raw`{}^{235}_{92}\mathrm{U}\to{}^{231}_{90}\mathrm{Th}+{}^{4}_{2}\mathrm{He}`,
+    equation: "²³⁵₉₂U → ²³¹₉₀Th + ⁴₂He",
     note: "Hạt α mang đi 2 proton và 2 neutron, nên A giảm 4 và Z giảm 2.",
   },
   {
     id: "sr90", ray: "beta", label: "Phân rã β⁻",
     parent: { symbol: "Sr", name: "strontium-90", a: 90, z: 38 }, child: { symbol: "Y", name: "yttrium-90", a: 90, z: 39 },
     particle: "electron và phản neutrino",
-    equation: String.raw`{}^{90}_{38}\mathrm{Sr}\to{}^{90}_{39}\mathrm{Y}+{}^{0}_{-1}\mathrm{e}+{}^{0}_{0}\tilde{\nu}`,
+    equation: "⁹⁰₃₈Sr → ⁹⁰₃₉Y + ⁰₋₁e + ⁰₀ν̃",
     note: "Trong hạt nhân, một neutron biến thành proton. Tổng số nucleon không đổi, số proton tăng 1. Electron sinh ra lúc phân rã, không nằm sẵn trong hạt nhân.",
   },
   {
     id: "f18", ray: "beta", label: "Phân rã β⁺",
     parent: { symbol: "F", name: "fluorine-18", a: 18, z: 9 }, child: { symbol: "O", name: "oxygen-18", a: 18, z: 8 },
     particle: "positron và neutrino",
-    equation: String.raw`{}^{18}_{9}\mathrm{F}\to{}^{18}_{8}\mathrm{O}+{}^{0}_{1}\mathrm{e}+{}^{0}_{0}\nu`,
+    equation: "¹⁸₉F → ¹⁸₈O + ⁰₁e + ⁰₀ν",
     note: "Một proton biến thành neutron. A không đổi, Z giảm 1. Đây là đồng vị dùng khi chụp PET.",
   },
   {
     id: "tc99", ray: "gamma", label: "Phát tia γ",
     parent: { symbol: "Tc*", name: "technetium-99 ở trạng thái kích thích", a: 99, z: 43 }, child: { symbol: "Tc", name: "technetium-99", a: 99, z: 43 },
     particle: "photon γ",
-    equation: String.raw`{}^{99}_{43}\mathrm{Tc}^{*}\to{}^{99}_{43}\mathrm{Tc}+\gamma`,
+    equation: "⁹⁹₄₃Tc* → ⁹⁹₄₃Tc + γ",
     note: "Hạt nhân chỉ giảm năng lượng. Không nucleon nào rời đi nên A và Z giữ nguyên.",
   },
 ];
