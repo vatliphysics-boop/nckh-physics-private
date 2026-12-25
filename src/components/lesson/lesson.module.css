@@ -203,7 +203,7 @@ fieldset:disabled .option { cursor: default; }
 
 /* ---------- Infographic ---------- */
 .info { margin: 0; padding: 18px; border-radius: var(--radius-md); background: var(--plate); color: var(--plate-text); }
-.info > svg { display: block; width: 100%; }
+.info > svg { display: block; width: 100%; max-height: max(220px, 44dvh); }
 .info > svg text { fill: var(--plate-muted); font-size: 1.0625rem; font-family: var(--font-sans); }
 .info > svg .ray text { font-size: 2rem; font-family: var(--font-sans); }
 .ray path { fill: none; stroke-width: 5; stroke-linecap: round; }

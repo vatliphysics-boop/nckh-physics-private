@@ -1,5 +1,5 @@
 /* Trang bài học: mỗi màn hình một bước. Nét vẽ (viền mực, bo tròn) theo hình của phim. */
-.page { display: flex; flex-direction: column; min-height: calc(100dvh - var(--topbar-height)); }
+.page { display: flex; flex-direction: column; overflow-x: clip; min-height: calc(100dvh - var(--topbar-height)); }
 
 /* ---------- Đầu trang ---------- */
 .head { position: relative; overflow: hidden; background: var(--plate); color: var(--plate-text); }
@@ -101,6 +101,7 @@
   .rail ol { display: flex; gap: 5px; align-items: flex-end; }
   .rail li { flex: 1; min-width: 0; }
   .label { margin: 0 0 2px; font-family: var(--font-sans); font-size: .9062rem; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
+  .rail li:last-child .label { display: flex; justify-content: flex-end; }
   .stop { display: block; height: 32px; padding: 0; border: 0; border-radius: 0; }
   .stop:hover, .stop[aria-current] { background: none; }
   .stop::after { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 8px; border-radius: 4px; background: var(--border); }
@@ -133,6 +134,7 @@
   .back { padding: 0 14px; }
   .back span:last-child:not(:only-child) { display: none; }
   .next { flex: 1; max-width: none; min-width: 0; padding: 0 14px; }
+  :global([data-chu="to"]) .next { gap: 6px; padding: 0 8px; font-size: .9375rem; }
 }
 /* Màn hình thấp: phần đầu trang và thanh dưới gọn lại, để thấy được nội dung của bước. */
 @media (max-height: 560px) and (min-width: 621px) {

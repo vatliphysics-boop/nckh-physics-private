@@ -12,7 +12,7 @@ export const build = () => [
   box("ĐỌC NHANH", ["- **Đủ:** 9/9 loại học liệu của hd.docx; đủ bốn giai đoạn của Bảng 3; năm giáo án phủ trọn chương, mỗi giáo án có rubric; 15/15 yêu cầu cần đạt.", "- **Chưa có và không được viết là đã có:** cô Nhị duyệt giáo án; ý kiến thẩm định của giáo viên; chấp thuận của trường; số liệu thực nghiệm; khảo sát thực trạng (mục 12.3 của thuyết minh).", "- **Cần bạn hoặc cô Nhị quyết định:** bảy chỗ ở mục 6."], { size: 12.5 }), gap(120),
   h1("1. Năm đóng góp trong thuyết minh (mục 9)"),
   T([5.4, 7.6, 3.5], [["Đóng góp", "Đang nằm ở đâu", "Còn thiếu"],
-    ["1. Quy trình thiết kế và bộ học liệu số", "Web: 5 bài, 5 phim hoạt hình, kho học liệu. Quy trình 6 bước: Hướng dẫn dùng AI, mục 1. Cách dùng web: cuốn hướng dẫn 16 trang, có hình từng bước", "Thẩm định"],
+    ["1. Quy trình thiết kế và bộ học liệu số", "Web: 5 bài, 5 phim hoạt hình, kho học liệu. Quy trình 6 bước: Hướng dẫn dùng AI, mục 1. Cách dùng web: cuốn hướng dẫn 17 trang, có hình từng bước", "Thẩm định"],
     ["2. Hướng dẫn dùng AI tạo sinh", "Tệp Hướng dẫn dùng AI tạo sinh để tạo học liệu số: câu lệnh mẫu cho 9 loại, bảng kiểm, hồ sơ kiểm duyệt", "Cô Nhị góp ý"],
     ["3. Ba kế hoạch dạy học", ["Năm giáo án, mỗi bài một giáo án, xếp vào ba kế hoạch bài dạy:", "- KHBD 1: bài 21; bài 22 (tiết 1, 2)", "- KHBD 2: bài 23", "- KHBD 3: bài 22 (tiết 3); bài 24; bài 25"], "Cô Nhị duyệt, giáo viên dạy thử"],
     ["4. Bộ công cụ đánh giá năng lực tự học", "Phương án thực nghiệm, Phụ lục 1–9; các dòng TH1–TH10 trong rubric ở cuối từng giáo án", "Bốn bước thẩm định ở mục III.5"],
