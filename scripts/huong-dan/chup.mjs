@@ -14,7 +14,7 @@ const { chromium } = createRequire(import.meta.url)("playwright"), dir = path.jo
 mkdirSync(dir, { recursive: true });
 const HIDE = "nextjs-portal{display:none!important} *{caret-color:transparent!important;scroll-behavior:auto!important} header[class*=SiteChrome]{position:static!important}";
 
-/** Vẽ khung đỏ và số thứ tự lên trang. marks: [chỗ cần khoanh, lề thêm quanh khung, chỗ đặt số: "phai", "trai", "duoi", "canh"]. */
+/** Vẽ khung đỏ và số thứ tự lên trang. marks: [chỗ cần khoanh, lề thêm quanh khung, chỗ đặt số: "phai", "trai", "duoi", "canh", "giua" (giữa cạnh trái)]. */
 async function number(page, marks, dots) {
   const boxes = [];
   for (const [i, mark] of marks.entries()) {
@@ -29,7 +29,7 @@ async function number(page, marks, dots) {
     for (const b of list) {
       const frame = document.createElement("i"), dot = document.createElement("b");
       frame.style.cssText = `position:fixed;left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;box-sizing:border-box;border:3px solid #ea3b52;border-radius:11px`;
-      dot.style.cssText = `position:fixed;left:${b.side === "phai" ? b.x + b.w - 15 : b.side === "canh" ? b.x + b.w + 6 : b.side === "duoi" ? b.x + b.w / 2 - 15 : b.x - 15}px;top:${b.side === "duoi" ? b.y + b.h - 15 : b.side === "canh" ? b.y + b.h / 2 - 15 : b.y - 15}px;width:30px;height:30px;border-radius:50%;background:#ea3b52;color:#fff;text-align:center;box-shadow:0 0 0 3px #fff,0 3px 8px rgba(23,33,74,.35)`;
+      dot.style.cssText = `position:fixed;left:${b.side === "phai" ? b.x + b.w - 15 : b.side === "canh" ? b.x + b.w + 6 : b.side === "duoi" ? b.x + b.w / 2 - 15 : b.x - 15}px;top:${b.side === "duoi" ? b.y + b.h - 15 : b.side === "canh" || b.side === "giua" ? b.y + b.h / 2 - 15 : b.y - 15}px;width:30px;height:30px;border-radius:50%;background:#ea3b52;color:#fff;text-align:center;box-shadow:0 0 0 3px #fff,0 3px 8px rgba(23,33,74,.35)`;
       dot.textContent = b.n; layer.append(frame); if (dots) layer.append(dot);
     }
     host.append(layer);
@@ -67,7 +67,7 @@ async function submitted(page) {
 const JOBS = [
   () => shot("menu", "/", [1280, 700], async page => { await wait(page, 1500); const nav = page.locator("header nav").first(); return { marks: ["Bài học", "Kho học liệu", "Giáo viên"].map(name => [link(nav, name), 0, "duoi"]) }; }),
   () => shot("chuan-bi", "/giao-vien", [1280, 1180], async page => { const covers = page.getByRole("group", { name: "Chọn bài" }), files = page.locator("ul[class*=files]").first(), acts = page.locator("section[class*=stage]").first(); await button(covers, /Bài 23/).click(); await page.mouse.move(0, 0); const end = await acts.boundingBox(); await page.setViewportSize({ width: 1280, height: Math.round(end.y + end.height + 22) }); return { clip: page.locator("section[aria-labelledby=tl]"), marks: [button(covers, /Bài 23/), files, [acts, 6]] }; }),
-  () => shot("gui-link", "/giao-vien", [1280, 1360], async page => { const form = page.locator("form").first(); await form.getByLabel("Tên lớp").fill("12A1"); await wait(page, 300); await form.getByLabel("Tên lớp").blur(); await form.locator("textarea").evaluate(node => { node.value = "https://…/bai-hoc/B23?giai-doan=truoc&lop=12A1"; }); return { clip: form, marks: [form.getByLabel("Tên lớp"), form.getByLabel("Phần cần làm"), button(form, "Sao chép link"), [form.getByRole("button", { name: "Phóng to mã QR" }).first(), 5, "trai"]] }; }),
+  () => shot("gui-link", "/giao-vien", [1280, 1360], async page => { const form = page.locator("form").first(); await form.getByLabel("Tên lớp").fill("12A1"); await wait(page, 300); await form.getByLabel("Tên lớp").blur(); await form.locator("textarea").evaluate(node => { node.value = "https://…/bai-hoc/B23?giai-doan=truoc&lop=12A1"; }); return { clip: form, marks: [[form.getByLabel("Tên lớp"), 5, "giua"], form.getByLabel("Phần cần làm"), button(form, "Sao chép link"), [form.getByRole("button", { name: "Phóng to mã QR" }).first(), 5, "trai"]] }; }),
   () => shot("ma-qr", "/giao-vien", [1280, 760], async page => { const form = page.locator("form").first(); await form.getByLabel("Tên lớp").fill("12A1"); await wait(page, 300); await form.locator("button", { hasText: "Phóng to mã QR" }).click(); await wait(page, 300); return {}; }),
   () => shot("google-sheet", "/giao-vien/nhan-bai", [1280, 1300], async page => ({ clip: page.locator("ol[class*=guide]").first() })),
   () => shot("len-lop", "/bai-hoc/B23?giai-doan=trong", "ban", async page => { const rail = page.getByRole("navigation", { name: "Các bước của phần này" }); await wait(page, 700); return { marks: [[link(page.getByRole("navigation", { name: "Ba chặng của bài" }), /Trên lớp/), 2], [rail.locator("button").nth(1), 3], [button(page, /Bước tiếp theo/), 4]] }; }),

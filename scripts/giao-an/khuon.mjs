@@ -46,13 +46,14 @@ const TU_HOC_ONLINE = "Tự học có hướng dẫn (trực tuyến)";
 const tenRubric = (bai, h) => bai.rubric.flatMap((r, i) => r.hd.includes(h.so) ? [`Rubric ${i + 1}`] : []).join(", ");
 /** Bảng duy nhất trước phần hoạt động. Mỗi hàng là một hoạt động, chữ nghiêng ghi loại hoạt động theo Công văn 5512. */
 function bangTomTat(bai) {
-  const rows = [], phut = list => list.reduce((s, h) => s + h.phut, 0); let nhom = "";
+  /* Bài nhiều hoạt động thì ghi loại hoạt động ngay sau tên để bảng vẫn nằm trọn một trang. */
+  const gon = bai.hoatDong.length > 11, rows = [], phut = list => list.reduce((s, h) => s + h.phut, 0); let nhom = "";
   for (const h of bai.hoatDong) {
     const ten = `${h.pha}.${h.tiet ?? ""}`;
     if (ten !== nhom) { nhom = ten; const cung = bai.hoatDong.filter(x => x.pha === h.pha && x.tiet === h.tiet); rows.push([{ span: 5, text: `Pha ${h.pha}. ${PHA[h.pha]}${h.tiet ? `, tiết ${h.tiet}` : ""} (${phut(cung) + (h.pha === 1 ? bai.themPhut ?? 0 : 0)} phút)`, fill: "EEF2F0", bold: true }]); }
-    rows.push([[`**${h.so}.** ${h.ten} (${h.phut} phút)`, `//${h.loai}//`], h.pp ?? TU_HOC_ONLINE, h.kt, h.sp, tenRubric(bai, h)]);
+    rows.push([gon ? `**${h.so}.** ${h.ten} (${h.phut} phút). //${h.loai}//` : [`**${h.so}.** ${h.ten} (${h.phut} phút)`, `//${h.loai}//`], h.pp ?? TU_HOC_ONLINE, h.kt, h.sp, tenRubric(bai, h)]);
   }
-  return [h2("1. Bảng tóm tắt tiến trình dạy học"), table([5.1, 3.2, 3.1, 3.4, 1.7], [["Hoạt động (thời gian)", "Phương pháp dạy học", "Kĩ thuật dạy học", "Sản phẩm dự kiến", "Đánh giá"], ...rows], { size: 11, center: [4], pad: [30, 10] })];
+  return [h2("1. Bảng tóm tắt tiến trình dạy học"), table([5.1, 3.2, 3.1, 3.4, 1.7], [["Hoạt động (thời gian)", "Phương pháp dạy học", "Kĩ thuật dạy học", "Sản phẩm dự kiến", "Đánh giá"], ...rows], { size: gon ? 10.5 : 11, center: [4], pad: gon ? [18, 0] : [30, 10] })];
 }
 const BUOC = [["giao", "Chuyển giao nhiệm vụ"], ["lam", "Thực hiện nhiệm vụ"], ["baocao", "Báo cáo, thảo luận"], ["ketluan", "Kết luận, nhận định"]];
 /** Nhiều câu trả lời thì nhãn đứng riêng một dòng, các câu thụt vào bên dưới. */
@@ -73,8 +74,9 @@ function chiTiet(bai) {
     nhom = `${h.pha}.${h.tiet ?? ""}`; return [...moi, ...hoatDong(h)];
   })];
 }
-export const phieuDanDo = (bai, ten, muc) => box(`PHIẾU DẶN DÒ NHIỆM VỤ TRƯỚC KHI ĐẾN LỚP. BÀI ${bai}: ${ten.toUpperCase()}`, muc, { size: 12 });
-export const phieuHocTap = (so, { ten, cau }) => box(`PHIẾU HỌC TẬP SỐ ${so}. ${ten.toUpperCase()}`, cau, { size: 12 });
+export const phieuDanDo = (bai, ten, muc) => box(`PHIẾU DẶN DÒ NHIỆM VỤ TRƯỚC KHI ĐẾN LỚP. BÀI ${bai}: ${ten.toUpperCase()}`, muc, { size: 12, split: false });
+/** Phiếu luôn nằm trọn trên một trang để chụp lại hoặc in riêng được. */
+export const phieuHocTap = (so, { ten, cau }) => box(`PHIẾU HỌC TẬP SỐ ${so}. ${ten.toUpperCase()}`, cau, { size: 12, split: false });
 /** Phiếu tự đánh giá kết quả tự học, thang 1 đến 4 theo mẫu trong luận án. */
 export const tuDanhGia = cau => table([12.1, 1.1, 1.1, 1.1, 1.1], [["PHIẾU TỰ ĐÁNH GIÁ KẾT QUẢ TỰ HỌC", "1", "2", "3", "4"], ...cau.map(c => [c, "", "", "", ""]), [{ span: 5, text: "//1: chưa tự thực hiện được; 2: thực hiện được nhưng còn nhiều thiếu sót; 3: thực hiện được nhờ thảo luận hoặc GV hỗ trợ; 4: tự thực hiện được đầy đủ.//" }]], { size: 11.5, center: [1, 2, 3, 4], together: true });
 

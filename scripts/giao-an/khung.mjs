@@ -51,8 +51,8 @@ export function table(widths, rows, { head = true, size = 12, center = [], shade
       return new TableCell({ columnSpan: span > 1 ? span : undefined, width: { size: cols.slice(start, start + span).reduce((a, x) => a + x, 0), type: WidthType.DXA }, borders: { top: b, bottom: b, left: b, right: b }, margins: { top: pad[0], bottom: pad[1], left: 90, right: 90 }, verticalAlign: isHead || middle ? VerticalAlign.CENTER : VerticalAlign.TOP, shading: fill ? { type: ShadingType.CLEAR, color: "auto", fill } : undefined, children: cellBody(value, size, isHead || center.includes(start) || (wide && cell.center) ? "center" : undefined, isHead || (wide && cell.bold), (together && r < rows.length - 1) || (row.length === 1 && r < rows.length - 1)) }); }) }); }) });
 }
 /** Khung một ô, dùng cho phiếu dặn dò, phần dẫn bài tập. */
-export function box(heading, body, { fill = "F4F6F5", size = 13 } = {}) {
-  return table([WIDTH], [[[...(heading ? [new Paragraph({ children: runs(`**${heading}**`, { size: pt(size) }), alignment: AlignmentType.CENTER, spacing: { before: 40, after: 80 } })] : []), ...cellBody(body, size)]]], { head: false, shade: { 0: fill }, split: true });
+export function box(heading, body, { fill = "F4F6F5", size = 13, split = true } = {}) {
+  return table([WIDTH], [[[...(heading ? [new Paragraph({ children: runs(`**${heading}**`, { size: pt(size) }), alignment: AlignmentType.CENTER, spacing: { before: 40, after: 80 } })] : []), ...cellBody(body, size)]]], { head: false, shade: { 0: fill }, split });
 }
 const anh = (src, widthCm, ratio, alt) => new ImageRun({ type: Buffer.isBuffer(src) || /\.jpe?g$/.test(src) ? "jpg" : "png", data: Buffer.isBuffer(src) ? src : readFileSync(src), transformation: { width: Math.round(widthCm * 37.8), height: Math.round(widthCm * 37.8 * ratio) }, altText: { title: alt, description: alt, name: alt } });
 /** src: đường dẫn tệp png, jpg, hoặc dữ liệu jpg đã đọc sẵn. */
