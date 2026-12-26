@@ -32,6 +32,10 @@ Mỗi phim có hai tệp: `b23.mp4` cho máy tính, máy chiếu và `b23-nhe.mp
 
 Đường bay của hạt α tính từ lực đẩy tĩnh điện (`quyDao`), mẫu 800 hạt phân rã ngẫu nhiên theo đúng luật xác suất, số liệu năng lượng liên kết lấy từ bảng khối lượng hạt nhân. Sửa hình thì giữ những phép tính này.
 
+## Giọng đọc
+
+`giong.py` đọc mỗi câu liền một hơi và giữ nguyên bản đọc: không kéo giãn cao độ, không ép nhịp, vì chính hai bước đó làm giọng nghe giả. Mỗi câu đọc ba lần, máy nghe lại rồi giữ bản đúng chữ nhất, hợp với cảm xúc ghi trong kịch bản. Đổi người dẫn chuyện: `GIONG_KE=giahuy` (nam trầm ấm, mặc định), `kimoanh` (nữ ấm áp), `maichi` (nữ trẻ), `tiendat` (nam sôi nổi). Từ nào máy đọc sai thì thêm cách đọc vào trường `say` của câu đó trong `phim/`.
+
 ## Hình trên web
 
 Hình minh hoạ, infographic và mô phỏng trên web dùng chung bộ hình với phim:
@@ -43,8 +47,9 @@ Hình minh hoạ, infographic và mô phỏng trên web dùng chung bộ hình v
 
 | Đường dẫn | Nguồn |
 |---|---|
-| `giong/venv` | `pip install vieneu sherpa-onnx praat-parselmouth numpy scipy soundfile`. Lần chạy đầu tự tải mô hình VieNeu-TTS v3 Turbo từ Hugging Face |
-| `tts/asr/` | giải nén `sherpa-onnx-zipformer-vi-int8-2025-04-20` từ trang `asr-models` |
+| `giong/venv` | `pip install zerotts sherpa-onnx numpy scipy soundfile`. Lần chạy đầu tự tải mô hình ZeroTTS từ Hugging Face |
+| `tts/asr/` | giải nén `sherpa-onnx-zipformer-vi-int8-2025-04-20` từ trang `asr-models`, dùng để nghe lại từng câu |
+| `tts/whisper/` | giải nén `sherpa-onnx-whisper-turbo` từ cùng trang, dùng để nghe lại lần nữa câu nào máy thứ nhất nghe lệch |
 | `film/node_modules` | `npm i @napi-rs/canvas` |
 | `film/fonts` | `BVP-400/600/700.ttf` (Be Vietnam Pro), `Phudu-500/800.ttf`, `Noto-600.ttf` (Noto Sans), `NotoMath.ttf`, tải từ Google Fonts |
 
@@ -52,4 +57,4 @@ Máy cần có `ffmpeg`.
 
 ## Bản quyền
 
-Giọng đọc: mô hình và các giọng có sẵn của [VieNeu-TTS v3 Turbo](https://github.com/pnnbao97/VieNeu-TTS), giấy phép Apache 2.0, có ghi nguồn ở cuối mỗi phim. Đây là giọng tổng hợp, web ghi rõ điều đó dưới mỗi phim. Không dùng giọng của người thật làm mẫu. Nhạc, tiếng động và hình vẽ do mã trong thư mục này tạo ra. Phông chữ theo giấy phép SIL OFL.
+Giọng đọc: mô hình và tám giọng có sẵn của [ZeroTTS](https://huggingface.co/zeroweight-ai/ZeroTTS), giấy phép MIT, có ghi nguồn ở cuối mỗi phim. Đây là giọng tổng hợp, web ghi rõ điều đó dưới mỗi phim. Không dùng giọng của người thật làm mẫu. Nhạc, tiếng động và hình vẽ do mã trong thư mục này tạo ra. Phông chữ theo giấy phép SIL OFL.

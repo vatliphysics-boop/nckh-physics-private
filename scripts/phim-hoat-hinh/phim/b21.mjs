@@ -212,7 +212,7 @@ export const film = {
       draw(p, s, c) {
         if (s.since(1) < 0) { p.ban(260, 560, 760, 74, c); p.quang(640, 390, 330, "#ffffff", .7); p.nv("an", 640, 400 - Math.abs(Math.sin(s.t * 5)) * 26, 128, s.T, { noi: s.say("an"), gio: 1, vui: "cuoi" }); for (let i = 0; i < 6; i++) p.at(230 + i * 164, 170 + (i % 2) * 50, q => { q.hinh(g => { for (let j = 0; j < 10; j++) { const a = j * .6283 - 1.571, r = j % 2 ? 15 : 34; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); }, "#ffffff"); }, { scale: pop(s.k(0, .4, .3 + i * .12)), turn: Math.sin(s.t * 3 + i) * .2 }); }
         else { p.ban(200, 560, 880, 74, c); const w = Math.sin(s.T * 27) * 4 * (1 - s.on(2, .3)), day = s.on(1, .5, 1.8), lui = day * 34; p.nv("p", 530 - lui + w, 400, 94, s.T, { dau: "+", vui: "lo", nhin: 1, gio: .3 }); p.nv("p", 750 + lui - w, 400, 94, s.T, { dau: "+", vui: "lo", nhin: -1, seed: 2, gio: .3 }); p.mui(386 - lui, 400, 246 - lui, 400, day, { color: M.do, w: 16 }); p.mui(894 + lui, 400, 1034 + lui, 400, day, { color: M.do, w: 16 }); p.chu("?", 640, 230, s.k("la", .4), { size: 200, color: c.ink }); }
-        phaoGiay(p, s.k("ket", 2.6)); ketPhim(p, s.on("ket", .6, 1), c, "Cú bật ngược", ["Bài 21. Cấu trúc hạt nhân", "Hình phóng to, không theo tỉ lệ. Thí nghiệm và câu ví đạn pháo có thật, lời thoại khác do nhóm sáng tác.", "Giọng đọc tổng hợp VieNeu-TTS v3 Turbo (Apache 2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
+        phaoGiay(p, s.k("ket", 2.6)); ketPhim(p, s.on("ket", .6, 1), c, "Cú bật ngược", ["Bài 21. Cấu trúc hạt nhân", "Hình phóng to, không theo tỉ lệ. Thí nghiệm và câu ví đạn pháo có thật, lời thoại khác do nhóm sáng tác.", "Giọng đọc tổng hợp ZeroTTS (giấy phép MIT). Nhạc và tiếng động do nhóm tạo bằng mã."]);
       },
     },
   ],

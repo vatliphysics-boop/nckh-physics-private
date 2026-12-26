@@ -119,6 +119,9 @@
 .intake { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; align-items: center; }
 .intake > div:only-child { grid-column: 1 / -1; }
 .intake > img { display: block; width: 100%; height: auto; border: 2px solid var(--text-primary); border-radius: 18px; }
+.connect { margin: 0 0 20px; font-size: 1.0625rem; line-height: 1.55; } .connect a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.reader2 { margin-bottom: 26px; padding: 18px 20px 10px; border: 2px solid var(--text-primary); border-radius: 16px; background: var(--bg-surface); } .reader2 .main { min-height: 54px; padding: 0 22px; font-size: 1.125rem; } .reader2 .tick { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; } .reader2 .tick input { width: 20px; height: 20px; accent-color: var(--text-primary); }
+.manual { margin-bottom: 14px; } .manual > summary { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 4px; font-size: 1.3125rem; font-weight: 700; cursor: pointer; }
 .big { display: block; margin-bottom: 6px; font-size: 1.3125rem; font-weight: 700; }
 .sample { margin: 24px 0 -10px; padding: 14px 18px; border: 2px solid var(--text-primary); border-radius: 14px; background: var(--gamma-glow); font-size: 1.0625rem; line-height: 1.55; }
 .sample button { padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

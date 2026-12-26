@@ -165,7 +165,7 @@ export const film = {
       ],
       draw(p, s, c) {
         phongCanh(p, s.T, { nhamay: s.k(0, .8, .5) }); p.nhan_("ít khí nhà kính khi vận hành", 380, 236, s.k("loi", .4), { size: 30, color: "#ffffff", back: M.la }); p.nhan_("an toàn nghiêm ngặt", 380, 312, s.k("at", .4), { size: 30, color: "#ffffff", back: M.dat }); p.nhan_("cất giữ chất thải rất lâu", 380, 388, s.k("ct", .4), { size: 30, color: "#ffffff", back: M.do }); p.chu("Có nên xây không?", 640, 130, s.k(2, .6, .3), { size: 96, color: "#0e2f57" });
-        if (s.since(3) > -.2) p.nv("n", 640, 560, 88, s.T, { noi: s.say("no"), gio: [.1, 1], k: s.k(3, .45, -.2) }); phaoGiay(p, s.k("ket", 2.6)); ketPhim(p, s.on("ket", .6, 1), c, "Chuyến đi của Nơ", ["Bài 24. Công nghiệp hạt nhân", "Hình đã giản lược, không theo tỉ lệ. Nhà máy vẽ theo sơ đồ lò nước áp lực.", "Giọng đọc tổng hợp VieNeu-TTS v3 Turbo (Apache 2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
+        if (s.since(3) > -.2) p.nv("n", 640, 560, 88, s.T, { noi: s.say("no"), gio: [.1, 1], k: s.k(3, .45, -.2) }); phaoGiay(p, s.k("ket", 2.6)); ketPhim(p, s.on("ket", .6, 1), c, "Chuyến đi của Nơ", ["Bài 24. Công nghiệp hạt nhân", "Hình đã giản lược, không theo tỉ lệ. Nhà máy vẽ theo sơ đồ lò nước áp lực.", "Giọng đọc tổng hợp ZeroTTS (giấy phép MIT). Nhạc và tiếng động do nhóm tạo bằng mã."]);
       },
     },
   ],

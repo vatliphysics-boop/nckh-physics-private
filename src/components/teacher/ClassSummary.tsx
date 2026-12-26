@@ -13,6 +13,8 @@ import { Art } from "@/components/lesson/Art";
 import { JournalView } from "@/components/lesson/JournalView";
 import { Rich } from "@/components/lesson/Rich";
 import { setMark, useMarks } from "./marks";
+import { useAccess } from "./sheet-access";
+import { SheetReader } from "./SheetReader";
 import styles from "./teacher.module.css";
 
 /** Bỏ dấu ghi chỉ số, vì trong ô chọn của trình duyệt chỉ có chữ thường. */
@@ -30,15 +32,25 @@ export function ClassSummary() {
   const [size, setSize] = useState("");
   const [sample, setSample] = useState(false);
   const [asking, setAsking] = useState("");
+  const access = useAccess(), linked = !!(access.deployment && access.key);
   /** Em đang được đọc nhật kí. */
   const [reader, setReader] = useState<{ klass: string; student: string } | null>(null), book = useRef<HTMLDialogElement>(null);
 
+  const decode = async (input: string) => { const decoded = await decodeSubmissions(input); return { ...decoded, submissions: decoded.submissions.map(s => ({ ...s, klass: tidyClass(s.klass) || s.klass })) }; };
+  /** Bài lấy tự động từ bảng tính: lần đầu như dán tay, các lần sau chỉ thêm vào, không đổi lớp hay bài đang xem. */
+  async function fromSheet(codes: string[], first: boolean) {
+    if (first || sample) return analyse(codes.join("\n"));
+    const { submissions } = await decode(codes.join("\n"));
+    setAll(old => { const known = new Set(old.map(s => s.id)); return [...old, ...submissions.filter(s => !known.has(s.id))]; });
+    return submissions.length;
+  }
   async function analyse(input: string) {
-    const decoded = await decodeSubmissions(input), result = { ...decoded, submissions: decoded.submissions.map(s => ({ ...s, klass: tidyClass(s.klass) || s.klass })) };
+    const result = await decode(input);
     if (sample) setSize("");
     setSample(false); setAll(result.submissions); setDamaged(result.damaged); setRead(true);
     const newest = [...result.submissions].sort((a, b) => b.at.localeCompare(a.at))[0];
     if (newest) { setLesson(newest.lesson); setStage(newest.stage); setKlass(new Set(result.submissions.map(s => s.klass)).size === 1 ? newest.klass : ""); }
+    return result.submissions.length;
   }
   function trySample() { setAll(sampleClass()); setDamaged(0); setRead(true); setSample(true); setLesson("B23"); setStage("truoc"); setKlass(SAMPLE_CLASS); setSize(String(SAMPLE_SIZE)); }
   function clearSample() { setAll([]); setRead(false); setSample(false); setKlass(""); setSize(""); }
@@ -76,17 +88,19 @@ export function ClassSummary() {
   return <div className={styles.report}>
     <section className={`${styles.section} ${styles.intake}`}>
       <div>
-      <label htmlFor="ma" className={styles.big}>Dán mã kết quả của cả lớp</label>
+      <SheetReader onCodes={fromSheet} />
+      <details className={styles.manual} open={!linked || undefined} key={linked ? "gap" : "mo"}><summary>{linked ? "Hoặc dán mã bằng tay" : "Dán mã kết quả của cả lớp"}</summary>
       <p className={styles.note}>Chép cả cột “Mã kết quả” trong Google Sheet, hoặc dán các tin nhắn Zalo. Lẫn chữ khác cũng không sao. Mọi thứ xử lí ngay trên máy của thầy cô, không gửi đi đâu.</p>
-      <textarea id="ma" className={styles.paste} value={text} onChange={e => setText(e.target.value)} spellCheck={false} />
+      <textarea id="ma" aria-label="Mã kết quả của cả lớp" className={styles.paste} value={text} onChange={e => setText(e.target.value)} spellCheck={false} />
       <div className={styles.actions} style={{ marginTop: 10 }}>
         <button type="button" className={styles.main} disabled={!text.trim()} onClick={() => analyse(text)}>Xem kết quả lớp</button>
         <label className={styles.ghost} style={{ cursor: "pointer" }}>Mở tệp CSV<input type="file" accept=".csv,.txt" className="sr-only" onChange={async e => { const file = e.target.files?.[0]; if (file && file.size < 5_000_000) { const content = await file.text(); setText(content); await analyse(content); } }} /></label>
-        {!sample && <button type="button" className={styles.ghost} onClick={trySample}>Xem thử với lớp mẫu</button>}
       </div>
       <details className={styles.reasons}><summary>Chép mã từ Zalo sao cho nhanh?</summary>
         <p className={styles.note}>Mở Zalo trên máy tính. Bấm chuột phải vào một tin có mã, chọn “Chọn nhiều tin nhắn”, đánh dấu các tin còn lại rồi sao chép. Dán một lần vào ô trên, không cần xoá tên hay lời chào.</p>
       </details>
+      </details>
+      {!sample && <button type="button" className={styles.ghost} onClick={trySample}>Xem thử với lớp mẫu</button>}
       <div role="status">
         {read && all.length === 0 && <p className={styles.alert}>Chưa tìm thấy mã nào đọc được. Mã bắt đầu bằng VLHN1 và phải chép đủ cả đoạn.</p>}
         {damaged > 0 && <p className={styles.alert}>Có {damaged} mã bị cắt mất một phần. Nhờ học sinh bấm “Sao chép mã” rồi gửi lại.</p>}

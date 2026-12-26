@@ -23,6 +23,7 @@ export default async function CollectPage() {
           <li>Bài nộp đi thẳng từ máy học sinh tới Google Sheet của thầy cô. Web này không giữ bản nào.</li>
           <li>Chỉ có mã số, lớp và câu trả lời. Thầy cô giữ riêng danh sách mã số và họ tên.</li>
           <li>Ai có link cũng gửi được dòng mới, nhưng không ai đọc được bài của người khác qua link đó.</li>
+          <li>Bảng tổng hợp đọc bài bằng một khoá riêng, web tạo sẵn trong đoạn mã lúc thầy cô bấm sao chép. Khoá không nằm trong link lớp.</li>
           <li>Muốn ngừng nhận bài, vào Apps Script, chọn <b>Quản lí các lần triển khai</b> rồi lưu trữ lần triển khai ấy.</li>
         </ul>
       </section>

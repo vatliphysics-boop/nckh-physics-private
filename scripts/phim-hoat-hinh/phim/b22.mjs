@@ -196,7 +196,7 @@ export const film = {
       ],
       draw(p, s, c) {
         p.ban(100, 590, 1080, 62, c); p.nguoi("tt", 300, 390, 1.85, s.T, { vong: M.dat, noi: s.say("tt"), nhin: .5 }); hoSo(p, 850, 380, 1, s.k(0, .5, .6), q => q.text("E_(lk) = Δm·c^(2)", 0, 10, { size: 62, weight: 700, color: M.ink })); dongDau(p, "ĐÃ PHÁ ÁN", 960, 470, s.k("dong", .4));
-        phaoGiay(p, s.k("ket", 2.6)); ketPhim(p, s.on("ket", .6, 1), c, "Vụ mất trộm trên bàn cân", ["Bài 22. Phản ứng hạt nhân và năng lượng liên kết", "Hình phóng to, không theo tỉ lệ. Khối lượng hạt nhân lấy theo CODATA; câu chuyện phá án do nhóm sáng tác.", "Giọng đọc tổng hợp VieNeu-TTS v3 Turbo (Apache 2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
+        phaoGiay(p, s.k("ket", 2.6)); ketPhim(p, s.on("ket", .6, 1), c, "Vụ mất trộm trên bàn cân", ["Bài 22. Phản ứng hạt nhân và năng lượng liên kết", "Hình phóng to, không theo tỉ lệ. Khối lượng hạt nhân lấy theo CODATA; câu chuyện phá án do nhóm sáng tác.", "Giọng đọc tổng hợp ZeroTTS (giấy phép MIT). Nhạc và tiếng động do nhóm tạo bằng mã."]);
       },
     },
   ],
