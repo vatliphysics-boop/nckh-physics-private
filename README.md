@@ -18,13 +18,21 @@ Giáo viên và học sinh không cần tài khoản. Cách dùng web, có hình
 
 ## Đưa web lên mạng bằng Vercel
 
-1. Vào [vercel.com](https://vercel.com), đăng nhập bằng tài khoản GitHub đang giữ kho này.
-2. Bấm **Add New**, chọn **Project**, tìm `nckh-physics-private` rồi bấm **Import**.
-3. Để nguyên mọi ô. Không cần điền biến môi trường nào.
-4. Bấm **Deploy**, đợi tới khi Vercel báo xong và hiện địa chỉ web.
-5. Mở địa chỉ đó, vào **Giáo viên**, tải thử một giáo án, rồi gửi link bài 23 sang điện thoại để xem thử.
+1. Mở [vercel.com/new](https://vercel.com/new), chọn đăng nhập bằng GitHub, dùng đúng tài khoản đang giữ kho này. Hỏi gói thì chọn **Hobby** (miễn phí, dành cho việc không thu tiền).
+2. Lần đầu, Vercel xin quyền vào GitHub: chọn **Only select repositories**, chọn `nckh-physics-private`, rồi bấm **Install**.
+3. Bấm **Import** ở dòng `nckh-physics-private`.
+4. Đặt tên dự án ngắn gọn, vì tên này thành địa chỉ web, ví dụ `vat-li-hat-nhan-12`. Các ô khác để nguyên, không cần điền biến môi trường nào.
+5. Bấm **Deploy**, đợi vài phút.
+6. Lấy địa chỉ ngắn ở mục **Domains**, kiểu `vat-li-hat-nhan-12.vercel.app`. Đừng gửi địa chỉ dài có mã lạ: người khác mở có thể bị đòi đăng nhập Vercel.
+7. Mở địa chỉ ngắn trong cửa sổ ẩn danh, vào **Giáo viên**, tải thử một giáo án, rồi mở bài 23 trên điện thoại.
 
-Vercel lấy bản trên nhánh `main`. Nhánh khác thì Vercel tạo một địa chỉ xem trước riêng. Kho mã để riêng tư vẫn đưa web lên được.
+| Gặp chuyện | Làm thế này |
+|---|---|
+| Không thấy kho trong danh sách | Vào phần cài đặt ứng dụng Vercel trên GitHub, thêm `nckh-physics-private`, lưu lại rồi tải lại trang Vercel |
+| Mở địa chỉ ngắn mà bị đòi đăng nhập Vercel | Trong dự án, vào **Settings**, **Deployment Protection**, tắt **Vercel Authentication** |
+| Báo người viết commit không có quyền | Mở một tệp trên GitHub bằng tài khoản của mình, sửa một chữ, bấm Commit. Vercel dựng lại từ commit đó |
+
+Nối xong thì mỗi lần nhánh `main` thay đổi, web tự cập nhật. Nhánh khác có địa chỉ xem trước riêng. Gói miễn phí cho 100 GB dữ liệu mỗi tháng; xem trọn năm phim bản nhẹ hết khoảng 30 MB. Đã dựng thử sạch với Node 22, 24 và 26.
 
 ## Chạy trên máy
 
