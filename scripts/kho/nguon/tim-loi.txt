@@ -1,0 +1,293 @@
+21 B 94 cau-tao
+Đếm neutron của sắt
+> Hạt nhân ⁵⁶₂₆Fe có 26 proton và 56 neutron.
+! Lấy số khối A làm số neutron.
+= A là tổng số proton và neutron. Số neutron là 56 – 26 = 30.
+
+21 B 94 cau-tao
+Viết kí hiệu lộn ngược
+> Hạt nhân có 11 proton và 12 neutron. Kí hiệu: ¹²₁₁Na.
+! Ghi số neutron vào chỗ của số khối.
+= Số ghi ở trên là A = 11 + 12 = 23. Kí hiệu đúng: ²³₁₁Na.
+
+21 H 95 dong-vi
+Đồng vị hay không?
+> ¹⁴₆C và ¹⁴₇N có cùng số khối 14 nên là đồng vị của nhau.
+! Dùng số khối để nhận ra đồng vị.
+= Đồng vị phải có cùng số proton. ¹⁴₆C là đồng vị của ¹²₆C; ¹⁴₇N thuộc nguyên tố khác.
+
+21 V 94 kich-thuoc
+Bán kính gấp mấy lần?
+> R = 1,2·10⁻¹⁵·A^(1/3). Hạt nhân A = 216 có số khối gấp 27 lần hạt nhân A = 8.
+> Vậy bán kính cũng gấp 27 lần.
+! Coi R tỉ lệ thuận với A.
+= R tỉ lệ với căn bậc ba của A: căn bậc ba của 27 bằng 3 nên bán kính gấp 3 lần.
+
+21 H 92 tan-xa
+Vì sao hạt α bật ngược?
+> Hạt α bật ngược vì va phải electron của nguyên tử vàng.
+! Cho rằng electron làm hạt α nặng hơn hàng nghìn lần bật lại.
+= Hạt α bật ngược do lực đẩy tĩnh điện của hạt nhân vàng nặng và mang điện dương lớn.
+
+21 V 93 kich-thuoc
+Đổi khối lượng hạt nhân
+> Hạt nhân oxygen-16 nặng 15,99 amu.
+> m = 15,99 : 1,66054·10⁻²⁷ ≈ 9,6·10²⁷ kg.
+! Chia thay vì nhân khi đổi amu sang kilôgam. Kết quả nặng hơn cả Trái Đất.
+= m = 15,99 × 1,66054·10⁻²⁷ ≈ 2,66·10⁻²⁶ kg. Nên ước lượng trước: khối lượng hạt nhân phải rất nhỏ.
+
+21 H 93 cau-tao
+Điện tích hạt nhân oxygen
+> Hạt nhân ¹⁶₈O có 16 hạt nên điện tích là 16 × 1,6·10⁻¹⁹ C.
+! Tính cả neutron là hạt mang điện.
+= Chỉ 8 proton mang điện: q = 8 × 1,6·10⁻¹⁹ = 1,28·10⁻¹⁸ C.
+
+21 V 95 dong-vi
+Khối lượng trung bình của đồng
+> Đồng gồm 73% ⁶³Cu và 27% ⁶⁵Cu.
+> Khối lượng trung bình = (63 + 65) : 2 = 64 amu.
+! Lấy trung bình cộng, bỏ qua tỉ lệ của từng đồng vị.
+= 0,73 × 63 + 0,27 × 65 = 63,54 amu.
+
+22 H 98 lien-ket
+Uranium bền nhất?
+> Năng lượng liên kết: ²³⁵U 1 784 MeV, ⁵⁶Fe 492 MeV. Vậy ²³⁵U bền vững hơn.
+! So độ bền vững bằng năng lượng liên kết của cả hạt nhân.
+= Phải chia cho A: ²³⁵U 7,59; ⁵⁶Fe 8,79 MeV/nucleon. Sắt bền vững hơn.
+
+22 V 99 hut-khoi
+Độ hụt khối bị âm
+> Hạt nhân ⁴₂He nặng 4,00151 amu; bốn nucleon rời nặng 4,03188 amu.
+> Δm = 4,00151 – 4,03188 = –0,03037 amu.
+! Trừ ngược.
+= Δm = tổng khối lượng nucleon rời trừ khối lượng hạt nhân = 4,03188 – 4,00151 = 0,03037 amu, luôn dương.
+
+22 V 99 hut-khoi
+Tính thiếu neutron
+> Hạt nhân ¹¹₅B: Δm = 5·m_p – m_B.
+> Δm = 5 × 1,00728 – 11,00656 = –5,97016 amu.
+! Quên khối lượng của 6 neutron.
+= Δm = 5·m_p + 6·m_n – m_B = 5,03640 + 6,05196 – 11,00656 = 0,08180 amu.
+
+22 V 100 hut-khoi
+Đổi ra MeV
+> Δm = 0,05 amu nên E = 0,05 × (3·10⁸)² = 4,5·10¹⁵ MeV.
+! Thay amu thẳng vào E = mc² rồi ghi đơn vị MeV.
+= Dùng 1 amu·c² = 931,5 MeV: E = 0,05 × 931,5 ≈ 46,6 MeV. Muốn dùng c thì phải đổi amu ra kilôgam, kết quả tính bằng jun.
+
+22 B 97 phan-ung
+Thiếu điện tích
+> ¹⁴₇N + ⁴₂He → ¹⁷₈O + ¹₀n.
+! Tổng Z hai vế: 9 và 8, không bằng nhau.
+= Hạt sinh ra phải có Z = 1, A = 1: ¹⁴₇N + ⁴₂He → ¹⁷₈O + ¹₁H.
+
+22 V 97 phan-ung
+Quên neutron bắn vào
+> ²³⁵₉₂U vỡ thành ¹⁴⁴₅₆Ba, ⁸⁹₃₆Kr và x neutron.
+> x = 235 – 144 – 89 = 2.
+! Không tính neutron mà uranium hấp thụ trước khi vỡ.
+= Vế trái có 235 + 1 = 236 nucleon nên x = 236 – 144 – 89 = 3.
+
+22 V 101 phan-hach
+Đếm nguyên tử uranium
+> Trong 1 kg ²³⁵U có 6,02·10²³ nguyên tử.
+! Coi 1 kg là 1 mol.
+= 1 mol ²³⁵U nặng 235 g. Số nguyên tử: 1 000 : 235 × 6,02·10²³ ≈ 2,56·10²⁴.
+
+22 H 102 tong-hop
+Phân hạch hay tổng hợp?
+> ²₁H + ³₁H → ⁴₂He + ¹₀n là phản ứng phân hạch vì có neutron bay ra.
+! Nhận loại phản ứng bằng việc có neutron.
+= Hai hạt nhân nhẹ ghép thành hạt nhân nặng hơn: đó là phản ứng tổng hợp hạt nhân. Nhiều loại phản ứng đều có thể sinh neutron.
+
+22 H 98 luc-hat-nhan
+Vì sao proton không đẩy nhau văng ra?
+> Trong hạt nhân, các proton không đẩy nhau vì ở quá gần.
+! Cho rằng lực đẩy tĩnh điện biến mất.
+= Các proton vẫn đẩy nhau, càng gần càng mạnh. Hạt nhân giữ được nhờ lực hạt nhân hút mạnh hơn ở khoảng cách rất ngắn.
+
+22 V 101 phan-hach
+Năng lượng của một gam
+> Phân hạch 1 kg ²³⁵U toả 8,2·10¹³ J nên 1 g toả 8,2·10¹⁶ J.
+! Nhân 1 000 thay vì chia 1 000.
+= 1 g toả 8,2·10¹³ : 1 000 = 8,2·10¹⁰ J.
+
+22 H 97 phan-ung
+Bảo toàn khối lượng?
+> Trong phản ứng hạt nhân, khối lượng được bảo toàn nên không thể toả năng lượng.
+! Áp dụng bảo toàn khối lượng nghỉ của hoá học cho phản ứng hạt nhân.
+= Chỉ số nucleon, điện tích, năng lượng toàn phần được bảo toàn. Khối lượng nghỉ giảm thì phản ứng toả năng lượng.
+
+23 H 107 chu-ki
+Hai chu kì là hết?
+> Mỗi chu kì mất một nửa. Sau hai chu kì mất hai nửa, tức là hết.
+! Tính nửa của số ban đầu ở cả hai chu kì.
+= Chu kì thứ hai chỉ mất một nửa của số còn lại. Sau hai chu kì còn 1/4.
+
+23 V 107 chu-ki
+Nhầm phần đã phân rã
+> Sau 60 ngày, 75% số hạt nhân đã phân rã.
+> N/N₀ = 0,75 = 2^(–60/T) nên T ≈ 145 ngày.
+! Thay phần đã phân rã vào chỗ phần còn lại.
+= Còn lại 25% = (1/2)² nên 60 ngày là 2 chu kì, T = 30 ngày.
+
+23 V 109 do-phong-xa
+Quên đổi đơn vị
+> T = 8,0 ngày. λ = 0,693 : 8,0 = 0,0866.
+> H = λN = 0,0866 × 10¹² = 8,66·10¹⁰ Bq.
+! Để chu kì theo ngày mà ghi độ phóng xạ theo becquerel.
+= T = 691 200 s, λ ≈ 1,0·10⁻⁶ s⁻¹, H ≈ 1,0·10⁶ Bq.
+
+23 H 106 ba-tia
+Phân rã β⁻ làm giảm Z
+> ⁹⁰₃₈Sr phóng ra electron nên mất một điện tích, còn ⁹⁰₃₇Rb.
+! Trừ 1 vào Z như thể hạt nhân mất proton.
+= Electron mang –1 nên hạt nhân con có Z = 38 + 1 = 39: ⁹⁰₃₉Y. Một neutron đã biến thành proton.
+
+23 H 106 ba-tia
+Phân rã α trừ nhầm
+> ²²²₈₆Rn → ²¹⁸₈₂Pb + ⁴₂He.
+! Trừ 4 cả ở số proton.
+= Hạt α mang đi 4 nucleon nhưng chỉ 2 proton: ²²²₈₆Rn → ²¹⁸₈₄Po + ⁴₂He.
+
+23 B 108 do-phong-xa
+Becquerel là gì?
+> Mẫu có độ phóng xạ 200 Bq nghĩa là trong mẫu còn 200 hạt nhân phóng xạ.
+! Nhầm độ phóng xạ với số hạt nhân.
+= 200 Bq là mỗi giây có trung bình 200 hạt nhân phân rã. Số hạt nhân trong mẫu là N = H/λ, thường lớn hơn rất nhiều.
+
+23 V 107 chu-ki
+Chia đều theo thời gian
+> T = 10 ngày. Sau 5 ngày phân rã 25%, vì 10 ngày phân rã 50%.
+! Coi số hạt giảm đều.
+= Còn 2^(–5/10) ≈ 70,7% nên đã phân rã khoảng 29,3%. Lúc đầu nhiều hạt nên phân rã nhanh hơn.
+
+23 H 105 tu-phat
+Hạt nhân già
+> Hạt nhân này đã tồn tại 3 chu kì rồi, chắc sắp phân rã.
+! Nghĩ hạt nhân “già đi” theo thời gian.
+= Xác suất phân rã trong chu kì tiếp theo vẫn là 50%, dù hạt nhân đã tồn tại bao lâu.
+
+23 H 112 an-toan
+Che bằng gì cho chắc?
+> Tia α ion hoá mạnh nhất nên phải dùng tường chì dày nhất để chặn.
+! Cho rằng ion hoá mạnh thì đâm xuyên mạnh.
+= Ngược lại, tia α mất năng lượng nhanh nên một tờ bìa đã chặn được. Tia γ mới cần chì hoặc bê tông dày.
+
+23 V 112 an-toan
+Xa gấp ba
+> Đứng xa gấp 3 lần thì liều giảm 3 lần.
+! Coi liều tỉ lệ nghịch với khoảng cách.
+= Liều tỉ lệ nghịch với bình phương khoảng cách: giảm 9 lần.
+
+23 V 110 c14
+Tuổi mẩu gỗ
+> Mẩu gỗ còn 20% ¹⁴C so với gỗ mới. Đã mất 80%, mỗi chu kì mất 50% nên t = 80 : 50 × 5 730 ≈ 9 170 năm.
+! Chia tỉ lệ phần trăm như phân rã đều.
+= t = 5 730 × log₂(1/0,20) = 5 730 × 2,322 ≈ 13 300 năm.
+
+23 H 109 do-phong-xa
+Chu kì dài thì mạnh hơn?
+> Chất X có chu kì bán rã dài nên phóng xạ mạnh hơn chất Y có chu kì ngắn, nếu cùng số hạt nhân.
+! Nghĩ chu kì dài là phóng xạ mạnh.
+= H = (ln2/T)·N. Cùng N thì chu kì dài cho độ phóng xạ nhỏ hơn, bù lại phóng xạ kéo dài hơn.
+
+23 H 106 ba-tia
+Electron từ đâu ra?
+> Trong phân rã β⁻, hạt nhân phóng ra một electron có sẵn bên trong nó.
+! Cho rằng hạt nhân chứa electron.
+= Hạt nhân chỉ có proton và neutron. Electron được tạo ra lúc một neutron biến thành proton.
+
+23 V 107 chu-ki
+Đếm số chu kì
+> Mẫu còn 1/8 nên đã qua 8 chu kì.
+! Lấy mẫu số làm số chu kì.
+= 1/8 = (1/2)³ nên đã qua 3 chu kì.
+
+23 V 109 do-phong-xa
+Trừ phông sau khi chia
+> Đo được 500 xung lúc đầu, 300 xung sau 20 phút; phông nền 100 xung.
+> 300 : 500 = 0,6 nên T = 20 : log₂(1/0,6) ≈ 27 phút.
+! Chưa trừ phông nền trước khi lập tỉ số.
+= Trừ phông: 400 và 200, còn một nửa nên T = 20 phút.
+
+24 H 114 nha-may
+Khói từ tháp làm mát
+> Cột trắng bốc lên từ nhà máy điện hạt nhân là khói phóng xạ.
+! Nhầm hơi nước với khói.
+= Đó là hơi nước ngưng tụ từ nước làm mát, nước này không chạy qua lõi lò.
+
+24 V 114 nha-may
+Công suất của lò
+> Nhà máy phát 1 000 MW, hiệu suất 35%.
+> Công suất nhiệt = 1 000 × 0,35 = 350 MW.
+! Nhân với hiệu suất thay vì chia.
+= Nhiệt phải lớn hơn điện: 1 000 : 0,35 ≈ 2 860 MW.
+
+24 H 118 sinh-hoc
+Quả vải phát tia
+> Vải thiều chiếu xạ sẽ phát tia phóng xạ thêm vài ngày nên phải để lâu rồi mới ăn.
+! Nhầm chiếu xạ với nhiễm phóng xạ.
+= Tia γ đi qua rồi thôi, quả không chứa chất phóng xạ. Ăn ngay sau khi chiếu cũng không sao.
+
+24 H 116 y-hoc
+Chọn đồng vị chụp hình
+> Nên chọn đồng vị phát tia α có chu kì bán rã vài nghìn năm để chụp hình được lâu.
+! Chọn sai cả loại tia lẫn chu kì.
+= Tia α không ra khỏi cơ thể để máy ghi, lại gây hại mạnh. Chu kì quá dài làm bệnh nhân mang phóng xạ mãi. Cần đồng vị phát γ, chu kì vài giờ.
+
+24 H 115 nha-may
+Thanh điều khiển
+> Muốn lò sinh ít nhiệt hơn thì kéo thanh điều khiển lên cao.
+! Hiểu ngược vai trò của thanh điều khiển.
+= Kéo lên thì ít neutron bị hấp thụ, phân hạch nhiều hơn. Muốn giảm công suất phải hạ thanh xuống sâu.
+
+24 V 115 nha-may
+Chất thải sau 60 năm
+> Cs-137 có T ≈ 30 năm nên sau 60 năm là hết phóng xạ, có thể mở hầm.
+! Nghĩ hai chu kì là hết.
+= Sau 60 năm còn 1/4. Muốn giảm khoảng 1 000 lần cần 10 chu kì, tức 300 năm.
+
+24 H 117 y-hoc
+Xạ trị vô hại
+> Xạ trị chỉ diệt tế bào ung thư, tế bào lành không bị ảnh hưởng.
+! Cho rằng tia phóng xạ biết phân biệt tế bào.
+= Tế bào lành trên đường tia đi qua cũng bị tổn thương. Vì vậy phải chiếu từ nhiều hướng, chia nhỏ liều và che chắn.
+
+25 V 120 on-chuong
+Số electron âm?
+> ²³⁵₉₂U + ¹₀n → ¹⁴⁰₅₈Ce + ⁹⁴₄₀Zr + 2 ¹₀n + y ⁰₋₁e.
+> 92 = 58 + 40 + y nên y = –6. Phương trình vô lí.
+! Quên dấu trừ trong điện tích của electron.
+= 92 = 58 + 40 + y·(–1) nên y = 6.
+
+25 H 121 so-lieu
+Nối gấp khúc
+> Nhóm em nối thẳng từng điểm đo với nhau rồi đọc chu kì bán rã trên đường gấp khúc.
+! Coi từng điểm đo là chính xác tuyệt đối.
+= Điểm đo có sai số. Vẽ một đường cong trơn đi sát nhiều điểm nhất rồi mới đọc.
+
+25 V 121 van-dung
+Nhầm carbon-12 với carbon-14
+> 25 g carbon trong mẫu gỗ có N = 25 : 14 × 6,02·10²³ nguyên tử ¹⁴C.
+! Coi toàn bộ carbon là ¹⁴C.
+= Hầu hết là ¹²C. Số nguyên tử ¹⁴C chỉ bằng khoảng 10⁻¹² số nguyên tử ¹²C.
+
+25 V 122 van-dung
+Thời gian chiếu xạ
+> Nguồn cobalt còn 70% nên thời gian chiếu còn 70% so với lúc đầu.
+! Cho thời gian giảm theo độ phóng xạ.
+= Nguồn yếu đi thì phải chiếu lâu hơn: 1 : 0,70 ≈ 1,43 lần.
+
+25 V 121 van-dung
+Khối lượng uranium mỗi năm
+> E điện = 1 400 MW × 1 năm = 4,4·10¹⁶ J.
+> m = 4,4·10¹⁶ : 8,2·10¹³ ≈ 540 kg.
+! Quên hiệu suất 36%.
+= Nhiệt cần có: 4,4·10¹⁶ : 0,36 ≈ 1,23·10¹⁷ J. m ≈ 1 490 kg.
+
+25 H 119 on-chuong
+Đọc nhầm trục
+> Trên đồ thị H(t), H giảm một nửa từ 800 xuống 400 Bq khi t đi từ 20 s tới 50 s. Vậy T = 50 s.
+! Lấy thời điểm cuối làm chu kì.
+= Chu kì là khoảng thời gian giữa hai thời điểm: 50 – 20 = 30 s.

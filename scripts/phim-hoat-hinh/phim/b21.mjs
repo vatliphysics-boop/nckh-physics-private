@@ -24,7 +24,7 @@ export const film = {
         ["ke", "Phần tích điện dương trải đều khắp bánh. Còn electron lấm tấm bên trong, như mận khô."], { cue: "nt", sfx: "len", on: .1 },
         ["ruth", "Muốn biết trong bánh có gì, cứ bắn thứ gì đó vào là biết!", { cx: "sung" }],
         ["ke", "Đó là Ernest Rutherford. Ông chọn bắn hạt alpha vào một lá vàng cực mỏng.", { cx: "hao" }], { cue: "la", sfx: "pop", on: .68 },
-        ["ke", "Người ngồi đếm là Geiger và Marsden. Marsden khi ấy mới hai mươi tuổi, còn đang là sinh viên.", { say: "Người ngồi đếm là Gai-gơ và Mát-đần. Mát-đần khi ấy mới hai mươi tuổi, còn đang là sinh viên." }],
+        ["ke", "Người ngồi đếm là Geiger và Marsden. Marsden khi ấy mới hai mươi tuổi, còn đang là sinh viên."],
       ],
       draw(p, s, c) {
         const m = s.on("nt", .7), r = s.on(2, .5), l = s.on("la", .5), e = s.on(4, .45); p.ban(120, 590, 1040, 64, c, s.k(0, .7, .1));

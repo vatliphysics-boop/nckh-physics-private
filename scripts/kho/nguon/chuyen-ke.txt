@@ -1,0 +1,230 @@
+21 B 91 mo-hinh
+Hạt nhỏ hơn nguyên tử
+@ 1897
+> Suốt nhiều thế kỉ, nguyên tử được coi là phần nhỏ nhất, không chia được nữa. Năm 1897, Joseph John Thomson ở Cambridge nghiên cứu tia âm cực và thấy chúng là dòng hạt mang điện âm, nhẹ hơn nguyên tử nhẹ nhất cả nghìn lần. Hạt ấy sau được gọi là electron.
+? Vì sao phát hiện này buộc người ta phải nghĩ lại về nguyên tử?
+= Nguyên tử trung hoà mà có hạt mang điện âm bên trong thì phải có phần mang điện dương. Câu hỏi tiếp theo là phần ấy nằm ở đâu.
+
+21 B 92 tan-xa
+Chàng sinh viên hai mươi tuổi
+@ 1909
+> Rutherford giao cho Hans Geiger và cậu sinh viên Ernest Marsden một việc tưởng như vô ích: tìm xem có hạt α nào bật ngược khỏi lá kim loại không. Hai người ngồi trong phòng tối hàng giờ, đếm từng đốm sáng qua kính hiển vi. Marsden báo tin: có.
+? Nếu Marsden nghĩ “chắc mình nhìn nhầm” rồi bỏ qua thì chuyện gì đã xảy ra?
+= Phát hiện ra hạt nhân có thể đã chậm nhiều năm. Kết quả lạ cần được kiểm tra lại, không nên bỏ qua.
+
+21 H 92 mo-hinh
+Hai năm suy nghĩ
+@ 1911
+> Có kết quả đếm từ năm 1909, nhưng mãi tới năm 1911 Rutherford mới công bố lời giải thích. Ông tính đi tính lại và thấy chỉ có một cách: toàn bộ điện tích dương và gần hết khối lượng dồn vào một vùng nhỏ hơn nguyên tử cỡ mười nghìn lần. Hạt nhân được biết đến từ đó.
+? Vì sao ông cần tính toán chứ không chỉ nêu ý tưởng?
+= Phép tính cho biết phải có bao nhiêu phần hạt bật ngược ở mỗi góc. Số đếm khớp với phép tính thì ý tưởng mới đáng tin.
+
+21 B 95 dong-vi
+Cái tên do một bác sĩ nghĩ ra
+@ 1913
+> Nhà hoá học Frederick Soddy nhận thấy có những chất cùng tính chất hoá học, cùng chỗ trong bảng tuần hoàn mà nặng khác nhau. Trong một bữa tối, bác sĩ Margaret Todd gợi ý cho ông từ “isotope”, tiếng Hi Lạp nghĩa là “cùng chỗ”.
+? Tên tiếng Việt “đồng vị” có nghĩa gì? Có khớp với từ gốc không?
+= “Đồng” là cùng, “vị” là vị trí: cùng vị trí trong bảng tuần hoàn, đúng nghĩa của từ gốc.
+
+21 B 93 cau-tao
+Hạt không để lại dấu vết
+@ 1932
+> Hạt nhân helium có 2 proton nhưng nặng gấp 4 lần proton. Phần nặng thừa ra là gì? James Chadwick bắn hạt α vào beryllium và thấy một loại hạt xuyên mạnh, không mang điện, nặng gần bằng proton. Ông gọi đó là neutron.
+? Vì sao neutron khó tìm hơn electron và proton?
+= Neutron không mang điện nên không để lại vệt trong buồng sương và không bị lệch trong điện trường. Phải nhìn vào những hạt mà nó va phải.
+
+21 H 94 cau-tao
+Cái tên trong cuốn tiểu thuyết
+@ 1964
+> Murray Gell-Mann cho rằng proton và neutron được tạo thành từ những hạt nhỏ hơn nữa. Ông đọc thấy câu “Ba quark cho ngài Mark” trong một cuốn tiểu thuyết của James Joyce và lấy luôn chữ “quark”. Mỗi nucleon có ba quark.
+? Có phải cứ chia nhỏ mãi thì sẽ tìm ra hạt mới không?
+= Tới nay chưa thấy quark và electron có cấu tạo bên trong. Muốn trả lời phải có máy gia tốc mạnh hơn.
+
+22 B 100 hut-khoi
+Nhân viên phòng sáng chế
+@ 1905
+> Albert Einstein khi đó 26 tuổi, làm việc tại phòng cấp bằng sáng chế ở Bern. Chỉ trong một năm ông gửi đăng bốn bài báo lớn. Bài cuối, chỉ ba trang, có kết luận mà ngày nay ta viết là E = mc².
+? Vì sao phải hơn 30 năm sau người ta mới dùng kết luận này để giải thích phân hạch?
+= Lúc đó chưa ai biết cách làm hạt nhân giải phóng năng lượng, và độ hụt khối chưa được đo chính xác.
+
+22 H 96 phan-ung
+Giấc mơ biến đổi nguyên tố
+@ 1919
+> Rutherford bắn hạt α vào khí nitrogen và thấy có proton bay ra. Lần đầu tiên con người biến một nguyên tố thành nguyên tố khác: nitrogen thành oxygen. Năm 1925, Patrick Blackett chụp hơn hai mươi nghìn tấm ảnh buồng sương mới bắt được vài vệt cho thấy rõ phản ứng này.
+? Vì sao Blackett phải chụp nhiều ảnh đến thế?
+= Hạt nhân quá nhỏ nên rất hiếm khi hạt α va trúng. Muốn gặp một lần phải thử rất nhiều lần.
+
+22 B 96 phan-ung
+Đám mây trong lọ thuỷ tinh
+@ 1911
+> Charles Wilson say mê cảnh mây và cầu vồng trên đỉnh núi Scotland nên tìm cách tạo mây trong phòng thí nghiệm. Ông phát hiện hơi nước ngưng tụ dọc đường bay của hạt mang điện, để lại vệt trắng như máy bay để lại trên trời. Buồng sương ra đời.
+? Vì sao buồng sương không cho thấy đường đi của neutron?
+= Neutron không mang điện nên không tạo ra ion để hơi nước ngưng tụ.
+
+22 H 97 phan-ung
+Cỗ máy tách đôi lithium
+@ 1932
+> John Cockcroft và Ernest Walton chế tạo máy tăng tốc proton bằng điện áp hàng trăm nghìn vôn. Họ bắn proton vào lithium và thu được hai hạt α. Đây là lần đầu phản ứng hạt nhân được gây ra bằng hạt do máy gia tốc bắn ra, và năng lượng đo được khớp với E = mc².
+? Viết phương trình phản ứng này.
+= ¹₁H + ⁷₃Li → ⁴₂He + ⁴₂He.
+
+22 B 100 phan-hach
+Cuộc đi dạo trong tuyết
+@ 1938
+> Tháng 12 năm 1938, Otto Hahn và Fritz Strassmann bắn neutron vào uranium và tìm thấy barium, nhẹ gần một nửa. Hahn viết thư hỏi Lise Meitner, người đồng nghiệp đã phải rời nước Đức. Đi dạo trong tuyết cùng người cháu Otto Frisch, bà hiểu ra: hạt nhân uranium đã vỡ đôi. Hai dì cháu tính năng lượng toả ra ngay trên một mẩu giấy.
+? Vì sao công lao của Lise Meitner nên được nhắc cùng Otto Hahn?
+= Hahn có kết quả thí nghiệm, Meitner và Frisch giải thích được đó là phân hạch. Giải Nobel năm 1944 chỉ trao cho Hahn.
+
+22 B 101 phan-hach
+Mượn chữ của sinh học
+@ 1939
+> Otto Frisch hỏi một nhà sinh học: tế bào tách làm đôi thì gọi là gì? Người kia đáp: “fission”, tức sự phân đôi. Frisch dùng luôn chữ đó cho hạt nhân uranium.
+? Hạt nhân phân hạch giống và khác tế bào phân đôi ở chỗ nào?
+= Giống: một thành hai. Khác: hai mảnh hạt nhân nhẹ hơn ban đầu và không giống nhau, còn tế bào con giống tế bào mẹ.
+
+22 H 101 phan-hach
+Lò phản ứng dưới khán đài
+@ 1942
+> Ngày 2 tháng 12 năm 1942, dưới khán đài sân vận động của Đại học Chicago, nhóm của Enrico Fermi rút từ từ thanh điều khiển ra khỏi khối than chì xếp xen uranium. Máy đếm kêu nhanh dần rồi thành một tiếng rít liền. Phản ứng dây chuyền có điều khiển đầu tiên chạy được khoảng 28 phút thì Fermi cho dừng.
+? Than chì trong lò có tác dụng gì? Thanh điều khiển có tác dụng gì?
+= Than chì làm neutron chậm lại để dễ gây phân hạch. Thanh điều khiển hấp thụ neutron để giữ hoặc tắt phản ứng.
+
+22 H 101 phan-hach
+Lá thư của Einstein
+@ 1939
+> Lo ngại nước Đức phát xít chế tạo bom từ uranium, nhà vật lí Leo Szilard soạn một bức thư gửi tổng thống Mỹ và nhờ Einstein kí tên. Sau này Einstein nói việc kí lá thư ấy là một sai lầm lớn, dù ông không tham gia chế tạo bom.
+? Theo em, nhà khoa học có trách nhiệm gì với cách người khác dùng phát hiện của mình?
+= Không có một đáp án. Cần nêu được lí do ở cả hai phía và dẫn sự kiện lịch sử.
+
+22 H 103 tong-hop
+Vì sao các ngôi sao sáng?
+@ 1938
+> Người ta từng nghĩ Mặt Trời nóng nhờ cháy hoặc nhờ co lại, nhưng tính ra chỉ đủ dùng vài nghìn đến vài chục triệu năm. Hans Bethe chỉ ra chuỗi phản ứng tổng hợp hydrogen thành helium, đủ cho Mặt Trời sáng khoảng mười tỉ năm.
+? Tuổi Trái Đất khoảng 4,5 tỉ năm. Con số này giúp loại bỏ những giả thuyết nào?
+= Loại bỏ cả hai giả thuyết đầu, vì khi đó Mặt Trời đã tắt từ lâu.
+
+22 H 102 tong-hop
+Mặt trời nhân tạo trong một phần tỉ giây
+@ 2022
+> Tháng 12 năm 2022, phòng thí nghiệm Livermore ở Mỹ chiếu 192 chùm laze vào viên nhiên liệu nhỏ hơn hạt tiêu chứa deuterium và tritium. Laze đưa vào viên nhiên liệu khoảng 2 MJ, phản ứng tổng hợp toả ra khoảng 3 MJ. Lần đầu tiên năng lượng thu được lớn hơn năng lượng laze chiếu vào.
+? Như vậy đã phát điện được bằng cách này chưa?
+= Chưa. Hệ thống laze tiêu thụ điện nhiều gấp khoảng trăm lần 3 MJ, và phải bắn liên tục nhiều lần mỗi giây mới đủ cho một nhà máy.
+
+23 B 104 tu-phat
+Tấn quặng và một phần mười gam
+@ 1898
+> Marie Curie thấy quặng uranium phóng xạ mạnh hơn cả uranium nguyên chất và đoán trong quặng còn chất khác. Bà cùng chồng là Pierre khuấy, đun, lọc hàng tấn quặng trong nhà kho dột nát. Họ tìm ra polonium, rồi radium; tới năm 1902 mới tách được khoảng một phần mười gam muối radium.
+? Bà đã suy luận thế nào để biết trong quặng còn chất khác?
+= Nếu chỉ có uranium thì quặng phải yếu hơn uranium nguyên chất. Quặng mạnh hơn, vậy phải có chất phóng xạ mạnh khác.
+
+23 H 112 an-toan
+Cuốn sổ hơn một trăm năm
+@ 1934
+> Marie Curie làm việc với radium nhiều năm mà không có đồ bảo vệ, mất năm 1934 vì bệnh máu. Sổ ghi chép của bà đến nay vẫn còn nhiễm radium, được cất trong hộp chì. Ai muốn đọc phải mặc đồ bảo hộ.
+? Radium-226 có chu kì bán rã 1 600 năm. Sau 100 năm, lượng radium trên cuốn sổ còn khoảng bao nhiêu phần trăm?
+= 2^(–100/1 600) ≈ 96%. Cuốn sổ sẽ còn phóng xạ rất lâu.
+
+23 B 106 ba-tia
+Đặt tên theo bảng chữ cái
+@ 1899
+> Ernest Rutherford chắn tia của uranium bằng những lá nhôm mỏng và thấy có hai loại: một loại bị chặn ngay, một loại đi xa hơn. Ông gọi chúng là alpha và beta, hai chữ cái đầu tiên của tiếng Hi Lạp. Năm 1900, Paul Villard tìm ra loại thứ ba xuyên mạnh hơn nữa, sau được gọi là gamma.
+? Ba tia được đặt tên theo thứ tự nào?
+= Theo khả năng đâm xuyên tăng dần: α, β, γ.
+
+23 H 107 chu-ki
+Khám phá ra chu kì bán rã
+@ 1902
+> Ở Montreal, Rutherford và Frederick Soddy theo dõi một chất khí thoát ra từ thorium. Độ phóng xạ của khí cứ sau khoảng một phút lại còn một nửa, đều đặn, dù họ nung hay làm lạnh. Họ kết luận: nguyên tử đang tự biến thành nguyên tử khác.
+? Khí ấy là radon-220, chu kì 55 giây. Sau 5 phút 30 giây còn bao nhiêu phần?
+= 330 : 55 = 6 chu kì, còn 1/64.
+
+23 H 117 sinh-hoc
+Bà chủ nhà trọ và món ăn thừa
+@ 1911
+> George de Hevesy, chàng nghiên cứu sinh trọ ở Manchester, nghi bà chủ nhà dùng lại đồ ăn thừa. Một hôm ông rắc một chút chất phóng xạ vào miếng thịt để lại trên đĩa. Mấy ngày sau ông mang máy đo tới bàn ăn: món mới có phóng xạ. Đó là lần đầu “đánh dấu phóng xạ” được dùng, và về sau ông nhận giải Nobel cho phương pháp này.
+? Vì sao ngày nay không ai được phép làm như ông?
+= Cho chất phóng xạ vào thức ăn gây hại cho người ăn. Ngày nay phải có giấy phép và quy trình an toàn.
+
+23 H 111 an-toan
+Những cô gái vẽ mặt đồng hồ
+@ 1928
+> Đầu những năm 1920, các nữ công nhân ở Mỹ dùng sơn chứa radium để vẽ số phát sáng trên mặt đồng hồ. Họ được dạy liếm đầu cọ cho nhọn. Nhiều người bị hỏng xương hàm, qua đời khi còn rất trẻ. Năm 1928, năm người đứng ra kiện và buộc các công ty phải bảo vệ người lao động.
+? Tia α ở ngoài cơ thể ít nguy hiểm, vì sao ở đây lại gây chết người?
+= Radium được nuốt vào, tích ở xương, tia α phá huỷ tế bào ngay tại chỗ trong nhiều năm.
+
+23 B 105 tu-phat
+Chiếc máy biết kêu tách tách
+@ 1928
+> Hans Geiger đã đếm đốm sáng bằng mắt đến mỏi nhừ trong phòng tối. Ông quyết tâm làm máy đếm thay cho mắt người. Năm 1928 ông cùng học trò Walther Müller hoàn thiện ống đếm mang tên hai người, mỗi tia phóng xạ đi qua làm máy kêu “tách” một tiếng.
+? Máy đếm Geiger–Müller dựa vào tính chất nào của tia phóng xạ?
+= Tia phóng xạ làm ion hoá khí trong ống, tạo một xung điện nhỏ được khuếch đại thành tiếng kêu.
+
+23 H 106 ba-tia
+Hạt giống electron mà lạ
+@ 1932
+> Carl Anderson chụp ảnh buồng sương các tia vũ trụ. Một tấm cho thấy vệt cong đúng như electron nhưng cong về phía ngược lại. Đó là positron, phản hạt đầu tiên con người nhìn thấy. Ngày nay positron được dùng mỗi ngày trong máy PET.
+? Vì sao vệt cong về phía ngược lại cho biết hạt mang điện dương?
+= Trong cùng một từ trường, hạt mang điện trái dấu bị lệch về hai phía ngược nhau.
+
+23 H 106 ba-tia
+Phóng xạ do con người tạo ra
+@ 1934
+> Irène Curie, con gái của Marie Curie, cùng chồng là Frédéric Joliot bắn hạt α vào lá nhôm. Khi đã cất nguồn α đi, lá nhôm vẫn phát ra positron thêm vài phút. Họ đã tạo ra phosphorus-30, đồng vị phóng xạ nhân tạo đầu tiên.
+? Viết phương trình tạo ra phosphorus-30 từ nhôm-27 và hạt α.
+= ⁴₂He + ²⁷₁₃Al → ³⁰₁₅P + ¹₀n. Sau đó ³⁰₁₅P phân rã β⁺ thành ³⁰₁₄Si.
+
+23 H 109 c14
+Tuổi của con thuyền Pharaoh
+@ 1949
+> Willard Libby muốn kiểm tra cách đo tuổi bằng carbon-14. Ông xin gỗ từ những di vật Ai Cập đã biết tuổi qua sử sách, đo rồi so sánh. Kết quả khớp trong khoảng sai số. Năm 1960 ông nhận giải Nobel Hoá học.
+? Vì sao ông phải bắt đầu với những vật đã biết tuổi?
+= Để kiểm chứng phương pháp. Khớp với vật đã biết thì mới tin được khi dùng cho vật chưa biết.
+
+23 B 111 an-toan
+Ba cánh màu gì?
+@ 1946
+> Biển cảnh báo phóng xạ ra đời ở phòng thí nghiệm của Đại học California năm 1946. Lúc đầu ba cánh màu đỏ tím trên nền xanh lam. Nền xanh nhìn từ xa không nổi nên sau đó người ta đổi sang nền vàng.
+? Một biển cảnh báo tốt cần những đặc điểm nào?
+= Nhìn thấy từ xa, tương phản mạnh, hình đơn giản, ai nói tiếng gì cũng hiểu.
+
+23 H 111 an-toan
+Ánh sáng xanh trong đống phế liệu
+@ 1987
+> Ở Goiânia, Brazil, hai người nhặt phế liệu tháo một máy xạ trị bị bỏ lại trong bệnh viện cũ và cạy vỏ nguồn cesium-137. Bột bên trong phát sáng xanh trong tối, họ chia cho người thân làm quà. Bốn người chết, hơn một trăm nghìn người phải đi kiểm tra.
+? Kể ba việc mà nếu làm đúng thì tai nạn đã không xảy ra.
+= Bệnh viện phải bàn giao nguồn; nguồn phải có biển báo và được khoá; người nhặt được vật lạ phải báo cơ quan chức năng thay vì tự mở.
+
+24 B 114 nha-may
+Bốn bóng đèn đầu tiên
+@ 1951
+> Tháng 12 năm 1951, một lò thí nghiệm nhỏ ở bang Idaho, Mỹ làm sáng bốn bóng đèn. Đó là lần đầu tiên năng lượng hạt nhân biến thành điện dùng được. Ba năm sau, nhà máy Obninsk ở Liên Xô bắt đầu đưa điện hạt nhân lên lưới, công suất 5 MW.
+? Nhà máy ngày nay có tổ máy 1 000 MW. Gấp bao nhiêu lần Obninsk?
+= 200 lần.
+
+24 B 115 nha-may
+Lò phản ứng ở Đà Lạt
+@ 1963
+> Lò phản ứng nghiên cứu Đà Lạt chạy lần đầu năm 1963. Sau nhiều năm ngừng hoạt động, lò được khôi phục, nâng công suất lên 500 kW và chạy lại từ năm 1984. Lò không phát điện mà dùng để sản xuất dược chất phóng xạ cho bệnh viện, phân tích mẫu và đào tạo.
+? Vì sao một lò 500 kW không dùng để phát điện?
+= Công suất quá nhỏ, chỉ bằng vài trăm hộ gia đình dùng, trong khi neutron của lò rất quý cho y học và nghiên cứu.
+
+24 H 101 phan-hach
+Lò phản ứng hai tỉ năm tuổi
+@ 1972
+> Các kĩ sư Pháp phát hiện quặng uranium ở Oklo, Gabon có ít uranium-235 hơn bình thường. Hoá ra khoảng hai tỉ năm trước, khi uranium-235 còn chiếm khoảng 3%, nước ngầm đã làm chậm neutron và phản ứng dây chuyền tự chạy trong lòng đất hàng trăm nghìn năm.
+? Vì sao ngày nay chuyện đó không thể tự xảy ra nữa?
+= ²³⁵U phân rã nhanh hơn ²³⁸U nên nay chỉ còn khoảng 0,7%, không đủ để phản ứng dây chuyền tự duy trì trong quặng tự nhiên.
+
+24 B 118 sinh-hoc
+Trái thanh long lên máy bay
+@ 2008
+> Năm 2008, thanh long trở thành loại quả tươi đầu tiên của Việt Nam được bán sang Mỹ. Điều kiện bắt buộc là quả phải được chiếu xạ trước khi xuất khẩu để diệt côn trùng. Về sau chôm chôm, nhãn, vải, xoài cũng đi theo con đường ấy.
+? Người trồng thanh long được lợi gì từ một ứng dụng của vật lí hạt nhân?
+= Bán được sang thị trường khó tính với giá cao hơn, quả tươi lâu hơn trong lúc vận chuyển.
+
+24 H 116 y-hoc
+Xe chụp X-quang ra mặt trận
+@ 1914
+> Khi chiến tranh nổ ra, Marie Curie gắn máy X-quang lên ô tô, tự học lái xe và sửa máy, cùng con gái Irène 17 tuổi tới bệnh viện dã chiến. Khoảng hai mươi chiếc xe như vậy giúp bác sĩ tìm mảnh đạn trong người thương binh mà không phải mổ dò.
+? Tia X và tia γ giống nhau ở bản chất nào?
+= Đều là sóng điện từ có bước sóng rất ngắn, đâm xuyên mạnh. Tia γ phát ra từ hạt nhân.

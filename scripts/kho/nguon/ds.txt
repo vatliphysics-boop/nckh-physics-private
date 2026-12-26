@@ -1,0 +1,314 @@
+21 B 92 mo-hinh
+So sánh mô hình nguyên tử của Thomson và của Rutherford.
+Đ Cả hai mô hình đều cho rằng nguyên tử có electron mang điện âm. = Thomson hình dung electron như mẩu mận khô, Rutherford hình dung electron chuyển động quanh hạt nhân.
+S Trong mô hình của Thomson, điện tích dương tập trung ở tâm. = Thomson cho rằng điện tích dương trải khắp nguyên tử.
+Đ Trong mô hình của Rutherford, phần lớn nguyên tử là khoảng trống. = Hạt nhân rất nhỏ so với nguyên tử.
+S Kết quả tán xạ hạt α ủng hộ mô hình của Thomson. = Có hạt bật ngược nên điện tích dương phải tập trung ở vùng rất nhỏ.
+
+21 H 92 tan-xa
+Trong thí nghiệm tán xạ, kính hiển vi gắn màn huỳnh quang có thể xoay quanh lá vàng.
+Đ Ở phía đối diện nguồn phát, số đốm sáng mỗi phút nhiều nhất. = Phần lớn hạt α đi thẳng.
+S Xoay kính ra xa hướng ban đầu thì số đốm sáng tăng dần. = Càng lệch xa hướng ban đầu càng ít hạt.
+Đ Ở góc lệch lớn hơn 90° vẫn đếm được một ít đốm sáng. = Đó là những hạt α bật ngược trở lại.
+Đ Phải làm thí nghiệm trong chân không để hạt α không bị không khí cản. = Hạt α mất năng lượng rất nhanh trong không khí.
+
+21 H 93 cau-tao
+Hạt nhân của nguyên tử phosphorus có kí hiệu ³¹₁₅P.
+Đ Hạt nhân có 15 proton. = Số Z ghi ở dưới là số proton.
+S Hạt nhân có 31 neutron. = N = 31 – 15 = 16 neutron.
+Đ Điện tích của hạt nhân bằng +15e. = Mỗi proton mang +e.
+S Nguyên tử phosphorus trung hoà có 16 electron. = Số electron bằng số proton, là 15.
+
+21 B 93 cau-tao
+Xét các hạt tạo nên nguyên tử.
+Đ Proton và neutron có khối lượng gần bằng nhau. = Khoảng 1,007 amu và 1,009 amu.
+S Electron nằm bên trong hạt nhân. = Electron ở ngoài, chuyển động quanh hạt nhân.
+Đ Neutron trung hoà về điện. = Vì vậy điện tích hạt nhân chỉ do proton.
+S Khối lượng của electron bằng một nửa khối lượng proton. = Electron nhẹ hơn proton khoảng 1 840 lần.
+
+21 V 94 kich-thuoc
+Bán kính hạt nhân tỉ lệ với căn bậc ba của số khối: R = 1,2·10⁻¹⁵·A^(1/3) (m).
+Đ Hạt nhân có A = 125 có bán kính khoảng 6,0 fm. = 1,2 × 5 = 6,0 fm.
+S Hạt nhân có A = 64 có bán kính gấp 8 lần hạt nhân có A = 8. = Gấp căn bậc ba của 8, tức 2 lần.
+Đ Hai đồng vị của một nguyên tố có bán kính hạt nhân hơi khác nhau. = Số khối khác nhau nên bán kính khác nhau.
+S Bán kính hạt nhân tỉ lệ thuận với số proton. = Công thức chỉ phụ thuộc tổng số nucleon A.
+
+21 H 95 dong-vi
+Carbon trong tự nhiên có ba đồng vị ¹²₆C, ¹³₆C và ¹⁴₆C.
+Đ Ba hạt nhân có cùng điện tích. = Cùng có 6 proton.
+Đ ¹³₆C có 7 neutron. = 13 – 6 = 7.
+S Cả ba đồng vị đều bền. = ¹⁴₆C là đồng vị phóng xạ.
+S ¹⁴₆C chiếm hơn 90% carbon trong tự nhiên. = Hai đồng vị bền ¹²₆C và ¹³₆C chiếm hơn 99%.
+
+21 B 95 dong-vi
+Hydrogen có ba đồng vị: ¹₁H, ²₁H và ³₁H.
+S Cả ba hạt nhân đều có neutron. = ¹₁H chỉ có một proton, không có neutron.
+Đ ²₁H còn được gọi là deuterium. = Kí hiệu khác là D.
+Đ ³₁H còn được gọi là tritium. = Kí hiệu khác là T.
+S Nguyên tử của chúng có số electron khác nhau. = Cùng Z = 1 nên đều có một electron.
+
+21 V 93 kich-thuoc
+Hạt nhân oxygen-16 có khối lượng khoảng 15,9905 amu, bán kính tính theo công thức gần đúng khoảng 3,0 fm. Cho 1 amu = 1,66054·10⁻²⁷ kg.
+Đ Khối lượng hạt nhân khoảng 2,66·10⁻²⁶ kg. = 15,9905 × 1,66054·10⁻²⁷ ≈ 2,655·10⁻²⁶ kg.
+S Bán kính hạt nhân khoảng 3,0·10⁻¹² m. = 1 fm = 10⁻¹⁵ m nên bán kính khoảng 3,0·10⁻¹⁵ m.
+Đ Khối lượng riêng của hạt nhân cỡ 10¹⁷ kg/m³. = 2,66·10⁻²⁶ : (4/3·π·(3,0·10⁻¹⁵)³) ≈ 2,3·10¹⁷ kg/m³.
+S Khối lượng riêng này nhỏ hơn của nước. = Nước chỉ có 10³ kg/m³, hạt nhân đặc hơn khoảng 10¹⁴ lần.
+
+21 H 94 cau-tao
+Hai hạt nhân ⁴⁰₁₈Ar và ⁴⁰₂₀Ca.
+Đ Hai hạt nhân có cùng số nucleon. = Cùng A = 40.
+S Hai hạt nhân là đồng vị của nhau. = Số proton khác nhau nên thuộc hai nguyên tố.
+Đ ⁴⁰₁₈Ar có nhiều neutron hơn ⁴⁰₂₀Ca hai hạt. = 22 so với 20.
+Đ Bán kính hai hạt nhân tính theo công thức gần đúng là bằng nhau. = Công thức chỉ phụ thuộc A.
+
+22 B 97 phan-ung
+Xét phản ứng hạt nhân nói chung.
+Đ Tổng số nucleon trước và sau phản ứng bằng nhau. = Định luật bảo toàn số khối.
+Đ Tổng đại số điện tích trước và sau phản ứng bằng nhau. = Định luật bảo toàn điện tích.
+S Tổng khối lượng nghỉ trước và sau phản ứng luôn bằng nhau. = Khối lượng nghỉ thay đổi khi phản ứng toả hoặc thu năng lượng.
+S Các nguyên tố trước và sau phản ứng luôn giống nhau. = Hạt nhân có thể biến thành hạt nhân của nguyên tố khác.
+
+22 H 97 phan-ung
+Xét phản ứng ⁴₂He + ¹⁴₇N → ¹⁷₈O + ¹₁H.
+Đ Đây là phản ứng hạt nhân kích thích. = Phải có hạt α bắn vào nitrogen.
+Đ Tổng số khối hai vế đều bằng 18. = 4 + 14 = 17 + 1.
+S Hạt nhân sản phẩm là đồng vị của nitrogen. = ¹⁷₈O là đồng vị của oxygen.
+Đ Trong phản ứng, nitrogen biến thành oxygen. = Số proton đổi từ 7 thành 8.
+
+22 H 98 luc-hat-nhan
+Trong hạt nhân ⁴₂He có 2 proton và 2 neutron.
+Đ Hai proton đẩy nhau bằng lực tĩnh điện. = Cùng mang điện dương.
+Đ Lực hạt nhân tác dụng giữa cả proton với neutron. = Lực hạt nhân tác dụng giữa mọi nucleon ở gần nhau.
+S Lực hạt nhân giữa hai neutron bằng 0. = Lực hạt nhân không phụ thuộc điện tích.
+S Đưa bốn nucleon ra xa nhau 1 mm thì lực hạt nhân vẫn đáng kể. = Lực này chỉ tác dụng ở khoảng cách cỡ 10⁻¹⁵ m.
+
+22 V 99 hut-khoi
+Hạt nhân ¹⁴₇N có khối lượng 13,99923 amu. Cho m_p = 1,00728 amu; m_n = 1,00866 amu; 1 amu·c² = 931,5 MeV.
+Đ Tổng khối lượng các nucleon rời là 14,11158 amu. = 7 × 1,00728 + 7 × 1,00866 = 14,11158.
+Đ Độ hụt khối là 0,11235 amu. = 14,11158 – 13,99923 = 0,11235.
+S Năng lượng liên kết khoảng 10,5 MeV. = 0,11235 × 931,5 ≈ 104,7 MeV.
+Đ Năng lượng liên kết riêng khoảng 7,48 MeV/nucleon. = 104,7 : 14 ≈ 7,48.
+
+22 B 100 hut-khoi
+Xét hệ thức Einstein E = mc².
+Đ c là tốc độ ánh sáng trong chân không. = c ≈ 3·10⁸ m/s.
+Đ Một vật đứng yên cũng có năng lượng ứng với khối lượng của nó. = Đó là năng lượng nghỉ.
+S Khối lượng 1 g ứng với năng lượng 9·10¹⁶ J. = 10⁻³ × (3·10⁸)² = 9·10¹³ J.
+S Hệ thức này chỉ đúng với các hạt nhân. = Hệ thức đúng cho mọi vật.
+
+22 H 98 lien-ket
+Cho năng lượng liên kết riêng: ²₁H 1,11; ⁴₂He 7,07; ⁵⁶₂₆Fe 8,79; ²³⁵₉₂U 7,59 (MeV/nucleon).
+Đ Trong bốn hạt nhân, ⁵⁶₂₆Fe bền vững nhất. = Có năng lượng liên kết riêng lớn nhất.
+Đ ²₁H dễ tách thành các nucleon rời nhất. = Năng lượng liên kết riêng và năng lượng liên kết đều nhỏ nhất.
+S ²³⁵₉₂U bền vững hơn ⁵⁶₂₆Fe vì có nhiều nucleon hơn. = So độ bền vững bằng năng lượng liên kết riêng.
+S Năng lượng liên kết của ⁴₂He là 7,07 MeV. = 7,07 × 4 = 28,3 MeV.
+
+22 H 101 phan-hach
+Một neutron chậm bắn vào hạt nhân ²³⁵₉₂U, hạt nhân này phân hạch.
+Đ Hai mảnh vỡ có số khối trung bình. = Thường vào khoảng 90 đến 140.
+S Mọi lần phân hạch đều cho hai mảnh giống hệt nhau. = Hạt nhân có thể vỡ theo nhiều cách.
+Đ Mỗi phân hạch kèm theo vài neutron. = Các neutron này có thể gây phân hạch tiếp theo.
+Đ Phần lớn năng lượng toả ra ở dạng động năng của các mảnh. = Các mảnh va chạm với vật chất xung quanh làm nhiên liệu nóng lên.
+
+22 V 101 phan-hach
+Phân hạch hoàn toàn 1,0 g ²³⁵U, mỗi phân hạch toả 200 MeV. Cho N_A = 6,02·10²³ mol⁻¹, 1 MeV = 1,6·10⁻¹³ J.
+Đ Có khoảng 2,56·10²¹ hạt nhân. = 6,02·10²³ : 235 ≈ 2,56·10²¹.
+S Năng lượng toả ra khoảng 8,2·10¹³ J. = 2,56·10²¹ × 200 × 1,6·10⁻¹³ ≈ 8,2·10¹⁰ J.
+Đ Năng lượng đó bằng đốt khoảng 2,7 tấn than có năng suất toả nhiệt 30 MJ/kg. = 8,2·10¹⁰ : 3·10⁷ ≈ 2 700 kg.
+S Khối lượng nghỉ của hệ giảm đúng 1,0 g. = Chỉ giảm khoảng 0,9 mg, ứng với 8,2·10¹⁰ J.
+
+22 H 102 tong-hop
+Xét phản ứng ²₁H + ³₁H → ⁴₂He + ¹₀n.
+Đ Đây là phản ứng tổng hợp hạt nhân. = Hai hạt nhân nhẹ tạo thành hạt nhân nặng hơn.
+Đ Phản ứng toả năng lượng. = Khoảng 17,6 MeV mỗi phản ứng.
+S Phản ứng xảy ra dễ dàng ở nhiệt độ phòng. = Cần nhiệt độ hàng chục triệu độ trở lên.
+S Sau phản ứng, tổng số nucleon giảm đi một. = Trước và sau đều có 5 nucleon.
+
+22 V 102 tong-hop
+So sánh phân hạch ²³⁵U (toả 200 MeV mỗi phản ứng) với phản ứng ²₁H + ³₁H (toả 17,6 MeV mỗi phản ứng).
+Đ Mỗi phản ứng phân hạch toả nhiều năng lượng hơn. = 200 MeV so với 17,6 MeV.
+Đ Tính cho mỗi nucleon, phản ứng tổng hợp toả nhiều năng lượng hơn. = 17,6 : 5 ≈ 3,5 MeV; 200 : 236 ≈ 0,85 MeV.
+S Cùng khối lượng nhiên liệu, phân hạch toả nhiều năng lượng hơn. = Khối lượng tỉ lệ với số nucleon nên phản ứng tổng hợp toả nhiều hơn khoảng 4 lần.
+Đ Cả hai tạo ra hạt nhân bền vững hơn. = Đi về phía đỉnh đồ thị năng lượng liên kết riêng.
+
+23 B 104 tu-phat
+Tia phóng xạ có những tính chất nào?
+Đ Làm đen kính ảnh. = Nhờ vậy Becquerel phát hiện ra phóng xạ.
+Đ Ion hoá không khí. = Máy đếm Geiger hoạt động nhờ tính chất này.
+S Nhìn thấy được bằng mắt thường. = Mắt không nhìn thấy tia phóng xạ.
+Đ Có thể phá huỷ tế bào. = Vì vậy phải giữ an toàn, và cũng vì vậy dùng được trong xạ trị.
+
+23 H 105 tu-phat
+Có 100 hạt nhân của cùng một đồng vị phóng xạ, chu kì bán rã 1 giờ.
+S Sau đúng 1 giờ chắc chắn còn 50 hạt. = Số hạt ít nên kết quả thường dao động quanh 50.
+S Hạt nhân nào tồn tại lâu hơn thì sắp phân rã trước. = Khả năng phân rã không phụ thuộc hạt nhân đã tồn tại bao lâu.
+Đ Không thể chỉ ra hạt nhân nào sẽ phân rã tiếp theo. = Phân rã có tính ngẫu nhiên.
+Đ Nếu dùng 10²⁰ hạt nhân thì tỉ lệ còn lại sau 1 giờ rất gần 50%. = Mẫu càng lớn, độ lệch tương đối càng nhỏ.
+
+23 H 106 ba-tia
+Xét phân rã ²¹⁰₈₄Po → ²⁰⁶₈₂Pb + ⁴₂He.
+Đ Đây là phân rã α. = Hạt nhân phóng ra hạt nhân helium.
+Đ Hạt nhân con có 82 proton. = 84 – 2 = 82.
+S Hạt nhân con có nhiều neutron hơn hạt nhân mẹ. = Mẹ có 126 neutron, con có 124.
+S Muốn phân rã xảy ra phải đun nóng polonium. = Phân rã là tự phát.
+
+23 B 106 ba-tia
+So sánh khả năng đâm xuyên của tia α, β, γ.
+Đ Tia α đâm xuyên kém nhất. = Một tờ bìa đã chặn được.
+Đ Tấm nhôm dày khoảng 1 mm chặn được tia β. = Theo hình minh hoạ trong sách giáo khoa.
+S Tấm nhôm dày 1 mm cũng chặn hết tia γ. = Tia γ đi qua dễ dàng, cần chì hoặc bê tông dày.
+S Tia đâm xuyên càng mạnh thì ion hoá càng mạnh. = Ngược lại: tia α ion hoá mạnh nhất nhưng đâm xuyên kém nhất.
+
+23 H 106 ba-tia
+Cobalt-60 phân rã: ⁶⁰₂₇Co → ⁶⁰₂₈Ni + ⁰₋₁e + phản neutrino, sau đó hạt nhân nickel phát tia γ.
+Đ Cobalt-60 phân rã β⁻. = Hạt nhân phóng ra electron.
+S Khi phát tia γ, hạt nhân nickel biến thành nguyên tố khác. = Phát tia γ không làm đổi A và Z.
+Đ Số khối trước và sau đều bằng 60. = Electron có số khối bằng 0.
+S Electron phóng ra vốn là electron ở lớp vỏ nguyên tử cobalt. = Electron sinh ra khi một neutron biến thành proton.
+
+23 V 107 chu-ki
+Một mẫu có 6,4·10¹⁰ hạt nhân phóng xạ, chu kì bán rã 30 phút.
+Đ Sau 1 giờ còn khoảng 1,6·10¹⁰ hạt. = Hai chu kì, còn 1/4.
+Đ Sau 1 giờ đã có khoảng 4,8·10¹⁰ hạt phân rã. = 6,4·10¹⁰ – 1,6·10¹⁰.
+S Sau 45 phút còn đúng 2,4·10¹⁰ hạt, vì nằm giữa 3,2 và 1,6. = 6,4·10¹⁰ × 2^(–1,5) ≈ 2,26·10¹⁰. Số hạt giảm theo hàm mũ, không giảm đều.
+Đ Sau 5 giờ còn dưới 0,1% số hạt ban đầu. = Mười chu kì, còn 1/1 024.
+
+23 V 109 do-phong-xa
+Một nguồn iodine-131 có độ phóng xạ 2,0·10⁸ Bq, chu kì bán rã 8,0 ngày.
+Đ Hằng số phóng xạ khoảng 1,0·10⁻⁶ s⁻¹. = 0,693 : (8,0 × 86 400) ≈ 1,0·10⁻⁶ s⁻¹.
+Đ Nguồn có khoảng 2,0·10¹⁴ hạt nhân iodine-131. = N = H/λ.
+S Sau 8 ngày, hằng số phóng xạ còn một nửa. = λ không đổi, độ phóng xạ mới còn một nửa.
+S Sau 16 ngày, độ phóng xạ còn 1,0·10⁸ Bq. = Hai chu kì, còn 0,5·10⁸ Bq.
+
+23 B 108 do-phong-xa
+Xét độ phóng xạ của một mẫu chất.
+Đ Đơn vị là becquerel, kí hiệu Bq. = 1 Bq bằng một phân rã mỗi giây.
+S Độ phóng xạ chỉ phụ thuộc loại đồng vị. = Còn phụ thuộc số hạt nhân: H = λN.
+Đ Độ phóng xạ giảm theo thời gian với cùng quy luật như số hạt nhân. = H = H₀e^(–λt).
+S Mẫu có độ phóng xạ lớn hơn thì luôn chứa nhiều hạt nhân phóng xạ hơn. = Có thể ít hạt hơn nhưng λ lớn hơn.
+
+23 H 109 c14
+Carbon-14 được tạo ra ở tầng cao khí quyển rồi đi vào cây xanh.
+Đ Cây hấp thụ carbon-14 qua khí CO₂. = Nhờ quá trình quang hợp.
+Đ Khi cây còn sống, tỉ lệ carbon-14 trong cây gần như không đổi. = Phần phân rã luôn được bù lại.
+S Khi cây chết, carbon-12 trong cây cũng giảm theo cùng tỉ lệ. = Carbon-12 bền nên không giảm do phóng xạ.
+S Mẫu càng cổ thì tỉ lệ carbon-14 càng cao. = Mẫu càng cổ, carbon-14 càng ít.
+
+23 H 112 an-toan
+Một kĩ thuật viên phải lấy nguồn γ ra khỏi hộp chì để kiểm tra máy.
+Đ Đứng xa gấp ba thì liều nhận mỗi giây giảm khoảng chín lần. = Tỉ lệ nghịch với bình phương khoảng cách.
+Đ Tập thao tác trước với hộp rỗng để rút ngắn thời gian là việc nên làm. = Giảm thời gian ở gần nguồn.
+S Đeo khẩu trang vải là đủ để chắn tia γ. = Tia γ cần tấm chắn dày bằng chì hoặc bê tông.
+S Làm xong việc thì người kĩ thuật viên trở thành nguồn phóng xạ. = Bị chiếu xạ không làm người trở thành nguồn, trừ khi dính chất phóng xạ.
+
+23 B 111 an-toan
+Con người nhận tia phóng xạ từ những nguồn nào trong đời sống hằng ngày?
+Đ Từ khí radon có trong không khí. = Đây là nguồn thụ động lớn nhất theo sách giáo khoa.
+Đ Từ tia vũ trụ. = Càng lên cao, tia vũ trụ càng mạnh.
+Đ Từ một số đồng vị có trong thức ăn. = Ví dụ kali-40 trong chuối, khoai.
+S Từ sóng wifi và sóng điện thoại. = Đây là sóng vô tuyến, không phải tia phóng xạ, không ion hoá.
+
+23 V 107 chu-ki
+Hai chất phóng xạ X và Y lúc đầu có số hạt nhân bằng nhau. Chu kì bán rã của X là 2 giờ, của Y là 4 giờ.
+Đ Sau 4 giờ, số hạt X còn bằng một nửa số hạt Y. = X còn 1/4, Y còn 1/2.
+S Sau 8 giờ, số hạt X và Y lại bằng nhau. = X còn 1/16, Y còn 1/4.
+Đ Lúc đầu, độ phóng xạ của X gấp đôi của Y. = Cùng N, λ của X gấp đôi.
+S Độ phóng xạ của X luôn lớn hơn của Y. = Sau 4 giờ hai mẫu có độ phóng xạ bằng nhau, sau đó X nhỏ hơn.
+
+24 H 115 nha-may
+Xét việc điều khiển lò phản ứng hạt nhân.
+Đ Hạ thanh điều khiển sâu hơn thì công suất lò giảm. = Nhiều neutron bị hấp thụ hơn.
+Đ Khi lò chạy ổn định, hệ số k bằng 1. = Mỗi phân hạch trung bình gây ra đúng một phân hạch tiếp theo.
+S Thanh điều khiển là nơi chứa nhiên liệu uranium. = Nhiên liệu nằm trong các thanh nhiên liệu.
+S Rút hết thanh điều khiển ra thì lò dừng ngay. = Lúc đó neutron tăng lên, phân hạch nhanh hơn.
+
+24 V 114 nha-may
+Một nhà máy điện hạt nhân có công suất điện 1 000 MW, hiệu suất 35%. Đốt 1 kg than toả 30 MJ; phân hạch hết 1 kg ²³⁵U toả 8,2·10¹³ J.
+Đ Công suất nhiệt của lò khoảng 2 860 MW. = 1 000 : 0,35 ≈ 2 857 MW.
+Đ Mỗi giây nhà máy thải ra môi trường khoảng 1 860 MJ nhiệt. = 2 857 – 1 000 ≈ 1 857 MJ.
+Đ Mỗi ngày phân hạch hết khoảng 3 kg ²³⁵U. = 2 857·10⁶ × 86 400 : 8,2·10¹³ ≈ 3,0 kg.
+S Nhà máy nhiệt điện than cùng công suất, cùng hiệu suất đốt khoảng 8 tấn than mỗi ngày. = 2 857·10⁶ × 86 400 : 3·10⁷ ≈ 8,2·10⁶ kg, khoảng 8 200 tấn.
+
+24 B 114 nha-may
+Nhà máy điện hạt nhân thường xây gần sông, hồ hoặc biển.
+Đ Nước được dùng để ngưng tụ hơi sau tua-bin. = Hơi nguội đi, trở lại thành nước để dùng tiếp.
+S Nước sông chảy trực tiếp qua các thanh nhiên liệu. = Nước sông chỉ đi qua bộ ngưng tụ, tách rời với nước trong lò.
+Đ Nước thải ra ấm hơn nước lấy vào. = Vì vậy phải theo dõi để không làm hại sinh vật dưới nước.
+S Nhà máy nhiệt điện than không cần nước làm mát. = Mọi nhà máy dùng tua-bin hơi đều cần làm mát.
+
+24 H 116 y-hoc
+Technetium-99m có chu kì bán rã 6 giờ, phát tia γ, được dùng nhiều để chụp hình trong y học.
+Đ Tia γ thoát được ra ngoài cơ thể tới máy ghi. = Tia γ đâm xuyên mạnh.
+Đ Sau một ngày, lượng phóng xạ trong người bệnh còn khoảng 6% do phân rã. = 24 giờ là 4 chu kì: 1/16 ≈ 6,3%.
+S Sau khi phát tia γ, technetium biến thành nguyên tố khác. = Phát tia γ không làm đổi số proton.
+S Đồng vị này được chọn vì ở lại trong cơ thể rất nhiều năm. = Được chọn vì phóng xạ giảm nhanh.
+
+24 H 117 y-hoc
+So sánh hai cách dùng phóng xạ trong y học: chẩn đoán và điều trị.
+Đ Chẩn đoán cần tia thoát ra khỏi cơ thể để máy thu được. = Thường dùng đồng vị phát γ hoặc positron.
+Đ Điều trị cần tia truyền nhiều năng lượng cho tế bào bệnh. = Ví dụ tia β của iodine-131 ở tuyến giáp.
+S Liều dùng để chẩn đoán thường lớn hơn liều dùng để điều trị. = Chẩn đoán dùng liều nhỏ nhất đủ để thấy hình.
+S Xạ trị không ảnh hưởng gì tới tế bào khoẻ mạnh. = Có ảnh hưởng nên phải tính toán và che chắn kĩ.
+
+24 B 118 sinh-hoc
+Vải thiều được chiếu xạ trước khi xuất khẩu.
+Đ Chiếu xạ diệt côn trùng và vi sinh vật trên quả. = Nhờ vậy quả tươi lâu hơn, đáp ứng yêu cầu kiểm dịch.
+S Người ăn vải chiếu xạ sẽ bị nhiễm phóng xạ. = Quả không chứa thêm chất phóng xạ.
+Đ Người vận hành phải ở ngoài buồng chiếu khi nguồn đang mở. = Để tránh bị chiếu xạ.
+Đ Chiếu xạ làm tăng giá thành của quả. = Đây là một nhược điểm nêu trong sách giáo khoa.
+
+24 H 117 cong-nghiep
+Đánh giá các ứng dụng của đồng vị phóng xạ trong công nghiệp và nông nghiệp.
+Đ Đo độ dày bằng tia phóng xạ không cần chạm vào sản phẩm. = Dùng được cả khi tấm vật liệu đang chạy nhanh.
+Đ Dò khuyết tật mối hàn bằng tia γ dựa vào chỗ rỗng cản tia ít hơn. = Phim phía sau chỗ rỗng đen hơn.
+S Bón phân có phosphorus-32 thì cây trồng trở thành nguồn phóng xạ mãi mãi. = ³²P có chu kì khoảng 14 ngày, phóng xạ giảm nhanh.
+S Dùng nguồn phóng xạ trong nhà máy thì không cần cấp phép. = Phải có giấy phép và người được đào tạo.
+
+24 H 116 nha-may
+Một bạn viết bài bảo vệ ý kiến “nên phát triển điện hạt nhân”.
+Đ “Khi vận hành, nhà máy không trực tiếp thải CO₂” là căn cứ dùng được. = Có trong sách giáo khoa trang 115.
+S “Điện hạt nhân không có chất thải” là căn cứ dùng được. = Sai sự thật: có chất thải phóng xạ phải cất giữ lâu.
+Đ Bài viết nên nêu cả nhược điểm và cách khắc phục. = Đánh giá phải đủ hai mặt.
+S Chỉ cần trích ý kiến trên mạng, không cần ghi nguồn. = Người đọc phải kiểm chứng được.
+
+25 H 121 so-lieu
+Một nhóm đo độ phóng xạ của một nguồn mỗi 30 giây rồi vẽ đồ thị.
+Đ Điểm đo có thể nằm lệch khỏi đường cong một chút. = Do tính ngẫu nhiên và sai số của máy.
+S Điểm nào lệch thì xoá đi cho đồ thị đẹp. = Phải ghi lại và tìm nguyên nhân.
+Đ Đọc chu kì bán rã ở đoạn đầu đồ thị đáng tin hơn đoạn cuối. = Đoạn đầu số đếm lớn, ít bị phông nền ảnh hưởng.
+Đ Cần đo phông nền trước khi đặt nguồn. = Để trừ đi khi tính toán.
+
+25 V 121 van-dung
+Một mảnh xương có độ phóng xạ ¹⁴C bằng 0,125 lần xương sinh vật đang sống. T = 5 730 năm.
+Đ Đã qua 3 chu kì bán rã. = 0,125 = 1/8 = (1/2)³.
+Đ Mảnh xương khoảng 17 200 năm tuổi. = 3 × 5 730 = 17 190 năm.
+S Khoảng 12,5% số hạt nhân ¹⁴C ban đầu đã phân rã. = 12,5% là phần còn lại, đã phân rã 87,5%.
+S Dùng máy đếm không trừ phông nền thì tuổi tính ra bị lớn hơn thật. = Phông nền làm số đếm lớn lên nên tuổi tính ra bị nhỏ.
+
+25 V 120 on-chuong
+¹₀n + ²³⁵₉₂U → ¹⁴⁰₅₈Ce + ⁹⁴₄₀Zr + x ¹₀n + y ⁰₋₁e.
+Đ x = 2. = 236 = 140 + 94 + x.
+Đ y = 6. = 92 = 58 + 40 – y.
+S Tổng số proton trước và sau bằng nhau nên không thể có electron. = Tổng điện tích bảo toàn; electron mang –1 bù lại phần proton tăng thêm.
+S Phản ứng này là phản ứng tổng hợp hạt nhân. = Hạt nhân nặng vỡ thành hai mảnh nên là phân hạch.
+
+25 H 119 on-chuong
+Xét cách giải các bài tập về phóng xạ.
+Đ Phải đổi thời gian t và chu kì T về cùng đơn vị. = Tỉ số t/T không có đơn vị.
+Đ Muốn tính H = λN theo Bq thì λ phải theo s⁻¹. = 1 Bq là một phân rã mỗi giây.
+S Đề cho “đã phân rã 75%” thì thay N/N₀ = 0,75. = Còn lại 25% nên N/N₀ = 0,25.
+S Khi t không chẵn chu kì thì không tính được. = Dùng N = N₀·2^(–t/T) hoặc lôgarit.
+
+25 V 122 van-dung
+Trung tâm chiếu xạ dùng nguồn ⁶⁰Co, T = 5,3 năm. Lúc mới, chiếu một lô hàng mất 60 phút.
+Đ Sau 5,3 năm, chiếu lô hàng như vậy mất khoảng 120 phút. = Độ phóng xạ còn một nửa nên thời gian gấp đôi.
+S Sau 10,6 năm, mất khoảng 180 phút. = Độ phóng xạ còn 1/4 nên mất 240 phút.
+Đ Thay nguồn mới có độ phóng xạ gấp đôi thì thời gian chiếu giảm một nửa. = Liều bằng suất liều nhân thời gian.
+Đ Tia γ của ⁶⁰Co phù hợp để chiếu cả thùng hàng. = Vì đâm xuyên mạnh.
+
+25 B 119 on-chuong
+Ôn các đơn vị dùng trong chương.
+Đ amu là đơn vị của khối lượng. = 1 amu ≈ 1,66054·10⁻²⁷ kg.
+Đ MeV là đơn vị của năng lượng. = 1 MeV ≈ 1,6·10⁻¹³ J.
+S Bq là đơn vị của số hạt nhân. = Bq là số phân rã mỗi giây.
+S fm là đơn vị của thời gian. = 1 fm = 10⁻¹⁵ m, đơn vị độ dài.

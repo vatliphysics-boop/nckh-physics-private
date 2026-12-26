@@ -1,0 +1,159 @@
+21 B 93 cau-tao
+Bingo hạt nhân
+* Mỗi bạn kẻ ô 3 × 3, chọn 9 kí hiệu trong danh sách điền vào. Thầy cô đọc mô tả, bạn nào có kí hiệu đúng thì đánh dấu. Ba ô thẳng hàng thì hô “Bingo”.
+- Danh sách: ¹₁H, ²₁H, ³₁H, ⁴₂He, ⁷₃Li, ¹²₆C, ¹⁴₆C, ¹⁴₇N, ¹⁶₈O, ²³₁₁Na, ²⁷₁₃Al, ⁵⁶₂₆Fe, ¹⁹⁷₇₉Au, ²³⁸₉₂U
+- Mô tả: không có neutron; 1 proton và 1 neutron; 6 proton và 8 neutron; số khối 27; 118 neutron; 92 proton…
+= ¹₁H; ²₁H; ¹⁴₆C; ²⁷₁₃Al; ¹⁹⁷₇₉Au; ²³⁸₉₂U. Thầy cô tự nghĩ thêm mô tả cho các kí hiệu còn lại.
+
+21 H 95 dong-vi
+Ai là đồng vị của tôi?
+* Mỗi bạn nhận một thẻ kí hiệu dán sau lưng, không được nhìn. Đi hỏi các câu trả lời “có” hoặc “không” để đoán mình là gì, rồi tìm bạn cùng nguyên tố.
+- Thẻ: ¹²₆C, ¹³₆C, ¹⁴₆C, ³⁵₁₇Cl, ³⁷₁₇Cl, ⁶³₂₉Cu, ⁶⁵₂₉Cu, ²³⁵₉₂U, ²³⁸₉₂U, ¹H, ²H, ³H
+= Các nhóm đúng: ba thẻ carbon, hai thẻ chlorine, hai thẻ đồng, hai thẻ uranium, ba thẻ hydrogen.
+
+21 B 95 on-chuong
+Ô chữ: thế giới tí hon
+* Điền từ vào hàng ngang, chữ cái đánh dấu ghép thành từ khoá.
+- 1. Hạt không mang điện trong hạt nhân (7 chữ)
+- 2. Hạt mang điện +e trong hạt nhân (6 chữ)
+- 3. Tên chung của hai hạt trên (7 chữ)
+- 4. Hạt mang điện âm quanh hạt nhân (8 chữ)
+- 5. Hai hạt nhân cùng Z, khác N gọi là … (6 chữ)
+= 1. NEUTRON; 2. PROTON; 3. NUCLEON; 4. ELECTRON; 5. ĐỒNG VỊ.
+
+21 V 94 kich-thuoc
+Nhanh như chớp: đọc kí hiệu
+* Hai đội xếp hàng. Thầy cô giơ thẻ kí hiệu, hai bạn đầu hàng thi nói đúng “số proton, số neutron”. Đúng thì về cuối hàng, đội ghi 1 điểm.
+- Thẻ gợi ý: ⁹₄Be, ¹¹₅B, ¹⁹₉F, ²³₁₁Na, ³¹₁₅P, ⁴⁰₂₀Ca, ⁵⁹₂₇Co, ¹³¹₅₃I, ²⁰⁸₈₂Pb
+= Lần lượt: 4, 5; 5, 6; 9, 10; 11, 12; 15, 16; 20, 20; 27, 32; 53, 78; 82, 126.
+
+22 H 98 lien-ket
+Bài ai bền hơn
+* Chia đều bộ thẻ hạt nhân cho hai bạn. Mỗi lượt cùng lật một thẻ, ai có năng lượng liên kết riêng lớn hơn thì ăn cả hai. Hết bài, ai nhiều thẻ hơn thì thắng.
+- Dùng ngăn Thẻ hạt nhân trong kho, chọn từ 20 thẻ trở lên.
+- Trước khi so số, phải đoán xem bên nào bền hơn. Đoán đúng được thêm 1 điểm.
+= Thẻ quanh sắt và nickel mạnh nhất. Thẻ nhẹ như ²₁H, ³₂He yếu nhất. Uranium ở giữa.
+
+22 H 97 phan-ung
+Cân bằng tiếp sức
+* Mỗi đội 4 bạn. Bạn thứ nhất điền số khối, bạn thứ hai điền điện tích, bạn thứ ba viết kí hiệu, bạn thứ tư kiểm tra. Đội nào xong trước và đúng hết thì thắng.
+- a) ⁴₂He + ⁹₄Be → ? + ¹₀n
+- b) ²₁H + ³₁H → ? + ¹₀n
+- c) ¹₀n + ¹⁴₇N → ? + ¹₁H
+- d) ²²⁶₈₈Ra → ? + ⁴₂He
+= a) ¹²₆C; b) ⁴₂He; c) ¹⁴₆C; d) ²²²₈₆Rn.
+
+22 B 100 on-chuong
+Ghép đôi: phân hạch hay tổng hợp
+* Trộn 10 mảnh giấy, mỗi nhóm xếp vào hai cột trong 2 phút.
+- Hạt nhân nặng vỡ ra; hai hạt nhân nhẹ hợp lại; cần neutron chậm; cần nhiệt độ rất cao; nhiên liệu ²³⁵U; nhiên liệu ²H, ³H; xảy ra ở Mặt Trời; dùng trong nhà máy điện hiện nay; có phản ứng dây chuyền; sản phẩm thường là helium
+= Phân hạch: 1, 3, 5, 8, 9. Tổng hợp: 2, 4, 6, 7, 10.
+
+22 V 99 hut-khoi
+Đấu giá phép tính
+* Mỗi đội có 100 điểm. Thầy cô đọc đề, đội đấu giá quyền trả lời. Đúng được cộng số điểm đã đặt, sai bị trừ.
+- Độ hụt khối của ⁴₂He (cho khối lượng); đổi 0,02 amu ra MeV; so sánh độ bền của ¹⁶₈O và ⁴₂He; tìm x trong ¹₀n + ²³⁵₉₂U → ¹³⁸₅₄Xe + ⁹⁵₃₈Sr + x ¹₀n
+= 0,03037 amu; 18,63 MeV; ¹⁶₈O bền hơn (7,98 so với 7,07 MeV/nucleon); x = 3.
+
+23 H 107 chu-ki
+Cầu thang nửa
+* Vẽ cầu thang 6 bậc trên sân. Bậc 0 ghi 640. Mỗi lần trả lời đúng một câu hỏi, đội bước xuống một bậc và phải nói ngay số hạt còn lại.
+- Bậc 1, 2, 3, 4, 5, 6: số hạt là bao nhiêu? Bao nhiêu hạt đã phân rã?
+= 320; 160; 80; 40; 20; 10. Đã phân rã: 320; 480; 560; 600; 620; 630.
+
+23 B 106 ba-tia
+Ba góc α, β, γ
+* Dán ba chữ α, β, γ ở ba góc lớp. Thầy cô đọc một đặc điểm, cả lớp chạy về góc đúng. Ai sai thì giải thích vì sao đặc điểm đó thuộc góc kia.
+- Tờ bìa chặn được; là sóng điện từ; làm Z tăng 1; lệch về bản âm; dùng để chiếu xạ trái cây; tấm nhôm 1 mm chặn được; làm A giảm 4; không lệch trong từ trường
+= α; γ; β⁻; α và β⁺; γ; β; α; γ.
+
+23 H 106 ba-tia
+Chuỗi domino phân rã
+* Mỗi quân domino có hai nửa: hạt nhân và loại phân rã tiếp theo. Xếp nối thành chuỗi từ ²³⁸₉₂U.
+- ²³⁸₉₂U | α; ²³⁴₉₀Th | β⁻; ²³⁴₉₁Pa | β⁻; ²³⁴₉₂U | α; ²³⁰₉₀Th | α; ²²⁶₈₈Ra | α; ²²²₈₆Rn | α; ²¹⁸₈₄Po
+= Đúng thứ tự trên. Mỗi quân phải kiểm tra lại A và Z trước khi đặt.
+
+23 B 112 an-toan
+Đèn xanh, đèn đỏ an toàn
+* Mỗi bạn có hai thẻ xanh, đỏ. Thầy cô đọc một hành động, giơ xanh nếu an toàn, đỏ nếu không, rồi gọi tên nguyên tắc.
+- Đứng sau vách chì khi chụp X-quang; cầm nguồn bằng tay cho nhanh; dùng kẹp dài; ăn bánh trong phòng thí nghiệm phóng xạ; tập thao tác trước với hộp rỗng; mở hộp có biển ba cánh xem bên trong
+= Xanh (che chắn); đỏ; xanh (khoảng cách); đỏ; xanh (thời gian); đỏ.
+
+23 V 107 chu-ki
+Bắt cặp chu kì
+* Phát 12 thẻ: 6 thẻ ghi đồng vị, 6 thẻ ghi chu kì bán rã. Tìm cặp rồi xếp từ ngắn tới dài.
+- ²²⁰Rn, ¹⁵O, ¹⁸F, ⁹⁹ᵐTc, ¹³¹I, ¹⁴C và 55 giây, 2 phút, 110 phút, 6 giờ, 8 ngày, 5 730 năm
+= Thứ tự đã đúng từ ngắn tới dài: ²²⁰Rn 55 giây; ¹⁵O 2 phút; ¹⁸F 110 phút; ⁹⁹ᵐTc 6 giờ; ¹³¹I 8 ngày; ¹⁴C 5 730 năm.
+
+23 H 104 on-chuong
+Hai sự thật, một điều sai
+* Mỗi nhóm viết ba câu về phóng xạ, trong đó đúng một câu sai. Nhóm khác tìm câu sai và sửa lại.
+- Ví dụ: “Tia α là hạt nhân helium. Đun nóng làm chu kì bán rã ngắn lại. Độ phóng xạ đo bằng becquerel.”
+= Câu sai là câu giữa: chu kì bán rã không phụ thuộc nhiệt độ.
+
+23 V 109 do-phong-xa
+Thám tử số liệu
+* Mỗi nhóm nhận một dãy số đếm đã trừ phông nền. Tìm chu kì bán rã trong 3 phút, rồi dò bảng để gọi tên “nghi phạm”.
+- Dãy A, mỗi 1 phút: 960; 470; 235; 118
+- Dãy B, mỗi 2 giờ: 800; 635; 504; 400
+- Dãy C, mỗi 4 ngày: 1 200; 848; 600; 424
+- Nghi phạm: ²²⁰Rn (55 giây), ⁹⁹ᵐTc (6 giờ), ¹³¹I (8 ngày)
+= A: khoảng 1 phút, là ²²⁰Rn. B: 6 giờ, là ⁹⁹ᵐTc. C: 8 ngày, là ¹³¹I.
+
+24 B 114 nha-may
+Xếp dây chuyền nhà máy
+* Mỗi nhóm nhận 8 thẻ tên bộ phận, đứng thành vòng tròn theo đúng đường đi của năng lượng rồi lần lượt nói nhiệm vụ của mình.
+- Thanh nhiên liệu; nước chu trình thứ nhất; bộ sinh hơi; hơi nước; tua-bin; máy phát; bộ ngưng tụ; tháp làm mát
+= Đúng thứ tự trên. Bạn đóng vai hơi nước đi từ bộ sinh hơi qua tua-bin tới bộ ngưng tụ rồi quay lại.
+
+24 H 116 on-chuong
+Nghề nào cần đồng vị nào?
+* Nối nghề với đồng vị, giải thích trong một câu.
+- Nghề: bác sĩ tuyến giáp; kĩ sư kiểm tra mối hàn; nhà khảo cổ; kĩ thuật viên máy PET; người trồng lúa thử phân bón; trung tâm chiếu xạ
+- Đồng vị: ⁶⁰Co; ¹³¹I; ¹⁸F; ¹⁴C; ³²P; ¹⁹²Ir
+= ¹³¹I; ¹⁹²Ir; ¹⁴C; ¹⁸F; ³²P; ⁶⁰Co.
+
+24 H 118 sinh-hoc
+Phiên toà trái cây
+* Ba nhóm: luật sư của “trái cây chiếu xạ”, bên buộc tội, bồi thẩm đoàn. Mỗi bên có 2 phút, bồi thẩm chỉ chấm câu có căn cứ.
+- Cáo buộc: làm người ăn nhiễm phóng xạ; làm mất vị ngon; làm giá đắt lên; lừa dối vì không ghi nhãn
+= Cáo buộc đầu sai. Hai cáo buộc sau đúng một phần. Cáo buộc cuối tuỳ quy định ghi nhãn, cần kiểm chứng.
+
+24 V 114 nha-may
+Điều khiển lò bằng tiếng vỗ tay
+* Cả lớp là neutron. Mỗi bạn vỗ tay một cái rồi chỉ vào người khác để người đó vỗ tiếp. Một bạn là thanh điều khiển, chạm vai ai thì người đó dừng.
+- Lượt 1: mỗi người chỉ hai người. Lượt 2: mỗi người chỉ một người. Lượt 3: có thanh điều khiển.
+= Lượt 1 ồn lên rất nhanh (k = 2), lượt 2 đều (k = 1), lượt 3 tắt dần khi chạm đủ nhiều người (k < 1).
+
+25 V 119 on-chuong
+Vòng quay công thức
+* Quay chọn một công thức, đội phải đặt ra một câu hỏi dùng công thức đó cho đội kia giải.
+- A = Z + N; R = 1,2·10⁻¹⁵·A^(1/3); Δm = Z·m_p + (A – Z)·m_n – m_X; E = Δm·c²; N = N₀·2^(–t/T); H = λN
+= Đội ra đề phải có sẵn lời giải. Đề thiếu dữ kiện thì mất lượt.
+
+25 H 119 on-chuong
+Ai nói câu này?
+* Đọc lời thoại, đoán nhân vật.
+- “Tôi tưởng phải có nắng, ai ngờ trong ngăn kéo tối tôi vẫn làm đen tấm phim.”
+- “Hai năm trời tôi mới dám tin rằng nguyên tử gần như rỗng.”
+- “Tôi không mang điện nên lẩn trốn các nhà khoa học tới năm 1932.”
+- “Cứ 5 730 năm, một nửa trong chúng tôi lại ra đi.”
+= Muối uranium của Becquerel; Rutherford; neutron; carbon-14.
+
+25 V 121 so-lieu
+Vẽ đồ thị bịt mắt
+* Một bạn đọc số liệu, một bạn chỉ nghe và vẽ dáng đồ thị trên không, cả nhóm đoán đó là đại lượng nào theo đại lượng nào.
+- 100, 50, 25, 12,5…; 0, 50, 75, 87,5…; 1,1; 7,1; 8,8; 8,4; 7,6
+= Số hạt còn lại theo thời gian; số hạt đã phân rã theo thời gian; năng lượng liên kết riêng theo số khối.
+
+25 B 119 on-chuong
+Ô chữ: ôn cả chương
+* Giải bảy từ hàng ngang rồi đọc từ khoá ở cột tô màu.
+- 1. Đơn vị độ phóng xạ trong hệ SI (9 chữ)
+- 2. Quá trình hạt nhân nặng vỡ đôi (8 chữ)
+- 3. Kim loại dùng để che chắn tia γ (3 chữ)
+- 4. Người phát hiện hạt nhân nguyên tử (10 chữ)
+- 5. Tia có bản chất là hạt nhân helium (5 chữ)
+- 6. Khí phóng xạ có sẵn trong không khí (5 chữ)
+- 7. Phản hạt của electron (8 chữ)
+= 1. BECQUEREL; 2. PHÂN HẠCH; 3. CHÌ; 4. RUTHERFORD; 5. ALPHA; 6. RADON; 7. POSITRON.

@@ -1,6 +1,9 @@
 import { LESSON_LIST } from "@/data/lessons/all";
 import { EXTRA_CHOICE, EXTRA_NUMBER } from "@/data/lessons/exam-extra";
 import { TRUE_FALSE } from "@/data/lessons/true-false";
+import library from "@/data/kho/cau-hoi.json";
+import type { ChoiceItem, NumberItem, TrueFalseItem } from "@/lib/library/items";
+import { LEVELS as LEVEL_NAMES } from "@/lib/library/kinds";
 import type { UnifiedQuestion } from "@/lib/unified-question-bank";
 
 /** Ngân hàng câu hỏi do nhóm tự soạn trong năm bài. Không chứa câu chép từ sách bài tập,
@@ -35,23 +38,43 @@ const EXAM_VALUE: Record<string, string> = { "B21-kihieu-c14": "14,0 amu", "B22-
 /** Bỏ khỏi ngân hàng: hai bước đầu của bài helium (đã gộp vào câu tính năng lượng liên kết riêng) và câu bài 25 trùng ý câu 2 bài 21. */
 const SKIP = new Set(["B22-canhatnhan-dm", "B22-canhatnhan-elk", "B25-q1"]);
 
-export function ownQuestionBank(): UnifiedQuestion[] {
-  let sequence = 0;
-  const base = (id: string, topic: string, level: string) => ({
-    id: `nhom-${id}`, topic, chapter: "Vật lí hạt nhân", level, points: 1, status: "ready" as const,
-    source: { book: "Nhóm đề tài tự soạn", bookId: "nhom", sequence: ++sequence, label: `Bài ${topic.slice(1)}`, pages: [] as number[], printedPages: [] as number[] },
-    notes: ["Câu do nhóm soạn. Giáo viên duyệt nội dung và mức độ trước khi dùng để kiểm tra."],
-  });
-  const questions: unknown[] = LESSON_LIST.flatMap(lesson => lesson.blocks.flatMap((block): unknown[] => {
+let sequence = 0;
+const base = (id: string, topic: string, level: string) => ({
+  id: `nhom-${id}`, topic, chapter: "Vật lí hạt nhân", level, points: 1, status: "ready" as const,
+  source: { book: "Nhóm đề tài tự soạn", bookId: "nhom", sequence: ++sequence, label: `Bài ${topic.slice(1)}`, pages: [] as number[], printedPages: [] as number[] },
+  notes: ["Câu do nhóm soạn. Giáo viên duyệt nội dung và mức độ trước khi dùng để kiểm tra."],
+});
+const vi = (n: number) => String(n).replace(".", ",");
+const slack = (tolerance: number) => tolerance ? ` Chấp nhận lệch ±${vi(tolerance)} do làm tròn.` : "";
+
+/** Câu hỏi đang nằm trong các hoạt động của năm bài học. */
+export function lessonQuestions(): UnifiedQuestion[] {
+  return LESSON_LIST.flatMap(lesson => lesson.blocks.flatMap((block): unknown[] => {
     if (block.type === "quiz") return block.items.map(q => ({ q, key: `${lesson.code}-${q.id}` })).filter(({ q, key }) => q.options.length === 4 && !SKIP.has(key)).map(({ q, key }) => (
       { ...base(key, lesson.code, LEVELS[key] ?? "Hiểu"), kind: "choice", prompt: q.prompt, options: q.options, answer: q.answer, explanation: q.explain }));
     if (block.type === "exercises") return block.items.map(q => ({ q, key: `${lesson.code}-${block.id}-${q.id}` })).filter(({ key }) => !SKIP.has(key)).map(({ q, key }) => (
-      { ...base(key, lesson.code, LEVELS[key] ?? "Vận dụng"), kind: "numeric", prompt: FULL[key] ?? `${q.context} ${q.ask}`, answerText: EXAM_VALUE[key] ?? `${String(q.answer).replace(".", ",")} ${q.unit}`.trim(), explanation: `${FULL_ANSWERS[key] ?? q.solution}${q.tolerance ? ` Chấp nhận lệch ±${String(q.tolerance).replace(".", ",")} do làm tròn.` : ""}` }));
+      { ...base(key, lesson.code, LEVELS[key] ?? "Vận dụng"), kind: "numeric", prompt: FULL[key] ?? `${q.context} ${q.ask}`, answerText: EXAM_VALUE[key] ?? `${vi(q.answer)} ${q.unit}`.trim(), explanation: `${FULL_ANSWERS[key] ?? q.solution}${slack(q.tolerance)}` }));
     return [];
-  }));
-  const vi = (n: number) => String(n).replace(".", ",");
-  for (const q of EXTRA_CHOICE) questions.push({ ...base(`them-${q.id}`, q.topic, q.level), kind: "choice", prompt: q.prompt, options: q.options, answer: q.answer, explanation: q.explain });
-  for (const q of EXTRA_NUMBER) questions.push({ ...base(`them-${q.id}`, q.topic, q.level), kind: "numeric", prompt: q.prompt, answerText: `${vi(q.value)} ${q.unit}`.trim(), explanation: `${q.explain}${q.tolerance ? ` Chấp nhận lệch ±${vi(q.tolerance)} do làm tròn.` : ""}` });
-  for (const q of TRUE_FALSE) questions.push({ ...base(q.id, q.topic, q.level), kind: "true_false", prompt: q.prompt, statements: q.statements.map(([text, answer, explanation]) => ({ text, answer, explanation })) });
-  return questions as UnifiedQuestion[];
+  })) as UnifiedQuestion[];
+}
+/** Câu soạn riêng cho trang Tạo đề. */
+export function sharedQuestions(): UnifiedQuestion[] {
+  return [
+    ...EXTRA_CHOICE.map(q => ({ ...base(`them-${q.id}`, q.topic, q.level), kind: "choice", prompt: q.prompt, options: q.options, answer: q.answer, explanation: q.explain })),
+    ...EXTRA_NUMBER.map(q => ({ ...base(`them-${q.id}`, q.topic, q.level), kind: "numeric", prompt: q.prompt, answerText: `${vi(q.value)} ${q.unit}`.trim(), explanation: `${q.explain}${slack(q.tolerance)}` })),
+    ...TRUE_FALSE.map(q => ({ ...base(q.id, q.topic, q.level), kind: "true_false", prompt: q.prompt, statements: q.statements.map(([text, answer, explanation]) => ({ text, answer, explanation })) })),
+  ] as UnifiedQuestion[];
+}
+/** Câu trong kho học liệu, xem scripts/kho. */
+export function libraryQuestions(): UnifiedQuestion[] {
+  return (library as unknown as ((ChoiceItem | TrueFalseItem | NumberItem) & { id: string })[]).map(q => {
+    const common = base(`kho-${q.id}`, `B${q.bai}`, LEVEL_NAMES[q.muc]);
+    if (q.loai === "n") return { ...common, kind: "choice", prompt: q.cau, options: q.chon, answer: q.dapAn, explanation: q.giai };
+    if (q.loai === "d") return { ...common, kind: "true_false", prompt: q.cau, statements: q.y.map(y => ({ text: y.cau, answer: y.dung, explanation: y.giai })) };
+    return { ...common, kind: "numeric", prompt: q.cau, answerText: `${q.dapSo} ${q.donVi}`.trim(), explanation: `${q.giai}${slack(q.lech)}` };
+  }) as UnifiedQuestion[];
+}
+export function ownQuestionBank(): UnifiedQuestion[] {
+  sequence = 0;
+  return [...lessonQuestions(), ...sharedQuestions(), ...libraryQuestions()];
 }

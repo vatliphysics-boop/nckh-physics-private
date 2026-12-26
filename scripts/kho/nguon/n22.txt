@@ -1,0 +1,343 @@
+B 97 phan-ung
+Quá trình biến đổi hạt nhân này thành hạt nhân khác gọi là
++ phản ứng hạt nhân
+- phản ứng hoá học
+- sự chuyển thể
+- sự ion hoá
+= Phản ứng hoá học chỉ sắp xếp lại electron, hạt nhân giữ nguyên.
+
+B 96 phan-ung
+Người đầu tiên bắn phá hạt nhân nitrogen bằng hạt α để tạo ra phản ứng hạt nhân là
++ Rutherford
+- Einstein
+- Becquerel
+- Hahn
+= Rutherford dùng hạt α từ nguồn polonium bắn vào nitrogen trong không khí. Blackett chụp được ảnh phản ứng bằng buồng sương năm 1925.
+
+B 96 phan-ung
+Buồng sương cho phép ta quan sát điều gì?
++ Vệt sương dọc đường đi của hạt mang điện
+- Màu sắc thật của từng hạt nhân nguyên tử
+- Hình dạng của electron quanh hạt nhân
+- Ánh sáng phát ra khi hai hạt nhân chạm nhau
+= Hơi siêu bão hoà ngưng tụ quanh các ion mà hạt mang điện tạo ra trên đường đi.
+
+H 97 phan-ung
+Phản ứng nào sau đây là phản ứng hạt nhân tự phát?
++ ²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He
+- ⁴₂He + ¹⁴₇N → ¹⁷₈O + ¹₁H
+- ²₁H + ³₁H → ⁴₂He + ¹₀n
+- ¹₀n + ²³⁵₉₂U → ⁹⁵₃₉Y + ¹³⁸₅₃I + 3 ¹₀n
+= Vế trái chỉ có một hạt nhân tự biến đổi, không có hạt nào bắn vào.
+
+H 97 phan-ung
+Điểm chung của phản ứng phân hạch và phản ứng tổng hợp hạt nhân là đều
++ thuộc loại phản ứng hạt nhân kích thích
+- xảy ra dễ dàng ở nhiệt độ phòng
+- biến hạt nhân nặng thành hạt nhân nhẹ
+- làm tổng số nucleon của hệ giảm đi
+= Sách giáo khoa xếp cả hai vào loại phản ứng kích thích, vì các hạt nhân phải tương tác với hạt khác.
+
+H 97 phan-ung
+Trong phản ứng ⁴₂He + ⁹₄Be → ¹²₆C + X, hạt X là
++ neutron
+- proton
+- electron
+- hạt α
+= A: 4 + 9 = 12 + 1. Z: 2 + 4 = 6 + 0. Hạt có A = 1, Z = 0 là neutron.
+
+H 97 phan-ung
+Trong phản ứng ¹₁H + ⁷₃Li → 2X, hạt X là
++ ⁴₂He
+- ³₂He
+- ²₁H
+- ⁴₁H
+= A: 1 + 7 = 8 = 2 × 4. Z: 1 + 3 = 4 = 2 × 2.
+
+V 97 phan-ung
+²³⁵₉₂U hấp thụ một neutron rồi vỡ thành ¹³¹₅₀Sn, một hạt nhân Y và 2 neutron. Y là
++ ¹⁰³₄₂Mo
+- ¹⁰⁴₄₂Mo
+- ¹⁰³₄₄Ru
+- ¹⁰⁵₄₂Mo
+= A = 236 – 131 – 2 = 103. Z = 92 – 50 = 42.
+
+V 97 phan-ung
+Bắn proton vào ¹⁸₈O thu được ¹⁸₉F và hạt X. Đây là cách sản xuất fluorine-18 cho máy PET. X là
++ neutron
+- proton
+- positron
+- hạt α
+= A: 1 + 18 = 18 + 1. Z: 1 + 8 = 9 + 0.
+
+B 97 phan-ung
+Trong phản ứng hạt nhân, đại lượng nào của hệ KHÔNG được bảo toàn?
++ Tổng khối lượng nghỉ
+- Tổng số nucleon
+- Tổng điện tích
+- Tổng năng lượng toàn phần
+= Khối lượng nghỉ thay đổi, phần thay đổi ứng với năng lượng toả ra hoặc thu vào.
+
+B 98 luc-hat-nhan
+Lực giữ các nucleon ở cạnh nhau trong hạt nhân là
++ lực hạt nhân
+- lực tĩnh điện
+- lực hấp dẫn
+- lực từ
+= Lực tĩnh điện giữa các proton là lực đẩy, còn lực hấp dẫn thì quá yếu.
+
+B 98 luc-hat-nhan
+Lực hạt nhân chỉ tác dụng đáng kể khi các nucleon cách nhau
++ một khoảng không quá kích thước hạt nhân
+- một khoảng bằng kích thước nguyên tử
+- bất kì khoảng nào trong chân không
+- xa hơn kích thước của phân tử
+= Bán kính tác dụng của lực hạt nhân cỡ 10⁻¹⁵ m.
+
+H 98 luc-hat-nhan
+Lực hạt nhân giữa hai proton và giữa hai neutron đặt cách nhau như nhau thì
++ gần như bằng nhau, vì không phụ thuộc điện tích
+- lớn hơn ở hai proton, vì proton mang điện tích
+- lớn hơn ở hai neutron, vì neutron nặng hơn proton
+- cùng bằng 0, vì các hạt cùng loại luôn đẩy nhau
+= Lực hạt nhân không phải lực tĩnh điện, không phụ thuộc điện tích của nucleon.
+
+H 98 luc-hat-nhan
+Hai proton trong hạt nhân đẩy nhau mà hạt nhân vẫn bền vững, vì
++ lực hạt nhân hút chúng mạnh hơn lực đẩy tĩnh điện
+- các electron ở lớp ngoài ép chặt chúng lại với nhau
+- neutron đã trung hoà hết điện tích của các proton
+- lực hấp dẫn giữa các proton lớn hơn lực đẩy điện
+= Ở khoảng cách cỡ 10⁻¹⁵ m, lực hạt nhân mạnh hơn lực đẩy tĩnh điện nhiều lần.
+
+B 99 hut-khoi
+Độ hụt khối của một hạt nhân là hiệu giữa
++ tổng khối lượng các nucleon rời và khối lượng hạt nhân
+- khối lượng nguyên tử và khối lượng của hạt nhân đó
+- tổng khối lượng proton và tổng khối lượng neutron
+- khối lượng hạt nhân lúc nóng và khối lượng lúc nguội
+= Δm = Z·m_p + (A – Z)·m_n – m_X, luôn dương.
+
+B 100 hut-khoi
+Trong hệ thức E = mc², c là
++ tốc độ ánh sáng trong chân không
+- nhiệt dung riêng của chất
+- tốc độ của vật đang xét
+- hằng số phóng xạ
+= c ≈ 3·10⁸ m/s nên một khối lượng nhỏ ứng với năng lượng rất lớn.
+
+H 99 hut-khoi
+Bốn nucleon rời kết hợp thành hạt nhân helium. Trong quá trình này, hệ
++ toả năng lượng và khối lượng nghỉ giảm
+- thu năng lượng và khối lượng nghỉ tăng
+- toả năng lượng còn khối lượng nghỉ tăng
+- không trao đổi năng lượng với bên ngoài
+= Khối lượng nghỉ giảm Δm ứng với năng lượng Δm·c² toả ra.
+
+H 99 hut-khoi
+Phần khối lượng hụt đi khi các nucleon ghép thành hạt nhân
++ ứng với năng lượng toả ra khi chúng liên kết
+- là khối lượng của các electron đã bay mất
+- là khối lượng của một neutron bị mất đi
+- do cân không đủ chính xác nên bị lệch
+= Số nucleon không đổi. Theo E = mc², khối lượng nghỉ giảm đi thì có năng lượng toả ra.
+
+V 99 hut-khoi
+Hạt nhân ⁹₄Be có khối lượng 9,00999 amu. Cho m_p = 1,00728 amu; m_n = 1,00866 amu. Độ hụt khối của hạt nhân này là
++ 0,06243 amu
+- 0,06381 amu
+- 0,06105 amu
+- 9,07242 amu
+= 4 × 1,00728 + 5 × 1,00866 – 9,00999 = 9,07242 – 9,00999 = 0,06243 amu.
+
+V 100 hut-khoi
+Một hạt nhân có độ hụt khối 0,1000 amu và số khối 12. Cho 1 amu·c² = 931,5 MeV. Năng lượng liên kết riêng khoảng
++ 7,76 MeV/nucleon
+- 93,2 MeV/nucleon
+- 1 118 MeV/nucleon
+- 77,6 MeV/nucleon
+= E_lk = 0,1 × 931,5 = 93,15 MeV. Chia cho 12 được 7,76 MeV/nucleon.
+
+B 98 lien-ket
+Đại lượng dùng để so sánh độ bền vững của các hạt nhân là
++ năng lượng liên kết riêng
+- năng lượng liên kết
+- độ hụt khối
+- số khối
+= Hạt nhân có năng lượng liên kết tính cho mỗi nucleon càng lớn thì càng bền vững.
+
+B 98 lien-ket
+Năng lượng liên kết của một hạt nhân bằng
++ năng lượng tối thiểu để tách nó thành các nucleon rời
+- năng lượng để bứt hết electron khỏi nguyên tử đó
+- động năng của các nucleon chuyển động trong hạt nhân
+- năng lượng toả ra khi hạt nhân đó phát tia phóng xạ
+= Đây cũng là năng lượng toả ra khi các nucleon rời ghép lại thành hạt nhân.
+
+H 98 lien-ket
+Trên đồ thị năng lượng liên kết riêng theo số khối, các hạt nhân bền vững nhất có số khối
++ khoảng từ 50 đến 80
+- dưới 10
+- khoảng từ 150 đến 180
+- trên 230
+= Đỉnh đồ thị nằm quanh sắt, khoảng 8,8 MeV/nucleon.
+
+H 98 lien-ket
+Hạt nhân ⁵⁶₂₆Fe bền vững hơn hạt nhân ²³⁵₉₂U vì
++ mỗi nucleon của sắt liên kết chặt hơn
+- hạt nhân sắt có ít nucleon hơn hẳn
+- năng lượng liên kết của sắt lớn hơn
+- hạt nhân sắt không chứa neutron nào
+= Sắt có 8,79 MeV/nucleon, uranium-235 có khoảng 7,6 MeV/nucleon, dù năng lượng liên kết cả hạt nhân của uranium lớn hơn.
+
+V 98 lien-ket
+Năng lượng liên kết của ¹²₆C là 92,2 MeV, của ⁴₂He là 28,3 MeV. So với helium-4, carbon-12
++ bền vững hơn, vì 7,68 lớn hơn 7,07 MeV/nucleon
+- bền vững hơn, vì 92,2 MeV lớn hơn 28,3 MeV
+- kém bền vững hơn, vì có nhiều nucleon hơn
+- bền vững như nhau, vì cùng là hạt nhân nhẹ
+= Phải chia cho số khối: 92,2 : 12 = 7,68; 28,3 : 4 = 7,07 MeV/nucleon.
+
+V 98 lien-ket
+Năng lượng liên kết riêng của ¹⁹⁷₇₉Au khoảng 7,92 MeV/nucleon. Muốn tách hoàn toàn một hạt nhân vàng thành các nucleon rời cần ít nhất khoảng
++ 1 560 MeV
+- 626 MeV
+- 7,92 MeV
+- 24,9 MeV
+= 7,92 × 197 ≈ 1 560 MeV.
+
+B 100 phan-hach
+Phản ứng phân hạch là phản ứng trong đó
++ một hạt nhân nặng vỡ thành hai hạt nhân nhẹ hơn
+- hai hạt nhân nhẹ hợp thành hạt nhân nặng hơn
+- một hạt nhân phát ra tia γ mà không đổi thành phần
+- một nguyên tử nhận thêm hoặc mất bớt electron
+= Hai hạt nhân sản phẩm có số khối trung bình, bền vững hơn hạt nhân ban đầu.
+
+B 100 phan-hach
+Người làm thí nghiệm bắn neutron chậm vào uranium và phát hiện hạt nhân vỡ đôi năm 1939 là
++ Otto Hahn
+- Marie Curie
+- Niels Bohr
+- Ernest Rutherford
+= Sách giáo khoa ghi Otto Hahn dùng neutron nhiệt bắn vào uranium-235.
+
+B 101 phan-hach
+Trước khi vỡ, hạt nhân ²³⁵₉₂U phải
++ hấp thụ một neutron và chuyển sang trạng thái kích thích
+- phát ra một hạt α rồi biến thành hạt nhân thorium
+- mất hết electron ở lớp vỏ vì bị nung nóng rất mạnh
+- va chạm với một hạt nhân uranium khác bay rất nhanh
+= Hạt nhân ²³⁶₉₂U ở trạng thái kích thích bị biến dạng rồi vỡ ra.
+
+H 101 phan-hach
+Vì sao phân hạch uranium có thể tạo thành phản ứng dây chuyền?
++ Vì mỗi phân hạch sinh ra thêm vài neutron
+- Vì mỗi phân hạch sinh ra thêm vài proton
+- Vì các mảnh vỡ hút lẫn nhau rất mạnh
+- Vì uranium cháy được trong không khí
+= Neutron sinh ra có thể gây phân hạch ở các hạt nhân uranium khác.
+
+H 102 phan-hach
+Hệ số k là số neutron trung bình của mỗi phân hạch gây ra phân hạch tiếp theo. Khi k < 1 thì phản ứng dây chuyền
++ tắt dần
+- giữ ổn định
+- tăng rất nhanh
+- xảy ra ngược lại
+= Mỗi thế hệ có ít phân hạch hơn thế hệ trước nên phản ứng tắt dần.
+
+H 102 phan-hach
+Khối lượng tới hạn của chất phân hạch là
++ khối lượng nhỏ nhất để phản ứng dây chuyền tự duy trì
+- khối lượng lớn nhất mà một nhà máy điện được phép chứa
+- khối lượng của hai mảnh vỡ sau mỗi lần phân hạch
+- khối lượng bị hụt đi trong một phản ứng phân hạch
+= Khối chất nhỏ quá thì nhiều neutron thoát ra ngoài trước khi gặp hạt nhân khác.
+
+V 101 phan-hach
+Mỗi phân hạch ²³⁵U toả khoảng 200 MeV. Cho 1 MeV = 1,6·10⁻¹³ J. Muốn có 1 J phải có khoảng
++ 3,1·10¹⁰ phân hạch
+- 3,2·10⁻¹¹ phân hạch
+- 200 phân hạch
+- 6,2·10¹² phân hạch
+= Mỗi phân hạch toả 200 × 1,6·10⁻¹³ = 3,2·10⁻¹¹ J. Số phân hạch: 1 : 3,2·10⁻¹¹ ≈ 3,1·10¹⁰.
+
+V 100 phan-hach
+Năng lượng liên kết riêng của ²³⁵U khoảng 7,6 MeV, của các mảnh vỡ khoảng 8,5 MeV/nucleon. Năng lượng toả ra khi một hạt nhân ²³⁵U phân hạch cỡ
++ 200 MeV
+- 0,9 MeV
+- 2 000 MeV
+- 20 MeV
+= Mỗi nucleon liên kết chặt thêm khoảng 0,9 MeV. Có khoảng 235 nucleon nên toả cỡ 235 × 0,9 ≈ 210 MeV.
+
+B 102 tong-hop
+Phản ứng ²₁H + ²₁H → ³₂He + ¹₀n thuộc loại
++ tổng hợp hạt nhân
+- phân hạch
+- phóng xạ
+- phản ứng hoá học
+= Hai hạt nhân nhẹ kết hợp thành hạt nhân nặng hơn.
+
+H 102 tong-hop
+Vì sao phản ứng tổng hợp hạt nhân cần nhiệt độ rất cao?
++ Để hạt nhân đủ động năng thắng lực đẩy tĩnh điện
+- Để làm yếu lực hạt nhân giữa các nucleon
+- Để proton trong hạt nhân biến thành neutron
+- Để khối lượng nghỉ của các hạt nhân tăng lên
+= Hai hạt nhân cùng mang điện dương phải tới rất gần nhau thì lực hạt nhân mới phát huy tác dụng.
+
+H 102 tong-hop
+Phân hạch hạt nhân nặng và tổng hợp hạt nhân nhẹ đều toả năng lượng vì
++ hạt nhân tạo thành có năng lượng liên kết riêng lớn hơn
+- hạt nhân tạo thành có tổng số nucleon lớn hơn ban đầu
+- cả hai đều làm mất bớt một số proton và neutron
+- cả hai đều xảy ra ở nhiệt độ hàng chục triệu độ
+= Cả hai quá trình đều đi về phía đỉnh của đồ thị năng lượng liên kết riêng.
+
+H 103 tong-hop
+Hai hạt nhân ⁵⁶₂₆Fe tổng hợp thành một hạt nhân nặng hơn sẽ
++ thu năng lượng, vì sản phẩm kém bền vững hơn
+- toả năng lượng, vì mọi phản ứng tổng hợp đều toả
+- không trao đổi năng lượng, vì sắt bền vững nhất
+- toả năng lượng, vì số nucleon của hệ tăng lên
+= Sắt nằm ở đỉnh đồ thị. Hạt nhân nặng hơn có năng lượng liên kết riêng nhỏ hơn.
+
+V 102 tong-hop
+Phản ứng ²₁H + ²₁H → ³₂He + ¹₀n toả khoảng 3,27 MeV. Năng lượng này tính cho mỗi nucleon tham gia khoảng
++ 0,82 MeV
+- 3,27 MeV
+- 1,64 MeV
+- 13,1 MeV
+= Có 4 nucleon tham gia: 3,27 : 4 ≈ 0,82 MeV. Ở phân hạch ²³⁵U là khoảng 200 : 236 ≈ 0,85 MeV.
+
+B 103 tong-hop
+Năng lượng của các ngôi sao như Mặt Trời chủ yếu đến từ
++ phản ứng tổng hợp hạt nhân hydrogen
+- phản ứng phân hạch hạt nhân uranium
+- phản ứng cháy của khí hydrogen với oxygen
+- sự phóng xạ của các nguyên tố nặng
+= Nhiệt độ ở tâm Mặt Trời khoảng 15 triệu độ, đủ để các hạt nhân hydrogen tổng hợp thành helium.
+
+H 97 phan-ung
+Vì sao phương trình ²³⁸₉₂U → ²³⁴₉₁Pa + ⁴₂He viết sai?
++ Tổng điện tích hai vế không bằng nhau
+- Tổng số khối hai vế không bằng nhau
+- Vế trái còn thiếu một neutron bắn vào
+- Hạt α không thể sinh ra từ uranium
+= Vế phải có Z = 91 + 2 = 93, vế trái có 92. Hạt nhân con đúng là ²³⁴₉₀Th.
+
+V 98 lien-ket
+Bốn hạt nhân có năng lượng liên kết riêng: X 7,1; Y 8,8; Z 7,6; T 5,3 (MeV/nucleon). Thứ tự từ bền vững nhất tới kém bền vững nhất là
++ Y, Z, X, T
+- T, X, Z, Y
+- Y, X, Z, T
+- Z, Y, X, T
+= Năng lượng liên kết riêng càng lớn thì hạt nhân càng bền vững.
+
+H 99 hut-khoi
+Đơn vị nào sau đây dùng được cho khối lượng hạt nhân?
++ MeV/c²
+- MeV
+- MeV/nucleon
+- MeV·c²
+= Từ E = mc² suy ra m = E/c². 1 amu ≈ 931,5 MeV/c².

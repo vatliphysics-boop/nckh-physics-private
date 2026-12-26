@@ -1,0 +1,3 @@
+# khoá trang | bài | mức | trang | chủ đề | hình | tên | câu hỏi trước khi chạy | gợi ý
+hat-nhan-3d | 21 | B | 93 | cau-tao | nhom | Mô hình 3D hạt nhân | Xoay hạt nhân rồi đếm: bao nhiêu proton, bao nhiêu neutron? | Cộng hai số lại phải ra số khối ghi trong kí hiệu.
+nuclear_fission | 22 | H | 100 | phan-hach | phan-hach | Một phân hạch, xem từng bước | Trước khi bấm: sau khi vỡ, tổng số nucleon thay đổi không? | Cộng số khối ở mỗi bước, luôn bằng 236.

@@ -1,0 +1,313 @@
+21 H 92 tan-xa
+Chiếc hộp kín
+> Cô giáo đưa cho mỗi nhóm một hộp giấy dán kín, bên trong có một vật cứng. Nhóm chỉ được lăn viên bi qua khe hẹp ở đáy hộp và quan sát hướng viên bi lăn ra.
+? Nhóm em sẽ làm gì để đoán được hình dạng và vị trí của vật trong hộp?
+? Cách làm này giống thí nghiệm của Rutherford ở điểm nào?
+= Lăn bi nhiều lần từ các vị trí khác nhau, ghi hướng ra của từng lần. Bi đi thẳng nghĩa là không chạm vật, bi bật lại cho biết chỗ có vật. Rutherford cũng không nhìn thấy hạt nhân, ông suy ra từ hướng bay của hạt α.
+
+21 H 95 dong-vi
+Hai cốc nước nặng nhẹ khác nhau
+> Trong phòng thí nghiệm có hai chai nước tinh khiết cùng thể tích, cùng nhiệt độ. Chai ghi “nước nặng” cân được nhiều hơn chai nước thường khoảng 11%.
+? Vì sao cùng là nước mà nặng khác nhau?
+? Nguyên tử oxygen hay hydrogen trong nước nặng đã khác đi?
+= Nước nặng có hydrogen là đồng vị deuterium ²₁H, hạt nhân có thêm một neutron nên nặng gấp đôi hydrogen thường. Khối lượng phân tử tăng từ khoảng 18 lên 20 amu, tức khoảng 11%.
+
+21 V 95 dong-vi
+Hoá đơn chuyển muối
+> Một công ty bán muối chlorine tinh khiết quảng cáo: “Muối của chúng tôi chỉ chứa đồng vị chlorine-35, nhẹ hơn muối thường”. Muối thường có 75% chlorine-35 và 25% chlorine-37.
+? Khối lượng nguyên tử trung bình của chlorine trong hai loại khác nhau bao nhiêu phần trăm?
+? Người mua có phân biệt được bằng cách nếm không?
+= 35 so với 35,5 amu, nhẹ hơn khoảng 1,4%. Hai loại có tính chất hoá học gần như giống nhau nên vị như nhau, chỉ máy đo khối lượng mới phân biệt được.
+
+21 H 93 kich-thuoc
+Người ta nặng ở đâu?
+> Nếu ép cho mọi electron của các nguyên tử trong cơ thể một người nặng 60 kg dính sát vào hạt nhân, thể tích người đó nhỏ hơn một hạt bụi, còn khối lượng gần như giữ nguyên.
+? Vì sao thể tích giảm nhiều đến thế?
+? Vì sao khối lượng gần như không đổi?
+= Hạt nhân nhỏ hơn nguyên tử khoảng 10⁴ lần theo đường kính, tức 10¹² lần theo thể tích, phần còn lại là khoảng trống. Khối lượng vốn đã nằm gần hết ở hạt nhân.
+
+21 H 93 cau-tao
+Bảng tuần hoàn dán nhầm
+> Trong bảng tuần hoàn cũ ở phòng học, ô argon (Z = 18) có khối lượng nguyên tử 39,9, còn ô potassium (Z = 19) lại chỉ có 39,1. Một bạn cho rằng người in đã xếp nhầm chỗ.
+? Bảng được xếp theo số nào?
+? Vì sao argon có số proton ít hơn mà lại nặng hơn?
+= Bảng xếp theo số proton Z. Argon tự nhiên chủ yếu là ⁴⁰₁₈Ar có 22 neutron, potassium chủ yếu là ³⁹₁₉K có 20 neutron. Khối lượng phụ thuộc cả số neutron.
+
+22 H 99 hut-khoi
+Cân thiếu mất một chút
+> Một bạn viết trên diễn đàn: “Ghép 2 proton và 2 neutron thành helium thì nhẹ đi 0,03 amu. Vậy là có hạt nào đó đã rơi mất.”
+? Bạn ấy sai ở đâu?
+? Phần khối lượng ấy đi đâu?
+= Số nucleon trước và sau đều là 4, không có hạt nào mất. Khối lượng nghỉ của hệ giảm ứng với năng lượng toả ra khi các nucleon liên kết, theo E = mc².
+
+22 V 101 phan-hach
+Viên nhiên liệu trong lòng bàn tay
+> Hướng dẫn viên ở khu trưng bày cầm một viên nhiên liệu giả, to bằng đầu ngón tay, và nói: “Viên thật có khoảng 0,30 g uranium-235. Nếu phân hạch hết, nó cho nhiệt bằng đốt gần một tấn than.”
+? Kiểm tra lời hướng dẫn viên, biết 1 kg ²³⁵U phân hạch hết toả 8,2·10¹³ J, 1 kg than toả 3,0·10⁷ J.
+? Vì sao trong thực tế viên nhiên liệu không cho hết từng ấy nhiệt?
+= 0,30·10⁻³ × 8,2·10¹³ ≈ 2,5·10¹⁰ J, chia 3,0·10⁷ được khoảng 820 kg than: lời nói gần đúng. Trong lò chỉ một phần ²³⁵U phân hạch, sau đó phải thay nhiên liệu.
+
+22 H 102 tong-hop
+Mặt Trời có cháy không?
+> Em nhỏ hỏi: “Mặt Trời cháy bằng gì mà mấy tỉ năm chưa tắt? Ngoài vũ trụ làm gì có không khí để cháy?”
+? Em trả lời thế nào cho em nhỏ hiểu?
+? Vì sao gọi là “cháy” thì không đúng?
+= Mặt Trời không cháy như củi. Ở tâm rất nóng, các hạt nhân hydrogen ghép lại thành helium và toả năng lượng. Đó là phản ứng tổng hợp hạt nhân, không cần oxygen, và mỗi gam hydrogen cho năng lượng lớn gấp hàng triệu lần đốt cháy.
+
+22 H 101 phan-hach
+Domino trong hội trường
+> Câu lạc bộ xếp domino sao cho mỗi quân đổ kéo theo đúng hai quân khác. Quân đầu tiên đổ, chỉ ít giây sau cả nghìn quân đã nằm xuống.
+? Quân domino và cú đổ ứng với gì trong phản ứng dây chuyền?
+? Muốn domino đổ đều đều, không nhanh dần, phải xếp thế nào? Trong lò phản ứng người ta làm việc đó bằng gì?
+= Quân domino ứng với hạt nhân uranium, cú va ứng với neutron. Muốn đều thì mỗi quân chỉ kéo theo một quân (k = 1). Trong lò, thanh điều khiển hấp thụ bớt neutron.
+
+22 V 98 lien-ket
+Đội nào đoàn kết hơn?
+> Lớp A có 40 bạn quyên góp được 800 nghìn đồng. Lớp B có 25 bạn quyên góp được 600 nghìn đồng. Lớp A nói mình nhiệt tình hơn vì góp nhiều tiền hơn.
+? Tính số tiền trung bình mỗi bạn góp ở hai lớp.
+? Việc so sánh này giống cách so sánh độ bền vững của hai hạt nhân ở chỗ nào?
+= A: 20 nghìn mỗi bạn; B: 24 nghìn mỗi bạn, nên tính trên đầu người lớp B góp nhiều hơn. So độ bền vững cũng phải chia năng lượng liên kết cho số nucleon, không so tổng.
+
+22 H 96 phan-ung
+Giấc mơ của nhà giả kim
+> Các nhà giả kim xưa tìm cách biến chì thành vàng bằng lửa và hoá chất nhưng không ai làm được.
+? Vì sao đun nấu và hoá chất không thể biến chì (Z = 82) thành vàng (Z = 79)?
+? Ngày nay có cách nào biến nguyên tố này thành nguyên tố khác không?
+= Phản ứng hoá học chỉ đụng tới electron ở lớp vỏ, số proton trong hạt nhân giữ nguyên. Muốn đổi nguyên tố phải có phản ứng hạt nhân, ví dụ dùng máy gia tốc bắn phá hạt nhân. Làm được nhưng tốn kém hơn giá vàng rất nhiều.
+
+22 V 102 tong-hop
+Nước biển làm nhiên liệu
+> Một bài báo viết: “Trong mỗi lít nước biển có khoảng 0,033 g deuterium. Tổng hợp hết số deuterium ấy cho năng lượng bằng khoảng 300 lít xăng.”
+? Vì sao người ta hi vọng nhiều vào phản ứng tổng hợp hạt nhân?
+? Vì sao hiện nay chưa có nhà máy điện nào chạy bằng cách này?
+= Nhiên liệu dồi dào, sản phẩm chính là helium không gây hiệu ứng nhà kính, chất thải phóng xạ ít và ngắn ngày hơn. Khó khăn là phải giữ khí ở nhiệt độ hàng trăm triệu độ đủ lâu, tới nay vẫn đang nghiên cứu.
+
+23 H 111 an-toan
+Chiếc đồng hồ dạ quang của ông
+> Ông nội có chiếc đồng hồ cũ, kim và chữ số phát sáng xanh trong tối. Ông kể ngày xưa người ta trộn radium vào sơn dạ quang.
+? Đeo đồng hồ kín thì có nguy hiểm nhiều không? Vì sao?
+? Vì sao tuyệt đối không nên cạy mặt kính ra để cạo lớp sơn?
+= Radium phát chủ yếu tia α, bị mặt kính và vỏ đồng hồ chặn, nên đeo kín thì liều nhỏ. Cạo ra, bụi radium có thể bị hít hoặc nuốt vào người, khi đó tia α phá huỷ tế bào rất mạnh. Nên cất đi và hỏi cơ quan chuyên môn.
+
+23 H 111 an-toan
+Biển lạ ở kho phế liệu
+> Trên đường đi học, em thấy trong đống sắt vụn có một hộp kim loại nặng bất thường, vỏ dán biển ba cánh đen trên nền vàng đã bong một góc. Người thu mua định cưa hộp ra.
+? Em làm gì trước tiên?
+? Em nói gì để người thu mua dừng lại?
+= Không chạm vào, đứng xa và nhắc mọi người lùi ra. Nói rõ đó là biển cảnh báo phóng xạ, bên trong có thể có nguồn chưa hết hoạt động, cưa ra sẽ nguy hiểm cho chính người cưa. Báo công an hoặc Sở Khoa học và Công nghệ.
+
+23 V 107 chu-ki
+Lịch tiêm của phòng khám
+> Phòng khám nhận thuốc technetium-99m lúc 7 giờ sáng, độ phóng xạ 2 400 MBq. Mỗi bệnh nhân cần 600 MBq. Chu kì bán rã 6 giờ. Có ba bệnh nhân hẹn lúc 7 giờ, 10 giờ và 13 giờ.
+? Thuốc có đủ cho cả ba người không?
+? Nên xếp lịch thế nào để bớt lãng phí thuốc?
+= 7 giờ tiêm 600, còn 1 800 MBq. 10 giờ (nửa chu kì) phần còn lại là 1 800 × 0,707 ≈ 1 270, tiêm 600, còn 670. 13 giờ còn 670 × 0,707 ≈ 475 MBq, không đủ. Nên xếp các ca liền nhau vào đầu buổi.
+
+23 H 110 c14
+Con dao trong viện bảo tàng
+> Viện bảo tàng có một con dao đồng cán gỗ. Nhà khảo cổ lấy một mẩu nhỏ ở cán gỗ, không lấy đồng, để xác định tuổi.
+? Vì sao phải lấy mẫu ở cán gỗ?
+? Tuổi đo được là tuổi của con dao hay của cái cây?
+= Chỉ vật có nguồn gốc sinh vật mới trao đổi carbon với không khí, đồng thì không. Phép đo cho biết lúc cây bị đốn, con dao có thể được làm muộn hơn một chút.
+
+23 V 112 an-toan
+Chuyến bay dài
+> Ở độ cao máy bay, tia vũ trụ gây suất liều khoảng 5 µSv mỗi giờ. Một chuyến bay từ Thành phố Hồ Chí Minh đi Paris mất 13 giờ.
+? Tính liều nhận trong chuyến bay. So với mức phông tự nhiên 2,4 mSv mỗi năm.
+? Hành khách có cần lo không? Còn tiếp viên bay 900 giờ mỗi năm thì sao?
+= 5 × 13 = 65 µSv, bằng khoảng 10 ngày phông tự nhiên, không đáng lo. Tiếp viên nhận 900 × 5 = 4 500 µSv = 4,5 mSv mỗi năm, nên các hãng bay phải theo dõi liều của họ.
+
+23 H 105 tu-phat
+Máy đếm lúc kêu lúc im
+> Nhóm em đặt máy đếm cạnh một mẫu quặng yếu. Có lúc máy kêu liền bốn tiếng, có lúc im tới mười giây. Một bạn bảo máy hỏng, đòi đổi máy khác.
+? Máy có hỏng không? Giải thích.
+? Làm thế nào để thuyết phục bạn bằng số liệu?
+= Không hỏng: các hạt nhân phân rã ngẫu nhiên nên tiếng kêu không đều. Đếm trong nhiều khoảng 1 phút rồi so: số đếm mỗi phút dao động quanh một giá trị trung bình khá ổn định.
+
+23 H 106 ba-tia
+Ba hộp không nhãn
+> Phòng thí nghiệm có ba nguồn yếu bị mất nhãn, mỗi nguồn phát một loại tia: α, β hoặc γ. Trên bàn có máy đếm, một tờ bìa, một tấm nhôm 3 mm và một tấm chì dày.
+? Em xếp các bước đo thế nào để gọi đúng tên từng nguồn?
+= Đặt máy đếm trước từng nguồn rồi chắn lần lượt. Chắn bìa mà số đếm tụt về phông nền: nguồn α. Bìa không chặn được nhưng nhôm chặn: nguồn β. Cả bìa và nhôm hầu như không làm giảm, chì mới làm giảm: nguồn γ.
+
+23 H 111 an-toan
+Chuối có phóng xạ không?
+> Trên mạng có bài đăng: “Chuối chứa kali phóng xạ. Đừng ăn chuối nữa!”
+? Phần nào của bài đăng đúng, phần nào gây hiểu lầm?
+? Em viết lại câu đăng cho đúng.
+= Đúng là chuối có một lượng rất nhỏ potassium-40, cũng như khoai, sữa và chính cơ thể người. Liều từ một quả chuối cỡ 0,1 µSv, bằng khoảng hai mươi phút phông tự nhiên, không gây hại. Viết lại: “Chuối có vết phóng xạ tự nhiên rất nhỏ, ăn bình thường không sao.”
+
+23 V 112 an-toan
+Chỗ đứng của người chụp X-quang
+> Kĩ thuật viên chụp 40 ca mỗi ngày. Nếu đứng cách máy 1 m, mỗi ca nhận 2,0 µSv. Phòng có chỗ đứng sau vách chì cách máy 4 m, vách làm liều giảm thêm 100 lần.
+? Tính liều mỗi ngày ở hai chỗ đứng.
+? Người đó đã dùng những nguyên tắc an toàn nào?
+= Cách 1 m: 40 × 2,0 = 80 µSv mỗi ngày. Sau vách: khoảng cách gấp 4 làm giảm 16 lần, vách giảm 100 lần, còn 80 : 1 600 = 0,05 µSv. Dùng cả khoảng cách và che chắn.
+
+23 H 109 do-phong-xa
+Hai lọ cùng ghi 1 000 Bq
+> Trong tủ có hai lọ cùng ghi độ phóng xạ 1 000 Bq. Lọ X chứa iodine-131 (T = 8 ngày), lọ Y chứa cesium-137 (T = 30 năm).
+? Lọ nào có nhiều hạt nhân phóng xạ hơn?
+? Sau ba tháng, lọ nào vẫn phải canh giữ cẩn thận?
+= Cùng H = λN, lọ Y có λ nhỏ hơn nhiều nên chứa nhiều hạt nhân hơn khoảng 1 400 lần. Sau ba tháng (khoảng 11 chu kì) lọ X gần như hết phóng xạ, lọ Y vẫn còn hơn 99%.
+
+23 H 104 tu-phat
+Nung chảy cho hết phóng xạ
+> Một đoạn phim quay cảnh nhân vật ném khối chất phóng xạ vào lò nung 3 000 °C và nói: “Thế là hết phóng xạ!”
+? Cảnh phim sai ở đâu?
+? Việc nung có thể làm tình hình tệ hơn như thế nào?
+= Nhiệt độ không làm thay đổi sự phân rã nên chất vẫn phóng xạ như cũ. Nung có thể làm chất phóng xạ bốc hơi, bay thành bụi, lan rộng ra và dễ bị hít phải.
+
+23 V 107 chu-ki
+Kẻ trộm thời gian
+> Một phòng thí nghiệm ghi: 9 giờ sáng thứ hai, mẫu có 64·10⁶ hạt nhân. 9 giờ sáng thứ tư, máy đếm lại còn 4·10⁶. Người trực nói chắc có ai lấy bớt mẫu.
+? Tính chu kì bán rã nếu không ai lấy mẫu.
+? Đồng vị đó có chu kì bán rã ghi trong sổ là 12 giờ. Kết luận của người trực đúng hay sai?
+= 64 : 4 = 16 = 2⁴ nên 48 giờ là 4 chu kì, T = 12 giờ, đúng như trong sổ. Không ai lấy trộm cả.
+
+23 H 110 an-toan
+Người thân vừa uống iodine-131
+> Mẹ vừa điều trị tuyến giáp bằng iodine-131 và được về nhà. Bác sĩ dặn trong một tuần không bế em bé, ngồi cách mọi người vài mét, dùng riêng bát đũa, giặt riêng quần áo.
+? Mỗi lời dặn dựa vào nguyên tắc nào?
+? Vì sao chỉ cần kiêng khoảng một, hai tuần?
+= Không bế, ngồi xa: giữ khoảng cách và giảm thời gian. Dùng riêng bát đũa, giặt riêng: tránh chất phóng xạ dính sang người khác. Iodine-131 có chu kì 8 ngày, lại thải bớt qua cơ thể, nên sau một, hai tuần chỉ còn ít.
+
+24 V 114 nha-may
+Hoá đơn nhiên liệu
+> Tỉnh X cần một nhà máy điện 1 000 MW. Phương án 1: nhiệt điện than, mỗi ngày đốt khoảng 8 200 tấn than. Phương án 2: điện hạt nhân, mỗi ngày phân hạch khoảng 3 kg uranium-235.
+? Mỗi ngày phương án 1 cần bao nhiêu toa tàu, mỗi toa chở 60 tấn than?
+? Kể hai điều phương án 2 phải lo mà phương án 1 không phải lo.
+= 8 200 : 60 ≈ 137 toa mỗi ngày. Phương án 2 phải lo cất giữ chất thải phóng xạ nhiều năm, và chuẩn bị ứng phó sự cố phóng xạ; vốn xây dựng cũng lớn hơn.
+
+24 H 118 sinh-hoc
+Nhãn hình bông hoa trên hộp vải
+> Trong siêu thị ở nước ngoài, hộp vải thiều Việt Nam có dấu hiệu hình bông hoa trong vòng tròn, kèm chữ “đã chiếu xạ”. Bạn đi cùng đặt hộp xuống vì sợ nhiễm phóng xạ.
+? Em giải thích thế nào cho bạn yên tâm?
+? Vì sao vải xuất khẩu phải chiếu xạ?
+= Tia γ đi qua quả vải để diệt côn trùng, vi khuẩn, không để lại chất phóng xạ. Giống như đi chụp X-quang xong, người không phát ra tia X. Nước nhập khẩu yêu cầu chiếu xạ để sâu bệnh không theo quả vào nước họ.
+
+24 H 116 y-hoc
+Bà ngại chụp PET
+> Bác sĩ khuyên bà chụp PET để tìm khối u. Bà nghe tới “tiêm chất phóng xạ” thì sợ, không chịu chụp.
+? Em nói gì để bà hiểu đúng lợi ích và rủi ro?
+? Sau khi chụp, bà nên làm gì trong vài giờ đầu?
+= Liều rất nhỏ, thuốc fluorine-18 có chu kì 110 phút nên sau nửa ngày gần như hết. Lợi ích là phát hiện bệnh sớm, chỉ chụp khi bác sĩ thấy cần. Sau khi chụp nên uống nhiều nước, tạm tránh ngồi sát trẻ nhỏ và phụ nữ mang thai.
+
+24 V 115 nha-may
+Hầm chứa ba trăm năm
+> Một nhóm thiết kế hầm chứa chất thải có cesium-137 (T = 30 năm). Yêu cầu: khi mở hầm, lượng cesium phải giảm ít nhất 1 000 lần.
+? Hầm phải giữ kín ít nhất bao nhiêu năm?
+? Kể ba điều cần tính tới khi chọn nơi đặt hầm.
+= 1 000 lần gần bằng 2¹⁰ nên cần khoảng 10 chu kì, tức 300 năm. Nơi đặt hầm phải xa nguồn nước ngầm, ít động đất, xa khu dân cư, có đất đá ổn định và có biển báo mà người đời sau hiểu được.
+
+24 H 117 cong-nghiep
+Đường ống rò dưới lòng đường
+> Đường ống nước chôn sâu 1 m bị rò, mỗi ngày mất hàng trăm mét khối nước. Đào cả con đường 2 km để tìm thì quá tốn.
+? Đề xuất cách tìm chỗ rò bằng đồng vị phóng xạ.
+? Đồng vị được chọn cần có những đặc điểm gì để an toàn cho người dùng nước?
+= Bơm một lượng nhỏ đồng vị phát tia γ vào ống, đi dọc mặt đường với máy dò; chỗ số đếm tăng cao là chỗ nước thấm ra. Đồng vị phải phát γ, chu kì ngắn (giờ, ngày), lượng rất nhỏ, khoá nước sinh hoạt tới khi phóng xạ giảm hết.
+
+24 H 117 sinh-hoc
+Giống lúa từ tia phóng xạ
+> Một viện nghiên cứu chiếu tia γ vào hạt lúa, gieo hàng nghìn hạt rồi chọn ra vài cây chịu mặn, năng suất cao. Có người hỏi: “Gạo ấy có phóng xạ không?”
+? Trả lời câu hỏi đó.
+? Vì sao phải gieo hàng nghìn hạt mới chọn được vài cây tốt?
+= Không. Tia chỉ làm đổi gene lúc chiếu, hạt không trở thành nguồn phóng xạ. Đột biến xảy ra ngẫu nhiên, phần lớn không có lợi, nên phải thử rất nhiều rồi mới chọn được cây có đặc điểm mong muốn.
+
+24 V 116 y-hoc
+Đường từ nhà máy tới bệnh viện
+> Fluorine-18 được sản xuất ở Hà Nội lúc 5 giờ sáng. Bệnh viện A cách 1 giờ xe, bệnh viện B phải đi máy bay, tổng cộng 5,5 giờ. Chu kì bán rã 110 phút.
+? Tính phần thuốc còn lại khi tới mỗi bệnh viện.
+? Bệnh viện B nên làm thế nào?
+= A: 2^(–60/110) ≈ 69%. B: 330 phút là 3 chu kì, còn 12,5%. Bệnh viện B phải đặt lượng thuốc gấp 8 lần nhu cầu, hoặc xây máy gia tốc ở gần, hoặc dùng đồng vị khác có chu kì dài hơn.
+
+24 H 116 nha-may
+Cuộc họp tổ dân phố
+> Có tin sẽ xây nhà máy điện hạt nhân cách khu phố 40 km. Trong cuộc họp, người thì nói “nổ như bom nguyên tử”, người thì nói “sạch tuyệt đối, chẳng có gì phải lo”.
+? Mỗi câu nói sai ở điểm nào?
+? Em cần tìm thông tin nào để góp ý kiến có căn cứ?
+= Nhiên liệu nhà máy chỉ làm giàu vài phần trăm nên không thể nổ như bom, nhưng sự cố rò rỉ phóng xạ thì có thể xảy ra. “Sạch tuyệt đối” cũng sai vì có chất thải phóng xạ. Cần biết loại lò, phương án xử lí chất thải, kế hoạch ứng phó sự cố, nguồn nước làm mát.
+
+24 H 117 y-hoc
+Dao mổ không chạm vào người
+> Dao gamma dùng khoảng 200 chùm tia γ yếu chiếu từ nhiều hướng, tất cả gặp nhau đúng tại khối u trong não. Bệnh nhân không phải mổ, chiều về nhà.
+? Vì sao dùng nhiều chùm yếu thay vì một chùm mạnh?
+? Vì sao phải cố định đầu bệnh nhân thật chắc?
+= Mỗi vùng não lành chỉ bị một chùm yếu đi qua, riêng khối u nhận đủ cả 200 chùm. Đầu lệch vài milimét thì chùm tia sẽ rơi vào mô lành.
+
+24 V 118 sinh-hoc
+Kho khoai tây
+> Kho có 500 tấn khoai tây. Không xử lí thì sau 4 tháng hỏng 30%. Chiếu xạ thì chỉ hỏng 5% nhưng tốn 300 đồng mỗi kilôgam. Khoai bán 12 000 đồng mỗi kilôgam.
+? Chiếu xạ có lợi hơn không? Lợi hơn khoảng bao nhiêu tiền?
+? Ngoài tiền, cần cân nhắc điều gì nữa?
+= Cứu thêm 25% tức 125 tấn, trị giá 1,5 tỉ đồng; chi phí 500 000 × 300 = 150 triệu đồng. Lợi hơn khoảng 1,35 tỉ đồng. Cần nghĩ tới màu, mùi vị thay đổi, người mua có chấp nhận không, và phải ghi nhãn rõ ràng.
+
+25 V 121 van-dung
+Mẩu than trong hang
+> Nhà khảo cổ tìm thấy than củi trong hang. Máy đếm ghi 78 xung mỗi phút, trong đó phông nền 30. Than mới cùng khối lượng cho 222 xung mỗi phút trên cùng máy. T = 5 730 năm.
+? Tính tuổi của mẩu than.
+? Nếu quên trừ phông nền thì kết quả lệch bao nhiêu?
+= Trừ phông: 48 so với 192, còn 1/4 nên t = 2 × 5 730 = 11 460 năm. Quên trừ: 78/222 = 0,351, t ≈ 8 650 năm, trẻ hơn thật gần 2 800 năm.
+
+25 H 121 so-lieu
+Điểm lạc đàn
+> Đồ thị của nhóm em có 9 điểm nằm gần đường cong, riêng điểm lúc 180 s nằm cao vọt. Một bạn đề nghị xoá điểm đó cho đẹp.
+? Em có đồng ý không? Vì sao?
+? Kể hai việc nên làm với điểm này.
+= Không, vì xoá số liệu là không trung thực và có thể bỏ lỡ nguyên nhân thật. Nên ghi chú trên đồ thị, xem lại lúc đo có ai mang nguồn khác tới gần không, rồi đo lại lần nữa để so.
+
+25 V 121 van-dung
+Lịch chỉnh máy xạ trị
+> Kĩ sư đề nghị chỉnh máy xạ trị mỗi 6 tháng, vì nguồn cobalt-60 (T = 5,3 năm) giảm khoảng 6% sau thời gian đó. Giám đốc muốn kéo ra 12 tháng cho đỡ tốn.
+? Sau 12 tháng độ phóng xạ giảm bao nhiêu phần trăm?
+? Quy định cho phép lệch nhiều nhất 7%. Em ủng hộ ai?
+= Sau 12 tháng: 1 – 2^(–1/5,3) ≈ 12,3%, vượt mức 7%. Bệnh nhân sẽ nhận thiếu liều nên phải theo đề nghị của kĩ sư.
+
+25 V 121 van-dung
+Tuổi của Trái Đất
+> Trong một mẫu đá, cứ 1 nguyên tử uranium-238 thì có 1 nguyên tử chì-206 sinh ra từ nó. Coi lúc đá hình thành chưa có chì. Chu kì bán rã của uranium-238 là 4,47 tỉ năm.
+? Tính tuổi của mẫu đá.
+? Nếu lúc đầu đá đã có sẵn một ít chì thì tuổi thật lớn hơn hay nhỏ hơn?
+= Số chì bằng số uranium còn lại nghĩa là một nửa uranium đã phân rã: tuổi 4,47 tỉ năm. Nếu có sẵn chì thì số uranium đã phân rã ít hơn ta tưởng, tuổi thật nhỏ hơn.
+
+25 H 120 on-chuong
+Bạn chép bài của AI
+> Bạn em hỏi AI: “Sau 3 chu kì còn bao nhiêu?” và chép vào vở: “Còn 1/3 vì mỗi chu kì mất một phần bằng nhau.”
+? Kiểm tra câu trả lời của AI bằng số cụ thể.
+? Em khuyên bạn cách dùng AI thế nào?
+= Lấy 800 hạt: 400, 200, 100. Còn 1/8, không phải 1/3. Nên thử lại câu trả lời bằng số đơn giản và đối chiếu sách giáo khoa trước khi chép.
+
+25 V 122 van-dung
+Hai bệnh nhân, một lọ thuốc
+> Lọ FDG lúc 8 giờ có 600 MBq trong 3,0 mL. Bệnh nhân thứ nhất cần 300 MBq lúc 8 giờ. Bệnh nhân thứ hai cũng cần 300 MBq nhưng tới lúc 9 giờ 50 phút. T = 110 phút.
+? Sau khi tiêm cho người thứ nhất, lọ còn bao nhiêu mililít?
+? Phần còn lại có đủ cho người thứ hai không?
+= Người thứ nhất dùng 1,5 mL, còn 1,5 mL chứa 300 MBq. Tới 9 giờ 50 (một chu kì) chỉ còn 150 MBq nên thiếu một nửa.
+
+22 H 100 hut-khoi
+Một gam bằng cả thành phố
+> Áp phích trong phòng học ghi: “Một gam vật chất ứng với năng lượng đủ thắp sáng một thành phố nhiều ngày.” Một bạn hỏi: “Vậy sao không lấy một gam cát mà phát điện?”
+? E của 1 g là bao nhiêu? (c = 3·10⁸ m/s)
+? Vì sao không biến được cả gam cát thành năng lượng?
+= E = 10⁻³ × 9·10¹⁶ = 9·10¹³ J, bằng 25 triệu kWh. Phản ứng hạt nhân chỉ biến đổi một phần rất nhỏ khối lượng nghỉ (cỡ 0,1% ở phân hạch), và phải giữ nguyên số nucleon nên không thể làm cả gam cát biến mất.
+
+21 H 94 kich-thuoc
+Sao neutron
+> Sao neutron có khối lượng riêng xấp xỉ khối lượng riêng của hạt nhân, khoảng 2·10¹⁷ kg/m³. Một thìa cà phê chứa 5 cm³.
+? Một thìa vật chất sao neutron nặng bao nhiêu?
+? Vì sao vật chất quanh ta không đặc như thế?
+= 5·10⁻⁶ m³ × 2·10¹⁷ ≈ 10¹² kg, tức một tỉ tấn. Vật chất thường gồm các nguyên tử gần như rỗng, hạt nhân đặc nhưng chiếm thể tích rất nhỏ.
+
+23 H 104 tu-phat
+Tấm phim trong ngăn kéo
+> Năm 1896, Becquerel định phơi muối uranium ra nắng rồi đặt lên tấm phim bọc giấy đen. Trời nhiều mây, ông cất tất cả vào ngăn kéo. Mấy ngày sau rửa phim, ông thấy vết đen rất đậm.
+? Kết quả này trái với suy nghĩ ban đầu của ông ở điểm nào?
+? Nếu em là ông, em làm thêm thí nghiệm gì để chắc chắn?
+= Ông tưởng phải có ánh nắng thì muối uranium mới phát tia. Kết quả cho thấy muối tự phát tia trong bóng tối. Có thể đặt hai tấm phim, một tấm có muối uranium, một tấm không, cùng để trong hộp kín rồi so sánh.
+
+24 H 115 nha-may
+Bài học từ các sự cố
+> Năm 1986 ở Chernobyl và năm 2011 ở Fukushima đã xảy ra sự cố làm chất phóng xạ thoát ra ngoài. Sau đó nhiều nước xem lại thiết kế lò và quy trình ứng phó.
+? Vì sao người dân gần nhà máy được phát viên potassium iodide khi có sự cố?
+? Kể hai việc người dân nên làm khi nghe báo động phóng xạ.
+= Iodine thường chiếm chỗ ở tuyến giáp nên tuyến giáp không hấp thụ thêm iodine-131. Nên vào nhà đóng kín cửa, nghe hướng dẫn trên đài, không ăn rau ngoài vườn, chỉ sơ tán hoặc uống thuốc khi cơ quan chức năng yêu cầu.

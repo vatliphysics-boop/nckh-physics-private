@@ -1,0 +1,98 @@
+21 B 91 tan-xa | Tán xạ hạt α | Hiện tượng hạt α bị lệch hướng khi bay tới gần hạt nhân.
+21 B 91 tan-xa | Hạt α | Hạt nhân của nguyên tử helium ⁴₂He, gồm 2 proton và 2 neutron, mang điện tích +2e.
+21 B 91 tan-xa | Màn huỳnh quang | Màn phát ra đốm sáng khi có hạt đập vào, dùng để nhận biết hạt α.
+21 B 91 mo-hinh | Mô hình Thomson | Nguyên tử như bánh ngọt có mận khô: điện tích dương trải đều, electron nằm lấm tấm bên trong.
+21 B 92 mo-hinh | Mô hình hành tinh nguyên tử | Hạt nhân rất nhỏ mang điện dương ở giữa, các electron chuyển động xung quanh.
+21 B 93 cau-tao | Hạt nhân | Phần rất nhỏ ở tâm nguyên tử, mang điện dương, chứa gần hết khối lượng nguyên tử.
+21 B 93 cau-tao | Nucleon | Tên chung của proton và neutron trong hạt nhân.
+21 B 93 cau-tao | Proton | Hạt mang điện tích +e, khối lượng khoảng 1,00728 amu.
+21 B 93 cau-tao | Neutron | Hạt không mang điện, khối lượng khoảng 1,00866 amu.
+21 B 93 cau-tao | Electron | Hạt mang điện tích –e, nhẹ hơn proton khoảng 1 840 lần, chuyển động quanh hạt nhân.
+21 B 93 cau-tao | Số hiệu nguyên tử Z | Số proton trong hạt nhân, cho biết đó là nguyên tố nào.
+21 B 93 cau-tao | Số khối A | Tổng số proton và neutron trong hạt nhân: A = Z + N.
+21 B 95 cau-tao | Số neutron N | Hiệu của số khối và số proton: N = A – Z.
+21 B 94 cau-tao | Kí hiệu hạt nhân | ᴬ_Z X: X là kí hiệu nguyên tố, A ghi ở trên, Z ghi ở dưới.
+21 B 93 kich-thuoc | Đơn vị amu | Bằng 1/12 khối lượng nguyên tử carbon-12, khoảng 1,66054·10⁻²⁷ kg.
+21 B 94 kich-thuoc | Femtômét (fm) | 1 fm = 10⁻¹⁵ m, đơn vị hay dùng cho kích thước hạt nhân.
+21 H 94 kich-thuoc | Bán kính hạt nhân | Tính gần đúng bằng R = 1,2·10⁻¹⁵·A^(1/3) (m).
+21 B 95 dong-vi | Đồng vị | Các hạt nhân có cùng số proton, khác số neutron.
+21 B 95 dong-vi | Đồng vị bền | Đồng vị không tự biến đổi thành hạt nhân khác, ví dụ ¹²₆C.
+21 B 95 dong-vi | Đồng vị phóng xạ | Đồng vị không bền, tự phân rã thành hạt nhân khác, ví dụ ¹⁴₆C.
+21 B 95 dong-vi | Deuterium | Đồng vị ²₁H của hydrogen, có 1 proton và 1 neutron.
+21 B 95 dong-vi | Tritium | Đồng vị ³₁H của hydrogen, có 1 proton và 2 neutron, là đồng vị phóng xạ.
+21 B 94 cau-tao | Quark | Hạt nhỏ hơn cấu tạo nên nucleon. Mỗi nucleon có ba quark.
+22 B 97 phan-ung | Phản ứng hạt nhân | Quá trình biến đổi từ hạt nhân này thành hạt nhân khác.
+22 B 97 phan-ung | Phản ứng hạt nhân kích thích | Phản ứng xảy ra khi hạt nhân tương tác với hạt khác, ví dụ neutron bắn vào uranium.
+22 B 97 phan-ung | Phản ứng hạt nhân tự phát | Quá trình một hạt nhân không bền tự phân rã, không cần hạt khác bắn vào.
+22 B 97 phan-ung | Bảo toàn số khối | Tổng số nucleon trước và sau phản ứng hạt nhân bằng nhau.
+22 B 97 phan-ung | Bảo toàn điện tích | Tổng đại số điện tích trước và sau phản ứng hạt nhân bằng nhau.
+22 B 96 phan-ung | Buồng sương | Buồng chứa hơi siêu bão hoà, cho thấy vệt sương dọc đường đi của hạt mang điện.
+22 B 98 luc-hat-nhan | Lực hạt nhân | Lực hút rất mạnh giữa các nucleon ở gần nhau, không phụ thuộc điện tích.
+22 H 98 luc-hat-nhan | Bán kính tác dụng của lực hạt nhân | Khoảng 10⁻¹⁵ m. Xa hơn thì lực hạt nhân coi như không còn.
+22 B 99 hut-khoi | Độ hụt khối | Tổng khối lượng các nucleon rời trừ khối lượng hạt nhân: Δm = Z·m_p + (A – Z)·m_n – m_X.
+22 B 100 hut-khoi | Hệ thức Einstein | E = mc²: khối lượng và năng lượng của một vật tương ứng với nhau.
+22 H 99 hut-khoi | Năng lượng nghỉ | Năng lượng ứng với khối lượng của vật khi đứng yên: E₀ = m₀c².
+22 B 98 lien-ket | Năng lượng liên kết | Năng lượng tối thiểu để tách hạt nhân thành các nucleon rời: E_lk = Δm·c².
+22 B 98 lien-ket | Năng lượng liên kết riêng | Năng lượng liên kết tính cho một nucleon: E_lkr = E_lk/A. Càng lớn, hạt nhân càng bền vững.
+22 B 98 hut-khoi | MeV | Mêga electronvôn, 1 MeV ≈ 1,6·10⁻¹³ J, đơn vị năng lượng hay dùng trong hạt nhân.
+22 H 99 hut-khoi | 931,5 MeV | Năng lượng ứng với khối lượng 1 amu.
+22 B 100 phan-hach | Phân hạch | Phản ứng trong đó một hạt nhân nặng vỡ thành hai hạt nhân nhẹ hơn, kèm vài neutron.
+22 B 101 phan-hach | Sản phẩm phân hạch | Hai hạt nhân có số khối trung bình tạo thành khi hạt nhân nặng vỡ ra, hầu hết là chất phóng xạ.
+22 B 101 phan-hach | Phản ứng dây chuyền | Neutron sinh ra ở phân hạch này gây ra phân hạch tiếp theo, cứ thế nối tiếp.
+22 H 102 phan-hach | Hệ số k | Số neutron trung bình của mỗi phân hạch gây được phân hạch tiếp theo. k < 1 thì tắt dần, k = 1 thì ổn định.
+22 H 102 phan-hach | Khối lượng tới hạn | Khối lượng nhỏ nhất của chất phân hạch để phản ứng dây chuyền tự duy trì.
+22 B 100 phan-hach | Neutron nhiệt | Neutron chuyển động chậm, động năng dưới 0,1 eV, dễ bị ²³⁵U hấp thụ.
+22 B 102 tong-hop | Tổng hợp hạt nhân | Phản ứng trong đó hai hay nhiều hạt nhân nhẹ hợp lại thành hạt nhân nặng hơn.
+22 H 103 tong-hop | Điều kiện của phản ứng tổng hợp | Nhiệt độ rất cao, mật độ hạt nhân đủ lớn, thời gian duy trì đủ dài.
+22 H 100 lien-ket | Vì sao hai phản ứng đều toả năng lượng? | Vì hạt nhân tạo thành có năng lượng liên kết riêng lớn hơn, tức bền vững hơn.
+23 B 104 tu-phat | Hiện tượng phóng xạ | Hạt nhân không bền tự phát biến đổi thành hạt nhân khác và phát ra tia phóng xạ.
+23 B 104 tu-phat | Hạt nhân mẹ | Hạt nhân không bền, tự phân rã.
+23 B 104 tu-phat | Hạt nhân con | Hạt nhân tạo thành sau phân rã, bền vững hơn hạt nhân mẹ.
+23 B 104 tu-phat | Tính tự phát | Phóng xạ tự xảy ra, không phụ thuộc nhiệt độ, áp suất hay ánh sáng.
+23 B 105 tu-phat | Tính ngẫu nhiên | Không biết trước lúc nào một hạt nhân cụ thể sẽ phân rã.
+23 B 105 tu-phat | Máy đếm Geiger–Müller | Thiết bị đếm tia phóng xạ nhờ sự ion hoá chất khí trong ống.
+23 B 106 ba-tia | Tia α | Dòng hạt nhân ⁴₂He, ion hoá mạnh, tờ bìa đã chặn được.
+23 B 106 ba-tia | Tia β⁻ | Dòng electron phóng ra từ hạt nhân, tốc độ gần bằng tốc độ ánh sáng.
+23 B 106 ba-tia | Tia β⁺ | Dòng positron phóng ra từ hạt nhân.
+23 B 106 ba-tia | Tia γ | Sóng điện từ có bước sóng rất ngắn, đâm xuyên mạnh, không mang điện.
+23 B 106 ba-tia | Positron | Phản hạt của electron: cùng khối lượng, điện tích +e.
+23 H 106 ba-tia | Neutrino | Hạt không mang điện, khối lượng vô cùng nhỏ, đi kèm phân rã β.
+23 B 104 ba-tia | Ion hoá | Làm nguyên tử mất hoặc nhận electron, trở thành ion.
+23 H 106 ba-tia | Quy tắc phân rã α | A giảm 4, Z giảm 2.
+23 H 106 ba-tia | Quy tắc phân rã β⁻ | A không đổi, Z tăng 1: một neutron biến thành proton.
+23 H 106 ba-tia | Quy tắc phân rã β⁺ | A không đổi, Z giảm 1: một proton biến thành neutron.
+23 H 106 ba-tia | Trạng thái kích thích | Hạt nhân có năng lượng cao hơn mức thấp nhất, phát tia γ để về mức thấp hơn.
+23 B 107 chu-ki | Chu kì bán rã T | Khoảng thời gian để một nửa số hạt nhân hiện có phân rã.
+23 B 107 chu-ki | Định luật phóng xạ | Số hạt nhân còn lại giảm theo hàm mũ: N = N₀·2^(–t/T) = N₀·e^(–λt).
+23 B 109 do-phong-xa | Hằng số phóng xạ λ | λ = ln2/T, cho biết khả năng phân rã của mỗi hạt nhân trong một giây.
+23 B 108 do-phong-xa | Độ phóng xạ H | Số hạt nhân phân rã trong một giây: H = λN.
+23 B 108 do-phong-xa | Becquerel (Bq) | Đơn vị độ phóng xạ: 1 Bq bằng một phân rã mỗi giây.
+23 B 108 do-phong-xa | Curi (Ci) | 1 Ci = 3,7·10¹⁰ Bq, xấp xỉ độ phóng xạ của 1 g radium-226.
+23 B 109 c14 | Định tuổi bằng carbon-14 | So tỉ lệ ¹⁴C trong mẫu cổ với sinh vật đang sống để tính thời gian từ lúc sinh vật chết.
+23 B 111 an-toan | Biển cảnh báo phóng xạ | Ba cánh đen quanh một chấm tròn trên nền vàng, báo nơi có nguồn phóng xạ.
+23 B 112 an-toan | Ba nguyên tắc an toàn phóng xạ | Giữ khoảng cách đủ xa, dùng tấm chắn phù hợp, giảm thời gian ở gần nguồn.
+23 H 112 an-toan | Liều hấp thụ | Năng lượng tia phóng xạ truyền cho mỗi kilôgam vật, đơn vị gray: 1 Gy = 1 J/kg.
+23 H 112 an-toan | Liều hiệu dụng | Liều hấp thụ nhân với trọng số tuỳ loại tia và bộ phận cơ thể, đơn vị sievert (Sv).
+23 H 111 an-toan | Phông phóng xạ tự nhiên | Phóng xạ luôn có quanh ta từ không khí, đất đá, tia vũ trụ và thức ăn, khoảng 2,4 mSv mỗi năm.
+23 H 110 an-toan | Chiếu xạ và nhiễm phóng xạ | Bị chiếu xạ là có tia đi qua. Nhiễm phóng xạ là có chất phóng xạ bám vào hoặc lọt vào trong.
+24 B 114 nha-may | Lò phản ứng hạt nhân | Thiết bị tạo và điều khiển phản ứng phân hạch dây chuyền.
+24 B 115 nha-may | Thanh nhiên liệu | Thanh chứa chất phân hạch như ²³⁵U hoặc ²³⁹Pu.
+24 B 115 nha-may | Thanh điều khiển | Thanh chứa boron hoặc cadmium, hấp thụ neutron để giữ phản ứng ổn định.
+24 B 115 nha-may | Chất làm chậm | Chất làm neutron chậm lại để dễ gây phân hạch, ví dụ nước, than chì.
+24 H 114 nha-may | Chu trình thứ nhất | Vòng nước kín mang nhiệt từ lõi lò tới bộ sinh hơi.
+24 H 114 nha-may | Chu trình thứ hai | Vòng nước hoá hơi, làm quay tua-bin rồi ngưng tụ trở lại.
+24 B 114 nha-may | Bộ ngưng tụ hơi | Nơi hơi nước sau tua-bin gặp nước lạnh và trở lại thành nước.
+24 H 114 nha-may | Hiệu suất nhà máy | Tỉ số giữa điện năng phát ra và nhiệt lượng lò sinh ra, thường khoảng 33% đến 36%.
+24 B 115 nha-may | Chất thải hạt nhân | Nhiên liệu đã dùng và vật liệu nhiễm phóng xạ, phải cất giữ nhiều năm.
+24 B 116 y-hoc | Dược chất phóng xạ | Thuốc có gắn đồng vị phóng xạ, dùng để chẩn đoán hoặc điều trị.
+24 B 116 y-hoc | PET | Kĩ thuật chụp ảnh cắt lớp dùng đồng vị phát positron, ví dụ ¹⁸F.
+24 B 117 y-hoc | Xạ trị | Dùng tia phóng xạ để diệt tế bào ung thư.
+24 B 116 y-hoc | Theo dõi vết phóng xạ | Theo dõi đường đi của dược chất trong cơ thể nhờ tia nó phát ra.
+24 B 118 sinh-hoc | Chiếu xạ thực phẩm | Chiếu tia γ để diệt vi sinh vật, làm chậm nảy mầm, giữ thực phẩm lâu hơn.
+24 B 117 sinh-hoc | Đột biến gene bằng tia phóng xạ | Dùng tia phóng xạ làm đổi gene của hạt giống rồi chọn cây tốt.
+24 B 117 sinh-hoc | Đánh dấu phóng xạ | Dùng đồng vị phóng xạ để theo dõi đường đi của một chất, ví dụ ³²P trong phân bón.
+25 B 121 so-lieu | Phông nền của máy đếm | Số đếm khi không có mẫu đo, phải trừ đi trước khi tính.
+25 H 121 so-lieu | Đọc T trên đồ thị | Tìm thời điểm đại lượng giảm còn một nửa giá trị ban đầu.
+25 H 119 on-chuong | Phần còn lại sau n chu kì | (1/2)ⁿ. Phần đã phân rã là 1 – (1/2)ⁿ.
+25 H 121 van-dung | Tính thời gian phân rã | t = T·log₂(N₀/N) = T·log₂(H₀/H).
+25 H 120 van-dung | Lịch bảo dưỡng máy xạ trị | Chỉnh máy mỗi khi độ phóng xạ giảm quá mức cho phép, thay nguồn khi còn một nửa.

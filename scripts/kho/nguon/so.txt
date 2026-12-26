@@ -1,0 +1,444 @@
+21 H 94 cau-tao
+Hạt nhân ⁴⁰₂₀Ca có bao nhiêu neutron?
+? 20 ±0 neutron | 40-20
+= N = A – Z = 40 – 20 = 20.
+
+21 H 94 cau-tao
+Hạt nhân ²⁰⁸₈₂Pb có số neutron nhiều hơn số proton bao nhiêu hạt?
+? 44 ±0 hạt | 208-2*82
+= N = 208 – 82 = 126. Nhiều hơn 126 – 82 = 44 hạt.
+
+21 V 93 cau-tao
+Hạt nhân sodium có điện tích 1,76·10⁻¹⁸ C. Điện tích một proton là 1,6·10⁻¹⁹ C. Hạt nhân sodium có bao nhiêu proton?
+? 11 ±0 proton | 1.76e-18/1.6e-19
+= Z = 1,76·10⁻¹⁸ : 1,6·10⁻¹⁹ = 11.
+
+21 V 94 cau-tao
+Trong 1,0 mol ⁴₂He có k·10²⁴ neutron. Cho N_A = 6,02·10²³ mol⁻¹. Tìm k, lấy một chữ số thập phân.
+? 1,2 ±0,05 | 2*6.02e23/1e24
+= Mỗi hạt nhân có 2 neutron: 2 × 6,02·10²³ ≈ 1,2·10²⁴.
+
+21 V 93 kich-thuoc
+Hạt nhân sắt-56 có khối lượng 55,9207 amu. Cho 1 amu = 1,66054·10⁻²⁷ kg. Khối lượng hạt nhân này là k·10⁻²⁶ kg. Tìm k, lấy hai chữ số thập phân.
+? 9,29 ±0,01 | 55.9207*1.66054e-27/1e-26
+= 55,9207 × 1,66054·10⁻²⁷ ≈ 9,29·10⁻²⁶ kg.
+
+21 V 94 kich-thuoc
+Hạt nhân vàng có số khối 197. Dùng R = 1,2·10⁻¹⁵·A^(1/3) (m). Bán kính hạt nhân vàng là bao nhiêu femtômét? Lấy một chữ số thập phân.
+? 7,0 ±0,05 fm | 1.2*197**(1/3)
+= Căn bậc ba của 197 khoảng 5,82. R ≈ 1,2 × 5,82 ≈ 7,0 fm.
+
+21 V 94 kich-thuoc
+Một hạt nhân có bán kính 6,0 fm theo công thức R = 1,2·10⁻¹⁵·A^(1/3) (m). Số khối của hạt nhân là bao nhiêu?
+? 125 ±0 nucleon | (6/1.2)**3
+= A^(1/3) = 6,0 : 1,2 = 5 nên A = 125.
+
+21 V 95 dong-vi
+Boron tự nhiên gồm 20% ¹⁰₅B và 80% ¹¹₅B. Coi khối lượng nguyên tử theo amu bằng số khối. Khối lượng nguyên tử trung bình của boron là bao nhiêu amu?
+? 10,8 ±0 amu | 0.2*10+0.8*11
+= 0,20 × 10 + 0,80 × 11 = 10,8 amu.
+
+21 V 95 dong-vi
+Neon tự nhiên có khối lượng nguyên tử trung bình 20,18 amu, coi như chỉ gồm ²⁰₁₀Ne và ²²₁₀Ne có khối lượng 20 amu và 22 amu. ²²₁₀Ne chiếm bao nhiêu phần trăm?
+? 9 ±0 % | (20.18-20)/2*100
+= 20(1 – x) + 22x = 20,18 nên x = 0,09 = 9%.
+
+21 V 92 kich-thuoc
+Phóng to để hạt nhân (cỡ 10⁻¹⁴ m) thành quả bóng bàn đường kính 4 cm thì nguyên tử (cỡ 10⁻¹⁰ m) có đường kính bao nhiêu mét?
+? 400 ±0 m | 0.04*1e4
+= Nguyên tử lớn hơn hạt nhân 10⁴ lần: 4 cm × 10⁴ = 40 000 cm = 400 m.
+
+21 V 92 tan-xa
+Trong một thí nghiệm tán xạ có 2,0·10⁶ hạt α đi tới lá vàng, cứ 10 000 hạt thì có 1 hạt lệch quá 90°. Số hạt lệch quá 90° khoảng bao nhiêu?
+? 200 ±0 hạt | 2e6/1e4
+= 2,0·10⁶ : 10⁴ = 200 hạt.
+
+21 V 92 tan-xa
+Lá vàng dày 4,0·10⁻⁷ m. Coi mỗi nguyên tử vàng có đường kính 2,9·10⁻¹⁰ m và xếp sát nhau. Dọc theo bề dày lá vàng có khoảng bao nhiêu lớp nguyên tử? Làm tròn tới hàng trăm.
+? 1400 ±30 lớp | 4e-7/2.9e-10
+= 4,0·10⁻⁷ : 2,9·10⁻¹⁰ ≈ 1 380, khoảng 1 400 lớp.
+
+21 H 94 cau-tao
+Một ion ²⁴₁₂Mg²⁺ có bao nhiêu electron?
+? 10 ±0 electron | 12-2
+= Nguyên tử trung hoà có 12 electron. Ion 2+ đã mất 2 electron.
+
+21 V 93 kich-thuoc
+Tổng khối lượng 11 electron của nguyên tử sodium là k·10⁻³ amu. Cho m_e = 5,486·10⁻⁴ amu. Tìm k, lấy một chữ số thập phân.
+? 6,0 ±0,05 | 11*5.486e-4/1e-3
+= 11 × 5,486·10⁻⁴ ≈ 6,0·10⁻³ amu, rất nhỏ so với 23 amu của cả nguyên tử.
+
+22 H 97 phan-ung
+¹₁H + ¹¹₅B → k ⁴₂He. Tìm k.
+? 3 ±0 | (1+11)/4
+= A: 12 = 4k nên k = 3. Kiểm tra Z: 1 + 5 = 6 = 3 × 2.
+
+22 H 97 phan-ung
+¹₀n + ²³⁵₉₂U → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + k ¹₀n. Tìm k.
+? 3 ±0 neutron | 236-141-92
+= 1 + 235 = 141 + 92 + k nên k = 3.
+
+22 H 97 phan-ung
+²⁷₁₃Al + ⁴₂He → X + ¹₀n. Số khối của X là bao nhiêu?
+? 30 ±0 | 27+4-1
+= A = 27 + 4 – 1 = 30, Z = 15: đó là ³⁰₁₅P.
+
+22 V 97 phan-ung
+¹₀n + ²³⁹₉₄Pu → ¹³⁴₅₄Xe + Y + 3 ¹₀n. Hạt nhân Y có bao nhiêu neutron?
+? 63 ±0 neutron | (240-134-3)-(94-54)
+= A = 240 – 134 – 3 = 103, Z = 94 – 54 = 40, nên N = 103 – 40 = 63.
+
+22 V 99 hut-khoi
+Hạt nhân ³₂He có khối lượng 3,01493 amu. Cho m_p = 1,00728 amu; m_n = 1,00866 amu. Độ hụt khối là k·10⁻³ amu. Tìm k, lấy hai chữ số thập phân.
+? 8,29 ±0,01 | (2*mp+mn-3.01493)/1e-3
+= 2 × 1,00728 + 1,00866 – 3,01493 = 0,00829 amu.
+
+22 V 99 hut-khoi
+Hạt nhân ²⁰₁₀Ne có khối lượng 19,98695 amu. Cho m_p = 1,00728 amu; m_n = 1,00866 amu; 1 amu·c² = 931,5 MeV. Năng lượng liên kết của hạt nhân là bao nhiêu MeV? Làm tròn đến hàng đơn vị.
+? 161 ±0,5 MeV | (10*mp+10*mn-19.98695)*u
+= Δm = 20,15940 – 19,98695 = 0,17245 amu. E_lk = 0,17245 × 931,5 ≈ 161 MeV.
+
+22 V 100 hut-khoi
+Năng lượng ứng với khối lượng 1,0 g là k·10¹³ J. Lấy c = 3,0·10⁸ m/s. Tìm k.
+? 9,0 ±0 | 1e-3*(3e8)**2/1e13
+= E = mc² = 10⁻³ × 9·10¹⁶ = 9,0·10¹³ J.
+
+22 V 100 hut-khoi
+Mỗi giây Mặt Trời phát ra năng lượng khoảng 3,8·10²⁶ J. Lấy c = 3,0·10⁸ m/s. Mỗi giây khối lượng Mặt Trời giảm khoảng bao nhiêu triệu tấn? Lấy một chữ số thập phân.
+? 4,2 ±0,05 triệu tấn | 3.8e26/9e16/1e9
+= m = E/c² = 3,8·10²⁶ : 9·10¹⁶ ≈ 4,2·10⁹ kg, tức 4,2 triệu tấn.
+
+22 H 98 lien-ket
+Năng lượng liên kết của ¹⁶₈O là 127,6 MeV. Năng lượng liên kết riêng là bao nhiêu MeV/nucleon? Lấy hai chữ số thập phân.
+? 7,98 ±0,01 MeV/nucleon | 127.6/16
+= 127,6 : 16 ≈ 7,98 MeV/nucleon.
+
+22 V 98 lien-ket
+Năng lượng liên kết riêng của ²³²₉₀Th là 7,62 MeV/nucleon. Năng lượng liên kết của hạt nhân này là bao nhiêu MeV? Làm tròn đến hàng đơn vị.
+? 1768 ±1 MeV | 7.62*232
+= 7,62 × 232 ≈ 1 768 MeV.
+
+22 V 98 lien-ket
+Năng lượng liên kết của ¹²₆C là 92,2 MeV, của ¹³₆C là 97,1 MeV. Muốn tách một neutron khỏi hạt nhân ¹³₆C cần ít nhất bao nhiêu MeV?
+? 4,9 ±0 MeV | 97.1-92.2
+= Phần chênh lệch 97,1 – 92,2 = 4,9 MeV là năng lượng gắn neutron thứ bảy vào hạt nhân.
+
+22 V 100 phan-ung
+Phản ứng ⁴₂He + ¹⁴₇N → ¹⁷₈O + ¹₁H có tổng khối lượng nghỉ sau phản ứng lớn hơn trước 0,00128 amu. Cho 1 amu·c² = 931,5 MeV. Phản ứng thu năng lượng bao nhiêu MeV? Lấy một chữ số thập phân.
+? 1,2 ±0,05 MeV | 0.00128*u
+= 0,00128 × 931,5 ≈ 1,2 MeV. Hạt α phải bay đủ nhanh thì phản ứng mới xảy ra.
+
+22 V 101 phan-hach
+Trong một phản ứng dây chuyền, mỗi phân hạch có đúng 2 neutron gây phân hạch tiếp. Thế hệ thứ nhất có 1 phân hạch. Từ thế hệ thứ nhất tới hết thế hệ thứ tám có tất cả bao nhiêu phân hạch?
+? 255 ±0 phân hạch | 2**8-1
+= 1 + 2 + 4 + … + 128 = 2⁸ – 1 = 255.
+
+22 V 101 phan-hach
+Một phân hạch ²³⁵U toả 200 MeV. Cho 1 MeV = 1,6·10⁻¹³ J. Phân hạch 1,0·10¹⁸ hạt nhân toả bao nhiêu megajun?
+? 32 ±0 MJ | 1e18*200*1.6e-13/1e6
+= 10¹⁸ × 200 × 1,6·10⁻¹³ = 3,2·10⁷ J = 32 MJ, bằng đốt khoảng 1 kg than.
+
+22 V 101 phan-hach
+Trong 1,0 g ²³⁵U có k·10²¹ hạt nhân. Cho N_A = 6,02·10²³ mol⁻¹. Tìm k, lấy hai chữ số thập phân.
+? 2,56 ±0,01 | 6.02e23/235/1e21
+= 6,02·10²³ : 235 ≈ 2,56·10²¹.
+
+22 V 101 phan-hach
+Năng lượng liên kết: ²³⁵U 1 784 MeV; ⁹⁵Y 816 MeV; ¹³⁸I 1 138 MeV. Tính năng lượng toả ra (MeV) của phản ứng ¹₀n + ²³⁵₉₂U → ⁹⁵₃₉Y + ¹³⁸₅₃I + 3 ¹₀n.
+? 170 ±0 MeV | 816+1138-1784
+= Năng lượng toả ra bằng tổng năng lượng liên kết sau trừ trước: 816 + 1 138 – 1 784 = 170 MeV. Các mảnh sau đó còn phân rã và toả thêm, tổng cộng khoảng 200 MeV.
+
+22 V 102 tong-hop
+²₁H + ²₁H → ³₂He + ¹₀n. Khối lượng: ²₁H 2,01355 amu; ³₂He 3,01493 amu; m_n = 1,00866 amu; 1 amu·c² = 931,5 MeV. Phản ứng toả bao nhiêu MeV? Lấy hai chữ số thập phân.
+? 3,27 ±0,02 MeV | (2*2.01355-3.01493-mn)*u
+= Δm = 4,02710 – 4,02359 = 0,00351 amu nên toả 0,00351 × 931,5 ≈ 3,27 MeV.
+
+22 V 102 tong-hop
+²₁H + ⁶₃Li → 2 ⁴₂He. Khối lượng: ²₁H 2,01355 amu; ⁶₃Li 6,01348 amu; ⁴₂He 4,00151 amu; 1 amu·c² = 931,5 MeV. Phản ứng toả bao nhiêu MeV? Lấy một chữ số thập phân.
+? 22,4 ±0,1 MeV | (2.01355+6.01348-2*4.00151)*u
+= Δm = 8,02703 – 8,00302 = 0,02401 amu nên toả khoảng 22,4 MeV.
+
+22 V 102 tong-hop
+Mỗi phản ứng ²₁H + ³₁H toả 17,6 MeV. Cho 1 MeV = 1,6·10⁻¹³ J, N_A = 6,02·10²³ mol⁻¹. Tổng hợp hết 2,0 g ²₁H với đủ ³₁H toả k·10¹² J. Tìm k, lấy một chữ số thập phân.
+? 1,7 ±0,05 | 6.02e23*17.6*1.6e-13/1e12
+= 2,0 g ²₁H là 1 mol: 6,02·10²³ × 17,6 × 1,6·10⁻¹³ ≈ 1,7·10¹² J.
+
+22 H 97 phan-ung
+²⁴¹₉₅Am → ²³⁷₉₃Np + X. Số khối của hạt X là bao nhiêu?
+? 4 ±0 | 241-237
+= A = 4, Z = 2: X là hạt α. Đồng vị này có trong một số máy báo khói.
+
+23 H 106 ba-tia
+²²²₈₆Rn phân rã α. Hạt nhân con có bao nhiêu proton?
+? 84 ±0 proton | 86-2
+= Z giảm 2: 86 – 2 = 84, đó là polonium.
+
+23 H 106 ba-tia
+¹³⁷₅₅Cs phân rã β⁻. Hạt nhân con có bao nhiêu neutron?
+? 81 ±0 neutron | 137-56
+= Hạt nhân con có Z = 56, A = 137 nên N = 81.
+
+23 H 106 ba-tia
+Tính số phân rã α trong chuỗi biến đổi từ ²³⁸₉₂U thành ²⁰⁶₈₂Pb.
+? 8 ±0 phân rã | (238-206)/4
+= Mỗi phân rã α làm A giảm 4, phân rã β không làm đổi A: (238 – 206) : 4 = 8.
+
+23 V 106 ba-tia
+Tính số phân rã β⁻ trong chuỗi biến đổi từ ²³⁸₉₂U thành ²⁰⁶₈₂Pb.
+? 6 ±0 phân rã | 82-(92-2*8)
+= 8 phân rã α làm Z giảm 16, còn 76. Thực tế Z = 82 nên có 6 phân rã β⁻.
+
+23 H 107 chu-ki
+Đồng vị ²²⁰Rn có chu kì bán rã 55 s. Sau 220 s, số hạt nhân còn lại bằng bao nhiêu phần trăm ban đầu?
+? 6,25 ±0 % | 100/2**4
+= 220 : 55 = 4 chu kì: (1/2)⁴ = 6,25%.
+
+23 H 107 chu-ki
+Một mẫu có 2 000 hạt nhân, chu kì bán rã 5 phút. Sau 15 phút đã có khoảng bao nhiêu hạt phân rã?
+? 1750 ±0 hạt | 2000*(1-1/8)
+= Còn 2 000 : 8 = 250 hạt, đã phân rã 1 750 hạt.
+
+23 V 107 chu-ki
+Sau 40 ngày, số hạt nhân của một mẫu chỉ còn 1/16. Chu kì bán rã là bao nhiêu ngày?
+? 10 ±0 ngày | 40/4
+= 1/16 = (1/2)⁴ nên 40 ngày là 4 chu kì.
+
+23 V 107 chu-ki
+Polonium-210 có chu kì bán rã 138 ngày. Sau 365 ngày còn lại bao nhiêu phần trăm số hạt nhân? Lấy một chữ số thập phân.
+? 16,0 ±0,1 % | 100*2**(-365/138)
+= 2^(–365/138) = 2^(–2,645) ≈ 0,160.
+
+23 V 107 chu-ki
+Một chất phóng xạ có chu kì bán rã 8,0 ngày. Sau bao nhiêu ngày thì số hạt nhân giảm còn 5%? Lấy một chữ số thập phân.
+? 34,6 ±0,1 ngày | 8*log2(20)
+= t = T·log₂(1/0,05) = 8,0 × 4,322 ≈ 34,6 ngày.
+
+23 V 107 chu-ki
+Trong 3,0 giờ, số hạt nhân của một mẫu giảm từ 9,6·10¹² xuống 2,4·10¹². Chu kì bán rã là bao nhiêu phút?
+? 90 ±0 phút | 180/2
+= Còn 1/4 nên 3,0 giờ là 2 chu kì. T = 1,5 giờ = 90 phút.
+
+23 V 107 chu-ki
+Lúc đầu mẫu có 20 mg iodine-131 (T = 8,0 ngày). Sau 24 ngày, khối lượng iodine-131 đã phân rã là bao nhiêu miligam?
+? 17,5 ±0 mg | 20*(1-1/8)
+= Còn 20 : 8 = 2,5 mg, đã phân rã 17,5 mg.
+
+23 V 109 do-phong-xa
+Radon-222 có chu kì bán rã 3,8 ngày. Hằng số phóng xạ là k·10⁻⁶ s⁻¹. Cho ln 2 = 0,693. Tìm k, lấy một chữ số thập phân.
+? 2,1 ±0,05 | 0.693/(3.8*86400)/1e-6
+= T = 3,8 × 86 400 = 328 320 s. λ = 0,693 : 328 320 ≈ 2,1·10⁻⁶ s⁻¹.
+
+23 V 109 do-phong-xa
+Một mẫu có độ phóng xạ 1,0 mCi. Cho 1 Ci = 3,7·10¹⁰ Bq. Độ phóng xạ của mẫu là bao nhiêu megabecquerel (MBq)?
+? 37 ±0 MBq | 1e-3*3.7e10/1e6
+= 1,0·10⁻³ × 3,7·10¹⁰ = 3,7·10⁷ Bq = 37 MBq.
+
+23 V 109 do-phong-xa
+Một mẫu có 4,0·10¹⁸ hạt nhân, chu kì bán rã 30 năm. Cho 1 năm = 3,15·10⁷ s, ln 2 = 0,693. Độ phóng xạ là k·10⁹ Bq. Tìm k, lấy một chữ số thập phân.
+? 2,9 ±0,05 | 0.693/(30*3.15e7)*4e18/1e9
+= λ = 0,693 : 9,45·10⁸ ≈ 7,33·10⁻¹⁰ s⁻¹. H = λN ≈ 2,9·10⁹ Bq.
+
+23 V 109 do-phong-xa
+Độ phóng xạ của một mẫu giảm từ 1 280 Bq xuống 40 Bq trong 50 phút. Chu kì bán rã là bao nhiêu phút?
+? 10 ±0 phút | 50/log2(32)
+= 1 280 : 40 = 32 = 2⁵ nên 50 phút là 5 chu kì.
+
+23 V 109 do-phong-xa
+Mỗi mililít dược chất chứa ¹⁸F có độ phóng xạ 1,0·10⁹ Bq. Chu kì bán rã 110 phút, ln 2 = 0,693. Trong mỗi mililít có k·10¹² hạt nhân ¹⁸F. Tìm k, lấy một chữ số thập phân.
+? 9,5 ±0,1 | 1e9*110*60/0.693/1e12
+= λ = 0,693 : 6 600 ≈ 1,05·10⁻⁴ s⁻¹. N = H/λ ≈ 9,5·10¹² hạt.
+
+23 V 107 chu-ki
+Sau 1,0 giờ, số hạt nhân của một mẫu giảm đi 20%. Chu kì bán rã khoảng bao nhiêu giờ? Lấy một chữ số thập phân.
+? 3,1 ±0,05 giờ | 1/log2(1/0.8)
+= Còn 80%: t/T = log₂(1/0,80) = 0,322 nên T = 1,0 : 0,322 ≈ 3,1 giờ.
+
+23 V 109 do-phong-xa
+Hai mẫu chứa cùng một đồng vị. Mẫu X có độ phóng xạ 900 Bq, mẫu Y có 300 Bq và chứa 6,0·10¹⁰ hạt nhân. Mẫu X chứa k·10¹⁰ hạt nhân. Tìm k.
+? 18 ±0 | 6*900/300
+= Cùng λ nên N tỉ lệ với H: 6,0 × 3 = 18.
+
+23 V 110 c14
+Tỉ lệ ¹⁴C trong một mẩu than củi cổ bằng 35% so với gỗ mới. Chu kì bán rã của ¹⁴C là 5 730 năm. Mẩu than khoảng bao nhiêu năm tuổi? Làm tròn tới hàng trăm.
+? 8700 ±60 năm | 5730*log2(1/0.35)
+= t = 5 730 × log₂(1/0,35) = 5 730 × 1,515 ≈ 8 700 năm.
+
+23 V 110 c14
+Mẫu gỗ mới có 15 phân rã ¹⁴C mỗi phút trong mỗi gam carbon. Mẫu gỗ cổ có 6,0 phân rã mỗi phút trong mỗi gam carbon. T = 5 730 năm. Tuổi mẫu gỗ khoảng bao nhiêu năm? Làm tròn tới hàng trăm.
+? 7600 ±60 năm | 5730*log2(15/6)
+= t = 5 730 × log₂(15/6,0) = 5 730 × 1,322 ≈ 7 600 năm.
+
+23 V 112 an-toan
+Ở cách nguồn 2,0 m, suất liều là 45 µSv mỗi giờ. Phải đứng cách nguồn bao nhiêu mét để suất liều còn 5,0 µSv mỗi giờ?
+? 6,0 ±0 m | 2*sqrt(45/5)
+= Suất liều giảm 9 lần thì khoảng cách tăng 3 lần: 2,0 × 3 = 6,0 m.
+
+23 V 112 an-toan
+Mỗi lớp chì dày 1,2 cm làm cường độ tia γ của một nguồn giảm một nửa. Cần tấm chì dày bao nhiêu xentimét để cường độ còn 1/16?
+? 4,8 ±0 cm | 1.2*4
+= 1/16 = (1/2)⁴ nên cần 4 lớp: 4 × 1,2 = 4,8 cm.
+
+23 V 112 an-toan
+Giới hạn liều cho học sinh là 1 mSv mỗi năm (ngoài phông tự nhiên). Ở vị trí có suất liều 2,5 µSv mỗi giờ thì sau bao nhiêu giờ nhận đủ mức ấy?
+? 400 ±0 giờ | 1000/2.5
+= 1 mSv = 1 000 µSv. 1 000 : 2,5 = 400 giờ.
+
+23 V 107 chu-ki
+Ban đầu mẫu chỉ có đồng vị X, chu kì bán rã 6 giờ, phân rã thành Y bền. Sau bao nhiêu giờ thì số hạt Y gấp 15 lần số hạt X?
+? 24 ±0 giờ | 6*4
+= X còn 1/16 nên đã qua 4 chu kì: 4 × 6 = 24 giờ.
+
+23 V 109 do-phong-xa
+Trong 1,0 g radium-226 có 2,66·10²¹ hạt nhân, chu kì bán rã 1 600 năm, 1 năm = 3,15·10⁷ s, ln 2 = 0,693. Độ phóng xạ là k·10¹⁰ Bq. Tìm k, lấy một chữ số thập phân.
+? 3,7 ±0,1 | 0.693/(1600*3.15e7)*2.66e21/1e10
+= H = λN ≈ 1,375·10⁻¹¹ × 2,66·10²¹ ≈ 3,7·10¹⁰ Bq, đúng bằng 1 Ci.
+
+23 H 105 tu-phat
+Máy đếm cạnh một nguồn ghi 10 lần, mỗi lần 5 giây: 1, 3, 2, 0, 3, 1, 2, 4, 1, 3. Trung bình mỗi lần đếm được bao nhiêu tia?
+? 2 ±0 tia | (1+3+2+0+3+1+2+4+1+3)/10
+= Tổng 20 tia trong 10 lần, trung bình 2 tia mỗi 5 giây.
+
+24 V 114 nha-may
+Lò phản ứng có công suất nhiệt 3 200 MW, nhà máy phát 1 050 MW điện. Hiệu suất của nhà máy là bao nhiêu phần trăm? Làm tròn đến hàng đơn vị.
+? 33 ±0,3 % | 1050/3200*100
+= 1 050 : 3 200 ≈ 0,33 = 33%.
+
+24 V 114 nha-may
+Nhà máy điện hạt nhân 1 200 MW chạy 90% thời gian trong năm (8 760 giờ). Điện năng phát ra trong năm là bao nhiêu tỉ kilôoát giờ? Lấy hai chữ số thập phân.
+? 9,46 ±0,01 tỉ kWh | 1.2e6*8760*0.9/1e9
+= 1,2·10⁶ kW × 8 760 × 0,90 ≈ 9,46·10⁹ kWh.
+
+24 V 114 nha-may
+Một gia đình dùng 250 kWh điện mỗi tháng. Nhà máy 1 000 MW chạy liên tục 30 ngày đủ điện cho khoảng bao nhiêu triệu gia đình như vậy? Lấy hai chữ số thập phân.
+? 2,88 ±0,01 triệu | 1e6*24*30/250/1e6
+= Mỗi tháng phát 10⁶ × 720 = 7,2·10⁸ kWh, chia cho 250 được 2,88 triệu gia đình.
+
+24 V 115 nha-may
+⁹⁰Sr có chu kì bán rã 28,8 năm. Sau bao nhiêu năm thì lượng ⁹⁰Sr trong chất thải còn 1%? Làm tròn tới hàng đơn vị.
+? 191 ±1 năm | 28.8*log2(100)
+= t = 28,8 × log₂(100) = 28,8 × 6,644 ≈ 191 năm.
+
+24 V 115 nha-may
+Một thanh nhiên liệu nặng 2,0 kg, trong đó ²³⁵U chiếm 4,0%. Trong thanh có bao nhiêu gam ²³⁵U?
+? 80 ±0 g | 2000*0.04
+= 2 000 × 0,040 = 80 g.
+
+24 V 115 nha-may
+Khi k = 1,002, số phân hạch mỗi thế hệ tăng 0,2%. Sau 500 thế hệ, số phân hạch tăng gấp bao nhiêu lần? Lấy một chữ số thập phân.
+? 2,7 ±0,05 lần | 1.002**500
+= 1,002⁵⁰⁰ ≈ 2,7. Chỉ lệch rất ít so với 1 mà công suất đã tăng nhanh, nên phải có thanh điều khiển.
+
+24 V 116 y-hoc
+Bệnh nhân được tiêm 740 MBq technetium-99m (T = 6,0 giờ). Chỉ tính do phân rã, sau 12 giờ độ phóng xạ trong người còn bao nhiêu MBq?
+? 185 ±0 MBq | 740/4
+= 12 giờ là 2 chu kì: 740 : 4 = 185 MBq.
+
+24 V 116 y-hoc
+Bệnh viện cần 300 MBq ¹⁸F lúc 10 giờ. Thuốc được giao lúc 8 giờ 10 phút. Chu kì bán rã 110 phút. Lúc giao, thuốc phải có độ phóng xạ bao nhiêu MBq?
+? 600 ±0 MBq | 300*2
+= Từ 8 giờ 10 đến 10 giờ là 110 phút, đúng một chu kì nên lúc giao phải gấp đôi.
+
+24 V 117 y-hoc
+Máy xạ trị dùng nguồn ⁶⁰Co (T = 5,3 năm). Lúc mới, mỗi lần chiếu mất 80 giây. Sau 2,65 năm, để đủ liều phải chiếu bao nhiêu giây? Làm tròn đến hàng đơn vị.
+? 113 ±1 giây | 80*2**0.5
+= 2,65 năm là nửa chu kì, độ phóng xạ còn 1/√2. Thời gian: 80 × √2 ≈ 113 giây.
+
+24 V 117 y-hoc
+Lutetium-177 dùng trong điều trị có chu kì bán rã 6,65 ngày. Sau 20 ngày còn lại bao nhiêu phần trăm? Lấy một chữ số thập phân.
+? 12,4 ±0,1 % | 100*2**(-20/6.65)
+= 2^(–20/6,65) = 2^(–3,008) ≈ 0,124.
+
+24 V 117 sinh-hoc
+Phân bón đánh dấu bằng ³²P có chu kì bán rã 14,3 ngày. Sau 42,9 ngày, độ phóng xạ còn bao nhiêu phần trăm?
+? 12,5 ±0 % | 100/8
+= 42,9 : 14,3 = 3 chu kì: (1/2)³ = 12,5%.
+
+24 V 118 sinh-hoc
+Chiếu xạ một lô xoài cần liều 400 Gy. Suất liều của nguồn lúc mới là 20 Gy mỗi phút. Sau 5,3 năm (T của ⁶⁰Co) phải chiếu bao nhiêu phút?
+? 40 ±0 phút | 400/10
+= Suất liều còn một nửa, 10 Gy mỗi phút: 400 : 10 = 40 phút.
+
+24 V 117 cong-nghiep
+Đo độ dày giấy: khi không có giấy, máy đếm 5 000 xung mỗi giây. Mỗi tờ giấy làm số đếm giảm còn 80%. Có 3 tờ giấy chồng lên nhau, máy đếm bao nhiêu xung mỗi giây?
+? 2560 ±0 xung | 5000*0.8**3
+= 5 000 × 0,80³ = 2 560.
+
+24 V 114 nha-may
+Đốt 1 kg than thải ra khoảng 2,4 kg CO₂. Nhà máy nhiệt điện than 1 000 MW đốt 8 200 tấn than mỗi ngày. Mỗi ngày thải ra bao nhiêu nghìn tấn CO₂? Lấy một chữ số thập phân.
+? 19,7 ±0,1 nghìn tấn | 8200*2.4/1000
+= 8 200 × 2,4 ≈ 19 700 tấn CO₂ mỗi ngày.
+
+25 V 120 on-chuong
+¹₀n + ²³⁵₉₂U → ¹³¹₅₀Sn + ¹⁰¹₄₂Mo + x ¹₀n. Tìm x.
+? 4 ±0 neutron | 236-131-101
+= 236 – 131 – 101 = 4.
+
+25 V 120 on-chuong
+²³²₉₀Th hấp thụ một neutron rồi phân rã β⁻ hai lần. Hạt nhân cuối cùng có số khối bao nhiêu?
+? 233 ±0 | 232+1
+= A = 233, Z = 90 + 2 = 92: đó là ²³³₉₂U.
+
+25 V 121 so-lieu
+Số liệu trừ phông nền: lúc 0 s đếm 800 xung mỗi giây, lúc 45 s đếm 283 xung mỗi giây. Chu kì bán rã khoảng bao nhiêu giây? Làm tròn đến hàng đơn vị.
+? 30 ±0,5 s | 45/log2(800/283)
+= log₂(800/283) ≈ 1,50 nên T ≈ 45 : 1,50 = 30 s.
+
+25 V 121 so-lieu
+Đo cạnh một mẫu được 1 260 xung trong 3 phút. Phông nền là 60 xung mỗi phút. Số xung mỗi phút do mẫu gây ra là bao nhiêu?
+? 360 ±0 xung/phút | 1260/3-60
+= 1 260 : 3 = 420 xung mỗi phút, trừ phông nền còn 360.
+
+25 V 121 van-dung
+Một mẫu than củi chứa 10 g carbon. Khi cây còn sống, mỗi gam carbon có 15 phân rã ¹⁴C mỗi phút. Nay cả mẫu có 75 phân rã mỗi phút. T = 5 730 năm. Mẫu khoảng bao nhiêu năm tuổi?
+? 5730 ±0 năm | 5730*log2(150/75)
+= Lúc sống cả mẫu có 150 phân rã mỗi phút. Nay còn một nửa nên đã qua đúng một chu kì.
+
+25 V 121 van-dung
+Đá núi lửa chứa ⁴⁰K (T = 1,25 tỉ năm). Phân tích thấy ⁴⁰K còn 1/8 lượng lúc đá hình thành. Đá khoảng bao nhiêu tỉ năm tuổi?
+? 3,75 ±0 tỉ năm | 1.25*3
+= 1/8 = (1/2)³ nên t = 3 × 1,25 = 3,75 tỉ năm.
+
+25 V 121 van-dung
+Nhà máy điện hạt nhân 1 000 MW, hiệu suất 33%. Mỗi phân hạch toả 200 MeV = 3,2·10⁻¹¹ J. Mỗi giây có k·10¹⁹ phân hạch. Tìm k, lấy một chữ số thập phân.
+? 9,5 ±0,05 | 1e9/0.33/3.2e-11/1e19
+= P nhiệt = 1 000 : 0,33 ≈ 3 030 MW. Số phân hạch: 3,03·10⁹ : 3,2·10⁻¹¹ ≈ 9,5·10¹⁹.
+
+25 V 122 van-dung
+FDG chứa ¹⁸F, T = 110 phút. Người thứ hai được tiêm sau người thứ nhất 60 phút, cần cùng độ phóng xạ. Người thứ hai cần lượng thuốc nhiều hơn bao nhiêu phần trăm? Làm tròn đến hàng đơn vị.
+? 46 ±1 % | (2**(60/110)-1)*100
+= 2^(60/110) ≈ 1,46 nên cần nhiều hơn khoảng 46%.
+
+25 V 120 van-dung
+Nguồn ⁶⁰Co phải hiệu chỉnh mỗi khi độ phóng xạ giảm 5%. T = 5,3 năm. Khoảng bao nhiêu tháng phải hiệu chỉnh một lần? Lấy một chữ số thập phân.
+? 4,7 ±0,1 tháng | 5.3*12*log2(1/0.95)
+= t = 63,6 × log₂(1/0,95) = 63,6 × 0,0740 ≈ 4,7 tháng.
+
+25 V 119 on-chuong
+Hạt nhân ⁵⁹₂₇Co hấp thụ một neutron rồi phân rã β⁻. Hạt nhân cuối cùng có bao nhiêu proton?
+? 28 ±0 proton | 27+1
+= ⁵⁹₂₇Co + n → ⁶⁰₂₇Co, rồi ⁶⁰₂₇Co phân rã β⁻ thành ⁶⁰₂₈Ni.
+
+25 V 119 on-chuong
+Hạt nhân X có A = 60, năng lượng liên kết riêng 8,80 MeV/nucleon. Cho 1 amu·c² = 931,5 MeV. Độ hụt khối là bao nhiêu amu? Lấy hai chữ số thập phân.
+? 0,57 ±0,01 amu | 60*8.8/u
+= E_lk = 528 MeV. Δm = 528 : 931,5 ≈ 0,57 amu.
+
+25 H 119 on-chuong
+Một đồng vị có hằng số phóng xạ λ = 0,0693 ngày⁻¹. Cho ln 2 = 0,693. Chu kì bán rã là bao nhiêu ngày?
+? 10 ±0 ngày | 0.693/0.0693
+= T = ln2/λ = 0,693 : 0,0693 = 10 ngày.
+
+25 V 121 van-dung
+Khi cây đổ, 1 g carbon có 6,0·10¹⁰ nguyên tử ¹⁴C. T = 5 730 năm. Sau 17 190 năm còn k·10⁹ nguyên tử ¹⁴C. Tìm k.
+? 7,5 ±0 | 6e10/8/1e9
+= 17 190 năm là 3 chu kì: 6,0·10¹⁰ : 8 = 7,5·10⁹.
+
+25 V 121 so-lieu
+Theo bảng số liệu, độ phóng xạ lúc 0 s là 151 Bq, lúc 60 s là 55 Bq. Coi phông nền không đáng kể. Chu kì bán rã tính từ hai số này khoảng bao nhiêu giây? Làm tròn đến hàng đơn vị.
+? 41 ±1 s | 60/log2(151/55)
+= log₂(151/55) ≈ 1,457 nên T ≈ 60 : 1,457 ≈ 41 s.
+
+25 V 122 van-dung
+Trung tâm chiếu xạ có nguồn ⁶⁰Co độ phóng xạ 3,0·10¹⁶ Bq. T = 5,3 năm. Sau 15,9 năm nguồn còn k·10¹⁵ Bq. Tìm k, lấy hai chữ số thập phân.
+? 3,75 ±0,01 | 3e16/8/1e15
+= 15,9 : 5,3 = 3 chu kì: 3,0·10¹⁶ : 8 = 3,75·10¹⁵ Bq.

@@ -48,7 +48,7 @@ export const film = {
       nen: DEM, music: "vui",
       beats: [
         ["ke", "Chính là muối uranium. Nó tự phát ra bức xạ mà mắt không nhìn thấy, không cần ai chiếu sáng, không cần ai kích thích.", { cx: "hao" }],
-        ["ke", "Hai năm sau, vợ chồng Marie và Pierre Curie tìm thêm hai nguyên tố như thế, polonium và radium. Họ gọi hiện tượng này là phóng xạ.", { say: "Hai năm sau, vợ chồng Ma-ri và Pi-e Quy-ri tìm thêm hai nguyên tố như thế, pô-lô-ni và ra-đi. Họ gọi hiện tượng này là phóng xạ." }], { cue: "curie", sfx: "pop", on: .08 }, { cue: "px", sfx: "ding", on: .84 },
+        ["ke", "Hai năm sau, vợ chồng Marie và Pierre Curie tìm thêm hai nguyên tố như thế, polonium và radium. Họ gọi hiện tượng này là phóng xạ."], { cue: "curie", sfx: "pop", on: .08 }, { cue: "px", sfx: "ding", on: .84 },
         ["ke", "Muốn biết vì sao, ta phải chui thật sâu vào trong, vào tận hạt nhân.", { cx: "bi" }], { cue: "zoom", sfx: "vut", on: .55 }, { cue: "bi", sfx: ["nay", "pop"], wait: .35 },
         ["bi", "Chào các bạn! Mình là Bi, một hạt nhân phóng xạ.", { cx: "hao" }],
         ["bi", "Nhìn tròn trịa vậy thôi, chứ bên trong mình chật chội lắm. Nên mình không bền."],
@@ -262,7 +262,7 @@ export const film = {
         ["ke", "Vậy sau khi phóng xạ, hạt nhân con là ai? Có một mẹo rất hay: số khối và điện tích đều được bảo toàn.", { cx: "hao" }], { cue: "can", sfx: "can", on: .7 },
         ["ke", "Ví dụ uranium 238 phóng ra hạt alpha. Bên phải đã có bốn nucleon và hai proton. Phần còn lại chính là hạt nhân con."], { cue: "u", sfx: "pop", on: .05 }, { cue: "he", sfx: "vut", on: .28 },
         ["ke", "Hai trăm ba mươi tám trừ bốn. Chín mươi hai trừ hai. Đó là thorium 234."], { cue: "ra", sfx: "ding", on: .68, wait: .4 },
-        ["ke", "Thêm một ví dụ nữa: strontium 90 phóng ra beta trừ. Số khối vẫn là chín mươi, còn số proton tăng thêm một, thành ba mươi chín. Đó là yttrium 90.", { say: "Thêm một ví dụ nữa: stron-ti 90 phóng ra bê-ta trừ. Số khối vẫn là chín mươi, còn số proton tăng thêm một, thành ba mươi chín. Đó là y-tri 90." }], { cue: "sr", sfx: "pop", on: .12 }, { cue: "yt", sfx: "ding", on: .84, wait: .4 },
+        ["ke", "Thêm một ví dụ nữa: strontium 90 phóng ra beta trừ. Số khối vẫn là chín mươi, còn số proton tăng thêm một, thành ba mươi chín. Đó là yttrium 90.", { say: "Thêm một ví dụ nữa: stron-ti-um chín mươi phóng ra beta trừ. Số khối vẫn là chín mươi, còn số proton tăng thêm một, thành ba mươi chín. Đó là y-tri-um chín mươi." }], { cue: "sr", sfx: "pop", on: .12 }, { cue: "yt", sfx: "ding", on: .84, wait: .4 },
         ["ke", "Lát nữa, bạn sẽ dùng mẹo này để đoán hạt nhân con trước, rồi mới bấm chạy mô phỏng."],
       ],
       draw(p, s, c) {

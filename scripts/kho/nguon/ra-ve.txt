@@ -1,0 +1,119 @@
+21 B 92 tan-xa
+Một câu về lá vàng
+? Kết quả nào của thí nghiệm tán xạ làm em bất ngờ nhất? Nó chứng tỏ điều gì?
+= Bài đạt khi nối được một kết quả với một kết luận, ví dụ “có hạt bật ngược nên hạt nhân rất nhỏ và mang điện dương”.
+
+21 B 94 cau-tao
+Ba số của một hạt nhân
+? Chọn một hạt nhân em thích, viết kí hiệu, số proton, số neutron, số electron của nguyên tử trung hoà.
+= Kiểm tra A = Z + N, số electron bằng Z.
+
+21 H 95 dong-vi
+Sửa giúp bạn
+? Bạn viết: “¹⁴C và ¹⁴N là đồng vị vì cùng số khối.” Em sửa lại trong một câu.
+= Đồng vị phải cùng số proton. Hai hạt nhân này khác nhau về số proton.
+
+21 V 94 kich-thuoc
+Ước lượng nhanh
+? Hạt nhân có A = 27 và hạt nhân có A = 216: bán kính gấp nhau mấy lần? Em làm thế nào?
+= Gấp 2 lần, vì căn bậc ba của 216 : 27 = 8 là 2.
+
+22 H 98 lien-ket
+Tổng hay trung bình?
+? Vì sao phải chia năng lượng liên kết cho số khối mới so được độ bền vững? Lấy một ví dụ ngoài vật lí.
+= Vì hạt nhân nhiều nucleon thì tổng lớn hơn. Ví dụ: so chi tiêu của hai gia đình phải chia cho số người.
+
+22 H 99 hut-khoi
+Khối lượng đi đâu?
+? Viết một câu trả lời cho em lớp 6: vì sao hạt nhân nhẹ hơn các nucleon rời?
+= Khi các hạt dính lại thì toả năng lượng, năng lượng ấy ứng với một chút khối lượng.
+
+22 B 97 phan-ung
+Hai điều luôn giữ nguyên
+? Kể hai đại lượng được bảo toàn khi viết phương trình phản ứng hạt nhân. Lấy một phương trình làm ví dụ.
+= Số khối và điện tích. Ví dụ ²₁H + ³₁H → ⁴₂He + ¹₀n: 5 = 5; 2 = 2.
+
+22 H 102 tong-hop
+Giống và khác
+? Nêu một điểm giống và một điểm khác giữa phân hạch và tổng hợp hạt nhân.
+= Giống: đều toả năng lượng vì sản phẩm bền vững hơn. Khác: nặng vỡ ra, nhẹ ghép lại.
+
+22 V 101 phan-hach
+Nhẩm một dòng
+? Mỗi phân hạch toả 200 MeV. Một triệu phân hạch toả bao nhiêu MeV? Có đủ để em cảm thấy nóng không?
+= 2·10⁸ MeV = 3,2·10⁻⁵ J, quá nhỏ để cảm thấy. Phải có cỡ 10²⁰ phân hạch mỗi giây mới đủ cho nhà máy điện.
+
+23 H 105 tu-phat
+Đoán được gì, không đoán được gì
+? Với một mẫu phóng xạ, em đoán trước được điều gì và không đoán trước được điều gì?
+= Đoán được khoảng bao nhiêu phần còn lại sau một thời gian nếu mẫu lớn. Không đoán được hạt nào phân rã, vào lúc nào.
+
+23 V 107 chu-ki
+Một bài trong một phút
+? T = 5 phút, ban đầu 1 600 hạt. Sau 20 phút còn bao nhiêu hạt? Đã phân rã bao nhiêu hạt?
+= 4 chu kì: còn 100 hạt, đã phân rã 1 500 hạt.
+
+23 B 106 ba-tia
+Vẽ ba mũi tên
+? Vẽ một tờ bìa, một tấm nhôm, một tấm chì và ba mũi tên α, β, γ dừng ở đúng chỗ.
+= α dừng ở bìa, β dừng ở nhôm, γ đi qua hết và yếu dần trong chì.
+
+23 H 109 do-phong-xa
+Phân biệt ba chữ cái
+? N, λ, H khác nhau thế nào? Đại lượng nào không đổi theo thời gian?
+= N là số hạt đang có, λ là khả năng phân rã mỗi giây, H là số phân rã mỗi giây. Chỉ λ không đổi.
+
+23 B 112 an-toan
+Ba từ cho an toàn
+? Viết ba từ khoá an toàn phóng xạ và một việc làm cụ thể cho mỗi từ.
+= Thời gian, khoảng cách, che chắn. Ví dụ: thao tác nhanh, dùng kẹp dài, đứng sau vách chì.
+
+23 V 110 c14
+Tuổi của mẩu gỗ
+? Mẩu gỗ còn 1/4 lượng ¹⁴C. Nó khoảng bao nhiêu năm tuổi? Kết quả này dựa vào giả thiết nào?
+= 11 460 năm. Giả thiết: lượng ¹⁴C trong không khí ngày xưa như ngày nay, mẫu không bị nhiễm carbon mới.
+
+23 H 106 ba-tia
+Một phương trình cho mang về
+? Viết phương trình phân rã β⁻ của ⁶⁰₂₇Co và nói vì sao Z tăng.
+= ⁶⁰₂₇Co → ⁶⁰₂₈Ni + ⁰₋₁e + phản neutrino. Một neutron biến thành proton.
+
+24 B 114 nha-may
+Năng lượng đi đâu?
+? Vẽ chuỗi bốn mũi tên từ hạt nhân tới bóng đèn, ghi tên dạng năng lượng ở mỗi khâu.
+= Hạt nhân, nhiệt, cơ, điện, ánh sáng.
+
+24 H 118 sinh-hoc
+Chiếu xạ khác nhiễm xạ
+? Giải thích cho người bán hàng: vì sao trái cây chiếu xạ không phát tia phóng xạ?
+= Tia đi qua rồi thôi, không để lại chất phóng xạ trong trái cây.
+
+24 H 116 nha-may
+Hai mặt của một ý kiến
+? Viết một lợi ích, một nguy cơ của điện hạt nhân và nguồn em dùng để biết điều đó.
+= Có đủ hai mặt và ghi rõ nguồn, ví dụ SGK trang 115.
+
+24 H 116 y-hoc
+Chọn đồng vị
+? Bác sĩ cần chụp hình tim. Em chọn đồng vị phát tia gì, chu kì khoảng bao lâu? Vì sao?
+= Phát γ để tia ra khỏi cơ thể, chu kì vài giờ để đủ chụp mà phóng xạ mau hết.
+
+25 H 121 so-lieu
+Bước không được quên
+? Trước khi tính chu kì bán rã từ số đếm của máy, phải làm việc gì? Nếu quên thì sai theo chiều nào?
+= Trừ phông nền. Quên thì chu kì tính ra dài hơn thật.
+
+25 B 119 on-chuong
+Phần em chắc nhất, phần em lo nhất
+? Trong bốn bài của chương, em chắc phần nào nhất, lo phần nào nhất? Em sẽ ôn phần lo bằng cách nào, khi nào?
+= Bài đạt khi có cách ôn cụ thể và thời gian cụ thể.
+
+25 V 122 van-dung
+Sửa lịch chiếu xạ
+? Nguồn cobalt còn 80% so với lúc mới. Trước đây chiếu 60 phút, nay phải chiếu bao lâu?
+= 60 : 0,80 = 75 phút.
+
+22 V 100 hut-khoi
+Đổi nhanh ra MeV
+? Độ hụt khối 0,1 amu ứng với bao nhiêu MeV? Em nhớ con số nào để đổi?
+= Khoảng 93 MeV. Nhớ 1 amu·c² ≈ 931,5 MeV.

@@ -18,10 +18,10 @@ export const film = {
       beats: [
         ["ke", "Đêm nọ, ở phòng cân hạt nhân xảy ra một vụ mất trộm kì lạ.", { cx: "bi" }],
         ["tt", "Bốn nghi phạm: hai proton, hai neutron. Tất cả bước lên cân!", { cx: "hao" }], { cue: "len", sfx: ["len", "can"], wait: .7 },
-        ["ke", "Bốn hạt rời nhau, tổng khối lượng là 4,0319 amu.", { say: "Bốn hạt rời nhau, tổng khối lượng là 4,0319 a mu." }],
+        ["ke", "Bốn hạt rời nhau, tổng khối lượng là 4,0319 amu.", { say: "Bốn hạt rời nhau, tổng khối lượng là bốn phẩy không ba một chín a-mu." }],
         ["tt", "Giờ thì nắm tay nhau, thành hạt nhân helium. Cân lại!", { cx: "hao" }], { cue: "om", sfx: ["nay", "can"], wait: .9 },
-        ["ke", "Chỉ còn 4,0015 amu.", { say: "Chỉ còn 4,0015 a mu.", cx: "bi" }],
-        ["tt", "Thiếu mất 0,0304 amu! Ai lấy?", { say: "Thiếu mất 0,0304 a mu! Ai lấy?", cx: "sung" }], { cue: "thieu", sfx: "sai", on: .1 },
+        ["ke", "Chỉ còn 4,0015 amu.", { say: "Chỉ còn bốn phẩy không không một năm a-mu.", cx: "bi" }],
+        ["tt", "Thiếu mất 0,0304 amu! Ai lấy?", { say: "Thiếu mất không phẩy không ba không bốn a-mu! Ai lấy?", cx: "sung" }], { cue: "thieu", sfx: "sai", on: .1 },
         ["p", "Không phải em! Tụi em vẫn đủ bốn đứa đây mà!", { cx: "sung" }],
         ["ke", "Số hạt vẫn đủ, mà khối lượng lại nhỏ đi. Phần chênh lệch ấy gọi là gì?", { cx: "hoi" }],
         { stop: "hutkhoi", ask: "Bốn nucleon rời nặng hơn hạt nhân helium.\nPhần chênh lệch ấy gọi là gì?" },

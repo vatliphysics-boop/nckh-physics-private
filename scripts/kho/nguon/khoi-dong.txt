@@ -1,0 +1,191 @@
+21 B 91 kich-thuoc
+Đoán bằng gang tay
+? Nếu nguyên tử to bằng lớp học thì hạt nhân to bằng vật nào: quả bóng, viên bi hay hạt bụi?
+* Cả lớp giơ tay chọn, mỗi nhóm nói một lí do. Chưa cho đáp án.
+= Lớp học dài khoảng 10 m, nhỏ đi 10⁴ lần còn 1 mm: gần bằng một hạt cát mịn.
+
+21 H 92 tan-xa
+Ném bóng trong bóng tối
+? Em ném nhiều quả bóng vào một căn phòng tối. Làm sao biết trong phòng có một cột sắt nhỏ hay một tấm nệm lớn?
+* Cho hai bạn diễn lại: một bạn nhắm mắt lăn bóng, một bạn đứng làm “cột”.
+= Cột nhỏ và cứng thì hầu hết bóng đi thẳng, thỉnh thoảng có quả bật mạnh. Tấm nệm thì mọi quả đều chậm lại.
+
+21 B 91 mo-hinh
+Vẽ nguyên tử trong 30 giây
+? Em vẽ một nguyên tử theo hình dung của mình. Phần nào nặng nhất, phần nào to nhất?
+* Mỗi bạn vẽ ra giấy nhớ, dán lên bảng. Cuối bài vẽ lại rồi so.
+= Phần nặng nhất là hạt nhân, phần to nhất là khoảng trống quanh hạt nhân.
+
+21 H 95 dong-vi
+Anh em sinh đôi khác cân
+? Hai anh em cùng họ, cùng tính nết, chỉ khác cân nặng. Trong thế giới nguyên tử, họ giống cái gì?
+* Hỏi nhanh, gợi tới tên gọi “đồng vị”.
+= Đồng vị: cùng số proton nên cùng tính chất hoá học, khác số neutron nên khác khối lượng.
+
+21 B 93 cau-tao
+Điều gì làm nên vàng?
+? Bớt một proton khỏi hạt nhân vàng thì còn là vàng không? Bớt một neutron thì sao?
+* Hỏi hai lượt, đếm số bạn chọn “còn” và “không còn”.
+= Bớt một proton thành platinum (Z = 78). Bớt một neutron vẫn là vàng, nhưng là đồng vị khác.
+
+21 H 94 kich-thuoc
+Đếm nhanh số hạt
+? Trong ba kí hiệu ⁴₂He, ¹²₆C, ²³⁸₉₂U, hạt nhân nào có số neutron nhiều hơn số proton?
+* Chiếu ba kí hiệu, cho 20 giây nhẩm.
+= Chỉ ²³⁸₉₂U: 146 neutron so với 92 proton. Hạt nhân nặng cần nhiều neutron hơn.
+
+22 H 99 hut-khoi
+1 + 1 nhỏ hơn 2
+? Có khi nào ghép hai vật lại thì tổng khối lượng nhỏ hơn hai vật rời không?
+* Cho cả lớp đoán, hỏi thêm: phần khối lượng ấy đi đâu?
+= Có, ở hạt nhân. Khi các nucleon liên kết, năng lượng toả ra làm khối lượng nghỉ của hệ giảm.
+
+22 B 100 hut-khoi
+Công thức nổi tiếng nhất
+? Công thức vật lí nào hay được in trên áo phông? Em biết nó nói gì không?
+* Mời một bạn viết lên bảng, bạn khác đọc tên từng đại lượng.
+= E = mc²: khối lượng và năng lượng tương ứng với nhau.
+
+22 H 98 luc-hat-nhan
+Nam châm trong túi
+? Tám nam châm cùng cực bị nhét chung vào một chiếc túi nhỏ. Cần gì để chúng không bật ra?
+* Cho xem hai nam châm đẩy nhau, rồi liên hệ với 8 proton trong hạt nhân oxygen.
+= Cần một lực giữ mạnh hơn lực đẩy. Trong hạt nhân, đó là lực hạt nhân.
+
+22 B 100 phan-hach
+Cây nến và ngọn núi than
+? Viên nhiên liệu uranium nhỏ bằng đầu ngón tay có thể thay cho bao nhiêu than: một bao, một xe tải hay một đoàn tàu?
+* Cho chọn A, B, C bằng cách giơ ngón tay.
+= Khoảng gần một tấn than, tức nửa xe tải nhỏ.
+
+22 H 102 tong-hop
+Vì sao phải nóng đến thế?
+? Muốn hai hạt nhân cùng mang điện dương chạm vào nhau, em sẽ làm gì?
+* Gợi: ném hai nam châm cùng cực vào nhau từ từ và thật nhanh.
+= Cho chúng lao vào nhau thật nhanh, tức là phải có nhiệt độ rất cao.
+
+22 H 97 phan-ung
+Hoá học hay hạt nhân?
+? Đốt than và phân hạch uranium: quá trình nào làm xuất hiện nguyên tố mới?
+* Mỗi bạn viết câu trả lời ra bảng con.
+= Phân hạch. Đốt than chỉ ghép carbon với oxygen, hạt nhân giữ nguyên.
+
+23 B 104 tu-phat
+Bức ảnh không cần đèn
+? Tấm phim bọc giấy đen để trong ngăn kéo tối mà vẫn hiện hình chữ thập. Theo em, cái gì đã “chụp” bức ảnh đó?
+* Chiếu tấm phim của Becquerel, cho đoán trước khi kể chuyện.
+= Tia phóng xạ do quặng uranium tự phát ra.
+
+23 H 107 chu-ki
+Tờ giấy gấp đôi
+? Lấy tờ giấy A4, cứ mỗi phút xé bỏ một nửa. Sau 5 phút còn lại bao nhiêu phần? Có lúc nào hết hẳn không?
+* Cả lớp cùng xé theo tiếng vỗ tay.
+= Còn 1/32. Về lí thuyết không bao giờ hết hẳn, giống số hạt nhân phóng xạ còn lại.
+
+23 H 105 tu-phat
+Ai sẽ ngồi xuống?
+? Cả lớp đứng, mỗi bạn tung một đồng xu, ai ra mặt sấp thì ngồi xuống. Đoán được bạn nào ngồi trước không? Đoán được bao nhiêu bạn ngồi không?
+* Tung ba lượt, ghi số bạn còn đứng sau mỗi lượt lên bảng.
+= Không đoán được từng bạn, nhưng mỗi lượt còn khoảng một nửa. Đó là quy luật phóng xạ.
+
+23 B 106 ba-tia
+Ba vận động viên
+? Ba tia đi qua giấy, nhôm và chì. Em đoán tia nào bị chặn đầu tiên: tia nặng nhất hay tia nhẹ nhất?
+* Vẽ ba hàng rào lên bảng, cho đặt cược.
+= Tia α nặng và mang điện nhiều nhất, bị chặn ngay ở tờ bìa.
+
+23 B 111 an-toan
+Biển này nghĩa là gì?
+? Em từng thấy biển ba cánh đen trên nền vàng ở đâu? Thấy biển đó em làm gì?
+* Chiếu ba biển: phóng xạ, điện cao áp, chất dễ cháy. Gọi tên từng biển.
+= Biển báo có nguồn phóng xạ. Dừng lại, không vào khi chưa được phép.
+
+23 H 109 c14
+Đồng hồ trong mẩu gỗ
+? Mẩu gỗ cũ không có tem, không có chữ. Có cách nào hỏi tuổi nó không?
+* Cho xem ảnh một mẩu gỗ thuyền cổ, ghi các ý kiến lên bảng.
+= Đếm lượng carbon-14 còn lại. Lượng này giảm một nửa sau mỗi 5 730 năm.
+
+23 H 108 do-phong-xa
+Một giây có bao nhiêu tiếng tách?
+? Máy đếm đặt gần quả chuối có kêu không? Đặt gần tay em có kêu không?
+* Cho đoán có hoặc không, rồi nói về phông nền.
+= Có, vì quanh ta luôn có phông phóng xạ tự nhiên và mọi vật sống đều chứa một ít đồng vị phóng xạ.
+
+23 V 107 chu-ki
+Lọ thuốc bốc hơi
+? Bệnh viện mua lọ thuốc phóng xạ 800 MBq, hôm sau đo lại còn 50 MBq dù nút lọ vẫn kín. Ai lấy thuốc?
+* Cho lớp làm thám tử, ghi các giả thuyết.
+= Không ai lấy. Thuốc đã phân rã qua 4 chu kì bán rã.
+
+24 B 114 nha-may
+Ấm nước khổng lồ
+? Nhà máy nhiệt điện than, nhà máy điện hạt nhân và ấm nước đang sôi có điểm gì chung?
+* Hỏi nhanh, ghi các ý kiến.
+= Cả ba đều đun nước thành hơi. Hai nhà máy dùng hơi để quay tua-bin.
+
+24 H 116 y-hoc
+Nhìn xuyên cơ thể
+? Làm thế nào thấy tim đang bơm máu mà không phải mổ?
+* Cho kể các cách đã biết: X-quang, siêu âm, chụp cắt lớp.
+= Một cách là tiêm dược chất phóng xạ rồi ghi tia γ phát ra từ bên trong.
+
+24 H 118 sinh-hoc
+Quả nào được chiếu xạ?
+? Hai quả vải hái cùng ngày, sau 7 ngày một quả còn đỏ tươi, một quả thâm đen. Vì sao?
+* Chiếu Hình 24.5 trong sách giáo khoa.
+= Quả tươi đã được chiếu tia γ để diệt vi sinh vật.
+
+24 B 114 nha-may
+Bật công tắc
+? Từ bóng đèn trong lớp, em lần ngược lại xem điện từ đâu tới. Đi được mấy bước?
+* Mỗi bạn nói một bước, nối thành chuỗi trên bảng.
+= Bóng đèn, dây điện, trạm biến áp, máy phát, tua-bin, hơi nước, nguồn nhiệt. Nguồn nhiệt có thể là than hoặc phân hạch.
+
+24 H 115 nha-may
+Gửi thư cho người đời sau
+? Hầm chất thải phải giữ 300 năm. Làm biển báo thế nào để người ở năm 2327 vẫn hiểu là nguy hiểm?
+* Mỗi nhóm phác một biển báo không dùng chữ.
+= Không có đáp án duy nhất. Bài tập giúp thấy chất thải phóng xạ là việc của nhiều thế hệ.
+
+25 H 121 so-lieu
+Nhìn số đoán chu kì
+? 151, 85, 55, 31, 22, 15 Bq đo sau mỗi 30 hoặc 60 giây. Không tính, em đoán chu kì bán rã khoảng bao nhiêu giây?
+* Chiếu Bảng 25.1, cho 30 giây suy nghĩ.
+= Một nửa của 151 khoảng 75, nằm giữa 30 s và 60 s.
+
+25 B 119 on-chuong
+Một từ cho mỗi bài
+? Với mỗi bài 21, 22, 23, 24, em chọn một từ quan trọng nhất. Vì sao chọn từ đó?
+* Viết ra giấy nhớ, dán lên bảng thành bốn cột rồi so.
+= Gợi ý: hạt nhân, liên kết, ngẫu nhiên, hai mặt. Từ khác vẫn được nếu có lí do.
+
+25 H 119 on-chuong
+Đúng, sai hay còn tuỳ?
+? “Hạt nhân càng nặng thì càng bền.” Em chọn đúng, sai hay còn tuỳ?
+* Giơ thẻ xanh, đỏ, vàng. Mời một bạn mỗi màu giải thích.
+= Sai. Bền nhất là các hạt nhân có số khối trung bình, quanh sắt.
+
+25 V 121 van-dung
+Thám tử carbon
+? Một chiếc rìu cán gỗ được rao bán là “đồ cổ 2 000 năm”. Cần đo số nào để biết người bán nói thật?
+* Cho nhóm đôi bàn 1 phút.
+= Đo tỉ lệ ¹⁴C còn lại ở cán gỗ. Nếu đúng 2 000 năm thì còn khoảng 78,5%.
+
+22 V 101 phan-hach
+Tin đồn trong lớp
+? Một bạn biết tin, kể cho 2 bạn; mỗi bạn lại kể cho 2 bạn khác. Sau mấy lượt thì cả trường 1 000 người đều biết?
+* Cho nhẩm nhanh 1, 2, 4, 8…
+= Tổng 1 + 2 + 4 + … vượt 1 000 sau 10 thế hệ. Phản ứng dây chuyền cũng tăng nhanh như vậy.
+
+21 H 92 tan-xa
+Bắn đại bác vào giấy lụa
+? Rutherford nói kết quả giống như bắn viên đạn đại bác vào tờ giấy lụa mà đạn bật ngược lại. Vì sao ông ngạc nhiên đến thế?
+* Đọc câu nói, hỏi: theo mô hình của Thomson thì chuyện gì phải xảy ra?
+= Nếu điện tích dương trải đều thì hạt α phải đi xuyên qua dễ dàng, không thể bật ngược.
+
+23 H 104 tu-phat
+Tắt nó đi được không?
+? Bóng đèn tắt được, lửa dập được. Phóng xạ có tắt được không?
+* Hỏi: đun nóng, làm lạnh, ngâm axit, đập nhỏ, cách nào làm hết phóng xạ?
+= Không cách nào kể trên. Chỉ có thể chờ thời gian trôi qua và che chắn.

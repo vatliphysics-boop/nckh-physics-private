@@ -1,0 +1,255 @@
+B 114 nha-may
+Bộ phận chính của nhà máy điện hạt nhân, nơi xảy ra phân hạch, là
++ lò phản ứng hạt nhân
+- bộ ngưng tụ hơi
+- tháp làm mát
+- máy phát điện
+= Nhiệt sinh ra trong lò được dùng để tạo hơi nước quay tua-bin.
+
+B 114 nha-may
+Trong nhà máy điện hạt nhân hai chu trình, chu trình thứ nhất có nhiệm vụ
++ mang nhiệt từ lõi lò tới bộ sinh hơi
+- mang hơi nước tới làm quay tua-bin
+- đưa nước sông vào làm mát hơi thải
+- đưa khói từ trong lò ra ống khói
+= Nước của chu trình thứ nhất chảy qua lõi lò, nhường nhiệt cho nước của chu trình thứ hai.
+
+B 115 nha-may
+Thanh điều khiển trong lò phản ứng thường chứa boron hoặc cadmium, vì các chất này
++ hấp thụ neutron rất tốt
+- phát ra nhiều neutron
+- dẫn nhiệt rất kém
+- phân hạch rất dễ dàng
+= Hạ thanh sâu vào lõi lò thì số neutron giảm, phân hạch chậm lại.
+
+B 115 nha-may
+Người cùng cộng sự lần đầu tạo được phản ứng phân hạch dây chuyền có điều khiển năm 1942 là
++ Enrico Fermi
+- Otto Hahn
+- Marie Curie
+- Ernest Rutherford
+= Lò phản ứng đầu tiên được xây ở Đại học Chicago, Mỹ.
+
+H 115 nha-may
+Khi muốn dừng khẩn cấp lò phản ứng, người ta
++ thả hết các thanh điều khiển vào lõi lò
+- rút hết các thanh điều khiển ra khỏi lõi
+- đổ thêm nhiên liệu mới vào trong lõi lò
+- tăng tốc độ quay của tua-bin phát điện
+= Thanh điều khiển hấp thụ neutron làm phản ứng dây chuyền tắt dần.
+
+H 114 nha-may
+So với nhà máy nhiệt điện than, nhà máy điện hạt nhân khác ở khâu
++ tạo ra nhiệt để đun nước
+- dùng hơi nước quay tua-bin
+- dùng tua-bin kéo máy phát
+- dùng nước để ngưng tụ hơi
+= Nhiệt lấy từ phân hạch thay cho đốt than. Các khâu sau gần giống nhau.
+
+H 114 nha-may
+Chuỗi chuyển hoá năng lượng trong nhà máy điện hạt nhân là
++ năng lượng hạt nhân → nhiệt → cơ → điện
+- năng lượng hạt nhân → cơ → nhiệt → điện
+- hoá năng → nhiệt → cơ → điện
+- năng lượng hạt nhân → điện → cơ → nhiệt
+= Phân hạch sinh nhiệt, hơi nước quay tua-bin, tua-bin kéo máy phát.
+
+H 114 nha-may
+Vì sao hai chu trình nước trong nhà máy điện hạt nhân phải tách rời nhau?
++ Để nước đi qua lõi lò không ra tới tua-bin
+- Để nước ở cả hai chu trình luôn nóng như nhau
+- Để tiết kiệm nước lấy từ sông hoặc từ biển
+- Để tua-bin quay được theo cả hai chiều
+= Nước chạm vào vùng lõi lò có thể mang chất phóng xạ nên phải giữ trong vòng kín.
+
+H 115 nha-may
+Vì sao phải cất giữ nhiên liệu đã qua sử dụng trong thiết bị rất bền?
++ Vì có những đồng vị cần hàng trăm năm mới giảm bớt
+- Vì nhiên liệu đã dùng nặng gấp nhiều lần lúc ban đầu
+- Vì nhiên liệu đã dùng có thể bán lại với giá rất cao
+- Vì nhiên liệu đã dùng cháy ngay khi gặp không khí
+= Ví dụ ⁹⁰Sr và ¹³⁷Cs có chu kì bán rã khoảng 30 năm.
+
+V 115 nha-may
+¹³⁷Cs có chu kì bán rã khoảng 30 năm. Sau 300 năm, lượng ¹³⁷Cs trong chất thải còn khoảng
++ 0,1%
+- 10%
+- 1%
+- 0%
+= 300 năm là 10 chu kì: (1/2)¹⁰ = 1/1 024 ≈ 0,1%.
+
+V 114 nha-may
+Hai nhà máy cùng phát 1 000 MW điện. Nhà máy X có hiệu suất 40%, nhà máy Y có hiệu suất 32%. Mỗi giây, nhiệt mà Y thải ra nhiều hơn X là
++ 625 MJ
+- 80 MJ
+- 1 500 MJ
+- 2 125 MJ
+= X: 1 000/0,40 – 1 000 = 1 500 MW. Y: 1 000/0,32 – 1 000 = 2 125 MW. Chênh 625 MW, tức 625 MJ mỗi giây.
+
+H 116 nha-may
+Ưu điểm nào sau đây là của nhà máy điện hạt nhân?
++ Không trực tiếp thải CO₂ khi phát điện
+- Không tạo ra chất thải nào phải xử lí
+- Không cần nước để làm mát hơi thải
+- Không cần quy định an toàn nghiêm ngặt
+= Nhược điểm đi kèm là chất thải phóng xạ khó xử lí và chi phí xây dựng lớn.
+
+B 116 y-hoc
+PET là tên viết tắt của kĩ thuật chụp ảnh dùng đồng vị phát ra
++ positron
+- proton
+- photon ánh sáng nhìn thấy
+- hạt α
+= Positron gặp electron thì tạo ra hai photon γ, máy ghi lại để dựng hình.
+
+B 116 y-hoc
+Dược chất phóng xạ dùng để chụp ảnh các cơ quan trong cơ thể được đưa vào người bằng cách
++ tiêm hoặc uống
+- bôi lên trên da
+- đeo ở cổ tay
+- xông hơi nóng
+= Thuốc theo máu tới cơ quan cần khảo sát, máy bên ngoài thu tia γ phát ra.
+
+H 116 y-hoc
+Vì sao đồng vị dùng để chụp hình trong y học thường có chu kì bán rã ngắn?
++ Để phóng xạ trong người bệnh giảm nhanh sau khi chụp
+- Để người bệnh có thể giữ thuốc lại dùng dần nhiều năm
+- Để tia phát ra không xuyên được qua da người bệnh
+- Để thuốc có thể vận chuyển thật xa mà không hỏng
+= Chu kì vài giờ đủ cho một lần chụp, sau một, hai ngày phóng xạ còn rất ít.
+
+H 116 y-hoc
+Vì sao không dùng đồng vị phát tia α để chụp ảnh cơ quan bên trong cơ thể?
++ Tia α bị giữ lại trong cơ thể, máy ngoài không thu được
+- Tia α đâm xuyên mạnh quá nên không giữ lại thành hình
+- Tia α không mang năng lượng nên không tạo được tín hiệu
+- Tia α làm cho cơ quan cần chụp phát sáng quá mạnh
+= Tia α chỉ đi được một quãng rất ngắn trong mô và gây hại mạnh cho tế bào ở đó.
+
+H 117 y-hoc
+Trong xạ trị chiếu ngoài, chùm tia được chiếu từ nhiều hướng khác nhau vào khối u nhằm
++ giảm liều ở mô lành mà khối u vẫn đủ liều
+- làm khối u nóng lên và tan ra thật nhanh
+- biến khối u thành một nguồn phóng xạ yếu
+- giúp máy xạ trị chạy được lâu hơn
+= Các chùm tia gặp nhau ở khối u, còn mô lành trên mỗi hướng chỉ nhận một phần nhỏ.
+
+H 117 y-hoc
+Iodine-131 chữa được một số bệnh tuyến giáp vì
++ tuyến giáp hấp thụ iodine nhiều hơn các cơ quan khác
+- iodine-131 không phân rã khi ở trong cơ thể người
+- tia β của iodine-131 xuyên qua cả cơ thể ra ngoài
+- iodine-131 làm lạnh tuyến giáp để diệt tế bào bệnh
+= Thuốc tập trung ở tuyến giáp, tia β tác dụng trong khoảng vài milimét quanh đó.
+
+V 116 y-hoc
+Một liều ¹⁸F có độ phóng xạ 400 MBq lúc 8 giờ. Chu kì bán rã của ¹⁸F là 110 phút. Lúc 11 giờ 40 phút độ phóng xạ còn khoảng
++ 100 MBq
+- 200 MBq
+- 133 MBq
+- 50 MBq
+= Từ 8 giờ đến 11 giờ 40 phút là 220 phút, bằng 2 chu kì: 400 : 4 = 100 MBq.
+
+B 117 sinh-hoc
+Trong tạo giống cây trồng, người ta chiếu tia phóng xạ vào hạt giống để
++ gây đột biến gene
+- làm hạt to ra
+- làm hạt khô nhanh
+- giữ nguyên gene cũ
+= Sau đó chọn lọc những cây có đặc điểm tốt như kháng sâu bệnh, năng suất cao.
+
+B 117 sinh-hoc
+Để theo dõi đường đi của phân bón trong cây, người ta bón phân có chứa đồng vị
++ phosphorus-32
+- carbon-12
+- uranium-238
+- helium-4
+= ³²P phát tia β. Chụp ảnh phóng xạ của cây sẽ thấy phân đã tới đâu.
+
+H 117 sinh-hoc
+Phương pháp đánh dấu phóng xạ dựa trên điều nào?
++ Đồng vị phóng xạ có tính chất hoá học như đồng vị bền
+- Đồng vị phóng xạ luôn nặng gấp đôi đồng vị bền
+- Đồng vị phóng xạ làm cây lớn nhanh hơn bình thường
+- Đồng vị phóng xạ có màu nên nhìn thấy bằng mắt
+= Cây hấp thụ đồng vị phóng xạ giống hệt đồng vị thường, nhưng tia phát ra cho biết nó đang ở đâu.
+
+B 118 sinh-hoc
+Chiếu xạ giúp thực phẩm tươi lâu hơn chủ yếu vì tia phóng xạ
++ diệt vi sinh vật và làm chậm nảy mầm
+- làm lạnh thực phẩm xuống dưới 0 °C
+- phủ một lớp kim loại lên trên thực phẩm
+- thay hết nước ở bên trong thực phẩm
+= Chiếu xạ không làm thực phẩm trở thành chất phóng xạ.
+
+H 118 sinh-hoc
+Một nhược điểm của thực phẩm chiếu xạ được nêu trong sách giáo khoa là
++ có thể bị đổi màu, đổi hương vị
+- phát ra tia phóng xạ khi đang ăn
+- chỉ để được đúng một ngày sau chiếu
+- luôn có vị mặn hơn lúc ban đầu
+= Ngoài ra giá thành cao hơn. Thực phẩm sau khi chiếu không phát tia phóng xạ.
+
+H 118 sinh-hoc
+Khoai tây đã chiếu tia γ để chống mọc mầm. Đặt máy đo phóng xạ sát củ khoai, số đếm
++ bằng mức phông nền như củ khoai chưa chiếu
+- cao gấp nhiều lần, vì tia γ còn đọng trong khoai
+- tăng dần theo thời gian, vì khoai đang phân rã
+- bằng 0, vì khoai đã chiếu hút hết phông nền
+= Tia γ đi qua hoặc bị hấp thụ, không ở lại trong thực phẩm.
+
+H 117 sinh-hoc
+Dụng cụ y tế bằng nhựa đóng gói kín được khử khuẩn bằng tia γ thay vì đun sôi vì
++ tia γ xuyên qua bao bì mà không làm nóng chảy nhựa
+- tia γ làm cho nhựa cứng và bền hơn thép nhiều lần
+- đun sôi sẽ khiến dụng cụ nhựa trở thành chất phóng xạ
+- tia γ ở lại trong bao bì nên diệt khuẩn được mãi mãi
+= Tia γ đâm xuyên mạnh nên diệt khuẩn được cả khi dụng cụ đã nằm trong bao kín.
+
+H 117 cong-nghiep
+Trong nhà máy giấy, người ta đặt nguồn β ở một phía và máy đếm ở phía kia tờ giấy. Khi giấy dày hơn quy định thì số đếm
++ giảm đi
+- tăng lên
+- không đổi
+- bằng 0
+= Giấy dày hơn cản tia β nhiều hơn, máy nhận tín hiệu rồi tự chỉnh trục cán.
+
+H 117 cong-nghiep
+Để đo độ dày của tấm thép dày vài xentimét khi đang cán, nên dùng nguồn phát tia nào?
++ Tia γ
+- Tia α
+- Tia β
+- Ánh sáng đỏ
+= Tia α và tia β bị thép chặn hết, chỉ tia γ đi qua được một phần để đo.
+
+V 117 cong-nghiep
+Muốn tìm chỗ rò của một ống nước ngầm, nên pha vào nước một đồng vị phát tia
++ γ, có chu kì bán rã vài giờ tới vài ngày
+- α, có chu kì bán rã vài nghìn năm
+- γ, có chu kì bán rã vài nghìn năm
+- α, có chu kì bán rã vài giây
+= Tia γ xuyên qua đất tới máy dò; chu kì ngắn để phóng xạ mau hết sau khi đo xong.
+
+H 115 nha-may
+Nhiên liệu của phần lớn lò phản ứng được làm giàu ²³⁵U. Làm giàu nghĩa là
++ tăng tỉ lệ đồng vị ²³⁵U trong nhiên liệu
+- tăng số proton trong mỗi hạt nhân ²³⁸U
+- nung chảy uranium để loại bỏ tạp chất sắt
+- trộn thêm chì để uranium nặng hơn trước
+= Uranium tự nhiên chỉ có khoảng 0,7% ²³⁵U, còn lại hầu hết là ²³⁸U.
+
+V 114 nha-may
+Một nhà máy điện hạt nhân 1 000 MW chạy suốt ngày đêm. Mỗi ngày nhà máy phát ra lượng điện là
++ 24 triệu kWh
+- 1 triệu kWh
+- 24 nghìn kWh
+- 2,4 triệu kWh
+= 1 000 MW = 10⁶ kW. Trong 24 giờ: 24·10⁶ kWh.
+
+H 116 nha-may
+Khi bàn về điện hạt nhân, câu nào là một căn cứ có thể kiểm chứng?
++ Mỗi kilôgam ²³⁵U phân hạch hết toả cỡ 8·10¹³ J
+- Điện hạt nhân là lựa chọn tuyệt vời nhất
+- Ai phản đối điện hạt nhân đều chưa hiểu vấn đề
+- Điện hạt nhân nghe tên đã thấy rất đáng sợ
+= Căn cứ là điều kiểm tra được bằng số liệu hoặc nguồn tin cậy, không phải cảm xúc hay lời chê bai.

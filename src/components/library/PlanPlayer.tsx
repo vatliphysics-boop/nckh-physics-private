@@ -1,0 +1,105 @@
+"use client";
+
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Rich } from "@/components/lesson/Rich";
+import { gradeItem } from "@/lib/library/check";
+import type { Item } from "@/lib/library/items";
+import { KINDS } from "@/lib/library/kinds";
+import { decodePlan, minutesOf } from "@/lib/library/plan";
+import { STAGES } from "@/lib/lesson/types";
+import { Face } from "./Library";
+import { hasAnswer, ItemBody, ItemWork } from "./ItemView";
+import { entryOf, useItems } from "./load";
+import styles from "./plan.module.css";
+
+/** Bài làm của học sinh, lưu theo từng bài dạy trong máy của em. first: câu trả lời ở lần bấm Kiểm tra đầu tiên. */
+type Work = { answers: Record<string, string>; first: Record<string, string>; seen: Record<string, boolean>; code: string };
+const NONE: Work = { answers: {}, first: {}, seen: {}, code: "" }, KEY = "bai-day.lam.v1";
+let cache: Record<string, Work> | null = null;
+const listeners = new Set<() => void>();
+function all(): Record<string, Work> { if (!cache) { try { cache = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Record<string, Work>; } catch { cache = {}; } } return cache; }
+function save(id: string, work: Work) {
+  /* Giữ mười bài gần nhất. */
+  const rest = Object.entries(all()).filter(([k]) => k !== id).slice(-9); cache = Object.fromEntries([...rest, [id, work]]);
+  try { localStorage.setItem(KEY, JSON.stringify(cache)); } catch { /* Hết chỗ lưu: vẫn làm tiếp được. */ }
+  listeners.forEach(f => f());
+}
+const subscribe = (f: () => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
+const clock = (seconds: number) => `${seconds < 0 ? "–" : ""}${Math.floor(Math.abs(seconds) / 60)}:${String(Math.abs(seconds) % 60).padStart(2, "0")}`;
+
+export function PlanPlayer() {
+  const query = useSearchParams(), plan = decodePlan(new URLSearchParams(query.toString())), present = query.get("xem") === "chieu";
+  const picks = plan.picks.filter(p => entryOf(p.id)), ids = picks.map(p => p.id), key = ids.join(".");
+  const { items, ready, failed, retry } = useItems(ids), saved = useSyncExternalStore(subscribe, () => all()[key] ?? NONE, () => NONE);
+  const [index, setIndex] = useState(0), end = present ? picks.length - 1 : picks.length, at = Math.min(index, Math.max(0, end)), pick = picks[at], entry = pick && entryOf(pick.id), item: Item | undefined = pick && items[pick.id];
+  const [open, setOpen] = useState(false), [shown, setShown] = useState<Record<string, string>>({}), stage = useRef<HTMLDivElement>(null);
+  const change = (part: Partial<Work>) => save(key, { ...saved, ...part });
+  const turn = (to: number) => { setIndex(Math.max(0, Math.min(end, to))); setOpen(false); stage.current?.scrollIntoView({ block: "start" }); };
+  useEffect(() => {
+    if (!present) return;
+    const keys = (event: KeyboardEvent) => {
+      if ((event.target as HTMLElement).closest("input, textarea, select, canvas, video, [role=slider]")) return;
+      if (event.key === "ArrowRight" || event.key === "PageDown") { event.preventDefault(); turn(at + 1); }
+      if (event.key === "ArrowLeft" || event.key === "PageUp") { event.preventDefault(); turn(at - 1); }
+      if (event.key === "d" || event.key === "D") setOpen(o => !o);
+    };
+    window.addEventListener("keydown", keys); return () => window.removeEventListener("keydown", keys);
+  });
+
+  if (!picks.length) return <div className={styles.lost}><h1>Link này chưa có món nào</h1><p>Có thể link bị cắt mất một đoạn khi gửi. Thầy cô mở lại trang Ghép bài dạy rồi chép link lần nữa.</p><p><Link href="/hoc-lieu">Vào kho học liệu</Link></p></div>;
+  const mine = (id: string) => (present ? shown : saved.answers)[id], secret = entry?.kind === "l", heading = !entry || "ndspk".includes(entry.kind) ? "" : secret ? "Tìm lỗi trong lời giải" : entry.title;
+  const next = <button type="button" className={styles.next} disabled={at >= end} onClick={() => { if (!present && pick) change({ seen: { ...saved.seen, [pick.id]: true } }); turn(at + 1); }}>{!present && at === picks.length - 1 ? "Xem kết quả" : "Tiếp"}</button>;
+  const dots = <nav className={styles.dots} aria-label="Các món trong bài">{picks.map((p, i) => <button key={p.id} type="button" aria-current={i === at ? "step" : undefined} data-done={!present && (saved.first[p.id] !== undefined || saved.seen[p.id]) || undefined} aria-label={`Món ${i + 1}: ${KINDS[entryOf(p.id)!.kind].name}`} onClick={() => turn(i)}>{i + 1}</button>)}{!present && <button type="button" className={styles.finish} aria-current={at === picks.length ? "step" : undefined} onClick={() => turn(picks.length)}>Kết quả</button>}</nav>;
+  return <div className={styles.player} data-present={present || undefined} ref={stage}>
+    <header className={styles.top}>
+      <div><p>{pick ? `${STAGES.find(s => s.id === pick.stage)!.name}. Món ${at + 1} trong ${picks.length}` : "Kết quả"}</p><h1>{plan.name || "Bài dạy từ kho học liệu"}</h1></div>
+      {present && pick && <Timer key={pick.id} minutes={pick.minutes} />}
+      {!present && <p className={styles.whole}>{picks.length} món, khoảng {minutesOf(picks)} phút</p>}
+    </header>
+    {!present && dots}
+    <main className={styles.item}>
+      {pick && entry ? <>
+        <p className={styles.kind}>{KINDS[entry.kind].name}</p>{heading && <h2><Rich text={heading} /></h2>}
+        {entry.href ? <div className={styles.away}><div className={styles.awayArt}><Face entry={entry} eager /></div><div><p>{entry.about}</p><a className={styles.next} href={entry.href} target="_blank" rel="noreferrer">Mở ra làm</a></div></div>
+          : item ? present ? <ItemBody key={pick.id} item={item} mode="chieu" open={open} value={mine(pick.id)} onValue={value => setShown({ ...shown, [pick.id]: value })} />
+            : <ItemWork key={pick.id} item={item} value={mine(pick.id)} first={saved.first[pick.id]} onValue={value => change({ answers: { ...saved.answers, [pick.id]: value } })} onCheck={value => change({ first: { ...saved.first, [pick.id]: value } })} />
+          : failed ? <p role="alert">Chưa tải được món này. Kiểm tra mạng rồi <button type="button" className={styles.retry} onClick={retry}>thử lại</button>.</p> : !ready ? <p role="status">Đang mở…</p> : <p>Món này không còn trong kho.</p>}
+      </> : <Result plan={plan.name} picks={picks.map(p => p.id)} items={items} work={saved} setCode={code => change({ code })} go={turn} />}
+    </main>
+    <footer className={styles.bar}><div>
+      {present && <Link className={styles.back} href={`/giao-vien/ghep-bai`}>Thoát</Link>}
+      <button type="button" className={styles.back} disabled={!at} onClick={() => turn(at - 1)}>Quay lại</button>
+      {present && item && hasAnswer(item) && <button type="button" className={styles.show} aria-pressed={open} onClick={() => setOpen(!open)}>{open ? "Cất đáp án" : "Hiện đáp án"}</button>}
+      {present && dots}
+      {(present || pick) && next}
+    </div></footer>
+  </div>;
+}
+
+/** Đồng hồ đếm ngược theo số phút thầy cô đã đặt. Hết giờ thì đếm tiếp phần quá giờ, không cắt ngang lớp. */
+function Timer({ minutes }: { minutes: number }) {
+  const [left, setLeft] = useState(minutes * 60), [running, setRunning] = useState(false);
+  useEffect(() => { if (!running) return; const tick = setInterval(() => setLeft(n => n - 1), 1000); return () => clearInterval(tick); }, [running]);
+  return <div className={styles.timer} data-over={left <= 0 || undefined}><output>{clock(left)}</output><button type="button" onClick={() => setRunning(!running)}>{running ? "Dừng" : left === minutes * 60 ? "Bấm giờ" : "Chạy tiếp"}</button></div>;
+}
+
+function Result({ plan, picks, items, work, setCode, go }: { plan: string; picks: string[]; items: Record<string, Item>; work: Work; setCode: (code: string) => void; go: (index: number) => void }) {
+  const [note, setNote] = useState(""), [now] = useState(() => new Date());
+  const rows = picks.map((id, i) => { const entry = entryOf(id)!, item = items[id], first = item ? gradeItem(item, work.first[id]) : null, last = item ? gradeItem(item, work.answers[id]) : null, text = work.answers[id] ?? ""; return { id, i, entry, first, last, text, written: first === null && text.trim().length > 0, tested: !!item && ["n", "d", "s", "p"].includes(item.loai) }; });
+  const tested = rows.filter(r => r.tested), right = tested.filter(r => r.first === 1), wrong = tested.filter(r => r.first !== null && r.first < 1), blank = tested.filter(r => r.first === null), written = rows.filter(r => r.written);
+  const numbers = (list: typeof rows) => list.map(r => r.i + 1).join(", ");
+  const report = [`${plan || "Bài dạy"} – mã số ${work.code || "chưa ghi"} – ${now.toLocaleDateString("vi-VN")}`, tested.length ? `Đúng ngay lần đầu ${right.length}/${tested.length} câu.` : "", wrong.length ? `Sai lần đầu: câu ${numbers(wrong)}.` : "", blank.length ? `Chưa làm: câu ${numbers(blank)}.` : "", ...written.map(r => `Câu ${r.i + 1}: ${r.text.trim()}`)].filter(Boolean).join("\n");
+  const copy = async () => { try { await navigator.clipboard.writeText(report); setNote("Đã chép. Em dán vào tin nhắn gửi thầy cô."); } catch { setNote("Máy không cho chép tự động. Em bôi đen phần bên dưới rồi chép."); } };
+  return <div className={styles.result}>
+    <h2>Kết quả của em</h2>
+    {!!tested.length && <p className={styles.score}><b>{right.length}/{tested.length}</b><span>câu đúng ngay lần đầu</span></p>}
+    {!!wrong.length && <p>Xem lại: {wrong.map((r, k) => <span key={r.id}>{k > 0 && ", "}<button type="button" className={styles.retry} onClick={() => go(r.i)}>câu {r.i + 1}</button></span>)}. Câu nào làm lại đúng rồi thì em ghi một dòng vào vở: lần trước sai vì đâu.</p>}
+    {!!blank.length && <p>Chưa làm: {blank.map((r, k) => <span key={r.id}>{k > 0 && ", "}<button type="button" className={styles.retry} onClick={() => go(r.i)}>câu {r.i + 1}</button></span>)}.</p>}
+    <label className={styles.code}><span>Mã số của em</span><input value={work.code} maxLength={12} autoComplete="off" placeholder="Ví dụ: 07" onChange={event => setCode(event.target.value.replace(/[^\p{L}\p{N}-]/gu, ""))} /></label>
+    <pre className={styles.report}>{report}</pre>
+    <p className={styles.resultActions}><button type="button" className={styles.next} onClick={copy}>Chép để gửi thầy cô</button><button type="button" className={styles.back} onClick={() => window.print()}>In ra giấy</button></p>
+    <p role="status">{note}</p>
+  </div>;
+}
