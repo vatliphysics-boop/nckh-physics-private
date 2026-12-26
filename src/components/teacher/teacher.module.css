@@ -81,7 +81,7 @@
 .reader::backdrop { background: rgba(23, 33, 74, .72); }
 .readerBar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 18px; background: var(--bg-page); }
 .reader article { width: calc(100% - 36px); }
-.tools { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.tools { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .tools a { display: flex; flex-direction: column; height: 100%; padding-bottom: 16px; border: 2px solid var(--text-primary); border-radius: 18px; overflow: hidden; background: var(--bg-surface); transition: transform .16s ease, box-shadow .16s ease; }
 .tools img { display: block; width: 100%; height: auto; margin-bottom: 12px; border-bottom: 2px solid var(--text-primary); }
 .tools b { padding: 0 16px; font-size: 1.1875rem; font-weight: 700; line-height: 1.3; }
