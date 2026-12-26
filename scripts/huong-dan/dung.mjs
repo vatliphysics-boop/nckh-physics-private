@@ -75,7 +75,7 @@ const size = new Map(); for (const k of TRANG.flatMap(t => t.khoi)) for (const n
 /** Mỗi hình đánh số lại từ 1, nên số được gõ thẳng vào chữ. */
 const steps = items => items.map((t, i) => p(`**${i + 1}.** ${t}`, { indent: .6, after: 50 }));
 const word = k => k.anh ? image(shot(k.anh), Math.min(16.5, 16.5 * k.rong / 100), size.get(k.anh), { alt: k.anh })
-  : k.cap ? k.cap.map(n => image(shot(n), n === "gui-link" ? 7.5 : 11, size.get(n), { alt: n }))
+  : k.cap ? k.cap.map(n => image(shot(n), n === "gui-link" ? 6.6 : 8.6, size.get(n), { alt: n }))
   : k.buoc ? steps(k.buoc) : k.y ? list(k.y) : k.nho ? [gap(60), box("", [`**Lưu ý.** ${k.nho}`]), gap(60)] : k.mau ? box("", k.mau, { fill: "EEF4FF" }) : k.chu ? p(k.chu) : k.muc ? h2(k.muc)
   : k.bang ? [table(k.cot.map(w => 16.5 * w / 100), k.bang, { size: 12 }), gap(80)]
   : k.moc ? [table([4.2, 9.3, 3], [["Khi nào", "Thầy cô làm gì", "Xem"], ...k.moc.map(([when, what, where]) => [`**${when}**`, what, where])], { size: 12.5 }), gap(100)]

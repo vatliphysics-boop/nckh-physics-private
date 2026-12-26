@@ -36,6 +36,7 @@
 .card:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
 .shot, .words, .nucleus { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 2px solid var(--text-primary); }
 .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot[data-play] { position: relative; } .shot[data-play]::after { content: ""; position: absolute; left: 10px; bottom: 10px; width: 34px; height: 34px; border: 2px solid var(--text-primary); border-radius: 50%; background: var(--gamma-glow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath d='M0 0l10 6-10 6z' fill='%2318213f'/%3E%3C/svg%3E") no-repeat 56% 50% / 11px; }
 .nucleus { background: var(--plate); } .nucleus img { display: block; height: 100%; width: auto; margin: 0 auto; }
 .words { display: grid; align-items: center; padding: 10px 14px; background: var(--bg-surface-elevated); }
 .words > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; font-size: 1rem; font-weight: 600; line-height: 1.42; }

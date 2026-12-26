@@ -64,6 +64,13 @@ test("bài phóng xạ đủ các học liệu trong Bảng 3", () => {
   assert.ok(minutes("sau") >= 15 && minutes("sau") <= 20, `sau giờ ${minutes("sau")} phút`);
 });
 
+test("việc trước giờ và sau giờ cộng lại đúng khoảng phút đã ghi cho bài", () => {
+  for (const lesson of LESSON_LIST) for (const stage of ["truoc", "sau"] as const) {
+    const [from, to] = /(\d+)(?:–(\d+))? phút/.exec(lesson.minutes[stage])!.slice(1).map(Number), sum = lesson.blocks.filter(b => b.stage === stage && !b.extra && !b.period).reduce((n, b) => n + b.minutes, 0);
+    assert.ok(sum >= from && sum <= (to || from), `${lesson.code} ${stage}: cộng ra ${sum} phút, ghi ${lesson.minutes[stage]}`);
+  }
+});
+
 test("mỗi tiết vừa 45 phút và mỗi hoạt động gắn yêu cầu cần đạt có thật", () => {
   for (const lesson of LESSON_LIST) {
     for (let period = 1; period <= lesson.periods; period++) {

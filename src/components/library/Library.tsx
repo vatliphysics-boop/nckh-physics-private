@@ -26,6 +26,8 @@ const url = (filter: Partial<Filter>) => { const query = new URLSearchParams(NAM
 export function Face({ entry, eager }: { entry: Entry; eager?: boolean }) {
   /* eslint-disable-next-line @next/next/no-img-element -- hình nhỏ đã nén sẵn */
   if (entry.art.startsWith("hn/")) return <span className={styles.nucleus}><img src={`/kho/hat-nhan/${entry.art.slice(3)}.webp`} alt="" width={360} height={360} loading={eager ? "eager" : "lazy"} decoding="async" /></span>;
+  /* eslint-disable-next-line @next/next/no-img-element -- hình nhỏ đã nén sẵn */
+  if (entry.art.startsWith("doan/")) return <span className={styles.shot} data-play><img src={`/kho/${entry.art}.webp`} alt="" width={480} height={270} loading={eager ? "eager" : "lazy"} decoding="async" /></span>;
   if (TEXT_KINDS.includes(entry.kind)) return <span className={styles.words} data-kind={entry.kind} data-size={entry.title.length < 34 ? "l" : entry.title.length < 80 ? "m" : "s"}><span><Rich text={entry.title} /></span></span>;
   return <span className={styles.shot}><Art name={entry.art as ArtName} plain eager={eager} wide="(max-width: 700px) 45vw, 280px" /></span>;
 }

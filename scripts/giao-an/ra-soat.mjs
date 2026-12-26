@@ -3,16 +3,20 @@ import { box, gap, h1, h2, list, p, table, title } from "./khung.mjs";
 import { LESSON_LIST } from "@/data/lessons/all";
 import { MATERIAL_KINDS } from "@/lib/lesson/types";
 import { daiPhim } from "./khuon.mjs";
-export const meta = { file: "bang-ra-soat.docx", web: false, footer: "Bảng rà soát ngày 25/12/2026", titleText: "Bảng rà soát thuyết minh, hd.docx, Bảng 3" };
+import { KINDS, readIndex, SHELVES } from "@/lib/library/kinds";
+import mucLuc from "@/data/kho/muc-luc.json" with { type: "json" };
+/* Kho học liệu: đếm từ chính mục lục web đang dùng. */
+const KHO = readIndex(mucLuc), nganKho = kind => { const trong = KHO.filter(e => e.shelf === kind && e.kind !== "e"), dang = [...new Set(trong.map(e => e.kind))]; return dang.map(k => `${KINDS[k].name.toLowerCase()} (${trong.filter(e => e.kind === k).length})`).join(", ") || "dùng ngay trong bài học"; };
+export const meta = { file: "bang-ra-soat.docx", web: false, footer: "Bảng rà soát ngày 26/12/2026", titleText: "Bảng rà soát thuyết minh, hd.docx, Bảng 3" };
 const T = (w, r, o) => table(w, r, { size: 11.5, ...o });
 const count = kind => LESSON_LIST.flatMap(l => l.blocks.filter(b => b.kind === kind).map(b => `B${l.code.slice(1)}: ${b.title.replace(/^Phim: /, "")}`));
 const where = kind => count(kind).map(x => `- ${x}`);
 export const build = () => [
-  title("BẢNG RÀ SOÁT", 16), p("Thuyết minh, hd.docx, Bảng 3 của cô Nhị so với web, giáo án, phương án thực nghiệm. Ngày 25/12/2026.", { align: "center", after: 160 }),
+  title("BẢNG RÀ SOÁT", 16), p("Thuyết minh, hd.docx, Bảng 3 của cô Nhị so với web, giáo án, phương án thực nghiệm. Ngày 26/12/2026.", { align: "center", after: 160 }),
   box("ĐỌC NHANH", ["- **Đủ:** 9/9 loại học liệu của hd.docx; đủ bốn giai đoạn của Bảng 3; năm giáo án phủ trọn chương, mỗi giáo án có rubric; 15/15 yêu cầu cần đạt.", "- **Chưa có và không được viết là đã có:** cô Nhị duyệt giáo án; ý kiến thẩm định của giáo viên; chấp thuận của trường; số liệu thực nghiệm; khảo sát thực trạng (mục 12.3 của thuyết minh).", "- **Cần bạn hoặc cô Nhị quyết định:** bảy chỗ ở mục 6."], { size: 12.5 }), gap(120),
   h1("1. Năm đóng góp trong thuyết minh (mục 9)"),
   T([5.4, 7.6, 3.5], [["Đóng góp", "Đang nằm ở đâu", "Còn thiếu"],
-    ["1. Quy trình thiết kế và bộ học liệu số", "Web: 5 bài, 5 phim hoạt hình, kho học liệu. Quy trình 6 bước: Hướng dẫn dùng AI, mục 1. Cách dùng web: cuốn hướng dẫn 17 trang, có hình từng bước", "Thẩm định"],
+    ["1. Quy trình thiết kế và bộ học liệu số", `Web: 5 bài, 5 phim hoạt hình, kho ${Math.floor(KHO.length / 100) * 100 > 999 ? "hơn 1 000" : KHO.length} học liệu để giáo viên tự chọn và ghép thành bài dạy. Quy trình 6 bước: Hướng dẫn dùng AI, mục 1. Cách dùng web: cuốn hướng dẫn 21 trang, có hình từng bước`, "Thẩm định"],
     ["2. Hướng dẫn dùng AI tạo sinh", "Tệp Hướng dẫn dùng AI tạo sinh để tạo học liệu số: câu lệnh mẫu cho 9 loại, bảng kiểm, hồ sơ kiểm duyệt", "Cô Nhị góp ý"],
     ["3. Ba kế hoạch dạy học", ["Năm giáo án, mỗi bài một giáo án, xếp vào ba kế hoạch bài dạy:", "- KHBD 1: bài 21; bài 22 (tiết 1, 2)", "- KHBD 2: bài 23", "- KHBD 3: bài 22 (tiết 3); bài 24; bài 25"], "Cô Nhị duyệt, giáo viên dạy thử"],
     ["4. Bộ công cụ đánh giá năng lực tự học", "Phương án thực nghiệm, Phụ lục 1–9; các dòng TH1–TH10 trong rubric ở cuối từng giáo án", "Bốn bước thẩm định ở mục III.5"],
@@ -28,6 +32,9 @@ export const build = () => [
     ["**Trong giờ 2.** Bản đồ tư duy nhóm về ứng dụng đồng vị", where("tu-duy"), "Bài 24: 2.4"],
     ["**Trong giờ 3.** Đóng vai: chính quyền cân nhắc xây nhà máy điện hạt nhân, bốn vai", ["- B24: Hội đồng xét dự án nhà máy điện hạt nhân", "- Thêm 4 bộ tình huống ở bài 21, 22, 23, 24"], "Bài 24: 2.5; tình huống ở bài 21: 2.2; bài 22: 2.3; bài 23: 2.6; bài 24: 2.6"],
     ["**Trong giờ 4.** Trò chơi đồng đội: độ hụt khối, năng lượng liên kết, ΔE = Δm·c²", where("tro-choi"), "Bài 25: 2.4"]]),
+  h2("Kho học liệu mở rộng, xếp theo đúng chín loại trên"),
+  T([5.2, 9.3, 2], [["Loại", "Có thêm trong kho", "Tổng"], ...Object.entries(MATERIAL_KINDS).map(([id, name]) => [name, nganKho(id), String(KHO.filter(e => e.shelf === id).length)]), ["Tài liệu in, trang ngoài", `${SHELVES.in.toLowerCase()}, ${SHELVES.ngoai.toLowerCase()}`, String(KHO.filter(e => e.shelf === "in" || e.shelf === "ngoai").length)], ["**Cộng**", "Lọc được theo bài, chủ đề, mức độ Biết, Hiểu, Vận dụng", `**${String(KHO.length).replace(/(\d)(?=(\d{3})+$)/g, "$1\u00a0")}**`]]),
+  p("Mỗi món là một câu hỏi, một tình huống, một thẻ, một bộ số liệu, một hình, một mô phỏng dùng riêng được. Kí hiệu hạt nhân, cân bằng phương trình, đáp số do máy soát lại mỗi lần sửa. Nội dung khoa học vẫn cần cô Nhị và giáo viên thẩm định trước khi dùng rộng rãi.", { size: 12, before: 60 }),
   p(`Tên loại trên web: ${Object.values(MATERIAL_KINDS).join("; ")}.`, { size: 11.5, before: 60 }),
   h1("3. Bảng 3 của cô Nhị, bài Hiện tượng phóng xạ"),
   T([3, 6.5, 7], [["Giai đoạn", "Cô yêu cầu", "Đã làm"],
@@ -79,7 +86,7 @@ export const build = () => [
     ["Bài 23", ["- Muối uranium phát sáng xanh", "- Nói tia α bị chặn vì “to và nặng”", "- Dùng cân nghiêng để nói về bảo toàn số khối"], ["- Muối màu vàng xỉn, bức xạ mắt không nhìn thấy", "- Tia α mang hai điện tích dương, ion hoá mạnh nên mất năng lượng nhanh", "- Viết thành phép cộng số khối và điện tích ở hai vế"]],
     ["Bài 24", "Hạt nhân uranium vỡ ngay trong nước", "Phân hạch xảy ra trong thanh nhiên liệu; nước làm chậm neutron và mang nhiệt đi"]], { center: [0] }),
   h2("7.2. Câu hỏi, số liệu, mô phỏng, giáo án"),
-  p("Đợt kiểm chứng ngày 25/12/2026. Đối chiếu với SGK Vật lí 12 (bản mẫu 01/2024) và tính lại từng đáp số."),
+  p("Đợt kiểm chứng ngày 26/12/2026. Đối chiếu với SGK Vật lí 12 (bản mẫu 01/2024) và tính lại từng đáp số."),
   T([3.1, 6.2, 7.2], [["Đã kiểm", "Thấy sai ở đâu", "Bản hiện nay"],
     ["154 câu nhiều lựa chọn trên web", ["- Đáp án đúng nằm ở B tới 80 câu", "- 43 câu có đáp án đúng dài hơn hẳn, HS đoán được mà không cần hiểu"], ["- Đáp án chia đều: A 43, B 45, C 52, D 14 câu (hơn nửa số câu chỉ có ba phương án)", "- Không câu nào có đáp án dài nhất hẳn. Phương án nhiễu viết theo lỗi HS hay mắc"]],
     ["15 câu đúng, sai; 42 câu trả lời ngắn", ["- Ý a luôn đúng ở cả 15 câu", "- Có đáp số quá bốn ô, có câu chưa ghi cách làm tròn"], ["- Ý a đúng ở 5 câu, sai ở 10 câu", "- Mọi đáp số vừa bốn ô của phiếu tô; đề ghi rõ làm tròn"]],

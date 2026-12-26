@@ -6,6 +6,7 @@ import { LESSON_LIST, LESSONS } from "@/data/lessons/all";
 import { stageTrace } from "@/lib/lesson/submission";
 import type { Trace } from "@/lib/lesson/journal";
 import { STAGES, type LessonCode } from "@/lib/lesson/types";
+import { PracticeLog } from "@/components/library/PracticeLog";
 import { Art } from "./Art";
 import { JournalView } from "./JournalView";
 import { useAllWork, useIdentity, useReady, type Work } from "./work";
@@ -29,5 +30,6 @@ export function MyJournal() {
       <button type="button" className={styles.print} onClick={() => window.print()}>In hoặc lưu PDF</button>
     </div>
     <JournalView lesson={LESSONS[code]} trace={traceFrom(code, all[code])} who={identity.student ? `mã số ${identity.student}${identity.klass ? `, lớp ${identity.klass}` : ""}` : undefined} />
+    <PracticeLog />
   </div>;
 }

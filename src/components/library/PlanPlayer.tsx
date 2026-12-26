@@ -37,6 +37,8 @@ export function PlanPlayer() {
   const [open, setOpen] = useState(false), [shown, setShown] = useState<Record<string, string>>({}), stage = useRef<HTMLDivElement>(null);
   const change = (part: Partial<Work>) => save(key, { ...saved, ...part });
   const turn = (to: number) => { setIndex(Math.max(0, Math.min(end, to))); setOpen(false); stage.current?.scrollIntoView({ block: "start" }); };
+  /* Dải số dài hơn màn hình điện thoại thì luôn cuộn tới món đang làm. */
+  useEffect(() => { const strip = stage.current?.querySelector<HTMLElement>("nav"), now = strip?.querySelector<HTMLElement>("[aria-current]"); if (strip && now) strip.scrollLeft = now.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + now.clientWidth / 2; }, [at]);
   useEffect(() => {
     if (!present) return;
     const keys = (event: KeyboardEvent) => {

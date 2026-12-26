@@ -95,3 +95,10 @@
   .book blockquote, .lesson, .meters u, .sign button { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .sign div { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, .7fr); }
 }
+
+/* Các lần luyện đề, cuối nhật kí */
+.practice { margin-top: 28px; padding: 20px 24px; border: 2px solid var(--text-primary); border-radius: 18px; background: var(--bg-surface); break-inside: avoid; }
+.practice h2 { margin: 0 0 8px; font-size: 1.375rem; font-weight: 700; } .practice ol { list-style: none; margin: 0; padding: 0; }
+.practice li { display: flex; align-items: baseline; gap: 16px; padding: 8px 0; border-top: 1px solid var(--border); } .practice b { min-width: 4ch; font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1; }
+.practice p { margin: 10px 0 0; } .practice a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@media print { .practice p { display: none; } }

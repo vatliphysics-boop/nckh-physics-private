@@ -10,6 +10,7 @@ Giáo viên và học sinh không cần tài khoản. Cách dùng web, có hình
 |---|---|
 | Trang web | `src/app`, `src/components` |
 | Nội dung năm bài: hoạt động, câu hỏi, đáp án | `src/data/lessons` |
+| Kho hơn 1 000 học liệu và bộ dựng kho | `scripts/kho`, tệp web đọc ở `public/kho` |
 | Giáo án, phụ lục, phương án thực nghiệm, đề đo | `docs/thuc-nghiem` |
 | Bộ soạn giáo án Word | `scripts/giao-an` |
 | Năm phim hoạt hình và bộ dựng phim | `public/videos/phim`, `scripts/phim-hoat-hinh` |
@@ -46,7 +47,8 @@ npm run dev
 | Vừa sửa | Chạy |
 |---|---|
 | Nội dung bài học | `node --experimental-strip-types --import ./scripts/test-resolver.mjs scripts/giao-an/xuat.mjs` để Word và phiếu in khớp với web |
-| Phim, nhân vật, hình minh hoạ | Xem `scripts/phim-hoat-hinh/README.md` |
+| Món trong kho học liệu | Xem `scripts/kho/README.md` |
+| Phim, nhân vật, hình minh hoạ | Xem `scripts/phim-hoat-hinh/README.md`, rồi chạy `scripts/kho/doan-phim.mjs` để cắt lại các đoạn không lời |
 | Giao diện web | `scripts/huong-dan/chup.mjs` rồi `scripts/huong-dan/dung.mjs` để cuốn hướng dẫn có hình mới |
 
 ## Kiểm tra

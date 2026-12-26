@@ -116,7 +116,7 @@ function Body({ item, mode, open: show, value, onValue }: Props) {
     case "w": return <><p className={styles.note}><b>Sản phẩm:</b> <Rich text={item.sanPham} /></p><Steps lines={item.buoc} /><Answer show={show || mode === "lam"} label="Cách chấm"><p><Rich text={item.cham} /></p></Answer></>;
     case "k": return <><p className={styles.term}><Rich text={item.ten} /></p><Answer show={show}><p className={styles.meaning}><Rich text={item.nghia} /></p></Answer></>;
     case "i": return <figure className={styles.picture}><Art name={item.hinh as ArtName} eager wide="(max-width: 700px) 92vw, 900px" /><figcaption><Ask>{item.hoi}</Ask></figcaption></figure>;
-    case "a": return <figure className={styles.picture}><video src={item.tep} autoPlay muted loop playsInline controls aria-label={item.ten} /><figcaption><Ask>{item.hoi}</Ask><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></figcaption></figure>;
+    case "a": return <figure className={styles.picture}><video src={item.tep} poster={item.tep.replace(".mp4", ".webp")} autoPlay muted loop playsInline controls aria-label={item.ten} /><figcaption><Ask>{item.hoi}</Ask><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></figcaption></figure>;
     case "o": return <><Ask>{item.hoi}</Ask><SimulationView name={item.moPhong} /><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></>;
   }
 }

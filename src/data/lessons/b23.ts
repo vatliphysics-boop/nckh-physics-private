@@ -87,7 +87,7 @@ export const B23: Lesson = {
       ]),
     {
       id: "alphabeta", stage: "truoc", act: "1.2", type: "lab", lab: "alpha-beta", kind: "mo-phong", yc: ["YC4", "YC13"], sgk: "tr. 105–107",
-      title: "Phân rã α và β: dự đoán trước, chạy sau", minutes: 8,
+      title: "Phân rã α và β: dự đoán trước, chạy sau", minutes: 7,
       lead: "Hạt nhân con là gì? Em phải ghi dự đoán số khối và số proton rồi nút chạy mới mở.",
       product: "Bảng dự đoán và kết quả cho ít nhất hai loại phân rã",
       teacher: "Xem các dự đoán sai để biết lớp đang nhầm quy tắc nào: α làm A giảm 4, Z giảm 2; β⁻ giữ nguyên A, Z tăng 1.",

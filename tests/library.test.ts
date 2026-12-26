@@ -34,7 +34,7 @@ test("every entry can be opened, filtered and shown", () => {
     assert.match(e.id, ID); assert.ok(e.kind in KINDS, e.id); assert.ok(e.shelf in SHELVES, e.id); assert.ok(e.title.length > 1, e.id);
     if (e.href) { assert.match(e.href, /^(https:\/\/|\/)/); continue; }
     assert.ok(items[e.id], `${e.id} thiếu nội dung`); assert.ok(e.topic in TOPICS, e.id); assert.ok(e.level in LEVELS, e.id);
-    if (e.art.startsWith("hn/")) assert.ok(existsSync(`public/kho/hat-nhan/${e.art.slice(3)}.webp`), e.art); else assert.ok(e.art in ART_ALT, `${e.id}: ${e.art}`);
+    if (e.art.startsWith("hn/")) assert.ok(existsSync(`public/kho/hat-nhan/${e.art.slice(3)}.webp`), e.art); else if (e.art.startsWith("doan/")) { assert.ok(existsSync(`public/kho/${e.art}.webp`), e.art); assert.ok(existsSync(`public/kho/${e.art}.mp4`), e.art); } else assert.ok(e.art in ART_ALT, `${e.id}: ${e.art}`);
   }
   /* Chín loại học liệu của đề tài, loại nào cũng phải có món. */
   for (const shelf of Object.keys(MATERIAL_KINDS)) assert.ok(entries.some(e => e.shelf === shelf), shelf);
