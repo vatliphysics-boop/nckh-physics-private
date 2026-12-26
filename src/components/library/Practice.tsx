@@ -6,7 +6,7 @@ import { Art } from "@/components/lesson/Art";
 import { useReady } from "@/components/lesson/work";
 import { vn, type Item } from "@/lib/library/items";
 import { TOPICS } from "@/lib/library/kinds";
-import { drawPaper, followUp, lessonRates, markPaper, PAPERS, PART_NAMES, scoreOf, weakTopics, type Paper, type Part } from "@/lib/library/practice";
+import { drawPaper, followUp, lessonRates, markPaper, PAPERS, PART_NAMES, scoreOf, weakTopics, type Mark, type Paper, type Part } from "@/lib/library/practice";
 import { ItemBody } from "./ItemView";
 import { ENTRIES, useItems } from "./load";
 import { readPractice, usePractice, writePractice, type Sitting } from "./practice-store";
@@ -25,6 +25,12 @@ export function Practice() {
 function begin(paper: Paper, lessons: number[], timed: boolean) {
   const now = Date.now(), { met } = readPractice(), ids = drawPaper(ENTRIES, paper, lessons, now, new Set(met));
   writePractice({ now: { paper: paper.id, name: paper.name, ids, points: paper.points, answers: {}, begun: now, end: timed ? now + paper.minutes * 60_000 : 0, done: 0 }, met: [...ids, ...met.filter(id => !ids.includes(id))].slice(0, 260) });
+  window.scrollTo({ top: 0 });
+}
+/** Bộ luyện tiếp: làm lại câu sai, thêm câu mới cùng chủ đề. Không tính giờ. */
+function beginFollowUp(marks: Mark[], met: string[]) {
+  const now = Date.now(), ids = followUp(ENTRIES, marks, now, new Set(met));
+  writePractice({ now: { paper: "tiep", name: "Luyện phần còn yếu", ids, points: { n: 1, d: 1, s: 1 }, answers: {}, begun: now, end: 0, done: 0 }, met: [...ids, ...met.filter(id => !ids.includes(id))].slice(0, 260) });
   window.scrollTo({ top: 0 });
 }
 
@@ -76,7 +82,6 @@ function Result({ sitting }: { sitting: Sitting }) {
   if (failed) return <div className={styles.page}><p role="alert">Chưa mở được lời giải. <button type="button" className={styles.link} onClick={retry}>Thử lại</button></p></div>;
   if (!ready) return <div className={styles.page}><p role="status">Đang chấm…</p></div>;
   const marks = markPaper(sitting.ids, items, sitting.answers, sitting.points), score = scoreOf(marks), weak = weakTopics(marks), wrong = marks.filter(m => m.share < 1), shown = all ? marks : wrong;
-  const again = () => { const now = Date.now(), ids = followUp(ENTRIES, marks, now, new Set(met)); writePractice({ now: { paper: "tiep", name: "Luyện phần còn yếu", ids, points: { n: 1, d: 1, s: 1 }, answers: {}, begun: now, end: 0, done: 0 }, met: [...ids, ...met.filter(id => !ids.includes(id))].slice(0, 260) }); window.scrollTo({ top: 0 }); };
   const parts = PARTS.map(k => ({ k, own: marks.filter(m => m.part === k) })).filter(x => x.own.length), minutes = Math.max(1, Math.round((sitting.done - sitting.begun) / 60_000));
   return <div className={styles.page}>
     <section className={styles.summary}>
@@ -85,7 +90,7 @@ function Result({ sitting }: { sitting: Sitting }) {
       <ul className={styles.rates} aria-label="Theo từng bài">{lessonRates(marks).map(r => <li key={r.lesson}><span>Bài {r.lesson}</span><i><i style={{ width: `${Math.round(r.got / r.full * 100)}%` }} /></i><b>{Math.round(r.got / r.full * 100)}%</b></li>)}</ul>
     </section>
     {weak.length > 0 ? <section className={styles.weak}><h2>Em nên ôn</h2><ol>{weak.slice(0, 4).map(w => <li key={w.topic}><b>{TOPICS[w.topic].name}</b><span>sai {w.wrong} trong {w.total} câu</span><Link href={`/bai-hoc/B${w.lesson}`}>Học lại bài {w.lesson}</Link></li>)}</ol>
-      <p><button type="button" className={styles.submit} onClick={again}>Luyện phần còn yếu</button><button type="button" className={styles.quiet} onClick={() => { writePractice({ now: null }); window.scrollTo({ top: 0 }); }}>Chọn đề khác</button></p></section>
+      <p><button type="button" className={styles.submit} onClick={() => beginFollowUp(marks, met)}>Luyện phần còn yếu</button><button type="button" className={styles.quiet} onClick={() => { writePractice({ now: null }); window.scrollTo({ top: 0 }); }}>Chọn đề khác</button></p></section>
       : <section className={styles.weak}><h2>Đúng hết rồi.</h2><p><button type="button" className={styles.submit} onClick={() => { writePractice({ now: null }); window.scrollTo({ top: 0 }); }}>Chọn đề khác</button></p></section>}
     <section className={styles.part}><h2>{all ? "Tất cả các câu" : wrong.length ? `${wrong.length} câu cần xem lại` : "Không có câu nào sai"}<button type="button" className={styles.link} onClick={() => setAll(!all)}>{all ? "Chỉ xem câu sai" : "Xem cả câu đúng"}</button></h2>
       {shown.map(m => <article key={m.id} className={styles.question} data-state={m.share === 1 ? "right" : "wrong"}><span className={styles.number}>{sitting.ids.indexOf(m.id) + 1}</span><div><p className={styles.note}>{m.blank ? "Em bỏ trống câu này." : m.share === 1 ? "Đúng." : m.share > 0 ? `Đúng một phần, được ${vn(Math.round(m.points * 100) / 100)} điểm.` : "Chưa đúng."}</p><ItemBody item={items[m.id] as Item} mode="lam" open value={sitting.answers[m.id]} /></div></article>)}

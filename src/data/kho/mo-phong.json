@@ -1,0 +1,42 @@
+{
+ "hat-nhan-3d": {
+  "title": "Mô hình 3D hạt nhân",
+  "about": "Xoay hạt nhân rồi đếm: bao nhiêu proton, bao nhiêu neutron?"
+ },
+ "phong-to-nguyen-tu": {
+  "title": "Phóng to tới tận hạt nhân",
+  "about": "Đoán xem: phóng to một nguyên tử bao nhiêu lần thì mới thấy hạt nhân?"
+ },
+ "nuclear_fission": {
+  "title": "Một phân hạch, xem từng bước",
+  "about": "Trước khi bấm: sau khi vỡ, tổng số nucleon thay đổi không?"
+ },
+ "tong-hop-hat-nhan": {
+  "title": "Tổng hợp hạt nhân: nóng bao nhiêu thì đủ?",
+  "about": "Vì sao để nguội thì hai hạt nhân không chịu nhập vào nhau?"
+ },
+ "gieo-dong-xu": {
+  "title": "Gieo 200 đồng xu, gieo 200 xúc xắc",
+  "about": "Đồng xu và xúc xắc, loại nào có “chu kì bán rã” dài hơn?"
+ },
+ "lech-tia": {
+  "title": "Gọi tên ba tia bằng điện trường",
+  "about": "Tia nào sẽ lệch về bản âm, tia nào đi thẳng?"
+ },
+ "chuoi-uranium": {
+  "title": "Mười bốn bước từ uranium tới chì",
+  "about": "Nhìn hai hạt nhân đứng liền nhau, làm sao biết tia nào vừa bay ra?"
+ },
+ "tuoi-co-vat": {
+  "title": "Đoán tuổi năm hiện vật",
+  "about": "Mẫu còn 50% carbon-14 thì khoảng bao nhiêu tuổi? Còn 25% thì sao?"
+ },
+ "giu-an-toan": {
+  "title": "Đứng đâu, bao lâu, che bằng gì?",
+  "about": "Trong ba cách giữ an toàn, em nghĩ cách nào làm giảm liều nhiều nhất?"
+ },
+ "ong-thuoc": {
+  "title": "Chọn ống thuốc cho bệnh viện",
+  "about": "Vì sao không có một đồng vị nào hợp với mọi việc?"
+ }
+}

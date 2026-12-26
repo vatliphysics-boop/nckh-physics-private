@@ -1,0 +1,20 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import type { ComponentType } from "react";
+import styles from "@/components/lesson/sims/sims.module.css";
+
+const loading = () => <p className={styles.loading}>Đang mở mô phỏng…</p>;
+/** Mô phỏng riêng của kho, khoá trùng với cột đầu trong scripts/kho/nguon/mo-phong.txt. */
+const SIMS: Record<string, ComponentType> = {
+  "phong-to-nguyen-tu": dynamic(() => import("./Zoom").then(m => m.Zoom), { ssr: false, loading }),
+  "tong-hop-hat-nhan": dynamic(() => import("./Fusion").then(m => m.Fusion), { ssr: false, loading }),
+  "gieo-dong-xu": dynamic(() => import("./Toss").then(m => m.Toss), { ssr: false, loading }),
+  "lech-tia": dynamic(() => import("./Deflect").then(m => m.Deflect), { ssr: false, loading }),
+  "chuoi-uranium": dynamic(() => import("./Chain").then(m => m.Chain), { ssr: false, loading }),
+  "tuoi-co-vat": dynamic(() => import("./Carbon").then(m => m.Carbon), { ssr: false, loading }),
+  "giu-an-toan": dynamic(() => import("./Shield").then(m => m.Shield), { ssr: false, loading }),
+  "ong-thuoc": dynamic(() => import("./Syringe").then(m => m.Syringe), { ssr: false, loading }),
+};
+export const hasLibrarySim = (key: string) => key in SIMS;
+export function LibrarySim({ name }: { name: string }) { const Sim = SIMS[name]; return Sim ? <Sim /> : null; }

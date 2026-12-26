@@ -3,6 +3,7 @@
  *   public/kho/<loại><bài>.json   nội dung đầy đủ, web chỉ tải khi mở món
  *   src/data/kho/muc-luc.json     mục lục để lọc và tìm
  *   src/data/kho/cau-hoi.json     câu hỏi mới cho trang Tạo đề
+ *   src/data/kho/mo-phong.json    tên các mô phỏng riêng của kho
  * Chạy: node --experimental-strip-types --no-warnings --import ./scripts/test-resolver.mjs scripts/kho/dung.mjs
  * Mã món = chữ cái loại + số cuối của bài + số thứ tự trong tệp nguồn. Link gửi lớp chứa mã này, nên chỉ thêm món mới vào CUỐI phần của bài, không chèn giữa.
  */
@@ -79,6 +80,8 @@ export function ghi() {
   for (const [o, mon] of Object.entries(tep)) writeFileSync(path.join(ra, `${o}.json`), JSON.stringify(mon));
   writeFileSync(path.join(du, "muc-luc.json"), `[\n${mucLuc.map(x => JSON.stringify(x)).join(",\n")}\n]\n`);
   writeFileSync(path.join(du, "cau-hoi.json"), JSON.stringify(cauHoi));
+  const moPhongTen = Object.fromEntries(Object.entries(tep).filter(([o]) => o[0] === "o").flatMap(([, mon]) => Object.values(mon)).map(m => [m.moPhong, { title: m.ten, about: m.hoi }]));
+  writeFileSync(path.join(du, "mo-phong.json"), `${JSON.stringify(moPhongTen, null, 1)}\n`);
   const dem = {}; for (const [id] of mucLuc) dem[id[0]] = (dem[id[0]] ?? 0) + 1;
   console.log(Object.entries(dem).map(([k, n]) => `${KINDS[k].name}: ${n}`).join("\n")); console.log(`Tổng ${mucLuc.length}; bỏ ${trongBai.length} câu đã nằm trong hoạt động của bài thì còn ${mucLuc.length - trongBai.length}.`);
 }
