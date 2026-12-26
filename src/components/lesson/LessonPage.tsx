@@ -10,7 +10,7 @@ import { blockDone, CLASS_PATTERN, deploymentId } from "@/lib/lesson/submission"
 import { requiredIds } from "@/lib/lesson/scoring";
 import { MATERIAL_KINDS, STAGES, type Block, type Lesson, type LessonCode, type Stage } from "@/lib/lesson/types";
 import { Art } from "./Art";
-import { ActivityBlock, BranchBlock, CasesBlock, ClipBlock, ExerciseBlock, PredictBlock, PromptList, QuizBlock, ReflectBlock, SortBlock, VideoBlock } from "./Blocks";
+import { ActivityBlock, BranchBlock, CasesBlock, ClipBlock, ExerciseBlock, GoalBlock, MistakesBlock, PredictBlock, PromptList, QuizBlock, ReflectBlock, SortBlock, VideoBlock } from "./Blocks";
 import { GroupBlock } from "./Groups";
 import { Helper } from "./Helper";
 import { InfographicBlock } from "./Infographics";
@@ -46,6 +46,8 @@ function Body({ block, work, lesson }: { block: Block; work: WorkApi; lesson: Le
     case "branch": return <BranchBlock block={block} work={work} lesson={lesson} />;
     case "reflect": return <ReflectBlock block={block} work={work} lesson={lesson} />;
     case "ask": return <PromptList block={block} work={work} />;
+    case "goal": return <GoalBlock block={block} work={work} lesson={lesson} />;
+    case "mistakes": return <MistakesBlock block={block} work={work} lesson={lesson} />;
     case "activity": return <ActivityBlock block={block} work={work} code={code} />;
     case "lab": return <LabBlock block={block} work={work} />;
     case "clip": return <ClipBlock block={block} code={code} />;
@@ -171,13 +173,13 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
       <div className={shell.stage} ref={top}>
         {steps.filter(s => s.id === current.id || opened.includes(s.id)).map(step => <section key={step.id} id={step.id} data-step hidden={step.id !== current.id} aria-labelledby={`${step.id}-t`} className={shell.step}>
           {step.block ? <>
-            <div className={shell.intro} data-art={["ask", "reflect"].includes(step.block.type)}>
+            <div className={shell.intro} data-art={["ask", "goal", "mistakes", "reflect"].includes(step.block.type)}>
               <div>
                 <p className={shell.act}>{step.block.act && `Hoạt động ${step.block.act}, `}{step.block.minutes} phút</p>
                 <h2 id={`${step.id}-t`} tabIndex={-1}>{step.title}</h2>
                 <p className={shell.lead}><Rich text={step.block.lead} /></p>
               </div>
-              {["ask", "reflect"].includes(step.block.type) && <Art name={step.art} plain />}
+              {["ask", "goal", "mistakes", "reflect"].includes(step.block.type) && <Art name={step.art} plain />}
             </div>
             {teacher && !present && <TeacherNote block={step.block} />}
             <div hidden={present && closing === step.id}><Body block={step.block} work={work} lesson={lesson} /></div>

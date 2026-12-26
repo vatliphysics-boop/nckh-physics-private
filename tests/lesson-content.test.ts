@@ -54,10 +54,10 @@ test("đáp số bài tập khớp phép tính độc lập", () => {
 test("bài phóng xạ đủ các học liệu trong Bảng 3", () => {
   const { blocks } = LESSONS.B23;
   const at = (stage: string, period?: number) => blocks.filter(b => b.stage === stage && (period === undefined || b.period === period)).map(b => b.id);
-  assert.deepEqual(at("truoc"), ["dudoan", "phim", "alphabeta", "quiz", "hoi"]);
+  assert.deepEqual(at("truoc"), ["muctieu", "dudoan", "phim", "alphabeta", "quiz", "hoi"]);
   assert.deepEqual(at("trong", 1), ["nhieulan", "dothi"]);
   assert.deepEqual(at("trong", 2), ["baitap", "the", "tinhhuong"]);
-  assert.deepEqual(at("sau").slice(0, 3), ["nhanh", "infographic", "phantu"]);
+  assert.deepEqual(at("sau").slice(0, 4), ["nhanh", "infographic", "soloi", "phantu"]);
   assert.equal((blocks.find(b => b.id === "quiz") as BlockOf<"quiz">).items.length, 6);
   const minutes = (stage: string, period?: number) => blocks.filter(b => b.stage === stage && !b.extra && (period === undefined || b.period === period)).reduce((n, b) => n + b.minutes, 0);
   assert.ok(minutes("trong", 1) <= 45 && minutes("trong", 2) <= 45);

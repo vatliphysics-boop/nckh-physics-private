@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useId, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { STAGES, type Lesson, type Stage } from "@/lib/lesson/types";
 import { tidyClass } from "@/lib/lesson/class-view";
-import { blockDone, countedBlocks, CLASS_PATTERN, deploymentUrl, encodeSubmission, readableRow, stageAnswers, STUDENT_PATTERN, type Submission } from "@/lib/lesson/submission";
+import { blockDone, countedBlocks, CLASS_PATTERN, deploymentUrl, encodeSubmission, readableRow, stageAnswers, stageTrace, STUDENT_PATTERN, type Submission } from "@/lib/lesson/submission";
 import { Art } from "./Art";
 import { setIdentity, useIdentity, type WorkApi } from "./work";
 import styles from "./lesson.module.css";
@@ -73,12 +74,12 @@ export function SubmitPanel({ lesson, stage, work, headingId }: { lesson: Lesson
 
   async function submit() {
     const submission: Submission = { v: 1, id: crypto.randomUUID?.() ?? `${Date.now()}-${Math.floor(Math.random() * 1e9)}`, lesson: lesson.code, stage,
-      klass: identity.klass, student: identity.student, at: new Date().toISOString(), first: stageAnswers(lesson, stage, work.first), last: answers };
+      klass: identity.klass, student: identity.student, at: new Date().toISOString(), first: stageAnswers(lesson, stage, work.first), last: answers, ...stageTrace(lesson, stage, work) };
     const text = await encodeSubmission(submission);
     setCode(text); setCopied(false);
     if (!identity.deployment) { setState("idle"); return; }
     setState("sending");
-    writeQueue([...parseQueue(readQueue()), { deployment: identity.deployment, at: submission.at, body: JSON.stringify({ ...submission, first: undefined, last: undefined, code: text, view: readableRow(lesson, submission) }) }].slice(-12));
+    writeQueue([...parseQueue(readQueue()), { deployment: identity.deployment, at: submission.at, body: JSON.stringify({ ...submission, first: undefined, last: undefined, tries: undefined, days: undefined, code: text, view: readableRow(lesson, submission) }) }].slice(-12));
     await flush();
     setState(parseQueue(readQueue()).length ? "waiting" : "sent");
   }
@@ -97,7 +98,7 @@ export function SubmitPanel({ lesson, stage, work, headingId }: { lesson: Lesson
       <label htmlFor={`${id}-s`}>Mã số của em<input id={`${id}-s`} value={identity.student} maxLength={24} autoComplete="off" placeholder="07" onChange={e => setIdentity({ student: e.target.value.replace(/\s+/g, "") })} /></label>
       <button type="button" className={styles.primary} disabled={!valid || empty || state === "sending"} onClick={submit}>{state === "sending" ? "Đang nộp…" : identity.deployment ? "Nộp cho thầy cô" : "Lấy mã kết quả"}</button>
     </div>
-    <p className={styles.hint}>Dùng mã số thầy cô phát. Không ghi họ tên, số điện thoại hay email.</p>
+    <p className={styles.hint}>Dùng mã số thầy cô phát. Không ghi họ tên, số điện thoại hay email. <Link href="/bai-hoc/nhat-ki">Xem lại nhật kí tự học của em</Link></p>
     <div role="status">
       {state === "sent" && <p className={styles.feedback} data-state="right"><strong>Đã nộp.</strong> Bài đã vào bảng tính của thầy cô. Em có thể nộp lại nếu làm thêm.</p>}
       {(state === "waiting" || (state === "idle" && queue.length > 0)) && <p className={styles.feedback} data-state="note"><strong>Chưa gửi được vì mạng.</strong> Bài vẫn được giữ trên máy và sẽ tự gửi khi có mạng. Cần nộp gấp thì gửi mã bên dưới qua Zalo.</p>}

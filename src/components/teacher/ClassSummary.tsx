@@ -1,14 +1,18 @@
 "use client";
 
 import { NUDGES } from "@/data/lessons/nudges";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { LESSONS, LESSON_LIST } from "@/data/lessons/all";
 import { decodeSubmissions, latestSubmissions, spssCsv, summarize, type Submission } from "@/lib/lesson/submission";
 import { predictions, tidyClass, writings } from "@/lib/lesson/class-view";
+import { traceOf } from "@/lib/lesson/journal";
+import { markKey, marksCsv } from "@/lib/lesson/marks";
 import { SAMPLE_CLASS, SAMPLE_SIZE, sampleClass } from "@/lib/lesson/sample-class";
 import { STAGES, type LessonCode, type Stage } from "@/lib/lesson/types";
 import { Art } from "@/components/lesson/Art";
+import { JournalView } from "@/components/lesson/JournalView";
 import { Rich } from "@/components/lesson/Rich";
+import { setMark, useMarks } from "./marks";
 import styles from "./teacher.module.css";
 
 /** Bỏ dấu ghi chỉ số, vì trong ô chọn của trình duyệt chỉ có chữ thường. */
@@ -26,6 +30,8 @@ export function ClassSummary() {
   const [size, setSize] = useState("");
   const [sample, setSample] = useState(false);
   const [asking, setAsking] = useState("");
+  /** Em đang được đọc nhật kí. */
+  const [reader, setReader] = useState<{ klass: string; student: string } | null>(null), book = useRef<HTMLDialogElement>(null);
 
   async function analyse(input: string) {
     const decoded = await decodeSubmissions(input), result = { ...decoded, submissions: decoded.submissions.map(s => ({ ...s, klass: tidyClass(s.klass) || s.klass })) };
@@ -51,14 +57,21 @@ export function ClassSummary() {
   const total = Number(size), missing = Number.isInteger(total) && total > 0 && total <= 200 && klass
     ? Array.from({ length: total }, (_, i) => i + 1).filter(n => !students.some(s => Number(s.student) === n)) : null;
   const graded = students.reduce((n, s) => n + s.graded, 0), rightFirst = students.reduce((n, s) => n + s.rightFirst, 0), rightLast = students.reduce((n, s) => n + s.rightLast, 0);
+  const openBook = (klass: string, student: string) => { setReader({ klass, student }); book.current?.showModal(); book.current?.scrollTo(0, 0); };
+  const pages = reader ? latest.filter(s => s.lesson === lesson && s.klass === reader.klass && s.student === reader.student) : [];
+  const place = reader ? students.findIndex(s => s.klass === reader.klass && s.student === reader.student) : -1;
   const complete = students.filter(s => s.done === s.total).length;
 
-  function save() {
-    const url = URL.createObjectURL(new Blob([spssCsv(LESSONS[lesson], stage, chosen)], { type: "text/csv;charset=utf-8" }));
+  function download(name: string, content: string) {
+    const url = URL.createObjectURL(new Blob([content], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a");
-    link.href = url; link.download = `${lesson}-${stage}${klass ? `-${klass}` : ""}.csv`; link.click();
+    link.href = url; link.download = name; link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
+  const save = () => download(`${lesson}-${stage}${klass ? `-${klass}` : ""}.csv`, spssCsv(LESSONS[lesson], stage, chosen));
+  /* Điểm chấm thử trên lớp mẫu không lẫn vào bảng điểm thật. */
+  const marks = useMarks(), [rater, setRater] = useState("");
+  const real = Object.fromEntries(Object.entries(marks).filter(([key]) => !key.startsWith(`${SAMPLE_CLASS}|`)));
 
   return <div className={styles.report}>
     <section className={`${styles.section} ${styles.intake}`}>
@@ -158,14 +171,30 @@ export function ClassSummary() {
 
       <section className={styles.section} aria-labelledby="ds">
         <h2 id="ds">Từng học sinh</h2>
-        <p className={styles.note}>Dòng tô vàng là em làm chưa tới một nửa số hoạt động.</p>
+        <p className={styles.note}>Bấm mã số để đọc nhật kí tự học của em đó: mục tiêu, dự đoán, câu đã sửa, cách nhờ trợ giúp. Dòng tô vàng là em làm chưa tới một nửa số hoạt động.</p>
         <div className={styles.scroll}><table className={styles.table}>
           <thead><tr><th scope="col">Lớp</th><th scope="col">Mã số</th><th scope="col">Hoạt động xong</th><th scope="col">Đúng lần đầu</th><th scope="col">Đúng khi nộp</th><th scope="col">Số lần nộp</th></tr></thead>
-          <tbody>{students.map(s => <tr key={`${s.klass}-${s.student}`} data-low={s.done * 2 < s.total}><td>{s.klass}</td><td>{s.student}</td><td>{s.done}/{s.total}</td><td>{s.rightFirst}/{s.graded}</td><td>{s.rightLast}/{s.graded}</td><td>{s.attempts}</td></tr>)}</tbody>
+          <tbody>{students.map(s => <tr key={`${s.klass}-${s.student}`} data-low={s.done * 2 < s.total}><td>{s.klass}</td><td><button type="button" className={styles.open} aria-label={`Đọc nhật kí của mã số ${s.student}`} onClick={() => openBook(s.klass, s.student)}>{s.student}</button></td><td>{s.done}/{s.total}</td><td>{s.rightFirst}/{s.graded}</td><td>{s.rightLast}/{s.graded}</td><td>{s.attempts}</td></tr>)}</tbody>
         </table></div>
         {!sample && <div className={styles.actions} style={{ marginTop: 14 }}><button type="button" className={styles.main} onClick={save}>Tải bảng cho SPSS (CSV)</button></div>}
+        {Object.keys(real).length > 0 && <div className={styles.rate}>
+          <p><b>Điểm tự học đã chấm: {Object.keys(real).length} tờ nhật kí.</b> Hai người chấm độc lập thì mỗi người chấm trên máy của mình, ghi mã người chấm rồi tải về.</p>
+          <label>Người chấm<input value={rater} maxLength={12} placeholder="GV1" onChange={e => setRater(e.target.value.replace(/\s+/g, ""))} /></label>
+          <button type="button" className={styles.main} disabled={!rater} onClick={() => download(`diem-tu-hoc-${rater}.csv`, marksCsv(real, rater))}>Tải điểm tự học (CSV)</button>
+        </div>}
         <p className={styles.small}>Mỗi câu có hai cột: l1 là lần trả lời đầu, l2 là khi nộp; 1 đúng, 0 sai, để trống là chưa làm. Đây là dữ liệu quá trình học, không thay cho bài kiểm tra trước và sau thực nghiệm.</p>
       </section>
     </>}
+    <dialog ref={book} className={styles.reader} aria-label="Nhật kí tự học của học sinh" onClose={() => setReader(null)} onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+      {reader && <>
+        <div className={styles.readerBar}>
+          <button type="button" className={styles.ghost} disabled={place <= 0} onClick={() => openBook(students[place - 1].klass, students[place - 1].student)}>Em trước</button>
+          <button type="button" className={styles.ghost} disabled={place < 0 || place >= students.length - 1} onClick={() => openBook(students[place + 1].klass, students[place + 1].student)}>Em tiếp theo</button>
+          <button type="button" className={styles.ghost} onClick={() => window.print()}>In nhật kí này</button>
+          <button type="button" className={styles.main} onClick={() => book.current?.close()}>Đóng</button>
+        </div>
+        <JournalView lesson={LESSONS[lesson]} trace={traceOf(pages)} who={`mã số ${reader.student}, lớp ${reader.klass}`} rating={{ marks: marks[markKey(reader.klass, reader.student, lesson)] ?? {}, onMark: (code, level) => setMark(markKey(reader.klass, reader.student, lesson), code, level) }} />
+      </>}
+    </dialog>
   </div>;
 }

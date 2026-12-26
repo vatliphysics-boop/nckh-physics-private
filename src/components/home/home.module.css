@@ -45,6 +45,7 @@
 .stages a:hover { border-color: var(--text-primary); background: var(--gamma-soft); }
 .extra a { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; height: 100%; min-height: 220px; padding: 24px; border: 2px solid var(--text-primary); border-radius: 20px; background: var(--gamma-glow) url("/minh-hoa/nv-khoa-hoc.webp") no-repeat 50% 0 / auto 66%; transition: transform .16s ease, box-shadow .16s ease; }
 .extra a:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0 var(--text-primary); }
+.extra .diary { background-image: url("/minh-hoa/nho/nhat-ki.webp"); background-color: #cfeaff; background-position: 50% 0; background-size: 100% auto; }
 .extra b { font-family: var(--font-display); font-weight: 800; font-size: 2.125rem; line-height: 1; }
 .extra span { font-size: 1.0625rem; line-height: 1.45; }
 
@@ -74,5 +75,6 @@
   .about { align-self: center; padding: 12px 14px; } .about p { display: none; } .about :is(h2, h3) { margin: 0; font-size: 1.1875rem; }
   .stages { grid-column: 1 / -1; gap: 6px; padding: 8px; border-top: 2px solid var(--text-primary); }
   .extra a { min-height: 150px; padding: 18px 45% 18px 18px; border-radius: 16px; background-position: 96% 100%; background-size: auto 92%; }
+  .extra .diary { padding: 14px 16px 14px calc(42% + 14px); background-position: 0 50%; background-size: auto 100%; }
   .extra b { font-size: 1.75rem; }
 }

@@ -9,6 +9,8 @@ export type Gradable = {
   blockTitle: string;
   prompt: string;
   slip: string;
+  /** Lời giải thích ngắn, dùng trong nhật kí tự học. */
+  explain: string;
   check: (value: string) => boolean;
   show: (value: string) => string;
 };
@@ -29,11 +31,12 @@ export function withinTolerance(value: string, answer: number, tolerance: number
 
 export function gradablesOf(block: Block): Gradable[] {
   const base = { stage: block.stage, block: block.id, blockTitle: block.title };
-  const choice = (item: { id: string; prompt: string; options: string[]; answer: number; slip: string }): Gradable => ({
+  const choice = (item: { id: string; prompt: string; options: string[]; answer: number; slip: string; explain: string }): Gradable => ({
     ...base,
     id: qid(block.id, item.id),
     prompt: item.prompt,
     slip: item.slip,
+    explain: item.explain,
     check: value => value === String(item.answer),
     show: value => item.options[Number(value)] ?? value,
   });
@@ -47,6 +50,7 @@ export function gradablesOf(block: Block): Gradable[] {
       id: qid(block.id, item.id),
       prompt: `${item.title}: ${item.ask}`,
       slip: item.slip,
+      explain: item.solution,
       check: value => withinTolerance(value, item.answer, item.tolerance),
       show: value => `${value} ${item.unit}`,
     }));
@@ -55,6 +59,7 @@ export function gradablesOf(block: Block): Gradable[] {
       id: qid(block.id, card.id),
       prompt: card.text,
       slip: `Xếp nhầm: ${card.text}`,
+      explain: card.why,
       check: value => value === card.bin,
       show: value => block.bins.find(bin => bin.id === value)?.label ?? value,
     }));
@@ -63,6 +68,7 @@ export function gradablesOf(block: Block): Gradable[] {
       id: qid(block.id, item.id),
       prompt: `${item.label}: đoán A và Z của hạt nhân con từ ${item.parent.name}`,
       slip: "Viết sai A hoặc Z của hạt nhân con",
+      explain: `Hạt nhân con có A = ${item.child.a}, Z = ${item.child.z}: tổng số khối và tổng điện tích hai vế phải bằng nhau.`,
       check: value => value === `${item.child.a}/${item.child.z}`,
       show: value => value.includes("/") ? `A = ${value.split("/")[0]}, Z = ${value.split("/")[1]}` : value,
     }));
@@ -78,7 +84,9 @@ export function lessonGradables(lesson: Lesson) {
 export function requiredIds(block: Block): string[] {
   switch (block.type) {
     case "predict": return block.items.map(item => qid(block.id, item.id));
-    case "reflect": return [...block.prompts.map(p => qid(block.id, p.id)), ...block.self.map(s => qid(block.id, s.id))];
+    case "reflect": return [qid(block.id, "dat"), ...block.prompts.map(p => qid(block.id, p.id)), ...block.self.map(s => qid(block.id, s.id))];
+    case "goal": return [qid(block.id, "dieu"), qid(block.id, "dat")];
+    case "mistakes": return [qid(block.id, "cau"), qid(block.id, "visao")];
     case "ask":
     case "activity": return block.prompts.map(p => qid(block.id, p.id));
     case "branch": return block.nodes.map(node => qid(block.id, node.first.id));

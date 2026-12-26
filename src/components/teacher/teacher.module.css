@@ -70,6 +70,17 @@
 .poster::backdrop { background: rgba(23, 33, 74, .82); }
 .poster p { margin: 0 0 6px; font-size: 1.5rem; font-weight: 700; }
 .poster svg { width: min(100%, calc(100dvh - 230px)); margin: 0 auto 14px; }
+.rate { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 16px; margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border-dark); border-radius: 14px; background: var(--bg-surface); }
+.rate p { flex: 1 1 320px; margin: 0; font-size: 1.0312rem; line-height: 1.55; }
+.rate label { display: grid; gap: 4px; font-weight: 600; font-size: 1rem; }
+.rate input { width: 120px; min-height: 46px; padding: 0 12px; border: 2px solid var(--border-dark); border-radius: 10px; background: var(--bg-surface); color: var(--text-primary); font: inherit; }
+/* Nhật kí của từng em, mở từ bảng danh sách lớp. */
+.open { min-width: 52px; min-height: 40px; padding: 0 12px; border: 2px solid var(--border-dark); border-radius: 999px; background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 700; cursor: pointer; }
+.open:hover { border-color: var(--text-primary); background: var(--gamma-soft); }
+.reader { width: min(940px, 96vw); max-height: 94dvh; margin: auto; padding: 0 0 18px; border: 0; border-radius: 18px; background: var(--bg-page); color: var(--text-primary); overflow: auto; }
+.reader::backdrop { background: rgba(23, 33, 74, .72); }
+.readerBar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 18px; background: var(--bg-page); }
+.reader article { width: calc(100% - 36px); }
 .tools { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .tools a { display: flex; flex-direction: column; height: 100%; padding-bottom: 16px; border: 2px solid var(--text-primary); border-radius: 18px; overflow: hidden; background: var(--bg-surface); transition: transform .16s ease, box-shadow .16s ease; }
 .tools img { display: block; width: 100%; height: auto; margin-bottom: 12px; border-bottom: 2px solid var(--text-primary); }
@@ -224,6 +235,9 @@
 /* In bảng tổng hợp: chỉ giữ số liệu, bỏ đầu trang, ô dán mã và các nút. */
 .printed { display: none; }
 @media print {
+  /* Đang mở nhật kí một em thì chỉ in tờ nhật kí đó. */
+  :global(body):has(.reader[open]) :global(.public-shell) > :not(:global(main)), :global(body):has(.reader[open]) :global(main) > :global(header), :global(body):has(.reader[open]) .report > :not(.reader), .readerBar { display: none !important; }
+  .reader[open] { position: absolute; inset: 0; width: 100%; max-width: none; max-height: none; margin: 0; padding: 0; overflow: visible; background: #fff; } .reader[open] article { width: 100%; } .reader[open]::backdrop { display: none; }
   :global(body):has(.report) :is(:global(header), :global(footer)), .report .intake, .report .sample, .report .filters, .report .actions, .reasons { display: none !important; }
   .report .printed { display: block; margin: 0 0 10px; font-size: 1rem; }
   .report .section { padding-top: 16px; } .report .section > h2 { font-size: 1.375rem; break-after: avoid; }

@@ -1,5 +1,5 @@
 import type { Lesson } from "@/lib/lesson/types";
-import { askTeacher, film, lecture } from "./shared";
+import { askTeacher, film, goalStep, lecture, mistakeLog } from "./shared";
 
 /** Bám Bảng 3 "Kịch bản sử dụng học liệu số cho bài Hiện tượng phóng xạ" của giảng viên hướng dẫn. */
 export const B23: Lesson = {
@@ -17,6 +17,7 @@ export const B23: Lesson = {
   minutes: { truoc: "25–30 phút", trong: "2 tiết", sau: "15–20 phút" },
   worksheet: "/learning/B23-worksheet.pdf",
   blocks: [
+    goalStep(["YC9"]),
     {
       id: "dudoan", stage: "truoc", act: "1.1", type: "predict", kind: "cau-hoi", yc: ["YC9", "YC12"], sgk: "tr. 104–108",
       title: "Phiếu dự đoán", minutes: 4,
@@ -365,6 +366,7 @@ export const B23: Lesson = {
       ask: "Vận dụng: ngoài đời em có thể gặp nguồn phóng xạ hoặc biển cảnh báo ở đâu? Chọn một nơi, cho biết nơi đó dùng tia nào và em giữ an toàn bằng cách nào.",
       teacher: "In khổ A3 dán ở lớp, hoặc chiếu lại trong 2 phút đầu tiết sau.",
     },
+    mistakeLog(["YC9"]),
     {
       id: "phantu", stage: "sau", act: "3.2", type: "reflect", kind: "cau-hoi", yc: ["YC9"], recall: ["dudoan.muoi", "dudoan.muoi.lido", "dudoan.tamtram"],
       title: "Phản tư: bằng chứng nào từ mô phỏng làm em đổi cách hiểu?", minutes: 7,

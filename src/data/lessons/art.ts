@@ -42,6 +42,6 @@ const BLOCK: Record<string, ArtName> = {
   "B24.dudoan": "thap-lam-mat", "B24.phim": "bia-24", "B24.lo": "lo-phan-ung", "B24.bavong": "nha-may", "B24.nhamay": "mot-nam", "B24.bando": "so-do-tu-duy", "B24.hoidong": "hoi-dong", "B24.tinhhuong": "sieu-thi", "B24.infographic": "cong-suat",
   "B25.dudoan": "bang-so-do", "B25.phim": "bia-25", "B25.sodo": "duong-phan-ra", "B25.baitap": "mau-go", "B25.trochoi": "dau-truong", "B25.vandung": "chieu-xa",
 };
-const SHARED: Record<string, ArtName> = { quiz: "quiz-nhanh", hoi: "gui-cau-hoi", nhanh: "re-nhanh", phantu: "phan-tu", baigiang: "bai-giang" };
+const SHARED: Record<string, ArtName> = { muctieu: "muc-tieu", soloi: "so-loi", quiz: "quiz-nhanh", hoi: "gui-cau-hoi", nhanh: "re-nhanh", phantu: "phan-tu", baigiang: "bai-giang" };
 export const itemArt = (code: LessonCode, block: string, item: string): ArtName | undefined => ITEM[`${code}.${block}.${item}`];
 export const blockArt = (code: LessonCode, block: string): ArtName => BLOCK[`${code}.${block}`] ?? SHARED[block] ?? COVER[code];
