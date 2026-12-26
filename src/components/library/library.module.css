@@ -59,7 +59,8 @@
 .more button { min-height: 52px; padding: 0 24px; border: 2px solid var(--text-primary); border-radius: 14px; background: var(--gamma-glow); color: var(--text-primary); font: inherit; font-size: 1.0625rem; font-weight: 600; cursor: pointer; }
 
 /* ---------- Thanh bài dạy đang ghép ---------- */
-.basket { position: fixed; left: 50%; bottom: 18px; z-index: 40; display: flex; align-items: center; gap: 22px; padding: 10px 10px 10px 22px; border: 2px solid var(--text-primary); border-radius: 18px; background: var(--bg-surface); box-shadow: 5px 5px 0 var(--text-primary); transform: translateX(-50%); }
+/* Thanh bài đang ghép: sát đáy, rộng bằng danh sách, nên không che lửng lơ lên nút của một món nào. Cuộn hết danh sách thì thanh nằm lại dưới món cuối. */
+.basket { position: sticky; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 22px; margin-top: 24px; padding: 10px 12px 10px 24px; border: 2px solid var(--text-primary); border-bottom-width: 0; border-radius: 18px 18px 0 0; background: var(--bg-surface); box-shadow: 0 -6px 18px rgb(23 33 74 / 14%); }
 .basket p { display: flex; align-items: baseline; gap: 10px; margin: 0; white-space: nowrap; } .basket b { font-size: 1.125rem; } .basket span { color: var(--text-secondary); }
 .basket a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 12px; background: var(--text-primary); color: #fff; font-weight: 600; white-space: nowrap; }
 .basket a:hover { background: var(--color-primary-hover); }
@@ -99,7 +100,7 @@
   .words { aspect-ratio: auto; min-height: 92px; } .words > span { -webkit-line-clamp: 6; }
   .shot, .nucleus { aspect-ratio: 2 / 1; }
   .narrow { gap: 10px; } .narrow label { flex: 1 1 140px; } .narrow select { width: 100%; max-width: none; } .narrow p { flex-basis: 100%; margin: 0; line-height: 1.5; }
-  .basket { left: 12px; right: 12px; bottom: 12px; justify-content: space-between; gap: 10px; padding-left: 16px; transform: none; } .basket p { flex-direction: column; gap: 0; line-height: 1.3; }
+  .basket { gap: 10px; padding: 8px 8px 8px 16px; } .basket p { flex-direction: column; gap: 0; line-height: 1.3; }
   .dialog { width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; border: 0; border-radius: 0; } .sheet { height: 100dvh; max-height: none; }
   .sheet > header { padding: 12px 16px 8px; } .sheet > header h2 { font-size: 1.25rem; } .body { padding: 4px 16px 14px; } .sheet > footer { padding: 10px 16px; gap: 8px; }
   .sheet > footer :is(button, summary) { padding: 0 13px; } .turn { margin-left: 0; }

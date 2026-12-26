@@ -15,6 +15,8 @@ import { ENTRIES } from "./load";
 import styles from "./library.module.css";
 
 const fold = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
+/* Trong mỗi ngăn, phim trọn vẹn và hoạt động lớn của bài đứng trước các món nhỏ. Riêng ngăn câu hỏi thì câu rời đứng trước. */
+const whole = (e: Entry) => e.kind === "e" && e.shelf !== "cau-hoi" ? 0 : 1, SORTED = [...ENTRIES].sort((a, b) => whole(a) - whole(b));
 const WORDS = new Map(ENTRIES.map(e => [e.id, fold(`${e.title} ${e.about} ${KINDS[e.kind].name} ${SHELVES[e.shelf]} ${e.topic ? TOPICS[e.topic].name : ""}`)]));
 const SHELF_IDS = Object.keys(SHELVES) as Shelf[], STEP = 24;
 /** Món chữ: mặt thẻ in luôn câu hỏi, đọc lướt là chọn được. */
@@ -41,7 +43,7 @@ export function Library() {
   const results = useRef<HTMLDivElement>(null);
 
   /* Mỗi hàng lọc chỉ đưa ra lựa chọn còn món, nên không bao giờ bấm vào ngõ cụt. */
-  const inLesson = useMemo(() => ENTRIES.filter(e => !lesson || e.lesson === lesson || (e.lesson === 0 && e.kind !== "e")), [lesson]);
+  const inLesson = useMemo(() => SORTED.filter(e => !lesson || e.lesson === lesson || (e.lesson === 0 && e.kind !== "e")), [lesson]);
   const inShelf = useMemo(() => inLesson.filter(e => !shelf || e.shelf === shelf), [inLesson, shelf]);
   const kinds = useMemo(() => [...new Set(inShelf.map(e => e.kind))], [inShelf]), kind = kinds.includes(filter.dang as KindId) ? filter.dang : "";
   const inKind = useMemo(() => inShelf.filter(e => !kind || e.kind === kind), [inShelf, kind]);

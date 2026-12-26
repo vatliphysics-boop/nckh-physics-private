@@ -1,6 +1,7 @@
 /* Nội dung của từng bước. Khung trang nằm ở step.module.css. */
 .teacher { margin: 0 0 18px; padding: 14px 18px; border-radius: var(--radius-md); background: var(--gamma-soft); font-size: 1rem; }
 .teacher p { margin: 0 0 6px; font-size: 1rem; line-height: 1.6; }
+.teacher .swap { margin: 10px 0 0; } .swap a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .teacher ul { list-style: disc; margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: .9688rem; }
 
 /* ---------- Câu hỏi ---------- */

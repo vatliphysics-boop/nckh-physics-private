@@ -1,6 +1,8 @@
 .band { background: var(--plate); color: var(--plate-text); }
 .bandInner { max-width: var(--content-width); margin: 0 auto; padding: 34px 20px 36px; }
 .band h1 { margin: 0 0 10px; color: var(--plate-text); font-family: var(--font-display); font-weight: 800; font-size: clamp(2.125rem, 5vw, 3.75rem); line-height: 1.05; letter-spacing: 0; }
+/* Trang tra cứu, trang công cụ: tên và một câu dẫn chung một dòng, nhường chỗ cho phần làm việc. */
+.band[data-slim] .bandInner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding-block: 20px 22px; } .band[data-slim] h1 { margin: 0; font-size: clamp(1.875rem, 3.4vw, 2.75rem); } .band[data-slim] .crumb { flex-basis: 100%; max-width: none; margin-bottom: 0 !important; }
 .band p { margin: 0; max-width: 62ch; font-size: 1.125rem; line-height: 1.6; color: var(--plate-text); }
 .start { display: inline-flex; align-items: center; min-height: 46px; margin-top: 18px; padding: 8px 18px; border-radius: var(--radius-sm); background: var(--gamma-glow); color: var(--text-primary); font-weight: 600; font-size: 1.0312rem; line-height: 1.35; }
 .start:hover { background: #ffd673; }
@@ -37,6 +39,7 @@
 .done[hidden] { display: none; }
 .form .done { margin: 0; }
 .inside { margin-top: 16px; }
+.own { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 28px; align-items: center; } .own p { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: var(--text-secondary); } .own p:last-child { display: flex; flex-wrap: wrap; gap: 10px; }
 .panel { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 20px 22px; }
 .panel h3 { margin: 0 0 8px; font-size: 1.1875rem; font-weight: 600; letter-spacing: 0; }
 .panel h3 { font-size: 1.3125rem; font-weight: 700; }
@@ -212,6 +215,7 @@
   .prep { grid-template-columns: minmax(0, 1fr); }
   .prep > form { grid-column: 1; grid-row: auto; }
   .rows li { grid-template-columns: minmax(0, 1fr); }
+  .own { grid-template-columns: minmax(0, 1fr); }
   .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .folds { grid-template-columns: minmax(0, 1fr); }
 }

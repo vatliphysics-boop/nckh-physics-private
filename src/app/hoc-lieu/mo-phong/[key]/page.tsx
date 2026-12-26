@@ -14,7 +14,7 @@ export default async function SimulationPage({ params }: Props) {
   const item = find((await params).key);
   if (!item) notFound();
   return <PublicShell>
-    <header className={styles.band}><div className={styles.bandInner}><p className={styles.crumb}><Link href="/hoc-lieu?loai=mo-phong">Kho học liệu</Link> / Mô phỏng</p><h1>{item.title}</h1><p>{item.about}</p></div></header>
+    <header className={styles.band} data-slim><div className={styles.bandInner}><p className={styles.crumb}><Link href="/hoc-lieu?loai=mo-phong">Kho học liệu</Link> / Mô phỏng</p><h1>{item.title}</h1><p>{item.about}</p></div></header>
     <div className={styles.wrap}><section className={styles.section}><SimulationView name={item.key} /></section></div>
   </PublicShell>;
 }

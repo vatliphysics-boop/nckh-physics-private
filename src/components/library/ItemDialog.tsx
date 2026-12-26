@@ -30,7 +30,7 @@ export function ItemDialog({ entry, picked, onClose, onBack, onNext }: { entry: 
       <header><div><p>{[`${kind.name}, ${entry.lesson ? `bài ${entry.lesson}` : "cả chương"}`, entry.topic && TOPICS[entry.topic].name, entry.level && `Mức ${LEVELS[entry.level]}`].filter(Boolean).join(". ")}</p><h2 id="ten-mon" className={"ndsp".includes(entry.kind) ? "sr-only" : undefined}><Rich text={entry.title} /></h2></div>
         <button type="button" className={styles.close} onClick={() => box.current?.close()}>Đóng</button></header>
       <div className={styles.body}>
-        {item ? <ItemBody item={item} mode="xem" open={open} value={value} onValue={setValue} /> : failed ? <p role="alert">Chưa tải được món này. Kiểm tra mạng rồi <button type="button" onClick={retry}>thử lại</button>.</p> : !ready && <p role="status">Đang mở…</p>}
+        {item ? <ItemBody item={item} art={entry.art} mode="xem" open={open} value={value} onValue={setValue} /> : failed ? <p role="alert">Chưa tải được món này. Kiểm tra mạng rồi <button type="button" onClick={retry}>thử lại</button>.</p> : !ready && <p role="status">Đang mở…</p>}
         {item && <p className={styles.usage}>{kind.use}{item.trang > 0 && ` Sách giáo khoa trang ${item.trang}.`}</p>}
       </div>
       <footer>

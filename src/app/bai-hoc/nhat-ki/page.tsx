@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Nhật kí tự học", description:
 
 export default function JournalPage() {
   return <PublicShell>
-    <header className={styles.band}><div className={styles.bandInner}><p className={styles.crumb}><Link href="/bai-hoc">Bài học</Link> / Nhật kí</p><h1>Nhật kí tự học của em</h1><p>Web tự gom lại từ bài em làm trên máy này: em đặt mục tiêu gì, từng sai ở đâu, đã sửa thế nào.</p></div></header>
+    <header className={styles.band} data-slim><div className={styles.bandInner}><p className={styles.crumb}><Link href="/bai-hoc">Bài học</Link> / Nhật kí</p><h1>Nhật kí tự học của em</h1><p>Web tự gom lại từ bài em làm trên máy này: em đặt mục tiêu gì, từng sai ở đâu, đã sửa thế nào.</p></div></header>
     <MyJournal />
   </PublicShell>;
 }

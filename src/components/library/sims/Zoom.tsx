@@ -33,7 +33,7 @@ export function Zoom() {
     <Stage draw={draw} label={`${now_.title}, bề ngang khung nhìn ${now_.size}`} />
     <div className={styles.panel}>
       <div className={lesson.actions}><button type="button" className={lesson.primary} disabled={level === LEVELS.length - 1} onClick={() => go(level + 1)}>Phóng to nữa</button><button type="button" className={lesson.quiet} disabled={!level} onClick={() => go(level - 1)}>Lùi ra</button></div>
-      <div role="status"><h3 style={{ margin: "0 0 6px", fontSize: "1.375rem" }}>{now_.title}</h3><p><Rich text={now_.text} /></p></div>
+      <div role="status"><p style={{ margin: "0 0 6px", fontSize: "1.375rem", fontWeight: 700 }}>{now_.title}</p><p><Rich text={now_.text} /></p></div>
       <ol className={styles.tray} style={{ margin: 0, padding: 0, listStyle: "none", gridTemplateColumns: "1fr" }}>{LEVELS.map((l, i) => <li key={l.title}><button type="button" aria-pressed={level === i} onClick={() => go(i)} style={{ width: "100%", gridTemplateColumns: "1fr auto", justifyItems: "start", minHeight: 44, padding: "6px 14px" }}><b>{l.title}</b><span style={{ fontSize: ".9688rem" }}><Rich text={l.size} /></span></button></li>)}</ol>
       <p className={lesson.hint}>Hình tượng trưng. Electron không phải những chấm đứng yên, còn màu sắc là quy ước.</p>
     </div>

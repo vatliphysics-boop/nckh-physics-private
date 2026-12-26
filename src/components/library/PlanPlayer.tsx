@@ -50,7 +50,7 @@ export function PlanPlayer() {
     window.addEventListener("keydown", keys); return () => window.removeEventListener("keydown", keys);
   });
 
-  if (!picks.length) return <div className={styles.lost}><h1>Link này chưa có món nào</h1><p>Có thể link bị cắt mất một đoạn khi gửi. Thầy cô mở lại trang Ghép bài dạy rồi chép link lần nữa.</p><p><Link href="/hoc-lieu">Vào kho học liệu</Link></p></div>;
+  if (!picks.length) return <main className={styles.lost}><h1>Link này chưa có món nào</h1><p>Có thể link bị cắt mất một đoạn khi gửi. Thầy cô mở lại trang Ghép bài dạy rồi chép link lần nữa.</p><p><Link href="/hoc-lieu">Vào kho học liệu</Link></p></main>;
   const mine = (id: string) => (present ? shown : saved.answers)[id], secret = entry?.kind === "l", heading = !entry || "ndspk".includes(entry.kind) ? "" : secret ? "Tìm lỗi trong lời giải" : entry.title;
   const next = <button type="button" className={styles.next} disabled={at >= end} onClick={() => { if (!present && pick) change({ seen: { ...saved.seen, [pick.id]: true } }); turn(at + 1); }}>{!present && at === picks.length - 1 ? "Xem kết quả" : "Tiếp"}</button>;
   const dots = <nav className={styles.dots} aria-label="Các món trong bài">{picks.map((p, i) => <button key={p.id} type="button" aria-current={i === at ? "step" : undefined} data-done={!present && (saved.first[p.id] !== undefined || saved.seen[p.id]) || undefined} aria-label={`Món ${i + 1}: ${KINDS[entryOf(p.id)!.kind].name}`} onClick={() => turn(i)}>{i + 1}</button>)}{!present && <button type="button" className={styles.finish} aria-current={at === picks.length ? "step" : undefined} onClick={() => turn(picks.length)}>Kết quả</button>}</nav>;
@@ -65,8 +65,8 @@ export function PlanPlayer() {
       {pick && entry ? <>
         <p className={styles.kind}>{KINDS[entry.kind].name}</p>{heading && <h2><Rich text={heading} /></h2>}
         {entry.href ? <div className={styles.away}><div className={styles.awayArt}><Face entry={entry} eager /></div><div><p>{entry.about}</p><a className={styles.next} href={entry.href} target="_blank" rel="noreferrer">Mở ra làm</a></div></div>
-          : item ? present ? <ItemBody key={pick.id} item={item} mode="chieu" open={open} value={mine(pick.id)} onValue={value => setShown({ ...shown, [pick.id]: value })} />
-            : <ItemWork key={pick.id} item={item} value={mine(pick.id)} first={saved.first[pick.id]} onValue={value => change({ answers: { ...saved.answers, [pick.id]: value } })} onCheck={value => change({ first: { ...saved.first, [pick.id]: value } })} />
+          : item ? present ? <ItemBody key={pick.id} item={item} art={entry.art} mode="chieu" open={open} value={mine(pick.id)} onValue={value => setShown({ ...shown, [pick.id]: value })} />
+            : <ItemWork key={pick.id} item={item} art={entry.art} value={mine(pick.id)} first={saved.first[pick.id]} onValue={value => change({ answers: { ...saved.answers, [pick.id]: value } })} onCheck={value => change({ first: { ...saved.first, [pick.id]: value } })} />
           : failed ? <p role="alert">Chưa tải được món này. Kiểm tra mạng rồi <button type="button" className={styles.retry} onClick={retry}>thử lại</button>.</p> : !ready ? <p role="status">Đang mở…</p> : <p>Món này không còn trong kho.</p>}
       </> : <Result plan={plan.name} picks={picks.map(p => p.id)} items={items} work={saved} setCode={code => change({ code })} go={turn} />}
     </main>
