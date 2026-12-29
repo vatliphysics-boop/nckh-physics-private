@@ -44,8 +44,9 @@ export function PlanPlayer() {
   /* Dải số dài hơn màn hình điện thoại thì luôn cuộn tới món đang làm. */
   useEffect(() => { const strip = stage.current?.querySelector<HTMLElement>("nav"), now = strip?.querySelector<HTMLElement>("[aria-current]"); if (strip && now) strip.scrollLeft = now.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + now.clientWidth / 2; }, [at]);
   /* Chiếu lên lớp mà phải cuộn thì bất tiện: món dài hơn màn thì chữ thu từng nấc cho vừa, nhỏ nhất còn 70%.
-     Thầy cô đã tự phóng to trình duyệt thì thôi. Mô phỏng, phim, hình có khung riêng nên không cần. */
-  const texty = !!entry && !"oaie".includes(entry.kind);
+     Thầy cô đã tự phóng to trình duyệt thì thôi. Phim, hình có khung riêng nên không cần. Mô phỏng thì thu cả khung,
+     và thu thêm khi lời nhận xét hiện ra làm khung dài hơn; đã thu thì không phình lại để hình khỏi nhảy. */
+  const texty = !!entry && !"oaie".includes(entry.kind), lab = entry?.kind === "o";
   useLayoutEffect(() => {
     const node = board.current; if (!present || !texty || !node) return;
     const zoom = window.devicePixelRatio;
@@ -53,6 +54,14 @@ export function PlanPlayer() {
     fit(); const late = setTimeout(fit, 350); window.addEventListener("resize", fit);
     return () => { clearTimeout(late); window.removeEventListener("resize", fit); node.style.removeProperty("--fit"); };
   }, [present, texty, at, open, item]);
+  useLayoutEffect(() => {
+    const node = board.current; if (!present || !lab || !node) return;
+    const zoom = window.devicePixelRatio; let k = 1;
+    const fit = () => { if (window.devicePixelRatio > zoom * 1.05) { node.style.setProperty("--shrink", "1"); return; } while (k > .68 && document.documentElement.scrollHeight > window.innerHeight + 1) { k -= .02; node.style.setProperty("--shrink", k.toFixed(2)); } };
+    const again = () => { k = 1; node.style.setProperty("--shrink", "1"); fit(); }, watch = new ResizeObserver(fit);
+    fit(); watch.observe(node); window.addEventListener("resize", again);
+    return () => { watch.disconnect(); window.removeEventListener("resize", again); node.style.removeProperty("--shrink"); };
+  }, [present, lab, at, item]);
   useEffect(() => {
     if (!present) return;
     const keys = (event: KeyboardEvent) => {
@@ -75,7 +84,7 @@ export function PlanPlayer() {
       {!present && <p className={styles.whole}>{picks.length} món, khoảng {minutesOf(picks)} phút</p>}
     </header>
     {!present && dots}
-    <main className={styles.item} ref={board}>
+    <main className={styles.item} data-lab={lab || undefined} ref={board}>
       {pick && entry ? <>
         <p className={styles.kind}>{KINDS[entry.kind].name}</p>{heading && <h2><Rich text={heading} /></h2>}
         {entry.href ? <div className={styles.away}><div className={styles.awayArt}><Face entry={entry} eager /></div><div><p>{entry.about}</p><a className={styles.next} href={entry.href} target="_blank" rel="noreferrer" onClick={() => { if (!present) change({ seen: { ...saved.seen, [pick.id]: true } }); }}>Mở ra làm</a></div></div>

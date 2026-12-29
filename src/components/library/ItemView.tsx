@@ -124,7 +124,7 @@ function Body({ item, mode, open: show, value, onValue, onSeen }: Props) {
     case "k": return <><p className={styles.term}><Rich text={item.ten} /></p><Answer show={show}><p className={styles.meaning}><Rich text={item.nghia} /></p></Answer></>;
     case "i": return <figure className={styles.picture}><Art name={item.hinh as ArtName} eager wide="(max-width: 700px) 92vw, 900px" /><figcaption><Ask>{item.hoi}</Ask></figcaption></figure>;
     case "a": return <figure className={styles.picture}><video src={item.tep} poster={item.tep.replace(".mp4", ".webp")} autoPlay muted loop={mode !== "lam"} playsInline controls aria-label={item.ten} onEnded={onSeen && (event => { const film = event.currentTarget; if (playedThrough(film.played, film.duration)) onSeen(); })} /><figcaption><Ask>{item.hoi}</Ask><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></figcaption></figure>;
-    case "o": return <><Ask>{item.hoi}</Ask><SimulationView name={item.moPhong} /><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></>;
+    case "o": return <div className={styles.trial}><Ask>{item.hoi}</Ask><div className={styles.lab}><SimulationView name={item.moPhong} /></div><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></div>;
   }
 }
 /** Loại món có phần đáp án để giấu đi. */

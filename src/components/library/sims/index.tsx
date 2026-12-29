@@ -7,6 +7,8 @@ import styles from "@/components/lesson/sims/sims.module.css";
 const loading = () => <p className={styles.loading}>Đang mở mô phỏng…</p>;
 /** Mô phỏng riêng của kho, khoá trùng với cột đầu trong scripts/kho/nguon/mo-phong.txt. */
 const SIMS: Record<string, ComponentType> = {
+  "hat-nhan-3d": dynamic(() => import("./Spin").then(m => m.Spin), { ssr: false, loading }),
+  "nuclear_fission": dynamic(() => import("./Split").then(m => m.Split), { ssr: false, loading }),
   "phong-to-nguyen-tu": dynamic(() => import("./Zoom").then(m => m.Zoom), { ssr: false, loading }),
   "tong-hop-hat-nhan": dynamic(() => import("./Fusion").then(m => m.Fusion), { ssr: false, loading }),
   "gieo-dong-xu": dynamic(() => import("./Toss").then(m => m.Toss), { ssr: false, loading }),

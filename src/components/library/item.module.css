@@ -93,3 +93,8 @@
   .equation { font-size: 1.25em; padding: .7em .6em; }
   .face img { width: 11em; }
 }
+/* Chiếu mô phỏng: cả khung thu lại vừa một màn, xem PlanPlayer. Gợi ý hiện ngay dưới câu hỏi, khỏi đẩy khung dài thêm. */
+:global([data-present]) .trial { display: flex; flex-direction: column; } :global([data-present]) .trial > .lab { order: 1; } :global([data-present]) .trial > :not(.lab) { margin-top: 0; margin-bottom: .4em; }
+:global([data-present]) .lab { zoom: var(--shrink, 1); }
+:global([data-present]) .lab > div { margin-bottom: 6px; }
+:global([data-present]) .trial .answer { margin: 0; padding: .3em .8em; border-radius: .6em; font-size: .92em; } :global([data-present]) .trial .answer :is(b, p) { display: inline; line-height: 1.4; } :global([data-present]) .trial .answer > b::after { content: ": "; }

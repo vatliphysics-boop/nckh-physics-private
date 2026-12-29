@@ -1,5 +1,14 @@
 /** Phép tính của các mô phỏng trong kho. Phần vẽ nằm ở src/components/library/sims. */
 
+/* ---------- Hạt nhân để xoay và đếm ---------- */
+export const NUCLEI = [{ id: "He4", name: "Helium-4", kh: "He", a: 4, z: 2 }, { id: "C12", name: "Carbon-12", kh: "C", a: 12, z: 6 }, { id: "C14", name: "Carbon-14", kh: "C", a: 14, z: 6 }, { id: "U235", name: "Uranium-235", kh: "U", a: 235, z: 92 }, { id: "U238", name: "Uranium-238", kh: "U", a: 238, z: 92 }] as const;
+/** Bán kính theo SGK: R = 1,2·10⁻¹⁵·A^(1/3) m, tính bằng 10⁻¹⁵ m. */
+export const radiusFm = (a: number) => 1.2 * Math.cbrt(a);
+
+/* ---------- Một phân hạch ---------- */
+/** Phương trình ví dụ của SGK trang 100: uranium-235 nuốt một neutron rồi vỡ thành yttrium-95, iodine-138 và ba neutron. */
+export const FISSION = { target: { kh: "U", a: 235, z: 92 }, middle: { kh: "U", a: 236, z: 92 }, light: { kh: "Y", a: 95, z: 39 }, heavy: { kh: "I", a: 138, z: 53 }, free: 3 } as const;
+
 /* ---------- Gieo đồng xu, xúc xắc thay cho phân rã ---------- */
 export const TOSS = { xu: { name: "Đồng xu", gone: "ra mặt sấp", chance: 1 / 2 }, xucxac: { name: "Xúc xắc", gone: "ra mặt số 1", chance: 1 / 6 } } as const;
 export type TossKind = keyof typeof TOSS;

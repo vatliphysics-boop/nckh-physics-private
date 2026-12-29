@@ -51,7 +51,7 @@
 .report { margin: 0 0 16px; padding: 14px 16px; border: 1px solid var(--border-dark); border-radius: 12px; background: var(--bg-surface); font: inherit; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; } .resultActions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* Khi chiếu: chữ phóng theo bề ngang màn chiếu, cả món phóng theo vì mọi cỡ trong món tính bằng em. */
-.player[data-present] .item { max-width: 1500px; font-size: calc(clamp(1.25rem, 1.75vw, 2.125rem) * var(--fit, 1)); padding-top: 6px; } .player[data-present] .item > h2 { margin-bottom: .5em; font-size: 1.4em; } .player[data-present] .kind { display: none; }
+.player[data-present] .item { max-width: 1500px; font-size: calc(clamp(1.25rem, 1.75vw, 2.125rem) * var(--fit, 1)); padding-top: 6px; } .player[data-present] .item > h2 { margin-bottom: .5em; font-size: 1.4em; } .player[data-present] .kind { display: none; } .player[data-present] .item[data-lab] > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .player[data-present] .top { padding-left: 24px; padding-right: 24px; } .bar .dots { flex: 1; min-width: 0; padding: 0; justify-content: safe center; } .player[data-present] .top { padding-top: 10px; padding-bottom: 10px; } .player[data-present] .bar > div { max-width: none; }
 :is(.next, .back, .show, .go, .wide, .dots button, .recipes button, .timer button, .retry):focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
 

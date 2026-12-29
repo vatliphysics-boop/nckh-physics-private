@@ -2,11 +2,17 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import names from "@/data/kho/mo-phong.json";
-import { c14Age, c14Left, doseOf, doseRate, fusionsPerSecond, halfTurns, RATE_1M, rayBetween, reactivity, SHIELDS, TOSS, tossOnce, tubeLeft, TUBES, URANIUM_CHAIN } from "@/lib/library/sims";
+import { c14Age, c14Left, FISSION, NUCLEI, radiusFm, doseOf, doseRate, fusionsPerSecond, halfTurns, RATE_1M, rayBetween, reactivity, SHIELDS, TOSS, tossOnce, tubeLeft, TUBES, URANIUM_CHAIN } from "@/lib/library/sims";
 
 const near = (a: number, b: number, share = .02) => assert.ok(Math.abs(a - b) <= Math.abs(b) * share, `${a} khác ${b}`);
 const random = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 
+test("the fission example keeps both sums and the nuclei to count are written correctly", () => {
+  const { target, middle, light, heavy, free } = FISSION;
+  assert.equal(target.a + 1, middle.a); assert.equal(light.a + heavy.a + free, middle.a); assert.equal(light.z + heavy.z, middle.z); assert.equal(target.z, middle.z);
+  assert.deepEqual(NUCLEI.map(x => [x.id, x.a - x.z]), [["He4", 2], ["C12", 6], ["C14", 8], ["U235", 143], ["U238", 146]]); for (const x of NUCLEI) assert.ok(x.id === `${x.kh}${x.a}` && x.name.endsWith(String(x.a)));
+  near(radiusFm(27), 3.6); near(radiusFm(238), 7.44);
+});
 test("tossing follows its chance and never brings a decayed item back", () => {
   near(halfTurns(TOSS.xu.chance), 1); near(halfTurns(TOSS.xucxac.chance), 3.8);
   for (const { chance } of Object.values(TOSS)) {
