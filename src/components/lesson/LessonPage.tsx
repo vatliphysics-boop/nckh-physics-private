@@ -107,6 +107,16 @@ function TeacherNote({ block, code }: { block: Block; code: LessonCode }) {
   </aside>;
 }
 
+/** Màn chiếu cuối: lớp nhìn lại những việc đã làm, biết phải nộp bài ở đâu. Ô nhập mã số chỉ có trên máy học sinh. */
+function ClassEnd({ steps, stage, headingId }: { steps: Step[]; stage: Stage; headingId: string }) {
+  return <div className={shell.end}>
+    <h2 id={headingId} tabIndex={-1}>Hết phần {STAGES.find(s => s.id === stage)!.name.toLowerCase()}</h2>
+    <p>Các em mở lại bài trên máy của mình, xem bước nào còn trống thì làm nốt, rồi bấm <b>Nộp bài</b>.</p>
+    <ol>{steps.filter(s => s.block && !s.block.extra).map(s => <li key={s.id}><Art name={s.art} plain wide="220px" /><b>{s.title}</b></li>)}</ol>
+    {stage !== "sau" && <p>Thầy cô vào trang Giáo viên, chọn phần {stage === "truoc" ? "Trên lớp" : "Sau giờ"} rồi gửi link cho lớp.</p>}
+  </div>;
+}
+
 /** Mỗi chặng là một chuỗi bước. Màn hình chỉ hiện một bước, bước đã mở vẫn được giữ nguyên khi quay lại. */
 export function LessonPage({ code, stage, klass, deployment, teacherView, startPresent }: { code: LessonCode; stage: Stage; klass?: string; deployment?: string; teacherView?: boolean; /** Mở ra là trình chiếu ngay, dùng cho nút ở trang giáo viên. */ startPresent?: boolean }) {
   const lesson = LESSONS[code], work = useWork(code), hash = useHash();
@@ -257,7 +267,8 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
             {teacher && !present && <TeacherNote block={step.block} code={code} />}
             <div hidden={present && closing === step.id}><Body block={step.block} work={work} lesson={lesson} /></div>
             {keyPointsOf(code, step.block) && <KeyPoints lines={keyPointsOf(code, step.block)!} leader={teacher || present} open={closing === step.id} done={finished(step)} onToggle={present ? undefined : () => setClosing(closing === step.id ? null : step.id)} />}
-          </> : <SubmitPanel lesson={lesson} stage={stage} work={work} headingId={`${step.id}-t`} />}
+          </> : present ? <ClassEnd steps={steps} stage={stage} headingId={`${step.id}-t`} />
+            : <SubmitPanel lesson={lesson} stage={stage} work={work} headingId={`${step.id}-t`} />}
         </section>)}
         <details className={shell.more}><summary>{pupil ? "Mục tiêu bài học và phiếu giấy" : "Mục tiêu bài học và công cụ cho thầy cô"}</summary>{goals}<div className={shell.tools}>{tools}</div></details>
       </div>
@@ -282,7 +293,7 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
         {following && (current.block?.type === "group" || stuck) && <button type="button" onClick={() => letIn(following.id)}>{current.block?.type === "group" ? "Nhóm làm trên máy khác? Đi tiếp" : "Bị kẹt? Để lại, làm bước sau"}</button>}
       </p>}
       {need ? null : current.id === SUBMIT && gate >= 0 ? <button type="button" className={shell.next} data-quiet onClick={() => move(steps[gate].id)}><span>Còn bước {gate + 1} chưa xong</span><span aria-hidden="true">←</span></button>
-        : !onward ? <button type="button" className={shell.next} data-quiet={!finished(current)} onClick={() => move(following.id)}><span>Bước tiếp theo</span><span aria-hidden="true">→</span></button>
+        : !onward ? <button type="button" className={shell.next} data-quiet={!free && !finished(current)} onClick={() => move(following.id)}><span>Bước tiếp theo</span><span aria-hidden="true">→</span></button>
         : nextStage ? <Link className={shell.next} data-quiet={current.id === SUBMIT} href={`/bai-hoc/${code}?giai-doan=${nextStage.id}`}><span>Phần {nextStage.name.toLowerCase()}</span><span aria-hidden="true">→</span></Link>
         : nextLesson ? <Link className={shell.next} data-quiet={current.id === SUBMIT} href={`/bai-hoc/${nextLesson.code}`}><span>Sang bài {nextLesson.code.slice(1)}</span><span aria-hidden="true">→</span></Link>
         : <Link className={shell.next} data-quiet href="/bai-hoc"><span>Về danh sách bài</span></Link>}

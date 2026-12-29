@@ -9,7 +9,7 @@ import { setIdentity, useIdentity } from "@/components/lesson/work";
 import { tidyClass } from "@/lib/lesson/class-view";
 import { CLASS_PATTERN, classLink, deploymentId } from "@/lib/lesson/submission";
 import { STAGES, type LessonCode, type Stage } from "@/lib/lesson/types";
-import { LESSON_PLANS } from "./plans";
+import { LESSON_PLANS, readable } from "./plans";
 import { QrCode } from "./QrCode";
 import styles from "./teacher.module.css";
 
@@ -20,8 +20,8 @@ const onPhone = () => window.matchMedia("(pointer: coarse)").matches, canSend = 
 function message(code: LessonCode, stage: Stage, link: string, sheet: boolean) {
   const lesson = LESSONS[code], name = `bài ${code.slice(1)}, ${lesson.title}`, end = sheet ? "Làm xong các em bấm Nộp bài." : "Làm xong các em bấm Nộp bài, rồi gửi mã kết quả cho thầy cô.";
   if (stage === "trong") return `Các em mở link này để làm việc nhóm trong tiết học ${name}:\n${link}`;
-  if (stage === "sau") return `Các em làm phần sau giờ của ${name} (${lesson.minutes.sau}):\n${link}\n${end}`;
-  return `Các em làm phần trước giờ của ${name} (${lesson.minutes.truoc}), xong trước buổi học tới:\n${link}\n${end}\nBạn nào không có máy thì đọc bài ${code.slice(1)} trong sách giáo khoa và làm phiếu giấy.`;
+  if (stage === "sau") return `Các em làm phần sau giờ của ${name} (${lesson.minutes.sau}):\n${link}\nXong bước nào thì bước kế mới mở. ${end}`;
+  return `Các em làm phần trước giờ của ${name} (${lesson.minutes.truoc}), xong trước buổi học tới:\n${link}\nCác em xem hết phim, làm xong bước nào thì bước kế mới mở. ${end}\nBạn nào không có máy thì đọc bài ${code.slice(1)} trong sách giáo khoa và làm phiếu giấy.`;
 }
 
 export function PrepareLesson() {
@@ -62,6 +62,7 @@ export function PrepareLesson() {
         <h4 id="viec-1"><i>1</i>Tải giáo án<small>Trước tiết học một tuần</small></h4>
         <ul className={styles.files}>{files.map(file => <li key={file.name}><a href={file.href} onClick={() => setTaken(file.print ? null : file.name)} {...(file.print ? { target: "_blank", rel: "noreferrer" } : { download: true })}>
           <Art name={file.art} plain wide="(max-width: 700px) 100px, 200px" /><b>{file.name}</b><span>{file.about}</span></a></li>)}</ul>
+        <p className={styles.small}>Muốn đọc ngay, không cần Word: <a className={styles.inline} href={readable(plan.file)} target="_blank" rel="noreferrer">giáo án (PDF)</a>, <a className={styles.inline} href={readable(plan.appendix)} target="_blank" rel="noreferrer">phụ lục có đáp án (PDF)</a>.</p>
         <p role="status" className={styles.done} hidden={!taken}>{taken && `Đang tải ${taken.toLowerCase()} bài ${number}. Tệp nằm trong thư mục Tải xuống (Downloads) của máy, mở bằng Word.`}</p>
       </section>
       <form className={`${styles.panel} ${styles.form}`} aria-labelledby="viec-2" onSubmit={e => e.preventDefault()}>

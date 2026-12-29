@@ -19,7 +19,7 @@ export const build = () => [
     ["1. Quy trình thiết kế và bộ học liệu số", `Web: 5 bài, 5 phim hoạt hình, kho ${Math.floor(KHO.length / 100) * 100 > 999 ? "hơn 1 000" : KHO.length} học liệu để giáo viên tự chọn và ghép thành bài dạy. Quy trình 6 bước: Hướng dẫn dùng AI, mục 1. Cách dùng web: cuốn hướng dẫn 21 trang, có hình từng bước`, "Thẩm định"],
     ["2. Hướng dẫn dùng AI tạo sinh", "Tệp Hướng dẫn dùng AI tạo sinh để tạo học liệu số: câu lệnh mẫu cho 9 loại, bảng kiểm, hồ sơ kiểm duyệt", "Cô Nhị góp ý"],
     ["3. Ba kế hoạch dạy học", ["Năm giáo án, mỗi bài một giáo án, xếp vào ba kế hoạch bài dạy:", "- KHBD 1: bài 21; bài 22 (tiết 1, 2)", "- KHBD 2: bài 23", "- KHBD 3: bài 22 (tiết 3); bài 24; bài 25"], "Cô Nhị duyệt, giáo viên dạy thử"],
-    ["4. Bộ công cụ đánh giá năng lực tự học", "Phương án thực nghiệm, Phụ lục 1–9; các dòng TH1–TH10 trong rubric ở cuối từng giáo án", "Bốn bước thẩm định ở mục III.5"],
+    ["4. Bộ công cụ đánh giá năng lực tự học", "Bộ công cụ thực nghiệm sư phạm: bảng kiểm, phiếu hỏi, phiếu đánh giá sản phẩm, bài kiểm tra; các dòng TH1–TH10 trong rubric ở cuối từng giáo án", "Bốn bước thẩm định ở mục III.5"],
     ["5. Kết quả thử nghiệm tại một trường", "Chưa có. Có phương án, đơn xin phép, bảng trống để điền", "Dạy thật, 15/02–02/04/2027"]]),
   h1("2. Chín loại học liệu trong hd.docx"),
   T([4.6, 7.9, 4], [["Loại trong hd.docx", "Trên web", "Trong giáo án"],

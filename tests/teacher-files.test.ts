@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import JSZip from "jszip";
 import { LESSONS } from "@/data/lessons/all";
 import { CHOT } from "@/data/lessons/chot";
-import { GUIDE, LESSON_PLANS, PROJECT_FILES } from "@/components/teacher/plans";
+import { GUIDE, LESSON_PLANS, PROJECT_FILES, readable } from "@/components/teacher/plans";
 import { SAMPLE_HALF_LIVES, samplePoints } from "@/lib/lesson/decays";
 import { LESSON_CODES } from "@/lib/lesson/types";
 
@@ -21,6 +21,7 @@ test("mỗi bài có đúng một giáo án và một phụ lục, mọi tệp m
   assert.deepEqual(LESSON_PLANS.map(p => p.lesson), [...LESSON_CODES]);
   const offered = [...LESSON_PLANS.flatMap(p => [p.file, p.appendix]), ...PROJECT_FILES.map(f => f.file)];
   for (const file of offered) assert.ok(existsSync(`public${file}`), file);
+  for (const plan of LESSON_PLANS) for (const file of [plan.file, plan.appendix]) assert.ok(existsSync(`public${readable(file)}`), `thiếu bản đọc ngay của ${file}`);
   const left = readdirSync("public/giao-vien").filter(name => name.endsWith(".docx") && !offered.includes(`/giao-vien/${name}`));
   assert.deepEqual(left, [], "còn tệp Word cũ không được dẫn tới");
 });

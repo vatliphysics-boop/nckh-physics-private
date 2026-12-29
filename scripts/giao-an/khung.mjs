@@ -11,7 +11,7 @@ const lienSo = text => text.replace(/([A-Za-zλ]) = (?=\d)/g, "$1\u00A0=\u00A0")
 export function runs(text, base = {}) {
   const out = []; let bold = false, italics = false;
   const push = (t, extra = {}) => { if (t) out.push(new TextRun({ text: t.replaceAll("\uE000", "_"), font: FONT, ...base, ...(bold ? { bold: true } : {}), ...(italics ? { italics: true } : {}), ...extra })); };
-  for (const piece of lienSo(String(text)).replaceAll("\\_", "\uE000").split(/(\*\*|\/\/|\^\([^)]*\)|_\([^)]*\)|ᴬ|(?<=[A-Za-z\u1D2C])_(?:lkr|lk|[A-Za-z])(?![A-Za-z])|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+|[₀₁₂₃₄₅₆₇₈₉₊₋]+)/)) {
+  for (const piece of lienSo(String(text)).replaceAll("\\_", "\uE000").split(/(\*\*|(?<!:)\/\/|\^\([^)]*\)|_\([^)]*\)|ᴬ|(?<=[A-Za-z\u1D2C])_(?:lkr|lk|[A-Za-z])(?![A-Za-z])|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+|[₀₁₂₃₄₅₆₇₈₉₊₋]+)/)) {
     if (piece === "**") bold = !bold;
     else if (piece === "//") italics = !italics;
     else if (/^\^\(/.test(piece)) push(piece.slice(2, -1).replaceAll("–", "−"), { superScript: true });
@@ -25,7 +25,7 @@ export function runs(text, base = {}) {
   return out;
 }
 const pt = n => n * 2;
-export const p = (text, { size = 13, align, before = 0, after = 100, indent = 0, first = 0, keep = false, color, bold } = {}) => new Paragraph({ children: runs(text, { size: pt(size), ...(color ? { color } : {}), ...(bold ? { bold: true } : {}) }), alignment: align === "center" ? AlignmentType.CENTER : align === "right" ? AlignmentType.RIGHT : align === "both" ? AlignmentType.JUSTIFIED : undefined, spacing: { before, after, line: 276 }, indent: indent || first ? { left: Math.round(indent * CM), firstLine: Math.round(first * CM) } : undefined, keepNext: keep, keepLines: keep });
+export const p = (text, { size = 13, align, before = 0, after = 100, indent = 0, first = 0, keep = false, color, bold, line = 276 } = {}) => new Paragraph({ children: runs(text, { size: pt(size), ...(color ? { color } : {}), ...(bold ? { bold: true } : {}) }), alignment: align === "center" ? AlignmentType.CENTER : align === "right" ? AlignmentType.RIGHT : align === "both" ? AlignmentType.JUSTIFIED : undefined, spacing: { before, after, line }, indent: indent || first ? { left: Math.round(indent * CM), firstLine: Math.round(first * CM) } : undefined, keepNext: keep, keepLines: keep });
 const heading = (level, size, before, after, extra = {}) => text => new Paragraph({ heading: level, children: runs(text, { size: pt(size), bold: true, color: "000000", ...extra }), spacing: { before, after }, keepNext: true, keepLines: true });
 export const h1 = heading(HeadingLevel.HEADING_1, 14, 300, 120);
 export const h2 = heading(HeadingLevel.HEADING_2, 13, 240, 100);
@@ -63,18 +63,20 @@ export function image(src, widthCm, ratio, { align = "center", alt = "" } = {}) 
 }
 /** Nhiều hình nhỏ trên một dòng. items: [dữ liệu, lời mô tả]. */
 export const imageRow = (items, widthCm, ratio) => new Paragraph({ spacing: { before: 30, after: 40 }, children: items.flatMap(([src, alt], i) => [...(i ? [new TextRun({ text: "  ", size: 8 })] : []), anh(src, widthCm, ratio, alt)]) });
-/** Đầu phiếu. who: "canhan", "nhom" hoặc "gv" (người quan sát, giáo viên). */
-export const sheet = (code, name, who = "canhan") => [table([3.4, 13.1], [[`**PHIẾU ${code}**`, [`**${name}**`, who === "nhom" ? "Lớp: ………   Nhóm: ………   Mã số: ………………………" : who === "gv" ? "Lớp: ………   Ngày: ……………" : "Mã số: ………   Lớp: ………   Ngày: ……………"]]], { head: false, size: 13, center: [0], shade: { 0: "DDE5E2" } }), gap(100)];
+/** Đầu phiếu. who: "canhan", "nhom", "gv" (người quan sát, giáo viên) hoặc "khaosat" (phiếu không ghi tên, lớp). */
+export const sheet = (code, name, who = "canhan") => [table([3.4, 13.1], [[`**PHIẾU ${code}**`, [`**${name}**`, who === "nhom" ? "Lớp: ………   Nhóm: ………   Mã số: ………………………" : who === "khaosat" ? "Số phiếu: ………   Ngày: ……………" : who === "gv" ? "Lớp: ………   Ngày: ……………" : "Mã số: ………   Lớp: ………   Ngày: ……………"]]], { head: false, size: 13, center: [0], shade: { 0: "DDE5E2" } }), gap(100)];
 export const caption = text => p(`//${text}//`, { size: 12, align: "center", after: 140 });
 
+/** Kiểu của các dòng mục lục: số trang canh phải, chấm dẫn. */
+const tocStyle = (level, left, bold, before) => ({ id: `TOC${level}`, name: `toc ${level}`, basedOn: "Normal", next: "Normal", run: { font: FONT, size: 24, bold, color: "000000" }, paragraph: { indent: { left, right: 500 }, spacing: { before, after: 20, line: 252 }, tabStops: [{ type: TabStopType.RIGHT, position: Math.round(WIDTH * CM), leader: LeaderType.DOT }] } });
 export async function write(children, { footer, titleText }) {
   const bullet = (reference, left, hanging, text) => ({ reference, levels: [{ level: 0, format: LevelFormat.BULLET, text, alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left, hanging } }, run: { font: FONT } } }] });
   const number = reference => ({ reference, levels: [{ level: 0, format: LevelFormat.DECIMAL, text: "%1.", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 460, hanging: 360 } } } }] });
   const base = size => ({ run: { font: FONT, size: pt(size), bold: true, color: "000000" }, paragraph: { spacing: { before: 200, after: 100 }, keepNext: true } });
   const doc = new Document({
     title: titleText, creator: "Nhóm đề tài Vật lí hạt nhân 12", description: titleText,
-    styles: { default: { document: { run: { font: FONT, size: 26 } }, heading1: base(14), heading2: base(13), heading3: base(13) } },
-    numbering: { config: [bullet("gach", 460, 260, "–"), bullet("o", 190, 170, "–"), ...["so", "so2", "so3", "so4", "so5", "so6", "so7", "so8", "so9"].map(number)] },
+    styles: { default: { document: { run: { font: FONT, size: 26 } }, heading1: base(14), heading2: base(13), heading3: base(13) }, paragraphStyles: [tocStyle(1, 0, true, 70), tocStyle(2, 340, false, 0)] },
+    numbering: { config: [bullet("gach", 460, 260, "–"), bullet("o", 190, 170, "–"), ...["so", "so2", "so3", "so4", "so5", "so6", "so7", "so8", "so9", "so10", "so11", "so12"].map(number)] },
     sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 2 * CM, bottom: 2 * CM, left: 3 * CM, right: Math.round(1.5 * CM), footer: Math.round(.9 * CM) } } },
       footers: { default: new Footer({ children: [new Paragraph({ tabStops: [{ type: TabStopType.RIGHT, position: Math.round(WIDTH * CM) }], children: [new TextRun({ text: footer, font: FONT, size: 20, color: "555555" }), new TextRun({ font: FONT, size: 20, color: "555555", children: ["\t", PageNumber.CURRENT, "/", PageNumber.TOTAL_PAGES] })] })] }) }, children: children.flat(Infinity) }],
   });
