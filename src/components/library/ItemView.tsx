@@ -78,15 +78,16 @@ export const nuclideArt = (item: { kh: string; a: number }) => `/kho/hat-nhan/${
 
 function DataSet({ item, show, mode }: { item: DataItem; show: boolean; mode: Mode }) {
   const [drawn, setDrawn] = useState(false), digits = item.cot.map((_, c) => columnDigits(item.hang.map(row => row[c])));
-  /* Bảng hai cột nhiều dòng thì gấp thành hai nửa cho vừa màn hình. */
-  const halves = item.cot.length === 2 && item.hang.length > 10 ? [item.hang.slice(0, Math.ceil(item.hang.length / 2)), item.hang.slice(Math.ceil(item.hang.length / 2))] : [item.hang];
+  /* Bảng ít cột mà nhiều dòng thì gấp thành hai phần đặt cạnh nhau; trên màn chiếu gấp nhiều hơn để khỏi phải cuộn. */
+  const total = item.hang.length, wide = mode === "chieu", folds = item.cot.length === 2 ? Math.min(wide ? 3 : 2, Math.ceil(total / 10)) : wide && item.cot.length === 3 && total > 14 ? 2 : 1, size = Math.ceil(total / folds);
+  const halves = Array.from({ length: folds }, (_, i) => item.hang.slice(i * size, (i + 1) * size));
   return <>
     <p className={styles.source}>{item.nguon}</p>
-    <div className={styles.data} data-chart={!!item.ve}>
-      <div className={styles.tables} data-halves={halves.length}>{halves.map((rows, half) => <div key={half} className={styles.scroll} tabIndex={item.cot.length > 3 ? 0 : undefined} role={item.cot.length > 3 ? "region" : undefined} aria-label={item.cot.length > 3 ? "Bảng số liệu" : undefined}><table><thead><tr>{item.cot.map(name => <th key={name} scope="col"><Rich text={name} /></th>)}</tr></thead><tbody>{rows.map((row, i) => <tr key={i}>{row.map((cell, c) => <td key={c} data-number={typeof cell === "number"}><Rich text={cellText(cell, digits[c])} /></td>)}</tr>)}</tbody></table></div>)}</div>
+    <div className={styles.data} data-chart={!!item.ve} data-open={show}>
+      <div className={styles.tables} data-halves={halves.length} data-wide={item.cot.length > 2 || undefined}>{halves.map((rows, half) => <div key={half} className={styles.scroll} tabIndex={item.cot.length > 3 ? 0 : undefined} role={item.cot.length > 3 ? "region" : undefined} aria-label={item.cot.length > 3 ? "Bảng số liệu" : undefined}><table><thead><tr>{item.cot.map(name => <th key={name} scope="col"><Rich text={name} /></th>)}</tr></thead><tbody>{rows.map((row, i) => <tr key={i}>{row.map((cell, c) => <td key={c} data-number={typeof cell === "number"}><Rich text={cellText(cell, digits[c])} /></td>)}</tr>)}</tbody></table></div>)}</div>
       {item.ve && <figure><div className={styles.chart} dangerouslySetInnerHTML={{ __html: chartSvg({ cot: item.cot, hang: item.hang, ve: item.ve }, { points: drawn, name: item.ten }) }} /><button type="button" className={styles.quiet} aria-pressed={drawn} onClick={() => setDrawn(!drawn)}>{drawn ? "Cất các điểm, để học sinh tự vẽ" : "Vẽ đồ thị giúp"}</button></figure>}
+      <ol className={styles.questions}>{item.hoi.map((ask, i) => <li key={ask}><Rich text={ask} />{show && <p className={styles.why}><Rich text={item.dap[i]} /></p>}</li>)}</ol>
     </div>
-    <ol className={styles.questions}>{item.hoi.map((ask, i) => <li key={ask}><Rich text={ask} />{show && <p className={styles.why}><Rich text={item.dap[i]} /></p>}</li>)}</ol>
     {mode === "xem" && !show && <p className={styles.small}>Lời giải mở bằng nút Hiện đáp án.</p>}
   </>;
 }

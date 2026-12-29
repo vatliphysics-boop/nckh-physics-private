@@ -59,8 +59,8 @@
 .face p { margin: 0; font-size: 2.6em; font-weight: 700; line-height: 1.25; } .face > span { font-size: 1.0625em; color: var(--plate-muted); }
 .nuclide dl { margin: 0; } .nuclide dl div { display: flex; justify-content: space-between; gap: 1em; padding: .38em 0; border-bottom: 1px solid var(--border-light); }
 .nuclide dt { color: var(--text-secondary); } .nuclide dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-.data { display: grid; gap: 1em 1.4em; align-items: start; margin-bottom: 1.1em; } .data[data-chart="true"] { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
-.tables { display: grid; gap: .8em; } .tables[data-halves="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.data { display: grid; gap: 1em 1.4em; align-items: start; margin-bottom: 1.1em; } .data[data-chart="true"] { grid-template: "bang ve" auto "hoi hoi" auto / minmax(0, 5fr) minmax(0, 6fr); } .data[data-chart="true"] > .tables { grid-area: bang; } .data[data-chart="true"] > figure { grid-area: ve; } .data[data-chart="true"] > ol { grid-area: hoi; }
+.tables { display: grid; gap: .8em; } .tables[data-halves="2"], .tables[data-halves="3"] { grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr)); } .tables[data-halves="2"][data-wide] { grid-template-columns: repeat(auto-fit, minmax(15em, 1fr)); }
 .scroll { overflow-x: auto; }
 .data table { width: 100%; border-collapse: collapse; background: var(--bg-surface); font-size: .9688em; }
 .data th { padding: .45em .6em; border: 1px solid var(--border-dark); background: var(--bg-surface-elevated); font-weight: 600; line-height: 1.3; text-align: left; vertical-align: bottom; }
@@ -77,14 +77,19 @@
 /* Trên màn chiếu: hình một bên, câu hỏi một bên; bảng số liệu gọn lại để câu hỏi còn thấy được. */
 :global([data-present]) .picture { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.2em; align-items: center; }
 :global([data-present]) .picture :is(img, video) { width: 100%; max-height: 66dvh; margin: 0; object-fit: contain; }
-:global([data-present]) .data { font-size: .78em; margin-bottom: .7em; } :global([data-present]) .data td { padding: .2em .6em; }
+/* Bảng số liệu khi chiếu: bảng một bên, đồ thị và câu hỏi một bên. Không có đồ thị thì câu hỏi đứng cạnh bảng. */
+:global([data-present]) .data { grid-template: "bang ve" auto "bang hoi" 1fr / minmax(0, 1fr) minmax(0, 1fr); gap: .7em 1.4em; margin-bottom: .5em; } :global([data-present]) .data[data-chart="false"] { grid-template: "bang hoi" auto / minmax(0, 1fr) minmax(0, 1fr); }
+:global([data-present]) .data > .tables { grid-area: bang; font-size: .78em; } :global([data-present]) .data > figure { grid-area: ve; font-size: .78em; } :global([data-present]) .data > ol { grid-area: hoi; margin: 0; } :global([data-present]) .data td { padding: .2em .6em; }
 :global([data-present]) .questions { gap: .3em; line-height: 1.4; } :global([data-present]) .source { margin-bottom: .5em; font-size: .75em; }
-:global([data-present]) .data figure { position: relative; } :global([data-present]) .chart svg { width: auto; max-width: 100%; max-height: 38dvh; margin: 0 auto; } :global([data-present]) .data figure .quiet { position: absolute; right: .8em; top: .3em; min-height: 0; margin: 0; padding: .4em .7em; border-radius: .5em; background: var(--gamma-glow); text-decoration: none; }
+:global([data-present]) .data figure { position: relative; } :global([data-present]) .chart svg { width: auto; max-width: 100%; max-height: 34dvh; margin: 0 auto; }
+/* Mở đáp án thì đồ thị nhường chỗ cho lời giải, để chữ vẫn to. */
+:global([data-present]) .data[data-open="true"] .chart svg { max-height: 20dvh; } :global([data-present]) .data .why { margin: .15em 0 .2em; padding: .15em .7em; line-height: 1.4; }
+ :global([data-present]) .data figure .quiet { position: absolute; right: .8em; top: .3em; min-height: 0; margin: 0; padding: .4em .7em; border-radius: .5em; background: var(--gamma-glow); text-decoration: none; }
 :global([data-present]) .statements { gap: .2em; } :global([data-present]) .statements li { padding: .2em 0; } :global([data-present]) .statements .why { padding: .15em .7em; font-size: .85em; }
 @media (max-width: 760px) {
   .beside { display: block; } .beside > img { display: none; }
   .statements li { grid-template-columns: 1.6em minmax(0, 1fr); } .statements li > div { grid-column: 2; }
-  .options[data-short="true"], .sides, .nuclide, .data[data-chart="true"] { grid-template-columns: minmax(0, 1fr); }
+  .options[data-short="true"], .sides, .nuclide { grid-template-columns: minmax(0, 1fr); } .data[data-chart="true"] { grid-template: "bang" auto "ve" auto "hoi" auto / minmax(0, 1fr); }
   .equation { font-size: 1.25em; padding: .7em .6em; }
   .face img { width: 11em; }
 }

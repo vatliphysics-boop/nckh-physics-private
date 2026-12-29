@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Rich } from "@/components/lesson/Rich";
@@ -34,11 +34,21 @@ export function PlanPlayer() {
   const picks = plan.picks.filter(p => entryOf(p.id)), ids = picks.map(p => p.id), key = ids.join(".");
   const { items, ready, failed, retry } = useItems(ids), saved = useSyncExternalStore(subscribe, () => all()[key] ?? NONE, () => NONE);
   const [index, setIndex] = useState(0), end = present ? picks.length - 1 : picks.length, at = Math.min(index, Math.max(0, end)), pick = picks[at], entry = pick && entryOf(pick.id), item: Item | undefined = pick && items[pick.id];
-  const [open, setOpen] = useState(false), [shown, setShown] = useState<Record<string, string>>({}), stage = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false), [shown, setShown] = useState<Record<string, string>>({}), stage = useRef<HTMLDivElement>(null), board = useRef<HTMLElement>(null);
   const change = (part: Partial<Work>) => save(key, { ...saved, ...part });
   const turn = (to: number) => { setIndex(Math.max(0, Math.min(end, to))); setOpen(false); stage.current?.scrollIntoView({ block: "start" }); };
   /* Dải số dài hơn màn hình điện thoại thì luôn cuộn tới món đang làm. */
   useEffect(() => { const strip = stage.current?.querySelector<HTMLElement>("nav"), now = strip?.querySelector<HTMLElement>("[aria-current]"); if (strip && now) strip.scrollLeft = now.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + now.clientWidth / 2; }, [at]);
+  /* Chiếu lên lớp mà phải cuộn thì bất tiện: món dài hơn màn thì chữ thu từng nấc cho vừa, nhỏ nhất còn 70%.
+     Thầy cô đã tự phóng to trình duyệt thì thôi. Mô phỏng, phim, hình có khung riêng nên không cần. */
+  const texty = !!entry && !"oaie".includes(entry.kind);
+  useLayoutEffect(() => {
+    const node = board.current; if (!present || !texty || !node) return;
+    const zoom = window.devicePixelRatio;
+    const fit = () => { let k = 1; node.style.setProperty("--fit", "1"); if (window.devicePixelRatio > zoom * 1.05) return; while (k > .7 && document.documentElement.scrollHeight > window.innerHeight + 1) { k -= .04; node.style.setProperty("--fit", k.toFixed(2)); } };
+    fit(); const late = setTimeout(fit, 350); window.addEventListener("resize", fit);
+    return () => { clearTimeout(late); window.removeEventListener("resize", fit); node.style.removeProperty("--fit"); };
+  }, [present, texty, at, open, item]);
   useEffect(() => {
     if (!present) return;
     const keys = (event: KeyboardEvent) => {
@@ -61,7 +71,7 @@ export function PlanPlayer() {
       {!present && <p className={styles.whole}>{picks.length} món, khoảng {minutesOf(picks)} phút</p>}
     </header>
     {!present && dots}
-    <main className={styles.item}>
+    <main className={styles.item} ref={board}>
       {pick && entry ? <>
         <p className={styles.kind}>{KINDS[entry.kind].name}</p>{heading && <h2><Rich text={heading} /></h2>}
         {entry.href ? <div className={styles.away}><div className={styles.awayArt}><Face entry={entry} eager /></div><div><p>{entry.about}</p><a className={styles.next} href={entry.href} target="_blank" rel="noreferrer">Mở ra làm</a></div></div>

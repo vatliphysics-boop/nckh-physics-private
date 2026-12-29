@@ -53,7 +53,7 @@ export const TRANG = [
     { buoc: ["Lùi một bước.", "**Chốt kiến thức**: cả màn hình thành phần ghi vở, cùng câu chữ với Bước 4 trong giáo án. Bấm lần nữa để về hoạt động.", "Thoát trình chiếu, hoặc bấm phím Esc.", "Phóng kín màn hình, giấu thanh địa chỉ của trình duyệt.", "Sang bước kế. Phím mũi tên và bút trình chiếu cũng dùng được."] }] },
   { phan: "Giáo viên", ten: "Xem gợi ý khi đang dạy", dan: "Hoạt động nào cũng có gợi ý riêng cho giáo viên.", khoi: [
     { anh: "cong-cu-gv", rong: 100 },
-    { buoc: ["Mở chế độ trình chiếu.", "Hiện hoặc ẩn gợi ý. Lúc trình chiếu, web tự ẩn phần này.", "Mở phiếu giấy khi thiếu máy hoặc mất mạng.", "Khung gợi ý: thầy cô làm gì, sản phẩm cần có, trang sách giáo khoa, yêu cầu cần đạt."] },
+    { buoc: ["Mở chế độ trình chiếu.", "Hiện hoặc ẩn gợi ý. Lúc trình chiếu, web tự ẩn phần này.", "Mở phiếu giấy khi thiếu máy hoặc mất mạng.", "Khung gợi ý: thầy cô làm gì, sản phẩm cần có, trang sách giáo khoa, yêu cầu cần đạt. Dòng cuối dẫn sang món cùng loại trong kho để thay."] },
     { nho: "Mở bài từ trang Giáo viên thì khung gợi ý hiện sẵn. Link gửi cho học sinh không hiện khung này." }] },
   { phan: "Giáo viên", ten: "Xem lớp học tới đâu", dan: "Vào **Giáo viên**, chọn **Bảng tổng hợp lớp**.", khoi: [
     { anh: "lay-bai", rong: 92 },
@@ -80,7 +80,7 @@ export const TRANG = [
     { anh: "soan-ke-hoach", rong: 82 },
     { buoc: ["Bỏ dấu ở hoạt động không dạy.", "Sửa số phút. Tổng của từng tiết hiện ở góc phải, quá 45 phút thì web báo.", "Chuyển hoạt động sang tiết khác.", "Điền thông tin lớp rồi tải bản Word."] },
     { nho: "Đây là bản rút gọn để mang lên lớp. Giáo án đầy đủ theo Công văn 5512 thì tải theo cách ở trang 4." }] },
-  { phan: "Giáo viên", ten: "Chọn học liệu trong kho", dan: "Vào **Kho học liệu**. Hơn 1 000 món: phim, mô phỏng, câu hỏi, tình huống, bộ số liệu, trò chơi, thẻ, hình.", khoi: [
+  { phan: "Giáo viên", ten: "Chọn học liệu trong kho", dan: "Vào **Kho học liệu**, hoặc ở trang **Giáo viên** bấm **Chọn món cho bài** đang chuẩn bị.", khoi: [
     { anh: "kho", rong: 78 },
     { buoc: ["Lọc theo bài.", "Gõ từ cần tìm, không cần gõ dấu.", "Hoặc mở một ngăn. Bên trong còn lọc được theo dạng, chủ đề, mức độ Biết, Hiểu, Vận dụng."] },
     { anh: "xem-mon", rong: 78 },
