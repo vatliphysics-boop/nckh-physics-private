@@ -7,8 +7,9 @@ import { blockArt, itemArt } from "@/data/lessons/art";
 import { GOAL_RESULTS, SELF_LEVELS } from "@/data/lessons/shared";
 import { GOAL_SIGN, MISTAKE_WHY } from "@/lib/lesson/class-view";
 import { goalText, mistakesOf } from "@/lib/lesson/journal";
-import { withinTolerance } from "@/lib/lesson/scoring";
+import { WATCHED, withinTolerance } from "@/lib/lesson/scoring";
 import { qid, type BlockOf, type Lesson, type LessonCode, type Stage } from "@/lib/lesson/types";
+import { addSpan, gaps, parseSpans, watchedPercent, writeSpans, type Span } from "@/lib/lesson/watched";
 import { Art } from "./Art";
 import { LessonKeyPoints } from "./KeyPoints";
 import { Pager, type PageState } from "./Pager";
@@ -37,9 +38,18 @@ function parseCaptions(vtt: string): Cue[] {
   });
 }
 
+/** Phần phim em đã xem thật, giữ trong máy để hôm sau xem tiếp. Thanh dưới của trang cũng đọc chỗ này. */
+export function useWatched(code: LessonCode, block: string) {
+  const [saved, save] = useDraft(code, `${block}.xem`);
+  const length = Number(saved.dai) || 0;
+  return { spans: parseSpans(saved.doan), length, percent: watchedPercent(parseSpans(saved.doan), length), save: (spans: Span[], dai: number) => save({ doan: writeSpans(spans), dai: String(Math.round(dai * 10) / 10) }) };
+}
+
 /* ---------- Phim có điểm dừng ---------- */
-export function VideoBlock({ block, work }: Omit<Props<"video">, "code">) {
+export function VideoBlock({ block, work, code }: Props<"video">) {
   const video = useRef<HTMLVideoElement>(null), panel = useRef<HTMLDivElement>(null);
+  const watched = useWatched(code, block.id), seen = useRef<Span[] | null>(null), before = useRef<number | null>(null), written = useRef(0);
+  const [ended, setEnded] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
   const [cues, setCues] = useState<Cue[] | null>(null);
@@ -47,6 +57,27 @@ export function VideoBlock({ block, work }: Omit<Props<"video">, "code">) {
   const points = block.checkpoints;
   const answered = (index: number) => work.last[qid(block.id, points[index].id)] !== undefined;
   const nextOpen = points.findIndex((_, index) => !answered(index));
+  const finish = qid(block.id, WATCHED), full = work.last[finish] !== undefined;
+
+  /** Ghi đoạn vừa xem. Phim đang chạy mới tính; kéo thanh thời gian thì không. */
+  function note(from: number, to: number, now = false) {
+    const length = video.current?.duration ?? 0;
+    if (full || !Number.isFinite(length) || length <= 0) return;
+    /* Phim vừa được thay bản mới (độ dài khác) thì ghi lại từ đầu. */
+    seen.current = addSpan(seen.current ?? (Math.abs(watched.length - length) < 1 ? watched.spans : []), from, to);
+    const whole = !gaps(seen.current, length).length;
+    if (now || whole || Math.abs(to - written.current) >= 4) { written.current = to; watched.save(seen.current, length); }
+    if (whole) work.commit({ [finish]: "xem" });
+  }
+  function track() {
+    const player = video.current;
+    if (!player) return;
+    const from = before.current, to = player.currentTime;
+    if (from !== null && to > from && to - from <= 1 + .6 * player.playbackRate) note(from, to, player.paused || player.ended);
+    before.current = player.paused || player.seeking ? null : to;
+  }
+  const missing = full ? [] : gaps(watched.spans, watched.length), skipped = missing.find(([, to]) => ended || to < watched.length - .5);
+  const replay = ([from]: Span) => { if (video.current) video.current.currentTime = Math.max(0, from - 1); setActive(null); play(); };
 
   function guard() {
     const player = video.current;
@@ -81,7 +112,7 @@ export function VideoBlock({ block, work }: Omit<Props<"video">, "code">) {
     <div className={styles.film} data-waiting={active !== null}>
     {!cues && !failed && <div className={styles.cinema} data-waiting={active !== null}>
       <video ref={video} controls playsInline preload="metadata" poster={block.poster} controlsList="nodownload"
-        onTimeUpdate={guard} onSeeking={guard}>
+        onTimeUpdate={() => { track(); guard(); }} onSeeking={() => { before.current = null; guard(); }} onPlay={() => setEnded(false)} onEnded={() => { track(); setEnded(true); }}>
         {/* Màn hình nhỏ lấy bản nhẹ để đỡ tốn dung lượng. Tệp cuối cùng cũng không mở được thì mới báo hỏng. */}
         <source src={block.src} media="(min-width: 701px)" type="video/mp4" />
         <source src={block.light} type="video/mp4" onError={() => setFailed(true)} />
@@ -93,7 +124,7 @@ export function VideoBlock({ block, work }: Omit<Props<"video">, "code">) {
       {current && <div className={styles.stop}>
         <Question key={current.id} item={current} value={work.last[qid(block.id, current.id)]} onCheck={value => work.commit({ [qid(block.id, current.id)]: value })} />
         {answered(active!) && <div className={styles.actions}>
-          <button type="button" className={styles.primary} onClick={() => { if (video.current) video.current.currentTime = points[active!].resume; setActive(null); play(); }}>Xem tiếp</button>
+          <button type="button" className={styles.primary} onClick={() => { if (video.current) { note(video.current.currentTime, points[active!].resume, true); video.current.currentTime = points[active!].resume; } setActive(null); play(); }}>Xem tiếp</button>
           <button type="button" className={styles.quiet} onClick={() => {
             if (video.current) video.current.currentTime = active! > 0 ? points[active! - 1].resume : 0;
             setActive(null);
@@ -111,8 +142,12 @@ export function VideoBlock({ block, work }: Omit<Props<"video">, "code">) {
     </ol>
     <div className={styles.actions}>
       <button type="button" className={styles.quiet} onClick={openText}>{cues ? "Quay lại xem phim" : "Mạng yếu? Đọc bản chữ"}</button>
-      <span className={styles.hint}>Đã trả lời {done}/{points.length} điểm dừng. {block.credit}</span>
+      <span className={styles.hint}>{full ? "Em đã xem hết phim. " : watched.percent > 0 ? `Đã xem ${watched.percent}% phim. ` : ""}Đã trả lời {done}/{points.length} điểm dừng. {block.credit}</span>
     </div>
+    {skipped && !cues && !failed && active === null && <div className={styles.notice} role="status">
+      <p>Em còn đoạn từ {clock(skipped[0])} đến {clock(skipped[1])} chưa xem.</p>
+      <button type="button" className={styles.quiet} onClick={() => replay(skipped)}>Xem đoạn này</button>
+    </div>}
     {message && <p className={styles.notice} role="alert">{message}</p>}
     {(cues || failed) && <div className={styles.transcript}>
       {points.map((point, index) => {
@@ -124,6 +159,8 @@ export function VideoBlock({ block, work }: Omit<Props<"video">, "code">) {
         </section>;
       })}
       {cues && <p>{cues.filter(cue => cue.start > (points.at(-1)?.at ?? 0)).map(cue => cue.text).join(" ")}</p>}
+      {!full && (done === points.length ? <div className={styles.actions}><button type="button" className={styles.primary} onClick={() => work.commit({ [finish]: "chu" })}>Em đã đọc hết bản chữ</button></div>
+        : <p className={styles.hint}>Trả lời hết {points.length} câu thì đánh dấu được là đã đọc xong.</p>)}
     </div>}
   </div>;
 }

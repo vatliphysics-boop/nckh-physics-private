@@ -21,6 +21,8 @@ import styles from "./teacher.module.css";
 const plain = (text: string) => text.replace(/\^\(([^)]*)\)|_\(([^)]*)\)/g, "$1$2");
 const percent = (part: number, whole: number) => (whole ? Math.round(part / whole * 100) : 0);
 
+/** Em xem hết phim thật, hay đọc bản chữ vì mạng yếu. */
+const FILM: Record<string, string> = { xem: "Xem hết", chu: "Đọc bản chữ" };
 export function ClassSummary() {
   const [text, setText] = useState("");
   const [all, setAll] = useState<Submission[]>([]);
@@ -187,8 +189,8 @@ export function ClassSummary() {
         <h2 id="ds">Từng học sinh</h2>
         <p className={styles.note}>Bấm mã số để đọc nhật kí tự học của em đó: mục tiêu, dự đoán, câu đã sửa, cách nhờ trợ giúp. Dòng tô vàng là em làm chưa tới một nửa số hoạt động.</p>
         <div className={styles.scroll}><table className={styles.table}>
-          <thead><tr><th scope="col">Lớp</th><th scope="col">Mã số</th><th scope="col">Hoạt động xong</th><th scope="col">Đúng lần đầu</th><th scope="col">Đúng khi nộp</th><th scope="col">Số lần nộp</th></tr></thead>
-          <tbody>{students.map(s => <tr key={`${s.klass}-${s.student}`} data-low={s.done * 2 < s.total}><td>{s.klass}</td><td><button type="button" className={styles.open} aria-label={`Đọc nhật kí của mã số ${s.student}`} onClick={() => openBook(s.klass, s.student)}>{s.student}</button></td><td>{s.done}/{s.total}</td><td>{s.rightFirst}/{s.graded}</td><td>{s.rightLast}/{s.graded}</td><td>{s.attempts}</td></tr>)}</tbody>
+          <thead><tr><th scope="col">Lớp</th><th scope="col">Mã số</th><th scope="col">Hoạt động xong</th>{stage === "truoc" && <th scope="col">Xem phim</th>}<th scope="col">Đúng lần đầu</th><th scope="col">Đúng khi nộp</th><th scope="col">Số lần nộp</th></tr></thead>
+          <tbody>{students.map(s => <tr key={`${s.klass}-${s.student}`} data-low={s.done * 2 < s.total}><td>{s.klass}</td><td><button type="button" className={styles.open} aria-label={`Đọc nhật kí của mã số ${s.student}`} onClick={() => openBook(s.klass, s.student)}>{s.student}</button></td><td>{s.done}/{s.total}</td>{stage === "truoc" && <td>{FILM[s.film] ?? "Chưa hết"}</td>}<td>{s.rightFirst}/{s.graded}</td><td>{s.rightLast}/{s.graded}</td><td>{s.attempts}</td></tr>)}</tbody>
         </table></div>
         {!sample && <div className={styles.actions} style={{ marginTop: 14 }}><button type="button" className={styles.main} onClick={save}>Tải bảng cho SPSS (CSV)</button></div>}
         {Object.keys(real).length > 0 && <div className={styles.rate}>

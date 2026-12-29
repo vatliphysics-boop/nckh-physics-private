@@ -1,6 +1,6 @@
 import { LESSONS } from "@/data/lessons/all";
 import { DECAY_CASES } from "./decays";
-import { gradablesOf, requiredIds, type Gradable } from "./scoring";
+import { gradablesOf, requiredIds, WATCHED, type Gradable } from "./scoring";
 import { mistakesOf } from "./journal";
 import type { Submission } from "./submission";
 import { qid, type BlockOf } from "./types";
@@ -71,6 +71,7 @@ export function sampleClass(): Submission[] {
     const ability = next(), stops = ability < .12 ? 2 : blocks.length, first: Record<string, string> = {}, last: Record<string, string> = {};
     for (const block of blocks.slice(0, stops)) {
       for (const id of requiredIds(block)) last[id] = first[id] = "1";
+      if (block.type === "video") last[qid(block.id, WATCHED)] = first[qid(block.id, WATCHED)] = number % 11 === 4 ? "chu" : "xem";
       for (const item of gradablesOf(block)) {
         const right = next() > hard.get(item.id)! * (1.35 - ability * .7), fixed = right || next() < .68;
         first[item.id] = answers(item, right);

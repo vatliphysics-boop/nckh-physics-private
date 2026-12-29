@@ -7,10 +7,10 @@ import { blockArt, COVER, type ArtName } from "@/data/lessons/art";
 import { OUTCOMES } from "@/lib/lesson/outcomes";
 import { tidyClass } from "@/lib/lesson/class-view";
 import { blockDone, CLASS_PATTERN, deploymentId } from "@/lib/lesson/submission";
-import { requiredIds } from "@/lib/lesson/scoring";
+import { requiredIds, WATCHED } from "@/lib/lesson/scoring";
 import { MATERIAL_KINDS, STAGES, type Block, type Lesson, type LessonCode, type Stage } from "@/lib/lesson/types";
 import { Art } from "./Art";
-import { ActivityBlock, BranchBlock, CasesBlock, ClipBlock, ExerciseBlock, GoalBlock, MistakesBlock, PredictBlock, PromptList, QuizBlock, ReflectBlock, SortBlock, VideoBlock } from "./Blocks";
+import { ActivityBlock, BranchBlock, CasesBlock, ClipBlock, ExerciseBlock, GoalBlock, MistakesBlock, PredictBlock, PromptList, QuizBlock, ReflectBlock, SortBlock, useWatched, VideoBlock } from "./Blocks";
 import { GroupBlock } from "./Groups";
 import { Helper } from "./Helper";
 import { InfographicBlock } from "./Infographics";
@@ -20,7 +20,7 @@ import { Rich } from "./Rich";
 import { SharedDevice } from "./SharedDevice";
 import { goTo, useHash } from "./steps";
 import { SubmitPanel } from "./SubmitPanel";
-import { savedWork, setIdentity, useWork, type WorkApi } from "./work";
+import { savedWork, setIdentity, useReady, useWork, type WorkApi } from "./work";
 import styles from "./lesson.module.css";
 import shell from "./step.module.css";
 
@@ -34,10 +34,50 @@ const SUBMIT = "nop";
 type Step = { id: string; title: string; art: ArtName; block?: Block };
 const counts = (block: Block) => !block.extra && requiredIds(block).length > 0;
 
+/** Tên gọi phần còn thiếu của từng loại hoạt động, để em biết còn phải làm gì thì nút đi tiếp mới hiện. */
+const UNIT: Partial<Record<Block["type"], string>> = { quiz: "câu", cases: "câu", branch: "câu", exercises: "bài", sort: "thẻ", predict: "câu dự đoán" };
+function todo(block: Block, last: Record<string, string>, percent: number) {
+  const left = requiredIds(block).filter(id => !(last[id] ?? "").trim());
+  if (block.type === "video") {
+    const asks = left.filter(id => !id.endsWith(`.${WATCHED}`)).length;
+    return { main: "Xem hết phim để đi tiếp", left: `Đã xem ${percent}%${asks ? `, còn ${asks} câu hỏi` : ""}`, share: percent };
+  }
+  if (block.type === "group") return { main: "Làm xong việc của nhóm để đi tiếp", left: "Chưa chốt kết quả nhóm", share: 0 };
+  const all = requiredIds(block).length;
+  return { main: "Làm xong để đi tiếp", left: `Còn ${left.length} ${UNIT[block.type] ?? "ô"} chưa ${UNIT[block.type] ? "làm" : "điền"}`, share: Math.round(100 * (all - left.length) / all) };
+}
+
+/** Thầy cô đã bấm mở hết các bước, hoặc em đã được vào một phần khi phần trước chưa xong. Chỉ nhớ trong lần mở web này. */
+const PASS = "vlhn12:mo", passes = new Set<string>();
+const passKey = (id: string) => `vlhn12.mo.${id}`;
+function readPass(id: string) {
+  if (passes.has(id)) return true;
+  try { return sessionStorage.getItem(passKey(id)) === "1"; } catch { return false; }
+}
+function givePass(id: string) {
+  passes.add(id);
+  try { sessionStorage.setItem(passKey(id), "1"); } catch { /* Trình duyệt chặn lưu thì chỉ nhớ trong bộ nhớ. */ }
+  window.dispatchEvent(new Event(PASS));
+}
+const onPass = (notify: () => void) => { window.addEventListener(PASS, notify); return () => window.removeEventListener(PASS, notify); };
+const usePass = (id: string) => useSyncExternalStore(onPass, () => readPass(id), () => false);
+const ALL_STEPS = "thay-co";
+
+/** Em ở một bước lâu hơn thời gian dự kiến mà chưa xong thì cho để lại, làm bước sau. */
+function useStuck(id: string, minutes: number, active: boolean) {
+  const [stuck, setStuck] = useState<string | null>(null);
+  useEffect(() => {
+    if (!active) return;
+    const timer = window.setTimeout(() => setStuck(id), Math.min(10, Math.max(3, minutes)) * 60_000);
+    return () => window.clearTimeout(timer);
+  }, [id, minutes, active]);
+  return active && stuck === id;
+}
+
 function Body({ block, work, lesson }: { block: Block; work: WorkApi; lesson: Lesson }) {
   const code = lesson.code;
   switch (block.type) {
-    case "video": return <VideoBlock block={block} work={work} />;
+    case "video": return <VideoBlock block={block} work={work} code={code} />;
     case "predict": return <PredictBlock block={block} work={work} code={code} />;
     case "quiz": return <QuizBlock block={block} work={work} code={code} />;
     case "exercises": return <ExerciseBlock block={block} work={work} code={code} />;
@@ -55,6 +95,8 @@ function Body({ block, work, lesson }: { block: Block; work: WorkApi; lesson: Le
     case "infographic": return <InfographicBlock block={block} work={work} lesson={lesson} />;
   }
 }
+
+const Lock = () => <span className={shell.lock} aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 10V7.5a5 5 0 0 1 10 0V10" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /><rect x="4.5" y="10" width="15" height="10.5" rx="3" fill="currentColor" /></svg></span>;
 
 function TeacherNote({ block, code }: { block: Block; code: LessonCode }) {
   return <aside className={styles.teacher} aria-label="Gợi ý cho giáo viên">
@@ -84,6 +126,23 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
   const page = useRef<HTMLDivElement>(null), top = useRef<HTMLDivElement>(null), moved = useRef(false);
   const finished = (step: Step) => step.block ? !counts(step.block) || blockDone(step.block, work.last) : false;
 
+  /* Học sinh làm xong bước nào thì bước kế mới mở. Thầy cô xem trước hay trình chiếu thì mọi bước đều mở. */
+  const ready = useReady(), allowed = usePass(ALL_STEPS), door = `${code}.${stage}`, entered = usePass(door);
+  /** Mở bằng link lớp là học sinh: không có nút của thầy cô. Thầy cô vào từ trang giáo viên thì có đủ. */
+  const pupil = !!klass && !teacherView, free = teacher || present || (allowed && !pupil), gated = ready && !free;
+  const gate = gated ? steps.findIndex(s => s.block && counts(s.block) && !finished(s)) : -1;
+  const locked = (step: Step, i: number) => gate >= 0 && i > gate && !!step.block && !step.block.extra && !opened.includes(step.id);
+  const [nudge, setNudge] = useState<string | null>(null), nudged = steps.find(s => s.id === nudge);
+  const film = useWatched(code, lesson.blocks.find(b => b.type === "video")?.id ?? "phim");
+  const waiting = gated && !!current.block && counts(current.block) && !finished(current);
+  const need = waiting ? todo(current.block!, work.last, film.percent) : null;
+  const stuck = useStuck(current.id, current.block?.minutes ?? 5, waiting);
+  /** Phần trước còn bước chưa xong. Em vào bằng link lớp thì không hỏi, vì thầy cô đã gửi đúng phần cần làm. */
+  const before = STAGES[STAGES.findIndex(s => s.id === stage) - 1];
+  const debt = gated && before && !klass && !entered ? lesson.blocks.filter(b => b.stage === before.id && counts(b) && !blockDone(b, work.last)) : [];
+
+  /* Vào từ trang giáo viên: sang phần khác hay bài khác vẫn mở hết các bước, cho tới khi đóng thẻ trình duyệt. */
+  useEffect(() => { if (teacherView) givePass(ALL_STEPS); }, [teacherView]);
   useEffect(() => {
     const id = deployment ? deploymentId(deployment) : null;
     const room = tidyClass(klass ?? "");
@@ -118,27 +177,30 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [present, index, steps]);
-  const move = (id: string) => { moved.current = true; goTo(id); };
+  const move = (id: string) => { moved.current = true; setNudge(null); goTo(id); };
+  const pick = (step: Step, i: number) => { if (locked(step, i)) setNudge(step.id); else move(step.id); };
+  const letIn = (id: string) => { setOpened(list => list.includes(id) ? list : [...list, id]); move(id); };
+  const openAll = () => { givePass(ALL_STEPS); setNudge(null); };
 
   const nextStage = STAGES[STAGES.findIndex(s => s.id === stage) + 1], nextLesson = LESSON_LIST[LESSON_LIST.findIndex(l => l.code === code) + 1];
   const following = steps[index + 1], onward = !following || (current.id === SUBMIT);
   const extras = steps.filter(s => s.block?.extra);
   const row = (step: Step, i: number) => {
-    const done = finished(step) && !!step.block && counts(step.block), period = step.block?.period;
+    const done = finished(step) && !!step.block && counts(step.block), period = step.block?.period, shut = locked(step, i);
     const label = period && period !== steps[i - 1]?.block?.period ? `Tiết ${period}` : step.block?.extra && !steps[i - 1]?.block?.extra ? "Xem thêm" : null;
     return <li key={step.id} data-label={label ?? undefined}>
       {label && <p className={shell.label}>{label}</p>}
-      <button type="button" className={shell.stop} aria-current={step.id === current.id ? "step" : undefined} data-done={done} onClick={() => move(step.id)}>
-        <span className={shell.thumb}><Art name={step.art} plain wide="80px" /></span>
-        <span className={shell.name}><b>{step.title}</b><small>{done ? "Đã xong" : step.block ? `${step.block.minutes} phút` : "Gửi thầy cô"}</small></span>
+      <button type="button" className={shell.stop} aria-current={step.id === current.id ? "step" : undefined} data-done={done} data-shut={shut} onClick={() => pick(step, i)}>
+        <span className={shell.thumb}><Art name={step.art} plain wide="80px" />{shut && <Lock />}</span>
+        <span className={shell.name}><b>{step.title}</b><small>{done ? "Đã xong" : shut ? "Chưa mở" : step.block ? `${step.block.minutes} phút` : "Gửi thầy cô"}</small></span>
       </button>
     </li>;
   };
   /* Thầy cô đang đứng lớp thì nút trình chiếu nằm ngay đầu trang. Học sinh tự học ở nhà thì các nút này nằm dưới danh sách bước. */
   const leading = stage === "trong" || !!teacherView;
   const tools = <>
-    <button type="button" className={shell.show} onClick={start}>Trình chiếu</button>
-    <button type="button" aria-pressed={teacher} onClick={() => setTeacher(!teacher)}>{teacher ? "Ẩn gợi ý giáo viên" : "Gợi ý cho giáo viên"}</button>
+    {!pupil && <button type="button" className={shell.show} onClick={start}>Trình chiếu</button>}
+    {!pupil && <button type="button" aria-pressed={teacher} onClick={() => setTeacher(!teacher)}>{teacher ? "Ẩn gợi ý giáo viên" : "Gợi ý cho giáo viên"}</button>}
     {lesson.worksheet && <a href={lesson.worksheet} target="_blank" rel="noreferrer">Phiếu giấy (PDF)</a>}
   </>;
   const goals = <ul>{lesson.goals.map(goal => <li key={goal}><Rich text={goal} /></li>)}</ul>;
@@ -165,14 +227,24 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
       </div>
     </header>
 
-    <div className={shell.layout}>
-      <nav className={shell.rail} aria-label="Các bước của phần này">
+    <div className={shell.layout} data-door={debt.length > 0}>
+      {debt.length === 0 && <nav className={shell.rail} aria-label="Các bước của phần này">
         <ol>{steps.map(row)}</ol>
         {!leading && <div className={shell.tools}>{tools}</div>}
         <details className={shell.goals}><summary>Học xong em làm được gì?</summary>{goals}</details>
-      </nav>
+      </nav>}
       <div className={shell.stage} ref={top}>
-        {steps.filter(s => s.id === current.id || opened.includes(s.id)).map(step => <section key={step.id} id={step.id} data-step hidden={step.id !== current.id} aria-labelledby={`${step.id}-t`} className={shell.step}>
+        {debt.length > 0 && <section className={shell.door} aria-labelledby="cua-vao">
+          <h2 id="cua-vao">Phần {before.name.toLowerCase()} còn {debt.length} bước chưa xong</h2>
+          <p>{stage === "trong" ? "Làm xong ở nhà thì vào lớp em mới có dự đoán để đối chiếu với kết quả." : "Em cần kết quả trên lớp để làm phần sau giờ."}</p>
+          <ul>{debt.map(b => <li key={b.id}><Link href={`/bai-hoc/${code}?giai-doan=${before.id}#${b.id}`}>{b.title}</Link><span>{b.minutes} phút</span></li>)}</ul>
+          <div className={shell.doorRow}>
+            <Link className={shell.next} href={`/bai-hoc/${code}?giai-doan=${before.id}#${debt[0].id}`}><span>Làm nốt phần {before.name.toLowerCase()}</span><span aria-hidden="true">→</span></Link>
+            <button type="button" className={shell.back} onClick={() => givePass(door)}>{stage === "trong" ? "Em đang ngồi trong lớp, cho em vào" : "Em đã học trên lớp, cho em vào"}</button>
+            <button type="button" className={shell.plain} onClick={openAll}>Tôi là giáo viên</button>
+          </div>
+        </section>}
+        {debt.length === 0 && steps.filter(s => s.id === current.id || opened.includes(s.id)).map(step => <section key={step.id} id={step.id} data-step hidden={step.id !== current.id} aria-labelledby={`${step.id}-t`} className={shell.step}>
           {step.block ? <>
             <div className={shell.intro} data-art={["ask", "goal", "mistakes", "reflect"].includes(step.block.type)}>
               <div>
@@ -187,18 +259,33 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
             {keyPointsOf(code, step.block) && <KeyPoints lines={keyPointsOf(code, step.block)!} leader={teacher || present} open={closing === step.id} done={finished(step)} onToggle={present ? undefined : () => setClosing(closing === step.id ? null : step.id)} />}
           </> : <SubmitPanel lesson={lesson} stage={stage} work={work} headingId={`${step.id}-t`} />}
         </section>)}
-        <details className={shell.more}><summary>Mục tiêu bài học và công cụ cho thầy cô</summary>{goals}<div className={shell.tools}>{tools}</div></details>
+        <details className={shell.more}><summary>{pupil ? "Mục tiêu bài học và phiếu giấy" : "Mục tiêu bài học và công cụ cho thầy cô"}</summary>{goals}<div className={shell.tools}>{tools}</div></details>
       </div>
     </div>
 
-    <div className={shell.bar}><div className={shell.barInner}>
+    {nudged && gate >= 0 && <div className={shell.nudge} role="alert"><div>
+      <p><b>“{nudged.title}” chưa mở.</b> Em làm xong bước {gate + 1}, “{steps[gate].title}”, thì bước này mở ra.</p>
+      <div className={shell.doorRow}>
+        <button type="button" className={shell.next} onClick={() => move(steps[gate].id)}><span>Làm bước {gate + 1}</span></button>
+        {stage === "trong" && <button type="button" className={shell.back} onClick={() => letIn(nudged.id)}>Lớp đang ở bước này, cho em vào</button>}
+        {!pupil && <button type="button" className={shell.plain} onClick={openAll}>Tôi là giáo viên, mở hết</button>}
+        <button type="button" className={shell.plain} onClick={() => setNudge(null)}>Đóng</button>
+      </div>
+    </div></div>}
+    {debt.length === 0 && <div className={shell.bar}><div className={shell.barInner}>
       <button type="button" className={shell.back} aria-label="Quay lại" disabled={index === 0} onClick={() => move(steps[index - 1].id)}><span aria-hidden="true">←</span><span>Quay lại</span></button>
       {present ? <>{keyPointsOf(code, current.block) && <button type="button" className={`${shell.back} ${shell.key}`} aria-pressed={closing === current.id} onClick={toggleClosing}><span>{closing === current.id ? "Về hoạt động" : "Chốt kiến thức"}</span></button>}<button type="button" className={shell.back} onClick={stop}><span>Thoát trình chiếu</span></button>{screen === "window" && <button type="button" className={shell.back} onClick={enterFull}><span>Toàn màn hình</span></button>}</> : <Helper lesson={lesson} stage={stage} work={work} />}
       <span className={shell.where} role="status">{current.block?.extra ? "Xem thêm" : `Bước ${index + 1}/${steps.length - extras.length}`}</span>
-      {!onward ? <button type="button" className={shell.next} data-quiet={!finished(current)} onClick={() => move(following.id)}><span>Bước tiếp theo</span><span aria-hidden="true">→</span></button>
+      {need && <p className={shell.wait} role="status">
+        <span className={shell.meter} aria-hidden="true"><i style={{ width: `${need.share}%` }} /></span>
+        <span><b>{need.main}</b> <small>{need.left}</small></span>
+        {following && (current.block?.type === "group" || stuck) && <button type="button" onClick={() => letIn(following.id)}>{current.block?.type === "group" ? "Nhóm làm trên máy khác? Đi tiếp" : "Bị kẹt? Để lại, làm bước sau"}</button>}
+      </p>}
+      {need ? null : current.id === SUBMIT && gate >= 0 ? <button type="button" className={shell.next} data-quiet onClick={() => move(steps[gate].id)}><span>Còn bước {gate + 1} chưa xong</span><span aria-hidden="true">←</span></button>
+        : !onward ? <button type="button" className={shell.next} data-quiet={!finished(current)} onClick={() => move(following.id)}><span>Bước tiếp theo</span><span aria-hidden="true">→</span></button>
         : nextStage ? <Link className={shell.next} data-quiet={current.id === SUBMIT} href={`/bai-hoc/${code}?giai-doan=${nextStage.id}`}><span>Phần {nextStage.name.toLowerCase()}</span><span aria-hidden="true">→</span></Link>
         : nextLesson ? <Link className={shell.next} data-quiet={current.id === SUBMIT} href={`/bai-hoc/${nextLesson.code}`}><span>Sang bài {nextLesson.code.slice(1)}</span><span aria-hidden="true">→</span></Link>
         : <Link className={shell.next} data-quiet href="/bai-hoc"><span>Về danh sách bài</span></Link>}
-    </div></div>
+    </div></div>}
   </div>;
 }
