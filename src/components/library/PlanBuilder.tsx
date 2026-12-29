@@ -25,9 +25,11 @@ import styles from "./plan.module.css";
 const same = (a: Plan, b: Plan) => encodePlan(a) === encodePlan(b);
 export function PlanBuilder() {
   const saved = useBasket(), plan = saved.now, picks = plan.picks, query = useSearchParams(), sent = decodePlan(new URLSearchParams(query.toString()));
-  const [seed, setSeed] = useState(0), [recipe, setRecipe] = useState<number | null>(null), [note, setNote] = useState(""), [busy, setBusy] = useState(false), [look, setLook] = useState<string | null>(null), [skip, setSkip] = useState(false), [qr, setQr] = useState(false), [inOrder, setInOrder] = useState(true), [edit, setEdit] = useState<string | null>(null);
+  const [seed, setSeed] = useState(0), [recipe, setRecipe] = useState<number | null>(null), [note, setNote] = useState(""), [busy, setBusy] = useState(false), [look, setLook] = useState<string | null>(null), [skip, setSkip] = useState(false), [qr, setQr] = useState(false), [inOrder, setInOrder] = useState(true), [edit, setEdit] = useState<string | null>(null), [back, setBack] = useState<{ text: string; restore: () => void } | null>(null);
   const origin = typeof window === "undefined" ? "" : window.location.origin, link = `${origin}/bai-day?${encodePlan(plan)}${inOrder ? "" : "&mo=1"}`, known = saved.kept.some(k => same(k, plan));
   const waiting = sent.picks.length > 0 && !skip && !same(sent, plan);
+  /** Lỡ tay thì lấy lại được: ghi lại bài trước khi bỏ món, đổi bộ hay xoá bài đã cất. */
+  const undoable = (text: string, act: () => void) => { const restore = basket.mark(); act(); setBack({ text, restore }); };
   const start = (index: number, next = 0) => { setRecipe(index); setSeed(next); basket.open(compose(ENTRIES, RECIPES[index], next)); setNote(""); };
   const copy = async (text: string, done: string) => { try { await navigator.clipboard.writeText(text); setNote(done); } catch { setNote(`Chép tay link này: ${text}`); } };
   async function word(forTeacher: boolean) {
@@ -56,7 +58,7 @@ export function PlanBuilder() {
     </> : <div className={styles.columns}>
       <div>
         <label className={styles.name}><span>Tên bài dạy</span><input value={plan.name} maxLength={80} placeholder="Ví dụ: Ôn chu kì bán rã, 12A1" onChange={event => basket.name(event.target.value)} /></label>
-        {recipe !== null && <p className={styles.swap}>Đang dùng bài mẫu. <button type="button" onClick={() => start(recipe, seed + 1)}>Đổi bộ khác</button></p>}
+        {recipe !== null && <p className={styles.swap}>Đang dùng bài mẫu. <button type="button" onClick={() => undoable("Đã đổi sang bộ khác.", () => start(recipe, seed + 1))}>Đổi bộ khác</button></p>}
         <p className={styles.jump}><a href="#dung">{picks.length} món, {minutesOf(picks)} phút. Tới phần chiếu và gửi lớp</a></p>
         {STAGE_IDS.map(id => { const stage = STAGES.find(s => s.id === id)!, list = picks.filter(p => p.stage === id); return <section key={id} className={styles.slot} aria-label={stage.name}>
           <h2>{stage.name}<span>{list.length ? `${minutesOf(picks, id)} phút` : "chưa có món"}</span></h2>
@@ -68,7 +70,7 @@ export function PlanBuilder() {
               <label><span className="sr-only">Số phút của {entry.title}</span><input type="number" min={1} max={180} value={pick.minutes} onChange={event => basket.minutes(pick.id, cleanMinutes(event.target.value))} /> phút</label>
               <button type="button" disabled={!i} aria-label={`Đưa ${entry.title} lên`} onClick={() => basket.move(pick.id, -1)}>Lên</button><button type="button" disabled={i === list.length - 1} aria-label={`Đưa ${entry.title} xuống`} onClick={() => basket.move(pick.id, 1)}>Xuống</button>
               <select value={pick.stage} aria-label={`Đặt ${entry.title} vào`} onChange={event => basket.stage(pick.id, event.target.value as Stage)}>{STAGES.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
-              <button type="button" aria-label={`Bỏ ${entry.title}`} onClick={() => basket.remove(pick.id)}>Bỏ</button>
+              <button type="button" aria-label={`Bỏ ${entry.title}`} onClick={() => undoable("Đã bỏ một món.", () => basket.remove(pick.id))}>Bỏ</button>
             </div>
           </li>; })}</ol>
         </section>; })}
@@ -88,7 +90,8 @@ export function PlanBuilder() {
         <div className={styles.keep}><button type="button" onClick={() => { basket.keep(); setNote("Đã cất. Bài nằm trong danh sách bên dưới."); }} disabled={known}>{known ? "Đã cất bài này" : "Cất bài này"}</button><button type="button" onClick={() => { if (!known) basket.keep(); basket.clear(); setRecipe(null); setNote(""); }}>Ghép bài mới</button></div>
       </aside>
     </div>}
-    {!!saved.kept.length && <section className={styles.kept}><h2 className={styles.title}>Bài đã cất trên máy này</h2><ul>{saved.kept.map(k => <li key={k.name}><button type="button" className={styles.openKept} onClick={() => { if (picks.length && !known) basket.keep(); basket.open(k); setRecipe(null); window.scrollTo({ top: 0 }); }}><b>{k.name}</b><span>{k.picks.length} món, {minutesOf(k.picks)} phút</span></button><button type="button" aria-label={`Xoá ${k.name}`} onClick={() => basket.drop(k.name)}>Xoá</button></li>)}</ul></section>}
+    {!!saved.kept.length && <section className={styles.kept}><h2 className={styles.title}>Bài đã cất trên máy này</h2><ul>{saved.kept.map(k => <li key={k.name}><button type="button" className={styles.openKept} onClick={() => { if (picks.length && !known) basket.keep(); basket.open(k); setRecipe(null); window.scrollTo({ top: 0 }); }}><b>{k.name}</b><span>{k.picks.length} món, {minutesOf(k.picks)} phút</span></button><button type="button" aria-label={`Xoá ${k.name}`} onClick={() => undoable(`Đã xoá “${k.name}”.`, () => basket.drop(k.name))}>Xoá</button></li>)}</ul></section>}
+    {back && <div className={styles.undo} role="status"><span>{back.text}</span><button type="button" onClick={() => { back.restore(); setBack(null); }}>Lấy lại</button><button type="button" aria-label="Đóng dòng báo này" onClick={() => setBack(null)}>✕</button></div>}
     {look && entryOf(look) && <ItemDialog key={look} entry={entryOf(look)!} picked onClose={() => setLook(null)} />}
   </div>;
 }

@@ -24,6 +24,8 @@ export const useBasket = () => useSyncExternalStore(subscribe, read, () => EMPTY
 
 const edit = (change: (picks: Pick[]) => Pick[]) => { const saved = read(); write({ ...saved, now: { ...saved.now, picks: change(saved.now.picks) } }); };
 export const basket = {
+  /** Ghi lại mọi thứ đang có, trả về cách quay lại đúng lúc này. Dùng cho nút Lấy lại. */
+  mark: () => { const saved = read(); return () => write(saved); },
   toggle: (id: string) => edit(picks => picks.some(p => p.id === id) ? picks.filter(p => p.id !== id) : picks.length < MAX_PICKS ? [...picks, newPick(id)] : picks),
   remove: (id: string) => edit(picks => picks.filter(p => p.id !== id)),
   move: (id: string, by: -1 | 1) => edit(picks => shift(picks, id, by)),
