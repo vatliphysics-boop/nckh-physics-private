@@ -211,7 +211,7 @@ export function readableRow(lesson: Lesson, submission: Submission) {
 }
 
 export type ItemStat = { id: string; prompt: string; slip: string; blockTitle: string; answered: number; wrongFirst: number; wrongLast: number; topWrong: { text: string; count: number }[] };
-export type StudentRow = { klass: string; student: string; stage: Stage; at: string; attempts: number; done: number; total: number; rightFirst: number; rightLast: number; graded: number; film: string };
+export type StudentRow = { klass: string; student: string; stage: Stage; at: string; attempts: number; done: number; total: number; rightFirst: number; rightLast: number; graded: number; film: string | null };
 
 export function summarize(lesson: Lesson, stage: Stage, latest: (Submission & { attempts: number })[]) {
   const mine = latest.filter(s => s.lesson === lesson.code && s.stage === stage);
@@ -238,8 +238,8 @@ export function summarize(lesson: Lesson, stage: Stage, latest: (Submission & { 
     const graded = items.filter(item => s.last[item.id] !== undefined);
     return {
       klass: s.klass, student: s.student, stage, at: s.at, attempts: s.attempts,
-      /** "xem": xem hết phim; "chu": đọc bản chữ thay phim; rỗng: chưa xem hết. */
-      film: Object.entries(s.last).find(([id]) => id.endsWith(`.${WATCHED}`))?.[1] ?? "",
+      /** "xem": xem hết phim; "chu": đọc bản chữ thay phim; rỗng: chưa xem hết; null: phần này không có phim. */
+      film: blocks.some(block => block.type === "video") ? Object.entries(s.last).find(([id]) => id.endsWith(`.${WATCHED}`))?.[1] ?? "" : null,
       total: blocks.length,
       done: blocks.filter(block => blockDone(block, s.last)).length,
       graded: graded.length,

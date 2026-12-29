@@ -18,3 +18,11 @@ test("đọc nhanh: lớp làm trọn vẹn thì không bịa việc; lớp đô
   assert.deepEqual(digest({ students: [{ student: "01", done: 6, total: 6, film: "xem" }], missing: [], polls: [], stats: [], asked: [] }), []);
   const [line] = digest({ students: [], missing: Array.from({ length: 20 }, (_, i) => i + 1), polls: [], stats: [], asked: [] }); assert.match(line.text, /12 và 8 em nữa/);
 });
+test("phần không có phim thì không nhắc em xem phim", async () => {
+  const [one] = latestSubmissions(await sampleClass());
+  for (const lesson of Object.values(LESSONS)) for (const stage of ["trong", "sau"] as const) {
+    const { students, stats } = summarize(lesson, stage, [{ ...one, lesson: lesson.code, stage, first: {}, last: {} }]);
+    assert.equal(students.length, 1); assert.equal(students[0].film, null);
+    const [line] = digest({ students, missing: null, polls: [], stats, asked: [] }); assert.match(line.text, /còn bước chưa xong/); assert.doesNotMatch(line.text, /phim/);
+  }
+});
