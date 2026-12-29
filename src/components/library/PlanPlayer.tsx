@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Rich } from "@/components/lesson/Rich";
 import { gradeItem } from "@/lib/library/check";
+import { isDone, NEED_TEXT, needOf } from "@/lib/library/gate";
 import type { Item } from "@/lib/library/items";
 import { KINDS } from "@/lib/library/kinds";
 import { decodePlan, minutesOf } from "@/lib/library/plan";
@@ -15,7 +16,7 @@ import { entryOf, useItems } from "./load";
 import styles from "./plan.module.css";
 
 /** Bài làm của học sinh, lưu theo từng bài dạy trong máy của em. first: câu trả lời ở lần bấm Kiểm tra đầu tiên. */
-type Work = { answers: Record<string, string>; first: Record<string, string>; seen: Record<string, boolean>; code: string };
+type Work = { answers: Record<string, string>; first: Record<string, string>; seen: Record<string, boolean>; left?: Record<string, boolean>; code: string };
 const NONE: Work = { answers: {}, first: {}, seen: {}, code: "" }, KEY = "bai-day.lam.v1";
 let cache: Record<string, Work> | null = null;
 const listeners = new Set<() => void>();
@@ -36,6 +37,9 @@ export function PlanPlayer() {
   const [index, setIndex] = useState(0), end = present ? picks.length - 1 : picks.length, at = Math.min(index, Math.max(0, end)), pick = picks[at], entry = pick && entryOf(pick.id), item: Item | undefined = pick && items[pick.id];
   const [open, setOpen] = useState(false), [shown, setShown] = useState<Record<string, string>>({}), stage = useRef<HTMLDivElement>(null), board = useRef<HTMLElement>(null);
   const change = (part: Partial<Work>) => save(key, { ...saved, ...part });
+  /* Làm xong món này thì nút Tiếp mới hiện, món sau mới mở. Chiếu lên lớp, hoặc thầy cô chọn không bắt làm lần lượt, thì mở hết. */
+  const free = present || query.get("mo") === "1", need = (id: string) => needOf(entryOf(id), items[id]);
+  const gate = free || !ready ? -1 : picks.findIndex(p => !isDone(p.id, need(p.id), saved)), waiting = !!pick && gate === at, stuck = useStuck(pick?.id ?? "", pick?.minutes ?? 3, waiting);
   const turn = (to: number) => { setIndex(Math.max(0, Math.min(end, to))); setOpen(false); stage.current?.scrollIntoView({ block: "start" }); };
   /* Dải số dài hơn màn hình điện thoại thì luôn cuộn tới món đang làm. */
   useEffect(() => { const strip = stage.current?.querySelector<HTMLElement>("nav"), now = strip?.querySelector<HTMLElement>("[aria-current]"); if (strip && now) strip.scrollLeft = now.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + now.clientWidth / 2; }, [at]);
@@ -63,7 +67,7 @@ export function PlanPlayer() {
   if (!picks.length) return <main className={styles.lost}><h1>Link này chưa có món nào</h1><p>Có thể link bị cắt mất một đoạn khi gửi. Thầy cô mở lại trang Ghép bài dạy rồi chép link lần nữa.</p><p><Link href="/hoc-lieu">Vào kho học liệu</Link></p></main>;
   const mine = (id: string) => (present ? shown : saved.answers)[id], secret = entry?.kind === "l", heading = !entry || "ndspk".includes(entry.kind) ? "" : secret ? "Tìm lỗi trong lời giải" : entry.title;
   const next = <button type="button" className={styles.next} disabled={at >= end} onClick={() => { if (!present && pick) change({ seen: { ...saved.seen, [pick.id]: true } }); turn(at + 1); }}>{!present && at === picks.length - 1 ? "Xem kết quả" : "Tiếp"}</button>;
-  const dots = <nav className={styles.dots} aria-label="Các món trong bài">{picks.map((p, i) => <button key={p.id} type="button" aria-current={i === at ? "step" : undefined} data-done={!present && (saved.first[p.id] !== undefined || saved.seen[p.id]) || undefined} aria-label={`Món ${i + 1}: ${KINDS[entryOf(p.id)!.kind].name}`} onClick={() => turn(i)}>{i + 1}</button>)}{!present && <button type="button" className={styles.finish} aria-current={at === picks.length ? "step" : undefined} onClick={() => turn(picks.length)}>Kết quả</button>}</nav>;
+  const dots = <nav className={styles.dots} aria-label="Các món trong bài">{picks.map((p, i) => <button key={p.id} type="button" aria-current={i === at ? "step" : undefined} disabled={gate >= 0 && i > gate} data-done={!present && (saved.first[p.id] !== undefined || saved.seen[p.id]) || undefined} aria-label={`Món ${i + 1}: ${KINDS[entryOf(p.id)!.kind].name}`} onClick={() => turn(i)}>{i + 1}</button>)}{!present && <button type="button" className={styles.finish} aria-current={at === picks.length ? "step" : undefined} onClick={() => turn(picks.length)}>Kết quả</button>}</nav>;
   return <div className={styles.player} data-present={present || undefined} ref={stage}>
     <header className={styles.top}>
       <div><p>{pick ? `${STAGES.find(s => s.id === pick.stage)!.name}. Món ${at + 1} trong ${picks.length}` : "Kết quả"}</p><h1>{plan.name || "Bài dạy từ kho học liệu"}</h1></div>
@@ -74,9 +78,9 @@ export function PlanPlayer() {
     <main className={styles.item} ref={board}>
       {pick && entry ? <>
         <p className={styles.kind}>{KINDS[entry.kind].name}</p>{heading && <h2><Rich text={heading} /></h2>}
-        {entry.href ? <div className={styles.away}><div className={styles.awayArt}><Face entry={entry} eager /></div><div><p>{entry.about}</p><a className={styles.next} href={entry.href} target="_blank" rel="noreferrer">Mở ra làm</a></div></div>
+        {entry.href ? <div className={styles.away}><div className={styles.awayArt}><Face entry={entry} eager /></div><div><p>{entry.about}</p><a className={styles.next} href={entry.href} target="_blank" rel="noreferrer" onClick={() => { if (!present) change({ seen: { ...saved.seen, [pick.id]: true } }); }}>Mở ra làm</a></div></div>
           : item ? present ? <ItemBody key={pick.id} item={item} art={entry.art} mode="chieu" open={open} value={mine(pick.id)} onValue={value => setShown({ ...shown, [pick.id]: value })} />
-            : <ItemWork key={pick.id} item={item} art={entry.art} value={mine(pick.id)} first={saved.first[pick.id]} onValue={value => change({ answers: { ...saved.answers, [pick.id]: value } })} onCheck={value => change({ first: { ...saved.first, [pick.id]: value } })} />
+            : <ItemWork key={pick.id} item={item} art={entry.art} value={mine(pick.id)} first={saved.first[pick.id]} onValue={value => change({ answers: { ...saved.answers, [pick.id]: value } })} onCheck={value => change({ first: { ...saved.first, [pick.id]: value } })} onSeen={() => change({ seen: { ...saved.seen, [pick.id]: true } })} />
           : failed ? <p role="alert">Chưa tải được món này. Kiểm tra mạng rồi <button type="button" className={styles.retry} onClick={retry}>thử lại</button>.</p> : !ready ? <p role="status">Đang mở…</p> : <p>Món này không còn trong kho.</p>}
       </> : <Result plan={plan.name} picks={picks.map(p => p.id)} items={items} work={saved} setCode={code => change({ code })} go={turn} />}
     </main>
@@ -85,9 +89,16 @@ export function PlanPlayer() {
       <button type="button" className={styles.back} disabled={!at} onClick={() => turn(at - 1)}>Quay lại</button>
       {present && item && hasAnswer(item) && <button type="button" className={styles.show} aria-pressed={open} onClick={() => setOpen(!open)}>{open ? "Cất đáp án" : "Hiện đáp án"}</button>}
       {present && dots}
-      {(present || pick) && next}
+      {waiting ? <p className={styles.need} role="status"><b>{NEED_TEXT[need(pick.id)!]}</b>{stuck && <button type="button" className={styles.retry} onClick={() => { change({ left: { ...saved.left, [pick.id]: true } }); turn(at + 1); }}>Bị kẹt? Để lại, làm món sau</button>}</p> : (present || pick) && next}
     </div></footer>
   </div>;
+}
+
+/** Ở lại một món quá số phút dự kiến (từ 2 tới 8 phút) thì hiện lối để lại làm sau, không ai bị kẹt. */
+function useStuck(id: string, minutes: number, active: boolean) {
+  const [stuck, setStuck] = useState("");
+  useEffect(() => { if (!active) return; const timer = setTimeout(() => setStuck(id), Math.min(8, Math.max(2, minutes)) * 60_000); return () => clearTimeout(timer); }, [id, minutes, active]);
+  return active && stuck === id;
 }
 
 /** Đồng hồ đếm ngược theo số phút thầy cô đã đặt. Hết giờ thì đếm tiếp phần quá giờ, không cắt ngang lớp. */

@@ -25,8 +25,8 @@ import styles from "./plan.module.css";
 const same = (a: Plan, b: Plan) => encodePlan(a) === encodePlan(b);
 export function PlanBuilder() {
   const saved = useBasket(), plan = saved.now, picks = plan.picks, query = useSearchParams(), sent = decodePlan(new URLSearchParams(query.toString()));
-  const [seed, setSeed] = useState(0), [recipe, setRecipe] = useState<number | null>(null), [note, setNote] = useState(""), [busy, setBusy] = useState(false), [look, setLook] = useState<string | null>(null), [skip, setSkip] = useState(false), [qr, setQr] = useState(false);
-  const origin = typeof window === "undefined" ? "" : window.location.origin, link = `${origin}/bai-day?${encodePlan(plan)}`, known = saved.kept.some(k => same(k, plan));
+  const [seed, setSeed] = useState(0), [recipe, setRecipe] = useState<number | null>(null), [note, setNote] = useState(""), [busy, setBusy] = useState(false), [look, setLook] = useState<string | null>(null), [skip, setSkip] = useState(false), [qr, setQr] = useState(false), [inOrder, setInOrder] = useState(true);
+  const origin = typeof window === "undefined" ? "" : window.location.origin, link = `${origin}/bai-day?${encodePlan(plan)}${inOrder ? "" : "&mo=1"}`, known = saved.kept.some(k => same(k, plan));
   const waiting = sent.picks.length > 0 && !skip && !same(sent, plan);
   const start = (index: number, next = 0) => { setRecipe(index); setSeed(next); basket.open(compose(ENTRIES, RECIPES[index], next)); setNote(""); };
   const copy = async (text: string, done: string) => { try { await navigator.clipboard.writeText(text); setNote(done); } catch { setNote(`Chép tay link này: ${text}`); } };
@@ -77,6 +77,7 @@ export function PlanBuilder() {
         <p className={styles.sum}><b>{picks.length}</b> món, <b>{minutesOf(picks)}</b> phút</p>
         <a className={styles.go} href={`/bai-day?${encodePlan(plan)}&xem=chieu`} target="_blank" rel="noreferrer">Chiếu lên lớp</a>
         <button type="button" className={styles.wide} onClick={() => { setQr(true); void copy(link, "Đã chép link. Dán vào nhóm lớp."); }}>Chép link cho học sinh</button>
+        <label className={styles.tick}><input type="checkbox" checked={inOrder} onChange={event => { setInOrder(event.target.checked); setNote("Đã đổi. Thầy cô chép lại link cho học sinh."); }} /><span>Bắt làm lần lượt: xong món này mới mở món sau</span></label>
         {qr && <div className={styles.qr}><QrCode text={link} /><p>Học sinh quét mã để mở bài, không cần tài khoản.</p></div>}
         <button type="button" className={styles.wide} disabled={busy} onClick={() => word(false)}>Tải phiếu học sinh (Word)</button>
         <button type="button" className={styles.wide} disabled={busy} onClick={() => word(true)}>Tải bản giáo viên, có đáp án</button>

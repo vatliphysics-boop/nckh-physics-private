@@ -118,7 +118,7 @@ function ClassEnd({ steps, stage, headingId }: { steps: Step[]; stage: Stage; he
 }
 
 /** Mỗi chặng là một chuỗi bước. Màn hình chỉ hiện một bước, bước đã mở vẫn được giữ nguyên khi quay lại. */
-export function LessonPage({ code, stage, klass, deployment, teacherView, startPresent }: { code: LessonCode; stage: Stage; klass?: string; deployment?: string; teacherView?: boolean; /** Mở ra là trình chiếu ngay, dùng cho nút ở trang giáo viên. */ startPresent?: boolean }) {
+export function LessonPage({ code, stage, klass, deployment, teacherView, startPresent, open }: { code: LessonCode; stage: Stage; klass?: string; deployment?: string; teacherView?: boolean; /** Mở ra là trình chiếu ngay, dùng cho nút ở trang giáo viên. */ startPresent?: boolean; /** Link lớp mà thầy cô chọn không bắt làm lần lượt. */ open?: boolean }) {
   const lesson = LESSONS[code], work = useWork(code), hash = useHash();
   const [teacher, setTeacher] = useState(!!teacherView);
   const [present, setPresent] = useState(!!startPresent);
@@ -139,7 +139,7 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
   /* Học sinh làm xong bước nào thì bước kế mới mở. Thầy cô xem trước hay trình chiếu thì mọi bước đều mở. */
   const ready = useReady(), allowed = usePass(ALL_STEPS), door = `${code}.${stage}`, entered = usePass(door);
   /** Mở bằng link lớp là học sinh: không có nút của thầy cô. Thầy cô vào từ trang giáo viên thì có đủ. */
-  const pupil = !!klass && !teacherView, free = teacher || present || (allowed && !pupil), gated = ready && !free;
+  const pupil = !!klass && !teacherView, free = teacher || present || open || (allowed && !pupil), gated = ready && !free;
   const gate = gated ? steps.findIndex(s => s.block && counts(s.block) && !finished(s)) : -1;
   const locked = (step: Step, i: number) => gate >= 0 && i > gate && !!step.block && !step.block.extra && !opened.includes(step.id);
   const [nudge, setNudge] = useState<string | null>(null), nudged = steps.find(s => s.id === nudge);

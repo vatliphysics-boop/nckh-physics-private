@@ -252,3 +252,19 @@
   .report .meter, .report .meter i, .report .track, .report .first, .report .last, .report .legend i, .report tr { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .report .scroll { overflow: visible; } .report .table { min-width: 0; font-size: .875rem; }
 }
+/* Phần gập: tên mục nằm trong nút mở. */
+.fold summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; min-height: 48px; padding: 6px 0; cursor: pointer; list-style: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary h3 { margin: 0; }
+.fold summary h3::before { content: "+"; display: inline-block; width: 28px; font-weight: 700; }
+.fold[open] summary h3::before { content: "–"; }
+.fold summary span { color: var(--text-muted); font-size: 1rem; }
+/* Bốn dòng đọc nhanh ở đầu bảng tổng hợp. */
+.brief { list-style: none; margin: 14px 0 0; padding: 0; border: 2px solid var(--text-primary); border-radius: 16px; background: var(--bg-surface); }
+.brief li { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; gap: 4px 20px; align-items: baseline; padding: 16px 20px; }
+.brief li + li { border-top: 1px solid var(--border-light); }
+.brief b { font-size: 1.0625rem; font-weight: 700; }
+.brief p { margin: 0; font-size: 1.0625rem; line-height: 1.55; }
+.brief a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+@media (max-width: 760px) { .brief li { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; } .brief a { min-height: 44px; } }
+@media print { .brief a { display: none; } .brief li { grid-template-columns: 34mm minmax(0, 1fr); } }

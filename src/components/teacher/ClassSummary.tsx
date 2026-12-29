@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from "react";
 import { LESSONS, LESSON_LIST } from "@/data/lessons/all";
 import { decodeSubmissions, latestSubmissions, spssCsv, summarize, type Submission } from "@/lib/lesson/submission";
 import { predictions, tidyClass, writings } from "@/lib/lesson/class-view";
+import { digest } from "@/lib/lesson/digest";
 import { traceOf } from "@/lib/lesson/journal";
 import { markKey, marksCsv } from "@/lib/lesson/marks";
 import { SAMPLE_CLASS, SAMPLE_SIZE, sampleClass } from "@/lib/lesson/sample-class";
@@ -74,7 +75,7 @@ export function ClassSummary() {
   const openBook = (klass: string, student: string) => { setReader({ klass, student }); book.current?.showModal(); book.current?.scrollTo(0, 0); };
   const pages = reader ? latest.filter(s => s.lesson === lesson && s.klass === reader.klass && s.student === reader.student) : [];
   const place = reader ? students.findIndex(s => s.klass === reader.klass && s.student === reader.student) : -1;
-  const complete = students.filter(s => s.done === s.total).length;
+  const complete = students.filter(s => s.done === s.total).length, brief = digest({ students, missing, polls, stats, asked });
 
   function download(name: string, content: string) {
     const url = URL.createObjectURL(new Blob([content], { type: "text/csv;charset=utf-8" }));
@@ -129,9 +130,14 @@ export function ClassSummary() {
           <div><dt>đúng ngay lần đầu</dt><dd>{percent(rightFirst, graded)}%</dd></div>
           <div><dt>đúng sau khi sửa</dt><dd>{percent(rightLast, graded)}%</dd></div>
         </dl>
-        {missing && <p className={styles.alert}>{missing.length === 0 ? "Cả lớp đã nộp." : `Chưa thấy bài của mã số: ${missing.join(", ")}. Hỏi xem các em vướng máy, vướng mạng hay chưa làm.`}</p>}
+        {missing?.length === 0 && <p className={styles.alert}>Cả lớp đã nộp.</p>}
         {size && !klass && <p className={styles.small}>Chọn một lớp để tìm mã số chưa nộp.</p>}
       </section>
+
+      {brief.length > 0 && <section className={styles.section} aria-labelledby="nhanh">
+        <h2 id="nhanh">Đọc nhanh trước giờ dạy</h2>
+        <ul className={styles.brief}>{brief.map(line => <li key={line.to}><b>{line.label}</b><p><Rich text={line.text} /></p><a href={`#${line.to}`}>Xem kĩ</a></li>)}</ul>
+      </section>}
 
       {polls.length > 0 && <section className={styles.section} aria-labelledby="doan">
         <h2 id="doan">Lớp dự đoán thế nào</h2>

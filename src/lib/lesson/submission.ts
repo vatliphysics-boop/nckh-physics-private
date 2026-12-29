@@ -28,11 +28,13 @@ const PREFIX = "VLHN1";
 const MAX_TEXT = 1500;
 const MAX_KEYS = 200;
 
-export function classLink(origin: string, lesson: LessonCode, stage: Stage, klass: string, deployment?: string) {
+/** free: thầy cô cho cả lớp mở bước nào cũng được, không phải làm lần lượt. */
+export function classLink(origin: string, lesson: LessonCode, stage: Stage, klass: string, deployment?: string, free = false) {
   const url = new URL(`/bai-hoc/${lesson}`, origin);
   url.searchParams.set("giai-doan", stage);
   url.searchParams.set("lop", klass);
   if (deployment) url.searchParams.set("nop", deployment);
+  if (free) url.searchParams.set("mo", "1");
   return url.href;
 }
 
