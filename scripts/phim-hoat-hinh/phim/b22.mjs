@@ -17,12 +17,12 @@ export const film = {
       nen: TOI,
       beats: [
         ["ke", "Đêm nọ, ở phòng cân hạt nhân xảy ra một vụ mất trộm kì lạ.", { cx: "bi" }],
-        ["tt", "Bốn nghi phạm: hai proton, hai neutron. Tất cả bước lên cân!", { cx: "hao" }], { cue: "len", sfx: ["len", "can"], wait: .7 },
+        ["tt", "Bốn nghi phạm: hai proton, hai neutron. Tất cả bước lên cân!", { cx: "ra" }], { cue: "len", sfx: ["len", "can"], wait: .7 },
         ["ke", "Bốn hạt rời nhau, tổng khối lượng là 4,0319 amu.", { say: "Bốn hạt rời nhau, tổng khối lượng là bốn phẩy không ba một chín a-mu." }],
         ["tt", "Giờ thì nắm tay nhau, thành hạt nhân helium. Cân lại!", { cx: "hao" }], { cue: "om", sfx: ["nay", "can"], wait: .9 },
-        ["ke", "Chỉ còn 4,0015 amu.", { say: "Chỉ còn bốn phẩy không không một năm a-mu.", cx: "bi" }],
-        ["tt", "Thiếu mất 0,0304 amu! Ai lấy?", { say: "Thiếu mất không phẩy không ba không bốn a-mu! Ai lấy?", cx: "sung" }], { cue: "thieu", sfx: "sai", on: .1 },
-        ["p", "Không phải em! Tụi em vẫn đủ bốn đứa đây mà!", { cx: "sung" }],
+        ["ke", "Chỉ còn 4,0015 amu.", { cx: "bi", say: "Chỉ còn bốn phẩy không không một năm a-mu." }],
+        ["tt", "Thiếu mất 0,0304 amu! Ai lấy?", { cx: "sung", say: "Thiếu mất không phẩy không ba không bốn a-mu! Ai lấy?" }], { cue: "thieu", sfx: "sai", on: .1 },
+        ["p", "Không phải em! Tụi em vẫn đủ bốn đứa đây mà!", { cx: "cai" }],
         ["ke", "Số hạt vẫn đủ, mà khối lượng lại nhỏ đi. Phần chênh lệch ấy gọi là gì?", { cx: "hoi" }],
         { stop: "hutkhoi", ask: "Bốn nucleon rời nặng hơn hạt nhân helium.\nPhần chênh lệch ấy gọi là gì?" },
       ],
@@ -38,11 +38,11 @@ export const film = {
     { // 2. Độ hụt khối
       shake: ["ein"],
       beats: [
-        ["ke", "Đó là độ hụt khối, kí hiệu là delta m.", { cx: "hao" }], { cue: "dm", sfx: "ding", on: .35 },
+        ["ke", "Đó là độ hụt khối, kí hiệu là delta m.", { cx: "nga" }], { cue: "dm", sfx: "ding", on: .35 },
         ["ke", "Helium, sắt hay uranium cũng vậy, hạt nhân luôn nhẹ hơn tổng các nucleon rời tạo nên nó."],
         ["tt", "Nhưng phần hụt đi ấy biến đi đâu mới được?", { cx: "hoi" }],
         ["ke", "Muốn phá án, phải nhờ một chuyên gia.", { cx: "bi" }], { cue: "ein", sfx: ["thinh", "tada"], wait: .4 },
-        ["ein", "E bằng m c bình phương!", { say: "E bằng em xê bình phương!", cx: "sung" }],
+        ["ein", "E bằng m c bình phương!", { cx: "reo", say: "E bằng em xê bình phương!" }],
         ["ke", "Theo công thức của Einstein, phần khối lượng hụt đi tương ứng với điều gì?", { cx: "hoi" }],
         { stop: "emc", ask: "E = mc². Phần khối lượng hụt đi\ntương ứng với điều gì?" },
       ],
@@ -60,10 +60,10 @@ export const film = {
     { // 3. Năng lượng liên kết
       music: "vui", nen: TOI, shake: ["ghep"],
       beats: [
-        ["ke", "Tương ứng với năng lượng đã toả ra, khi các nucleon ghép lại với nhau.", { cx: "hao" }],
+        ["ke", "Tương ứng với năng lượng đã toả ra, khi các nucleon ghép lại với nhau.", { cx: "nga" }],
         ["ke", "Khi tới thật sát, lực hạt nhân kéo chúng vào nhau. Bốn nucleon này toả ra khoảng 28,3 mega electronvolt."], { cue: "ghep", sfx: ["thinh", "bang"], on: .42 },
-        ["ke", "Muốn tách chúng ra, bạn phải trả lại đúng ngần ấy năng lượng. Vì thế nó có tên là năng lượng liên kết."], { cue: "lk", sfx: "ding", on: .8 },
-        ["tt", "Ra vậy. Chẳng có ai ăn trộm cả!", { cx: "hao" }],
+        ["ke", "Muốn tách chúng ra, bạn phải trả lại đúng ngần ấy năng lượng. Vì thế nó có tên là năng lượng liên kết.", { cx: "cham" }], { cue: "lk", sfx: "ding", on: .8 },
+        ["tt", "Ra vậy. Chẳng có ai ăn trộm cả!", { cx: "phao" }],
       ],
       draw(p, s, c) {
         const g = s.since("ghep"), rap = clamp(1 + g / 1.7), e = rap <= 0 ? 0 : rap ** 5, x = 640, y = 400, keo = s.since(2) > .6 && s.since("lk") < 0 ? .5 + .5 * Math.sin(s.since(2) * 4 - 1.5) : 0;
@@ -77,9 +77,9 @@ export const film = {
     { // 4. Đấu trường
       music: "hanh-dong", nen: NEN.troi,
       beats: [
-        ["ke", "Vậy hạt nhân nào bền nhất? Mời ba đấu sĩ lên đài!", { cx: "sung" }], { cue: "dai", sfx: ["coi", "trong"], wait: .6 },
-        ["u", "Ta là uranium 235! Năng lượng liên kết của ta tới 1 784 mega electronvolt. Ta bền nhất!", { cx: "sung" }],
-        ["fe", "Khoan đã. Anh có tới 235 nucleon cơ mà."],
+        ["ke", "Vậy hạt nhân nào bền nhất? Mời ba đấu sĩ lên đài!", { cx: "mc" }], { cue: "dai", sfx: ["coi", "trong"], wait: .6 },
+        ["u", "Ta là uranium 235! Năng lượng liên kết của ta tới 1 784 mega electronvolt. Ta bền nhất!", { cx: "khoe" }],
+        ["fe", "Khoan đã. Anh có tới 235 nucleon cơ mà.", { cx: "diem" }],
         ["ke", "Sắt nói đúng. Muốn so độ bền vững cho công bằng, ta phải so đại lượng nào?", { cx: "hoi" }],
         { stop: "rieng", ask: "Muốn so độ bền vững của các hạt nhân,\nta phải so đại lượng nào?" },
       ],
@@ -93,9 +93,9 @@ export const film = {
     { // 5. Chia đều cho từng nucleon
       music: "vui",
       beats: [
-        ["ke", "So năng lượng liên kết riêng, tức là năng lượng liên kết chia đều cho từng nucleon.", { cx: "hao" }],
+        ["ke", "So năng lượng liên kết riêng, tức là năng lượng liên kết chia đều cho từng nucleon.", { cx: "nga" }],
         ["ke", "Helium 4 khoảng 7,1. Uranium 235 khoảng 7,6. Còn sắt 56 khoảng 8,8 mega electronvolt cho mỗi nucleon."], { cue: "c0", sfx: "cham", on: .12 }, { cue: "c1", sfx: "cham", on: .4 }, { cue: "c2", sfx: "tada", on: .72 },
-        ["fe", "Cảm ơn, cảm ơn!", { cx: "hao" }],
+        ["fe", "Cảm ơn, cảm ơn!", { cx: "am" }],
         ["ke", "Vẽ cho mọi hạt nhân, ta được một ngọn đồi. Càng gần đỉnh thì càng bền."], { cue: "doi", sfx: "vut", on: .1 },
         ["ke", "Muốn leo về phía đỉnh, hạt nhân nặng thì vỡ ra, còn hạt nhân nhẹ thì nhập lại. Cả hai đều toả năng lượng."], { cue: "nang", sfx: "vut", on: .28 }, { cue: "nhe", sfx: "vut", on: .52 },
       ],
@@ -118,8 +118,8 @@ export const film = {
     { // 6. Phân hạch
       music: "bi-an", nen: NEN.bacha, shake: ["vo"],
       beats: [
-        ["no", "Mình chỉ ghé uranium 235 chơi một chút thôi mà.", { cx: "hao" }], { cue: "vao", sfx: ["vut", "nay"], wait: .8 },
-        ["u", "Ơ, sao bụng ta lạ quá. Á!", { gap: .1, cx: "sung" }], { cue: "vo", sfx: "bup", wait: 1.1 },
+        ["no", "Mình chỉ ghé uranium 235 chơi một chút thôi mà.", { cx: "treu" }], { cue: "vao", sfx: ["vut", "nay"], wait: .8 },
+        ["u", "Ơ, sao bụng ta lạ quá. Á!", { cx: "hoang", gap: .1 }], { cue: "vo", sfx: "bup", wait: 1.1 },
         ["ke", "Uranium 235 nhận một neutron, rồi vỡ thành hai mảnh, kèm theo vài neutron mới. Quá trình ấy gọi là gì?", { cx: "hoi" }],
         { stop: "phanhach", ask: "Uranium-235 nhận một neutron rồi vỡ\nthành hai mảnh. Quá trình ấy gọi là gì?" },
       ],
@@ -140,8 +140,8 @@ export const film = {
     { // 7. Dây chuyền
       music: "hanh-dong", nen: TOI,
       beats: [
-        ["ke", "Đó là phân hạch. Mỗi lần như thế toả ra khoảng 200 mega electronvolt.", { cx: "hao" }], { cue: "ph", sfx: "ding", on: .1 },
-        ["ke", "Những neutron mới lại đi gặp uranium khác. Một thành hai, hai thành bốn, bốn thành tám. Đó là phản ứng dây chuyền.", { cx: "hao" }], { cue: "day", sfx: "len", on: .1 }, { cue: "d1", sfx: "thinh", on: .38, gain: .6 }, { cue: "d2", sfx: "thinh", on: .5, gain: .7 }, { cue: "d3", sfx: "thinh", on: .6, gain: .8 },
+        ["ke", "Đó là phân hạch. Mỗi lần như thế toả ra khoảng 200 mega electronvolt.", { cx: "nga" }], { cue: "ph", sfx: "ding", on: .1 },
+        ["ke", "Những neutron mới lại đi gặp uranium khác. Một thành hai, hai thành bốn, bốn thành tám. Đó là phản ứng dây chuyền.", { cx: "gap" }], { cue: "day", sfx: "len", on: .1 }, { cue: "d1", sfx: "thinh", on: .38, gain: .6 }, { cue: "d2", sfx: "thinh", on: .5, gain: .7 }, { cue: "d3", sfx: "thinh", on: .6, gain: .8 },
       ],
       draw(p, s, c) {
         const a = 1 - s.on("day", .3); p.chu("Phân hạch", 640, 340, s.k("ph", .6) * (a > .02 ? 1 : 0), { size: 176, color: mix(0, 1, a) > .5 ? "#ffffff" : c.bg }); p.nhan_("khoảng 200 MeV mỗi lần", 640, 440, s.k("ph", .4, 1) * a, { size: 38 }); if (a > 0) return;
@@ -158,9 +158,9 @@ export const film = {
     { // 8. Trong lòng Mặt Trời
       music: "am-ap", nen: NEN_LUA,
       beats: [
-        ["ke", "Còn các hạt nhân nhẹ thì làm ngược lại: tìm nhau để nhập vào. Chuyện ấy đang xảy ra trong lòng Mặt Trời.", { cx: "hao" }],
-        ["p", "Lại đây nào, bạn ơi!", { cx: "hao" }], { cue: "gan", sfx: "vut", wait: .6 }, { cue: "bat", sfx: "nay", wait: .4 },
-        ["p2", "Không được đâu! Tụi mình cùng điện dương, đẩy nhau mà!", { cx: "sung" }],
+        ["ke", "Còn các hạt nhân nhẹ thì làm ngược lại: tìm nhau để nhập vào. Chuyện ấy đang xảy ra trong lòng Mặt Trời.", { cx: "kinh" }],
+        ["p", "Lại đây nào, bạn ơi!", { cx: "goi" }], { cue: "gan", sfx: "vut", wait: .6 }, { cue: "bat", sfx: "nay", wait: .4 },
+        ["p2", "Không được đâu! Tụi mình cùng điện dương, đẩy nhau mà!", { cx: "lo" }],
         ["ke", "Vì sao phải có nhiệt độ rất cao thì chúng mới nhập được vào nhau?", { cx: "hoi" }],
         { stop: "mattroi", ask: "Vì sao tổng hợp hạt nhân\ncần nhiệt độ rất cao?" },
       ],
@@ -176,7 +176,7 @@ export const film = {
       beats: [
         ["ke", "Vì nóng nghĩa là chạy nhanh. Chạy đủ nhanh, hai hạt nhân mới thắng được lực đẩy điện, tới sát nhau cho lực hạt nhân giữ lại."], { cue: "lao", sfx: "vut", on: .72 }, { cue: "nhap", sfx: ["thinh", "tada"], on: .86 },
         ["ke", "Một proton hoá thành neutron, phóng ra một positron và một neutrino. Hai hạt nhân đã thành một, và toả năng lượng."], { cue: "pos", sfx: "ding", on: .22 },
-        ["ke", "Lõi Mặt Trời nóng khoảng mười lăm triệu độ. Mỗi giây, Mặt Trời nhẹ đi khoảng bốn triệu tấn, và toả ra thành ánh sáng bạn đang thấy.", { cx: "hao" }], { cue: "sang", sfx: "bang", on: .4 },
+        ["ke", "Lõi Mặt Trời nóng khoảng mười lăm triệu độ. Mỗi giây, Mặt Trời nhẹ đi khoảng bốn triệu tấn, và toả ra thành ánh sáng bạn đang thấy.", { cx: "kinh" }], { cue: "sang", sfx: "bang", on: .4 },
       ],
       draw(p, s, c) {
         if (s.since(2) < 0) {
@@ -191,12 +191,12 @@ export const film = {
     { // 10. Kết
       music: "vui", tail: 4.2,
       beats: [
-        ["tt", "Vụ án khép lại. Chẳng có tên trộm nào, chỉ có một công thức.", { cx: "hao" }], { cue: "dong", sfx: "thinh", wait: .2 },
-        ["ke", "Ở lớp, bạn sẽ tự cân hạt nhân, tính độ hụt khối, rồi xem hạt nhân nào bền nhất.", { cx: "hao" }], { cue: "ket", sfx: "tada", wait: .2 },
+        ["tt", "Vụ án khép lại. Chẳng có tên trộm nào, chỉ có một công thức.", { cx: "khoe" }], { cue: "dong", sfx: "thinh", wait: .2 },
+        ["ke", "Ở lớp, bạn sẽ tự cân hạt nhân, tính độ hụt khối, rồi xem hạt nhân nào bền nhất.", { cx: "moi" }], { cue: "ket", sfx: "tada", wait: .2 },
       ],
       draw(p, s, c) {
         p.ban(100, 590, 1080, 62, c); p.nguoi("tt", 300, 390, 1.85, s.T, { vong: M.dat, noi: s.say("tt"), nhin: .5 }); hoSo(p, 850, 380, 1, s.k(0, .5, .6), q => q.text("E_(lk) = Δm·c^(2)", 0, 10, { size: 62, weight: 700, color: M.ink })); dongDau(p, "ĐÃ PHÁ ÁN", 960, 470, s.k("dong", .4));
-        phaoGiay(p, s.k("ket", 2.6)); ketPhim(p, s.on("ket", .6, 1), c, "Vụ mất trộm trên bàn cân", ["Bài 22. Phản ứng hạt nhân và năng lượng liên kết", "Hình phóng to, không theo tỉ lệ. Khối lượng hạt nhân lấy theo CODATA; câu chuyện phá án do nhóm sáng tác.", "Giọng đọc tổng hợp ZeroTTS (giấy phép MIT). Nhạc và tiếng động do nhóm tạo bằng mã."]);
+        phaoGiay(p, s.k("ket", 2.6)); ketPhim(p, s.on("ket", .6, 1), c, "Vụ mất trộm trên bàn cân", ["Bài 22. Phản ứng hạt nhân và năng lượng liên kết", "Hình phóng to, không theo tỉ lệ. Khối lượng hạt nhân lấy theo CODATA; câu chuyện phá án do nhóm sáng tác.", "Giọng đọc tổng hợp VoxCPM2 (giấy phép Apache-2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
       },
     },
   ],

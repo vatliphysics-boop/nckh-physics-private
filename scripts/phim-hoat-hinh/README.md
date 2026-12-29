@@ -9,14 +9,14 @@ Mỗi phim là một tệp kịch bản trong `phim/`: lời thoại, tiếng đ
 
 1. Mở `phim/b23.mjs`, sửa câu trong `beats`. Mỗi câu có dạng `["người nói", "lời", { cx: "hao" }]`.
    - `say`: cách đọc cho từ khó, ví dụ `{ say: "stron-ti 90" }`. Phụ đề vẫn hiện chữ gốc.
-   - `cx`: cảm xúc của câu. `hao` hào hứng, `sung` ngạc nhiên, `hoi` câu hỏi, `bi` nhỏ giọng, `cham` chậm rãi để nhấn ý. Bỏ trống là kể bình thường. Mức lên xuống, nhịp và độ to của từng loại nằm ở `FEEL` trong `giong.py`.
-   - Giọng của từng nhân vật khai báo trong `VOICES` của `giong.py`.
+   - `cx`: sắc thái của câu, ví dụ `hao` hào hứng, `sung` sửng sốt, `bi` bí ẩn, `treu` trêu chọc, `reo` reo mừng, `nghiem` nghiêm túc. Có 28 sắc thái, xem bảng `SAC_THAI` ở đầu `giong.py`, nghĩa tiếng Việt ghi bên cạnh. Bỏ trống là kể chuyện bình thường.
+   - Giọng của từng nhân vật nằm trong `giong-mau/`, bảng mô tả ở `giong-mau/README.md`.
 2. Chạy `PHIM_TOOLS=<thư mục> node scripts/phim-hoat-hinh/dung.mjs B23 giong` để đọc lời và xem mốc dừng.
 3. Chạy với chữ `ve` để dựng phim từ giọng đã có, hoặc bỏ trống để làm cả hai việc.
 
 Mỗi phim có hai tệp: `b23.mp4` cho máy tính, máy chiếu và `b23-nhe.mp4` cho điện thoại, dung lượng chưa tới một nửa. Dựng phim xong thì bản nhẹ tự làm theo; muốn làm lại riêng bản nhẹ thì chạy với chữ `nhe`.
 
-Đọc lời mất khoảng 20 giây một câu trên máy bốn nhân. Câu nào không đổi thì dùng lại bản đã đọc; chỉ đổi cảm xúc hay nhịp thì chỉnh lại từ bản thô, không phải đọc lại từ đầu.
+Thu lời mất khoảng nửa phút một câu trên máy bốn nhân, cả năm phim khoảng hai giờ. Câu nào không đổi thì dùng lại bản đã thu; dừng giữa chừng rồi chạy lại thì thu tiếp từ chỗ dở.
 
 `xem.mjs` in một bảng hình để soát nhanh, `nghe-lai.py` cho máy nghe lại phim đã trộn và chỉ ra câu nào bị nhạc che mất lời.
 
@@ -34,7 +34,17 @@ Mỗi phim có hai tệp: `b23.mp4` cho máy tính, máy chiếu và `b23-nhe.mp
 
 ## Giọng đọc
 
-`giong.py` đọc mỗi câu liền một hơi và giữ nguyên bản đọc: không kéo giãn cao độ, không ép nhịp, vì chính hai bước đó làm giọng nghe giả. Mỗi câu đọc ba lần, máy nghe lại rồi giữ bản đúng chữ nhất, hợp với cảm xúc ghi trong kịch bản. Đổi người dẫn chuyện: `GIONG_KE=giahuy` (nam trầm ấm, mặc định), `kimoanh` (nữ ấm áp), `maichi` (nữ trẻ), `tiendat` (nam sôi nổi). Từ nào máy đọc sai thì thêm cách đọc vào trường `say` của câu đó trong `phim/`.
+Ba tệp làm việc này:
+
+| Tệp | Việc |
+|---|---|
+| `maydoc.py` | Máy đọc VoxCPM2. Nhận câu chữ, lời đạo diễn và mẫu giọng, đọc bốn lượt cùng lúc |
+| `giamkhao.py` | Chấm từng lượt: độ sôi nổi, vui buồn, tự nhiên, có còn đúng người không |
+| `giong.py` | Ghép hai việc trên: nghe lại chữ, chọn lượt hợp với sắc thái ghi trong kịch bản, chỉnh to nhỏ |
+
+Không kéo giãn cao độ hay nhịp sau khi đọc, vì khâu ấy làm giọng méo. Muốn câu biểu cảm hơn thì đổi `cx`, hoặc sửa chữ và dấu câu trong kịch bản. Từ nào máy đọc sai thì thêm cách đọc vào trường `say`.
+
+Đổi người kể chuyện: thay các tệp `giong-mau/ke*.flac`. Muốn giọng mới hẳn thì gọi `maydoc.read(câu, lời tả giọng)` không kèm mẫu, chọn lượt ưng ý làm mẫu thường, rồi dùng chính mẫu ấy đọc thêm sáu câu cảm xúc để có đủ bộ.
 
 ## Hình trên web
 
@@ -47,7 +57,12 @@ Hình minh hoạ, infographic và mô phỏng trên web dùng chung bộ hình v
 
 | Đường dẫn | Nguồn |
 |---|---|
-| `giong/venv` | `pip install zerotts sherpa-onnx numpy scipy soundfile`. Lần chạy đầu tự tải mô hình ZeroTTS từ Hugging Face |
+| `giong/venv` | `pip install sherpa-onnx numpy scipy soundfile`, dùng cho khâu trộn tiếng và nghe lại phim |
+| `voxcpm/env` | Python 3.11, PyTorch 2.7 trở lên bản cho bộ xử lí thường, `transformers`, `librosa`, `sherpa-onnx`, và `pip install --no-deps voxcpm` cùng `inflect addict simplejson sortedcontainers argbind pydantic` |
+| `voxcpm/model` | mọi tệp của [openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), khoảng 5 GB |
+| `voxcpm/giam-khao/cam-xuc` | [audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim](https://huggingface.co/audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim) |
+| `voxcpm/giam-khao/tu-nhien` | mã [SpeechMOS 1.2.0](https://github.com/tarepan/SpeechMOS), trọng số tự tải ở lần đầu |
+| `voxcpm/giam-khao/nguoi` | `3dspeaker_speech_eres2netv2_sv_zh-cn_16k-common.onnx` từ trang `speaker-recongition-models` của sherpa-onnx |
 | `tts/asr/` | giải nén `sherpa-onnx-zipformer-vi-int8-2025-04-20` từ trang `asr-models`, dùng để nghe lại từng câu |
 | `tts/whisper/` | giải nén `sherpa-onnx-whisper-turbo` từ cùng trang, dùng để nghe lại lần nữa câu nào máy thứ nhất nghe lệch |
 | `film/node_modules` | `npm i @napi-rs/canvas` |
@@ -57,4 +72,4 @@ Máy cần có `ffmpeg`.
 
 ## Bản quyền
 
-Giọng đọc: mô hình và tám giọng có sẵn của [ZeroTTS](https://huggingface.co/zeroweight-ai/ZeroTTS), giấy phép MIT, có ghi nguồn ở cuối mỗi phim. Đây là giọng tổng hợp, web ghi rõ điều đó dưới mỗi phim. Không dùng giọng của người thật làm mẫu. Nhạc, tiếng động và hình vẽ do mã trong thư mục này tạo ra. Phông chữ theo giấy phép SIL OFL.
+Giọng đọc: [VoxCPM2](https://github.com/OpenBMB/VoxCPM), giấy phép Apache-2.0, có ghi nguồn ở cuối mỗi phim. Mọi giọng trong `giong-mau/` do máy tạo từ lời tả, không phải giọng của người nào và không lấy mẫu từ người thật; web ghi rõ đây là giọng tổng hợp. Các mô hình chấm điểm chỉ dùng lúc thu, không đi kèm sản phẩm; mô hình cảm xúc của audeering có giấy phép phi thương mại. Nhạc, tiếng động và hình vẽ do mã trong thư mục này tạo ra. Phông chữ theo giấy phép SIL OFL.

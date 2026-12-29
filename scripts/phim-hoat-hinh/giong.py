@@ -1,10 +1,8 @@
-"""Đọc lời thoại bằng giọng tổng hợp ZeroTTS (giấy phép MIT). Mỗi câu đọc liền một hơi, đọc sao giữ vậy: không kéo giãn cao độ hay nhịp sau khi đọc,
-vì chính khâu ấy làm giọng méo và giả. Muốn câu biểu cảm hơn thì sửa chữ và dấu câu trong kịch bản, máy đọc theo dấu câu.
-Cách chọn bản đọc:
-  1. Mỗi câu đọc vài lần, máy nhận dạng nghe lại, bỏ những bản đọc sai hay nuốt chữ.
-  2. Câu hào hứng, ngạc nhiên, câu hỏi (cx: hao, sung, hoi) lấy bản lên xuống nhiều nhất; câu thường lấy bản ở giữa; câu nhỏ giọng, chậm rãi (bi, cham) lấy bản thong thả nhất.
-  3. Nhân vật tí hon hay khổng lồ thì phát nhanh hoặc chậm hơn một chút như quay băng, tiếng cao lên hay trầm xuống mà không méo.
-Dùng: python giong.py <thư mục công cụ> <lines.json> <thư mục ra>. GIONG_KE đổi giọng người kể."""
+"""Thu lời thoại cho phim bằng mô hình giọng nói mở VoxCPM2 (giấy phép Apache-2.0).
+  1. Mỗi câu có một sắc thái (cx trong kịch bản). Bảng SAC_THAI đổi sắc thái thành lời đạo diễn, độ sôi nổi mong muốn và mức to nhỏ.
+  2. Mỗi vai có một bộ mẫu giọng trong thư mục giong-mau: lúc bình thường, lúc hào hứng, sửng sốt, thì thầm, buồn, trêu, nghiêm. Mẫu do máy tạo từ lời tả, không phải giọng của người nào.
+  3. Mỗi câu đọc bốn lượt. Máy nghe lại, chấm đúng chữ, đúng người, đúng cảm xúc, tự nhiên, lên xuống, rồi giữ lượt hợp nhất. Không kéo giãn tiếng sau khi đọc vì làm vậy giọng méo.
+Dùng: python giong.py <thư mục công cụ> <lines.json> <thư mục ra>. Câu đã thu thì lấy lại, nên dừng giữa chừng rồi chạy tiếp được."""
 import glob, hashlib, json, logging, os, re, sys, unicodedata, warnings
 import numpy as np
 import soundfile as sf
@@ -12,17 +10,39 @@ from scipy.signal import butter, resample_poly, sosfilt
 
 warnings.filterwarnings("ignore"); logging.disable(logging.WARNING)
 TOOLS, LINES, OUT = sys.argv[1:4]
-SR, FPS, TRIES = 48000, 30, int(os.environ.get("TRIES", 3))
-KE = os.environ.get("GIONG_KE", "giahuy")
-# Tám giọng có sẵn của ZeroTTS. Nhân vật dùng một giọng, hoặc pha hai giọng để ra một giọng mới không trùng ai; số cuối là nửa cung nâng lên hay hạ xuống.
-VOICES = {
-    "ke": ({KE: 1}, 0), "tt": ({"tiendat": 1}, 0), "bec": ({"huuduc": 1}, 0), "ruth": ({"huuduc": .6, "quangminh": .4}, 0), "ein": ({"huuduc": .7, "tiendat": .3}, .4),
-    "bi": ({"hamy": 1}, .9), "no": ({"hamy": .5, "maichi": .5}, 1.4), "p": ({"hamy": .7, "tiendat": .3}, 1.1), "p2": ({"tiendat": .7, "hamy": .3}, 1.6), "an": ({"tiendat": 1}, 1), "be": ({"hamy": .8, "maichi": .2}, 2.6), "ga": ({"baotrang": .6, "maichi": .4}, 0),
-    "u": ({"huuduc": 1}, -1.8), "fe": ({"quangminh": 1}, -.5), "ks": ({"quangminh": 1}, 0), "bs": ({"baotrang": 1}, 0), "hs": ({"maichi": 1}, .8), "xoai": ({"hamy": .55, "tiendat": .45}, 1.3), "vk": ({"hamy": .8, "tiendat": .2}, 3.6),
-    "c14": ({"kimoanh": .6, "hamy": .4}, .5), "da": ({"huuduc": 1}, -2.4), "con": ({"hamy": .7, "maichi": .3}, 3.2),
+HERE = os.path.dirname(os.path.abspath(__file__))
+SR, FPS, TAKES = 48000, 30, int(os.environ.get("TAKES", 4))
+# sắc thái: (lời đạo diễn, độ sôi nổi mong muốn 0–1, to nhỏ dB, bộ mẫu, nhịp tối thiểu tiếng/giây). Mô hình hiểu lời đạo diễn tiếng Trung chắc nhất, nghĩa tiếng Việt ghi bên cạnh.
+SAC_THAI = {
+    "ke": ("生动亲切，语速较快，像给朋友讲故事", 0.64, 0, "goc", 3.9),  # kể chuyện cho bạn bè, sinh động
+    "mo": ("像电影开场一样，引人入胜，充满悬念", 0.62, 0, "goc", 3.4),  # mở đầu câu chuyện, gợi tò mò
+    "hao": ("兴奋热情，带着笑意，语速较快", 0.76, 1, "hao", 3.9),  # hào hứng, mỉm cười
+    "sung": ("震惊不已，难以置信，声音很大", 0.86, 1.8, "sung", 3.9),  # sửng sốt, không tin nổi
+    "hoang": ("惊慌失措，大声尖叫", 0.92, 1.8, "sung", 3.9),  # hoảng hốt, hét lên
+    "bi": ("神秘低沉，压低声音，充满悬念", 0.42, -2, "bi", 0),  # bí ẩn, hạ giọng
+    "hoi": ("好奇俏皮，语速较快，像在考观众，语调上扬", 0.68, 0.4, "treu", 3.9),  # đố người nghe, tinh nghịch
+    "nga": ("恍然大悟，惊喜激动，语速较快", 0.78, 1, "hao", 3.9),  # vỡ lẽ, vui sướng
+    "reo": ("欢呼胜利，兴奋激动，声音响亮", 0.86, 1.5, "hao", 3.9),  # reo mừng
+    "khoe": ("骄傲得意，炫耀的语气，语速较快", 0.74, 0.8, "hao", 3.9),  # khoe khoang, đắc ý
+    "treu": ("俏皮调侃，坏笑着说，语速较快", 0.66, 0.4, "treu", 3.9),  # trêu chọc
+    "buc": ("烦躁恼火，大声抱怨", 0.74, 1, "sung", 3.9),  # bực bội, càu nhàu
+    "buon": ("悲伤失落，叹气", 0.36, -1, "buon", 0),  # buồn, thở dài
+    "lo": ("担心紧张，声音发抖", 0.6, 0, "buon", 3.9),  # lo lắng, run run
+    "ngo": ("困惑不解，犹犹豫豫", 0.56, 0, "treu", 3.9),  # ngơ ngác
+    "gap": ("急促紧张，语速很快，气氛越来越紧张", 0.82, 1, "hao", 3.9),  # gấp gáp, căng thẳng
+    "cham": ("字字强调，铿锵有力，重点突出", 0.58, 0.4, "nghiem", 3.4),  # nhấn từng ý
+    "nghiem": ("严肃郑重，关切地警告", 0.52, 0, "nghiem", 0),  # nghiêm túc, cảnh báo
+    "kinh": ("惊叹不已，充满敬畏，语调起伏很大", 0.64, 0, "hao", 3.9),  # trầm trồ, ngỡ ngàng
+    "am": ("温暖真诚，微笑着说，语速自然流畅", 0.52, 0, "goc", 3.9),  # ấm áp, chân thành
+    "moi": ("热情邀请，满怀期待，语速较快", 0.7, 0.6, "hao", 3.9),  # mời gọi, mong gặp lại
+    "ra": ("命令的语气，大声下令", 0.84, 1.5, "sung", 3.9),  # ra lệnh thật to
+    "goi": ("大声呼喊朋友，欢快活泼", 0.84, 1.2, "hao", 3.9),  # gọi to, rủ bạn
+    "cai": ("委屈地大声辩解，快要哭了", 0.8, 1, "sung", 3.9),  # cãi, ấm ức sắp khóc
+    "phao": ("松了一口气，咯咯地笑", 0.7, 0.6, "treu", 3.9),  # thở phào, khúc khích
+    "thach": ("满不在乎，调皮挑衅", 0.72, 0.8, "treu", 3.9),  # bất cần, thách thức
+    "mc": ("体育解说员，激情澎湃，语速飞快", 0.9, 1.4, "hao", 3.9),  # bình luận viên thể thao
+    "diem": ("从容淡定，自信优雅", 0.45, 0, "nghiem", 0),  # điềm đạm, tự tin
 }
-# to nhỏ theo cảm xúc (dB) và cách chọn bản đọc
-FEEL = {"": (0, "giua"), "hao": (1, "cao"), "sung": (1.8, "cao"), "hoi": (.4, "cao"), "bi": (-2, "cham"), "cham": (.4, "cham")}
 DIGITS = "không một hai ba bốn năm sáu bảy tám chín".split()
 
 def under1000(n, full):
@@ -55,10 +75,13 @@ def distance(a, b):
         for j, y in enumerate(b, 1): prev, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, prev + (x != y))
     return row[-1] / max(1, len(a))
 
+D = None
 def boot():
-    global tts
-    from zerotts import ZeroTTS
-    tts = ZeroTTS.from_pretrained("zeroweight-ai/ZeroTTS"); assert tts.sample_rate == SR; ears()
+    """Mở mô hình mất hơn một phút, nên chỉ mở khi có câu mới phải thu."""
+    global D, K
+    if D: return
+    import giamkhao as K, maydoc as D
+    D.boot(f"{TOOLS}/voxcpm/model"); K.boot(f"{TOOLS}/voxcpm/giam-khao"); ears()
 def ears():
     """Mở phần nghe, dùng cho cả nghe-lai.py. Bộ nghe nhanh soát trước; câu nào nghe chưa khớp thì hỏi thêm Whisper, vì nó nghe đúng thuật ngữ nước ngoài."""
     global rec, strong
@@ -67,9 +90,6 @@ def ears():
     rec = sherpa_onnx.OfflineRecognizer.from_transducer(encoder=f("encoder*.onnx"), decoder=f("decoder*.onnx"), joiner=f("joiner*.onnx"), tokens=f("tokens.txt"), num_threads=2, sample_rate=16000, feature_dim=80)
     w = glob.glob(f"{TOOLS}/tts/whisper/*encoder.int8.onnx")
     strong = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=w[0], decoder=w[0].replace("encoder", "decoder"), tokens=glob.glob(f"{TOOLS}/tts/whisper/*tokens.txt")[0], language="vi", task="transcribe", num_threads=4) if w else None
-def blend(mix):
-    """Pha nhiều giọng có sẵn theo tỉ lệ. Giọng pha không phải giọng của người nào."""
-    return next(iter(mix)) if len(mix) == 1 else sum(np.asarray(tts.load_voice(n).emb, dtype=np.float32) * k for n, k in mix.items())
 def hear(x, who=None):
     y = resample_poly(x, 1, 3); y = y / max(1e-6, np.abs(y).max()) * .8; who = who or rec
     st = who.create_stream(); st.accept_waveform(16000, np.concatenate([np.zeros(4800), y, np.zeros(4800)]).astype(np.float32))
@@ -93,45 +113,45 @@ def tidy(x):
         quiet = 0 if loud[i] else quiet + 1
         if quiet <= 45: keep.append(x[i * size:(i + 1) * size])
     return np.concatenate(keep)
-def tape(x, semitones):
-    """Phát nhanh hoặc chậm hơn như quay băng: cao độ và nhịp đổi cùng nhau, âm sắc tự nhiên."""
-    if not semitones: return x
-    down = 1000; up = round(down / 2 ** (semitones / 12)); return resample_poly(x, up, down)
-def takes_of(text, voice, n, seed):
-    want, takes = words(text), []
-    for i in range(n + 2):
-        np.random.seed(seed + i * 101); x = tidy(np.asarray(tts.synthesize(text, voice=voice), dtype=np.float64).reshape(-1))
-        if len(x) < SR * .25: continue
-        heard = hear(x); err = distance(want, words(heard))
-        if err > .05 and strong:
-            again = hear(x, strong); other = distance(want, words(again)); heard, err = (again, other) if other < err else (heard, err)
-        takes.append({"err": err, "tune": melody(x), "len": len(x) / SR, "heard": heard, "x": x})
-        if i + 1 >= n and min(t["err"] for t in takes) < .1: break
-    return takes
-def choose(takes, how):
-    clear = min(t["err"] for t in takes); good = [t for t in takes if t["err"] <= clear + .02]; usual = float(np.median([t["len"] for t in takes])); good = [t for t in good if .8 * usual < t["len"] < 1.3 * usual] or good
-    good.sort(key=lambda t: t["tune"] if how != "cham" else t["len"])
-    return good[len(good) // 2] if how == "giua" else good[-1]
+def sample_of(who, mood):
+    """Mẫu giọng của vai theo cảm xúc; vai nào không có mẫu riêng cho cảm xúc ấy thì dùng mẫu thường."""
+    own = f"{HERE}/giong-mau/{who}-{mood}.flac"; return own if mood != "goc" and os.path.exists(own) else f"{HERE}/giong-mau/{who}.flac"
+prints = {}
+def print_of(who):
+    if who not in prints: x, sr = sf.read(f"{HERE}/giong-mau/{who}.flac"); prints[who] = K.who(x if sr == 16000 else resample_poly(x, 16000, sr))
+    return prints[who]
+def judge(x, text, who, whole):
+    want, heard = words(text), hear(x); err = distance(want, words(heard))
+    if err > .04 and strong:
+        again = hear(x, strong); other = distance(want, words(again)); heard, err = (again, other) if other < err else (heard, err)
+    return {**K.judge(resample_poly(x, 1, 3), print_of(who)), "err": round(err, 3), "heard": heard, "tune": round(melody(x), 1), "pace": round(len(want) / (len(x) / SR), 2), "whole": whole}
+def fault(t, aim, pace):
+    """Điểm trừ của một lượt đọc, càng thấp càng hợp."""
+    return 6 * max(0, t["err"] - .03) + 1.3 * abs(t["soi"] - aim) + 1.2 * max(0, .7 - t["giong"]) + .22 * max(0, 3.2 - t["that"]) - .012 * min(14, t["tune"]) + .35 * max(0, pace - t["pace"]) + (0 if t["whole"] else 3)
 def make(line):
-    mix, semi = VOICES[line["who"]]; gain, how = FEEL[line.get("cx") or ""]; say = line.get("say") or line["text"]
-    raw = hashlib.sha1(json.dumps([sorted(mix.items()), say, how, "zero-1"], ensure_ascii=False).encode()).hexdigest()[:16]; wav, meta = f"{OUT}/tho/{raw}.wav", f"{OUT}/tho/{raw}.json"
+    how, aim, gain, mood, pace = SAC_THAI[line.get("cx") or "ke"]; say = line.get("say") or line["text"]; voice = sample_of(line["who"], mood)
+    raw = hashlib.sha1(json.dumps([say, how, hashlib.sha1(open(voice, "rb").read()).hexdigest(), "vox-1"], ensure_ascii=False).encode()).hexdigest()[:16]; wav, meta = f"{OUT}/tho/{raw}.wav", f"{OUT}/tho/{raw}.json"
     if not os.path.exists(meta):
-        os.makedirs(f"{OUT}/tho", exist_ok=True); best = choose(takes_of(say, blend(mix), TRIES if len(words(say)) > 3 else TRIES + 1, int(raw[:6], 16)), how)
-        sf.write(wav, best["x"], SR, subtype="PCM_16"); json.dump({"err": round(best["err"], 3), "tune": round(best["tune"], 1), "heard": best["heard"], "say": say}, open(meta, "w"), ensure_ascii=False)
-    info = json.load(open(meta)); x = tape(sf.read(wav)[0], semi); x = sosfilt(butter(2, 60, "highpass", fs=SR, output="sos"), x)
-    active = x[np.abs(x) > .02]; x *= .1 * 10 ** (gain / 20) / max(1e-4, np.sqrt(np.mean(active ** 2))); top = np.abs(x).max(); x = x * min(1, .92 / top)
+        boot(); os.makedirs(f"{OUT}/tho", exist_ok=True); takes = []
+        for turn in range(2):  # lượt nào cũng đọc sai chữ thì thu thêm một mẻ nữa
+            for x, whole in D.read(say, how, voice, TAKES, int(raw[:6], 16) + turn): x = tidy(x); takes.append((judge(x, say, line["who"], whole), x))
+            if min(t["err"] for t, _ in takes) < .1: break
+        best, x = min(takes, key=lambda p: fault(p[0], aim, pace)); sf.write(wav, x, SR, subtype="PCM_16"); json.dump({**best, "say": say}, open(meta, "w"), ensure_ascii=False)
+    info = json.load(open(meta)); x = sosfilt(butter(2, 60, "highpass", fs=SR, output="sos"), sf.read(wav)[0])
+    active = x[np.abs(x) > .02]; x *= .1 * 10 ** (gain / 20) / max(1e-4, np.sqrt(np.mean(active ** 2))); x *= min(1, .92 / np.abs(x).max())
     edge = SR // 200; x[:edge] *= np.linspace(0, 1, edge); x[-edge:] *= np.linspace(1, 0, edge)
-    out = f"{OUT}/{hashlib.sha1(json.dumps([raw, semi, gain]).encode()).hexdigest()[:16]}.wav"; sf.write(out, x, SR, subtype="PCM_16")
+    out = f"{OUT}/{hashlib.sha1(json.dumps([raw, gain]).encode()).hexdigest()[:16]}.wav"; sf.write(out, x, SR, subtype="PCM_16")
     step = SR // FPS; env = [float(np.sqrt(np.mean(x[i:i + step] ** 2))) for i in range(0, len(x), step)]; high = np.percentile(env, 92) or 1
     return {"file": out, "seconds": len(x) / SR, "env": [round(min(1, e / high), 2) for e in env], **info}
 
 if __name__ == "__main__":
-    os.makedirs(OUT, exist_ok=True); lines = json.load(open(LINES)); result = {}; boot()
+    os.makedirs(OUT, exist_ok=True); lines = json.load(open(LINES)); result = {}
     for i, line in enumerate(lines, 1):
         result[line["id"]] = make(line)
         if i % 10 == 0: print(f"  {i}/{len(lines)} câu", flush=True)
     json.dump(result, open(f"{OUT}/voices.json", "w"), ensure_ascii=False)
-    print(f"{len(lines)} câu, {sum(v['seconds'] for v in result.values()):.0f} giây lời")
+    mean = lambda k: np.mean([v[k] for v in result.values()])
+    print(f"{len(lines)} câu, {sum(v['seconds'] for v in result.values()):.0f} giây lời; sôi nổi {mean('soi'):.2f}, tự nhiên {mean('that'):.2f}, lên xuống {mean('tune'):.1f} nửa cung")
     for line in lines:
         v = result[line["id"]]
-        if v["err"] > .15: print(f"  {v['err']:.2f} {line['id']} đọc: {v['say']}\n        nghe: {v['heard']}")
+        if v["err"] > .12: print(f"  {v['err']:.2f} {line['id']} đọc: {v['say']}\n        nghe: {v['heard']}")

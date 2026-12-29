@@ -9,7 +9,7 @@ const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(h
 if (!tools) throw new Error("Đặt PHIM_TOOLS tới thư mục chứa giọng đọc, phông chữ và @napi-rs/canvas. Xem README.md.");
 const [code, step = "phim"] = process.argv.slice(2), { film } = await import(`./phim/${code.toLowerCase()}.mjs`);
 const work = path.join(tools, "out", code); mkdirSync(work, { recursive: true });
-const python = path.join(tools, "giong/venv/bin/python"), at = name => path.join(work, name);
+const python = path.join(tools, "giong/venv/bin/python"), reader = path.join(tools, "voxcpm/env/bin/python"), at = name => path.join(work, name);
 const run = (cmd, args, env = {}) => new Promise((ok, bad) => spawn(cmd, args, { stdio: "inherit", env: { ...process.env, ...env } }).on("close", c => c ? bad(new Error(`${path.basename(cmd)} ${args[0]} dừng với mã ${c}`)) : ok()));
 
 /** Bản nhẹ cho điện thoại: khung nhỏ hơn, dung lượng chưa tới một nửa, mốc thời gian giữ nguyên. */
@@ -19,8 +19,8 @@ function light() {
 }
 if (step === "nhe") { light(); process.exit(0); }
 writeFileSync(at("lines.json"), JSON.stringify(speechOf(film)));
-if (step !== "ve") await run(python, [path.join(here, "giong.py"), tools, at("lines.json"), path.join(tools, "out/giong-moi")]);
-if (step !== "ve") copyFileSync(path.join(tools, "out/giong-moi/voices.json"), at("voices.json"));
+if (step !== "ve") await run(reader, [path.join(here, "giong.py"), tools, at("lines.json"), path.join(tools, "out/giong-vox")]);
+if (step !== "ve") copyFileSync(path.join(tools, "out/giong-vox/voices.json"), at("voices.json"));
 const tl = compile(film, JSON.parse(readFileSync(at("voices.json"), "utf8")));
 writeFileSync(at("timeline.json"), JSON.stringify(tl));
 console.log(`${code}: ${Math.floor(tl.seconds / 60)} phút ${Math.round(tl.seconds % 60)} giây, ${tl.scenes.length} cảnh; dừng ở ${Object.entries(tl.checkpoints).map(([id, c]) => `${id} ${c.at.toFixed(1)}`).join(", ")}`);

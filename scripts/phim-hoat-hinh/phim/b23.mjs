@@ -18,11 +18,11 @@ export const film = {
       tuNen: true, nen: { ...HA, bg: "#a9cfc3" }, lead: .5, shake: ["dong"],
       beats: [
         { cue: "ten", sfx: "mua", gain: .8, wait: .4 },
-        ["ke", "Paris, tháng hai năm 1896. Trời âm u suốt mấy ngày liền.", { cx: "bi" }],
-        ["bec", "Lại không có nắng! Thí nghiệm của tôi thế là hỏng rồi.", { cx: "sung" }],
+        ["ke", "Paris, tháng hai năm 1896. Trời âm u suốt mấy ngày liền.", { cx: "mo" }],
+        ["bec", "Lại không có nắng! Thí nghiệm của tôi thế là hỏng rồi.", { cx: "buc" }],
         ["ke", "Đây là nhà vật lí Henri Becquerel. Ông nghi rằng muối uranium phơi nắng xong sẽ phát ra một loại tia lạ."],
         ["ke", "Ông bọc kín một tấm kính ảnh trong giấy đen, rồi đặt muối uranium lên trên."], { cue: "boc", sfx: "pop", on: .16 }, { cue: "muoi", sfx: "can", on: .72 },
-        ["bec", "Không có nắng thì cất tạm vào ngăn kéo vậy."], { cue: "keo", wait: .55 }, { cue: "dong", sfx: "cua", wait: .8 },
+        ["bec", "Không có nắng thì cất tạm vào ngăn kéo vậy.", { cx: "buon" }], { cue: "keo", wait: .55 }, { cue: "dong", sfx: "cua", wait: .8 },
       ],
       draw(p, s) {
         const d = s.since("dong"), keo = s.on("keo", .4) * (1 - clamp(d / .16)); phongBec(p, s.T, { keo }); const vao = s.on("keo", .45, .12); if (vao < 1) p.at(980, mix(462, 590, vao), q => { const b = s.k("boc", .5); if (b > 0) kinhAnh(q, 0, 0, .42 * pop(b), { boc: s.on("boc", .4, .7) }); muoiUran(q, 0, -44, .7, s.k("muoi", .4)); }, { scale: 1 - .3 * vao, alpha: 1 - clamp(vao * 1.6 - .6) });
@@ -47,11 +47,11 @@ export const film = {
     { // 3. Chui vào hạt nhân
       nen: DEM, music: "vui",
       beats: [
-        ["ke", "Chính là muối uranium. Nó tự phát ra bức xạ mà mắt không nhìn thấy, không cần ai chiếu sáng, không cần ai kích thích.", { cx: "hao" }],
+        ["ke", "Chính là muối uranium. Nó tự phát ra bức xạ mà mắt không nhìn thấy, không cần ai chiếu sáng, không cần ai kích thích.", { cx: "nga" }],
         ["ke", "Hai năm sau, vợ chồng Marie và Pierre Curie tìm thêm hai nguyên tố như thế, polonium và radium. Họ gọi hiện tượng này là phóng xạ."], { cue: "curie", sfx: "pop", on: .08 }, { cue: "px", sfx: "ding", on: .84 },
         ["ke", "Muốn biết vì sao, ta phải chui thật sâu vào trong, vào tận hạt nhân.", { cx: "bi" }], { cue: "zoom", sfx: "vut", on: .55 }, { cue: "bi", sfx: ["nay", "pop"], wait: .35 },
         ["bi", "Chào các bạn! Mình là Bi, một hạt nhân phóng xạ.", { cx: "hao" }],
-        ["bi", "Nhìn tròn trịa vậy thôi, chứ bên trong mình chật chội lắm. Nên mình không bền."],
+        ["bi", "Nhìn tròn trịa vậy thôi, chứ bên trong mình chật chội lắm. Nên mình không bền.", { cx: "treu" }],
         ["ke", "Hạt nhân nào quá nặng, hoặc thừa proton, thừa neutron thì dễ mất cân bằng. Sớm muộn gì nó cũng phải biến đổi."], { cue: "lech", sfx: "tich", on: .2 },
       ],
       draw(p, s, c) {
@@ -62,12 +62,12 @@ export const film = {
     },
     { // 4. Thử thách
       beats: [
-        ["ke", "Thử làm khó Bi xem sao. Đun thật nóng nhé!", { cx: "hao" }], { cue: "lua", sfx: "lua", wait: .55 }, ["bi", "Mặc kệ!", { gap: .4, cx: "sung" }],
-        ["ke", "Hay là cho vào tủ đông?", { cx: "hoi" }], { cue: "bang", sfx: "bang", wait: .6 }, ["bi", "Cũng mặc kệ luôn!", { gap: .4, cx: "sung" }],
-        ["ke", "Ép thật mạnh thì sao?", { cx: "hoi" }], { cue: "ep", sfx: "ep", wait: .95 }, ["bi", "Vẫn mặc kệ nha!", { gap: .4, cx: "sung" }],
+        ["ke", "Thử làm khó Bi xem sao. Đun thật nóng nhé!", { cx: "treu" }], { cue: "lua", sfx: "lua", wait: .55 }, ["bi", "Mặc kệ!", { cx: "thach", gap: .4 }],
+        ["ke", "Hay là cho vào tủ đông?", { cx: "treu" }], { cue: "bang", sfx: "bang", wait: .6 }, ["bi", "Cũng mặc kệ luôn!", { cx: "thach", gap: .4 }],
+        ["ke", "Ép thật mạnh thì sao?", { cx: "treu" }], { cue: "ep", sfx: "ep", wait: .95 }, ["bi", "Vẫn mặc kệ nha!", { cx: "thach", gap: .4 }],
         { cue: "het", sfx: "pop", wait: .1 },
         ["ke", "Nhiệt độ, áp suất, ánh sáng đều không làm Bi phân rã nhanh hơn hay chậm hơn."],
-        ["ke", "Tính chất ấy gọi là tự phát.", { cx: "hao" }], { cue: "chu", sfx: "ding", on: .55, wait: .8 },
+        ["ke", "Tính chất ấy gọi là tự phát.", { cx: "nga" }], { cue: "chu", sfx: "ding", on: .55, wait: .8 },
       ],
       draw(p, s, c) {
         const L = s.since("lua") > 0 && s.since(2) < .3 ? 1 : 0, B = s.since("bang") > 0 && s.since(4) < .3 ? 1 : 0, E = s.since("ep") > 0 && s.since("het") < 0 ? 1 : 0, het = s.on("het", .4), x = mix(640, 360, het);
@@ -83,7 +83,7 @@ export const film = {
         ["ke", "Hạt nhân mẹ vừa phóng ra một hạt, rồi biến thành một hạt nhân khác. Ta gọi đó là hạt nhân con."],
         ["bi", "Ơ, bạn mình đổi tên luôn rồi hả?", { cx: "sung" }],
         ["ke", "Đúng vậy. Số proton đã thay đổi, nên nó thành nguyên tố khác."],
-        ["bi", "Thế bao giờ thì tới lượt mình?", { cx: "hoi" }],
+        ["bi", "Thế bao giờ thì tới lượt mình?", { cx: "lo" }],
         ["ke", "Câu này hay đấy. Về riêng Bi, ta nói trước được điều gì?", { cx: "hoi" }],
         { stop: "mothat", ask: "Bao giờ thì tới lượt Bi?\nTa nói trước được điều gì?" },
       ],
@@ -96,12 +96,12 @@ export const film = {
     { // 6. Xúc xắc
       nen: TOI, shake: ["g1", "g2", "g3"],
       beats: [
-        ["ke", "Không ai biết trước cả. Bi không biết, mà máy tính mạnh nhất cũng không biết."],
-        ["ke", "Hãy tưởng tượng mỗi giây, Bi lại gieo một con xúc xắc có rất nhiều mặt. Trúng mặt đỏ thì phân rã.", { cx: "hao" }], { cue: "g1", sfx: "thinh", gain: .5, wait: .62 }, ["bi", "Hên quá, chưa trúng!", { cx: "hao" }],
-        { cue: "g2", sfx: "thinh", gain: .5, wait: .62 }, ["bi", "Lại chưa trúng!", { cx: "hao" }], { cue: "g3", sfx: "thinh", gain: .5, wait: .62 }, ["bi", "Vẫn chưa trúng nè!", { cx: "sung" }],
-        ["ke", "Xúc xắc không nhớ những lần gieo trước. Bi đã sống một phút hay một nghìn năm, thì giây tiếp theo, khả năng phân rã vẫn y như nhau."],
-        ["ke", "Khả năng phân rã trong mỗi giây ấy gọi là hằng số phóng xạ, kí hiệu là lambda."], { cue: "lam", sfx: "ding", on: .82 },
-        ["ke", "Thời điểm phân rã của từng hạt là ngẫu nhiên. Ta chỉ nói được xác suất.", { cx: "hao" }], { cue: "chu", sfx: "ding", on: .45, wait: .6 },
+        ["ke", "Không ai biết trước cả. Bi không biết, mà máy tính mạnh nhất cũng không biết.", { cx: "bi" }],
+        ["ke", "Hãy tưởng tượng mỗi giây, Bi lại gieo một con xúc xắc có rất nhiều mặt. Trúng mặt đỏ thì phân rã.", { cx: "hao" }], { cue: "g1", sfx: "thinh", gain: .5, wait: .62 }, ["bi", "Hên quá, chưa trúng!", { cx: "phao" }],
+        { cue: "g2", sfx: "thinh", gain: .5, wait: .62 }, ["bi", "Lại chưa trúng!", { cx: "phao" }], { cue: "g3", sfx: "thinh", gain: .5, wait: .62 }, ["bi", "Vẫn chưa trúng nè!", { cx: "reo" }],
+        ["ke", "Xúc xắc không nhớ những lần gieo trước. Bi đã sống một phút hay một nghìn năm, thì giây tiếp theo, khả năng phân rã vẫn y như nhau.", { cx: "cham" }],
+        ["ke", "Khả năng phân rã trong mỗi giây ấy gọi là hằng số phóng xạ, kí hiệu là lambda.", { cx: "cham" }], { cue: "lam", sfx: "ding", on: .82 },
+        ["ke", "Thời điểm phân rã của từng hạt là ngẫu nhiên. Ta chỉ nói được xác suất.", { cx: "nga" }], { cue: "chu", sfx: "ding", on: .45, wait: .6 },
       ],
       draw(p, s, c) {
         p.ban(110, 600, 1060, 62, c); const G = ["g1", "g2", "g3"].map(k => s.since(k)).filter(v => v >= 0), g = G.length ? Math.min(...G) : -1, con = s.on("lam", .4); bi(p, s, 340, 410, 126, { vui: s.who === "bi" ? "cuoi" : g >= 0 && g < .6 ? "lo" : "vui", gio: g >= 0 && g < .3 ? [0, 1] : s.who === "bi" ? 1 : .1, nhin: .7 });
@@ -113,9 +113,9 @@ export const film = {
     { // 7. 800 hạt
       nen: DEM,
       beats: [
-        ["ke", "Một hạt thì chịu. Nhưng nếu có tám trăm hạt thì sao?", { cx: "hoi" }], { cue: "dong", sfx: "len", wait: .5 }, ["bi", "Ôi chao, đông vui quá!", { cx: "sung" }],
-        ["ke", "Mỗi chấm sáng là một hạt chưa phân rã. Bấm giờ!", { cx: "hao" }], { cue: "chay", sfx: "ran", wait: 5 }, { cue: "dung", sfx: "ding", wait: .2 },
-        ["ke", "Dừng lại! Còn khoảng bốn trăm hạt.", { cx: "sung" }],
+        ["ke", "Một hạt thì chịu. Nhưng nếu có tám trăm hạt thì sao?", { cx: "hoi" }], { cue: "dong", sfx: "len", wait: .5 }, ["bi", "Ôi chao, đông vui quá!", { cx: "reo" }],
+        ["ke", "Mỗi chấm sáng là một hạt chưa phân rã. Bấm giờ!", { cx: "gap" }], { cue: "chay", sfx: "ran", wait: 5 }, { cue: "dung", sfx: "ding", wait: .2 },
+        ["ke", "Dừng lại! Còn khoảng bốn trăm hạt.", { cx: "ra" }],
         ["ke", "Khoảng thời gian để số hạt còn lại một nửa gọi là chu kì bán rã, kí hiệu là T.", { cx: "cham" }],
         ["ke", "Bây giờ ta sẽ chạy thêm đúng một chu kì nữa. Nhưng đoán trước đã: còn khoảng bao nhiêu hạt?", { cx: "hoi" }],
         { stop: "nuaconlai", ask: "Ban đầu 800 hạt. Sau hai chu kì\nbán rã còn khoảng bao nhiêu hạt?" },
@@ -128,7 +128,7 @@ export const film = {
       nen: DEM, lead: .3,
       beats: [
         { cue: "chay", sfx: "ran", gain: .8, wait: 4.4 }, { cue: "dung", sfx: "tada", wait: .3 },
-        ["ke", "Khoảng hai trăm, chứ không phải số không!", { cx: "sung" }],
+        ["ke", "Khoảng hai trăm, chứ không phải số không!", { cx: "reo" }],
         ["ke", "Vì mỗi chu kì chỉ mất một nửa của số đang có, không phải một nửa của số ban đầu.", { cx: "cham" }],
         ["ke", "Cứ thế: một trăm, năm mươi, rồi hai mươi lăm.", { rate: 1.2 }], { cue: "nua", sfx: "ran", gain: .4, on: .1 },
       ],
@@ -137,7 +137,7 @@ export const film = {
     { // 9. Mỗi đồng vị một chu kì
       beats: [
         ["ke", "Mỗi đồng vị phóng xạ có chu kì bán rã riêng. Iodine 131 khoảng tám ngày. Carbon 14 khoảng năm nghìn bảy trăm ba mươi năm."], { cue: "c0", sfx: "cham", on: .42 }, { cue: "c1", sfx: "cham", on: .66 },
-        ["ke", "Còn uranium 238 thì khoảng bốn phẩy năm tỉ năm, xấp xỉ tuổi của Trái Đất."], { cue: "c2", sfx: "cham", on: .2 },
+        ["ke", "Còn uranium 238 thì khoảng bốn phẩy năm tỉ năm, xấp xỉ tuổi của Trái Đất.", { cx: "kinh" }], { cue: "c2", sfx: "cham", on: .2 },
         ["bi", "Trời, vậy có bạn còn già hơn cả khủng long!", { cx: "sung" }],
         ["ke", "Lấy cả một tảng hay chỉ một hạt bụi, chu kì bán rã vẫn không đổi. Nó là dấu vân tay của đồng vị ấy."], { cue: "to", sfx: "can", on: .1 },
       ],
@@ -149,11 +149,11 @@ export const film = {
     { // 10. Đường cong
       nen: NEN.troi,
       beats: [
-        ["ke", "Xếp các con số ấy theo thời gian, ta được một đường cong. Lúc đầu dốc, về sau thoải dần.", { cx: "hao" }],
-        ["ke", "Toán học viết gọn thế này."], { cue: "ct", sfx: "ding", wait: .5 }, ["bi", "Công thức gì nhìn ghê vậy!", { cx: "sung" }],
-        ["ke", "Nó chỉ kể lại đúng chuyện vừa rồi thôi. Lambda càng lớn thì đường cong xuống càng nhanh, và chu kì bán rã càng ngắn."], { cue: "hai", sfx: "vut", on: .38 },
-        ["ke", "Hai đại lượng ấy luôn gắn với nhau: lambda nhân T bằng ln 2, tức khoảng 0,693.", { say: "Hai đại lượng ấy luôn gắn với nhau: lambda nhân tê bằng lốc-nê-pe của hai, tức khoảng không phẩy sáu chín ba.", cx: "cham" }], { cue: "ln", sfx: "ding", on: .45 },
-        ["ke", "Nhớ nhé, mình luôn nói là khoảng. Chạy lại lần nữa, các con số sẽ lệch đi một chút. Càng ít hạt thì càng dễ lệch."], { cue: "lech", sfx: "ran", gain: .4, on: .32 },
+        ["ke", "Xếp các con số ấy theo thời gian, ta được một đường cong. Lúc đầu dốc, về sau thoải dần."],
+        ["ke", "Toán học viết gọn thế này.", { cx: "am" }], { cue: "ct", sfx: "ding", wait: .5 }, ["bi", "Công thức gì nhìn ghê vậy!", { cx: "lo" }],
+        ["ke", "Nó chỉ kể lại đúng chuyện vừa rồi thôi. Lambda càng lớn thì đường cong xuống càng nhanh, và chu kì bán rã càng ngắn.", { cx: "am" }], { cue: "hai", sfx: "vut", on: .38 },
+        ["ke", "Hai đại lượng ấy luôn gắn với nhau: lambda nhân T bằng ln 2, tức khoảng 0,693.", { cx: "cham", say: "Hai đại lượng ấy luôn gắn với nhau: lambda nhân tê bằng lốc-nê-pe của hai, tức khoảng không phẩy sáu chín ba." }], { cue: "ln", sfx: "ding", on: .45 },
+        ["ke", "Nhớ nhé, mình luôn nói là khoảng. Chạy lại lần nữa, các con số sẽ lệch đi một chút. Càng ít hạt thì càng dễ lệch.", { cx: "am" }], { cue: "lech", sfx: "ran", gain: .4, on: .32 },
       ],
       draw(p, s, c) {
         const [X, Y] = khungDoThi(p, { x: 170, y: 120, w: 610, h: 440, xMax: 4.3, yMax: 860, xs: [[1, "T"], [2, "2T"], [3, "3T"], [4, "4T"]], ys: [[200, "200"], [400, "400"], [800, "800"]], xTen: "thời gian", yTen: "số hạt còn lại", k: s.k(0, .5) }), ve = (T, k, mau, w, dash) => k > 0 && p.duong(Array.from({ length: 90 }, (_, i) => [X(i / 89 * 4.2), Y(800 * 2 ** (-(i / 89 * 4.2) / T))]), k, mau, w, dash ? { dash } : {}), k = s.on(0, 2.4, .5);
@@ -167,7 +167,7 @@ export const film = {
         ["ke", "Nhưng hạt nhân nhỏ xíu, ai mà ngồi đếm được?", { cx: "hoi" }],
         ["ke", "Người ta không đếm từng hạt. Người ta dùng máy đếm để nghe chúng phân rã.", { cx: "bi" }], { cue: "may", sfx: "geiger", wait: 2.2 },
         ["ke", "Máy chỉ bắt được một phần số tia bay ra. Nhưng phân rã càng nhiều thì máy kêu càng dày."],
-        ["ke", "Số phân rã trong một giây gọi là độ phóng xạ, kí hiệu là H. Đơn vị là becquerel.", { cx: "cham" }], { cue: "h", sfx: "ding", on: .5 }, { cue: "bec", sfx: "nay", wait: .15 }, ["bec", "Ồ, tên của tôi đấy!", { cx: "sung" }],
+        ["ke", "Số phân rã trong một giây gọi là độ phóng xạ, kí hiệu là H. Đơn vị là becquerel.", { cx: "cham" }], { cue: "h", sfx: "ding", on: .5 }, { cue: "bec", sfx: "nay", wait: .15 }, ["bec", "Ồ, tên của tôi đấy!", { cx: "khoe" }],
         ["ke", "Trên chiếc lọ này ghi năm trăm becquerel. Con số ấy nghĩa là gì?", { cx: "hoi" }],
         { stop: "hoatdo", ask: "Lọ này ghi 500 Bq.\nCon số ấy nghĩa là gì?" },
       ],
@@ -184,7 +184,7 @@ export const film = {
     { // 12. H = λN
       nen: NEN.cat,
       beats: [
-        ["ke", "Nghĩa là trung bình mỗi giây có năm trăm hạt nhân phân rã. Không phải mẫu còn năm trăm hạt!", { cx: "hao" }],
+        ["ke", "Nghĩa là trung bình mỗi giây có năm trăm hạt nhân phân rã. Không phải mẫu còn năm trăm hạt!", { cx: "nga" }],
         ["ke", "Độ phóng xạ bằng lambda nhân với N. Càng nhiều hạt, hoặc hạt càng dễ phân rã, thì độ phóng xạ càng lớn."], { cue: "ct", sfx: "ding", on: .22 },
         ["ke", "N giảm một nửa thì H cũng giảm một nửa. Hai đại lượng đi cùng một nhịp."], { cue: "nhip", sfx: "cham", on: .15 }, { cue: "n2", sfx: "cham", on: .75, wait: .5 },
       ],
@@ -198,7 +198,7 @@ export const film = {
       beats: [
         ["ke", "Thật ra bức xạ có sẵn quanh ta. Trong đất, trong không khí, và cả trong quả chuối.", { cx: "bi" }], { cue: "chuoi", sfx: "nay", on: .78 },
         ["bi", "Hả? Chuối cũng phóng xạ luôn?", { cx: "sung" }],
-        ["ke", "Ừ, chuối có kali, trong đó một phần rất nhỏ là kali phóng xạ, chỉ khoảng mười lăm becquerel. Cứ ăn bình thường nhé.", { cx: "hao" }],
+        ["ke", "Ừ, chuối có kali, trong đó một phần rất nhỏ là kali phóng xạ, chỉ khoảng mười lăm becquerel. Cứ ăn bình thường nhé.", { cx: "treu" }],
       ],
       draw(p, s, c) {
         p.hinh(g => { g.moveTo(0, 580); g.bezierCurveTo(320, 520, 760, 620, 1280, 556); g.lineTo(1280, 720); g.lineTo(0, 720); g.closePath(); }, p.doc(0, 540, 0, 720, ["#79d183", "#4aa863"])); p.quang(180, 130, 160, "#fff3b0", .9); p.cau(180, 130, 48, "#ffd23f", { dark: .1 }); for (const [x, y, k] of [[430, 120, 1], [820, 96, .8], [1130, 150, .9]]) p.at(x + Math.sin(s.T * .3 + x) * 14, y, q => { q.circle(0, 0, 34, "#ffffff"); q.circle(38, -14, 42, "#ffffff"); q.circle(84, 0, 32, "#ffffff"); q.rect(-30, 0, 144, 34, "#ffffff", { r: 17 }); }, { scale: k });
@@ -209,10 +209,10 @@ export const film = {
     { // 14. Cuộc đua
       nen: NEN.cat, music: "hanh-dong", shake: ["cham"],
       beats: [
-        ["ke", "Giờ tới phần thể thao! Ba loại tia cùng vào đường đua, bạn nào cũng trùm kín mặt.", { cx: "sung" }],
-        ["ke", "Chướng ngại vật gồm một tờ giấy, một tấm nhôm dày vài milimét, và một khối chì dày vài centimét."], { cue: "vat", sfx: "can", on: .2 },
-        ["ke", "Sẵn sàng. Ba, hai, một, chạy!", { gap: .05, cx: "sung" }], { cue: "chay", sfx: ["coi", "chay"], wait: .95 }, { cue: "cham", sfx: "thinh", wait: .5 },
-        ["ke", "Ôi! Một bạn vừa gặp tờ giấy đã phải dừng.", { cx: "sung" }],
+        ["ke", "Giờ tới phần thể thao! Ba loại tia cùng vào đường đua, bạn nào cũng trùm kín mặt.", { cx: "mc" }],
+        ["ke", "Chướng ngại vật gồm một tờ giấy, một tấm nhôm dày vài milimét, và một khối chì dày vài centimét.", { cx: "mc" }], { cue: "vat", sfx: "can", on: .2 },
+        ["ke", "Sẵn sàng. Ba, hai, một, chạy!", { cx: "mc", gap: .05 }], { cue: "chay", sfx: ["coi", "chay"], wait: .95 }, { cue: "cham", sfx: "thinh", wait: .5 },
+        ["ke", "Ôi! Một bạn vừa gặp tờ giấy đã phải dừng.", { cx: "gap" }],
         ["ke", "Đố bạn, đó là tia nào?", { cx: "hoi" }],
         { stop: "batia", ask: "Một tia bị tờ giấy chặn lại.\nĐó là tia nào?" },
       ],
@@ -224,9 +224,9 @@ export const film = {
     { // 15. Lộ diện
       nen: NEN.cat,
       beats: [
-        { cue: "mo", sfx: "tada", wait: .5 }, ["an", "Là mình, alpha! Mình gồm hai proton và hai neutron, mang hai điện tích dương. Đi tới đâu mình ion hoá không khí tới đó, nên hết năng lượng rất sớm.", { cx: "hao" }],
-        { cue: "b", sfx: "vut", wait: .5 }, ["be", "Mình là beta, nhỏ xíu mà chạy rất nhanh. Qua giấy thì dễ, gặp tấm nhôm mới chịu dừng.", { cx: "hao" }],
-        { cue: "g", sfx: "vut", wait: .5 }, ["ga", "Còn mình là gamma, một loại sóng điện từ. Khối chì dày cũng chỉ làm mình yếu đi nhiều thôi."],
+        { cue: "mo", sfx: "tada", wait: .5 }, ["an", "Là mình, alpha! Mình gồm hai proton và hai neutron, mang hai điện tích dương. Đi tới đâu mình ion hoá không khí tới đó, nên hết năng lượng rất sớm.", { cx: "khoe" }],
+        { cue: "b", sfx: "vut", wait: .5 }, ["be", "Mình là beta, nhỏ xíu mà chạy rất nhanh. Qua giấy thì dễ, gặp tấm nhôm mới chịu dừng.", { cx: "khoe" }],
+        { cue: "g", sfx: "vut", wait: .5 }, ["ga", "Còn mình là gamma, một loại sóng điện từ. Khối chì dày cũng chỉ làm mình yếu đi nhiều thôi.", { cx: "diem" }],
         ["ke", "Vậy đâm xuyên kém nhất là alpha, rồi tới beta, mạnh nhất là gamma.", { cx: "cham" }],
       ],
       draw(p, s, c) {
@@ -250,7 +250,7 @@ export const film = {
     },
     { // 17. Alpha trong cơ thể
       nen: HA,
-      beats: [["ke", "Alpha bị da chặn lại, nhưng đừng coi thường. Nếu chất phóng xạ lọt vào trong cơ thể, tia alpha gây hại rất mạnh cho những tế bào ở gần.", { cx: "bi" }], { cue: "ngoai", sfx: "tich", on: .16 }, { cue: "trong", sfx: "sai", on: .55, wait: .6 }],
+      beats: [["ke", "Alpha bị da chặn lại, nhưng đừng coi thường. Nếu chất phóng xạ lọt vào trong cơ thể, tia alpha gây hại rất mạnh cho những tế bào ở gần.", { cx: "nghiem" }], { cue: "ngoai", sfx: "tich", on: .16 }, { cue: "trong", sfx: "sai", on: .55, wait: .6 }],
       draw(p, s, c) {
         p.ban(380, 640, 520, 46, c); hinhNguoi(p, 640, 396, 1); const u = (s.T * 1.1) % 1, n = s.since("ngoai"), t = s.since("trong"); if (n > 0 && t < .2) for (let i = 0; i < 3; i++) { const v = (u + i / 3) % 1, x = mix(300, 504, v), y = 330 + i * 60; p.vet([[x - 40, y], [x, y]], M.p, 9); p.nhan(x, y, 4, 2, 15, { quay: s.T * 3 }); if (v > .9) p.loe(508, y, (v - .9) / .1, "#ffffff", 30); } p.nhan_("bên ngoài: da chặn được", 250, 230, s.k("ngoai", .4), { size: 28, color: "#ffffff", back: M.la });
         if (t > 0) { p.quang(640, 372, 110, M.do, .5 + .3 * Math.sin(s.T * 6)); p.cau(640, 372, 13 * pop(clamp(t / .4)), "#e2cf4b"); for (let i = 0; i < 9; i++) { const a = i * .698 + s.T * .4, v = (s.T * 1.3 + i * .23) % 1; p.nhan(640 + Math.cos(a) * 58 * v, 372 + Math.sin(a) * 58 * v, 4, 2, 9, { quay: i, a: 1 - v * .6 }); } } p.nhan_("bên trong: hại tế bào ở gần", 1020, 372, s.k("trong", .4, .3), { size: 28, color: "#ffffff", back: M.do, chi: [704, 372] });
@@ -263,7 +263,7 @@ export const film = {
         ["ke", "Ví dụ uranium 238 phóng ra hạt alpha. Bên phải đã có bốn nucleon và hai proton. Phần còn lại chính là hạt nhân con."], { cue: "u", sfx: "pop", on: .05 }, { cue: "he", sfx: "vut", on: .28 },
         ["ke", "Hai trăm ba mươi tám trừ bốn. Chín mươi hai trừ hai. Đó là thorium 234."], { cue: "ra", sfx: "ding", on: .68, wait: .4 },
         ["ke", "Thêm một ví dụ nữa: strontium 90 phóng ra beta trừ. Số khối vẫn là chín mươi, còn số proton tăng thêm một, thành ba mươi chín. Đó là yttrium 90.", { say: "Thêm một ví dụ nữa: stron-ti-um chín mươi phóng ra beta trừ. Số khối vẫn là chín mươi, còn số proton tăng thêm một, thành ba mươi chín. Đó là y-tri-um chín mươi." }], { cue: "sr", sfx: "pop", on: .12 }, { cue: "yt", sfx: "ding", on: .84, wait: .4 },
-        ["ke", "Lát nữa, bạn sẽ dùng mẹo này để đoán hạt nhân con trước, rồi mới bấm chạy mô phỏng."],
+        ["ke", "Lát nữa, bạn sẽ dùng mẹo này để đoán hạt nhân con trước, rồi mới bấm chạy mô phỏng.", { cx: "moi" }],
       ],
       draw(p, s, c) {
         const hat = (x, y, r, A, Z, kh, mau, k, an) => { if (k <= 0) return; p.at(x, y, q => { q.bong(0, r * 1.15, r, .2); q.nhan(0, 0, A, Z, r, { quay: s.T * .3 + x, ...mau }); q.circle(0, 0, r * .74, mo("#ffffff", .9)); if (an) q.text("?", 0, r * .3, { size: r * .95, weight: 700, color: M.do }); else { const hai = kh.length > 1; q.text(kh, r * (hai ? .3 : .24), r * .22, { size: r * (hai ? .52 : .68), weight: 700, color: M.ink }); q.text(String(A), -r * (hai ? .02 : .08), -r * .08, { size: r * .28, weight: 700, color: "#0f7dc2", align: "right" }); q.text(String(Z), -r * (hai ? .02 : .08), r * .36, { size: r * .28, weight: 700, color: "#c8283a", align: "right" }); } }, { scale: pop(k) }); }, lan2 = s.on(3, .45), H2 = 1 - lan2;
@@ -276,9 +276,9 @@ export const film = {
     { // 19. An toàn
       music: "am-ap",
       beats: [
-        ["ke", "Vì bức xạ có thể gây hại nên mới có tấm biển này. Ba cánh quạt đen trên nền vàng nghĩa là: coi chừng, có phóng xạ.", { cx: "bi" }], { cue: "bien", sfx: "pop", on: .05 },
+        ["ke", "Vì bức xạ có thể gây hại nên mới có tấm biển này. Ba cánh quạt đen trên nền vàng nghĩa là: coi chừng, có phóng xạ.", { cx: "nghiem" }], { cue: "bien", sfx: "pop", on: .05 },
         ["ke", "Muốn an toàn, hãy nhớ ba điều. Ở gần càng ít thời gian càng tốt. Đứng càng xa càng tốt. Và có vật che chắn phù hợp.", { cx: "cham" }], { cue: "b0", sfx: "cham", on: .3 }, { cue: "b1", sfx: "cham", on: .57 }, { cue: "b2", sfx: "cham", on: .8 },
-        ["ke", "Thấy vật lạ gắn biển này thì đừng chạm vào. Lùi ra xa, rồi báo ngay cho người có trách nhiệm.", { cx: "cham" }],
+        ["ke", "Thấy vật lạ gắn biển này thì đừng chạm vào. Lùi ra xa, rồi báo ngay cho người có trách nhiệm.", { cx: "nghiem" }],
       ],
       draw(p, s, c) {
         const a = s.on(1, .45), b = s.on(2, .45); if (a < 1) { tiaSang(p, 640, 350, s.T, c.light, s.k("bien", .4) * (1 - a)); p.bienPX(640, mix(350, -200, a), 2.6, s.k("bien", .5)); }
@@ -289,16 +289,16 @@ export const film = {
     { // 20. Kết
       music: "vui", shake: ["no"], tail: 4.4,
       beats: [
-        ["ke", "Gom lại nào. Phóng xạ là tự phát và ngẫu nhiên. Một hạt thì không đoán được.", { cx: "hao" }], { cue: "g0", sfx: "cham", on: .4 }, { cue: "g1", sfx: "cham", on: .55 },
-        ["ke", "Nhưng rất nhiều hạt lại tuân theo quy luật: cứ sau mỗi chu kì, còn lại một nửa.", { cx: "hao" }], { cue: "cot", sfx: "len", on: .5 },
-        ["bi", "Còn mình, nãy giờ vẫn khoẻ re nha! Chắc mình sẽ ở đây với các bạn tới tận", { cut: .12, cx: "hao" }], { cue: "no", sfx: "bup", wait: 1.3 },
-        ["ke", "Đó. Có ai báo trước đâu.", { cx: "bi" }], ["con", "Ủa, mình là ai vậy?", { cx: "hoi" }],
-        ["ke", "Hẹn gặp bạn ở lớp. Nhớ mang theo phiếu dự đoán. Ta sẽ cho tám trăm hạt chạy lại thật nhiều lần.", { cx: "hao" }], { cue: "ket", sfx: "tada", wait: .2 },
+        ["ke", "Gom lại nào. Phóng xạ là tự phát và ngẫu nhiên. Một hạt thì không đoán được.", { cx: "am" }], { cue: "g0", sfx: "cham", on: .4 }, { cue: "g1", sfx: "cham", on: .55 },
+        ["ke", "Nhưng rất nhiều hạt lại tuân theo quy luật: cứ sau mỗi chu kì, còn lại một nửa.", { cx: "nga" }], { cue: "cot", sfx: "len", on: .5 },
+        ["bi", "Còn mình, nãy giờ vẫn khoẻ re nha! Chắc mình sẽ ở đây với các bạn tới tận", { cx: "khoe", cut: .12 }], { cue: "no", sfx: "bup", wait: 1.3 },
+        ["ke", "Đó. Có ai báo trước đâu.", { cx: "bi" }], ["con", "Ủa, mình là ai vậy?", { cx: "ngo" }],
+        ["ke", "Hẹn gặp bạn ở lớp. Nhớ mang theo phiếu dự đoán. Ta sẽ cho tám trăm hạt chạy lại thật nhiều lần.", { cx: "moi" }], { cue: "ket", sfx: "tada", wait: .2 },
       ],
       draw(p, s, c) {
         p.ban(120, 600, 1040, 62, c); const n = s.since("no"), x = mix(320, 640, s.on(2, .5)); if (n < 0) bi(p, s, x, 420, 120, { vui: s.since(2) > 0 ? "cuoi" : "vui", gio: s.since(2) > 0 ? 1 : .1 }); else { const e = out(clamp(n / .8)); p.nhan(mix(680, 1360, e), mix(380, 90, e), 4, 2, 36, { quay: s.T * 6 }); p.no(x, 420, n / .9, "#ff9b2e", { r: 260, n: 16 }); p.nv("nn", x, 420, 114, s.T, { ...CON, noi: s.say("con"), vui: n < 2 ? "sung" : s.since(5) > 0 ? "vui" : "lo", gio: s.since(5) > 0 ? [0, 1] : .1 }); p.chu("Bụp!", x + 220, 230, s.k("no", .3) * (1 - s.on(3, .3)), { size: 130, color: c.ink, bong: "#ffffff" }); p.nhan_("hạt nhân con", x, 632, s.k(4, .4, .3), { size: 28, color: "#0f6f94" }); }
         const a = 1 - s.on(2, .3); if (a > 0) p.at(0, 0, q => { q.chu("Tự phát", 760, 190, s.k("g0", .5), { size: 92, color: c.ink }); q.chu("Ngẫu nhiên", 760, 290, s.k("g1", .5), { size: 92, color: c.ink }); [1, .5, .25, .125, .0625].forEach((v, i) => { const k = s.k("cot", .4, i * .28); if (k > 0) q.hop(610 + i * 108, 600 - 240 * v * out(k), 72, 240 * v * out(k), 14, i % 2 ? "#ff8f7d" : M.do, { r: 8 }); }); }, { alpha: a });
-        phaoGiay(p, s.k("ket", 2.8)); ketPhim(p, s.on("ket", .6, 1), c, "Bí mật trong ngăn kéo", ["Bài 23. Hiện tượng phóng xạ", "Hình phóng to, không theo tỉ lệ. Sự kiện năm 1896 và 1898 có thật, lời thoại do nhóm sáng tác.", "Giọng đọc tổng hợp ZeroTTS (giấy phép MIT). Nhạc và tiếng động do nhóm tạo bằng mã."]);
+        phaoGiay(p, s.k("ket", 2.8)); ketPhim(p, s.on("ket", .6, 1), c, "Bí mật trong ngăn kéo", ["Bài 23. Hiện tượng phóng xạ", "Hình phóng to, không theo tỉ lệ. Sự kiện năm 1896 và 1898 có thật, lời thoại do nhóm sáng tác.", "Giọng đọc tổng hợp VoxCPM2 (giấy phép Apache-2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
       },
     },
   ],
