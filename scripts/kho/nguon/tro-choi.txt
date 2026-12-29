@@ -13,13 +13,13 @@ Ai là đồng vị của tôi?
 
 21 B 95 on-chuong
 Ô chữ: thế giới tí hon
-* Điền từ vào hàng ngang, chữ cái đánh dấu ghép thành từ khoá.
+* Điền từ vào hàng ngang. Lấy lần lượt chữ thứ 4, 2, 6, 8, 4 của năm từ, ghép thành từ khoá: hạt nhân nằm ở phía nào của nguyên tử?
 - 1. Hạt không mang điện trong hạt nhân (7 chữ)
 - 2. Hạt mang điện +e trong hạt nhân (6 chữ)
 - 3. Tên chung của hai hạt trên (7 chữ)
 - 4. Hạt mang điện âm quanh hạt nhân (8 chữ)
 - 5. Hai hạt nhân cùng Z, khác N gọi là … (6 chữ)
-= 1. NEUTRON; 2. PROTON; 3. NUCLEON; 4. ELECTRON; 5. ĐỒNG VỊ.
+= 1. NEUTRON; 2. PROTON; 3. NUCLEON; 4. ELECTRON; 5. ĐỒNG VỊ. Từ khoá: TRONG.
 
 21 V 94 kich-thuoc
 Nhanh như chớp: đọc kí hiệu
@@ -64,7 +64,7 @@ Cầu thang nửa
 23 B 106 ba-tia
 Ba góc α, β, γ
 * Dán ba chữ α, β, γ ở ba góc lớp. Thầy cô đọc một đặc điểm, cả lớp chạy về góc đúng. Ai sai thì giải thích vì sao đặc điểm đó thuộc góc kia.
-- Tờ bìa chặn được; là sóng điện từ; làm Z tăng 1; lệch về bản âm; dùng để chiếu xạ trái cây; tấm nhôm 1 mm chặn được; làm A giảm 4; không lệch trong từ trường
+- Tờ bìa chặn được; là sóng điện từ; làm Z tăng 1; lệch về bản âm; dùng để chiếu xạ trái cây; tấm nhôm vài milimét mới chặn được; làm A giảm 4; không lệch trong từ trường
 = α; γ; β⁻; α và β⁺; γ; β; α; γ.
 
 23 H 106 ba-tia
@@ -143,17 +143,18 @@ Ai nói câu này?
 25 V 121 so-lieu
 Vẽ đồ thị bịt mắt
 * Một bạn đọc số liệu, một bạn chỉ nghe và vẽ dáng đồ thị trên không, cả nhóm đoán đó là đại lượng nào theo đại lượng nào.
-- 100, 50, 25, 12,5…; 0, 50, 75, 87,5…; 1,1; 7,1; 8,8; 8,4; 7,6
-= Số hạt còn lại theo thời gian; số hạt đã phân rã theo thời gian; năng lượng liên kết riêng theo số khối.
+- Dãy 1: 100; 50; 25; 12,5
+- Dãy 2: 0; 50; 75; 87,5
+- Dãy 3: 1,1; 7,1; 8,8; 8,4; 7,6
+= Dãy 1: số hạt còn lại theo thời gian. Dãy 2: số hạt đã phân rã theo thời gian. Dãy 3: năng lượng liên kết riêng theo số khối.
 
 25 B 119 on-chuong
 Ô chữ: ôn cả chương
-* Giải bảy từ hàng ngang rồi đọc từ khoá ở cột tô màu.
+* Giải sáu từ hàng ngang. Lấy lần lượt chữ thứ 9, 6, 1, 4, 1, 5 của sáu từ, bỏ dấu rồi ghép thành từ khoá: thứ nên có giữa em và nguồn phóng xạ.
 - 1. Đơn vị độ phóng xạ trong hệ SI (9 chữ)
 - 2. Quá trình hạt nhân nặng vỡ đôi (8 chữ)
 - 3. Kim loại dùng để che chắn tia γ (3 chữ)
 - 4. Người phát hiện hạt nhân nguyên tử (10 chữ)
 - 5. Tia có bản chất là hạt nhân helium (5 chữ)
 - 6. Khí phóng xạ có sẵn trong không khí (5 chữ)
-- 7. Phản hạt của electron (8 chữ)
-= 1. BECQUEREL; 2. PHÂN HẠCH; 3. CHÌ; 4. RUTHERFORD; 5. ALPHA; 6. RADON; 7. POSITRON.
+= 1. BECQUEREL; 2. PHÂN HẠCH; 3. CHÌ; 4. RUTHERFORD; 5. ALPHA; 6. RADON. Từ khoá: LÁ CHẮN.

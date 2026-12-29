@@ -284,7 +284,7 @@ Khối lượng uranium mỗi năm
 > E điện = 1 400 MW × 1 năm = 4,4·10¹⁶ J.
 > m = 4,4·10¹⁶ : 8,2·10¹³ ≈ 540 kg.
 ! Quên hiệu suất 36%.
-= Nhiệt cần có: 4,4·10¹⁶ : 0,36 ≈ 1,23·10¹⁷ J. m ≈ 1 490 kg.
+= Nhiệt cần có: 4,4·10¹⁶ : 0,36 ≈ 1,22·10¹⁷ J. m ≈ 1 490 kg.
 
 25 H 119 on-chuong
 Đọc nhầm trục

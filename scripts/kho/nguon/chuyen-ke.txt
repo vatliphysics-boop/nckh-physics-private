@@ -133,8 +133,8 @@ Cuốn sổ hơn một trăm năm
 
 23 H 107 chu-ki
 Khám phá ra chu kì bán rã
-@ 1902
-> Ở Montreal, Rutherford và Frederick Soddy theo dõi một chất khí thoát ra từ thorium. Độ phóng xạ của khí cứ sau khoảng một phút lại còn một nửa, đều đặn, dù họ nung hay làm lạnh. Họ kết luận: nguyên tử đang tự biến thành nguyên tử khác.
+@ 1900
+> Ở Montreal, Rutherford theo dõi một chất khí thoát ra từ thorium và thấy độ phóng xạ của nó cứ sau khoảng một phút lại còn một nửa, rất đều đặn. Hai năm sau, ông cùng Frederick Soddy đi tới kết luận khó tin: nguyên tử phóng xạ đang tự biến thành nguyên tử khác.
 ? Khí ấy là radon-220, chu kì 55 giây. Sau 5 phút 30 giây còn bao nhiêu phần?
 = 330 : 55 = 6 chu kì, còn 1/64.
 

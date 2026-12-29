@@ -205,7 +205,7 @@ S Làm xong việc thì người kĩ thuật viên trở thành nguồn phóng x
 Con người nhận tia phóng xạ từ những nguồn nào trong đời sống hằng ngày?
 Đ Từ khí radon có trong không khí. = Đây là nguồn thụ động lớn nhất theo sách giáo khoa.
 Đ Từ tia vũ trụ. = Càng lên cao, tia vũ trụ càng mạnh.
-Đ Từ một số đồng vị có trong thức ăn. = Ví dụ kali-40 trong chuối, khoai.
+Đ Từ một số đồng vị có trong thức ăn. = Ví dụ potassium-40 (kali) trong chuối, khoai.
 S Từ sóng wifi và sóng điện thoại. = Đây là sóng vô tuyến, không phải tia phóng xạ, không ion hoá.
 
 23 V 107 chu-ki

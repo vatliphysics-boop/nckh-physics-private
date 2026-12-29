@@ -34,7 +34,7 @@ for dong in open(f"{HERE}/nguon/hat-nhan.txt", encoding="utf8"):
     if not khoi: raise SystemExit(f"thiếu khối lượng {ten}")
     hn = khoi - z * ME; hut = z * MH + (a - z) * MN - khoi; lk = hut * U
     giau = ten in DE_DO
-    ra.append(dict(loai="h", bai=int(bai), muc=muc, trang=int(trang), chuDe=chuDe, kh=kh, a=a, z=z, kich=kich, ten=f"{TEN[kh]}-{a}{'m' if kich else ''}", viet=VIET.get(kh, ""), ben=bool(ben), chuKi=T, giay=float(giay), kieu=kieu, con=con, khoi=0 if giau else round(float(hn), 5), hut=0 if giau or a == 1 else round(float(hut), 5), lk=0 if giau or a == 1 else round(float(lk), 1 if lk > 100 else 2), lkr=0 if giau or a == 1 else round(float(lk) / a, 3), phoBien=round(float(el[a].abundance), 2) if ben and el[a].abundance else 0, nho=nho))
+    ra.append(dict(loai="h", bai=int(bai), muc=muc, trang=int(trang), chuDe=chuDe, kh=kh, a=a, z=z, kich=kich, ten=f"{TEN[kh]}-{a}{'m' if kich else ''}", viet=VIET.get(kh, ""), ben=bool(ben), chuKi=T, giay=float(giay), kieu=kieu, con=con, khoi=0 if giau else round(float(hn), 5 if z <= 26 else 4), hut=0 if giau or a == 1 else round(float(hut), 5), lk=0 if giau or a == 1 else round(float(lk), 1 if lk > 100 else 2), lkr=0 if giau or a == 1 else round(float(lk) / a, 3), phoBien=round(float(el[a].abundance), 2) if ben and el[a].abundance else 0, nho=nho))
 json.dump(ra, open(f"{HERE}/nguon/hat-nhan.json", "w", encoding="utf8"), ensure_ascii=False, indent=0)
 print(len(ra), "thẻ")
 for r in ra: print(r["ten"], r["khoi"], r["lk"], r["lkr"], r["chuKi"], r["kieu"], r["con"], r["phoBien"])

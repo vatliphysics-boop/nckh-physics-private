@@ -144,9 +144,9 @@ Trong 1,0 g ²³⁵U có k·10²¹ hạt nhân. Cho N_A = 6,02·10²³ mol⁻¹.
 = 6,02·10²³ : 235 ≈ 2,56·10²¹.
 
 22 V 101 phan-hach
-Năng lượng liên kết: ²³⁵U 1 784 MeV; ⁹⁵Y 816 MeV; ¹³⁸I 1 138 MeV. Tính năng lượng toả ra (MeV) của phản ứng ¹₀n + ²³⁵₉₂U → ⁹⁵₃₉Y + ¹³⁸₅₃I + 3 ¹₀n.
-? 170 ±0 MeV | 816+1138-1784
-= Năng lượng toả ra bằng tổng năng lượng liên kết sau trừ trước: 816 + 1 138 – 1 784 = 170 MeV. Các mảnh sau đó còn phân rã và toả thêm, tổng cộng khoảng 200 MeV.
+Năng lượng liên kết: ²³⁵U 1 783,9 MeV; ⁹⁵Y 817,5 MeV; ¹³⁸I 1 144,4 MeV. Tính năng lượng toả ra (MeV) của phản ứng ¹₀n + ²³⁵₉₂U → ⁹⁵₃₉Y + ¹³⁸₅₃I + 3 ¹₀n.
+? 178 ±0 MeV | 817.5+1144.4-1783.9
+= Năng lượng toả ra bằng tổng năng lượng liên kết sau trừ trước: 817,5 + 1 144,4 – 1 783,9 = 178 MeV. Các mảnh sau đó còn phân rã và toả thêm, tổng cộng khoảng 200 MeV.
 
 22 V 102 tong-hop
 ²₁H + ²₁H → ³₂He + ¹₀n. Khối lượng: ²₁H 2,01355 amu; ³₂He 3,01493 amu; m_n = 1,00866 amu; 1 amu·c² = 931,5 MeV. Phản ứng toả bao nhiêu MeV? Lấy hai chữ số thập phân.

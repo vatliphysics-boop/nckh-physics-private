@@ -13,8 +13,8 @@ Hai cốc nước nặng nhẹ khác nhau
 = Nước nặng có hydrogen là đồng vị deuterium ²₁H, hạt nhân có thêm một neutron nên nặng gấp đôi hydrogen thường. Khối lượng phân tử tăng từ khoảng 18 lên 20 amu, tức khoảng 11%.
 
 21 V 95 dong-vi
-Hoá đơn chuyển muối
-> Một công ty bán muối chlorine tinh khiết quảng cáo: “Muối của chúng tôi chỉ chứa đồng vị chlorine-35, nhẹ hơn muối thường”. Muối thường có 75% chlorine-35 và 25% chlorine-37.
+Muối ăn siêu nhẹ
+> Một công ty quảng cáo: “Muối ăn của chúng tôi chỉ chứa đồng vị chlorine-35, nhẹ hơn muối thường”. Chlorine trong muối thường gồm 75% chlorine-35 và 25% chlorine-37.
 ? Khối lượng nguyên tử trung bình của chlorine trong hai loại khác nhau bao nhiêu phần trăm?
 ? Người mua có phân biệt được bằng cách nếm không?
 = 35 so với 35,5 amu, nhẹ hơn khoảng 1,4%. Hai loại có tính chất hoá học gần như giống nhau nên vị như nhau, chỉ máy đo khối lượng mới phân biệt được.

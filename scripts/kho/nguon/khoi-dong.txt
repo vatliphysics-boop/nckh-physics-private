@@ -1,8 +1,8 @@
 21 B 91 kich-thuoc
 Đoán bằng gang tay
-? Nếu nguyên tử to bằng lớp học thì hạt nhân to bằng vật nào: quả bóng, viên bi hay hạt bụi?
+? Nếu nguyên tử to bằng lớp học thì hạt nhân to bằng vật nào: quả bóng, viên bi hay hạt cát?
 * Cả lớp giơ tay chọn, mỗi nhóm nói một lí do. Chưa cho đáp án.
-= Lớp học dài khoảng 10 m, nhỏ đi 10⁴ lần còn 1 mm: gần bằng một hạt cát mịn.
+= Lớp học dài khoảng 10 m, nhỏ đi 10⁴ lần còn 1 mm: chỉ bằng một hạt cát.
 
 21 H 92 tan-xa
 Ném bóng trong bóng tối

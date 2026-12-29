@@ -3,7 +3,7 @@ import json, os, re
 import radioactivedecay as rd, periodictable as pt
 HERE = os.path.dirname(os.path.abspath(__file__)); ME, U = 0.000548579909, 931.49410; T, D = "⁰¹²³⁴⁵⁶⁷⁸⁹", "₀₁₂₃₄₅₆₇₈₉"
 # Hạt nhân sống rất ngắn không có trong hai gói trên: khối lượng nguyên tử AME2020 (amu).
-THEM = {"Sn-138": 137.940860, "Zr-103": 102.927191, "Kr-92": 91.926173, "I-138": 137.922726, "Kr-95": 94.939711, "Cs-144": 143.932077, "Rb-90": 89.914798, "Y-95": 94.912820}
+THEM = {"Sn-138": 137.951143, "Zr-103": 102.927204, "Kr-92": 91.926173, "I-138": 137.922726, "Kr-95": 94.939711, "Cs-144": 143.932076, "Rb-90": 89.914797, "Y-95": 94.912820}
 so = lambda t, b: int("".join(str(b.index(c)) for c in t))
 def khoi(kh, a):
     if kh == "n": return 1.008664916
