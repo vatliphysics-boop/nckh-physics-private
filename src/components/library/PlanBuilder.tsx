@@ -25,7 +25,7 @@ import styles from "./plan.module.css";
 const same = (a: Plan, b: Plan) => encodePlan(a) === encodePlan(b);
 export function PlanBuilder() {
   const saved = useBasket(), plan = saved.now, picks = plan.picks, query = useSearchParams(), sent = decodePlan(new URLSearchParams(query.toString()));
-  const [seed, setSeed] = useState(0), [recipe, setRecipe] = useState<number | null>(null), [note, setNote] = useState(""), [busy, setBusy] = useState(false), [look, setLook] = useState<string | null>(null), [skip, setSkip] = useState(false), [qr, setQr] = useState(false), [inOrder, setInOrder] = useState(true);
+  const [seed, setSeed] = useState(0), [recipe, setRecipe] = useState<number | null>(null), [note, setNote] = useState(""), [busy, setBusy] = useState(false), [look, setLook] = useState<string | null>(null), [skip, setSkip] = useState(false), [qr, setQr] = useState(false), [inOrder, setInOrder] = useState(true), [edit, setEdit] = useState<string | null>(null);
   const origin = typeof window === "undefined" ? "" : window.location.origin, link = `${origin}/bai-day?${encodePlan(plan)}${inOrder ? "" : "&mo=1"}`, known = saved.kept.some(k => same(k, plan));
   const waiting = sent.picks.length > 0 && !skip && !same(sent, plan);
   const start = (index: number, next = 0) => { setRecipe(index); setSeed(next); basket.open(compose(ENTRIES, RECIPES[index], next)); setNote(""); };
@@ -57,11 +57,13 @@ export function PlanBuilder() {
       <div>
         <label className={styles.name}><span>Tên bài dạy</span><input value={plan.name} maxLength={80} placeholder="Ví dụ: Ôn chu kì bán rã, 12A1" onChange={event => basket.name(event.target.value)} /></label>
         {recipe !== null && <p className={styles.swap}>Đang dùng bài mẫu. <button type="button" onClick={() => start(recipe, seed + 1)}>Đổi bộ khác</button></p>}
+        <p className={styles.jump}><a href="#dung">{picks.length} món, {minutesOf(picks)} phút. Tới phần chiếu và gửi lớp</a></p>
         {STAGE_IDS.map(id => { const stage = STAGES.find(s => s.id === id)!, list = picks.filter(p => p.stage === id); return <section key={id} className={styles.slot} aria-label={stage.name}>
           <h2>{stage.name}<span>{list.length ? `${minutesOf(picks, id)} phút` : "chưa có món"}</span></h2>
-          <ol>{list.map((pick, i) => { const entry = entryOf(pick.id); if (!entry) return null; return <li key={pick.id}>
+          <ol>{list.map((pick, i) => { const entry = entryOf(pick.id); if (!entry) return null; return <li key={pick.id} data-open={edit === pick.id || undefined}>
             <div className={styles.thumb}><Face entry={entry} /></div>
             <div className={styles.what}><small>{KINDS[entry.kind].name}{entry.lesson ? `, bài ${entry.lesson}` : ""}</small>{entry.href ? <a href={entry.href} target="_blank" rel="noreferrer"><Rich text={entry.title} /></a> : <button type="button" onClick={() => setLook(pick.id)}><Rich text={entry.title} /></button>}</div>
+            <button type="button" className={styles.more} aria-expanded={edit === pick.id} aria-label={`Sửa ${entry.title}, ${pick.minutes} phút`} onClick={() => setEdit(edit === pick.id ? null : pick.id)}><small>{pick.minutes} phút</small>{edit === pick.id ? "Xong" : "Sửa"}</button>
             <div className={styles.tune}>
               <label><span className="sr-only">Số phút của {entry.title}</span><input type="number" min={1} max={180} value={pick.minutes} onChange={event => basket.minutes(pick.id, cleanMinutes(event.target.value))} /> phút</label>
               <button type="button" disabled={!i} aria-label={`Đưa ${entry.title} lên`} onClick={() => basket.move(pick.id, -1)}>Lên</button><button type="button" disabled={i === list.length - 1} aria-label={`Đưa ${entry.title} xuống`} onClick={() => basket.move(pick.id, 1)}>Xuống</button>
@@ -72,7 +74,7 @@ export function PlanBuilder() {
         </section>; })}
         <p className={styles.addMore}><Link href="/hoc-lieu?tat-ca=1">Thêm món từ kho</Link></p>
       </div>
-      <aside className={styles.use}>
+      <aside className={styles.use} id="dung">
         <h2>Dùng bài này</h2>
         <p className={styles.sum}><b>{picks.length}</b> món, <b>{minutesOf(picks)}</b> phút</p>
         <a className={styles.go} href={`/bai-day?${encodePlan(plan)}&xem=chieu`} target="_blank" rel="noreferrer">Chiếu lên lớp</a>
