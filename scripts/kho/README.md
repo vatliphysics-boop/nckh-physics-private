@@ -1,0 +1,39 @@
+# Kho học liệu
+
+Mỗi món là một học liệu dùng riêng được: một câu hỏi, một tình huống, một thẻ, một bộ số liệu, một hình. Thầy cô lọc trong trang Kho học liệu, bấm Chọn, rồi ghép thành bài dạy.
+
+## Thêm món mới
+
+1. Mở tệp trong `nguon/`, viết thêm **vào cuối phần của bài đó**. Mã món tính theo thứ tự trong tệp, link đã gửi cho lớp chứa mã này, nên không chèn giữa và không xoá món cũ.
+2. Chạy `node --experimental-strip-types --no-warnings --import ./scripts/test-resolver.mjs scripts/kho/dung.mjs`.
+3. Chạy `node --experimental-strip-types --no-warnings --import ./scripts/test-resolver.mjs --test tests/library.test.ts`. Máy soát kí hiệu hạt nhân, cân bằng phương trình, tính lại đáp số, tìm câu trùng và cách viết thuật ngữ.
+
+Các món cách nhau một dòng trống. Dòng đầu là `bài mức trang chủ-đề`, ví dụ `23 V 107 chu-ki`: bài 23, mức Vận dụng (B Biết, H Hiểu, V Vận dụng), sách giáo khoa trang 107. Tên chủ đề nằm trong `src/lib/library/kinds.ts`.
+
+| Tệp | Loại | Cách ghi sau dòng đầu |
+|---|---|---|
+| `n21.txt` … `n25.txt` | Bốn lựa chọn (dòng đầu không ghi bài) | câu hỏi, `+` đúng, ba dòng `-` sai, `=` giải thích |
+| `ds.txt` | Đúng sai | câu dẫn, bốn dòng `Đ` hoặc `S` + ý có dấu chấm + ` = ` giải thích |
+| `so.txt` | Trả lời ngắn | câu hỏi, `? đáp số ±lệch đơn vị \| phép tính`, `=` lời giải. Đáp số không quá bốn kí tự, có làm tròn thì đề phải nói |
+| `tinh-huong.txt` | Tình huống | tên, `>` kể, các dòng `?` hỏi, `=` gợi ý |
+| `tim-loi.txt` | Tìm lỗi | tên, các dòng `>` bài làm, `!` chỗ sai, `=` sửa |
+| `khoi-dong.txt` | Khởi động | tên, `?` hỏi, `*` cách làm, `=` chốt |
+| `tranh-luan.txt` | Tranh luận | đề tài, `+` ủng hộ, `-` phản đối, `=` điều cần kiểm chứng |
+| `chuyen-ke.txt` | Chuyện lịch sử | tên, `@` năm, `>` kể, `?` hỏi, `=` gợi ý |
+| `thuc-hanh.txt` | Làm thử | tên, `*` cần có, các dòng `-` bước, `?` hỏi, `=` chốt |
+| `tro-choi.txt` | Trò chơi | tên, `*` luật, các dòng `-` nội dung, `=` đáp án |
+| `ra-ve.txt` | Phiếu ra về | tên, `?` hỏi, `=` thế nào là đạt |
+| `nhiem-vu.txt` | Nhiệm vụ nhóm | tên, `>` sản phẩm, các dòng `-` bước, `=` cách chấm |
+| `khai-niem.txt` | Thẻ khái niệm | mỗi dòng: `bài mức trang chủ-đề \| thuật ngữ \| nghĩa` |
+| `hinh.txt` | Hình minh hoạ | mỗi dòng: tên tệp, bài, trang, chủ đề, tên, câu hỏi khi chiếu |
+
+## Số liệu lấy từ đâu
+
+- `hat-nhan.txt` chỉ ghi điều đáng nhớ. Khối lượng, chu kì bán rã, tỉ lệ đồng vị do `hat-nhan.py` lấy từ bảng AME2020, NUBASE2020 và ICRP-107 (gói `radioactivedecay`, `periodictable`), ghi ra `hat-nhan.json`.
+- Năng lượng trong `phuong-trinh.json` do `phuong-trinh.py` tính từ cùng bảng khối lượng.
+- `so-lieu.mjs` tạo các bộ số liệu. Bộ nào do máy tính sinh ra đều ghi rõ là số liệu mô hình, không gọi là số đo.
+- Hình thẻ hạt nhân vẽ bằng `ve-hat-nhan.mjs`, cùng bộ hình với phim.
+
+## Không đưa vào kho
+
+Câu hỏi và số liệu của đề đo thực nghiệm (TH-A, TH-B, VL-A, VL-B). Kho mở cho mọi học sinh, nên trùng là lộ đề. `tests/library.test.ts` chặn việc này.

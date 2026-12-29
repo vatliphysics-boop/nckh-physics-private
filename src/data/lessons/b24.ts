@@ -1,5 +1,5 @@
 import type { Lesson } from "@/lib/lesson/types";
-import { askTeacher, film, lecture } from "./shared";
+import { askTeacher, film, goalStep, lecture, mistakeLog } from "./shared";
 
 export const B24: Lesson = {
   code: "B24",
@@ -16,6 +16,7 @@ export const B24: Lesson = {
   minutes: { truoc: "25–30 phút", trong: "2 tiết", sau: "15–20 phút" },
   worksheet: "/learning/B24-worksheet.pdf",
   blocks: [
+    goalStep(["YC8"]),
     {
       id: "dudoan", stage: "truoc", act: "1.1", type: "predict", kind: "cau-hoi", yc: ["YC8"], sgk: "tr. 114–118",
       title: "Phiếu dự đoán", minutes: 4,
@@ -292,6 +293,7 @@ export const B24: Lesson = {
       ask: "Vận dụng: kể lại cho người nhà nghe. Người nhà hỏi gì, em trả lời thế nào?",
       teacher: "In khổ A3 dán ở lớp.",
     },
+    mistakeLog(["YC8"]),
     {
       id: "phantu", stage: "sau", act: "3.2", type: "reflect", kind: "cau-hoi", yc: ["YC8"], recall: ["dudoan.traicay", "dudoan.traicay.lido", "dudoan.khoi"],
       title: "Phản tư: ý kiến của em về công nghiệp hạt nhân", minutes: 7,

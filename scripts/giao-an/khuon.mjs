@@ -10,6 +10,8 @@
  */
 import { CHOT } from "@/data/lessons/chot";
 import films from "@/data/lessons/films.json" with { type: "json" };
+import mucLuc from "@/data/kho/muc-luc.json" with { type: "json" };
+import { readIndex } from "@/lib/library/kinds";
 import { OUTCOMES } from "@/lib/lesson/outcomes";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -41,7 +43,10 @@ const mucTieu = ({ yc, vatLi, tuHoc, hopTac, phamChat }) => [
 ];
 /** Ba hình chụp từ phim và từ web, do chup-web.mjs tạo. */
 const baHinh = ({ so, hinh }) => [gap(60), table([5.5, 5.5, 5.5], [hinh.map((ten, i) => [image(path.join(path.dirname(fileURLToPath(import.meta.url)), `hinh/web/b${so}-${i + 1}.jpg`), 5.2, .5625, { alt: ten }), `//Hình ${i + 1}. ${ten}//`])], { head: false, borders: false, size: 11, center: [0, 1, 2] }), gap(40)];
-const thietBi = bai => [h1("II. THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU"), h2("1. Giáo viên"), ...list(bai.gv), ...baHinh(bai), h2("2. Học sinh"), ...list(bai.hs)];
+/** Số món của bài trong Kho học liệu, làm tròn xuống hàng chục; không kể hoạt động đã có sẵn trong bài. */
+const soMon = so => Math.floor(readIndex(mucLuc).filter(e => e.lesson === Number(so) && e.kind !== "e" && !e.href).length / 10) * 10;
+const thayMon = so => `Học liệu thay thế: Kho học liệu trên web có hơn ${soMon(so)} món riêng cho bài này (câu hỏi, tình huống, bộ số liệu, trò chơi, mô phỏng, thí nghiệm dễ làm). GV đổi món cho hợp với lớp mình, giữ nguyên mục tiêu của hoạt động.`;
+const thietBi = bai => [h1("II. THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU"), h2("1. Giáo viên"), ...list([...bai.gv, thayMon(bai.so)]), ...baHinh(bai), h2("2. Học sinh"), ...list(bai.hs)];
 
 /* ---------- Mục III ---------- */
 const PHA = { 1: "Trước khi đến lớp", 2: "Trong giờ học", 3: "Sau giờ học" };

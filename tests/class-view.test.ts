@@ -38,7 +38,7 @@ test("lớp mẫu có dự đoán trái ngược nhau và bài viết sau giờ 
   const latest = latestSubmissions(sampleClass()), polls = predictions(LESSONS.B23, "truoc", latest);
   assert.equal(polls.length, 3);
   for (const poll of polls) assert.ok(poll.options.filter(o => o.who.length >= 3).length >= 2, poll.prompt);
-  assert.deepEqual(writings(LESSONS.B23, "sau", latest).map(w => w.id), ["infographic.ghichu", "phantu.bangchung", "phantu.gioihan", "phantu.tieptheo"]);
+  assert.deepEqual(writings(LESSONS.B23, "sau", latest).map(w => w.id), ["infographic.ghichu", "soloi.visao", "phantu.bangchung", "phantu.gioihan", "phantu.tieptheo"]);
 });
 
 test("tên lớp gõ kiểu nào cũng về một dạng", () => {

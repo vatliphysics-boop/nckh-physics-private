@@ -1,6 +1,6 @@
 import type { Lesson, LessonCode, Stage } from "./types";
 import { isLessonCode } from "./types";
-import { lessonGradables, requiredIds } from "./scoring";
+import { gradablesOf, lessonGradables, requiredIds } from "./scoring";
 
 /** Một lần nộp. Không chứa họ tên, số điện thoại hay email: học sinh dùng mã số do giáo viên phát. */
 export type Submission = {
@@ -15,6 +15,10 @@ export type Submission = {
   first: Record<string, string>;
   /** Câu trả lời khi nộp. */
   last: Record<string, string>;
+  /** Số lần chọn lại, chỉ ghi câu phải làm từ hai lần. Bài nộp từ bản web cũ không có mục này. */
+  tries?: Record<string, number>;
+  /** Ngày làm xong từng hoạt động, khoá là mã hoạt động. */
+  days?: Record<string, string>;
 };
 
 export const CLASS_PATTERN = /^[\p{L}\p{N}_-]{1,24}$/u;
@@ -102,6 +106,18 @@ function record(value: unknown): Record<string, string> | null {
   return result;
 }
 
+/** Hai mục thêm sau: sai dạng thì bỏ, không làm hỏng cả bài nộp. */
+function numbers(value: unknown): Record<string, number> | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+  const entries = Object.entries(value).filter((e): e is [string, number] => /^[a-z0-9.-]{1,60}$/i.test(e[0]) && Number.isInteger(e[1]) && e[1] > 1 && e[1] < 1000);
+  return entries.length ? Object.fromEntries(entries.slice(0, MAX_KEYS)) : undefined;
+}
+function dates(value: unknown): Record<string, string> | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+  const entries = Object.entries(value).filter((e): e is [string, string] => /^[a-z0-9-]{1,40}$/i.test(e[0]) && typeof e[1] === "string" && /^\d{4}-\d\d-\d\d$/.test(e[1]));
+  return entries.length ? Object.fromEntries(entries.slice(0, 40)) : undefined;
+}
+
 export function validateSubmission(value: unknown): Submission | null {
   if (!value || typeof value !== "object") return null;
   const s = value as Record<string, unknown>;
@@ -113,7 +129,8 @@ export function validateSubmission(value: unknown): Submission | null {
   if (typeof s.klass !== "string" || !CLASS_PATTERN.test(s.klass)) return null;
   if (typeof s.student !== "string" || !STUDENT_PATTERN.test(s.student)) return null;
   if (typeof s.at !== "string" || Number.isNaN(Date.parse(s.at))) return null;
-  return { v: 1, id: s.id, lesson: s.lesson, stage: s.stage, klass: s.klass, student: s.student, at: s.at, first, last };
+  const tries = numbers(s.tries), days = dates(s.days);
+  return { v: 1, id: s.id, lesson: s.lesson, stage: s.stage, klass: s.klass, student: s.student, at: s.at, first, last, ...(tries ? { tries } : {}), ...(days ? { days } : {}) };
 }
 
 const CODE = /VLHN1([zp])\.([A-Za-z0-9_-]+)\.([a-z0-9]+)/g;
@@ -161,20 +178,32 @@ export function blockDone(block: Lesson["blocks"][number], last: Record<string, 
   return requiredIds(block).every(id => (last[id] ?? "").trim() !== "");
 }
 
-/** Chỉ lấy câu trả lời của giai đoạn đang nộp. */
 /** Nơi ghi số lần học sinh hỏi trợ lí trong một chặng, tách khỏi điểm số. */
 export const helperKey = (stage: Stage) => `trogiup.${stage}`;
 
+/** Chỉ lấy câu trả lời của giai đoạn đang nộp. */
 export function stageAnswers(lesson: Lesson, stage: Stage, all: Record<string, string>) {
   const ids = new Set(lesson.blocks.filter(block => block.stage === stage).map(block => block.id));
   return Object.fromEntries(Object.entries(all).filter(([id, value]) => (ids.has(id.split(".")[0]) || id === helperKey(stage)) && value.trim() !== "").map(([id, value]) => [id, value.slice(0, MAX_TEXT)]));
+}
+
+/** Phần quá trình đi kèm bài nộp: câu phải làm lại nhiều lần và ngày làm xong từng hoạt động. */
+export function stageTrace(lesson: Lesson, stage: Stage, work: { last: Record<string, string>; tries: Record<string, number>; days: Record<string, string> }): Pick<Submission, "tries" | "days"> {
+  const blocks = lesson.blocks.filter(block => block.stage === stage);
+  const graded = new Set(blocks.flatMap(gradablesOf).map(item => item.id));
+  const tries = Object.fromEntries(Object.entries(work.tries).filter(([id, n]) => graded.has(id) && n > 1));
+  const days = Object.fromEntries(blocks.filter(block => requiredIds(block).length > 0 && blockDone(block, work.last)).flatMap(block => {
+    const all = requiredIds(block).map(id => work.days[id]).filter(Boolean).sort();
+    return all.length ? [[block.id, all[all.length - 1]]] : [];
+  }));
+  return { ...(Object.keys(tries).length ? { tries } : {}), ...(Object.keys(days).length ? { days } : {}) };
 }
 
 /** Bản đọc nhanh ghi thành cột trong Google Sheet, để thầy cô xem được ngay cả khi không mở web. */
 export function readableRow(lesson: Lesson, submission: Submission) {
   const { students } = summarize(lesson, submission.stage, [{ ...submission, attempts: 1 }]);
   const row = students[0];
-  const texts = Object.entries(submission.last).filter(([id, value]) => /\.(cauhoi|dexuat|lido|bangchung|giaithich|gioihan|tieptheo|quandiem|kehoach|ghichu|visao|sailech)$/.test(id) && value.trim());
+  const texts = Object.entries(submission.last).filter(([id, value]) => /\.(cauhoi|dexuat|lido|bangchung|giaithich|gioihan|tieptheo|quandiem|kehoach|ghichu|visao|sailech)$|^muctieu\.(khac|dat)$/.test(id) && value.trim());
   return { done: `${row.done}/${row.total}`, first: `${row.rightFirst}/${row.graded}`, last: `${row.rightLast}/${row.graded}`, question: submission.last["hoi.cauhoi"] ?? "",
     writing: [...texts.filter(([id]) => id !== "hoi.cauhoi").map(([, value]) => value), ...(submission.last[helperKey(submission.stage)] ? [`(Đã hỏi trợ lí ${submission.last[helperKey(submission.stage)]} lần)`] : [])].join("\n---\n") };
 }

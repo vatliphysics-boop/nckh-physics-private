@@ -1,0 +1,77 @@
+# tên tệp hình | bài | trang | chủ đề | tên | câu hỏi khi chiếu
+la-vang | 21 | 91 | tan-xa | Bắn hạt α vào lá vàng | Theo em phía sau lá vàng sẽ thấy gì?
+man-quan-sat | 21 | 91 | tan-xa | Màn huỳnh quang quanh lá vàng | Vì sao màn phải quây gần hết một vòng tròn?
+alpha-lech | 21 | 92 | tan-xa | Hạt α bay qua gần hạt nhân vàng | Đường nào lệch nhiều nhất? Vì sao không đường nào bị hút vào?
+rutherford | 21 | 92 | tan-xa | Ba nhóm hạt sau lá vàng | Mỗi nhóm hạt nói lên điều gì về nguyên tử?
+thomson | 21 | 91 | mo-hinh | Mô hình bánh ngọt có mận khô | Nếu nguyên tử như thế này thì hạt α có bật ngược được không?
+nguyen-tu | 21 | 92 | mo-hinh | Mô hình hành tinh nguyên tử | Hình này vẽ sai tỉ lệ ở đâu?
+dong-thoi-gian | 21 | 91 | mo-hinh | Becquerel và Rutherford trên dòng thời gian | Phát hiện nào có trước? Nó giúp gì cho phát hiện sau?
+san-van-dong | 21 | 94 | kich-thuoc | Hạt nhân giữa sân vận động | Đặt vật nào vào dấu hỏi thì đúng tỉ lệ?
+nhom | 21 | 94 | kich-thuoc | Đo bán kính hạt nhân nhôm | Đếm số nucleon rồi tính bán kính.
+urani-bang | 21 | 94 | kich-thuoc | Uranium: bảng đo và công thức | Hai con số có khớp nhau không? Lệch bao nhiêu phần trăm?
+ki-hieu | 21 | 94 | cau-tao | Đọc kí hiệu hạt nhân | Số trên là gì, số dưới là gì, số neutron tìm thế nào?
+dung-hat-nhan | 21 | 93 | cau-tao | Proton và neutron chờ được ghép | Cần mấy hạt mỗi loại để dựng carbon-14?
+dong-vi | 21 | 95 | dong-vi | Hai đồng vị đứng cạnh nhau | Hai hạt nhân này giống và khác nhau ở đâu?
+than-chi-go | 21 | 95 | dong-vi | Carbon trong bút chì và trong gỗ cổ | Hai mẫu cùng là carbon, vì sao tính tuổi được một mẫu?
+bia-21 | 21 | 92 | tan-xa | Cú bật ngược | Hạt α này đã gặp thứ gì?
+can-bon-hat | 22 | 98 | hut-khoi | Bốn hạt rời và một hạt nhân lên cân | Hai cân có chỉ cùng một số không?
+do-hut-khoi | 22 | 99 | hut-khoi | Cân đòn nghiêng về phía nucleon rời | Phần khối lượng chênh lệch đã đi đâu?
+bai-dang | 22 | 99 | hut-khoi | Bài đăng trên mạng về helium | Bài đăng này đúng hay sai? Em trả lời thế nào?
+vien-phan | 22 | 100 | hut-khoi | Viên phấn và cả thành phố sáng đèn | Vì sao viên phấn không tự biến thành năng lượng?
+nang-luong | 22 | 98 | lien-ket | Bốn nucleon ghép lại, năng lượng toả ra | Muốn tách trở lại thì cần làm gì?
+tach-hat-nhan | 22 | 98 | lien-ket | Kéo hạt nhân helium ra hai phía | Phải tốn hay thu được năng lượng?
+chia-deu | 22 | 98 | lien-ket | Chia đều năng lượng cho bốn nucleon | Vì sao phải chia đều mới so được độ bền?
+so-ben | 22 | 98 | lien-ket | Sắt đấu với uranium | Ai bền vững hơn? Ai có năng lượng liên kết lớn hơn?
+sat | 22 | 98 | lien-ket | Hạt nhân sắt-56 | Vì sao hạt nhân này nằm gần đỉnh đồ thị?
+uranium | 22 | 98 | lien-ket | Hạt nhân uranium-238 | Hạt nhân này kém bền hơn sắt ở điểm nào?
+oxy | 22 | 98 | lien-ket | Hạt nhân oxygen-16 | Tính độ hụt khối rồi so với helium.
+truc-lien-ket | 22 | 98 | lien-ket | Trục năng lượng liên kết riêng | Đặt hạt nhân nhẹ, trung bình, nặng vào đâu?
+do-thi-lien-ket | 22 | 98 | lien-ket | Đồ thị năng lượng liên kết riêng | Đi về phía nào thì toả năng lượng?
+phan-ung | 22 | 97 | phan-ung | Hai hạt nhân gặp nhau | Trước và sau, đại lượng nào không đổi?
+hoa-hoc-hat-nhan | 22 | 97 | phan-ung | Phản ứng hoá học và phản ứng hạt nhân | Ở hình bên nào nguyên tố bị đổi?
+can-bang-n14 | 22 | 97 | phan-ung | Hạt α gặp nitrogen-14 | Hạt nhân có dấu hỏi là gì?
+phan-hach | 22 | 100 | phan-hach | Uranium-235 vỡ đôi | Tìm mảnh còn thiếu. Bao nhiêu neutron bay ra?
+day-chuyen | 22 | 101 | phan-hach | Phản ứng dây chuyền | Nếu mỗi lần chỉ một neutron gây phân hạch tiếp thì sao?
+phan-hach-tong-hop | 22 | 102 | tong-hop | Vỡ ra và nhập lại | Vì sao cả hai đều toả năng lượng?
+mat-troi | 22 | 103 | tong-hop | Mặt Trời và Trái Đất | Mặt Trời lấy năng lượng từ đâu?
+than-da | 22 | 100 | phan-hach | Khối uranium cạnh đống than | Đống than nặng bao nhiêu thì ngang bằng?
+bia-22 | 22 | 98 | hut-khoi | Thám tử bên chiếc cân | Có thứ gì đã biến mất khỏi bàn cân?
+muoi-hat | 23 | 105 | tu-phat | Mười hạt nhân và một chiếc đồng hồ | Sau một chu kì chắc chắn còn đúng năm hạt không?
+tam-tram-hat | 23 | 107 | chu-ki | Tám trăm chấm sáng | Sau ba chu kì còn khoảng bao nhiêu chấm?
+song-lau | 23 | 105 | tu-phat | Bi đã sống qua hai chu kì | Bi có dễ phân rã hơn các bạn mới không?
+nung-nong | 23 | 104 | tu-phat | Đun nóng một mẫu phóng xạ | Kim máy đếm có nhảy nhanh hơn không?
+hai-duong | 23 | 107 | chu-ki | Hai đường cong phân rã | Đường nào có chu kì ngắn hơn? Nhìn vào đâu mà biết?
+hai-mau | 23 | 109 | do-phong-xa | Hai lọ có số hạt bằng nhau | Lọ nào phát mạnh hơn? Lọ nào mau hết hơn?
+iot-lich | 23 | 108 | chu-ki | Lọ iodine và tờ lịch 24 ngày | Hết ba hàng lịch thì còn mấy phần?
+phan-con-lai | 23 | 107 | chu-ki | Thanh phần trăm còn lại | Sau hai chu kì tô thanh này tới đâu?
+may-dem | 23 | 109 | do-phong-xa | Máy đếm cạnh nguồn phóng xạ | Cất nguồn đi máy có im hẳn không?
+duong-phan-ra | 23 | 107 | chu-ki | Các điểm đo và đường cong phân rã | Vì sao các điểm không nằm đúng trên đường?
+phan-ra | 23 | 106 | ba-tia | Hạt nhân mẹ thành hạt nhân con | Hạt nhỏ bay ra là gì? A và Z đổi thế nào?
+ba-tia | 23 | 106 | ba-tia | Ba người trùm khăn trước ba tấm chắn | Ai dừng ở giấy, ai dừng ở nhôm, ai đi tới chì?
+infographic-tia | 23 | 106 | ba-tia | Ba loại tia và ba vật chắn | Muốn chặn cả ba tia thì dùng tấm nào?
+mau-go | 23 | 109 | c14 | Mẩu gỗ dưới hố khai quật | Cần đo gì để biết mẩu gỗ bao nhiêu tuổi?
+benh-vien | 23 | 111 | an-toan | Hành lang có biển cảnh báo | Đèn đỏ đang sáng, em làm gì?
+phe-lieu | 23 | 111 | an-toan | Khối kim loại lạ trong bãi phế liệu | Ba việc nên làm ngay là gì?
+ba-va-chau | 23 | 112 | an-toan | Bà vừa điều trị, cháu ngồi cách xa | Hai người đang dùng nguyên tắc an toàn nào?
+bia-23 | 23 | 104 | tu-phat | Bi giữa những chấm sáng | Những chấm sáng này sẽ thế nào sau một giờ?
+nha-may | 24 | 114 | nha-may | Nhà máy còn hai dấu hỏi | Dấu hỏi là bộ phận nào?
+thap-lam-mat | 24 | 114 | nha-may | Cột trắng trên tháp làm mát | Cột trắng này là khói, phóng xạ hay hơi nước?
+lo-phan-ung | 24 | 115 | nha-may | Bên trong lõi lò | Hạ thanh điều khiển xuống sâu hơn thì sao?
+cong-suat | 24 | 114 | nha-may | 1 400 MW điện, bao nhiêu MW nhiệt? | Phần nhiệt còn lại đi đâu?
+mot-nam | 24 | 114 | nha-may | Uranium cho một năm | Đoán khối lượng trước khi tính.
+hai-mat | 24 | 116 | nha-may | Hai mặt của nhà máy | Kể một điều cho dấu cộng, một điều cho dấu trừ.
+hoi-dong | 24 | 116 | nha-may | Bốn người quanh bàn họp | Mỗi người sẽ hỏi câu gì đầu tiên?
+pet | 24 | 116 | y-hoc | Máy PET | Vì sao đầu dò xếp thành vòng tròn?
+chup-tim | 24 | 116 | y-hoc | Quả tim phát sáng dưới máy dò | Tia nào ra khỏi cơ thể tới được máy?
+tuyen-giap | 24 | 116 | y-hoc | Iodine-131 tới tuyến giáp | Vì sao thuốc tập trung đúng ở cổ?
+trai-cay | 24 | 118 | sinh-hoc | Xoài qua buồng chiếu tia γ | Quả xoài đi ra có phát tia không?
+sieu-thi | 24 | 118 | sinh-hoc | Hộp trái cây có nhãn chiếu xạ | Em giải thích cho mẹ thế nào?
+so-do-tu-duy | 24 | 116 | cong-nghiep | Ba nhánh ứng dụng | Thêm mỗi nhánh hai ví dụ có ở Việt Nam.
+bia-24 | 24 | 114 | nha-may | Nơ trước nhà máy điện hạt nhân | Từ một neutron tới bóng đèn phải qua mấy chặng?
+bang-so-do | 25 | 121 | so-lieu | Tám điểm đo chưa nối | Nối bằng đường thẳng hay đường cong? Vì sao?
+tinh-dien-ke | 25 | 119 | on-chuong | Tĩnh điện kế cạnh mẫu phóng xạ | Vì sao hai lá kim loại cụp xuống?
+coban | 25 | 120 | van-dung | Máy xạ trị cobalt-60 | Sau năm năm thì phải chỉnh thời gian chiếu thế nào?
+fdg | 25 | 122 | van-dung | Hai ống thuốc cùng một lô | Ống dùng sau 60 phút phải lấy nhiều hơn bao nhiêu?
+chieu-xa | 25 | 122 | van-dung | Xe hàng chờ chiếu xạ | Nguồn cũ dần thì xe phải ở trong buồng lâu hơn bao nhiêu?
+dau-truong | 25 | 119 | on-chuong | Hai đội trên sàn đấu | Mỗi đội chọn một bài mạnh nhất để ra câu hỏi.
+bia-25 | 25 | 109 | c14 | Thám tử và carbon-14 | Nhân chứng này kể được điều gì?

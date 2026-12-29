@@ -1,0 +1,143 @@
+21 H 91 mo-hinh
+Dòng thời gian mô hình nguyên tử
+> Một dải giấy dài 2 m, mỗi mốc có năm, người, hình vẽ mô hình và bằng chứng làm mô hình phải thay đổi.
+- Chia nhóm theo mốc: Thomson 1897, Rutherford 1911, Bohr 1913, Chadwick 1932.
+- Mỗi nhóm tìm một bằng chứng thí nghiệm, vẽ mô hình, viết 3 câu.
+- Ghép các đoạn, đi vòng quanh đặt câu hỏi cho nhau.
+= Chấm bằng chứng và mối nối giữa hai mốc, không chấm nét vẽ.
+
+21 V 94 kich-thuoc
+Mô hình đúng tỉ lệ trong sân trường
+> Bản đồ sân trường ghi chỗ đặt hạt nhân, mép nguyên tử, kèm phép tính tỉ lệ.
+- Chọn một vật làm hạt nhân (hạt đậu, viên bi, quả bóng).
+- Tính bán kính nguyên tử tương ứng, tìm địa điểm thật ở cách đó đúng khoảng ấy.
+- Chụp ảnh từ hai đầu, dán lên bản đồ.
+= Chấm phép tính, đơn vị và cách giải thích vì sao mô hình trong sách vẽ không đúng tỉ lệ.
+
+22 V 98 lien-ket
+Vẽ lại đồ thị năng lượng liên kết riêng
+> Đồ thị tự vẽ từ ít nhất 15 thẻ hạt nhân, có đường cong và ba chú thích.
+- Lấy số liệu từ ngăn Thẻ hạt nhân, lập bảng A và năng lượng liên kết riêng.
+- Vẽ trên giấy kẻ ô hoặc bảng tính, đánh dấu đỉnh, vùng phân hạch, vùng tổng hợp.
+- Chỉ ra một hạt nhân nằm lệch khỏi đường cong và tìm hiểu vì sao (gợi ý: ⁴₂He).
+= Chấm trục có đơn vị, điểm đúng vị trí, chú thích giải thích được vì sao toả năng lượng.
+
+22 H 103 tong-hop
+Tờ tin “Ngôi sao trong phòng thí nghiệm”
+> Một trang tin 300 chữ về một dự án tổng hợp hạt nhân, có hình và nguồn.
+- Chọn một dự án: ITER, NIF hoặc EAST.
+- Tìm ít nhất hai nguồn, ghi điều đã làm được và điều còn khó.
+- Đổi bài với nhóm khác để kiểm chứng một số liệu.
+= Chấm nguồn, độ chính xác, và cách nói cho người chưa học vật lí hiểu được.
+
+22 V 101 phan-hach
+Bao nhiêu uranium cho nhà em?
+> Phiếu tính khối lượng uranium-235 đủ dùng điện cho gia đình em trong một năm.
+- Xem hoá đơn điện để biết số kilôoát giờ mỗi tháng.
+- Tính năng lượng cả năm, chia hiệu suất 35%, chia năng lượng của 1 kg ²³⁵U.
+- So với khối lượng than cần dùng.
+= Nhà dùng 250 kWh mỗi tháng cần khoảng 0,4 g uranium-235, hoặc khoảng một tấn than mỗi năm. Chấm đủ bước đổi đơn vị.
+
+23 H 111 an-toan
+Bản đồ biển cảnh báo quanh em
+> Bộ ảnh hoặc tranh ít nhất ba nơi có biển cảnh báo, kèm lời giải thích.
+- Tìm biển ở bệnh viện, phòng khám, nhà máy, cây xăng. Chỉ chụp từ nơi được phép.
+- Phân loại: phóng xạ, điện cao áp, cháy nổ, laze.
+- Viết lời dặn cho em nhỏ khi gặp từng biển.
+= Chấm việc nhận đúng ý nghĩa và lời dặn cụ thể. Không khuyến khích lại gần nguồn nguy hiểm.
+
+23 V 107 chu-ki
+Phòng thí nghiệm đồng xu của cả khối
+> Đồ thị chung từ số liệu của nhiều lớp, kèm nhận xét về độ dao động.
+- Mỗi nhóm tung 50 đồng xu, ghi số còn lại qua 6 lượt.
+- Gộp số liệu cả lớp, rồi cả khối.
+- So độ lệch khỏi quy luật khi có 50, 500 và 5 000 đồng.
+= Chấm bảng số liệu trung thực và nhận xét: mẫu càng lớn càng sát quy luật.
+
+23 H 109 c14
+Hồ sơ một cổ vật Việt Nam
+> Một trang hồ sơ về một cổ vật đã được định tuổi, có phần giải thích phương pháp.
+- Chọn cổ vật có nguồn gốc hữu cơ: thuyền gỗ, vải, xương, hạt lúa.
+- Tìm xem người ta định tuổi bằng cách nào, sai số bao nhiêu năm.
+- Tính thử tỉ lệ ¹⁴C còn lại ứng với tuổi đó.
+= Chấm nguồn tài liệu và phép tính. Ghi rõ điều chưa chắc.
+
+23 H 112 an-toan
+Sổ tay an toàn cho người nhà bệnh nhân
+> Tờ gấp một mặt A4 cho gia đình có người vừa điều trị iodine-131.
+- Liệt kê các việc nên làm, không nên làm trong hai tuần đầu.
+- Gắn mỗi việc với một nguyên tắc an toàn.
+- Nhờ một người lớn đọc thử và góp ý chỗ khó hiểu.
+= Chấm nội dung đúng, chữ dễ hiểu, có ghi “hỏi bác sĩ khi chưa rõ”.
+
+23 V 109 do-phong-xa
+Bảng tính phân rã của riêng em
+> Một bảng tính nhập T và H₀, tự ra H ở mọi thời điểm và vẽ đồ thị.
+- Dùng công thức H = H₀·2^(–t/T).
+- Thử với ¹³¹I, ⁹⁹ᵐTc, ¹⁸F.
+- Thêm ô phông nền, xem đồ thị thay đổi thế nào.
+= Chấm công thức đúng, đơn vị thời gian thống nhất, đồ thị có tên trục.
+
+24 H 116 nha-may
+Hội đồng tỉnh X
+> Biên bản cuộc họp quyết định có xây nhà máy điện hạt nhân hay không.
+- Chia vai: nhà khoa học, người dân, chuyên gia kinh tế, nhà môi trường, chủ toạ.
+- Mỗi vai chuẩn bị ba căn cứ có nguồn, dự đoán một câu phản biện.
+- Họp 20 phút, chủ toạ tóm tắt và nêu điều kiện kèm theo quyết định.
+= Chấm căn cứ và cách trả lời phản biện, không chấm phe nào thắng.
+
+24 H 116 y-hoc
+Hành trình của một liều thuốc
+> Truyện tranh 6 khung kể chuyện một liều fluorine-18 từ máy gia tốc tới bệnh nhân.
+- Tìm hiểu các chặng: sản xuất, kiểm tra, vận chuyển, tiêm, chụp, phân rã hết.
+- Ghi thời gian và phần trăm còn lại ở mỗi khung.
+- Đọc cho nhóm khác nghe, sửa chỗ chưa đúng.
+= Chấm phép tính phần trăm còn lại và sự hợp lí của các chặng.
+
+24 V 114 nha-may
+So sánh ba nguồn điện
+> Bảng so sánh than, hạt nhân, mặt trời cho cùng 1 000 MW, có nguồn cho từng số.
+- Các cột: nhiên liệu mỗi ngày, CO₂ mỗi ngày, diện tích, chất thải, phát được ban đêm không.
+- Tự tính hai cột đầu, tra cứu ba cột sau.
+- Viết kết luận 5 câu: nơi nào nên dùng nguồn nào.
+= Chấm số liệu có nguồn, phép tính đúng, kết luận gắn với điều kiện cụ thể.
+
+24 B 118 sinh-hoc
+Phỏng vấn người bán trái cây
+> Bản ghi phỏng vấn ba người và một áp phích giải thích chiếu xạ.
+- Hỏi: đã nghe về trái cây chiếu xạ chưa, có sợ không, vì sao?
+- Ghi các hiểu lầm hay gặp.
+- Vẽ áp phích trả lời hiểu lầm phổ biến nhất.
+= Chấm câu trả lời khoa học, lời lẽ tôn trọng người được hỏi.
+
+24 H 115 nha-may
+Biển báo cho mười nghìn năm sau
+> Bản thiết kế biển báo hầm chất thải không dùng chữ, kèm lời giải thích.
+- Xem các biển báo cũ, tìm hình nào ai cũng hiểu.
+- Thử cho ba người chưa học bài xem và đoán nghĩa.
+- Sửa lại theo kết quả thử.
+= Chấm quá trình thử và sửa, không chấm hình đẹp.
+
+25 V 121 so-lieu
+Phản biện một bảng số liệu
+> Bài nhận xét một trang về Bảng 25.1: chỗ nào đáng tin, chỗ nào đáng ngờ.
+- Tính chu kì bán rã từ ba cặp điểm khác nhau.
+- Giải thích vì sao ba kết quả không giống nhau.
+- Đề xuất cách đo lại tốt hơn.
+= Chấm lập luận về phông nền và sai số ở đoạn cuối.
+
+25 H 119 on-chuong
+Sơ đồ tư duy cả chương
+> Một sơ đồ A3 nối bốn bài, mỗi nhánh có một công thức và một ví dụ đời thật.
+- Viết 20 từ khoá ra giấy nhớ, gom nhóm.
+- Nối các nhóm bằng mũi tên có ghi chữ, ví dụ “giải thích vì sao”.
+- Trình bày trong 2 phút.
+= Chấm các mũi tên nối: chỉ ra được vì sao kiến thức này dẫn tới kiến thức kia.
+
+25 H 119 on-chuong
+Bộ đề do học sinh soạn
+> Năm câu hỏi kèm lời giải và lí do chọn phương án sai.
+- Mỗi bạn chọn một lỗi mình từng mắc trong sổ lỗi.
+- Biến lỗi đó thành một phương án sai trong câu hỏi.
+- Đổi đề cho nhóm khác làm thử, sửa câu gây hiểu nhầm.
+= Chấm chất lượng phương án sai: phải giống một lỗi thật, không phải câu bịa cho đủ.

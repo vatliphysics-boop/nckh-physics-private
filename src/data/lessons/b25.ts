@@ -1,5 +1,5 @@
 import type { Lesson } from "@/lib/lesson/types";
-import { askTeacher, film, lecture } from "./shared";
+import { askTeacher, film, goalStep, lecture, mistakeLog } from "./shared";
 
 export const B25: Lesson = {
   code: "B25",
@@ -13,9 +13,10 @@ export const B25: Lesson = {
     "Giải được bài định tuổi bằng carbon-14 và bài dùng nguồn cobalt-60.",
     "Tự kiểm tra lại toàn chương và biết phần nào cần ôn.",
   ],
-  minutes: { truoc: "25–30 phút", trong: "1 tiết", sau: "20 phút" },
+  minutes: { truoc: "khoảng 20 phút", trong: "1 tiết", sau: "20 phút" },
   worksheet: "/learning/B25-worksheet.pdf",
   blocks: [
+    goalStep(["YC11"]),
     {
       id: "dudoan", stage: "truoc", act: "1.1", type: "predict", kind: "cau-hoi", yc: ["YC11", "YC12"], sgk: "Bảng 25.1, tr. 121",
       title: "Phiếu dự đoán", minutes: 4,
@@ -174,7 +175,7 @@ export const B25: Lesson = {
     },
     {
       id: "nhanh", stage: "sau", act: "3.1", type: "branch", kind: "cau-hoi", yc: ["YC2", "YC6", "YC11", "YC13"],
-      title: "Quiz phân nhánh ôn chương", minutes: 8,
+      title: "Quiz phân nhánh ôn chương", minutes: 7,
       lead: "Bốn câu, bốn bài. Sai câu nào, em được dẫn về đúng bài ấy.",
       product: "Danh sách bài cần ôn trước khi kiểm tra",
       teacher: "Dùng danh sách này để giao bài ôn riêng cho từng nhóm.",
@@ -245,9 +246,10 @@ export const B25: Lesson = {
         },
       ],
     },
+    mistakeLog(["YC11"]),
     {
       id: "phantu", stage: "sau", act: "3.2", type: "reflect", kind: "cau-hoi", yc: ["YC11"], recall: ["dudoan.khoang", "dudoan.khoang.lido", "dudoan.duongcong"],
-      title: "Phản tư và kế hoạch ôn tập", minutes: 6,
+      title: "Phản tư và kế hoạch ôn tập", minutes: 5,
       lead: "Viết ngắn thôi, nhưng cụ thể.",
       product: "Kế hoạch ôn tập của riêng em",
       teacher: "So với phản tư ở bài 21 để thấy học sinh nêu bằng chứng cụ thể hơn chưa.",

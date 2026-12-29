@@ -1,0 +1,287 @@
+B 91 mo-hinh
+Trong mô hình bánh ngọt có mận khô, các mẩu mận khô ứng với hạt nào của nguyên tử?
++ Electron
+- Proton
+- Neutron
+- Hạt nhân
+= Electron mang điện âm nằm lấm tấm trong phần điện tích dương chiếm gần hết nguyên tử.
+
+B 91 tan-xa
+Trong thí nghiệm tán xạ hạt α, lá kim loại được dùng làm bia là lá
++ vàng
+- nhôm
+- chì
+- đồng
+= Lá vàng dát được rất mỏng, dày chỉ khoảng 4·10⁻⁷ m, nên hạt α dễ đi qua.
+
+B 91 tan-xa
+Vì sao phải đặt lá vàng và nguồn phát hạt α trong hộp chân không?
++ Để hạt α không va chạm với phân tử khí
+- Để lá vàng không bị không khí làm rách
+- Để nguồn phát ra nhiều hạt α hơn
+- Để màn huỳnh quang sáng rõ hơn
+= Trong không khí hạt α chỉ đi được vài xentimét vì mất năng lượng do ion hoá.
+
+B 91 tan-xa
+Trong thí nghiệm tán xạ, hạt α được phát hiện nhờ
++ các đốm sáng trên màn huỳnh quang
+- tiếng lách cách của máy đếm Geiger
+- vệt sương trắng trong buồng sương
+- vết đen để lại trên tấm phim ảnh
+= Mỗi hạt α đập vào màn huỳnh quang tạo một đốm sáng, quan sát qua kính hiển vi.
+
+H 92 tan-xa
+Tần suất đốm sáng ở vị trí hạt α bật ngược chỉ cỡ 10⁻⁴ lần so với vị trí đi thẳng. Điều đó cho thấy
++ hạt nhân chiếm phần rất nhỏ của nguyên tử
+- lá vàng có nhiều lỗ thủng nhỏ
+- hạt α có khối lượng rất nhỏ
+- nguyên tử vàng có rất ít electron
+= Chỉ những hạt α tình cờ tới rất sát hạt nhân mới bật ngược, nên vùng mang điện dương phải rất nhỏ.
+
+H 92 tan-xa
+Hạt α nào bị lệch hướng nhiều nhất khi đi qua lá vàng?
++ Hạt bay gần như thẳng vào tâm một hạt nhân vàng
+- Hạt bay đúng giữa hai hạt nhân vàng cạnh nhau
+- Hạt va phải nhiều electron nhất trên đường đi
+- Hạt bay nhanh nhất trong cả chùm hạt
+= Lực đẩy tĩnh điện tăng rất nhanh khi hai điện tích lại gần nhau.
+
+H 92 tan-xa
+Vì sao electron trong nguyên tử vàng gần như không làm hạt α đổi hướng?
++ Electron nhẹ hơn hạt α hàng nghìn lần
+- Electron mang điện trái dấu với hạt α
+- Electron luôn né tránh hạt α bay tới
+- Electron nằm cố định trong hạt nhân
+= Khối lượng hạt α gấp khoảng 7 300 lần electron, giống quả bóng sắt lao vào hạt bụi.
+
+V 92 tan-xa
+Thay lá vàng bằng lá nhôm có cùng độ dày thì số hạt α bật ngược sẽ
++ giảm, vì hạt nhân nhôm mang ít điện tích hơn
+- tăng, vì nguyên tử nhôm nhẹ hơn nguyên tử vàng
+- không đổi, vì hai lá có cùng độ dày như nhau
+- bằng 0, vì hạt nhân nhôm không mang điện
+= Nhôm có Z = 13, vàng có Z = 79. Điện tích nhỏ hơn thì lực đẩy yếu hơn, ít hạt bị bật ngược hơn.
+
+B 92 mo-hinh
+Trong mô hình hành tinh nguyên tử của Rutherford, ở tâm nguyên tử là
++ hạt nhân mang điện dương
+- electron mang điện âm
+- khoảng trống hoàn toàn
+- các neutron tự do
+= Hạt nhân rất nhỏ, mang điện dương, chứa gần hết khối lượng; electron chuyển động xung quanh.
+
+H 92 mo-hinh
+Điểm nào có ở mô hình của Rutherford mà không có ở mô hình của Thomson?
++ Điện tích dương tập trung ở một vùng rất nhỏ
+- Nguyên tử có chứa các electron mang điện âm
+- Nguyên tử ở trạng thái thường trung hoà về điện
+- Electron nhẹ hơn rất nhiều so với cả nguyên tử
+= Cả hai mô hình đều có electron và nguyên tử trung hoà. Khác nhau ở chỗ điện tích dương trải đều hay tập trung.
+
+B 93 cau-tao
+Hai loại hạt tạo nên hạt nhân có tên chung là
++ nucleon
+- electron
+- quark
+- photon
+= Proton và neutron gọi chung là nucleon. Quark là hạt nhỏ hơn, cấu tạo nên nucleon.
+
+B 93 cau-tao
+Hạt nào sau đây trung hoà về điện?
++ Neutron
+- Proton
+- Electron
+- Hạt α
+= Neutron không mang điện, proton mang điện +e, electron mang điện –e, hạt α mang điện +2e.
+
+B 93 cau-tao
+Điện tích của hạt nhân nguyên tử có số hiệu Z bằng
++ +Z·e
+- –Z·e
+- +A·e
+- +(A – Z)·e
+= Chỉ proton mang điện, mỗi proton mang +e, hạt nhân có Z proton.
+
+B 93 kich-thuoc
+Đơn vị khối lượng nguyên tử amu được định nghĩa bằng 1/12 khối lượng nguyên tử
++ carbon-12
+- hydrogen-1
+- oxygen-16
+- helium-4
+= 1 amu ≈ 1,66054·10⁻²⁷ kg, bằng một phần mười hai khối lượng nguyên tử của đồng vị carbon-12.
+
+H 93 kich-thuoc
+Khối lượng của một nucleon xấp xỉ bằng
++ 1 amu
+- 12 amu
+- 1/12 amu
+- 1/2 000 amu
+= Proton nặng 1,00728 amu, neutron nặng 1,00866 amu.
+
+H 93 cau-tao
+Hạt nhân silicon có 14 proton và 14 neutron. Điện tích của hạt nhân này bằng
++ +14e
+- +28e
+- –14e
+- 0
+= Neutron không mang điện nên chỉ tính 14 proton.
+
+H 94 cau-tao
+Hạt nhân ¹⁹⁷₇₉Au có bao nhiêu neutron?
++ 118
+- 79
+- 197
+- 276
+= N = A – Z = 197 – 79 = 118.
+
+H 94 cau-tao
+Kí hiệu ²³⁸₉₂U cho biết hạt nhân này có
++ 92 proton và 146 neutron
+- 92 neutron và 146 proton
+- 238 proton và 92 neutron
+- 92 proton và 238 neutron
+= Số dưới là số proton Z = 92. Số trên là tổng số nucleon, nên số neutron là 238 – 92 = 146.
+
+H 94 cau-tao
+Nguyên tử trung hoà có hạt nhân ¹⁶₈O thì có bao nhiêu electron?
++ 8
+- 16
+- 24
+- 0
+= Nguyên tử trung hoà có số electron bằng số proton Z = 8.
+
+V 94 cau-tao
+Nguyên tử trung hoà của một nguyên tố có tổng số proton, neutron, electron là 40, số neutron nhiều hơn số proton 1 hạt. Đó là
++ ²⁷₁₃Al
+- ²⁸₁₄Si
+- ²⁶₁₂Mg
+- ²⁷₁₄Si
+= 2Z + N = 40 và N = Z + 1 nên 3Z = 39, Z = 13, N = 14, A = 27.
+
+B 94 kich-thuoc
+Theo công thức gần đúng R = 1,2·10⁻¹⁵·A^(1/3) (m), bán kính hạt nhân phụ thuộc vào
++ số khối của hạt nhân
+- số electron của nguyên tử
+- nhiệt độ của mẫu chất
+- số thứ tự của nguyên tố
+= Hạt nhân coi như quả cầu gồm A nucleon nằm sát nhau.
+
+H 94 kich-thuoc
+Một hạt nhân có số khối lớn gấp 27 lần hạt nhân khác. Bán kính của nó lớn gấp khoảng
++ 3 lần
+- 27 lần
+- 9 lần
+- 5,2 lần
+= R tỉ lệ với căn bậc ba của A: căn bậc ba của 27 bằng 3.
+
+H 94 kich-thuoc
+Khối lượng riêng của các hạt nhân khác nhau
++ gần như bằng nhau
+- tỉ lệ thuận với số khối
+- tỉ lệ nghịch với số khối
+- tỉ lệ thuận với số proton
+= Thể tích hạt nhân tỉ lệ với R³, tức tỉ lệ với A; khối lượng cũng tỉ lệ với A nên thương gần như không đổi.
+
+V 94 kich-thuoc
+Hạt nhân sắt-56 có bán kính tính theo công thức gần đúng R = 1,2·10⁻¹⁵·A^(1/3) (m) khoảng
++ 4,6 fm
+- 3,8 fm
+- 6,7 fm
+- 67 fm
+= Căn bậc ba của 56 khoảng 3,83. R ≈ 1,2 × 3,83 ≈ 4,6 fm.
+
+B 94 kich-thuoc
+Sắp xếp nào đúng theo thứ tự kích thước từ lớn đến nhỏ?
++ Phân tử, nguyên tử, hạt nhân, proton
+- Nguyên tử, phân tử, hạt nhân, proton
+- Phân tử, hạt nhân, nguyên tử, proton
+- Hạt nhân, nguyên tử, phân tử, proton
+= Nguyên tử cỡ 10⁻¹⁰ m, hạt nhân cỡ 10⁻¹⁴ m, proton cỡ 10⁻¹⁵ m.
+
+B 95 dong-vi
+Các đồng vị của cùng một nguyên tố có cùng
++ số proton, khác số neutron
+- số neutron, khác số proton
+- số nucleon, khác số proton
+- số khối, khác số neutron
+= Cùng Z thì cùng nguyên tố; khác số neutron nên khác số khối A.
+
+B 95 dong-vi
+Deuterium là tên gọi của hạt nhân
++ ²₁H
+- ¹₁H
+- ³₁H
+- ⁴₂He
+= Hydrogen có ba đồng vị: ¹₁H là hydrogen thường, ²₁H là deuterium, ³₁H là tritium.
+
+B 95 dong-vi
+Hạt nhân tritium có
++ 1 proton và 2 neutron
+- 2 proton và 1 neutron
+- 3 proton, không có neutron
+- 1 proton và 3 neutron
+= Tritium là ³₁H: Z = 1, N = 3 – 1 = 2.
+
+H 95 dong-vi
+Vì sao các đồng vị của một nguyên tố có tính chất hoá học gần như giống nhau?
++ Vì nguyên tử của chúng có cùng số electron
+- Vì hạt nhân của chúng có cùng số neutron
+- Vì hạt nhân của chúng có cùng khối lượng
+- Vì hạt nhân của chúng đều là hạt nhân bền
+= Tính chất hoá học do lớp electron quyết định. Cùng Z thì cùng số electron.
+
+H 95 dong-vi
+Hai miếng kim loại làm từ cùng một nguyên tố có thể có khối lượng riêng hơi khác nhau. Nguyên nhân có thể là
++ tỉ lệ các đồng vị trong hai miếng khác nhau
+- số proton trong hạt nhân ở hai miếng khác nhau
+- một miếng có thêm electron ở trong hạt nhân
+- hạt nhân ở một miếng đã nở to ra vì nóng lên
+= Đồng vị nặng hơn chiếm tỉ lệ lớn hơn thì khối lượng riêng lớn hơn một chút.
+
+H 95 dong-vi
+Hạt nhân nào sau đây là đồng vị của ³⁵₁₇Cl?
++ ³⁷₁₇Cl
+- ³⁵₁₆S
+- ³⁶₁₈Ar
+- ³⁷₁₈Ar
+= Đồng vị phải có cùng số proton Z = 17.
+
+V 95 dong-vi
+Trong tự nhiên, chlorine gồm 75% ³⁵₁₇Cl và 25% ³⁷₁₇Cl. Coi khối lượng nguyên tử theo amu gần bằng số khối. Khối lượng nguyên tử trung bình của chlorine là
++ 35,5 amu
+- 36,0 amu
+- 35,0 amu
+- 36,5 amu
+= 0,75 × 35 + 0,25 × 37 = 35,5.
+
+V 95 dong-vi
+Đồng tự nhiên gồm ⁶³₂₉Cu và ⁶⁵₂₉Cu, khối lượng nguyên tử trung bình 63,55 amu. Coi khối lượng nguyên tử theo amu gần bằng số khối. Đồng vị ⁶³₂₉Cu chiếm khoảng
++ 72,5%
+- 27,5%
+- 50,0%
+- 63,5%
+= 63x + 65(1 – x) = 63,55 nên x = 0,725.
+
+H 95 dong-vi
+Phát biểu nào đúng khi so sánh ¹⁴₆C và ¹⁴₇N?
++ Hai hạt nhân có cùng số nucleon
+- Hai hạt nhân là đồng vị của nhau
+- Hai hạt nhân có cùng số neutron
+- Hai hạt nhân có cùng điện tích
+= Cả hai có A = 14, nhưng Z khác nhau nên thuộc hai nguyên tố khác nhau.
+
+H 93 mo-hinh
+Phần lớn khối lượng của cơ thể em nằm ở đâu trong các nguyên tử?
++ Trong hạt nhân
+- Trong lớp electron
+- Trong khoảng trống
+- Chia đều khắp nguyên tử
+= Khối lượng electron rất nhỏ, gần như toàn bộ khối lượng nguyên tử tập trung ở hạt nhân.
+
+V 93 kich-thuoc
+Hạt nhân helium-4 có khối lượng 4,00151 amu, 1 amu = 1,66054·10⁻²⁷ kg. Khối lượng hạt nhân này theo kilôgam khoảng
++ 6,64·10⁻²⁷ kg
+- 4,00·10⁻²⁷ kg
+- 2,41·10⁻²⁷ kg
+- 6,64·10⁻²⁴ kg
+= 4,00151 × 1,66054·10⁻²⁷ ≈ 6,64·10⁻²⁷ kg.

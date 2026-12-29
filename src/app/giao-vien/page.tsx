@@ -20,10 +20,12 @@ const TROUBLE: [string, string][] = [
 ];
 
 const TOOLS: { art: ArtName; name: string; about: string; href: string }[] = [
+  { art: "ghep-bai", name: "Ghép bài dạy từ kho", about: "Có sẵn bài mẫu 45 phút. Đổi món tuỳ ý, rồi chiếu, gửi link cho lớp hoặc tải Word.", href: "/giao-vien/ghep-bai" },
   { art: "tong-hop-lop", name: "Bảng tổng hợp lớp", about: "Câu nào nhiều em sai, em nào chưa nộp, học sinh hỏi gì. Xuất bảng cho SPSS.", href: "/giao-vien/tong-hop" },
   { art: "bang-tinh", name: "Nhận bài vào Google Sheet", about: "Làm một lần, dùng cho mọi lớp. Dữ liệu nằm trong tài khoản của thầy cô.", href: "/giao-vien/nhan-bai" },
-  { art: "soan-ke-hoach", name: "Bàn soạn kế hoạch", about: "Bỏ bớt hoạt động, chỉnh số phút theo lớp, tải bản Word rút gọn để mang lên lớp.", href: "/giao-vien/soan-ke-hoach" },
-  { art: "tao-de", name: "Tạo đề kiểm tra", about: "Đổi số câu theo ma trận, trộn mã đề, xuất Word kèm đáp án.", href: "/giao-vien/tao-de" },
+  { art: "tao-de", name: "Tạo đề kiểm tra", about: "Hơn bốn trăm câu có lời giải. Đổi số câu theo ma trận, trộn mã đề, xuất Word.", href: "/giao-vien/tao-de" },
+  { art: "luyen-de", name: "Phòng luyện đề cho học sinh", about: "Gửi link cho lớp tự luyện. Mỗi em một đề, chấm ngay theo thang điểm tốt nghiệp.", href: "/bai-hoc/luyen-de" },
+  { art: "soan-ke-hoach", name: "Bàn soạn kế hoạch", about: "Bỏ bớt hoạt động của giáo án, chỉnh số phút theo lớp, tải bản Word rút gọn.", href: "/giao-vien/soan-ke-hoach" },
 ];
 
 export default function TeacherPage() {

@@ -48,6 +48,25 @@ export function askTeacher(yc: OutcomeId[], hint: string, check: string, checkHi
   };
 }
 
+/** Bước mở đầu mọi bài: học sinh tự đặt mục tiêu, cuối bài đối chiếu lại. */
+export const goalStep = (yc: OutcomeId[]): BlockOf<"goal"> => ({
+  id: "muctieu", stage: "truoc", act: "1.1", type: "goal", kind: "cau-hoi", yc,
+  title: "Đặt mục tiêu của em", minutes: 1,
+  lead: "Chọn điều em muốn chắc nhất ở bài này. Cuối bài em sẽ đối chiếu lại xem đã đạt chưa.",
+  product: "Câu mục tiêu tự học, có dấu hiệu để tự biết đã đạt",
+  teacher: "Đọc ô “Em tự biết mình đạt khi nào?”. Em nào chỉ ghi “hiểu bài” thì hỏi lại: làm được việc gì thì em tin là mình hiểu?",
+});
+/** Sổ lỗi cuối bài. Web tự liệt kê câu từng sai; học sinh chọn một câu đáng nhớ và nói vì sao. */
+export const mistakeLog = (yc: OutcomeId[]): BlockOf<"mistakes"> => ({
+  id: "soloi", stage: "sau", act: "3.2", type: "mistakes", kind: "cau-hoi", yc,
+  title: "Sổ lỗi của em", minutes: 2,
+  lead: "Web đã ghi lại những câu em từng trả lời sai. Chọn một câu đáng nhớ nhất rồi viết một, hai dòng.",
+  product: "Một lỗi đã sửa, kèm nguyên nhân và cách nhận ra lần sau",
+  teacher: "Tìm câu nói được nguyên nhân, ví dụ “em lấy số đã phân rã thay cho số còn lại”. Chỉ ghi “em tính nhầm” thì hỏi: nhầm ở bước nào?",
+});
+/** Ba mức để học sinh tự đối chiếu với mục tiêu đã đặt. */
+export const GOAL_RESULTS = ["Đạt rồi", "Đạt một phần", "Chưa đạt"] as const;
+
 export const SELF_LEVELS = [
   "Em cần thầy cô chỉ từng bước",
   "Em làm được một phần khi có gợi ý",

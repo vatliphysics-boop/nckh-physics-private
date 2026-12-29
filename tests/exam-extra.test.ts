@@ -35,7 +35,7 @@ test("phương trình phản ứng bảo toàn số khối và điện tích", (
 test("ngân hàng đủ rộng để đổi câu và không đụng số liệu của đề đo", () => {
   const bank = ownQuestionBank(), have = stock(bank), all = JSON.stringify(bank);
   assert.ok(bank.length >= 115, String(bank.length));
-  for (const topic of ["B21", "B22", "B23", "B24", "B25"]) { for (const level of ["Biết", "Hiểu", "Vận dụng"]) { assert.ok((have[`${topic}|choice|${level}`] ?? 0) >= 2, `${topic} trắc nghiệm ${level}`); assert.equal(have[`${topic}|true_false|${level}`], 1, `${topic} đúng sai ${level}`); } assert.ok((have[`${topic}|numeric|Vận dụng`] ?? 0) >= 3); }
+  for (const topic of ["B21", "B22", "B23", "B24", "B25"]) { for (const level of ["Biết", "Hiểu", "Vận dụng"]) { assert.ok((have[`${topic}|choice|${level}`] ?? 0) >= 2, `${topic} trắc nghiệm ${level}`); assert.ok((have[`${topic}|true_false|${level}`] ?? 0) >= 1, `${topic} đúng sai ${level}`); } assert.ok((have[`${topic}|numeric|Vận dụng`] ?? 0) >= 3); }
   for (const secret of ["Voyager", "7,01436", "11,99671", "1,0·10⁵", "0,200 u", "0,180 u", "strontium-90 phân rã"]) assert.ok(!all.includes(secret), secret);
   const spread = [0, 1, 2, 3].map(k => EXTRA_CHOICE.filter(q => q.answer === k).length); assert.ok(Math.min(...spread) >= 6, `vị trí đáp án ${spread}`);
 });

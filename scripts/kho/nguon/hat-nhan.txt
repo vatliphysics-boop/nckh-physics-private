@@ -1,0 +1,88 @@
+# kí hiệu | bài | mức | trang | chủ đề | điều đáng nhớ
+H-1 | 21 | B | 95 | dong-vi | Hạt nhân đơn giản nhất: chỉ một proton. Chiếm phần lớn vật chất trong vũ trụ.
+H-2 | 21 | B | 95 | dong-vi | Có trong nước nặng. Là nhiên liệu của phản ứng tổng hợp hạt nhân.
+H-3 | 21 | H | 95 | dong-vi | Dùng trong biển báo tự phát sáng và làm nhiên liệu tổng hợp hạt nhân.
+He-3 | 22 | H | 102 | tong-hop | Sinh ra khi hai hạt nhân deuterium tổng hợp với nhau.
+He-4 | 22 | B | 99 | lien-ket | Chính là hạt α. Bền vững hơn hẳn các hạt nhân nhẹ xung quanh.
+Li-6 | 22 | V | 102 | tong-hop | Hấp thụ neutron sinh ra tritium cho lò tổng hợp hạt nhân.
+Li-7 | 22 | H | 97 | phan-ung | Bị proton bắn vỡ thành hai hạt α trong thí nghiệm năm 1932.
+Be-9 | 22 | H | 97 | phan-ung | Bắn hạt α vào beryllium, Chadwick tìm ra neutron.
+B-10 | 24 | H | 115 | nha-may | Hấp thụ neutron rất mạnh nên có trong thanh điều khiển.
+B-11 | 21 | B | 95 | dong-vi | Chiếm khoảng 80% boron trong tự nhiên.
+C-11 | 24 | V | 116 | y-hoc | Đồng vị phát positron, dùng cho máy PET ngay tại nơi sản xuất.
+C-12 | 21 | B | 93 | kich-thuoc | Mốc để định nghĩa đơn vị amu: khối lượng nguyên tử đúng 12 amu.
+C-13 | 21 | B | 95 | dong-vi | Đồng vị bền, chiếm khoảng 1% carbon trong tự nhiên.
+C-14 | 23 | B | 109 | c14 | Đồng hồ của khảo cổ học, sinh ra ở tầng cao khí quyển.
+N-13 | 24 | V | 116 | y-hoc | Phát positron, dùng để chụp dòng máu nuôi tim.
+N-14 | 22 | B | 96 | phan-ung | Bị hạt α bắn trúng, biến thành oxygen-17: phản ứng hạt nhân nhân tạo đầu tiên.
+O-15 | 23 | H | 108 | chu-ki | Chu kì khoảng 2 phút, dùng để theo dõi dòng máu lên não.
+O-16 | 21 | B | 94 | kich-thuoc | Chiếm hơn 99,7% oxygen em đang thở.
+O-17 | 22 | H | 96 | phan-ung | Sản phẩm của phản ứng Rutherford tạo ra từ nitrogen.
+O-19 | 23 | V | 106 | ba-tia | Thừa neutron, phân rã β⁻, chưa đầy nửa phút đã còn một nửa.
+O-18 | 25 | V | 122 | van-dung | Bia để sản xuất fluorine-18 bằng máy gia tốc.
+F-18 | 24 | B | 116 | y-hoc | Đồng vị phát positron dùng nhiều nhất cho máy PET.
+F-19 | 21 | B | 95 | dong-vi | Đồng vị bền duy nhất của fluorine.
+Ne-20 | 22 | H | 98 | lien-ket | Khí trong đèn neon đỏ cam. Sinh ra bên trong các ngôi sao già.
+Na-22 | 23 | H | 106 | ba-tia | Phát positron, thường dùng làm nguồn thử máy đo.
+Na-23 | 21 | B | 95 | cau-tao | Có trong muối ăn, là đồng vị bền duy nhất của sodium.
+Mg-24 | 21 | B | 95 | dong-vi | Chiếm gần 79% magnesium trong tự nhiên.
+Al-27 | 21 | B | 94 | cau-tao | Đồng vị bền duy nhất của nhôm. Lá nhôm dùng để thử tia β.
+Si-28 | 21 | B | 93 | cau-tao | Có 14 proton, 14 neutron, được vẽ làm ví dụ trong sách giáo khoa.
+P-30 | 23 | H | 106 | ba-tia | Đồng vị phóng xạ nhân tạo đầu tiên, do Irène và Frédéric Joliot-Curie tạo ra năm 1934.
+P-31 | 21 | B | 95 | cau-tao | Có trong xương và răng, đồng vị bền duy nhất của phosphorus.
+P-32 | 24 | B | 117 | sinh-hoc | Phát tia β, dùng để theo dõi phân bón trong cây.
+S-32 | 21 | B | 95 | dong-vi | Chiếm khoảng 95% lưu huỳnh trong tự nhiên.
+Cl-35 | 21 | B | 95 | dong-vi | Chiếm khoảng 76% chlorine trong muối ăn.
+Cl-37 | 21 | B | 95 | dong-vi | Chiếm khoảng 24%, nên khối lượng trung bình của chlorine là 35,45 amu.
+Ar-40 | 23 | H | 110 | c14 | Sinh ra từ potassium-40, tích lại trong đá, giúp tính tuổi đá núi lửa.
+K-39 | 21 | B | 95 | dong-vi | Chiếm khoảng 93% potassium trong tự nhiên.
+K-40 | 23 | H | 111 | an-toan | Có trong chuối, khoai và trong cơ thể em; góp phần vào phông phóng xạ tự nhiên.
+Ca-40 | 22 | H | 98 | lien-ket | Có 20 proton, 20 neutron, chiếm gần 97% calcium trong xương.
+Fe-56 | 22 | B | 98 | lien-ket | Gần đỉnh đồ thị năng lượng liên kết riêng, thuộc nhóm bền vững nhất.
+Co-59 | 24 | H | 117 | y-hoc | Hấp thụ một neutron trong lò phản ứng thì thành cobalt-60.
+Co-60 | 25 | B | 120 | van-dung | Nguồn tia γ cho máy xạ trị và trung tâm chiếu xạ.
+Ni-62 | 22 | H | 98 | lien-ket | Có năng lượng liên kết riêng lớn nhất trong mọi hạt nhân.
+Cu-63 | 21 | B | 95 | dong-vi | Chiếm khoảng 69% đồng trong dây điện.
+Cu-65 | 21 | B | 95 | dong-vi | Chiếm khoảng 31% đồng trong tự nhiên.
+Ga-68 | 24 | V | 116 | y-hoc | Phát positron, dùng chụp PET, lấy được từ một “bình sinh” đặt tại bệnh viện.
+Kr-89 | 22 | V | 101 | phan-hach | Một mảnh vỡ thường gặp khi uranium-235 phân hạch, phân rã rất nhanh.
+Sr-88 | 22 | H | 98 | lien-ket | Đồng vị bền nhiều nhất của strontium, chất tạo màu đỏ cho pháo hoa.
+Sr-90 | 24 | B | 115 | nha-may | Có trong nhiên liệu đã dùng, chu kì khoảng 29 năm nên phải cất giữ lâu.
+Y-90 | 24 | V | 117 | y-hoc | Phát tia β năng lượng cao, dùng điều trị khối u ở gan.
+Zr-94 | 25 | V | 120 | on-chuong | Mảnh phân hạch trong bài tập ví dụ ở sách giáo khoa.
+Mo-99 | 24 | V | 116 | y-hoc | Phân rã thành technetium-99m, được chở tới bệnh viện mỗi tuần.
+Tc-99m | 24 | B | 107 | y-hoc | Đồng vị dùng nhiều nhất để chụp hình trong y học hạt nhân.
+Ag-107 | 22 | H | 98 | lien-ket | Một trong hai đồng vị bền của bạc.
+Cd-114 | 24 | H | 115 | nha-may | Cadmium có đồng vị hấp thụ neutron mạnh nên dùng làm thanh điều khiển.
+Sn-120 | 22 | H | 98 | lien-ket | Thiếc có tới 10 đồng vị bền, nhiều nhất trong mọi nguyên tố.
+I-125 | 24 | V | 117 | y-hoc | Hạt nhỏ chứa iodine-125 được đặt vào khối u để xạ trị từ bên trong.
+I-127 | 21 | B | 95 | dong-vi | Đồng vị bền duy nhất của iodine, có trong muối iodine.
+I-131 | 23 | B | 108 | chu-ki | Chữa bệnh tuyến giáp. Chu kì khoảng 8 ngày.
+Xe-133 | 24 | V | 116 | y-hoc | Khí phóng xạ dùng để chụp hình phổi khi hít thở.
+Cs-137 | 24 | B | 115 | nha-may | Sản phẩm phân hạch, chu kì khoảng 30 năm, là phần đáng lo của chất thải.
+Ba-138 | 22 | H | 100 | phan-hach | Barium là dấu vết giúp Hahn nhận ra uranium đã vỡ đôi.
+Ba-141 | 22 | V | 101 | phan-hach | Mảnh vỡ thường được viết trong phương trình phân hạch uranium-235.
+Ce-140 | 25 | V | 120 | on-chuong | Mảnh bền cuối cùng trong bài tập ví dụ ở sách giáo khoa.
+Lu-177 | 24 | H | 117 | y-hoc | Có trong thuốc Lutathera, điều trị một loại khối u thần kinh nội tiết.
+Hf-180 | 22 | V | 98 | lien-ket | Hạt nhân nặng có trên đồ thị Hình 22.3.
+Ir-192 | 24 | H | 117 | cong-nghiep | Nguồn γ nhỏ gọn để soi mối hàn đường ống.
+Au-197 | 21 | B | 91 | tan-xa | Bia trong thí nghiệm tán xạ của Rutherford.
+Tl-201 | 24 | V | 116 | y-hoc | Dùng để chụp tưới máu cơ tim khi gắng sức.
+Pb-206 | 23 | H | 106 | ba-tia | Điểm dừng của chuỗi phân rã bắt đầu từ uranium-238.
+Pb-208 | 22 | H | 98 | lien-ket | Hạt nhân bền nặng nhất của chì, điểm dừng của chuỗi thorium-232.
+Bi-209 | 23 | V | 107 | chu-ki | Từng được coi là bền; tới năm 2003 mới đo được nó phân rã α cực kì chậm.
+Po-210 | 22 | H | 96 | phan-ung | Nguồn hạt α mà Rutherford dùng để bắn phá nitrogen.
+Po-218 | 23 | V | 106 | ba-tia | Con của radon-222, bám vào bụi trong nhà kín.
+Rn-220 | 23 | H | 107 | chu-ki | Khí dùng để đo chu kì bán rã trong lớp học, khoảng 55 giây.
+Rn-222 | 23 | B | 111 | an-toan | Khí phóng xạ thoát ra từ đất đá, tích tụ trong nhà kém thông gió.
+Ra-223 | 24 | H | 117 | y-hoc | Có trong thuốc Xofigo, tia α diệt tế bào ung thư ở xương.
+Ra-226 | 23 | B | 108 | do-phong-xa | Do Marie Curie tìm ra. Một gam có độ phóng xạ xấp xỉ 1 Ci.
+Th-232 | 23 | H | 106 | ba-tia | Kim loại phóng xạ có nhiều hơn uranium trong vỏ Trái Đất.
+Th-234 | 22 | B | 97 | phan-ung | Hạt nhân con của uranium-238 sau phân rã α.
+U-234 | 23 | V | 106 | ba-tia | Nằm trong chuỗi phân rã của uranium-238.
+U-235 | 22 | B | 100 | phan-hach | Nhiên liệu của phần lớn lò phản ứng, chỉ chiếm 0,7% uranium tự nhiên.
+U-238 | 23 | B | 104 | tu-phat | Chiếm hơn 99% uranium tự nhiên. Chu kì gần bằng tuổi Trái Đất.
+Np-237 | 22 | V | 101 | phan-hach | Hạt nhân con của americium-241 trong máy báo khói.
+Pu-239 | 22 | H | 101 | phan-hach | Sinh ra trong lò từ uranium-238, cũng dùng làm nhiên liệu phân hạch.
+Am-241 | 24 | H | 117 | cong-nghiep | Một lượng rất nhỏ nằm trong nhiều máy báo khói, phát tia α.
+Cf-252 | 22 | V | 101 | phan-hach | Tự phân hạch và phát neutron, dùng làm nguồn neutron nhỏ.

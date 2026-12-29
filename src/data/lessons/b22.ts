@@ -1,5 +1,5 @@
 import type { Lesson } from "@/lib/lesson/types";
-import { askTeacher, film, lecture } from "./shared";
+import { askTeacher, film, goalStep, lecture, mistakeLog } from "./shared";
 
 export const B22: Lesson = {
   code: "B22",
@@ -16,6 +16,7 @@ export const B22: Lesson = {
   minutes: { truoc: "25–30 phút", trong: "3 tiết", sau: "15–20 phút" },
   worksheet: "/learning/B22-worksheet.pdf",
   blocks: [
+    goalStep(["YC5"]),
     {
       id: "dudoan", stage: "truoc", act: "1.1", type: "predict", kind: "cau-hoi", yc: ["YC5", "YC6"], sgk: "tr. 98–100",
       title: "Phiếu dự đoán", minutes: 4,
@@ -393,6 +394,7 @@ export const B22: Lesson = {
       ask: "Vận dụng: kể một nơi trong tự nhiên hoặc đời sống có phản ứng hạt nhân toả năng lượng. Đó là phân hạch hay tổng hợp hạt nhân, vì sao toả năng lượng?",
       teacher: "In khổ A3 dán ở lớp.",
     },
+    mistakeLog(["YC5"]),
     {
       id: "phantu", stage: "sau", act: "3.2", type: "reflect", kind: "cau-hoi", yc: ["YC5"], recall: ["dudoan.can", "dudoan.can.lido", "dudoan.ben"],
       title: "Phản tư: phép tính hay đồ thị nào làm em đổi cách hiểu?", minutes: 6,

@@ -12,6 +12,7 @@
 .title h1 { margin: 0 0 4px; color: var(--plate-text); font-family: var(--font-display); font-weight: 700; font-size: clamp(1.75rem, 3vw, 2.375rem); line-height: 1.06; letter-spacing: 0; text-wrap: balance; }
 .question { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: var(--plate-text); text-wrap: balance; }
 .owner { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; margin-top: 6px; font-size: .9688rem; color: var(--plate-muted); }
+.owner a { display: inline-flex; align-items: center; min-height: 40px; color: var(--plate-text); font-weight: 600; }
 .owner button { min-height: 40px; padding: 0; border: 0; background: none; color: var(--plate-text); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .owner button:focus-visible { outline: 3px solid var(--beta-glow); outline-offset: 2px; }
 .headRow { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 12px; }
@@ -129,8 +130,7 @@
   .stages b { font-size: 1rem; }
   .stages span { font-size: .8438rem; line-height: 1.25; }
   .intro { margin-bottom: 14px; }
-  .intro[data-art="true"] { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .intro[data-art="true"] img { max-width: 320px; }
+  .intro[data-art="true"] { grid-template-columns: minmax(0, 1fr) 112px; gap: 14px; align-items: start; }
   .lead { font-size: 1.0625rem; }
   .barInner { padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); gap: 8px; }
   .where { display: none; }

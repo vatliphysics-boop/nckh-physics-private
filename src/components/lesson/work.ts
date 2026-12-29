@@ -1,12 +1,18 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
-import type { LessonCode } from "@/lib/lesson/types";
+import { LESSON_CODES, type LessonCode } from "@/lib/lesson/types";
 
-export type Work = { first: Record<string, string>; last: Record<string, string> };
+export type Work = {
+  first: Record<string, string>; last: Record<string, string>;
+  /** Số lần chốt từng câu, để phân biệt em sửa có suy nghĩ với em bấm thử từng phương án. */
+  tries: Record<string, number>;
+  /** Ngày trả lời lần đầu từng câu, dạng 2027-03-01. */
+  days: Record<string, string>;
+};
 export type Identity = { klass: string; student: string; deployment: string };
 
-const EMPTY_WORK: Work = { first: {}, last: {} };
+const EMPTY_WORK: Work = { first: {}, last: {}, tries: {}, days: {} };
 const EMPTY_IDENTITY: Identity = { klass: "", student: "", deployment: "" };
 const IDENTITY_KEY = "vlhn12.v1.toi";
 const memory = new Map<string, unknown>();
@@ -17,6 +23,12 @@ function strings(value: unknown): Record<string, string> {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
   return Object.fromEntries(Object.entries(value).filter((e): e is [string, string] => typeof e[1] === "string"));
 }
+function counts(value: unknown): Record<string, number> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  return Object.fromEntries(Object.entries(value).filter((e): e is [string, number] => Number.isInteger(e[1]) && e[1] > 0));
+}
+/** Ngày theo giờ của máy học sinh. */
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 function load<T>(key: string, parse: (raw: unknown) => T): T {
   if (memory.has(key)) return memory.get(key) as T;
   let raw: unknown = null;
@@ -32,7 +44,7 @@ function save(key: string, value: unknown) {
 }
 const readWork = (code: LessonCode) => load(workKey(code), raw => {
   const w = raw as Partial<Work> | null;
-  return { first: strings(w?.first), last: strings(w?.last) };
+  return { first: strings(w?.first), last: strings(w?.last), tries: counts(w?.tries), days: strings(w?.days) };
 });
 const readIdentity = () => load(IDENTITY_KEY, raw => ({ ...EMPTY_IDENTITY, ...strings(raw) }) as Identity);
 
@@ -64,28 +76,42 @@ export function useWork(code: LessonCode): WorkApi {
   const work = useSyncExternalStore(subscribe, () => readWork(code), () => EMPTY_WORK);
   const actions = useMemo(() => ({
     commit(values: Record<string, string>) {
-      const now = readWork(code);
-      const first = { ...now.first };
-      for (const [id, value] of Object.entries(values)) if (first[id] === undefined) first[id] = value;
-      save(workKey(code), { first, last: { ...now.last, ...values } });
+      const now = readWork(code), first = { ...now.first }, tries = { ...now.tries }, days = { ...now.days };
+      for (const [id, value] of Object.entries(values)) {
+        if (first[id] === undefined) first[id] = value;
+        tries[id] = (tries[id] ?? 0) + 1;
+        days[id] ??= today();
+      }
+      save(workKey(code), { first, last: { ...now.last, ...values }, tries, days });
     },
     type(id: string, value: string) {
       const now = readWork(code);
-      save(workKey(code), { first: now.first, last: { ...now.last, [id]: value } });
+      save(workKey(code), { ...now, last: { ...now.last, [id]: value } });
     },
     settle(id: string) {
       const now = readWork(code);
       if (now.first[id] !== undefined || !now.last[id]?.trim()) return;
-      save(workKey(code), { first: { ...now.first, [id]: now.last[id] }, last: now.last });
+      save(workKey(code), { ...now, first: { ...now.first, [id]: now.last[id] }, days: { ...now.days, [id]: now.days[id] ?? today() } });
     },
     clear(prefixes: string[]) {
       const now = readWork(code);
-      const keep = (all: Record<string, string>) => Object.fromEntries(Object.entries(all).filter(([id]) => !prefixes.some(p => id.startsWith(`${p}.`))));
-      save(workKey(code), { first: keep(now.first), last: keep(now.last) });
+      const keep = <V,>(all: Record<string, V>) => Object.fromEntries(Object.entries(all).filter(([id]) => !prefixes.some(p => id.startsWith(`${p}.`))));
+      save(workKey(code), { first: keep(now.first), last: keep(now.last), tries: keep(now.tries), days: keep(now.days) });
     },
   }), [code]);
   return { ...work, ...actions };
 }
+
+/** Bài làm của cả năm bài trên máy này, dùng cho trang nhật kí. Ghép lại chỉ khi có bài thay đổi, để trang không vẽ lại mãi. */
+type AllWork = Record<LessonCode, Work>;
+const EMPTY_ALL = Object.fromEntries(LESSON_CODES.map(code => [code, EMPTY_WORK])) as AllWork;
+let joined = EMPTY_ALL;
+function readAll() {
+  const now = LESSON_CODES.map(readWork);
+  if (LESSON_CODES.some((code, i) => joined[code] !== now[i])) joined = Object.fromEntries(LESSON_CODES.map((code, i) => [code, now[i]])) as AllWork;
+  return joined;
+}
+export const useAllWork = () => useSyncExternalStore(subscribe, readAll, () => EMPTY_ALL);
 
 const EMPTY_DRAFT: Record<string, string> = {};
 /** Phần đang làm dở, chưa chốt. Giữ trong máy để tải lại trang không mất; không tính là đã làm và không đưa vào bài nộp. */

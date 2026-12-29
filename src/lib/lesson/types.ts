@@ -92,6 +92,10 @@ export type Block = Base & (
   | { type: "branch"; nodes: BranchNode[] }
   | { type: "reflect"; prompts: ReflectPrompt[]; self: { id: string; label: string }[]; /** Câu dự đoán ban đầu hiện lại để học sinh so sánh. */ recall?: string[] }
   | { type: "ask"; prompts: ReflectPrompt[] }
+  /** Chọn một mục tiêu của bài và nêu dấu hiệu để tự biết đã đạt. */
+  | { type: "goal" }
+  /** Sổ lỗi: web liệt kê câu từng sai, học sinh chọn một câu và nói vì sao. */
+  | { type: "mistakes" }
   | { type: "lab"; lab: "alpha-beta" | "one-many" | "decay-table" | "measured-table" }
   | { type: "clip"; src: string; poster: string; captions: string; seconds: number }
   | { type: "activity"; activity: CanonicalActivityKey; prompts: ReflectPrompt[] }

@@ -101,6 +101,10 @@ export function PrepareLesson() {
         <div className={styles.step}><p>Chiếu từng hoạt động theo đúng thứ tự trong giáo án. Cuối tiết, quay lại việc 2 để gửi phần Sau giờ.</p><Link className={styles.go} href={`/bai-hoc/${code}?giai-doan=trong&gv=1&chieu=1`}>Trình chiếu bài {number}</Link></div>
       </section>
     </div>
+    <section className={`${styles.panel} ${styles.inside} ${styles.own}`} aria-labelledby="tu-ghep">
+      <div><h3 id="tu-ghep">Muốn dạy theo ý mình?</h3><p>Kho có hơn 1 000 học liệu. Chọn món mình thích, ghép thành bài dạy riêng, rồi chiếu lên lớp, gửi link hoặc tải Word.</p></div>
+      <p><Link className={styles.ghost} href={`/hoc-lieu?bai=${code}`}>Chọn món cho bài {number}</Link><Link className={styles.ghost} href="/giao-vien/ghep-bai">Dùng bài mẫu 45 phút</Link></p>
+    </section>
     <section className={`${styles.panel} ${styles.inside}`} aria-labelledby="rieng">
       <h3 id="rieng">Mở riêng từng hoạt động</h3>
       <p className={styles.small}>Bấm vào hình để xem trước, có gợi ý cho giáo viên. Số hoạt động trong giáo án trùng với số ghi trên web.</p>

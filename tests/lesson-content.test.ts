@@ -54,14 +54,21 @@ test("đáp số bài tập khớp phép tính độc lập", () => {
 test("bài phóng xạ đủ các học liệu trong Bảng 3", () => {
   const { blocks } = LESSONS.B23;
   const at = (stage: string, period?: number) => blocks.filter(b => b.stage === stage && (period === undefined || b.period === period)).map(b => b.id);
-  assert.deepEqual(at("truoc"), ["dudoan", "phim", "alphabeta", "quiz", "hoi"]);
+  assert.deepEqual(at("truoc"), ["muctieu", "dudoan", "phim", "alphabeta", "quiz", "hoi"]);
   assert.deepEqual(at("trong", 1), ["nhieulan", "dothi"]);
   assert.deepEqual(at("trong", 2), ["baitap", "the", "tinhhuong"]);
-  assert.deepEqual(at("sau").slice(0, 3), ["nhanh", "infographic", "phantu"]);
+  assert.deepEqual(at("sau").slice(0, 4), ["nhanh", "infographic", "soloi", "phantu"]);
   assert.equal((blocks.find(b => b.id === "quiz") as BlockOf<"quiz">).items.length, 6);
   const minutes = (stage: string, period?: number) => blocks.filter(b => b.stage === stage && !b.extra && (period === undefined || b.period === period)).reduce((n, b) => n + b.minutes, 0);
   assert.ok(minutes("trong", 1) <= 45 && minutes("trong", 2) <= 45);
   assert.ok(minutes("sau") >= 15 && minutes("sau") <= 20, `sau giờ ${minutes("sau")} phút`);
+});
+
+test("việc trước giờ và sau giờ cộng lại đúng khoảng phút đã ghi cho bài", () => {
+  for (const lesson of LESSON_LIST) for (const stage of ["truoc", "sau"] as const) {
+    const [from, to] = /(\d+)(?:–(\d+))? phút/.exec(lesson.minutes[stage])!.slice(1).map(Number), sum = lesson.blocks.filter(b => b.stage === stage && !b.extra && !b.period).reduce((n, b) => n + b.minutes, 0);
+    assert.ok(sum >= from && sum <= (to || from), `${lesson.code} ${stage}: cộng ra ${sum} phút, ghi ${lesson.minutes[stage]}`);
+  }
 });
 
 test("mỗi tiết vừa 45 phút và mỗi hoạt động gắn yêu cầu cần đạt có thật", () => {

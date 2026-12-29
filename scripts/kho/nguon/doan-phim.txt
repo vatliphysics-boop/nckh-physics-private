@@ -1,0 +1,49 @@
+# phim | bài | mức | trang | chủ đề | từ | tới | tên | câu hỏi khi chiếu | gợi ý
+B21 | 21 | B | 91 | tan-xa | 2.hop+0.4 | 2.kt-1.8 | Dựng buồng tán xạ từng bộ phận | Mỗi bộ phận hiện ra để làm việc gì? | Hộp chì có khe hẹp tạo chùm hạt α, lá vàng làm bia, màn huỳnh quang bắt hạt, chuông chân không để hạt α không bị không khí cản.
+B21 | 21 | H | 92 | tan-xa | 3.mua+0.2 | 3.mua+4.4 | Mưa hạt α đi qua lá vàng | Phần lớn hạt đi thẳng. Điều đó nói gì về nguyên tử? | Phần lớn không gian trong nguyên tử là khoảng trống.
+B21 | 21 | H | 92 | tan-xa | 4.bd+0.6 | 4.bat+2.7 | Hạt thứ mười nghìn | Vì sao phải bắn rất nhiều hạt mới gặp một hạt bật ngược? | Hạt nhân rất nhỏ nên rất hiếm khi hạt α bay thẳng vào nó.
+B21 | 21 | V | 92 | tan-xa | 5.xa-1 | 5.ten-0.6 | Bay xa thì thẳng, bay gần thì lệch | Lực nào làm hạt α đổi hướng? Vì sao đường bay sát tâm lệch nhiều nhất? | Lực đẩy tĩnh điện giữa hai điện tích dương. Càng gần thì lực càng lớn.
+B21 | 21 | B | 94 | kich-thuoc | 6.bd+0.5 | 6.kt-1.4 | Hạt đậu giữa sân vận động | Sân vận động ứng với gì, hạt đậu ứng với gì? | Sân là nguyên tử, hạt đậu là hạt nhân. Gần hết khối lượng nằm trong hạt đậu.
+B21 | 21 | B | 93 | cau-tao | 7.vao-1.5 | 7.z-3.8 | Hai cư dân của hạt nhân | Hai nhân vật này là ai? Ai mang điện, ai không? | Quả đỏ có dấu cộng là proton, quả xám là neutron.
+B21 | 21 | B | 94 | cau-tao | 8.mh+0.2 | 8.vao-1.8 | Lập kí hiệu carbon-12 | Số trên là gì, số dưới là gì? Số neutron tìm thế nào? | Số trên là số khối A, số dưới là số proton Z, số neutron bằng A trừ Z.
+B21 | 21 | H | 95 | dong-vi | 9.muoibon+0.4 | 9.dv-0.6 | Hai hạt nhân carbon đứng cạnh nhau | Giống nhau ở đâu, khác nhau ở đâu? Gọi tên quan hệ của chúng. | Cùng 6 proton, khác số neutron: hai đồng vị của carbon.
+B21 | 21 | V | 94 | kich-thuoc | 10.bd+0.6 | 10.ct-0.4 | Số nucleon gấp tám, to thêm mấy lần? | Trước khi hình lớn hiện ra, đoán xem bán kính gấp mấy lần. | Gấp 2 lần, vì bán kính tỉ lệ với căn bậc ba của số khối.
+B22 | 22 | H | 98 | hut-khoi | 1.len-1.6 | 1.thieu-0.3 | Bốn hạt lên cân rồi nhập lại | Lúc bốn hạt nhập lại, số trên cân sẽ tăng, giảm hay giữ nguyên? | Giảm từ 4,0319 amu xuống 4,0015 amu. Phần chênh lệch là độ hụt khối.
+B22 | 22 | H | 98 | lien-ket | 3.bd+0.6 | 3.ghep+3.6 | Bốn nucleon lao vào nhau, năng lượng bay ra | Năng lượng này lấy từ đâu? | Từ phần khối lượng hụt đi, theo E = mc².
+B22 | 22 | H | 98 | lien-ket | 3.ghep+3.9 | 3.lk-0.5 | Kéo hạt nhân helium ra | Muốn tách rời thì phải làm gì? | Phải cung cấp đúng bằng năng lượng liên kết, 28,3 MeV.
+B22 | 22 | H | 98 | lien-ket | 4.dai-0.3 | 4.dai+9.2 | Ba đấu sĩ trên võ đài | Uranium khoe con số lớn nhất. Như vậy đã đủ để nói nó bền nhất chưa? | Chưa. Phải chia cho số nucleon rồi mới so.
+B22 | 22 | H | 98 | lien-ket | 5.c0-5 | 5.doi-0.3 | Chia đều rồi mới so | Trước khi cột mọc lên, đoán xem cột nào cao nhất. | Sắt-56, khoảng 8,8 MeV mỗi nucleon.
+B22 | 22 | V | 98 | lien-ket | 5.doi+0.2 | 5.kt-1.2 | Đồ thị và hai mũi tên | Mũi tên bên trái và mũi tên bên phải ứng với hai loại phản ứng nào? | Bên trái là tổng hợp, bên phải là phân hạch. Cả hai đều đi về phía hạt nhân bền vững hơn.
+B22 | 22 | B | 100 | phan-hach | 6.vao-2.4 | 6.vo+1.4 | Neutron làm vỡ uranium-235 | Đếm xem sau khi vỡ có những gì. | Hai mảnh nhẹ hơn và vài neutron mới.
+B22 | 22 | H | 101 | phan-hach | 7.day-0.2 | 7.kt-1 | Một thành hai, hai thành bốn | Tới thế hệ thứ mười thì có bao nhiêu phân hạch? | 2¹⁰ = 1 024. Trong lò phải giữ cho con số này không tăng.
+B22 | 22 | H | 102 | tong-hop | 8.bd+0.4 | 8.bat+2.4 | Hai proton không chịu lại gần | Lực nào ngăn hai bạn này lại? | Lực đẩy tĩnh điện giữa hai điện tích dương.
+B22 | 22 | H | 102 | tong-hop | 9.bd+0.4 | 9.pos+5 | Nóng thì lao được vào nhau | Vì sao nhiệt độ cao giúp hai hạt nhân nhập lại? | Nóng nghĩa là chuyển động nhanh, đủ thắng lực đẩy điện để tới sát nhau cho lực hạt nhân kéo lại.
+B22 | 22 | B | 103 | tong-hop | 9.sang-2.4 | 9.kt-1 | Mặt Trời nhẹ đi, Trái Đất sáng lên | Mặt Trời mất dần khối lượng. Khối lượng ấy đi đâu? | Thành năng lượng toả ra, khoảng 4 triệu tấn mỗi giây.
+B23 | 23 | B | 104 | tu-phat | 2.bd+1 | 2.hien+5 | Tấm kính ảnh trong buồng tối | Trong ngăn kéo không có ánh sáng, cái gì đã làm đen tấm kính ảnh? | Bức xạ do muối uranium tự phát ra.
+B23 | 23 | H | 104 | tu-phat | 4.lua-1.6 | 4.het-0.3 | Đun nóng, đông lạnh, ép thật mạnh | Cách nào làm Bi phân rã nhanh hơn? | Không cách nào. Phóng xạ không phụ thuộc nhiệt độ, áp suất, ánh sáng.
+B23 | 23 | H | 105 | ba-tia | 5.bd+0.9 | 5.bung+6 | Hạt nhân mẹ thành hạt nhân con | Trước và sau, điều gì đã đổi? | Hạt nhân mẹ phóng ra một hạt rồi thành hạt nhân khác, tức nguyên tố khác.
+B23 | 23 | H | 105 | tu-phat | 6.g1-3.6 | 6.g3+1.6 | Mỗi giây gieo một lần xúc xắc | Bi đã thoát hai lần. Lần thứ ba Bi có dễ trúng hơn không? | Không. Khả năng phân rã ở mỗi giây không đổi, không nhớ những lần trước.
+B23 | 23 | H | 107 | chu-ki | 7.chay-0.8 | 7.dung+1.6 | Tám trăm hạt qua một chu kì | Đoán trước con số lúc đồng hồ dừng. Vì sao không đúng 400? | Khoảng 400. Phân rã là ngẫu nhiên nên số thật dao động quanh 400.
+B23 | 23 | H | 107 | chu-ki | 8.chay+0.1 | 8.kt-0.6 | Thêm hai chu kì nữa | Mỗi chu kì mất bao nhiêu phần của số đang có? | Một nửa của số đang có: 400 còn 200, rồi còn 100.
+B23 | 23 | B | 108 | chu-ki | 9.bd+0.4 | 9.to-0.6 | Ba đồng vị, ba nhịp phân rã | Xếp ba chu kì bán rã từ ngắn tới dài. Mỗi đồng vị hợp với việc gì? | Iodine-131 chữa bệnh, carbon-14 tính tuổi gỗ, uranium-238 tính tuổi đá.
+B23 | 23 | V | 107 | chu-ki | 10.hai-1.2 | 10.ln-0.4 | Hai đường cong phân rã | Đường nào có hằng số phóng xạ lớn hơn? Nhìn vào đâu mà biết? | Đường dốc hơn. Hằng số phóng xạ lớn thì chu kì bán rã ngắn.
+B23 | 23 | B | 109 | do-phong-xa | 12.bd+0.4 | 12.ct-1.2 | Một giây, năm trăm phân rã | Con số 500 Bq đếm cái gì? | Đếm số hạt nhân phân rã trong một giây, không phải số hạt đang có.
+B23 | 23 | H | 109 | do-phong-xa | 12.ct-0.4 | 12.kt-0.8 | Số hạt giảm thì độ phóng xạ giảm theo | Cột N còn một nửa thì cột H thế nào? Vì sao? | Cũng còn một nửa, vì H = λN mà λ không đổi.
+B23 | 23 | H | 106 | ba-tia | 14.vat-0.4 | 14.cham+3.4 | Cuộc đua qua ba tấm chắn | Ai dừng ở giấy, ai dừng ở nhôm, ai đi tới chì? | Lần lượt là tia α, tia β, tia γ.
+B23 | 23 | B | 106 | ba-tia | 15.mo-0.2 | 15.kt-0.8 | Bỏ khăn trùm: ba tia lộ mặt | Tắt tiếng, một bạn giới thiệu từng tia theo hình. | α là hạt nhân helium, β là electron hoặc positron, γ là sóng điện từ.
+B23 | 23 | H | 106 | ba-tia | 16.ban-0.6 | 16.kt-0.9 | Ba tia giữa hai bản tích điện | Vì sao tia β⁻ lệch nhiều hơn tia α và về phía ngược lại? | β⁻ mang điện âm và nhẹ hơn α hơn bảy nghìn lần.
+B23 | 23 | H | 112 | an-toan | 17.bd+0.4 | 17.kt-0.7 | Tia α ở ngoài da và ở trong cơ thể | Vì sao cùng một tia mà nơi thì vô hại, nơi thì rất hại? | Ngoài da thì lớp da chặn được. Lọt vào trong thì tia α phá huỷ tế bào ngay tại chỗ.
+B23 | 23 | B | 112 | an-toan | 19.b0-1.6 | 19.b2+1.7 | Ba thẻ an toàn | Đọc tên từng thẻ, nêu một việc làm cụ thể. | Thời gian, khoảng cách, che chắn.
+B24 | 24 | H | 114 | nha-may | 2.lo-0.5 | 2.nong+3.5 | Nơ chui vào lõi lò | Kể lại ba việc xảy ra theo đúng thứ tự. | Neutron chậm lại trong nước, gặp uranium-235, hạt nhân vỡ ra và thanh nhiên liệu nóng lên.
+B24 | 24 | B | 114 | nha-may | 3.bd+0.3 | 3.sang+1.4 | Từ nhiệt tới bóng đèn | Đọc tên dạng năng lượng ở từng chặng. | Hạt nhân, nhiệt, cơ, điện, ánh sáng.
+B24 | 24 | H | 114 | nha-may | 3.v1-0.3 | 3.hoi+2.8 | Hai vòng nước không trộn vào nhau | Vì sao phải tách thành hai vòng? | Nước đi qua lõi lò có nhiễm phóng xạ. Tách vòng để hơi làm quay tua-bin không mang chất phóng xạ.
+B24 | 24 | H | 115 | nha-may | 4.bd+0.4 | 4.ha-0.2 | Neutron đông dần, đèn báo đỏ | Phải làm gì ngay lúc này? Nếu không làm thì chuyện gì xảy ra? | Hạ thanh điều khiển xuống. Nếu để mặc thì số phân hạch tăng rất nhanh, lò quá nóng.
+B24 | 24 | H | 115 | nha-may | 5.bd+0.3 | 5.kt-0.8 | Thanh điều khiển nuốt bớt neutron | Khi nào thì lò chạy ổn định? | Khi mỗi phân hạch trung bình chỉ còn một neutron gây phân hạch tiếp theo.
+B24 | 24 | B | 116 | y-hoc | 6.tiem-1.5 | 6.may-0.3 | Dược chất đi tới tim | Thuốc tiêm ở tay, làm sao bác sĩ biết nó đã tới tim? | Đồng vị trong thuốc phát tia γ xuyên qua cơ thể ra tới máy.
+B24 | 24 | H | 116 | y-hoc | 7.bd+0.3 | 7.hinh+6 | Tia γ dựng thành hình | Vì sao chọn đồng vị chỉ sống vài giờ? | Đủ thời gian chụp mà phóng xạ mau hết, người bệnh nhận liều thấp.
+B24 | 24 | H | 118 | sinh-hoc | 8.bd+0.4 | 8.ra+1.6 | Xoài đi qua buồng chiếu tia γ | Quả xoài đi ra có phát tia phóng xạ không? | Không. Tia đi qua rồi thôi, không để lại chất phóng xạ.
+B25 | 25 | B | 109 | c14 | 2.ra-5.5 | 2.chat+3.5 | Carbon-14 chui vào lá cây | Vì sao khi cây còn sống thì tỉ lệ carbon-14 gần như không đổi? | Cây luôn hấp thụ thêm carbon mới, bù cho phần đã phân rã.
+B25 | 25 | H | 109 | c14 | 3.bd+0.4 | 3.kt-0.8 | Chiếc đồng hồ bắt đầu chạy | Đồng hồ này bắt đầu từ lúc nào? | Từ lúc cây chết, ngừng lấy carbon từ không khí.
+B25 | 25 | H | 121 | so-lieu | 5.bd+0.4 | 5.ma+0.8 | Máy đếm kêu khi không có mẫu | Có phải máy hỏng không? | Không. Đó là phông phóng xạ tự nhiên, phải đo riêng rồi trừ đi.
+B25 | 25 | B | 121 | so-lieu | 6.bd+0.4 | 6.kt-0.8 | Trừ phông nền | Đo được 36, phông là 4. Mẫu ứng với bao nhiêu? | 32 xung mỗi phút.
+B25 | 25 | V | 109 | c14 | 7.bd+0.4 | 7.gioihan-6.6 | Đá núi lửa nhờ tính tuổi | Dùng carbon-14 đo tuổi hòn đá này có được không? Vì sao? | Không. Đá không lấy carbon từ không khí như cây, và tuổi đá thường quá lớn.

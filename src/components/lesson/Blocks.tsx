@@ -4,7 +4,9 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { blockArt, itemArt } from "@/data/lessons/art";
-import { SELF_LEVELS } from "@/data/lessons/shared";
+import { GOAL_RESULTS, SELF_LEVELS } from "@/data/lessons/shared";
+import { GOAL_SIGN, MISTAKE_WHY } from "@/lib/lesson/class-view";
+import { goalText, mistakesOf } from "@/lib/lesson/journal";
 import { withinTolerance } from "@/lib/lesson/scoring";
 import { qid, type BlockOf, type Lesson, type LessonCode, type Stage } from "@/lib/lesson/types";
 import { Art } from "./Art";
@@ -164,6 +166,60 @@ export function PredictBlock({ block, work, code }: Props<"predict">) {
       </div>
     </div>;
   }}</Pager>;
+}
+
+/* ---------- Mục tiêu của em: đặt ở đầu bài, đối chiếu ở cuối bài ---------- */
+export function GoalBlock({ block, work, lesson }: Omit<Props<"goal">, "code"> & { lesson: Lesson }) {
+  const name = useId(), other = useId(), sign = useId();
+  const [draft, setDraft] = useDraft(lesson.code, block.id), [editing, setEditing] = useState(false);
+  const saved = goalText(lesson, work.last), picked = draft.dieu, own = (draft.khac ?? "").trim(), how = (draft.dat ?? "").trim();
+  const ready = picked !== undefined && (picked !== "khac" || own.length > 5) && how.length > 5;
+  if (saved && !editing) return <div className={styles.goal}>
+    <h3><Rich text={saved} /></h3>
+    <p><b>Em tự biết mình đạt khi:</b> {work.last[qid(block.id, "dat")]}</p>
+    <p className={styles.hint} role="status">Đã ghi vào nhật kí. Cuối bài em sẽ đọc lại.</p>
+    <button type="button" className={styles.quiet} onClick={() => { setDraft({ dieu: work.last[qid(block.id, "dieu")], khac: work.last[qid(block.id, "khac")] ?? "", dat: work.last[qid(block.id, "dat")] ?? "" }); setEditing(true); }}>Sửa mục tiêu</button>
+  </div>;
+  return <div className={styles.goal}>
+    <fieldset>
+      <legend><h3 className={styles.prompt}>Học xong bài này, em muốn chắc nhất điều nào?</h3></legend>
+      <div className={styles.options}>
+        {[...lesson.goals.map((goal, i) => [String(i), goal] as const), ["khac", "Điều khác, em tự ghi"] as const].map(([value, text]) => <label key={value} className={styles.option} data-selected={picked === value}>
+          <input type="radio" name={name} checked={picked === value} onChange={() => setDraft({ ...draft, dieu: value })} /><span><Rich text={text} /></span>
+        </label>)}
+      </div>
+    </fieldset>
+    {picked === "khac" && <div className={styles.field}><label htmlFor={other}>Điều em muốn làm được</label><input id={other} maxLength={160} value={draft.khac ?? ""} onChange={e => setDraft({ ...draft, khac: e.target.value })} /></div>}
+    <div className={styles.field}><label htmlFor={sign}>{GOAL_SIGN}</label>
+      <input id={sign} maxLength={200} value={draft.dat ?? ""} aria-describedby={`${sign}-h`} onChange={e => setDraft({ ...draft, dat: e.target.value })} />
+      <p id={`${sign}-h`} className={styles.hint}>Ví dụ: em giải lại được câu khó nhất của quiz mà không xem lời giải.</p></div>
+    <button type="button" className={styles.primary} disabled={!ready} onClick={() => { work.commit(Object.fromEntries([["dieu", picked], ["dat", how], ...(picked === "khac" ? [["khac", own]] : [])].map(([k, v]) => [qid(block.id, k), v]))); setDraft({}); setEditing(false); }}>Ghi mục tiêu</button>
+  </div>;
+}
+
+/* ---------- Sổ lỗi: chọn một câu từng sai, nói vì sao ---------- */
+export function MistakesBlock({ block, work, lesson }: Omit<Props<"mistakes">, "code"> & { lesson: Lesson }) {
+  const name = useId(), [all, setAll] = useState(false);
+  const picked = work.last[qid(block.id, "cau")];
+  /* Câu còn sai đứng trước, rồi tới câu phải thử nhiều lần. Thứ tự không đổi khi chọn, để câu vừa bấm không nhảy chỗ. */
+  const list = mistakesOf(lesson, work).sort((a, b) => Number(a.fixed) - Number(b.fixed) || b.tries - a.tries), shown = all ? list : list.filter((m, i) => i < 5 || m.id === picked);
+  const why = <TextAnswer label={list.length ? MISTAKE_WHY : "Câu nào của bài em phải nghĩ lâu nhất? Em đã vượt qua bằng cách nào?"} rows={3} hint="Ví dụ: em lấy số đã phân rã thay cho số còn lại. Lần sau em gạch chân chữ “còn lại” trong đề."
+    value={work.last[qid(block.id, "visao")] ?? ""} onType={v => work.type(qid(block.id, "visao"), v)} onSettle={() => { work.settle(qid(block.id, "visao")); if (!list.length) work.commit({ [qid(block.id, "cau")]: "khong" }); }} />;
+  if (!list.length) return <div><p className={styles.notice}>Máy này chưa ghi câu nào em trả lời sai trong bài. Em vẫn viết một dòng nhé.</p>{why}</div>;
+  return <div>
+    <fieldset className={styles.slips}>
+      <legend>{list.length === 1 ? "Em từng sai một câu trong bài này" : `Em từng sai ${list.length} câu trong bài này. Chọn câu đáng nhớ nhất`}</legend>
+      {shown.map(m => <label key={m.id} data-selected={picked === m.id}>
+        <input type="radio" name={name} checked={picked === m.id} onChange={() => work.commit({ [qid(block.id, "cau")]: m.id })} />
+        <span><b>{m.slip}</b><small><Rich text={m.prompt} /></small>
+          <small className={styles.turn}><s><Rich text={m.before} /></s>{m.after !== m.before && <><i aria-hidden="true">→</i><Rich text={m.after} /></>}<em data-fixed={m.fixed}>{m.fixed ? "đã sửa đúng" : "vẫn chưa đúng"}</em></small>
+        </span>
+      </label>)}
+      {list.length > shown.length && <button type="button" className={styles.quiet} onClick={() => setAll(true)}>Xem thêm {list.length - shown.length} câu</button>}
+    </fieldset>
+    {picked && picked !== "khong" && list.find(m => m.id === picked) && <p className={styles.repair}><b>Nhớ lại:</b> <Rich text={list.find(m => m.id === picked)!.explain} /></p>}
+    {why}
+  </div>;
 }
 
 /* ---------- Quiz ---------- */
@@ -338,7 +394,13 @@ export function ReflectBlock({ block, work, lesson }: Omit<Props<"reflect">, "co
     const question = source?.items.find(q => q.id === item);
     return question ? [{ id, prompt: extra ? "Lí do" : question.prompt, answer: extra ? text : question.options[Number(text)] ?? text }] : [];
   });
+  const goal = goalText(lesson, work.first) || goalText(lesson, work.last), result = work.last[qid(block.id, "dat")];
   return <div>
+    <div className={styles.recall}>
+      <h3>Mục tiêu em đặt ở đầu bài</h3>
+      <p>{goal ? <Rich text={goal} /> : "Máy này chưa lưu mục tiêu của em. Nhớ lại điều em muốn chắc nhất rồi chọn."}{work.last["muctieu.dat"] && <> Em tự biết mình đạt khi: {work.last["muctieu.dat"]}</>}</p>
+      <GoalResult value={result} onPick={v => work.commit({ [qid(block.id, "dat")]: v })} />
+    </div>
     <div className={styles.recall}>
       <h3>Dự đoán ban đầu của em</h3>
       {recalled.length ? <dl>{recalled.map(r => <div key={r.id}><dt><Rich text={r.prompt} /></dt><dd><Rich text={r.answer} /></dd></div>)}</dl>
@@ -349,6 +411,12 @@ export function ReflectBlock({ block, work, lesson }: Omit<Props<"reflect">, "co
     <h3 className={styles.sub}>Em tự đánh giá</h3>
     {block.self.map(item => <SelfRating key={item.id} label={item.label} value={work.last[qid(block.id, item.id)]} onPick={v => work.commit({ [qid(block.id, item.id)]: v })} />)}
   </div>;
+}
+function GoalResult({ value, onPick }: { value: string | undefined; onPick: (value: string) => void }) {
+  const name = useId();
+  return <fieldset className={styles.verdict}><legend>Em đã đạt mục tiêu này chưa?</legend>
+    {GOAL_RESULTS.map((label, i) => <label key={label} data-selected={value === String(i)}><input type="radio" name={name} checked={value === String(i)} onChange={() => onPick(String(i))} /><span>{label}</span></label>)}
+  </fieldset>;
 }
 function SelfRating({ label, value, onPick }: { label: string; value: string | undefined; onPick: (value: string) => void }) {
   const name = useId();

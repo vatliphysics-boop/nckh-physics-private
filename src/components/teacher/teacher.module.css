@@ -1,6 +1,8 @@
 .band { background: var(--plate); color: var(--plate-text); }
 .bandInner { max-width: var(--content-width); margin: 0 auto; padding: 34px 20px 36px; }
 .band h1 { margin: 0 0 10px; color: var(--plate-text); font-family: var(--font-display); font-weight: 800; font-size: clamp(2.125rem, 5vw, 3.75rem); line-height: 1.05; letter-spacing: 0; }
+/* Trang tra cứu, trang công cụ: tên và một câu dẫn chung một dòng, nhường chỗ cho phần làm việc. */
+.band[data-slim] .bandInner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding-block: 20px 22px; } .band[data-slim] h1 { margin: 0; font-size: clamp(1.875rem, 3.4vw, 2.75rem); } .band[data-slim] .crumb { flex-basis: 100%; max-width: none; margin-bottom: 0 !important; }
 .band p { margin: 0; max-width: 62ch; font-size: 1.125rem; line-height: 1.6; color: var(--plate-text); }
 .start { display: inline-flex; align-items: center; min-height: 46px; margin-top: 18px; padding: 8px 18px; border-radius: var(--radius-sm); background: var(--gamma-glow); color: var(--text-primary); font-weight: 600; font-size: 1.0312rem; line-height: 1.35; }
 .start:hover { background: #ffd673; }
@@ -37,6 +39,7 @@
 .done[hidden] { display: none; }
 .form .done { margin: 0; }
 .inside { margin-top: 16px; }
+.own { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 28px; align-items: center; } .own p { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: var(--text-secondary); } .own p:last-child { display: flex; flex-wrap: wrap; gap: 10px; }
 .panel { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 20px 22px; }
 .panel h3 { margin: 0 0 8px; font-size: 1.1875rem; font-weight: 600; letter-spacing: 0; }
 .panel h3 { font-size: 1.3125rem; font-weight: 700; }
@@ -70,7 +73,18 @@
 .poster::backdrop { background: rgba(23, 33, 74, .82); }
 .poster p { margin: 0 0 6px; font-size: 1.5rem; font-weight: 700; }
 .poster svg { width: min(100%, calc(100dvh - 230px)); margin: 0 auto 14px; }
-.tools { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.rate { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 16px; margin-top: 18px; padding: 16px 18px; border: 1px solid var(--border-dark); border-radius: 14px; background: var(--bg-surface); }
+.rate p { flex: 1 1 320px; margin: 0; font-size: 1.0312rem; line-height: 1.55; }
+.rate label { display: grid; gap: 4px; font-weight: 600; font-size: 1rem; }
+.rate input { width: 120px; min-height: 46px; padding: 0 12px; border: 2px solid var(--border-dark); border-radius: 10px; background: var(--bg-surface); color: var(--text-primary); font: inherit; }
+/* Nhật kí của từng em, mở từ bảng danh sách lớp. */
+.open { min-width: 52px; min-height: 40px; padding: 0 12px; border: 2px solid var(--border-dark); border-radius: 999px; background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 700; cursor: pointer; }
+.open:hover { border-color: var(--text-primary); background: var(--gamma-soft); }
+.reader { width: min(940px, 96vw); max-height: 94dvh; margin: auto; padding: 0 0 18px; border: 0; border-radius: 18px; background: var(--bg-page); color: var(--text-primary); overflow: auto; }
+.reader::backdrop { background: rgba(23, 33, 74, .72); }
+.readerBar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 18px; background: var(--bg-page); }
+.reader article { width: calc(100% - 36px); }
+.tools { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .tools a { display: flex; flex-direction: column; height: 100%; padding-bottom: 16px; border: 2px solid var(--text-primary); border-radius: 18px; overflow: hidden; background: var(--bg-surface); transition: transform .16s ease, box-shadow .16s ease; }
 .tools img { display: block; width: 100%; height: auto; margin-bottom: 12px; border-bottom: 2px solid var(--text-primary); }
 .tools b { padding: 0 16px; font-size: 1.1875rem; font-weight: 700; line-height: 1.3; }
@@ -108,6 +122,9 @@
 .intake { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; align-items: center; }
 .intake > div:only-child { grid-column: 1 / -1; }
 .intake > img { display: block; width: 100%; height: auto; border: 2px solid var(--text-primary); border-radius: 18px; }
+.connect { margin: 0 0 20px; font-size: 1.0625rem; line-height: 1.55; } .connect a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.reader2 { margin-bottom: 26px; padding: 18px 20px 10px; border: 2px solid var(--text-primary); border-radius: 16px; background: var(--bg-surface); } .reader2 .main { min-height: 54px; padding: 0 22px; font-size: 1.125rem; } .reader2 .tick { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; } .reader2 .tick input { width: 20px; height: 20px; accent-color: var(--text-primary); }
+.manual { margin-bottom: 14px; } .manual > summary { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 4px; font-size: 1.3125rem; font-weight: 700; cursor: pointer; }
 .big { display: block; margin-bottom: 6px; font-size: 1.3125rem; font-weight: 700; }
 .sample { margin: 24px 0 -10px; padding: 14px 18px; border: 2px solid var(--text-primary); border-radius: 14px; background: var(--gamma-glow); font-size: 1.0625rem; line-height: 1.55; }
 .sample button { padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
@@ -198,6 +215,7 @@
   .prep { grid-template-columns: minmax(0, 1fr); }
   .prep > form { grid-column: 1; grid-row: auto; }
   .rows li { grid-template-columns: minmax(0, 1fr); }
+  .own { grid-template-columns: minmax(0, 1fr); }
   .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .folds { grid-template-columns: minmax(0, 1fr); }
 }
@@ -224,6 +242,9 @@
 /* In bảng tổng hợp: chỉ giữ số liệu, bỏ đầu trang, ô dán mã và các nút. */
 .printed { display: none; }
 @media print {
+  /* Đang mở nhật kí một em thì chỉ in tờ nhật kí đó. */
+  :global(body):has(.reader[open]) :global(.public-shell) > :not(:global(main)), :global(body):has(.reader[open]) :global(main) > :global(header), :global(body):has(.reader[open]) .report > :not(.reader), .readerBar { display: none !important; }
+  .reader[open] { position: absolute; inset: 0; width: 100%; max-width: none; max-height: none; margin: 0; padding: 0; overflow: visible; background: #fff; } .reader[open] article { width: 100%; } .reader[open]::backdrop { display: none; }
   :global(body):has(.report) :is(:global(header), :global(footer)), .report .intake, .report .sample, .report .filters, .report .actions, .reasons { display: none !important; }
   .report .printed { display: block; margin: 0 0 10px; font-size: 1rem; }
   .report .section { padding-top: 16px; } .report .section > h2 { font-size: 1.375rem; break-after: avoid; }

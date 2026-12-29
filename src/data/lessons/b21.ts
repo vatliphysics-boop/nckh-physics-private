@@ -1,5 +1,5 @@
 import type { Lesson } from "@/lib/lesson/types";
-import { askTeacher, film, lecture } from "./shared";
+import { askTeacher, film, goalStep, lecture, mistakeLog } from "./shared";
 
 export const B21: Lesson = {
   code: "B21",
@@ -16,6 +16,7 @@ export const B21: Lesson = {
   minutes: { truoc: "25–30 phút", trong: "2 tiết", sau: "15–20 phút" },
   worksheet: "/learning/B21-worksheet.pdf",
   blocks: [
+    goalStep(["YC1"]),
     {
       id: "dudoan", stage: "truoc", act: "1.1", type: "predict", kind: "cau-hoi", yc: ["YC1", "YC3"], sgk: "tr. 91–95",
       title: "Phiếu dự đoán", minutes: 4,
@@ -327,6 +328,7 @@ export const B21: Lesson = {
       ask: "Vận dụng: ngày nay người ta dùng đồng vị vào việc gì? Nêu một ví dụ ngoài đời, ghi kí hiệu hạt nhân, số proton và số neutron của đồng vị đó.",
       teacher: "Dùng để bàn về cách khoa học thay đổi khi có bằng chứng mới.",
     },
+    mistakeLog(["YC1"]),
     {
       id: "phantu", stage: "sau", act: "3.2", type: "reflect", kind: "cau-hoi", yc: ["YC1"], recall: ["dudoan.lavang", "dudoan.lavang.lido", "dudoan.kichthuoc"],
       title: "Phản tư: bằng chứng nào làm em đổi cách hiểu?", minutes: 6,

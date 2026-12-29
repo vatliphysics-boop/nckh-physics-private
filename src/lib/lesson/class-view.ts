@@ -21,12 +21,16 @@ export function predictions(lesson: Lesson, stage: Stage, latest: Submission[]):
   })).filter(poll => poll.total > 0);
 }
 
+export const GOAL_SIGN = "Em tự biết mình đạt mục tiêu khi nào?";
+export const MISTAKE_WHY = "Vì sao lúc đầu em sai, và lần sau em nhận ra bằng cách nào?";
 /** Các ô học sinh tự viết trong một hoạt động. */
-function writtenIn(block: Block): { id: string; label: string }[] {
+export function writtenIn(block: Block): { id: string; label: string }[] {
   switch (block.type) {
     case "ask": case "reflect": case "activity": return block.prompts.map(p => ({ id: qid(block.id, p.id), label: p.label }));
     case "lab": return LAB_PROMPTS[block.lab].map(p => ({ id: qid(block.id, p.id), label: p.label }));
     case "infographic": return [{ id: qid(block.id, "ghichu"), label: block.ask }];
+    case "goal": return [{ id: qid(block.id, "dat"), label: GOAL_SIGN }];
+    case "mistakes": return [{ id: qid(block.id, "visao"), label: MISTAKE_WHY }];
     default: return [];
   }
 }

@@ -10,7 +10,7 @@ import { blockDone, CLASS_PATTERN, deploymentId } from "@/lib/lesson/submission"
 import { requiredIds } from "@/lib/lesson/scoring";
 import { MATERIAL_KINDS, STAGES, type Block, type Lesson, type LessonCode, type Stage } from "@/lib/lesson/types";
 import { Art } from "./Art";
-import { ActivityBlock, BranchBlock, CasesBlock, ClipBlock, ExerciseBlock, PredictBlock, PromptList, QuizBlock, ReflectBlock, SortBlock, VideoBlock } from "./Blocks";
+import { ActivityBlock, BranchBlock, CasesBlock, ClipBlock, ExerciseBlock, GoalBlock, MistakesBlock, PredictBlock, PromptList, QuizBlock, ReflectBlock, SortBlock, VideoBlock } from "./Blocks";
 import { GroupBlock } from "./Groups";
 import { Helper } from "./Helper";
 import { InfographicBlock } from "./Infographics";
@@ -46,6 +46,8 @@ function Body({ block, work, lesson }: { block: Block; work: WorkApi; lesson: Le
     case "branch": return <BranchBlock block={block} work={work} lesson={lesson} />;
     case "reflect": return <ReflectBlock block={block} work={work} lesson={lesson} />;
     case "ask": return <PromptList block={block} work={work} />;
+    case "goal": return <GoalBlock block={block} work={work} lesson={lesson} />;
+    case "mistakes": return <MistakesBlock block={block} work={work} lesson={lesson} />;
     case "activity": return <ActivityBlock block={block} work={work} code={code} />;
     case "lab": return <LabBlock block={block} work={work} />;
     case "clip": return <ClipBlock block={block} code={code} />;
@@ -54,11 +56,12 @@ function Body({ block, work, lesson }: { block: Block; work: WorkApi; lesson: Le
   }
 }
 
-function TeacherNote({ block }: { block: Block }) {
+function TeacherNote({ block, code }: { block: Block; code: LessonCode }) {
   return <aside className={styles.teacher} aria-label="Gợi ý cho giáo viên">
     <p><b>Thầy cô làm gì.</b> <Rich text={block.teacher} /></p>
     <p><b>Sản phẩm.</b> {block.product}. <b>Loại học liệu.</b> {MATERIAL_KINDS[block.kind]}.{block.sgk && <> <b>Sách giáo khoa.</b> {block.sgk}.</>}</p>
     <ul>{block.yc.map(id => <li key={id}><Rich text={OUTCOMES[id]} /></li>)}</ul>
+    {block.kind !== "bai-giang" && <p className={styles.swap}><Link href={`/hoc-lieu?bai=${code}&loai=${block.kind}`}>Tìm món cùng loại trong kho để thay</Link></p>}
   </aside>;
 }
 
@@ -171,15 +174,15 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
       <div className={shell.stage} ref={top}>
         {steps.filter(s => s.id === current.id || opened.includes(s.id)).map(step => <section key={step.id} id={step.id} data-step hidden={step.id !== current.id} aria-labelledby={`${step.id}-t`} className={shell.step}>
           {step.block ? <>
-            <div className={shell.intro} data-art={["ask", "reflect"].includes(step.block.type)}>
+            <div className={shell.intro} data-art={["ask", "goal", "mistakes", "reflect"].includes(step.block.type)}>
               <div>
                 <p className={shell.act}>{step.block.act && `Hoạt động ${step.block.act}, `}{step.block.minutes} phút</p>
                 <h2 id={`${step.id}-t`} tabIndex={-1}>{step.title}</h2>
                 <p className={shell.lead}><Rich text={step.block.lead} /></p>
               </div>
-              {["ask", "reflect"].includes(step.block.type) && <Art name={step.art} plain />}
+              {["ask", "goal", "mistakes", "reflect"].includes(step.block.type) && <Art name={step.art} plain />}
             </div>
-            {teacher && !present && <TeacherNote block={step.block} />}
+            {teacher && !present && <TeacherNote block={step.block} code={code} />}
             <div hidden={present && closing === step.id}><Body block={step.block} work={work} lesson={lesson} /></div>
             {keyPointsOf(code, step.block) && <KeyPoints lines={keyPointsOf(code, step.block)!} leader={teacher || present} open={closing === step.id} done={finished(step)} onToggle={present ? undefined : () => setClosing(closing === step.id ? null : step.id)} />}
           </> : <SubmitPanel lesson={lesson} stage={stage} work={work} headingId={`${step.id}-t`} />}

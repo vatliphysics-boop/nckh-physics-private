@@ -1,0 +1,391 @@
+B 104 tu-phat
+Hiện tượng phóng xạ là hiện tượng một hạt nhân
++ không bền vững tự phát biến đổi thành hạt nhân khác
+- hấp thụ một neutron rồi vỡ thành hai mảnh nhẹ hơn
+- hợp với hạt nhân khác thành hạt nhân nặng hơn
+- nhận năng lượng từ ánh sáng rồi phát sáng trở lại
+= Đồng thời hạt nhân phát ra tia phóng xạ. Quá trình này không cần tác động từ bên ngoài.
+
+B 104 tu-phat
+Nhà khoa học phát hiện ra hiện tượng phóng xạ của uranium năm 1896 là
++ Henri Becquerel
+- Ernest Rutherford
+- Albert Einstein
+- James Chadwick
+= Becquerel thấy tấm phim để trong bóng tối cạnh quặng uranium vẫn có vết đen.
+
+B 104 tu-phat
+Trong phân rã phóng xạ, hạt nhân tự phân rã được gọi là
++ hạt nhân mẹ
+- hạt nhân con
+- hạt nhân bền
+- hạt nhân bia
+= Hạt nhân được tạo thành, bền vững hơn, gọi là hạt nhân con.
+
+H 104 tu-phat
+Đặt một mẫu radium vào nitrogen lỏng ở –196 °C. Độ phóng xạ của mẫu ngay sau đó
++ gần như không đổi so với lúc trước
+- giảm mạnh, vì hạt nhân ngừng chuyển động
+- bằng 0, vì phản ứng nào cũng dừng khi quá lạnh
+- tăng mạnh, vì hạt nhân co lại và dễ vỡ hơn
+= Phân rã xảy ra trong hạt nhân, không phụ thuộc nhiệt độ môi trường.
+
+H 105 tu-phat
+Máy đếm đặt cạnh một nguồn yếu ghi số tia trong các khoảng 5 giây liên tiếp: 1, 3, 2, 0, 3, 1. Số đếm lên xuống như vậy chủ yếu do
++ phân rã phóng xạ có tính ngẫu nhiên
+- máy đếm đã hỏng nên ghi không đều
+- nguồn phóng xạ lúc bật lúc tắt
+- chu kì bán rã của nguồn luôn thay đổi
+= Thời điểm phân rã của từng hạt nhân không xác định được, nên số phân rã trong mỗi khoảng nhỏ cũng dao động.
+
+V 105 tu-phat
+Vẫn nguồn yếu ấy, muốn biết số tia trung bình mỗi giây chính xác hơn thì nên
++ đếm trong thời gian dài rồi chia trung bình
+- chỉ lấy khoảng 5 giây có số đếm lớn nhất
+- bỏ những khoảng có số đếm bằng 0
+- đun nóng nguồn để nó phân rã đều hơn
+= Đếm càng lâu thì độ lệch tương đối càng nhỏ. Bỏ bớt số liệu sẽ làm kết quả sai.
+
+B 106 ba-tia
+Tia α bị chặn lại bởi vật nào mỏng nhất trong các vật sau?
++ Một tờ bìa dày 1 mm
+- Một tấm nhôm dày 1 cm
+- Một tấm chì dày 10 cm
+- Một bức tường bê tông
+= Tia α ion hoá mạnh nên mất năng lượng rất nhanh.
+
+B 106 ba-tia
+Tia β⁺ là dòng các hạt
++ positron
+- electron
+- proton
+- neutron
+= Positron có khối lượng bằng electron nhưng mang điện tích +e.
+
+B 106 ba-tia
+Bản chất của tia γ là
++ sóng điện từ có bước sóng rất ngắn
+- dòng electron chuyển động rất nhanh
+- dòng hạt nhân helium mang điện dương
+- dòng neutron không mang điện tích
+= Bước sóng của tia γ nhỏ hơn khoảng 10⁻¹¹ m.
+
+B 106 ba-tia
+Trong ba loại tia α, β, γ, tia ion hoá môi trường mạnh nhất là
++ tia α
+- tia β
+- tia γ
+- cả ba như nhau
+= Vì vậy tia α mất năng lượng nhanh và đâm xuyên kém nhất.
+
+H 105 ba-tia
+Cho ba tia α, β⁻, γ đi vào giữa hai bản tích điện trái dấu. Tia nào lệch về phía bản dương?
++ Tia β⁻
+- Tia α
+- Tia γ
+- Cả ba tia
+= Electron mang điện âm nên bị bản dương hút. Tia α lệch về bản âm, tia γ đi thẳng.
+
+H 105 ba-tia
+Vì sao tia γ không bị lệch trong điện trường và từ trường?
++ Vì nó không mang điện tích
+- Vì nó chuyển động quá nhanh
+- Vì nó có khối lượng rất lớn
+- Vì nó bị không khí giữ lại
+= Điện trường và từ trường chỉ tác dụng lực lên hạt mang điện.
+
+H 106 ba-tia
+Khi hạt nhân phân rã β⁻ thì trong hạt nhân
++ một neutron biến đổi thành một proton
+- một proton biến đổi thành một neutron
+- một electron có sẵn được phóng ra ngoài
+- mất đi hai proton cùng với hai neutron
+= Vì vậy Z tăng 1 còn A không đổi. Electron được tạo ra lúc phân rã, không có sẵn trong hạt nhân.
+
+H 106 ba-tia
+Sau phân rã β⁺, hạt nhân con so với hạt nhân mẹ có
++ Z giảm 1, A không đổi
+- Z tăng 1, A không đổi
+- Z giảm 2, A giảm 4
+- Z không đổi, A giảm 1
+= Một proton biến thành neutron và phóng ra positron.
+
+H 106 ba-tia
+Sau khi hạt nhân phát ra tia γ thì
++ số khối và số proton đều không đổi
+- số khối giảm 1, số proton không đổi
+- số khối không đổi, số proton tăng 1
+- số khối và số proton đều giảm 2
+= Hạt nhân chỉ chuyển từ trạng thái kích thích về mức năng lượng thấp hơn.
+
+H 106 ba-tia
+²²⁶₈₈Ra phân rã α. Hạt nhân con là
++ ²²²₈₆Rn
+- ²²²₈₈Ra
+- ²²⁶₈₉Ac
+- ²²⁴₈₆Rn
+= A giảm 4: 222. Z giảm 2: 86, là radon.
+
+H 106 ba-tia
+¹³¹₅₃I phân rã β⁻. Hạt nhân con là
++ ¹³¹₅₄Xe
+- ¹³¹₅₂Te
+- ¹²⁷₅₁Sb
+- ¹³⁰₅₃I
+= A không đổi, Z tăng 1 thành 54.
+
+H 106 ba-tia
+Phương trình nào mô tả đúng phân rã β⁺ của fluorine-18?
++ ¹⁸₉F → ¹⁸₈O + ⁰₁e + neutrino
+- ¹⁸₉F → ¹⁸₁₀Ne + ⁰₋₁e + phản neutrino
+- ¹⁸₉F → ¹⁴₇N + ⁴₂He
+- ¹⁸₉F → ¹⁷₈O + ¹₁H
+= Positron có A = 0, Z = +1. Tổng Z: 9 = 8 + 1.
+
+V 106 ba-tia
+Một hạt nhân trải qua một phân rã α rồi hai phân rã β⁻. Hạt nhân cuối cùng so với hạt nhân ban đầu
++ là đồng vị, có số khối nhỏ hơn 4
+- là đồng vị, có số khối nhỏ hơn 2
+- thuộc nguyên tố khác, cùng số khối
+- giống hệt, không có gì thay đổi
+= Z: –2 + 1 + 1 = 0 nên cùng nguyên tố. A: –4.
+
+V 106 ba-tia
+²³²₉₀Th sau một chuỗi phân rã α và β⁻ trở thành ²⁰⁸₈₂Pb bền. Số phân rã α và β⁻ lần lượt là
++ 6 và 4
+- 4 và 6
+- 6 và 8
+- 8 và 6
+= Số khối giảm 24 nên có 24 : 4 = 6 phân rã α. Z giảm 12 do α, thực tế giảm 8 nên có 4 phân rã β⁻.
+
+B 107 chu-ki
+Chu kì bán rã của một chất phóng xạ là khoảng thời gian để
++ một nửa số hạt nhân hiện có phân rã
+- toàn bộ số hạt nhân của mẫu phân rã
+- một hạt nhân phân rã được một nửa
+- khối lượng của mẫu tăng lên gấp đôi
+= Sau mỗi chu kì, số hạt nhân chưa phân rã còn một nửa so với đầu chu kì đó.
+
+B 107 chu-ki
+Trong quá trình phân rã, số hạt nhân chất phóng xạ còn lại giảm theo thời gian theo quy luật
++ hàm số mũ
+- hàm số bậc nhất
+- hàm số bậc hai
+- hàm số sin
+= N = N₀·2^(–t/T) = N₀·e^(–λt).
+
+B 107 chu-ki
+Trong công thức N = N₀·2^(–t/T), N là
++ số hạt nhân chưa phân rã ở thời điểm t
+- số hạt nhân đã phân rã sau thời gian t
+- số hạt nhân phân rã trong mỗi giây
+- số hạt nhân con được tạo thành
+= Số hạt nhân đã phân rã bằng N₀ – N.
+
+H 107 chu-ki
+Một mẫu có 1 000 hạt nhân. Trong chu kì bán rã đầu có khoảng 500 hạt phân rã. Trong chu kì thứ hai có khoảng bao nhiêu hạt phân rã?
++ 250
+- 500
+- 1 000
+- 125
+= Mỗi chu kì mất một nửa số đang có, đầu chu kì thứ hai chỉ còn khoảng 500 hạt.
+
+H 107 chu-ki
+Sau 5 chu kì bán rã, phần còn lại của một mẫu phóng xạ là
++ 1/32
+- 1/5
+- 1/10
+- 1/25
+= (1/2)⁵ = 1/32.
+
+H 107 chu-ki
+Số hạt nhân đã phân rã gấp 3 lần số hạt nhân còn lại. Thời gian đã trôi qua bằng
++ 2 chu kì
+- 3 chu kì
+- 4 chu kì
+- 1,5 chu kì
+= Còn lại 1/4 số ban đầu nên đã qua 2 chu kì.
+
+V 107 chu-ki
+Một chất phóng xạ có chu kì bán rã 20 ngày. Sau 10 ngày, số hạt nhân còn lại khoảng
++ 70,7%
+- 75,0%
+- 50,0%
+- 25,0%
+= 2^(–10/20) = 1/√2 ≈ 0,707. Số hạt không giảm đều nên không phải 75%.
+
+V 107 chu-ki
+Sau 30 ngày, số hạt nhân của một mẫu còn 12,5%. Sau 60 ngày kể từ đầu, số hạt nhân còn khoảng
++ 1,56%
+- 6,25%
+- 0%
+- 3,13%
+= 30 ngày bằng 3 chu kì nên 60 ngày bằng 6 chu kì: (1/2)⁶ = 1/64 ≈ 1,56%.
+
+B 108 do-phong-xa
+Độ phóng xạ của một mẫu cho biết
++ số hạt nhân phân rã trong một giây
+- số hạt nhân phóng xạ có trong mẫu
+- tốc độ chuyển động của tia phóng xạ
+- khoảng cách mà tia phóng xạ đi được
+= Kí hiệu H, đơn vị becquerel (Bq).
+
+B 108 do-phong-xa
+1 curi (Ci) bằng
++ 3,7·10¹⁰ Bq
+- 3,7·10⁻¹⁰ Bq
+- 1 Bq
+- 6,02·10²³ Bq
+= Xấp xỉ độ phóng xạ của một gam radium-226.
+
+B 109 do-phong-xa
+Hằng số phóng xạ λ liên hệ với chu kì bán rã T theo công thức
++ λ = ln2/T
+- λ = T/ln2
+- λ = T·ln2
+- λ = 1/(T·ln2)
+= Đồng vị có chu kì càng ngắn thì λ càng lớn.
+
+B 109 do-phong-xa
+Đơn vị của hằng số phóng xạ λ là
++ s⁻¹
+- s
+- Bq·s
+- kg⁻¹
+= λ = ln2/T nên có đơn vị nghịch đảo của thời gian.
+
+H 109 do-phong-xa
+Hai mẫu X và Y có cùng số hạt nhân. Chu kì bán rã của X dài gấp 4 lần của Y. Độ phóng xạ của X so với Y
++ bằng 1/4
+- gấp 4 lần
+- bằng nhau
+- bằng 1/16
+= H = λN = (ln2/T)·N. T lớn gấp 4 thì H nhỏ đi 4 lần.
+
+H 109 do-phong-xa
+Trong suốt quá trình phân rã của một mẫu, đại lượng nào không đổi?
++ Hằng số phóng xạ
+- Độ phóng xạ
+- Số hạt nhân mẹ
+- Số hạt nhân con
+= λ và T là đặc trưng của đồng vị, không phụ thuộc thời gian và lượng chất.
+
+V 109 do-phong-xa
+Một mẫu có 1,0·10¹⁵ hạt nhân, hằng số phóng xạ 2,0·10⁻⁶ s⁻¹. Độ phóng xạ của mẫu là
++ 2,0·10⁹ Bq
+- 5,0·10²⁰ Bq
+- 2,0·10²¹ Bq
+- 5,0·10⁸ Bq
+= H = λN = 2,0·10⁻⁶ × 1,0·10¹⁵ = 2,0·10⁹ Bq.
+
+V 109 do-phong-xa
+Chu kì bán rã của technetium-99m là 6,0 giờ. Hằng số phóng xạ của nó khoảng
++ 3,2·10⁻⁵ s⁻¹
+- 0,12 s⁻¹
+- 1,2·10⁻¹ s⁻¹
+- 1,9·10⁻³ s⁻¹
+= T = 6,0 × 3 600 = 21 600 s. λ = 0,693 : 21 600 ≈ 3,2·10⁻⁵ s⁻¹.
+
+B 109 c14
+Đồng vị phóng xạ dùng để xác định tuổi của các cổ vật có nguồn gốc sinh vật là
++ carbon-14
+- carbon-12
+- cobalt-60
+- iodine-131
+= Carbon-14 có chu kì bán rã 5 730 năm, được Libby dùng để định tuổi từ năm 1947.
+
+H 110 c14
+Vì sao khi cây chết thì tỉ lệ carbon-14 trong gỗ bắt đầu giảm?
++ Vì cây không còn hấp thụ CO₂ để bù phần đã phân rã
+- Vì carbon-14 chỉ phân rã ở trong những cây đã chết
+- Vì carbon-12 trong gỗ dần biến đổi thành carbon-14
+- Vì carbon-14 bay hơi ra khỏi gỗ khô nhanh hơn carbon-12
+= Lúc còn sống, carbon-14 mất do phân rã luôn được bù bằng CO₂ trong không khí.
+
+V 110 c14
+Tỉ lệ carbon-14 trong một mẩu vải cổ bằng một nửa so với vải mới. Chu kì bán rã của carbon-14 là 5 730 năm. Mẩu vải khoảng
++ 5 730 năm tuổi
+- 2 865 năm tuổi
+- 11 460 năm tuổi
+- 57 300 năm tuổi
+= Còn một nửa nghĩa là đã qua đúng một chu kì bán rã.
+
+B 112 an-toan
+Khi tăng gấp đôi khoảng cách tới một nguồn phóng xạ nhỏ, liều hấp thụ
++ giảm 4 lần
+- giảm 2 lần
+- không đổi
+- tăng 2 lần
+= Liều tỉ lệ nghịch với bình phương khoảng cách.
+
+B 112 an-toan
+Ba nguyên tắc an toàn phóng xạ là giữ khoảng cách, dùng tấm chắn và
++ giảm thời gian ở gần nguồn
+- làm lạnh nguồn phóng xạ
+- uống thật nhiều nước ấm
+- tăng áp suất trong phòng
+= Thời gian phơi nhiễm càng ngắn thì liều nhận càng nhỏ.
+
+H 110 an-toan
+Nguồn phát tia α nguy hiểm nhất khi
++ lọt vào trong cơ thể qua ăn uống hoặc hít thở
+- để cách người vài mét trong phòng rộng
+- được đặt trong một hộp kín bằng giấy bìa
+- được cất trong hầm sâu cách li nguồn nước
+= Tia α đâm xuyên kém nhưng ion hoá rất mạnh, phá huỷ tế bào ở ngay cạnh nguồn.
+
+H 112 an-toan
+Vì sao người chụp X-quang ở bệnh viện được mặc thêm tấm che bằng cao su pha chì?
++ Chì cản bớt tia tới những phần không cần chụp
+- Chì làm hình chụp nhanh hiện ra và rõ nét hơn
+- Chì hút hết các tia ở phần cơ thể đang cần chụp
+- Chì giữ cho cơ thể không bị nóng lên khi chụp
+= Đây là nguyên tắc che chắn: vật có khối lượng riêng lớn cản tia tốt.
+
+V 112 an-toan
+Ở cách một nguồn 1 m, suất liều là 80 µSv mỗi giờ. Đứng cách nguồn 4 m trong 30 phút thì liều nhận khoảng
++ 2,5 µSv
+- 5,0 µSv
+- 10 µSv
+- 20 µSv
+= Ở 4 m suất liều giảm 16 lần: 80 : 16 = 5 µSv mỗi giờ. Trong nửa giờ nhận 2,5 µSv.
+
+H 111 an-toan
+Theo sách giáo khoa, nguồn phơi nhiễm phóng xạ thụ động lớn nhất đối với con người là
++ khí phóng xạ có sẵn trong không khí
+- các nhà máy điện hạt nhân đang chạy
+- sóng của điện thoại và lò vi sóng
+- ánh sáng của bóng đèn trong nhà
+= Khoảng một nửa đến từ không khí, chủ yếu do radon. Sóng điện thoại và lò vi sóng không phải tia phóng xạ.
+
+B 111 an-toan
+Khi thấy biển ba cánh đen trên nền vàng dán ở cửa phòng, em nên
++ dừng lại, không vào khi chưa được phép
+- bước nhanh qua phòng để bớt thời gian
+- bóc tấm biển ra để xem ở phía sau
+- lại gần để chụp ảnh tấm biển cho rõ
+= Biển báo nơi có nguồn phóng xạ hoặc thiết bị phát tia phóng xạ.
+
+H 106 ba-tia
+Vì sao ở phân rã β người ta nói có thêm hạt neutrino hoặc phản neutrino?
++ Để năng lượng và động lượng vẫn được bảo toàn
+- Để tổng số khối của hai vế bằng nhau
+- Để tổng điện tích của hai vế bằng nhau
+- Để electron có thêm khối lượng nghỉ
+= Hạt này không mang điện, khối lượng nghỉ vô cùng nhỏ nên không làm thay đổi A và Z ở hai vế.
+
+V 107 chu-ki
+Ban đầu một hộp chỉ chứa hạt nhân mẹ X, X phân rã thành Y bền. Sau thời gian t, trong hộp số hạt Y gấp 7 lần số hạt X. Biết chu kì bán rã của X là 12 giờ. Thời gian t bằng
++ 36 giờ
+- 84 giờ
+- 24 giờ
+- 48 giờ
+= X còn 1/8 số ban đầu nên đã qua 3 chu kì: 3 × 12 = 36 giờ.
+
+H 108 chu-ki
+Chất X có chu kì bán rã 4 giây, chất Y có chu kì bán rã 1 600 năm. Kết luận nào đúng?
++ Hạt nhân X kém bền vững hơn hạt nhân Y
+- Hạt nhân Y kém bền vững hơn hạt nhân X
+- Mẫu X nào cũng nguy hiểm hơn mẫu Y sau một ngày
+- Sau 4 giây, mẫu X phân rã hết toàn bộ
+= Chu kì ngắn nghĩa là phân rã nhanh. Sau một ngày mẫu X gần như không còn.

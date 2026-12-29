@@ -1,0 +1,53 @@
+# bài mức trang chủ-đề | phương trình đủ | hạt để trống (thứ tự từ trái sang, viết "hệ số" nếu hỏi số neutron) | điều nên nói thêm
+22 B 97 phan-ung | ⁴₂He + ¹⁴₇N → ¹⁷₈O + ¹₁H | 3 | Phản ứng hạt nhân nhân tạo đầu tiên, do Rutherford thực hiện.
+22 H 97 phan-ung | ⁴₂He + ⁹₄Be → ¹²₆C + ¹₀n | 4 | Phản ứng giúp Chadwick tìm ra neutron.
+22 H 97 phan-ung | ¹₁H + ⁷₃Li → ⁴₂He + ⁴₂He | 3 | Phản ứng đầu tiên dùng hạt từ máy gia tốc.
+23 H 106 phan-ung | ⁴₂He + ²⁷₁₃Al → ³⁰₁₅P + ¹₀n | 3 | Tạo ra đồng vị phóng xạ nhân tạo đầu tiên.
+25 V 122 van-dung | ¹₁H + ¹⁸₈O → ¹⁸₉F + ¹₀n | 1 | Cách sản xuất fluorine-18 cho máy PET.
+22 H 109 phan-ung | ¹₀n + ¹⁴₇N → ¹⁴₆C + ¹₁H | 3 | Xảy ra ở tầng cao khí quyển do neutron của tia vũ trụ.
+24 H 115 phan-ung | ¹₀n + ¹⁰₅B → ⁷₃Li + ⁴₂He | 4 | Cách boron trong thanh điều khiển hấp thụ neutron.
+22 V 102 phan-ung | ¹₀n + ⁶₃Li → ³₁H + ⁴₂He | 3 | Cách tạo tritium làm nhiên liệu.
+24 H 117 phan-ung | ¹₀n + ⁵⁹₂₇Co → ⁶⁰₂₇Co + γ | 3 | Cách sản xuất nguồn cobalt-60.
+24 V 116 phan-ung | ¹₀n + ⁹⁸₄₂Mo → ⁹⁹₄₂Mo + γ | 3 | Một cách sản xuất molybdenum-99 để lấy technetium-99m.
+22 H 102 tong-hop | ²₁H + ³₁H → ⁴₂He + ¹₀n | 3 | Phản ứng tổng hợp dễ thực hiện nhất trên Trái Đất.
+22 H 102 tong-hop | ²₁H + ²₁H → ³₂He + ¹₀n | 3 | Phản ứng tổng hợp nêu trong sách giáo khoa.
+22 V 102 tong-hop | ²₁H + ²₁H → ³₁H + ¹₁H | 4 | Xảy ra với khả năng gần bằng phản ứng tạo helium-3.
+22 V 102 tong-hop | ²₁H + ³₂He → ⁴₂He + ¹₁H | 2 | Sản phẩm không có neutron nên ít gây phóng xạ cho lò.
+22 V 103 tong-hop | ¹₁H + ¹₁H → ²₁H + ⁰₁e + neutrino | 3 | Bước đầu tiên của chuỗi phản ứng trong Mặt Trời, xảy ra rất chậm.
+22 V 103 tong-hop | ¹₁H + ²₁H → ³₂He + γ | 3 | Bước thứ hai trong Mặt Trời.
+22 V 103 tong-hop | ³₂He + ³₂He → ⁴₂He + ¹₁H + ¹₁H | 3 | Bước cuối: tạo thành helium-4.
+22 V 103 tong-hop | ⁴₂He + ¹²₆C → ¹⁶₈O + γ | 3 | Cách các ngôi sao già tạo ra oxygen mà em đang thở.
+22 H 101 phan-hach | ¹₀n + ²³⁵₉₂U → ⁹⁵₃₉Y + ¹³⁸₅₃I + 3 ¹₀n | hệ số | Phương trình có trong sách giáo khoa.
+22 H 101 phan-hach | ¹₀n + ²³⁵₉₂U → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3 ¹₀n | 4 | Cách vỡ thường được nêu làm ví dụ.
+22 V 97 phan-hach | ¹₀n + ²³⁵₉₂U → ⁹⁵₄₂Mo + ¹³⁸₅₀Sn + 3 ¹₀n | 4 | Bài tập ở trang 97 sách giáo khoa: tìm hạt nhân Y.
+22 V 101 phan-hach | ¹₀n + ²³⁵₉₂U → ¹³⁹₅₆Ba + ⁹⁵₃₆Kr + 2 ¹₀n | hệ số | Barium là dấu vết giúp Hahn và Meitner nhận ra phân hạch.
+22 V 101 phan-hach | ¹₀n + ²³⁹₉₄Pu → ¹³⁴₅₄Xe + ¹⁰³₄₀Zr + 3 ¹₀n | 4 | Plutonium-239 cũng phân hạch như uranium-235.
+25 V 120 phan-hach | ¹₀n + ²³⁵₉₂U → ¹⁴⁴₅₅Cs + ⁹⁰₃₇Rb + 2 ¹₀n | 3 | Hai mảnh vỡ còn thừa neutron nên phân rã β⁻ tiếp nhiều lần.
+23 B 97 phan-ra-alpha | ²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He | 2 | Ví dụ đầu tiên về phản ứng tự phát trong sách giáo khoa.
+23 H 106 phan-ra-alpha | ²³⁵₉₂U → ²³¹₉₀Th + ⁴₂He | 2 | Bài tập ở trang 106 sách giáo khoa.
+23 H 106 phan-ra-alpha | ²²⁶₈₈Ra → ²²²₈₆Rn + ⁴₂He | 1 | Radium phân rã sinh ra khí radon.
+23 H 106 phan-ra-alpha | ²²²₈₆Rn → ²¹⁸₈₄Po + ⁴₂He | 2 | Polonium-218 bám vào bụi, hít vào phổi thì có hại.
+23 H 106 phan-ra-alpha | ²²⁰₈₆Rn → ²¹⁶₈₄Po + ⁴₂He | 2 | Chu kì chỉ khoảng 55 giây.
+23 H 106 phan-ra-alpha | ²¹⁰₈₄Po → ²⁰⁶₈₂Pb + ⁴₂He | 2 | Hạt nhân con là chì bền.
+23 V 106 phan-ra-alpha | ²³²₉₀Th → ²²⁸₈₈Ra + ⁴₂He | 1 | Mở đầu chuỗi phân rã của thorium.
+24 H 117 phan-ra-alpha | ²⁴¹₉₅Am → ²³⁷₉₃Np + ⁴₂He | 3 | Nguồn trong máy báo khói.
+24 V 115 phan-ra-alpha | ²³⁹₉₄Pu → ²³⁵₉₂U + ⁴₂He | 1 | Chu kì 24 110 năm, một lí do phải cất chất thải thật lâu.
+24 H 117 phan-ra-alpha | ²²³₈₈Ra → ²¹⁹₈₆Rn + ⁴₂He | 2 | Có trong thuốc Xofigo nêu ở sách giáo khoa.
+23 H 106 phan-ra-beta | ⁹⁰₃₈Sr → ⁹⁰₃₉Y + ⁰₋₁e + phản neutrino | 2 | Bài tập ở trang 106 sách giáo khoa.
+23 H 109 phan-ra-beta | ¹⁴₆C → ¹⁴₇N + ⁰₋₁e + phản neutrino | 2 | Phân rã dùng để định tuổi cổ vật.
+23 H 106 phan-ra-beta | ¹³¹₅₃I → ¹³¹₅₄Xe + ⁰₋₁e + phản neutrino | 1 | Tia β này diệt tế bào bệnh ở tuyến giáp.
+24 H 115 phan-ra-beta | ¹³⁷₅₅Cs → ¹³⁷₅₆Ba + ⁰₋₁e + phản neutrino | 2 | Barium tạo thành còn phát thêm tia γ.
+25 H 120 phan-ra-beta | ⁶⁰₂₇Co → ⁶⁰₂₈Ni + ⁰₋₁e + phản neutrino | 2 | Nickel tạo thành phát tia γ dùng để xạ trị.
+24 H 117 phan-ra-beta | ³²₁₅P → ³²₁₆S + ⁰₋₁e + phản neutrino | 2 | Dùng để theo dõi phân bón trong cây.
+23 H 95 phan-ra-beta | ³₁H → ³₂He + ⁰₋₁e + phản neutrino | 2 | Tritium có chu kì khoảng 12 năm.
+23 V 106 phan-ra-beta | ²³⁴₉₀Th → ²³⁴₉₁Pa + ⁰₋₁e + phản neutrino | 2 | Bước thứ hai trong chuỗi của uranium-238.
+23 V 110 phan-ra-beta | ⁴⁰₁₉K → ⁴⁰₂₀Ca + ⁰₋₁e + phản neutrino | 2 | Xảy ra cả trong cơ thể em, mỗi giây vài nghìn lần.
+24 V 116 phan-ra-beta | ⁹⁹₄₂Mo → ⁹⁹₄₃Tc + ⁰₋₁e + phản neutrino | 1 | Nguồn cung cấp technetium cho bệnh viện.
+24 V 117 phan-ra-beta | ¹⁷⁷₇₁Lu → ¹⁷⁷₇₂Hf + ⁰₋₁e + phản neutrino | 2 | Có trong thuốc Lutathera nêu ở sách giáo khoa.
+23 H 106 phan-ra-beta-cong | ¹⁸₉F → ¹⁸₈O + ⁰₁e + neutrino | 2 | Bài tập ở trang 106 sách giáo khoa, dùng cho PET.
+23 H 108 phan-ra-beta-cong | ¹⁵₈O → ¹⁵₇N + ⁰₁e + neutrino | 2 | Chu kì khoảng 2 phút.
+24 V 116 phan-ra-beta-cong | ¹¹₆C → ¹¹₅B + ⁰₁e + neutrino | 1 | Đồng vị PET phải sản xuất ngay tại bệnh viện.
+24 V 116 phan-ra-beta-cong | ¹³₇N → ¹³₆C + ⁰₁e + neutrino | 2 | Dùng để chụp dòng máu nuôi tim.
+23 V 106 phan-ra-beta-cong | ³⁰₁₅P → ³⁰₁₄Si + ⁰₁e + neutrino | 2 | Phosphorus-30 do Joliot-Curie tạo ra phân rã trong vài phút.
+23 V 106 phan-ra-beta-cong | ²²₁₁Na → ²²₁₀Ne + ⁰₁e + neutrino | 1 | Nguồn positron để thử máy PET.
+24 V 116 phan-ra-beta-cong | ⁶⁸₃₁Ga → ⁶⁸₃₀Zn + ⁰₁e + neutrino | 2 | Đồng vị PET lấy được ngay tại bệnh viện.

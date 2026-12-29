@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import type { LessonCode } from "@/lib/lesson/types";
 import { resetDevice, useIdentity, useWork } from "./work";
 import styles from "./step.module.css";
@@ -21,6 +22,7 @@ export function SharedDevice({ code }: { code: LessonCode }) {
       <button type="button" onClick={() => setAsking(false)}>Thôi</button>
     </> : <>
       <span>{identity.student ? `Máy đang giữ bài của số ${identity.student}.` : "Máy đang giữ một bài làm dở."}</span>
+      <Link href="/bai-hoc/nhat-ki">Xem nhật kí</Link>
       <button type="button" onClick={() => setAsking(true)}>Em là bạn khác</button>
     </>}
   </div>;

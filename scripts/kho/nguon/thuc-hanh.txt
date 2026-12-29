@@ -1,0 +1,165 @@
+23 H 107 chu-ki
+Tung xu làm hạt nhân
+* 50 đồng xu hoặc 50 cúc áo hai mặt khác màu, hộp có nắp, giấy kẻ ô.
+- Lắc hộp rồi đổ ra bàn. Đồng nào ra mặt sấp thì coi là đã phân rã, bỏ sang bên.
+- Đếm số đồng còn lại, ghi vào bảng. Lắc tiếp tới khi còn dưới 3 đồng.
+- Vẽ đồ thị số đồng còn lại theo số lần lắc.
+? Mỗi lần lắc ứng với đại lượng nào? Hai nhóm có kết quả giống nhau không?
+= Mỗi lần lắc ứng với một chu kì bán rã. Kết quả các nhóm khác nhau một chút vì ngẫu nhiên; gộp số liệu cả lớp thì đường cong trơn hơn.
+
+23 H 107 chu-ki
+Xúc xắc chậm hơn đồng xu
+* 60 viên xúc xắc hoặc 60 mẩu giấy ghi số 1 đến 6, bảng ghi số liệu.
+- Gieo tất cả. Viên nào ra số 1 thì coi là đã phân rã, bỏ đi.
+- Ghi số viên còn lại, lặp lại 12 lần.
+- Tìm trên đồ thị xem sau mấy lần gieo thì còn một nửa.
+? Vì sao ở đây chu kì bán rã không phải là 1 lần gieo?
+= Mỗi lần chỉ có 1/6 số viên bị loại nên chu kì dài hơn, khoảng 3,8 lần gieo. Xác suất phân rã nhỏ ứng với chu kì bán rã dài.
+
+23 H 108 do-phong-xa
+Bọt nước rửa chén
+* Ly thuỷ tinh cao, nước rửa chén, ống hút, thước, đồng hồ bấm giây.
+- Thổi bọt cao khoảng 10 cm trong ly.
+- Cứ 15 giây đo chiều cao cột bọt một lần, ghi bảng.
+- Vẽ đồ thị chiều cao theo thời gian.
+? Cột bọt có giảm theo quy luật giống phóng xạ không? Đọc “chu kì bán rã” của bọt.
+= Bọt vỡ ngẫu nhiên nên chiều cao giảm gần giống hàm mũ. Đây chỉ là mô hình: bọt phụ thuộc nhiệt độ, gió, còn phóng xạ thì không.
+
+21 H 92 tan-xa
+Tìm hình giấu dưới tấm bìa
+* Tấm bìa lớn, vài viên bi, một miếng gỗ hình tròn hoặc tam giác dán dưới bìa sao cho không nhìn thấy, giấy trắng.
+- Lăn bi vào gầm bìa từ bốn phía, đánh dấu chỗ bi vào và chỗ bi ra.
+- Nối các vết lại, đoán hình dạng và vị trí miếng gỗ.
+- Lật bìa kiểm tra.
+? Phải lăn khoảng bao nhiêu lần thì đoán đúng? Việc này giống thí nghiệm tán xạ ở điểm nào?
+= Càng nhiều lần càng rõ. Rutherford cũng suy ra hạt nhân từ hướng bay của rất nhiều hạt α.
+
+21 B 94 kich-thuoc
+Sân trường làm nguyên tử
+* Một hạt vừng, thước dây hoặc bước chân, phấn.
+- Đặt hạt vừng (khoảng 2 mm) ở giữa sân làm hạt nhân.
+- Tính bán kính nguyên tử nếu nguyên tử lớn hơn hạt nhân 10⁴ lần.
+- Đi bộ ra xa tới mép sân, xem đã đủ chưa.
+? Phần còn lại của “nguyên tử” chứa gì?
+= Đường kính phải là 20 m, tức đi 10 m từ tâm. Phần còn lại là khoảng trống với vài electron rất nhỏ.
+
+21 B 95 dong-vi
+Hạt nhân bằng đậu
+* Đậu đỏ làm proton, đậu trắng làm neutron, đĩa giấy, thẻ kí hiệu.
+- Bốc một thẻ, ví dụ ¹³₆C, đếm đủ đậu và xếp vào đĩa.
+- Thêm hoặc bớt một hạt đậu trắng, viết kí hiệu mới.
+- Đổi đĩa với nhóm khác để kiểm tra.
+? Thêm một hạt đậu đỏ thì phải đổi những gì trong kí hiệu?
+= Cả Z, A và tên nguyên tố đều đổi. Thêm đậu trắng chỉ đổi A.
+
+21 H 95 dong-vi
+Khối lượng trung bình của túi kẹo
+* Hai loại kẹo khác cân nặng, cân nhà bếp, túi giấy.
+- Mỗi túi trộn hai loại theo tỉ lệ khác nhau.
+- Cân cả túi, đếm số viên, tính khối lượng trung bình mỗi viên.
+- Từ khối lượng trung bình, tính ngược tỉ lệ hai loại.
+? Vì sao khối lượng nguyên tử trong bảng tuần hoàn là số lẻ?
+= Đó là khối lượng trung bình của các đồng vị theo tỉ lệ có trong tự nhiên.
+
+22 H 98 luc-hat-nhan
+Nam châm và miếng dán gai
+* Hai nam châm, hai miếng dán gai dính (loại dùng ở giày, balô).
+- Dán hai nửa miếng gai lên hai mặt cùng cực của nam châm.
+- Đẩy từ từ lại gần: cảm nhận lực đẩy.
+- Ấn mạnh cho tới khi miếng gai dính vào nhau.
+? Phần nào ứng với lực tĩnh điện, phần nào ứng với lực hạt nhân?
+= Lực đẩy của nam châm ứng với lực tĩnh điện. Miếng gai chỉ dính khi chạm sát, giống lực hạt nhân chỉ tác dụng ở khoảng cách rất ngắn.
+
+22 H 101 phan-hach
+Domino dây chuyền
+* 60 quân domino, đồng hồ bấm giây.
+- Xếp hàng thứ nhất sao cho mỗi quân đổ làm đổ một quân. Đo thời gian đổ hết 30 quân.
+- Xếp hàng thứ hai toả nhánh, mỗi quân làm đổ hai quân. Đo thời gian.
+- Rút bớt vài quân ở kiểu thứ hai, xem phản ứng có dừng không.
+? Kiểu nào ứng với k = 1, kiểu nào ứng với k = 2? Rút bớt quân ứng với việc gì trong lò?
+= Hàng thẳng k = 1, toả nhánh k = 2. Rút bớt quân giống thanh điều khiển hấp thụ neutron.
+
+22 H 102 tong-hop
+Hai giọt nước nhập một
+* Tấm kính hoặc nắp nhựa trơn, ống nhỏ giọt, nước.
+- Nhỏ hai giọt nước cách nhau 1 cm.
+- Dùng que đẩy chậm cho hai giọt lại gần, xem lúc nào chúng nhập vào nhau.
+- So hình dạng, kích thước trước và sau.
+? Việc này giống phản ứng tổng hợp ở điểm nào, khác ở điểm nào?
+= Giống: hai phần nhỏ nhập thành một phần lớn hơn khi đủ gần. Khác: hạt nhân đẩy nhau mạnh nên phải lao vào nhau rất nhanh, và có năng lượng rất lớn toả ra.
+
+22 B 98 lien-ket
+Kéo rời khối đất nặn
+* Đất nặn vo thành 8 viên, lực kế hoặc dây chun làm lực kế.
+- Dính 8 viên thành một khối, kéo rời từng viên, ghi số đo trên lực kế.
+- Lặp lại với khối dính lỏng hơn.
+- Tính trung bình cho mỗi viên.
+? Vì sao khi so hai khối phải chia cho số viên?
+= Khối nhiều viên cần tổng công lớn hơn nhưng chưa chắc dính chặt hơn. Năng lượng liên kết riêng cũng tính cho mỗi nucleon.
+
+23 H 112 an-toan
+Đèn pin và bình phương khoảng cách
+* Đèn pin, tờ bìa đục lỗ vuông 2 cm, giấy kẻ ô, thước.
+- Đặt giấy kẻ ô ngay sau lỗ vuông rồi lùi dần ra xa gấp 2, gấp 3 khoảng cách từ đèn tới lỗ.
+- Đếm số ô vuông được chiếu sáng ở mỗi vị trí.
+? Khoảng cách gấp đôi thì vùng sáng rộng gấp mấy? Độ sáng trên mỗi ô thay đổi thế nào?
+= Vùng sáng rộng gấp 4 nên mỗi ô chỉ nhận 1/4. Liều phóng xạ cũng giảm theo bình phương khoảng cách.
+
+23 B 106 ba-tia
+Sàng bi qua ba tấm lưới
+* Bi sắt, hạt đậu, cát mịn; rổ lỗ to, rây lỗ nhỏ, khăn vải.
+- Xếp chồng rổ, rây, khăn theo thứ tự lỗ nhỏ dần.
+- Đổ hỗn hợp vào, xem loại nào bị giữ ở tầng nào.
+? Loại nào đóng vai tia α, β, γ? Mô hình này chưa đúng ở điểm nào?
+= Bi bị giữ đầu tiên như tia α, cát lọt sâu nhất như tia γ. Chưa đúng vì tia bị chặn do mất năng lượng khi ion hoá, không phải do lỗ nhỏ; tia γ không phải hạt nhỏ mà là sóng điện từ.
+
+23 H 105 tu-phat
+Nghe mưa đếm nhịp
+* Bản ghi âm tiếng mưa hoặc bắp rang nổ, đồng hồ bấm giây.
+- Đếm số tiếng “tách” trong mỗi 5 giây, ghi 12 lần liên tiếp.
+- Tính trung bình, rồi gộp thành từng khoảng 15 giây và so độ dao động.
+? Khoảng thời gian dài hơn thì số đếm ổn định hơn hay thất thường hơn?
+= Ổn định hơn. Vì vậy đo phóng xạ yếu phải đếm trong thời gian dài.
+
+24 H 114 nha-may
+Chong chóng hơi nước
+* Ấm đun nước, chong chóng giấy bạc, kẹp dài. Giáo viên làm, học sinh quan sát.
+- Đun nước sôi, để hơi thổi vào chong chóng.
+- Đặt một chiếc đĩa lạnh phía sau để hứng hơi.
+? Chỉ ra phần ứng với lò, tua-bin và bộ ngưng tụ.
+= Ấm đun ứng với bộ sinh hơi, chong chóng là tua-bin, đĩa lạnh là bộ ngưng tụ. Nhà máy than và nhà máy hạt nhân chỉ khác nguồn nhiệt.
+
+24 H 116 y-hoc
+Tìm viên bi trong khối đất
+* Khối đất nặn to bằng nắm tay giấu một viên bi, que tăm, giấy vẽ ba mặt.
+- Chọc tăm nhẹ từ ba hướng, đo độ sâu chạm bi.
+- Vẽ vị trí viên bi trên ba mặt, suy ra chỗ của nó trong khối.
+? Vì sao máy PET phải có nhiều đầu dò quanh cơ thể?
+= Một hướng chỉ cho biết đường thẳng đi qua, nhiều hướng mới xác định được vị trí. Máy ghép tín hiệu từ mọi phía thành hình ba chiều.
+
+24 B 118 sinh-hoc
+Khoai để sáng, khoai để tối
+* Bốn củ khoai tây, hai hộp giấy, nhật kí theo dõi hai tuần.
+- Để hai củ ngoài sáng, hai củ trong hộp tối, cùng nhiệt độ phòng.
+- Cách hai ngày chụp ảnh, đếm số mầm.
+- Tìm hiểu xem khoai chiếu xạ mọc mầm thế nào, so với kết quả.
+? Kể ba cách làm chậm mọc mầm. Cách nào không cần hoá chất?
+= Để lạnh, dùng chất chống mầm, chiếu xạ. Để lạnh và chiếu xạ không cần hoá chất. Khoai mọc mầm chứa chất độc, không nên ăn.
+
+25 H 121 so-lieu
+Làm nguội cốc nước nóng
+* Cốc nước nóng, nhiệt kế, đồng hồ. Người lớn rót nước.
+- Ghi nhiệt độ phòng trước khi đo.
+- Cứ 2 phút đọc nhiệt độ nước một lần trong 30 phút.
+- Trừ nhiệt độ phòng khỏi mọi số đo rồi vẽ đồ thị.
+? Nếu không trừ nhiệt độ phòng thì đồ thị khác thế nào? Việc này giống bước nào khi đo phóng xạ?
+= Không trừ thì đường cong không tiến về 0. Trừ nhiệt độ phòng giống trừ phông nền.
+
+25 H 121 so-lieu
+Vẽ đồ thị bằng điện thoại
+* Điện thoại có bảng tính, Bảng 25.1 trong sách giáo khoa.
+- Nhập hai cột t và H.
+- Chèn biểu đồ phân tán, chọn đường xu hướng dạng hàm mũ.
+- Đọc hệ số trong phương trình, suy ra chu kì bán rã.
+? Đường xu hướng hàm mũ cho chu kì bao nhiêu? Vì sao khác với đọc ở đoạn đầu đồ thị?
+= Đường xu hướng qua mọi điểm cho chu kì khoảng 90 s, vì các điểm cuối bị phông nền kéo lên. Chỉ dùng các điểm đầu thì được khoảng 40 s.

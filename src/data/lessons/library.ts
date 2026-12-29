@@ -1,12 +1,12 @@
-import { MATERIAL_KINDS, type LessonCode, type MaterialKind } from "@/lib/lesson/types";
+import type { LessonCode } from "@/lib/lesson/types";
+import type { Shelf } from "@/lib/library/kinds";
 import { LESSON_LIST } from "./all";
 import { blockArt, type ArtName } from "./art";
 
-export type LibraryKind = MaterialKind | "in" | "ngoai";
-export const LIBRARY_KINDS: Record<LibraryKind, string> = { ...MATERIAL_KINDS, in: "Tài liệu in", ngoai: "Nguồn tham khảo ngoài" };
-export type LibraryItem = { title: string; about: string; lesson: LessonCode | "chung"; kind: LibraryKind; href: string; art: ArtName; external?: boolean };
+/** Hoạt động trong bài, tài liệu in và trang ngoài. Bộ dựng kho (scripts/kho/dung.mjs) đọc danh sách này rồi ghi vào mục lục chung. */
+export type LibraryItem = { title: string; about: string; lesson: LessonCode | "chung"; kind: Shelf; href: string; art: ArtName; external?: boolean };
 /** Hình đại diện của từng loại học liệu. */
-export const KIND_ART: Record<LibraryKind, ArtName> = { "hoat-hinh": "bia-23", "mo-phong": "lo-phan-ung", infographic: "infographic-tia", "cau-hoi": "quiz-nhanh", "bai-giang": "bai-giang", "du-lieu": "duong-phan-ra", "tu-duy": "so-do-tu-duy", "dong-vai": "hoi-dong", "tro-choi": "dau-truong", in: "phieu-in", ngoai: "nguon-ngoai" };
+export const KIND_ART: Record<Shelf, ArtName> = { "hoat-hinh": "bia-23", "mo-phong": "lo-phan-ung", infographic: "infographic-tia", "cau-hoi": "quiz-nhanh", "bai-giang": "bai-giang", "du-lieu": "duong-phan-ra", "tu-duy": "so-do-tu-duy", "dong-vai": "hoi-dong", "tro-choi": "dau-truong", in: "phieu-in", ngoai: "nguon-ngoai" };
 
 const EXTERNAL: LibraryItem[] = [
   { art: "phan-ra", title: "PhET: Alpha Decay", about: "Mô phỏng phân rã alpha của Đại học Colorado. Một hạt nhân hoặc nhiều hạt nhân cùng lúc.", lesson: "B23", kind: "ngoai", href: "https://phet.colorado.edu/en/simulations/alpha-decay", external: true },

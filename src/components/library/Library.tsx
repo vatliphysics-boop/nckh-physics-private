@@ -1,52 +1,108 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
-import { KIND_ART, LIBRARY, LIBRARY_KINDS, type LibraryKind } from "@/data/lessons/library";
+import { useSearchParams } from "next/navigation";
 import { Art } from "@/components/lesson/Art";
 import { Rich } from "@/components/lesson/Rich";
+import type { ArtName } from "@/data/lessons/art";
+import { KINDS, LEVELS, SHELF_ART, SHELVES, TOPICS, type Entry, type KindId, type Level, type Shelf, type TopicId } from "@/lib/library/kinds";
+import { minutesOf } from "@/lib/library/plan";
 import { LESSON_CODES } from "@/lib/lesson/types";
+import { basket, useBasket } from "./basket";
+import { ItemDialog } from "./ItemDialog";
+import { ENTRIES } from "./load";
 import styles from "./library.module.css";
 
 const fold = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
-const KINDS = Object.entries(LIBRARY_KINDS) as [LibraryKind, string][];
-/** Bộ lọc nằm trong địa chỉ trang, nên gửi link hay bấm nút lùi đều giữ đúng chỗ. */
-const url = (lesson: string, kind: string) => {
-  const query = new URLSearchParams({ ...(lesson && { bai: lesson }), ...(kind && { loai: kind }) }).toString();
-  return query ? `/hoc-lieu?${query}` : "/hoc-lieu";
-};
+/* Trong mỗi ngăn, phim trọn vẹn và hoạt động lớn của bài đứng trước các món nhỏ. Riêng ngăn câu hỏi thì câu rời đứng trước. */
+const whole = (e: Entry) => e.kind === "e" && e.shelf !== "cau-hoi" ? 0 : 1, SORTED = [...ENTRIES].sort((a, b) => whole(a) - whole(b));
+const WORDS = new Map(ENTRIES.map(e => [e.id, fold(`${e.title} ${e.about} ${KINDS[e.kind].name} ${SHELVES[e.shelf]} ${e.topic ? TOPICS[e.topic].name : ""}`)]));
+const SHELF_IDS = Object.keys(SHELVES) as Shelf[], STEP = 24;
+/** Món chữ: mặt thẻ in luôn câu hỏi, đọc lướt là chọn được. */
+const TEXT_KINDS = "ndslrpk";
+type Filter = { bai: string; loai: string; dang: string; muc: string; "chu-de": string; tim: string; "tat-ca": string; mon: string };
+const NAMES = ["bai", "loai", "dang", "muc", "chu-de", "tim", "tat-ca", "mon"] as const;
+const url = (filter: Partial<Filter>) => { const query = new URLSearchParams(NAMES.flatMap(name => filter[name] ? [[name, filter[name]]] : [])).toString(); return query ? `/hoc-lieu?${query}` : "/hoc-lieu"; };
 
-export function Library({ lesson, kind, all }: { lesson: string; kind: string; all: boolean }) {
-  const [search, setSearch] = useState("");
-  const inLesson = useMemo(() => LIBRARY.filter(item => !lesson || item.lesson === lesson || item.lesson === "chung"), [lesson]);
-  const words = fold(search.trim());
-  const shown = inLesson.filter(item => (!kind || item.kind === kind) && (!words || fold(`${item.title} ${item.about} ${LIBRARY_KINDS[item.kind]}`).includes(words)));
-  const gallery = !kind && !lesson && !words && !all;
-  return <div>
+export function Face({ entry, eager }: { entry: Entry; eager?: boolean }) {
+  /* eslint-disable-next-line @next/next/no-img-element -- hình nhỏ đã nén sẵn */
+  if (entry.art.startsWith("hn/")) return <span className={styles.nucleus}><img src={`/kho/hat-nhan/${entry.art.slice(3)}.webp`} alt="" width={360} height={360} loading={eager ? "eager" : "lazy"} decoding="async" /></span>;
+  /* eslint-disable-next-line @next/next/no-img-element -- hình nhỏ đã nén sẵn */
+  if (entry.art.startsWith("doan/")) return <span className={styles.shot} data-play><img src={`/kho/${entry.art}.webp`} alt="" width={480} height={270} loading={eager ? "eager" : "lazy"} decoding="async" /></span>;
+  if (TEXT_KINDS.includes(entry.kind)) return <span className={styles.words} data-kind={entry.kind} data-size={entry.title.length < 34 ? "l" : entry.title.length < 80 ? "m" : "s"}><span><Rich text={entry.title} /></span></span>;
+  return <span className={styles.shot}><Art name={entry.art as ArtName} plain eager={eager} wide="(max-width: 700px) 45vw, 280px" /></span>;
+}
+const place = (entry: Entry) => entry.lesson ? `Bài ${entry.lesson}` : "Cả chương";
+
+export function Library() {
+  const query = useSearchParams(), filter = Object.fromEntries(NAMES.map(name => [name, query.get(name) ?? ""])) as Filter;
+  const saved = useBasket(), chosen = new Set(saved.now.picks.map(p => p.id));
+  const [search, setSearch] = useState(filter.tim), words = fold(useDeferredValue(search).trim());
+  const lesson = Number(filter.bai.slice(1)) || 0, shelf = filter.loai in SHELVES ? filter.loai as Shelf : "";
+  const results = useRef<HTMLDivElement>(null);
+
+  /* Mỗi hàng lọc chỉ đưa ra lựa chọn còn món, nên không bao giờ bấm vào ngõ cụt. */
+  const inLesson = useMemo(() => SORTED.filter(e => !lesson || e.lesson === lesson || (e.lesson === 0 && e.kind !== "e")), [lesson]);
+  const inShelf = useMemo(() => inLesson.filter(e => !shelf || e.shelf === shelf), [inLesson, shelf]);
+  const kinds = useMemo(() => [...new Set(inShelf.map(e => e.kind))], [inShelf]), kind = kinds.includes(filter.dang as KindId) ? filter.dang : "";
+  const inKind = useMemo(() => inShelf.filter(e => !kind || e.kind === kind), [inShelf, kind]);
+  const topics = useMemo(() => (Object.keys(TOPICS) as TopicId[]).filter(t => inKind.some(e => e.topic === t)), [inKind]), topic = topics.includes(filter["chu-de"] as TopicId) ? filter["chu-de"] : "";
+  const levels = useMemo(() => (Object.keys(LEVELS) as Level[]).filter(l => inKind.some(e => e.level === l)), [inKind]), level = levels.includes(filter.muc as Level) ? filter.muc : "";
+  const shown = useMemo(() => inKind.filter(e => (!topic || e.topic === topic) && (!level || e.level === level) && (!words || words.split(/\s+/).every(w => WORDS.get(e.id)!.includes(w)))), [inKind, topic, level, words]);
+  const place_ = [filter.bai, shelf, kind, topic, level, words].join("|"), [more, setMore] = useState({ at: place_, count: STEP }), count = more.at === place_ ? more.count : STEP;
+  const gallery = !shelf && !lesson && !words && !kind && !topic && !level && !filter["tat-ca"];
+
+  const go = (next: Partial<Filter>, replace = false) => window.history[replace ? "replaceState" : "pushState"](null, "", url(next));
+  const link = (next: Partial<Filter>) => ({ href: url(next), onClick: (event: MouseEvent) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); go(next); } });
+  const base: Partial<Filter> = { bai: lesson ? `B${lesson}` : "", loai: shelf, tim: search };
+  const narrow = (part: Partial<Filter>) => go({ ...base, dang: kind, muc: level, "chu-de": topic, "tat-ca": "1", ...part });
+  const clear = () => { setSearch(""); go({}); };
+  /* Ghi từ khoá vào địa chỉ trang sau khi ngừng gõ, để nút lùi và link gửi đi giữ đúng chỗ. */
+  useEffect(() => { if (search === filter.tim) return; const wait = setTimeout(() => window.history.replaceState(null, "", url({ ...filter, tim: search, mon: "" })), 400); return () => clearTimeout(wait); });
+
+  const open = filter.mon && ENTRIES.find(e => e.id === filter.mon && !e.href), at = open ? shown.findIndex(e => e.id === open.id) : -1, steps = shown.filter(e => !e.href);
+  const here = { ...base, dang: kind, muc: level, "chu-de": topic, "tat-ca": gallery ? "" : "1" };
+  const beside = (by: number) => { const i = steps.findIndex(e => e.id === filter.mon), next = i < 0 ? undefined : steps[i + by]; return next && (() => go({ ...here, mon: next.id }, true)); };
+
+  return <div className={styles.library}>
     <div className={styles.filters}>
       <nav aria-label="Lọc theo bài" className={styles.pills}>
-        <Link href={url("", kind)} scroll={false} aria-current={!lesson ? "true" : undefined}>Cả chương</Link>
-        {LESSON_CODES.map(code => <Link key={code} href={url(code, kind)} scroll={false} aria-current={lesson === code ? "true" : undefined}>Bài {code.slice(1)}</Link>)}
+        <a {...link({ loai: shelf, tim: search, "tat-ca": gallery ? "" : "1" })} aria-current={!lesson ? "true" : undefined}>Cả chương</a>
+        {LESSON_CODES.map(code => <a key={code} {...link({ bai: code, loai: shelf, tim: search })} aria-current={lesson === Number(code.slice(1)) ? "true" : undefined}>Bài {code.slice(1)}</a>)}
       </nav>
-      <label className={styles.search}><span className="sr-only">Tìm học liệu</span><input type="search" value={search} placeholder="Tìm: chu kì, PET, thẻ…" onChange={event => setSearch(event.target.value)} /></label>
+      <label className={styles.search}><span className="sr-only">Tìm học liệu</span><input type="search" value={search} placeholder="Tìm: chu kì, PET, cobalt…" onChange={event => setSearch(event.target.value)} /></label>
     </div>
     {gallery ? <ul className={styles.kinds}>
-      {KINDS.map(([id, name], index) => <li key={id}><Link href={url("", id)}>
-        <Art name={KIND_ART[id]} plain eager={index < 4} wide="(max-width: 700px) 45vw, 280px" /><b>{name}</b><span>{LIBRARY.filter(item => item.kind === id).length} học liệu</span>
-      </Link></li>)}
-      <li><Link href="/hoc-lieu?tat-ca=1" className={styles.every}><b>{LIBRARY.length}</b><span>Xem tất cả học liệu</span></Link></li>
+      {SHELF_IDS.map((id, index) => <li key={id}><a {...link({ loai: id })}><Art name={SHELF_ART[id]} plain eager={index < 4} wide="(max-width: 700px) 45vw, 280px" /><b>{SHELVES[id]}</b><span>{ENTRIES.filter(e => e.shelf === id).length} học liệu</span></a></li>)}
+      <li><a {...link({ "tat-ca": "1" })} className={styles.every}><b>{ENTRIES.length.toLocaleString("vi-VN").replace(/\./g, " ")}</b><span>Xem tất cả học liệu</span></a></li>
     </ul> : <>
-      <nav aria-label="Lọc theo loại" className={styles.chips}>
-        <Link href={lesson ? url(lesson, "") : "/hoc-lieu?tat-ca=1"} scroll={false} aria-current={!kind ? "true" : undefined}>Mọi loại</Link>
-        {KINDS.filter(([id]) => id === kind || inLesson.some(item => item.kind === id)).map(([id, name]) => <Link key={id} href={url(lesson, id)} scroll={false} aria-current={kind === id ? "true" : undefined}>{name}</Link>)}
+      <nav aria-label="Lọc theo ngăn" className={styles.chips}>
+        <a {...link({ bai: base.bai, tim: search, "tat-ca": "1" })} aria-current={!shelf ? "true" : undefined}>Mọi ngăn</a>
+        {SHELF_IDS.filter(id => id === shelf || inLesson.some(e => e.shelf === id)).map(id => <a key={id} {...link({ bai: base.bai, loai: id, tim: search })} aria-current={shelf === id ? "true" : undefined}>{SHELVES[id]}</a>)}
       </nav>
-      <p className={styles.count} role="status">{shown.length} học liệu. <Link href="/hoc-lieu" onClick={() => setSearch("")}>Về các ngăn</Link></p>
-      <ul className={styles.cards}>{shown.map((item, index) => {
-        const body = <><span className={styles.shot}><Art name={item.art} plain eager={index < 4} wide="(max-width: 700px) 45vw, 280px" />{item.lesson !== lesson && <i>{item.lesson === "chung" ? "Cả chương" : `Bài ${item.lesson.slice(1)}`}</i>}</span>
-          <span className={styles.text}>{!kind && <small>{LIBRARY_KINDS[item.kind]}</small>}<b>{item.title}{item.external && <span className="sr-only"> (mở trang mới)</span>}</b><span><Rich text={item.about} /></span></span></>;
-        return <li key={`${item.href}-${item.title}`}>{item.external ? <a href={item.href} target="_blank" rel="noreferrer">{body}</a> : <Link href={item.href}>{body}</Link>}</li>;
-      })}</ul>
-      {!shown.length && <p className={styles.empty}>Chưa có học liệu nào khớp. Thử một từ ngắn hơn, hoặc <Link href="/hoc-lieu" onClick={() => setSearch("")}>quay về các ngăn</Link>.</p>}
+      <div className={styles.narrow}>
+        {kinds.length > 1 && <label><span>Dạng</span><select value={kind} onChange={event => narrow({ dang: event.target.value, muc: "", "chu-de": "" })}><option value="">Mọi dạng</option>{kinds.map(k => <option key={k} value={k}>{KINDS[k].name} ({inShelf.filter(e => e.kind === k).length})</option>)}</select></label>}
+        {topics.length > 1 && <label><span>Chủ đề</span><select value={topic} onChange={event => narrow({ "chu-de": event.target.value })}><option value="">Mọi chủ đề</option>{topics.map(t => <option key={t} value={t}>{TOPICS[t].name}</option>)}</select></label>}
+        {levels.length > 1 && <label><span>Mức độ</span><select value={level} onChange={event => narrow({ muc: event.target.value })}><option value="">Mọi mức độ</option>{levels.map(l => <option key={l} value={l}>{LEVELS[l]}</option>)}</select></label>}
+        <p role="status">{shown.length} học liệu. <a href="/hoc-lieu" onClick={event => { event.preventDefault(); clear(); }}>Về các ngăn</a></p>
+      </div>
+      <div ref={results}><ul className={styles.cards}>{shown.slice(0, count).map((entry, index) => {
+        const picked = chosen.has(entry.id), textual = TEXT_KINDS.includes(entry.kind), name = entry.href ? (entry.shelf === "in" || entry.shelf === "ngoai" ? "" : SHELVES[entry.shelf]) : KINDS[entry.kind].name;
+        const body = <><Face entry={entry} eager={index < 4} /><span className={styles.text}>
+          <small>{[name, !lesson && (name ? place(entry).toLowerCase() : place(entry))].filter(Boolean).join(", ")}</small>
+          {textual ? <span className={styles.topic}>{entry.topic && TOPICS[entry.topic].name}</span> : <><b><Rich text={entry.title} /></b><span className={styles.about}><Rich text={entry.about} /></span></>}
+        </span>{entry.level && <span className={styles.level}><span className="sr-only">Mức độ: </span>{LEVELS[entry.level]}</span>}</>;
+        return <li key={entry.id} data-picked={picked}>
+          {!entry.href ? <a {...link({ ...here, mon: entry.id })} className={styles.card}>{body}</a>
+            : /^https?:|\.(pdf|html)$/.test(entry.href) ? <a href={entry.href} target="_blank" rel="noreferrer" className={styles.card}>{body}<span className="sr-only"> (mở trang mới)</span></a> : <Link href={entry.href} className={styles.card}>{body}</Link>}
+          <button type="button" className={styles.add} aria-pressed={picked} onClick={() => basket.toggle(entry.id)}>{picked ? "Đã chọn" : "Chọn"}<span className="sr-only">: {entry.title}</span></button>
+        </li>;
+      })}</ul></div>
+      {shown.length > count && <p className={styles.more}><button type="button" onClick={() => setMore({ at: place_, count: count + STEP })}>Xem thêm {Math.min(STEP, shown.length - count)} món</button><span>Đang hiện {count} trong {shown.length}</span></p>}
+      {!shown.length && <p className={styles.empty}>Chưa có học liệu nào khớp. Thử một từ ngắn hơn, hoặc <a href="/hoc-lieu" onClick={event => { event.preventDefault(); clear(); }}>quay về các ngăn</a>.</p>}
     </>}
+    {!!chosen.size && <div className={styles.basket} role="region" aria-label="Bài dạy đang ghép"><p><b>{chosen.size} món</b><span>{minutesOf(saved.now.picks)} phút</span></p><Link href="/giao-vien/ghep-bai">Ghép thành bài dạy</Link></div>}
+    {open && <ItemDialog key={open.id} entry={open} picked={chosen.has(open.id)} onClose={() => go(here)} onBack={at >= 0 ? beside(-1) : undefined} onNext={at >= 0 ? beside(1) : undefined} />}
   </div>;
 }

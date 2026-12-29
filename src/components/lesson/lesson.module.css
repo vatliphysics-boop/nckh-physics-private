@@ -1,6 +1,7 @@
 /* Nội dung của từng bước. Khung trang nằm ở step.module.css. */
 .teacher { margin: 0 0 18px; padding: 14px 18px; border-radius: var(--radius-md); background: var(--gamma-soft); font-size: 1rem; }
 .teacher p { margin: 0 0 6px; font-size: 1rem; line-height: 1.6; }
+.teacher .swap { margin: 10px 0 0; } .swap a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .teacher ul { list-style: disc; margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: .9688rem; }
 
 /* ---------- Câu hỏi ---------- */
@@ -49,6 +50,31 @@ fieldset:disabled .option { cursor: default; }
 .field { margin: 14px 0; }
 .field label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 1.0625rem; line-height: 1.5; }
 .field textarea, .code textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--border-dark); border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-size: 1.0625rem; line-height: 1.6; resize: vertical; }
+.field input:not([type="radio"]) { width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid var(--border-dark); border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-size: 1.0625rem; }
+.field input:focus-visible { outline: 3px solid var(--beta-glow); outline-offset: 1px; }
+/* Mục tiêu, sổ lỗi: hai bước tự học ở đầu và cuối bài. */
+.goal { background: var(--bg-surface); border: 2px solid var(--text-primary); border-radius: 16px; padding: 22px; }
+.goal fieldset, .slips, .verdict { border: 0; margin: 0; padding: 0; min-width: 0; }
+.goal > h3 { margin: 0 0 6px; font-size: 1.25rem; line-height: 1.45; letter-spacing: 0; }
+.goal > p { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.6; }
+.slips legend { padding: 0; margin-bottom: 10px; font-size: 1.1875rem; font-weight: 600; line-height: 1.45; }
+.slips > label { display: flex; gap: 12px; align-items: flex-start; padding: 13px 16px; margin-bottom: 8px; border: 2px solid var(--border); border-radius: 12px; background: var(--bg-surface); cursor: pointer; }
+.slips > label:hover { border-color: var(--border-dark); }
+.slips > label[data-selected="true"] { border-color: var(--text-primary); background: var(--gamma-soft); }
+.slips input, .verdict input { width: 20px; height: 20px; margin: 3px 0 0; flex: none; accent-color: var(--text-primary); }
+.slips b { display: block; font-size: 1.0625rem; font-weight: 600; line-height: 1.45; }
+.slips small { display: block; margin-top: 2px; font-size: 1rem; line-height: 1.5; color: var(--text-secondary); }
+.turn s { color: var(--semantic-danger); text-decoration-thickness: 1.5px; }
+.turn i { margin: 0 8px; font-style: normal; }
+.turn em { display: inline-block; margin-left: 10px; font-style: normal; font-weight: 600; color: var(--semantic-danger); }
+.turn em[data-fixed="true"] { color: var(--semantic-success); }
+.verdict { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.verdict legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-size: 1.0625rem; }
+.recall + .recall { margin-top: 12px; }
+.recall .verdict legend { color: inherit; }
+.verdict label { color: var(--text-primary); display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 16px; border: 2px solid var(--border-dark); border-radius: 999px; background: var(--bg-surface); font-size: 1.0625rem; cursor: pointer; }
+.verdict label[data-selected="true"] { border-color: var(--text-primary); background: var(--gamma-soft); font-weight: 600; }
+.verdict input { margin: 0; }
 .score { font-size: 1.0625rem; }
 .score b { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; }
 .sub { margin: 26px 0 8px; font-size: 1.1875rem; letter-spacing: 0; }
