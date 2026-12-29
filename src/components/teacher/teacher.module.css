@@ -268,3 +268,5 @@
 .brief a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
 @media (max-width: 760px) { .brief li { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; } .brief a { min-height: 44px; } }
 @media print { .brief a { display: none; } .brief li { grid-template-columns: 34mm minmax(0, 1fr); } }
+.bandInner .starts { max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 0; }
+.starts a:last-child { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
