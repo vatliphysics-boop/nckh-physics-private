@@ -6,6 +6,7 @@ import { csvOf } from "@/lib/library/chart";
 import type { Item } from "@/lib/library/items";
 import { kindName, KINDS, kindUse, LEVELS, TOPICS, type Entry } from "@/lib/library/kinds";
 import { MODEL_IDS, MODELS, WAYS } from "@/lib/library/models";
+import { placesOf, readyHref } from "@/lib/library/ready";
 import { canChange } from "@/lib/library/own";
 import { plainText } from "@/lib/library/text";
 import { basket } from "./basket";
@@ -27,7 +28,7 @@ export function ItemDialog({ entry, picked, onClose, onBack, onNext }: { entry: 
   }, [onBack, onNext]);
   const copy = async (answers: boolean) => { if (!item) return; try { await navigator.clipboard.writeText(plainText(item, answers)); setNote(answers ? "Đã chép, có đáp án. Dán vào Word hay tin nhắn." : "Đã chép phần đề. Dán vào Word hay tin nhắn."); } catch { setNote("Máy không cho chép tự động. Thầy cô bôi đen rồi chép."); } };
   const done = (work: Promise<void>, good: string) => work.then(() => setNote(good), () => setNote("Chưa tải được. Thầy cô thử lại."));
-  const ways = WAYS[entry.kind] ?? {}, kind = KINDS[entry.kind], file = `${entry.id}-${entry.title}`, image = pictureOf(item);
+  const ways = WAYS[entry.kind] ?? {}, places = placesOf(entry.id), kind = KINDS[entry.kind], file = `${entry.id}-${entry.title}`, image = pictureOf(item);
   return <dialog ref={box} className={styles.dialog} aria-labelledby="ten-mon" onClose={onClose} onClick={event => { if (event.target === box.current) box.current?.close(); }}>
     <div className={styles.sheet} data-start tabIndex={-1}>
       <header><div><p>{[`${kindName(entry)}, ${entry.lesson ? `bài ${entry.lesson}` : "cả chương"}`, entry.topic && TOPICS[entry.topic].name, entry.level && `Mức ${LEVELS[entry.level]}`].filter(Boolean).join(". ")}</p><h2 id="ten-mon" className={"ndsp".includes(entry.kind) ? "sr-only" : undefined}><Rich text={entry.title} /></h2></div>
@@ -35,7 +36,8 @@ export function ItemDialog({ entry, picked, onClose, onBack, onNext }: { entry: 
       <div className={styles.body}>
         {item ? <ItemBody item={item} art={entry.art} mode="xem" open={open} value={value} onValue={setValue} /> : failed ? <p role="alert">Chưa tải được món này. Kiểm tra mạng rồi <button type="button" onClick={retry}>thử lại</button>.</p> : !ready && <p role="status">Đang mở…</p>}
         {item && <section className={styles.usage}><p><b>Cách dùng.</b> {kindUse(entry)}{item.trang > 0 && ` Sách giáo khoa trang ${item.trang}.`}</p>
-          {Object.keys(ways).length > 0 && <ul>{MODEL_IDS.filter(id => ways[id]).map(id => <li key={id}><a href={`/giao-vien/kieu-day#${id}`} target="_blank" rel="noreferrer">{MODELS[id].name}</a>: {ways[id]}</li>)}</ul>}</section>}
+          {Object.keys(ways).length > 0 && <ul>{MODEL_IDS.filter(id => ways[id]).map(id => <li key={id}><a href={`/giao-vien/kieu-day#${id}`} target="_blank" rel="noreferrer">{MODELS[id].name}</a>: {ways[id]}</li>)}</ul>}
+          {places.length === 1 && <p><b>Đã xếp sẵn trong bài dạy</b> <a href={readyHref(places[0])} target="_blank" rel="noreferrer">Bài {places[0].lesson}: {MODELS[places[0].kieu].name.toLowerCase()}, bản {places[0].version + 1}</a>.</p>}</section>}
       </div>
       <footer>
         {item && hasAnswer(item) && <button type="button" className={styles.reveal} aria-pressed={open} onClick={() => setOpen(!open)}>{open ? "Cất đáp án" : "Hiện đáp án"}</button>}

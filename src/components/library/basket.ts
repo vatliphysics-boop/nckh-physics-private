@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { cleanOwn, freshId, type Own } from "@/lib/library/own";
-import { addPicks, EMPTY_PLAN, kindOfPick, MAX_PICKS, shift, shiftBlock, type Pick, type Plan } from "@/lib/library/plan";
+import { addPicks, EMPTY_PLAN, kindOfPick, MAX_PICKS, settle, shift, shiftBlock, unstep, type Pick, type Plan } from "@/lib/library/plan";
 import type { Stage } from "@/lib/lesson/types";
 
 /** Bài dạy đang ghép và các bài đã cất, nằm trong máy của giáo viên. */
@@ -23,7 +23,7 @@ const subscribe = (f: () => void) => {
 };
 export const useBasket = () => useSyncExternalStore(subscribe, read, () => EMPTY);
 
-const edit = (change: (picks: Pick[]) => Pick[]) => { const saved = read(); write({ ...saved, now: { ...saved.now, picks: change(saved.now.picks) } }); };
+const edit = (change: (picks: Pick[]) => Pick[]) => { const saved = read(); write({ ...saved, now: { ...saved.now, picks: settle(change(saved.now.picks)) } }); };
 const remember = (own: Own) => { const saved = read(), text = JSON.stringify(own), name = String(own.ten || own.cau); write({ ...saved, mine: [own, ...saved.mine.filter(x => JSON.stringify(x) !== text && !(x.loai === own.loai && String(x.ten || x.cau) === name))].slice(0, 150) }); };
 export const basket = {
   /** Ghi lại mọi thứ đang có, trả về cách quay lại đúng lúc này. Dùng cho nút Lấy lại. */
@@ -36,12 +36,12 @@ export const basket = {
   /** Thay nội dung một món. Sửa món của kho thì món gốc trong kho không đổi. */
   change: (id: string, own: Own) => { edit(picks => picks.map(p => p.id !== id ? p : p.own ? { ...p, own } : { ...p, id: freshId(picks.map(x => x.id)) || p.id, own })); if (!own.goc) remember(own); },
   forget: (index: number) => { const saved = read(); write({ ...saved, mine: saved.mine.filter((_, i) => i !== index) }); },
-  model: (kieu: string | undefined) => { const saved = read(); write({ ...saved, now: { ...saved.now, kieu } }); },
+  model: (kieu: string | undefined) => { const saved = read(); write({ ...saved, now: { ...saved.now, kieu, picks: saved.now.kieu === kieu ? saved.now.picks : unstep(saved.now.picks) } }); },
   remove: (...ids: string[]) => edit(picks => picks.filter(p => !ids.includes(p.id))),
   move: (id: string, by: -1 | 1) => edit(picks => shift(picks, id, by)),
   /** Dời cả bộ câu hỏi chứa món này. */
   moveSet: (id: string, by: -1 | 1) => edit(picks => shiftBlock(picks, id, by)),
-  stage: (ids: string[], stage: Stage) => edit(picks => [...picks.filter(p => !ids.includes(p.id)), ...picks.filter(p => ids.includes(p.id)).map(p => ({ ...p, stage }))]),
+  stage: (ids: string[], stage: Stage) => edit(picks => [...picks.filter(p => !ids.includes(p.id)), ...picks.filter(p => ids.includes(p.id)).map(p => { const moved = { ...p, stage }; if (p.stage !== stage) delete moved.step; return moved; })]),
   minutes: (id: string, minutes: number) => edit(picks => picks.map(p => p.id === id ? { ...p, minutes } : p)),
   name: (name: string) => { const saved = read(); write({ ...saved, now: { ...saved.now, name } }); },
   open: (plan: Plan) => write({ ...read(), now: plan }),

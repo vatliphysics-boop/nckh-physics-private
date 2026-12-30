@@ -10,16 +10,14 @@ import teacher from "@/components/teacher/teacher.module.css";
 import { COVER } from "@/data/lessons/art";
 import type { Item } from "@/lib/library/items";
 import { kindName, type Entry } from "@/lib/library/kinds";
-import { composeModel, isModel, MODEL_IDS, MODELS, type ModelId, type ModelStep } from "@/lib/library/models";
+import { composeModel, isModel, MODEL_IDS, MODELS, stepsIn, type ModelId } from "@/lib/library/models";
 import { canChange } from "@/lib/library/own";
 import { formsIn } from "@/lib/library/bank";
-import { blocksOf, cleanMinutes, compose, decodePlan, kindIdOf, minutesOf, planLink, RECIPES, samePlan as same, STAGE_IDS, type Pick } from "@/lib/library/plan";
-import type { Sheet } from "@/lib/library/plan-docx";
+import { blocksOf, cleanMinutes, compose, decodePlan, kindIdOf, minutesOf, planLink, RECIPES, samePlan as same, STAGE_IDS, type Block, type Pick } from "@/lib/library/plan";
+import { readyPlan, VERSIONS, type ReadyLesson } from "@/lib/library/ready";
 import { STAGES, type LessonCode, type Stage } from "@/lib/lesson/types";
-import { createWordDownload, startWordDownload } from "@/lib/word-download";
 import { basket, useBasket } from "./basket";
-import { toPng } from "./download";
-import { pictureOf } from "./picture";
+import { planWord } from "./plan-word";
 import { ItemDialog } from "./ItemDialog";
 import { Face } from "./Library";
 import { ALL_ENTRIES, entryOf, entryOfPick, loadPicks, useHash } from "./load";
@@ -35,28 +33,18 @@ export function PlanBuilder() {
   /* writing: đang soạn món mới cho giai đoạn nào. fixing: đang sửa lời món nào. frame: kiểu dạy chọn trước khi lấy bài mẫu. */
   const [writing, setWriting] = useState<Stage | null>(null), [fixing, setFixing] = useState<{ pick: Pick; from?: { entry: Entry; item: Item } } | null>(null), [frame, setFrame] = useState<ModelId | "">(isModel(query.get("kieu")) && !query.get("mon") ? query.get("kieu") as ModelId : "");
   const asked = isModel(query.get("kieu")) && !query.get("mon") ? query.get("kieu") as ModelId : null, offer = asked && picks.length > 0 && plan.kieu !== asked && !skip;
-  const model = isModel(plan.kieu) ? MODELS[plan.kieu] : null, stepsIn = (stage: Stage) => ((model?.steps ?? []) as ModelStep[]).filter(s => s.stage === stage);
+  const model = isModel(plan.kieu) ? MODELS[plan.kieu] : null;
   const origin = typeof window === "undefined" ? "" : window.location.origin, link = planLink(`${origin}${tuGoc("/bai-day")}`, plan, inOrder ? "" : "&mo=1"), known = saved.kept.some(k => same(k, plan));
   const waiting = sent.picks.length > 0 && !skip && !same(sent, plan);
   /** Lỡ tay thì lấy lại được: ghi lại bài trước khi bỏ món, đổi bộ hay xoá bài đã cất. */
   const undoable = (text: string, act: () => void) => { const restore = basket.mark(); act(); setBack({ text, restore }); };
-  const start = (index: number, next = 0, kieu: string | undefined = frame || undefined) => { setRecipe(index); setSeed(next); basket.open(isModel(kieu) ? composeModel(ALL_ENTRIES, RECIPES[index].lesson, kieu, next) : compose(ALL_ENTRIES, RECIPES[index], next)); setNote(""); };
+  const start = (index: number, next = 0, kieu: string | undefined = frame || undefined) => { setRecipe(index); setSeed(next); basket.open(!isModel(kieu) ? compose(ALL_ENTRIES, RECIPES[index], next) : next < VERSIONS.length ? readyPlan(RECIPES[index].lesson as ReadyLesson, kieu, next) : composeModel(ALL_ENTRIES, RECIPES[index].lesson, kieu, next)); setNote(""); };
   /** Sửa lời một món. Món của kho thì phải có nội dung gốc trong tay mới biết đổi chỗ nào. */
   const rewrite = async (pick: Pick) => { const source = pick.own?.goc ?? (pick.own ? "" : pick.id), entry = source ? entryOf(source) : undefined; if (!entry) { setFixing({ pick }); return; } try { const items = await loadPicks([{ ...pick, id: source, own: undefined }]); if (items[source]) setFixing({ pick, from: { entry, item: items[source] } }); } catch { setNote("Chưa mở được món này. Kiểm tra mạng rồi thử lại."); } };
   const copy = async (text: string, done: string) => { try { await navigator.clipboard.writeText(text); setNote(done); } catch { setNote(`Chép tay link này: ${text}`); } };
   async function word(forTeacher: boolean) {
     setBusy(true); setNote("");
-    try {
-      const [{ Packer }, { planDocx }, items] = await Promise.all([import("docx"), import("@/lib/library/plan-docx"), loadPicks(picks)]), sheets = new Map<string, Sheet>();
-      for (const pick of picks) {
-        const entry = entryOfPick(pick); if (!entry) continue;
-        const item = items[pick.id], from = pictureOf(item, forTeacher);
-        const image = from ? await toPng(from.src, from.wide).then(async x => ({ data: await x.blob.arrayBuffer(), width: x.width, height: x.height }), () => undefined) : undefined;
-        sheets.set(pick.id, { entry, item, minutes: pick.minutes, picture: image });
-      }
-      startWordDownload(await createWordDownload(await Packer.toBlob(await planDocx(plan, sheets, forTeacher, origin)), forTeacher ? "Bai-day-ban-giao-vien.docx" : "Phieu-hoc-tap.docx"));
-      setNote("Đã tạo tệp Word. Xem trong mục Tải xuống của máy.");
-    } catch { setNote("Chưa tạo được tệp. Kiểm tra mạng rồi thử lại."); }
+    try { await planWord(plan, forTeacher); setNote("Đã tạo tệp Word. Xem trong mục Tải xuống của máy."); } catch { setNote("Chưa tạo được tệp. Kiểm tra mạng rồi thử lại."); }
     finally { setBusy(false); }
   }
 
@@ -80,7 +68,7 @@ export function PlanBuilder() {
     {!picks.length ? <>
       <h2 className={styles.title}>Lấy một bài mẫu rồi sửa</h2>
       <p className={teacher.note}>Bấm một bài, web chọn sẵn món để học ở nhà, trên lớp trong 45 phút và sau giờ. Món nào không hợp thì bỏ, thay, hoặc viết lại theo ý thầy cô.</p>
-      <div className={styles.frame}><label><span>Kiểu dạy</span><select value={frame} onChange={event => setFrame(event.target.value as ModelId | "")}><option value="">Một tiết thông thường</option>{MODEL_IDS.map(id => <option key={id} value={id}>{MODELS[id].name}</option>)}</select></label><p>{frame ? <>{MODELS[frame].line} <Link href={`/giao-vien/kieu-day#${frame}`}>Làm thế nào?</Link></> : <Link href="/giao-vien/kieu-day">Chín kiểu lớp học đảo ngược khác nhau ở đâu?</Link>}</p></div>
+      <div className={styles.frame}><label><span>Kiểu dạy</span><select value={frame} onChange={event => setFrame(event.target.value as ModelId | "")}><option value="">Một tiết thông thường</option>{MODEL_IDS.map(id => <option key={id} value={id}>{MODELS[id].name}</option>)}</select></label><p>{frame ? <>{MODELS[frame].line} <Link href={`/giao-vien/kieu-day#${frame}`}>Làm thế nào?</Link></> : <Link href="/giao-vien/kieu-day">Mười hai kiểu lớp học đảo ngược khác nhau ở đâu?</Link>}</p></div>
       <ul className={styles.recipes}>{RECIPES.map((r, i) => <li key={r.lesson}><button type="button" onClick={() => start(i)}><Art name={COVER[`B${r.lesson}` as LessonCode]} plain eager wide="(max-width: 700px) 45vw, 230px" /><b>Bài {r.lesson}</b><span>{frame ? MODELS[frame].name : "một tiết 45 phút"}</span></button></li>)}</ul>
       <h2 className={styles.title}>Hoặc bắt đầu từ trang trắng</h2>
       <ul className={styles.blank}><li><button type="button" onClick={() => setWriting("trong")}><b>Tự viết món đầu tiên</b><span>Câu hỏi, lời dặn, video của thầy cô</span></button></li><li><Link href="/hoc-lieu"><b>Chọn từng món trong kho</b><span>Bấm Chọn, rồi quay lại đây xếp thứ tự</span></Link></li></ul>
@@ -89,10 +77,8 @@ export function PlanBuilder() {
         <label className={styles.name}><span>Tên bài dạy</span><input value={plan.name} maxLength={80} placeholder="Ví dụ: Ôn chu kì bán rã, 12A1" onChange={event => basket.name(event.target.value)} /></label>
         <div className={styles.frame}><label><span>Gợi ý theo kiểu dạy</span><select value={isModel(plan.kieu) ? plan.kieu : ""} onChange={event => basket.model(event.target.value || undefined)}><option value="">Không cần gợi ý</option>{MODEL_IDS.map(id => <option key={id} value={id}>{MODELS[id].name}</option>)}</select></label><p>{model && <>{model.line} <Link href={`/giao-vien/kieu-day#${plan.kieu}`}>Xem kiểu này</Link></>}{recipe !== null && <button type="button" onClick={() => undoable("Đã đổi sang bộ khác.", () => start(recipe, seed + 1, plan.kieu))}>Đổi bộ món khác</button>}</p></div>
         <p className={styles.jump}><a href="#dung">{picks.length} món, {minutesOf(picks)} phút. Tới phần chiếu và gửi lớp</a></p>
-        {STAGE_IDS.map(id => { const stage = STAGES.find(s => s.id === id)!, list = picks.filter(p => p.stage === id), blocks = blocksOf(list); return <section key={id} className={styles.slot} aria-label={stage.name}>
-          <h2>{stage.name}<span>{list.length ? `${minutesOf(picks, id)} phút` : "chưa có món"}</span></h2>
-          {stepsIn(id).length > 0 && <ul className={styles.hints}>{stepsIn(id).map(s => <li key={s.name}><b>{s.name}.</b> {s.how}</li>)}</ul>}
-          <ol>{blocks.map((block, i) => { const first = block.picks[0]; if (!block.set) return row(first, i, blocks.length); const ids = block.picks.map(p => p.id), open = ids.includes(wide ?? ""), about = `Bộ ${ids.length} câu hỏi`; return <li key={`bo-${first.id}`} data-set data-open={open || undefined}>
+        {STAGE_IDS.map(id => { const stage = STAGES.find(s => s.id === id)!, list = picks.filter(p => p.stage === id), blocks = blocksOf(list), steps = stepsIn(plan.kieu, id), stepped = steps.length > 0 && list.some(p => p.step !== undefined);
+          const show = (block: Block, i: number) => { const first = block.picks[0]; if (!block.set) return row(first, i, blocks.length); const ids = block.picks.map(p => p.id), open = ids.includes(wide ?? ""), about = `Bộ ${ids.length} câu hỏi`; return <li key={`bo-${first.id}`} data-set data-open={open || undefined}>
             <div className={styles.thumb}><Art name="quiz-nhanh" plain wide="150px" /></div>
             <div className={styles.what}><small>{formsIn(block.picks.map(kindIdOf))}</small><button type="button" aria-expanded={open} onClick={() => setWide(open ? null : first.id)}>Bộ câu hỏi: {ids.length} câu</button></div>
             <button type="button" className={styles.unfold} aria-expanded={open} aria-label={`${open ? "Thu gọn" : "Mở"} ${about}, ${minutesOf(block.picks)} phút`} onClick={() => setWide(open ? null : first.id)}><small>{minutesOf(block.picks)} phút</small>{open ? "Thu gọn" : "Mở ra"}</button>
@@ -103,7 +89,11 @@ export function PlanBuilder() {
               <button type="button" aria-label={`Bỏ ${about}`} onClick={() => undoable(`Đã bỏ ${ids.length} câu.`, () => basket.remove(...ids))}>Bỏ cả bộ</button>
             </div>
             {open && <ol className={styles.inner}>{block.picks.map((pick, k) => row(pick, k, ids.length))}</ol>}
-          </li>; })}</ol>
+          </li>; };
+          return <section key={id} className={styles.slot} aria-label={stage.name}>
+          <h2>{stage.name}<span>{list.length ? `${minutesOf(picks, id)} phút` : "chưa có món"}</span></h2>
+          {!stepped && steps.length > 0 && <ul className={styles.hints}>{steps.map(s => <li key={s.name}><b>{s.name}.</b> {s.how}</li>)}</ul>}
+          {stepped ? steps.map((s, k) => { const inside = blocks.flatMap((block, i) => Math.min(block.picks[0].step ?? 0, steps.length - 1) === k ? [show(block, i)] : []); return <div key={s.name} className={styles.step}><p><b>{s.name}.</b> {s.how}</p>{inside.length ? <ol>{inside}</ol> : <p className={styles.none}>Bước này chưa có món.</p>}</div>; }) : <ol>{blocks.map(show)}</ol>}
           <p className={styles.write}><button type="button" aria-label={`Tự viết một món cho phần ${stage.name.toLowerCase()}`} onClick={() => setWriting(id)}>Tự viết một món</button></p>
         </section>; })}
         <p className={styles.addMore}><Link href="/hoc-lieu?tat-ca=1">Thêm món từ kho</Link></p>

@@ -39,7 +39,7 @@ export const build = () => [
     ["Câu bốn lựa chọn", "Viết câu hỏi, rồi 4 phương án mỗi dòng một phương án, độ dài gần bằng nhau. Dòng cuối ghi phương án đúng và lời giải dưới 40 từ."],
     ["Câu đúng sai", "Viết một câu dẫn và 4 ý, mỗi dòng một ý, cuối dòng ghi Đ hoặc S kèm lí do dưới 20 từ."],
     ["Tình huống", "Viết tình huống dưới 90 từ, 3 câu hỏi mỗi dòng một câu, rồi gợi ý trả lời. Số liệu giả định thì ghi rõ là giả định."]]),
-  p("Chưa biết sắp các món theo trình tự nào thì mở trang **Chín kiểu lớp học đảo ngược**, chọn một kiểu làm gợi ý rồi đổi theo ý mình.", { before: 60 }),
+  p("Chưa biết sắp các món theo trình tự nào thì mở trang **Bài dạy dựng sẵn**, chọn một trong mười hai kiểu, lấy một bản làm khung rồi thay món theo ý mình.", { before: 60 }),
   h1("5. Lỗi thật đã gặp khi làm bộ học liệu này"),
   p("Các lỗi dưới đây được phát hiện khi rà lại bộ học liệu của đề tài. Ghi lại để thầy cô biết nên nhìn vào đâu."),
   T([5.4, 5.2, 5.9], [["Lỗi", "Phát hiện bằng cách nào", "Đã sửa thế nào"],

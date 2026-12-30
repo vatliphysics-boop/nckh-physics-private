@@ -49,3 +49,15 @@ Trên web, mọi câu hỏi (chọn đáp án, đúng sai, trả lời ngắn, g
 ## Không đưa vào kho
 
 Câu hỏi và số liệu của đề đo thực nghiệm (TH-A, TH-B, VL-A, VL-B). Kho mở cho mọi học sinh, nên trùng là lộ đề. `tests/library.test.ts` chặn việc này.
+
+## Bài dạy dựng sẵn
+
+`bai-dung-san.mjs` chia hết học liệu của từng bài cho mười hai kiểu dạy (`src/lib/library/models.ts`), mỗi kiểu ba bản, ghi ra `src/data/kho/bai-dung-san.json`. Thêm, bớt hay đổi mã món trong kho thì chạy lại sau `dung.mjs`, khoảng 40 giây:
+
+```sh
+node --experimental-strip-types --import ./scripts/test-resolver.mjs scripts/kho/bai-dung-san.mjs
+```
+
+- Món nào của bài cũng nằm trong đúng một bản. Chỉ ba video và phiếu ra về được dùng lại. Bài 25 là bài ôn nên mượn thêm món của bốn bài trước.
+- Mỗi bản: một video, vài câu kiểm tra mức Biết, Hiểu trước giờ, đúng 45 phút trên lớp, chạm đủ các phần chính của bài.
+- Mỗi bước nhận loại món nào, bao nhiêu món, bao nhiêu phút: xem `FRAME` ở đầu tệp. `tests/bai-dung-san.test.ts` canh các luật trên.

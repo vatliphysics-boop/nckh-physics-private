@@ -3,7 +3,7 @@ import { ID, KINDS, type Entry, type KindId } from "./kinds";
 import { isOwnId, packOwn, unpackOwn, type Own } from "./own";
 
 /** Bài dạy thầy cô tự ghép từ kho: tên bài và danh sách món theo ba giai đoạn. */
-export type Pick = { id: string; stage: Stage; minutes: number; /** Món thầy cô tự soạn hoặc đã sửa; món nguyên bản của kho thì không có. */ own?: Own };
+export type Pick = { id: string; stage: Stage; minutes: number; /** Thứ tự bước trong giai đoạn, đếm từ 0, theo các bước của kiểu dạy. Bài không chia bước thì không có. */ step?: number; /** Món thầy cô tự soạn hoặc đã sửa; món nguyên bản của kho thì không có. */ own?: Own };
 export type Plan = { name: string; picks: Pick[]; /** Kiểu dạy thầy cô chọn làm khung, xem models.ts. */ kieu?: string };
 export const STAGE_IDS: Stage[] = ["truoc", "trong", "sau"];
 export const MAX_PICKS = 60;
@@ -17,9 +17,9 @@ export const cleanMinutes = (value: unknown) => Math.max(1, Math.min(180, Math.r
 export const minutesOf = (picks: Pick[], stage?: Stage) => picks.filter(p => !stage || p.stage === stage).reduce((sum, p) => sum + p.minutes, 0);
 
 /** Cả bài dạy nằm gọn trong đường link, nên gửi cho lớp hay cho đồng nghiệp đều không cần tài khoản.
- * Dạng: mon=k301.c304-m301.n312_3-r302. Dấu gạch ngăn ba giai đoạn, dấu gạch dưới là số phút khác mặc định. */
+ * Dạng: mon=k301.c304-m301*n312_3.n315-r302. Dấu gạch ngăn ba giai đoạn, dấu sao ngăn các bước, dấu gạch dưới là số phút khác mặc định. */
 export function encodePlan({ name, picks, kieu }: Plan) {
-  const part = (stage: Stage) => picks.filter(p => p.stage === stage).map(p => !p.own && p.minutes === kindOf(p.id).minutes ? p.id : `${p.id}_${p.minutes}`).join(".");
+  const part = (stage: Stage) => { let text = "", at = 0; for (const p of picks.filter(x => x.stage === stage)) { const one = !p.own && p.minutes === kindOf(p.id).minutes ? p.id : `${p.id}_${p.minutes}`, on = Math.max(at, p.step ?? at); text += `${"*".repeat(on - at) || (text ? "." : "")}${one}`; at = on; } return text; };
   const query = new URLSearchParams({ mon: STAGE_IDS.map(part).join("-"), ...(name.trim() && { ten: name.trim().slice(0, 80) }), ...(kieu && { kieu }) });
   return query.toString();
 }
@@ -30,25 +30,28 @@ export const samePlan = (a: Plan, b: Plan) => planLink("", a) === planLink("", b
 export function decodePlan(query: URLSearchParams, hash = ""): Plan {
   const own = unpackOwn(new URLSearchParams(hash).get("r") ?? "");
   const seen = new Set<string>(), parts = (query.get("mon") ?? "").split("-").slice(0, 3);
-  const picks = parts.flatMap((part, index) => part.split(".").flatMap((text): Pick[] => {
+  const stepped = parts.some(part => part.includes("*"));
+  const picks = parts.flatMap((part, index) => part.split("*").flatMap((group, step) => group.split(".").flatMap((text): Pick[] => {
     const [id, minutes] = text.split("_");
     if (!isItemId(id) || seen.has(id) || (isOwnId(id) && !own[id])) return [];
     seen.add(id);
     /* Link chỉ có một phần, không gạch nối: dùng giai đoạn mặc định của từng món. */
-    return [{ ...newPick(id), ...(parts.length > 1 && { stage: STAGE_IDS[index] }), ...(minutes && { minutes: cleanMinutes(minutes) }), ...(own[id] && { own: own[id] }) }];
-  })).slice(0, MAX_PICKS);
+    return [{ ...newPick(id), ...(parts.length > 1 && { stage: STAGE_IDS[index] }), ...(minutes && { minutes: cleanMinutes(minutes) }), ...(stepped && { step: Math.min(step, 9) }), ...(own[id] && { own: own[id] }) }];
+  }))).slice(0, MAX_PICKS);
   const kieu = /^[a-z-]{3,24}$/.test(query.get("kieu") ?? "") ? query.get("kieu")! : undefined;
-  return { name: (query.get("ten") ?? "").slice(0, 80), picks: STAGE_IDS.flatMap(stage => picks.filter(p => p.stage === stage)), ...(kieu && { kieu }) };
+  /* Link gửi lớp từ bài dựng sẵn không mang tên bài, chỉ mang số bài, cho ngắn và dễ quét. */
+  const bai = /^2[1-5]$/.test(query.get("bai") ?? "") ? `Bài ${query.get("bai")}` : "";
+  return { name: (query.get("ten") || bai).slice(0, 80), picks: STAGE_IDS.flatMap(stage => picks.filter(p => p.stage === stage)), ...(kieu && { kieu }) };
 }
 
 /** Câu luyện tập đứng liền nhau trong cùng giai đoạn thì thành một bộ câu hỏi. Khởi động và ra về có chỗ riêng trong tiết nên đứng riêng. */
 const PRACTICE = "ndsjplf";
 const isPractice = (pick: Pick) => PRACTICE.includes(kindIdOf(pick));
 export type Block = { picks: Pick[]; set: boolean };
-/** Chia danh sách món của một giai đoạn thành từng khối: một món đứng riêng, hoặc một bộ câu hỏi. */
+/** Chia danh sách món của một giai đoạn thành từng khối: một món đứng riêng, hoặc một bộ câu hỏi. Câu của hai bước khác nhau không gộp. */
 export function blocksOf(picks: Pick[]): Block[] {
   const out: Block[] = [];
-  for (const pick of picks) { const last = out.at(-1)?.picks; if (last && isPractice(pick) && isPractice(last[0]) && last[0].stage === pick.stage) last.push(pick); else out.push({ picks: [pick], set: false }); }
+  for (const pick of picks) { const last = out.at(-1)?.picks; if (last && isPractice(pick) && isPractice(last[0]) && last[0].stage === pick.stage && last[0].step === pick.step) last.push(pick); else out.push({ picks: [pick], set: false }); }
   return out.map(({ picks: list }) => ({ picks: list, set: list.length > 1 }));
 }
 /** Thêm món vào bài. Câu hỏi thì vào ngay sau câu cuối của bộ đang có, nên các câu luôn nằm chung một chỗ. */
@@ -58,16 +61,26 @@ export function addPicks(picks: Pick[], ids: string[]): Pick[] {
     if (next.length >= MAX_PICKS || next.some(p => p.id === id)) continue;
     const pick = newPick(id); if (!isPractice(pick)) { next = [...next, pick]; continue; }
     const own = next.findLastIndex(p => isPractice(p) && p.stage === pick.stage), at = own >= 0 ? own : next.findLastIndex(isPractice);
-    next = at < 0 ? [...next, { ...pick, stage: "trong" }] : [...next.slice(0, at + 1), { ...pick, stage: next[at].stage }, ...next.slice(at + 1)];
+    next = at < 0 ? [...next, { ...pick, stage: "trong" }] : [...next.slice(0, at + 1), { ...pick, stage: next[at].stage, ...(next[at].step !== undefined && { step: next[at].step }) }, ...next.slice(at + 1)];
   }
-  return next;
+  return settle(next);
 }
+/** Bài có chia bước thì món nào cũng phải thuộc một bước, và các bước đi theo thứ tự. Món mới thêm vào thì theo bước của món đứng trước. */
+export function settle(picks: Pick[]): Pick[] {
+  if (!picks.some(p => p.step !== undefined)) return picks;
+  const last: Partial<Record<Stage, number>> = {};
+  return picks.map(p => { const step = Math.max(p.step ?? last[p.stage] ?? 0, last[p.stage] ?? 0); last[p.stage] = step; return p.step === step ? p : { ...p, step }; });
+}
+/** Bỏ dấu chia bước, dùng khi thầy cô đổi sang kiểu dạy khác. */
+export const unstep = (picks: Pick[]): Pick[] => picks.map(p => { const rest = { ...p }; delete rest.step; return rest; });
 const reorder = (picks: Pick[], stage: Stage, order: Pick[]) => { let i = 0; return picks.map(p => p.stage === stage ? order[i++] : p); };
 /** Dời cả khối lên hay xuống trong cùng giai đoạn. */
 export function shiftBlock(picks: Pick[], id: string, by: -1 | 1): Pick[] {
   const stage = picks.find(p => p.id === id)?.stage; if (!stage) return picks;
   const blocks = blocksOf(picks.filter(p => p.stage === stage)), from = blocks.findIndex(b => b.picks.some(p => p.id === id)), to = from + by;
   if (to < 0 || to >= blocks.length) return picks;
+  /* Ở đầu hay cuối một bước: dời qua bước bên cạnh, chưa vượt món nào. */
+  const near = blocks[to].picks[0].step, mine = blocks[from].picks; if (near !== mine[0].step) return picks.map(p => mine.includes(p) ? { ...p, step: near } : p);
   [blocks[from], blocks[to]] = [blocks[to], blocks[from]];
   return reorder(picks, stage, blocks.flatMap(b => b.picks));
 }

@@ -8,6 +8,7 @@ import { canCheck, gradeItem } from "@/lib/library/check";
 import { isDone, NEED_TEXT, needOf } from "@/lib/library/gate";
 import type { Item } from "@/lib/library/items";
 import { kindName, KINDS, type Entry } from "@/lib/library/kinds";
+import { stepOf } from "@/lib/library/models";
 import { blocksOf, decodePlan, minutesOf, type Pick } from "@/lib/library/plan";
 import { STAGES } from "@/lib/lesson/types";
 import { Face } from "./Library";
@@ -37,7 +38,8 @@ export function PlanPlayer() {
   const query = useSearchParams(), hash = useHash(), asked = query.toString(), alive = useSyncExternalStore(still, () => true, () => false), plan = useMemo(() => decodePlan(new URLSearchParams(asked), hash), [asked, hash]), present = query.get("xem") === "chieu";
   const { picks, entries, key, lost } = useMemo(() => { const picks = plan.picks.filter(p => entryOfPick(p)), ids = picks.map(p => p.id), own = picks.some(p => p.own); return { picks, entries: new Map(picks.map(p => [p.id, entryOfPick(p)!])), key: ids.join(".") + (own ? `~${mark(hash)}` : ""), lost: (new URLSearchParams(asked).get("mon")?.match(/q0\d\d/g) ?? []).filter(id => !ids.includes(id)).length }; }, [plan, asked, hash]);
   const { items, ready, failed, retry } = usePicks(picks), saved = useSyncExternalStore(subscribe, () => all()[key] ?? NONE, () => NONE);
-  const [index, setIndex] = useState(0), end = present ? picks.length - 1 : picks.length, at = Math.min(index, Math.max(0, end)), pick = picks[at], entry = pick && entries.get(pick.id), item: Item | undefined = pick && items[pick.id];
+  /* Chiếu lên lớp thì vào thẳng món đầu tiên của phần Trên lớp. Phần trước giờ vẫn còn đó, bấm Quay lại là thấy. */
+  const [index, setIndex] = useState(() => present ? Math.max(0, picks.findIndex(p => p.stage === "trong")) : 0), end = present ? picks.length - 1 : picks.length, at = Math.min(index, Math.max(0, end)), pick = picks[at], entry = pick && entries.get(pick.id), item: Item | undefined = pick && items[pick.id];
   const [open, setOpen] = useState(false), [shown, setShown] = useState<Record<string, string>>({}), stage = useRef<HTMLDivElement>(null), board = useRef<HTMLElement>(null);
   const change = (part: Partial<Work>) => save(key, { ...saved, ...part });
   /* Làm xong món này thì nút Tiếp mới hiện, món sau mới mở. Chiếu lên lớp, hoặc thầy cô chọn không bắt làm lần lượt, thì mở hết. */
@@ -86,7 +88,7 @@ export function PlanPlayer() {
   const dots = <nav className={styles.dots} aria-label="Các món trong bài">{blocks.map(b => b.set ? <span key={b.picks[0].id} className={styles.bundle} role="group" aria-label={`Bộ câu hỏi, ${b.picks.length} câu`}><small aria-hidden="true">Bộ câu hỏi</small>{b.picks.map(dot)}</span> : dot(b.picks[0]))}{!present && <button type="button" className={styles.finish} aria-current={at === picks.length ? "step" : undefined} onClick={() => turn(picks.length)}>Kết quả</button>}</nav>;
   return <div className={styles.player} data-present={present || undefined} ref={stage}>
     <header className={styles.top}>
-      <div><p>{pick ? `${STAGES.find(s => s.id === pick.stage)!.name}. Món ${at + 1} trong ${picks.length}` : "Kết quả"}</p><h1>{plan.name || "Bài dạy từ kho học liệu"}</h1></div>
+      <div><p>{pick ? `${STAGES.find(s => s.id === pick.stage)!.name}. ${stepOf(plan.kieu, pick) ? `${stepOf(plan.kieu, pick)!.name}. ` : ""}Món ${at + 1} trong ${picks.length}` : "Kết quả"}</p><h1>{plan.name || "Bài dạy từ kho học liệu"}</h1></div>
       {present && pick && <Timer key={pick.id} minutes={pick.minutes} />}
       {!present && <p className={styles.whole}>{picks.length} món, khoảng {minutesOf(picks)} phút</p>}
     </header>

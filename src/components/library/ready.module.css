@@ -1,0 +1,34 @@
+/* Bài dạy dựng sẵn: chọn bài, chọn kiểu dạy, chọn bản, rồi dùng. */
+.ready { padding-top: 24px; } .ready section { margin-bottom: 34px; }
+.step { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.625rem, 3.4vw, 2.25rem); line-height: 1.1; }
+.step > span { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--text-primary); color: #fff; font-family: var(--font-sans); font-size: 1.25rem; }
+.lessons, .kinds, .versions { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.lessons { grid-template-columns: repeat(5, minmax(0, 1fr)); } .kinds { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); margin-top: 14px; } .versions { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; }
+.lessons button, .kinds button, .versions button { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; border: 2px solid var(--border-dark); border-radius: 18px; overflow: hidden; background: var(--bg-surface); color: var(--text-primary); font: inherit; text-align: left; cursor: pointer; }
+:is(.lessons, .kinds, .versions) button:hover { border-color: var(--text-primary); }
+:is(.lessons, .kinds, .versions) button[aria-pressed="true"] { border-color: var(--text-primary); background: var(--gamma-glow); box-shadow: 0 0 0 2px var(--text-primary); }
+.lessons img, .kinds img { display: block; width: 100%; height: auto; border-bottom: 2px solid var(--text-primary); }
+.lessons b { padding: 10px 14px 0; font-size: 1.1875rem; } .lessons span { padding: 0 14px 12px; line-height: 1.35; }
+.kindText { display: block; padding: 10px 14px 14px; } .kindText b { display: block; font-size: 1.125rem; line-height: 1.3; } .kindText > span { display: block; margin-top: 3px; line-height: 1.45; }
+.versions .thumb { border-bottom: 2px solid var(--text-primary); } .thumb img { display: block; width: 100%; height: auto; }
+.use { scroll-margin-top: calc(var(--sticky-top) + 14px); }
+.plan { margin-top: 20px; border: 2px solid var(--text-primary); border-radius: 22px; overflow: hidden; background: var(--bg-surface); }
+.plan > header { padding: 20px 24px 14px; background: var(--gamma-soft); border-bottom: 2px solid var(--text-primary); } .plan h3 { margin: 0 0 6px; font-size: clamp(1.375rem, 2.6vw, 1.75rem); font-weight: 700; line-height: 1.2; } .plan > header p { margin: 0 0 6px; max-width: 84ch; line-height: 1.5; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; } .note { min-height: 1.5em; color: var(--semantic-success); }
+.plan .stage { margin: 0; padding: 0 24px 20px; } .stage + .stage { border-top: 2px solid var(--text-primary); }
+.stage h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0; padding: 14px 0 10px; font-size: 1.4375rem; font-weight: 700; } .stage h4 span { color: var(--text-secondary); font-size: 1.0625rem; font-weight: 500; }
+.act { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-left: auto; padding: 0 22px; border: 2px solid var(--text-primary); border-radius: 14px; background: var(--gamma-glow); color: var(--text-primary); font: inherit; font-size: 1.0625rem; font-weight: 600; cursor: pointer; } .act:hover { background: #ffd673; }
+.sending { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 16px; align-items: start; margin-bottom: 14px; padding: 14px; border-radius: 14px; background: var(--bg-page); } .sending textarea { width: 100%; padding: 10px 12px; border: 2px solid var(--border-dark); border-radius: 12px; background: var(--bg-surface); color: var(--text-primary); font: inherit; line-height: 1.45; overflow-wrap: anywhere; resize: vertical; } .sending svg { display: block; width: 100%; height: auto; }
+.part { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 8px 24px; padding: 14px 0; border-top: 1px solid var(--border-dark); }
+.how b { font-size: 1.125rem; } .how p { margin: 3px 0 0; color: var(--text-secondary); line-height: 1.5; }
+.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.items > li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 6px 14px; align-items: center; } .items > li[data-set] { align-items: start; }
+.items .thumb { border: 2px solid var(--text-primary); border-radius: 10px; overflow: hidden; } .items .thumb > span { border: 0; } .items .thumb [data-kind] { min-height: 0; aspect-ratio: 16 / 9; padding: 4px 6px; } .items .thumb [data-kind] > span { font-size: .5938rem !important; line-height: 1.3 !important; -webkit-line-clamp: 4; }
+.items :is(button, a) { display: inline; padding: 0; border: 0; background: none; color: var(--text-primary); font: inherit; font-weight: 600; line-height: 1.4; text-align: left; text-decoration: underline; text-decoration-color: var(--border-dark); text-underline-offset: 4px; cursor: pointer; } .items :is(button, a):hover { text-decoration-color: currentColor; } .items small { display: block; color: var(--text-secondary); font-size: .9375rem; }
+.set > b { display: block; margin-bottom: 4px; } .set ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; } .set ol :is(button, a) { font-weight: 500; }
+@media (max-width: 980px) { .lessons { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .versions { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .kinds { gap: 10px; } .kinds button, .versions button { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; } .kinds img { height: 100%; min-height: 84px; object-fit: cover; border-bottom: 0; border-right: 2px solid var(--text-primary); } .versions .thumb { height: 100%; border-bottom: 0; border-right: 2px solid var(--text-primary); } .versions .thumb img { height: 100%; object-fit: cover; }
+  .plan > header { padding: 16px 16px 10px; } .plan .stage { padding: 0 16px 16px; } .part, .sending { grid-template-columns: minmax(0, 1fr); } .sending svg { max-width: 190px; } .items > li { grid-template-columns: 76px minmax(0, 1fr); } .tools > * { width: 100%; justify-content: center; } .act { width: 100%; margin-left: 0; }
+}
