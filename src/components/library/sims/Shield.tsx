@@ -27,7 +27,7 @@ export function Shield() {
   return <div className={`${styles.sim} ${styles.split}`} data-scene="nen">
     <Stage draw={draw} label={`Người đứng cách nguồn ${far(metres)} mét, ${name.toLowerCase()}`} onDrag={(x, _, f) => { const sx = Math.max(90, f.w * .12) + 236; setMetres(Math.round((.5 + 4.5 * clamp((x - sx) / (f.w - 78 - sx))) * 2) / 2); }} />
     <div className={styles.panel}>
-      <p><strong>Nhiệm vụ:</strong> kiểm kê hộp nguồn cesium-137. Giữ liều nhận được dưới {LIMIT} µSv cho cả buổi. Bạn bên cạnh bảo việc này cần ít nhất 10 phút.</p>
+      <p><strong>Nhiệm vụ:</strong> kiểm kê hộp nguồn caesium-137. Giữ liều nhận được dưới {LIMIT} µSv cho cả buổi. Bạn bên cạnh bảo việc này cần ít nhất 10 phút.</p>
       <label className={styles.slider}>Đứng cách nguồn <b>{far(metres)} m</b><input type="range" min={.5} max={5} step={.5} value={metres} onChange={event => setMetres(+event.target.value)} /></label>
       <label className={styles.slider}>Thời gian <b>{minutes} phút</b><input type="range" min={10} max={60} step={5} value={minutes} onChange={event => setMinutes(+event.target.value)} /></label>
       <div className={styles.presets} style={{ gridTemplateColumns: "1fr 1fr" }}>{SHIELDS.map((x, i) => <button key={x.id} type="button" aria-pressed={shield === i} onClick={() => setShield(i)}>{x.name}</button>)}</div>

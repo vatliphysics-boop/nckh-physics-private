@@ -50,8 +50,8 @@ test("mỗi hình minh hoạ có đủ hai cỡ, bản nhỏ thật sự nhẹ",
 });
 
 test("ảnh bìa phim và bài giảng có thật, đủ nhẹ để hiện nhanh trên mạng yếu", async () => {
-  for (const lesson of LESSON_LIST) for (const block of lesson.blocks) if (block.type === "video" || block.type === "clip") {
-    const file = `public${block.poster}`;
+  for (const lesson of LESSON_LIST) for (const block of lesson.blocks) if (block.type === "video" || block.type === "clip") for (const poster of block.type === "video" ? [block.poster] : block.versions.map(v => v.poster)) {
+    const file = `public${poster}`;
     assert.ok(existsSync(file), file);
     assert.ok(statSync(file).size < 100_000, `${file} nặng ${statSync(file).size} byte`);
     assert.equal((await sharp(file).metadata()).width, 1280, file);

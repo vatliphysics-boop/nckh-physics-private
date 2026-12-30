@@ -23,6 +23,7 @@ for (const lesson of LESSON_LIST) test(`phim bài ${lesson.code}: tệp, mốc d
   const cues = readFileSync(`public${block.captions}`, "utf8").split(/\n\n/).filter(c => c.includes("-->")).map(c => { const [, time, ...text] = c.split("\n"); const [from, to] = time.split("-->").map(stamp); return { from, to, text: text.join(" ") }; });
   assert.ok(cues.length > 25);
   cues.forEach((cue, i) => { assert.ok(cue.text.trim() && cue.to > cue.from && cue.to <= timing.seconds, cue.text); if (i) assert.ok(cue.from >= cues[i - 1].from, cue.text); });
+  assert.ok(block.parts.length >= 8 && new Set(block.parts.map(p => p.name)).size === block.parts.length); block.parts.forEach((part, i) => assert.ok(part.at > (block.parts[i - 1]?.at ?? 0) && part.at < timing.seconds - 5 && !cues.some(c => c.from < part.at - .1 && c.to > part.at + .1), `cảnh “${part.name}” rơi vào giữa câu`));
   for (const point of block.checkpoints) assert.ok(!cues.some(c => c.from < point.at - .2 && c.to > point.at + .2), `không cắt ngang lời ở ${point.id}`);
 });
 

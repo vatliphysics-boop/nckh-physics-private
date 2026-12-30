@@ -52,28 +52,34 @@ function chuDeCua(q, bai) { const t = [q.prompt, ...(q.options ?? []), ...(q.sta
 const moPhong = () => nguon("mo-phong.txt").split("\n").filter(d => d.trim() && !d.startsWith("#")).map(d => { const [khoa, bai, muc, trang, chuDe, hinh, ten, hoi, goiY] = d.split("|").map(x => x.trim()); return { loai: "o", bai: Number(bai), muc, trang: Number(trang), chuDe, hinhBia: hinh, ten, moPhong: khoa, hoi, goiY }; });
 /** Nhà khoa học, xếp theo thời gian. moc chỉ dùng để xếp. */
 const nhaKhoaHoc = () => JSON.parse(nguon("nha-khoa-hoc.json")).sort((a, b) => a.moc - b.moc).map(({ moc, ...x }) => ({ loai: "y", ...x, hinhBia: `nkh/${x.anh[0]}` }));
-const doanPhim = () => { try { return JSON.parse(nguon("doan-phim.json")); } catch { return []; } };
+/** Video bài giảng trọn bài. Câu hỏi, gợi ý ở nguon/bai-giang.txt; độ dài và các phần do bộ dựng video ghi ra. Mã bắt đầu từ 201. */
+const GIANG = { "3d": ["bai-giang-3d", "lectures-3d.json"], bang: ["bai-giang", "lectures.json"] };
+const baiGiang = () => nguon("bai-giang.txt").split("\n").filter(d => d.trim() && !d.startsWith("#")).map(d => {
+  const [ban, bai, trang, chuDe, hoi, goiY] = d.split("|").map(x => x.trim()), [kho, tep] = GIANG[ban], v = JSON.parse(readFileSync(path.join(goc, "src/data/lessons", tep), "utf8"))[`B${bai}`]; if (!goiY || !v) throw new Error(`bài giảng thiếu: ${d}`);
+  const ten = v.title.split(": ").slice(1).join(": "), f = `/videos/${kho}/b${bai}`; return { loai: "a", bai: Number(bai), muc: "H", trang: Number(trang), chuDe, hinhBia: `${kho}/b${bai}`, ten: ban === "3d" ? `Hoạt hình 3D: ${ten}` : `Viết bảng: ${ten}`, ban, tep: `${f}.mp4`, nhe: `${f}-nhe.mp4`, bia: `${f}.webp`, phuDe: `${f}.vi.vtt`, giay: Math.round(v.seconds), muc_: v.parts, hoi, goiY };
+});
 
 /** Dòng chữ nhỏ dưới tên món trong mục lục. */
 const VE = { t: m => m.ke, l: m => m.baiLam[0], m: m => m.hoi, v: m => m.ungHo, c: m => m.ke, x: m => `Cần: ${m.canCo}`, g: m => m.cach, r: m => m.hoi[0], w: m => m.sanPham, k: m => m.nghia, h: m => `${m.z} proton, ${m.a - m.z} neutron. ${m.ben ? "Bền." : `Chu kì ${m.chuKi}.`}`, b: m => m.cot.join(", "), i: m => m.hoi, a: m => m.hoi, o: m => m.hoi, y: m => `${m.nam}. ${m.viec}`, d: m => m.y[0].cau, f: m => m.de.split("\n")[0] || m.y[0].hoi, j: m => m.lenh };
 export function dungKho() {
-  const moi = [...D.nhieuLuaChon(), ...D.dungSai(), ...D.traLoiNgan(), ...D.tinhHuong(), ...D.timLoi(), ...D.khoiDong(), ...D.tranhLuan(), ...D.chuyenKe(), ...D.thucHanh(), ...D.troChoi(), ...D.tuLuan(), ...D.ghep(), ...D.raVe(), ...D.nhiemVu(), ...D.theKhaiNiem(), ...JSON.parse(nguon("hat-nhan.json")), ...phuongTrinh(), ...boSoLieu(), ...hinhAnh(), ...moPhong(), ...nhaKhoaHoc(), ...doanPhim(), ...cauCu()];
+  const moi = [...D.nhieuLuaChon(), ...D.dungSai(), ...D.traLoiNgan(), ...D.tinhHuong(), ...D.timLoi(), ...D.khoiDong(), ...D.tranhLuan(), ...D.chuyenKe(), ...D.thucHanh(), ...D.troChoi(), ...D.tuLuan(), ...D.ghep(), ...D.raVe(), ...D.nhiemVu(), ...D.theKhaiNiem(), ...JSON.parse(nguon("hat-nhan.json")), ...phuongTrinh(), ...boSoLieu(), ...hinhAnh(), ...moPhong(), ...nhaKhoaHoc(), ...baiGiang(), ...cauCu()];
   const dem = {}, tep = {}, mucLuc = [], trongBai = [];
   for (const m of moi) {
+    if (m.bo) { const o = `${m.loai}${m.bai - 20}`; dem[o] = (dem[o] ?? 0) + 1; continue; }
     if (!TOPICS[m.chuDe]) throw new Error(`chủ đề lạ “${m.chuDe}”: ${m.ten ?? m.cau}`);
-    const o = `${m.loai}${m.bai - 20}`, khoa = m.cu ? `${o}cu` : o, so = dem[khoa] = (dem[khoa] ?? (m.cu ? 900 : 0)) + 1, id = `${o}${String(so).padStart(2, "0")}`;
-    const { cu, trongBai: coSan, tinh, hinhBia, ...mon } = m; if (coSan) trongBai.push(id);
+    const o = `${m.loai}${m.bai - 20}`, khoa = m.cu ? `${o}cu` : o, so = dem[khoa] = (dem[khoa] ?? (m.cu ? 900 : m.loai === "a" ? 200 : 0)) + 1, id = `${o}${String(so).padStart(2, "0")}`;
+    const { cu, trongBai: coSan, tinh, hinhBia, muc_, ...mon } = m; if (muc_) mon.phan = muc_; if (coSan) trongBai.push(id);
     /* Ý đúng hay đứng đầu thì học sinh đoán được: trộn bốn ý theo mã món, dựng lại lần nào cũng ra cùng thứ tự. */
     if (mon.loai === "d") { const h = D.bam(`${id}y`); mon.y = [...mon.y]; for (let i = 3, k = h; i > 0; i--) { const j = k % (i + 1); k = Math.floor(k / (i + 1)); [mon.y[i], mon.y[j]] = [mon.y[j], mon.y[i]]; } }
     (tep[o] ??= {})[id] = mon;
     const hinhs = TOPICS[m.chuDe].art, hinh = m.loai === "i" ? m.hinh : m.loai === "h" ? `hn/${m.kh}-${m.a}` : hinhBia ?? hinhs[D.bam(id) % hinhs.length];
-    mucLuc.push([id, m.muc, m.chuDe, hinh, m.loai === "p" ? m.pt : m.loai === "h" ? m.ten[0].toUpperCase() + m.ten.slice(1) : ngan(m.cau ?? m.ten, 150), VE[m.loai] ? ngan(VE[m.loai](m), 110) : "", ...(m.loi ? ["", "bai-giang"] : [])]);
+    mucLuc.push([id, m.muc, m.chuDe, hinh, m.loai === "p" ? m.pt : m.loai === "h" ? m.ten[0].toUpperCase() + m.ten.slice(1) : ngan(m.cau ?? m.ten, 150), VE[m.loai] ? ngan(VE[m.loai](m), 110) : ""]);
   }
   /* Hoạt động trong bài, tài liệu in, trang ngoài: chỉ là đường dẫn. */
   for (const x of LIBRARY) {
     const loai = x.kind === "in" ? "u" : x.kind === "ngoai" ? "z" : "e", so = x.lesson === "chung" ? 0 : Number(x.lesson.slice(2)), o = `${loai}${so}`, n = dem[o] = (dem[o] ?? 0) + 1;
-    if (x.href.startsWith("/hoc-lieu/mo-phong/")) { dem[o]--; continue; }
-    mucLuc.push([`${o}${String(n).padStart(2, "0")}`, "", "", x.art, x.title, ngan(x.about, 130), x.href, x.kind]);
+    if (x.href.startsWith("/hoc-lieu/mo-phong/")) { dem[o]--; continue; } if (x.skip === "bo") continue;
+    mucLuc.push([`${o}${String(n).padStart(2, "0")}`, "", "", x.art, x.title, ngan(x.about, 130), x.href, x.kind, ...(x.skip ? [1] : [])]);
   }
   const cauHoi = Object.entries(tep).filter(([o]) => "nds".includes(o[0])).flatMap(([, mon]) => Object.entries(mon)).filter(([id, m]) => Number(id.slice(2)) < 900 && !m.hinh && !m.dt).map(([id, m]) => ({ id, ...m }));
   return { tep, mucLuc, trongBai, cauHoi };
@@ -90,9 +96,9 @@ export function ghi() {
   const bangHN = { nuclides: JSON.parse(nguon("hat-nhan.json")).map(h => [h.kh, h.a, h.z, h.kich ? 1 : 0, h.kieu.join(", "), h.chuKi, h.con, h.ten]), nature: JSON.parse(nguon("dong-vi-tu-nhien.json")) };
   writeFileSync(path.join(du, "bang-hat-nhan.json"), `{"nuclides":[\n${bangHN.nuclides.map(x => JSON.stringify(x)).join(",\n")}\n],\n"nature":${JSON.stringify(bangHN.nature)}}\n`);
   writeFileSync(path.join(du, "nha-khoa-hoc.json"), `${JSON.stringify(nhaKhoaHoc().map(({ hinhBia, ...x }) => x), null, 1)}\n`);
-  const dem = {}; for (const [id] of mucLuc) dem[id[0]] = (dem[id[0]] ?? 0) + 1;
+  const bay = mucLuc.filter(x => !x[8]), dem = {}; for (const [id] of bay) dem[id[0]] = (dem[id[0]] ?? 0) + 1;
   console.log(Object.entries(dem).map(([k, n]) => `${KINDS[k].name}: ${n}`).join("\n")); /* Con số để ghi vào tài liệu: rieng là số món khác nhau, đã bỏ câu có sẵn trong hoạt động của bài. */
-  writeFileSync(path.join(du, "so-luong.json"), `${JSON.stringify({ tong: mucLuc.length, trongBai: trongBai.length, rieng: mucLuc.length - trongBai.length })}\n`);
-  console.log(`Tổng ${mucLuc.length}; bỏ ${trongBai.length} câu đã nằm trong hoạt động của bài thì còn ${mucLuc.length - trongBai.length}.`);
+  writeFileSync(path.join(du, "so-luong.json"), `${JSON.stringify({ tong: bay.length, trongBai: trongBai.length, rieng: bay.length - trongBai.length })}\n`);
+  console.log(`Tổng ${bay.length}; bỏ ${trongBai.length} câu đã nằm trong hoạt động của bài thì còn ${bay.length - trongBai.length}.`);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) ghi();

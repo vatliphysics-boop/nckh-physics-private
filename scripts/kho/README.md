@@ -27,8 +27,7 @@ Các món cách nhau một dòng trống. Dòng đầu là `bài mức trang ch�
 | `ra-ve.txt` | Phiếu ra về | tên, `?` hỏi, `=` thế nào là đạt |
 | `nhiem-vu.txt` | Nhiệm vụ nhóm | tên, `>` sản phẩm, các dòng `-` bước, `=` cách chấm |
 | `khai-niem.txt` | Thẻ khái niệm | mỗi dòng: `bài mức trang chủ-đề \| thuật ngữ \| nghĩa` |
-| `doan-phim.txt` | Đoạn phim không lời | mỗi dòng: phim, bài, mức, trang, chủ đề, từ, tới, tên, câu hỏi, gợi ý; rồi chạy `doan-phim.mjs` để cắt |
-| `trich-giang.txt` | Đoạn bài giảng có lời | mỗi dòng: bài giảng, phần thứ mấy, bài, mức, trang, chủ đề, tên, câu hỏi, gợi ý; rồi chạy `doan-phim.mjs` để cắt |
+| `bai-giang.txt` | Câu hỏi đi kèm video bài giảng | mỗi dòng: bản (`3d` hoặc `bang`), bài, trang, chủ đề, câu hỏi, gợi ý. Mỗi video là một món; không cắt video thành nhiều món |
 | `mo-phong.txt` | Mô phỏng | mỗi dòng: khoá của mô phỏng (đăng kí ở `src/components/library/sims/index.tsx`), bài, mức, trang, chủ đề, hình, tên, câu hỏi trước khi chạy, gợi ý |
 | `hinh.txt` | Hình minh hoạ | mỗi dòng: tên tệp, bài, trang, chủ đề, tên, câu hỏi khi chiếu |
 

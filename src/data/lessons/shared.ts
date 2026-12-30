@@ -2,8 +2,9 @@ import type { BlockOf, Choice, LessonCode, Stage } from "@/lib/lesson/types";
 import type { OutcomeId } from "@/lib/lesson/outcomes";
 import films from "./films.json";
 import lectures from "./lectures.json";
+import lectures3d from "./lectures-3d.json";
 
-type FilmTiming = { title?: string; seconds: number; checkpoints: Record<string, number>; resume?: Record<string, number> };
+type FilmTiming = { title?: string; seconds: number; parts?: { name: string; at: number }[]; checkpoints: Record<string, number>; resume?: Record<string, number> };
 
 /** Phim hoạt hình của bài. Mốc dừng lấy từ tệp do bộ dựng phim ghi ra, nên câu hỏi luôn khớp hình. */
 export function film(code: LessonCode, lead: string, teacher: string, yc: OutcomeId[], questions: Choice[]): BlockOf<"video"> {
@@ -17,7 +18,7 @@ export function film(code: LessonCode, lead: string, teacher: string, yc: Outcom
     light: `/videos/phim/${code.toLowerCase()}-nhe.mp4`,
     poster: `/videos/phim/${code.toLowerCase()}.webp`,
     captions: `/videos/phim/${code.toLowerCase()}.vi.vtt`,
-    seconds: timing.seconds,
+    seconds: timing.seconds, parts: timing.parts ?? [],
     checkpoints: questions.map(q => ({ ...q, at: timing.checkpoints[q.id] ?? 0, resume: timing.resume?.[q.id] ?? timing.checkpoints[q.id] ?? 0 })),
     credit: "Phim do nhóm đề tài dựng. Giọng đọc tổng hợp, nguồn ghi ở cuối phim.",
   };
@@ -25,14 +26,15 @@ export function film(code: LessonCode, lead: string, teacher: string, yc: Outcom
 
 /** Bài giảng của bài: cô giảng lại cả bài trên bảng. Mốc các phần do bộ dựng phim ghi ra. */
 export function lecture(code: LessonCode, stage: Stage, yc: OutcomeId[], sgk: string, period?: number): BlockOf<"clip"> {
-  const base = `/videos/bai-giang/${code.toLowerCase()}`, { seconds, parts } = lectures[code], minutes = Math.max(2, Math.round(seconds / 60));
+  const version = (id: "3d" | "bang", name: string, folder: string, { seconds, parts }: { seconds: number; parts: { name: string; at: number }[] }) => { const base = `/videos/${folder}/${code.toLowerCase()}`; return { id, name, src: `${base}.mp4`, light: `${base}-nhe.mp4`, poster: `${base}.webp`, captions: `${base}.vi.vtt`, seconds, parts }; };
+  const versions = [version("3d", "Hoạt hình 3D", "bai-giang-3d", lectures3d[code]), version("bang", "Viết bảng", "bai-giang", lectures[code])], minutes = Math.max(2, Math.round(versions[0].seconds / 60));
   return {
     id: "baigiang", stage, period, type: "clip", kind: "bai-giang", yc, sgk,
     title: "Xem lại bài giảng", minutes: minutes + 1,
-    lead: `Cô giảng lại cả bài trong khoảng ${minutes} phút. Vừa xem vừa bổ sung vào vở. Chỗ nào còn vướng thì bấm tên phần ấy để nghe lại.`,
+    lead: `Cả bài gói trong khoảng ${minutes} phút, có hai bản: hoạt hình 3D và viết bảng. Chọn một bản, vừa xem vừa bổ sung vào vở. Chỗ nào còn vướng thì bấm tên phần ấy để xem lại.`,
     product: "Vở ghi đã bổ sung ý còn thiếu",
     teacher: "Dùng khi học sinh vắng tiết hoặc cần ôn nhanh đầu giờ. Thầy cô có thể chỉ chiếu một phần: bấm tên phần dưới khung phim.",
-    src: `${base}.mp4`, light: `${base}-nhe.mp4`, poster: `${base}.webp`, captions: `${base}.vi.vtt`, seconds, parts,
+    versions,
   };
 }
 

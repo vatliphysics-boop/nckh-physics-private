@@ -11,6 +11,7 @@
 import { CHOT } from "@/data/lessons/chot";
 import films from "@/data/lessons/films.json" with { type: "json" };
 import lectures from "@/data/lessons/lectures.json" with { type: "json" };
+import lectures3d from "@/data/lessons/lectures-3d.json" with { type: "json" };
 import mucLuc from "@/data/kho/muc-luc.json" with { type: "json" };
 import { readIndex } from "@/lib/library/kinds";
 import { OUTCOMES } from "@/lib/lesson/outcomes";
@@ -22,6 +23,8 @@ import { TH } from "./mau.mjs";
 /** Độ dài phim, bài giảng lấy từ dữ liệu web, dựng lại thì giáo án tự đúng theo. */
 const phutGiay = giayLe => { const s = Math.round(giayLe), phut = Math.floor(s / 60), giay = s % 60; return giay ? `${phut} phút ${giay} giây` : `${phut} phút`; };
 export const daiPhim = code => phutGiay(films[code].seconds), daiGiang = code => phutGiay(lectures[code].seconds);
+/** Hai video bài giảng của mỗi bài, thầy cô chọn bản hợp với lớp. */
+export const haiGiang = code => `video bài giảng, chọn bản hoạt hình 3D “${lectures3d[code].title.replace(/^[^:]*: /, "")}” (${phutGiay(lectures3d[code].seconds)}) hoặc bản viết bảng (${daiGiang(code)}), để ôn lại, không bắt buộc`;
 /** Số phút ghi trong phiếu dặn dò, trùng với số phút ghi trên web, đã kể lúc phim dừng hỏi. */
 export const phutPhim = code => Math.max(4, Math.round(films[code].seconds / 60) + 1);
 export const soDiemDung = code => Object.keys(films[code].checkpoints).length;

@@ -290,3 +290,111 @@ Tự kẻ giấy lôgarit
 - Làm mỗi kiểu năm lần, ghi lại A dừng, đi tiếp hay bật lại.
 ? Lúc nào A mất gần hết tốc độ? Muốn làm chậm neutron trong lò phản ứng thì nên cho nó va vào hạt nhân nặng hay nhẹ?
 = Gặp vật nặng bằng mình, A gần như đứng lại vì nhường hết chuyển động cho B. Gặp vật nặng gấp đôi, A bật ngược và vẫn còn tốc độ. Neutron nặng gần bằng proton, nên va vào hạt nhân hydrogen trong nước thì chậm lại nhanh nhất.
+
+21 V 94 kich-thuoc
+Giọt dầu loang đo cỡ phân tử
+* Khay nước rộng, bột phấn hoặc bột tiêu, dầu ăn, cồn y tế 90°, ống nhỏ giọt, thước.
+- Pha 1 ml dầu vào 499 ml cồn, lắc kĩ. Đếm xem bao nhiêu giọt dung dịch thì được 1 ml.
+- Rắc thật mỏng bột phấn lên mặt nước. Nhỏ đúng một giọt vào giữa khay.
+- Cồn tan mất, dầu đẩy bột ra thành một hình gần tròn. Đo đường kính rồi tính diện tích.
+? Thể tích dầu trong một giọt chia cho diện tích vệt loang cho biết điều gì?
+= Cho biết bề dày lớp dầu, cỡ vài phần tỉ mét, tức khoảng chiều dài một phân tử dầu. Nguyên tử còn nhỏ hơn thế khoảng mười lần, hạt nhân thì nhỏ hơn nguyên tử thêm hàng chục nghìn lần nữa. Làm xa lửa vì cồn dễ cháy.
+
+22 H 101 phan-hach
+Bóng nước thắt eo
+* Một quả bóng bay, nước, một sợi dây mềm, chậu hứng.
+- Đổ nước đầy hai phần ba quả bóng, buộc chặt, đặt lên bàn cho tròn lại.
+- Hai tay kéo nhẹ hai đầu cho bóng dài ra. Nhìn chỗ giữa.
+- Quấn dây quanh chỗ giữa rồi siết từ từ cho tới khi thành hai bầu.
+? Lúc nào quả bóng còn tự trở về tròn, lúc nào thì không quay lại được nữa?
+= Kéo ít thì vỏ bóng kéo nó tròn lại, giống lực hạt nhân giữ các nucleon. Kéo dài tới mức có eo thì hai bầu tách nhau, giống uranium nhận thêm neutron rồi vỡ đôi. Ở hạt nhân, thứ đẩy hai nửa ra là lực đẩy giữa các proton.
+
+22 B 98 lien-ket
+Bi nằm trong tô
+* Một cái tô sâu, bốn viên bi, thước đo chiều cao.
+- Đặt bốn viên bi lên miệng tô rồi thả. Nhìn chúng lăn qua lại rồi nằm yên dưới đáy.
+- Muốn đưa từng viên trở lại miệng tô, em phải nâng nó lên bao nhiêu xentimét? Đo và ghi lại.
+- Đổi sang tô nông hơn, làm lại.
+? Tô sâu hay tô nông giữ bi chặt hơn? Muốn lấy bi ra khỏi tô sâu cần nhiều hay ít công hơn?
+= Tô sâu giữ chặt hơn, lấy ra tốn nhiều công hơn. Hạt nhân có năng lượng liên kết lớn giống cái tô sâu: các nucleon đã toả năng lượng khi “rơi” vào nhau, muốn tách ra phải trả lại đúng ngần ấy.
+
+23 H 105 tu-phat
+Bắp rang nổ lách tách
+* Một gói bắp rang lò vi sóng hoặc chảo có nắp, đồng hồ, điện thoại ghi âm. Người lớn đứng cạnh.
+- Bật máy ghi âm trước khi bắt đầu. Để ý tiếng nổ đầu tiên.
+- Mở lại đoạn ghi âm, đếm số tiếng nổ trong mỗi khoảng 10 giây.
+- Vẽ cột số tiếng nổ theo thời gian.
+? Có đoán được hạt bắp nào nổ kế tiếp không? Hình các cột có giống đường cong phân rã không?
+= Không đoán được từng hạt, giống phóng xạ. Nhưng hình cột thì khác: bắp phải nóng lên đã, nên số tiếng nổ tăng rồi mới giảm. Hạt nhân phóng xạ không cần nóng, số phân rã nhiều nhất ngay từ đầu rồi giảm dần.
+
+23 V 109 do-phong-xa
+Rắc gạo lên bàn cờ
+* Tờ giấy kẻ 64 ô vuông, 128 hạt gạo, bút.
+- Đứng cách nửa mét, rắc đều 128 hạt gạo lên tờ giấy.
+- Đếm số hạt nằm trong từng ô, rồi đếm có bao nhiêu ô được 0, 1, 2, 3… hạt.
+- Vẽ cột, làm lại lần nữa rồi so hai hình.
+? Trung bình mỗi ô có 2 hạt. Sao có ô không có hạt nào, có ô tới năm hạt?
+= Vì mỗi hạt rơi ngẫu nhiên, không hạt nào biết hạt kia rơi ở đâu. Máy đếm phóng xạ cũng vậy: trung bình 2 xung mỗi giây thì có giây im lặng, có giây kêu năm tiếng. Đếm càng lâu, sai lệch so với trung bình càng nhỏ.
+
+23 V 107 ba-tia
+Mấy lớp giấy bóng kính thì còn một nửa?
+* Giấy bóng kính màu cùng loại, đèn pin, điện thoại có ứng dụng đo độ sáng.
+- Đặt đèn và điện thoại cố định, đo độ sáng khi chưa có lớp nào.
+- Thêm từng lớp giấy bóng kính, mỗi lần ghi lại độ sáng, tới tám lớp.
+- Vẽ đồ thị độ sáng theo số lớp.
+? Mỗi lớp thêm vào có làm mất một lượng sáng bằng nhau không? Mấy lớp thì còn một nửa?
+= Mỗi lớp chặn cùng một phần của lượng sáng đang còn, nên đồ thị cong xuống giống đường cong phân rã. Tia γ đi qua chì cũng theo kiểu ấy: chì dày thêm một mức thì lại còn một nửa, nên chỉ yếu đi chứ không tắt hẳn.
+
+24 H 116 y-hoc
+Đoán vật từ ba cái bóng
+* Đèn pin, tờ giấy trắng dựng đứng, vài đồ vật nhỏ, hộp che.
+- Một bạn đặt đồ vật sau tấm che, chiếu đèn cho bóng hiện lên giấy. Cả nhóm chỉ nhìn bóng.
+- Xoay đồ vật một phần tư vòng, chiếu lại. Rồi chiếu từ trên xuống.
+- Sau mỗi bóng, từng người vẽ hình mình đoán.
+? Cần ít nhất mấy cái bóng thì cả nhóm đoán đúng? Vật nào khó đoán nhất?
+= Một bóng thường chưa đủ: cái lon và quyển sách có thể cho bóng giống nhau. Máy chụp cắt lớp, máy PET cũng gom tín hiệu từ nhiều hướng rồi mới dựng được hình bên trong cơ thể.
+
+24 V 114 nha-may
+Nước ấm sôi trong ống tiêm
+* Ống tiêm nhựa lớn không kim, nước khoảng 60 °C, nhiệt kế. Thầy cô rót nước, vì 60 °C có thể gây bỏng.
+- Hút nước ấm vào một phần ba ống, đuổi hết không khí ra.
+- Bịt kín đầu ống bằng ngón tay, kéo mạnh pít-tông ra.
+- Buông tay cho pít-tông trở lại, nhìn bọt khí.
+? Nước mới 60 °C mà vì sao sôi được? Muốn nước nóng 300 °C mà không sôi thì phải làm gì?
+= Kéo pít-tông làm áp suất giảm nên nước sôi ở nhiệt độ thấp hơn. Ngược lại, ép áp suất thật cao thì nước nóng hơn 300 °C vẫn chưa sôi. Vòng nước thứ nhất của nhà máy điện hạt nhân làm đúng như thế, áp suất gấp hơn 150 lần áp suất không khí.
+
+24 H 117 cong-nghiep
+Đếm số tờ giấy mà không lật
+* Đèn pin, xấp giấy trắng, điện thoại có ứng dụng đo độ sáng, băng dính.
+- Cố định đèn ở trên, điện thoại ở dưới. Đo độ sáng khi có 1, 2, 3… tới 8 tờ giấy, lập bảng.
+- Nhờ bạn khác kẹp vào giữa một xấp giấy không nói số tờ.
+- Đo rồi dò bảng để đoán số tờ.
+? Đoán đúng tới mấy tờ? Khi xấp quá dày thì vì sao đoán sai?
+= Dưới sáu tờ thường đoán khá đúng; dày hơn thì độ sáng còn quá ít, sai số lớn. Nhà máy giấy, nhà máy thép đo bề dày cũng theo cách này nhưng dùng tia β hoặc tia γ, đo liên tục mà không chạm vào sản phẩm.
+
+25 V 119 so-lieu
+Đếm kẹo bằng cách đánh dấu
+* Một túi lớn hạt đậu cùng cỡ, bút lông màu, thìa.
+- Múc ra 50 hạt, tô màu, để khô rồi trộn lại thật đều vào túi.
+- Múc một thìa, đếm tổng số hạt và số hạt có màu trong thìa.
+- Tính số hạt trong cả túi, rồi đếm thật để kiểm tra.
+? Nếu trong thìa có 80 hạt, 4 hạt có màu, thì cả túi khoảng bao nhiêu hạt?
+= Tỉ lệ có màu là 4/80 = 1/20, mà có 50 hạt màu nên cả túi khoảng 1 000 hạt. Bác sĩ đo lượng máu trong người cũng theo cách này: tiêm một lượng nhỏ chất phóng xạ đã biết, chờ trộn đều, lấy một ống máu ra đo.
+
+25 B 119 so-lieu
+Đếm nhịp tim 10 giây hay 60 giây?
+* Đồng hồ bấm giây, hai bạn một cặp.
+- Ngồi yên năm phút. Đếm nhịp tim trong 10 giây rồi nhân 6. Làm năm lần.
+- Đếm nhịp tim trọn 60 giây. Cũng làm năm lần.
+- Ghi hai dãy kết quả cạnh nhau.
+? Dãy nào dao động nhiều hơn? Vì sao?
+= Đếm 10 giây mà sót một nhịp là lệch tới 6 nhịp mỗi phút; đếm 60 giây thì chỉ lệch 1. Đo phóng xạ cũng vậy: đếm lâu hơn thì sai số nhỏ hơn, nên mẫu yếu phải đo hàng giờ.
+
+21 H 91 mo-hinh
+Đám mây electron từ một trăm chấm bút
+* Tờ giấy vẽ sẵn một chấm ở giữa và năm vòng tròn đồng tâm cách nhau 2 cm, một cây bút bi, sàn nhà.
+- Đặt giấy trên sàn. Đứng thẳng, cầm bút ngang vai, nhắm chấm giữa rồi thả. Bút chạm đâu là một chấm mực ở đó.
+- Thả đủ 100 lần, đổi người thả sau mỗi 20 lần.
+- Đếm số chấm trong từng vành, vẽ cột.
+? Có đoán được lần thả kế tiếp rơi ở đâu không? Nhìn cả trăm chấm thì thấy gì?
+= Từng lần thì không đoán được, nhưng cả trăm chấm hiện ra một vùng dày, một vùng thưa. Electron trong nguyên tử cũng được vẽ bằng “đám mây” như vậy: chỗ đậm là chỗ dễ gặp electron hơn, chứ không phải electron bay theo một vòng tròn cố định.

@@ -333,3 +333,63 @@ Mười nghìn tuổi và mới sáng nay
 ? Hạt nhân carbon-14 thứ nhất đã tồn tại 10 000 năm, hạt nhân thứ hai mới sinh ra sáng nay. Trong năm tới, hạt nào dễ phân rã hơn?
 * Giơ một ngón nếu chọn hạt thứ nhất, hai ngón nếu chọn hạt thứ hai, nắm tay nếu nghĩ như nhau. Mời mỗi phe một bạn nêu lí do.
 = Như nhau. Hạt nhân không già đi: trong một năm, hạt nào cũng có khả năng phân rã khoảng 0,012%. Người thì khác, càng già càng dễ ốm.
+
+21 B 91 cau-tao
+Trước khi bay vào chiếc nhẫn vàng
+? Thu nhỏ mình lại mười tỉ lần rồi chui vào một nguyên tử vàng, em đoán sẽ thấy gì: đặc kín, có một cái lõi, hay gần như trống không?
+* Cả lớp giơ tay chọn một trong ba ý, ghi số lên bảng, rồi mở video hoạt hình 3D bài 21. Xem xong đếm lại.
+= Gần như trống không, chỉ có electron bay quanh một hạt nhân rất nhỏ. Bằng chứng là hầu hết hạt α đi thẳng qua lá vàng.
+
+21 H 94 kich-thuoc
+Muỗng cà phê nặng nhất thế giới
+? Một muỗng cà phê chứa toàn hạt nhân thì nặng cỡ nào: bằng chiếc xe máy, con tàu biển, hay cả ngọn núi?
+* Mỗi nhóm chọn một đáp án và nói vì sao. Mở video 3D bài 21, phần “Nhỏ cỡ nào, nặng cỡ nào?” để kiểm tra.
+= Hơn một tỉ tấn, cỡ một ngọn núi. Gần hết khối lượng của nguyên tử dồn trong hạt nhân, nên bỏ hết khoảng trống đi thì vật chất nặng khủng khiếp.
+
+22 B 99 hut-khoi
+Mặt Trời có teo lại không?
+? Mỗi giây Mặt Trời nhẹ đi khoảng bốn triệu tấn. Theo em, tới khi em bằng tuổi ông bà thì nó nhỏ đi thấy rõ chưa?
+* Từng em viết câu đoán ra giấy, gấp lại. Xem video 3D bài 22 rồi mở giấy ra tự chấm.
+= Chưa. Suốt mấy tỉ năm nó mới nhẹ đi chưa tới một phần nghìn. Khối lượng hụt đi ứng với năng lượng của ánh nắng.
+
+22 H 98 lien-ket
+Hạt nào leo núi, hạt nào xuống núi?
+? Vẽ năng lượng liên kết riêng của mọi hạt nhân thì ra một dãy núi, đỉnh ở gần sắt. Hạt nhân nhẹ và hạt nhân nặng muốn lên đỉnh thì mỗi bên phải làm gì?
+* Vẽ nhanh dãy núi lên bảng, mời hai em lên đặt nam châm. Dừng video 3D bài 22 ở phần “Dãy núi bền vững” rồi mới hỏi.
+= Hạt nhân nhẹ nhập lại với nhau, hạt nhân nặng vỡ ra. Cả hai đều đi về phía bền vững hơn nên toả năng lượng.
+
+23 B 105 tu-phat
+Chỉ tay vào hạt sẽ phân rã trước
+? Trên màn hình có một nghìn hạt giống hệt nhau. Em chỉ được hạt nào sẽ phân rã đầu tiên không?
+* Mời ba em lên chỉ, đánh dấu bằng bút. Chạy video 3D bài 23, phần “Một nghìn hạt”, xem có ai trúng.
+= Không ai chỉ được, trúng cũng do may. Nhưng đoán số hạt còn lại sau một chu kì thì cả lớp đều đoán gần đúng: khoảng năm trăm.
+
+23 H 107 ba-tia
+Đặt cược cho ba tia
+? Tia α, β, γ cùng chạy qua tờ giấy, tấm nhôm, khối chì. Em nghĩ mỗi tia dừng ở đâu?
+* Phát cho mỗi nhóm ba thẻ α, β, γ để đặt lên ba vật chắn. Mở video 3D bài 23, phần “Ba tia chạy đua”, rồi chấm.
+= α dừng ở giấy, β dừng ở nhôm, γ qua cả hai và chỉ yếu đi khi gặp chì dày. Nhiều em đặt γ dừng hẳn ở chì: sửa thành “yếu đi”.
+
+24 B 114 nha-may
+Bếp lò không cần không khí
+? Bếp than phải có không khí mới cháy. Vậy lò phản ứng hạt nhân bịt kín mít, lấy gì mà nóng?
+* Cho hai em ngồi cạnh nhau bàn một phút, gọi vài em nói. Mở video 3D bài 24, phần “Lõi lò”.
+= Lò không đốt gì cả. Nhiệt sinh ra khi hạt nhân uranium-235 vỡ đôi, nên không cần oxygen và không có khói.
+
+24 H 116 y-hoc
+Hai tia bay ngược chiều để làm gì?
+? Trong máy PET, mỗi lần chỉ thấy hai tia γ bay ra ngược chiều nhau. Từ đó làm sao biết chỗ phát ra nằm ở đâu?
+* Căng một sợi dây ngang qua vòng tròn vẽ trên sân hoặc trên bảng, rồi căng thêm sợi thứ hai, thứ ba. Xem video 3D bài 24, phần “Máy PET trong bệnh viện”.
+= Mỗi cặp tia cho một đường thẳng đi qua chỗ phát. Nhiều đường cắt nhau ở đâu thì đó là chỗ cần tìm.
+
+25 B 119 van-dung
+Ba ổ khoá, mở ổ nào trước?
+? Có ba bài toán: năng lượng liên kết riêng của sắt, độ phóng xạ còn lại của iodine, năng lượng từ một gam uranium. Em tự tin nhất với bài nào, ngại nhất bài nào?
+* Mỗi em ghi 1, 2, 3 theo thứ tự tự tin. Đếm nhanh để biết phải dành thời gian cho bài nào. Mở video 3D bài 25 và dừng trước từng lời giải.
+= Không có đáp án chung. Bài nào nhiều em ghi số 3 thì làm chung cả lớp, bài còn lại giao theo nhóm.
+
+25 H 119 do-phong-xa
+Hai chu kì rưỡi thì tính sao?
+? Độ phóng xạ 800 MBq, chu kì 8 ngày, hỏi sau 20 ngày. Không bấm máy, em đoán kết quả nằm giữa hai số nào?
+* Cho nửa phút tính nhẩm. Ghi lên bảng các khoảng học sinh đoán rồi mới bấm máy.
+= Hai chu kì còn 200, ba chu kì còn 100, nên kết quả nằm giữa 100 và 200. Bấm máy ra khoảng 141, không phải 150 vì đường phân rã là đường cong.

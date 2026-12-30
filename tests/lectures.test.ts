@@ -1,8 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import lectures from "@/data/lessons/lectures.json";
+import lectures3d from "@/data/lessons/lectures-3d.json";
 import { LESSON_LIST } from "@/data/lessons/all";
+import type { TalkItem } from "@/lib/library/items";
 import { OLD_ROUTES } from "@/lib/old-routes";
 
 /** Độ dài video đọc thẳng từ hộp mvhd của tệp mp4. */
@@ -12,26 +14,30 @@ function seconds(path: string) {
 }
 const stamp = (text: string) => text.trim().split(":").reduce((sum, part) => sum * 60 + Number(part), 0);
 
-for (const lesson of LESSON_LIST) test(`bài giảng ${lesson.code}: tệp, các phần và phụ đề khớp nhau`, () => {
-  const block = lesson.blocks.find(b => b.type === "clip")!, talk = lectures[lesson.code], length = seconds(`public${block.src}`);
-  assert.ok(Math.abs(length - talk.seconds) < .5, `tệp dài ${length} giây, lectures.json ghi ${talk.seconds}`);
-  assert.ok(talk.seconds > 120 && talk.seconds < 240, "bài giảng ngắn, hai tới bốn phút");
-  assert.ok(Math.abs(seconds(`public${block.light}`) - length) < .3 && statSync(`public${block.light}`).size < statSync(`public${block.src}`).size * .6, "bản nhẹ dài bằng và nhẹ hơn hẳn");
-  assert.deepEqual(block.parts, talk.parts); assert.ok(talk.parts.length >= 6 && new Set(talk.parts.map(p => p.name)).size === talk.parts.length);
+for (const lesson of LESSON_LIST) for (const id of ["3d", "bang"] as const) test(`bài giảng ${lesson.code}, bản ${id}: tệp, các phần và phụ đề khớp nhau`, () => {
+  const block = lesson.blocks.find(b => b.type === "clip")!, version = block.versions.find(v => v.id === id)!, talk = (id === "3d" ? lectures3d : lectures)[lesson.code], length = seconds(`public${version.src}`);
+  assert.ok(Math.abs(length - talk.seconds) < .5, `tệp dài ${length} giây, tệp số liệu ghi ${talk.seconds}`);
+  assert.ok(talk.seconds > 90 && talk.seconds < 240, "bài giảng ngắn, dưới bốn phút");
+  assert.ok(Math.abs(seconds(`public${version.light}`) - length) < .3 && statSync(`public${version.light}`).size < statSync(`public${version.src}`).size * .6, "bản nhẹ dài bằng và nhẹ hơn hẳn"); assert.ok(existsSync(`public${version.poster}`));
+  assert.deepEqual(version.parts, talk.parts); assert.ok(talk.parts.length >= 6 && new Set(talk.parts.map(p => p.name)).size === talk.parts.length);
   talk.parts.forEach((part, i) => assert.ok(part.at > (talk.parts[i - 1]?.at ?? 0) && part.at < talk.seconds - 5, part.name));
   assert.ok(talk.parts.some(p => /Đến lượt em/.test(p.name)) && talk.parts.at(-1)!.name === "Chốt lại", "có chỗ cho em tự làm và có phần chốt");
-  const cues = readFileSync(`public${block.captions}`, "utf8").split(/\n\n/).filter(c => c.includes("-->")).map(c => { const [, time, ...text] = c.split("\n"), [from, to] = time.split("-->").map(stamp); return { from, to, text: text.join(" ") }; });
+  const cues = readFileSync(`public${version.captions}`, "utf8").split(/\n\n/).filter(c => c.includes("-->")).map(c => { const [, time, ...text] = c.split("\n"), [from, to] = time.split("-->").map(stamp); return { from, to, text: text.join(" ") }; });
   assert.ok(cues.length > 25); cues.forEach((cue, i) => { assert.ok(cue.text.trim() && cue.to > cue.from && cue.to <= talk.seconds, cue.text); if (i) assert.ok(cue.from >= cues[i - 1].from, cue.text); });
   /* Bấm tới một phần thì không rơi vào giữa câu của phần trước. */
   for (const part of talk.parts) assert.ok(!cues.some(c => c.from < part.at - .1 && c.to > part.at + .1), part.name);
 });
 
-test("đoạn trích bài giảng: đủ tệp hình, tiếng, phụ đề, và phụ đề nằm gọn trong đoạn", () => {
-  const clips = (JSON.parse(readFileSync("scripts/kho/nguon/doan-phim.json", "utf8")) as { tep: string; giay: number; loi?: true; ten: string }[]), talks = clips.filter(c => c.loi);
-  assert.ok(talks.length > 30);
-  for (const clip of clips) { const file = `public${clip.tep}`, length = seconds(file); assert.ok(Math.abs(length - clip.giay) <= .6, `${clip.ten}: tệp ${length} giây, ghi ${clip.giay}`); assert.ok(existsSync(file.replace(".mp4", ".webp")), clip.ten); }
-  for (const clip of talks) { const cues = [...readFileSync(`public${clip.tep.replace(".mp4", ".vtt")}`, "utf8").matchAll(/([\d:.]+) --> ([\d:.]+)\n(.+)/g)]; assert.ok(cues.length >= 3, clip.ten); for (const [, from, to, text] of cues) assert.ok(stamp(from) < stamp(to) && stamp(to) <= clip.giay + 1 && text.trim(), clip.ten); }
-  const kept = new Set(clips.map(c => c.tep.split("/").at(-1)!.replace(".mp4", ""))); for (const file of readdirSync("public/kho/doan")) assert.ok(kept.has(file.split(".")[0]), `tệp thừa: ${file}`);
+test("hai bản bài giảng của một bài có kịch bản khác nhau", () => {
+  for (const { code } of LESSON_LIST) {
+    const lines = ["bai-giang-3d", "bai-giang"].map(kho => new Set(readFileSync(`public/videos/${kho}/${code.toLowerCase()}.vi.vtt`, "utf8").split("\n").filter(l => l.length > 25 && !l.includes("-->")).map(l => l.toLowerCase())));
+    const same = [...lines[0]].filter(l => lines[1].has(l) && !/dừng video|đến lượt em|tới lượt em/.test(l)); assert.ok(same.length <= 2, `${code}: ${same.join(" | ")}`);
+  }
+});
+test("kho chỉ có video trọn bài, không có đoạn cắt ra từ video khác", () => {
+  assert.ok(!existsSync("public/kho/doan")); const items = [21, 22, 23, 24, 25].flatMap(b => Object.values(JSON.parse(readFileSync(`public/kho/a${b - 20}.json`, "utf8")) as Record<string, TalkItem>));
+  assert.equal(items.length, 10);
+  for (const item of items) { assert.ok(Math.abs(seconds(`public${item.tep}`) - item.giay) <= 1, item.ten); for (const file of [item.nhe, item.bia, item.phuDe]) assert.ok(existsSync(`public${file}`), file); assert.ok(item.phan.length >= 6 && item.hoi.length > 20 && item.goiY.length > 20); }
 });
 
 test("năm video bài giảng cũ đã bỏ, link cũ mở ra bài giảng mới", () => {

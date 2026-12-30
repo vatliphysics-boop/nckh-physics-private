@@ -46,7 +46,7 @@ export function compile(film, voices) {
 }
 
 /** Trạng thái mà cảnh dùng để vẽ ở thời điểm T. */
-function stateAt(scene, T) {
+export function stateAt(scene, T) {
   const t = T - scene.start, NEVER = -99;
   const since = key => { const at = typeof key === "number" ? scene.lines[key]?.start : scene.cues[key]; return at === undefined ? NEVER : T - at; };
   const speaking = scene.lines.find(l => T >= l.start && T < l.end);

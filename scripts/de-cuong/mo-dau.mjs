@@ -44,7 +44,7 @@ export const moDau = () => [
   P("Đề tài có năm đóng góp dự kiến theo mục 9 của thuyết minh. Bảng 0.2 ghi rõ phần nào đã có bản làm việc, phần nào còn chờ."),
   tenBang("0.2", "Sản phẩm và tình trạng đến cuối tháng 12/2026"),
   ...T([4.7, 7.6, 4.2], [["Sản phẩm", "Nội dung", "Tình trạng"],
-    ["1. Quy trình thiết kế và bộ học liệu số", `Quy trình sáu bước; trang web năm bài học theo ba giai đoạn; năm phim hoạt hình có câu hỏi, tổng khoảng ${tongPhim} phút; năm bài giảng có lời; mô phỏng, câu hỏi, bộ số liệu, trò chơi; kho ${soMonRieng} học liệu nhỏ để GV chọn, sửa, viết thêm và ghép thành bài của mình`, "Đã có bản dùng thử. Chờ chuyên gia thẩm định"],
+    ["1. Quy trình thiết kế và bộ học liệu số", `Quy trình sáu bước; trang web năm bài học theo ba giai đoạn; năm phim hoạt hình có câu hỏi, tổng khoảng ${tongPhim} phút; năm video bài giảng hoạt hình 3D và năm video bài giảng viết bảng; mô phỏng, câu hỏi, bộ số liệu, trò chơi; kho ${soMonRieng} học liệu nhỏ để GV chọn, sửa, viết thêm và ghép thành bài của mình`, "Đã có bản dùng thử. Chờ chuyên gia thẩm định"],
     ["2. Hướng dẫn dùng AI tạo sinh để tạo học liệu số", "Cách viết câu lệnh, câu lệnh mẫu cho chín loại học liệu, bảng kiểm, hồ sơ kiểm duyệt", "Đã có bản thảo"],
     ["3. Ba kế hoạch dạy học", "Năm giáo án cho mười tiết, xếp thành ba kế hoạch; kèm phiếu học tập, rubric", "Đã có bản thảo. Chờ giảng viên hướng dẫn duyệt"],
     ["4. Bộ công cụ đánh giá năng lực tự học", "Bốn nhóm công cụ, bảng tiêu chí mười biểu hiện, bốn mức (Phụ lục 2)", "Đã có bản thảo. Chờ thẩm định, thử nhóm nhỏ"],

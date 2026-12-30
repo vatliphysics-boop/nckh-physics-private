@@ -5,7 +5,7 @@ import { ketPhim, phaoGiay } from "../chung.mjs";
 const TROI = NEN.troi, CHUOI = [["hạt nhân", M.do], ["nhiệt", "#ff7a2e"], ["cơ", "#5a6d93"], ["điện", "#e09a00"]];
 
 export const film = {
-  code: "B24", title: "Chuyến đi của Nơ", nen: TROI, poster: [3, "sang", 1],
+  code: "B24", muc: ["", "Mất điện!", "Trong lõi lò", "Từ nhiệt tới điện", "Neutron đông dần", "Thanh điều khiển", "Trong bệnh viện", "Chụp hình và xạ trị", "Xoài qua phòng chiếu", "Xoài có phóng xạ không?", "Được gì, phải lo gì?"], title: "Chuyến đi của Nơ", nen: TROI, poster: [3, "sang", 1],
   scenes: [
     { music: "vui", lead: .3, tail: .4, beats: [{ cue: "ten", sfx: "mo-man", wait: 2.7 }],
       draw(p, s, c) { const k = s.since("ten"), x = mix(-160, 930, out(clamp(k / 1.5))), y = 380 + Math.sin(s.T * 2.4) * 16; p.vet(Array.from({ length: 14 }, (_, i) => [x - (13 - i) * 34, y + Math.sin(s.T * 2.4 - i * .3) * 10]), "#ffffff", 60); p.nv("n", x, y, 122, s.T, { vui: "vui", gio: [.2, 1], nhin: -.3, bong: .001 }); p.chu("Chuyến đi", 90, 320, s.k("ten", .6, .4), { size: 128, color: c.ink, align: "left" }); p.chu("của Nơ", 90, 446, s.k("ten", .6, .6), { size: 128, color: c.ink, align: "left" }); p.nhan_("Bài 24. Công nghiệp hạt nhân", 296, 526, s.k("ten", .4, 1), { size: 30 }); },

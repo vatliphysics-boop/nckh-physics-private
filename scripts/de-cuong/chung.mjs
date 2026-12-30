@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { LESSON_LIST } from "@/data/lessons/all";
 import films from "@/data/lessons/films.json" with { type: "json" };
 import lectures from "@/data/lessons/lectures.json" with { type: "json" };
+import lectures3d from "@/data/lessons/lectures-3d.json" with { type: "json" };
 import mucLuc from "@/data/kho/muc-luc.json" with { type: "json" };
 import soLuong from "@/data/kho/so-luong.json" with { type: "json" };
 import { readIndex } from "@/lib/library/kinds";
@@ -35,11 +36,11 @@ export const soCauHoi = nghin(KHO.filter(isQuestion).length);
 export const soMonKho = nghin(KHO.length), theoLoai = Object.entries(MATERIAL_KINDS).map(([id, ten]) => [ten, KHO.filter(e => e.shelf === id).length]);
 /** Đếm theo dạng món (chữ cái đứng đầu mã): n bốn lựa chọn, d đúng sai, s trả lời ngắn, f tự luận, j ghép – xếp – điền, o mô phỏng… */
 export const demDang = (...dang) => nghin(KHO.filter(e => dang.includes(e.kind)).length);
-export const soDoanGiang = KHO.filter(e => e.kind === "a" && e.shelf === "bai-giang").length;
 export const BAI = LESSON_LIST;
 export const phut = code => { const s = Math.round(films[code].seconds); return `${Math.floor(s / 60)} phút ${String(s % 60).padStart(2, "0")} giây`; };
 const doDai = s => `${Math.floor(Math.round(s) / 60)} phút ${String(Math.round(s) % 60).padStart(2, "0")} giây`;
-export const baiGiang = code => `${doDai(lectures[code].seconds)}, ${lectures[code].parts.length} phần`;
+/** Mỗi bài có hai video bài giảng làm riêng: hoạt hình 3D và viết bảng. */
+export const baiGiang = code => `${doDai(lectures[code].seconds)}, ${lectures[code].parts.length} phần`, baiGiang3d = code => `${doDai(lectures3d[code].seconds)}, ${lectures3d[code].parts.length} phần`, tenGiang3d = code => lectures3d[code].title.replace(/^[^:]*: /, "");
 export const diemDung = code => Object.keys(films[code].checkpoints).length;
 export const tongPhim = (() => { const s = Object.values(films).reduce((a, f) => a + f.seconds, 0); return Math.round(s / 60); })();
 export const demLoai = kind => LESSON_LIST.reduce((n, l) => n + l.blocks.filter(b => b.kind === kind).length, 0);

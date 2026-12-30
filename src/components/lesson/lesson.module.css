@@ -282,6 +282,8 @@ fieldset:disabled .option { cursor: default; }
 .roles img { width: min(150px, 90%); height: auto; }
 .think { font-weight: 600; }
 .hint a { text-decoration: underline; text-underline-offset: 3px; }
+/* Nút chữ nằm trong dòng ghi chú nền sáng thì dùng màu chữ thường. */
+.hint .textButton { color: var(--text-primary); }
 
 /* ---------- Hoạt động nhóm ---------- */
 .mapCore { margin: 0 auto; width: fit-content; padding: 12px 22px; border-radius: 999px; background: var(--plate); color: var(--plate-text); font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; text-align: center; }

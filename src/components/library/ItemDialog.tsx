@@ -46,7 +46,7 @@ export function ItemDialog({ entry, picked, onClose, onBack, onNext }: { entry: 
           {item && <><button type="button" onClick={() => copy(false)}>Chép phần đề</button>{hasAnswer(item) && <button type="button" onClick={() => copy(true)}>Chép cả đáp án</button>}</>}
           {item?.loai === "b" && <button type="button" onClick={() => saveText(csvOf(item), `${file}.csv`, "text/csv;charset=utf-8")}>Tải bảng cho Excel</button>}
           {image && item?.loai !== "y" && <button type="button" onClick={() => done(savePng(image.src, item?.loai === "i" ? item.hinh : item?.loai === "h" ? item.ten : file, image.wide), "Đã tải hình về máy.")}>{image.wide ? "Tải đồ thị" : "Tải hình"}</button>}
-          {item?.loai === "a" && <a href={item.tep} download>Tải đoạn phim</a>}
+          {item?.loai === "a" && <a href={item.tep} download>Tải video</a>}
         </div></details>
         <span className={styles.turn}><button type="button" disabled={!onBack} onClick={onBack}>Món trước</button><button type="button" disabled={!onNext} onClick={onNext}>Món sau</button></span>
         <p role="status" className={styles.noteLine}>{note}</p>

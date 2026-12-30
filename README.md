@@ -16,7 +16,8 @@ Giáo viên và học sinh không cần tài khoản. Cách dùng web gói trong
 | Giáo án, phụ lục, phương án thực nghiệm | `docs/thuc-nghiem`; bộ soạn ở `scripts/giao-an` |
 | Bộ công cụ thực nghiệm: bảng kiểm, phiếu hỏi, phiếu sản phẩm, đề đo, bảng mã SPSS | `docs/thuc-nghiem/bo-cong-cu-thuc-nghiem-su-pham.docx` |
 | Phiếu khảo sát giáo viên, học sinh và mã tạo Google Form | `docs/khao-sat` |
-| Năm phim hoạt hình, năm bài giảng có lời và bộ dựng phim | `public/videos/phim`, `public/videos/bai-giang`, `scripts/phim-hoat-hinh` |
+| Năm phim hoạt hình, năm bài giảng viết bảng và bộ dựng phim | `public/videos/phim`, `public/videos/bai-giang`, `scripts/phim-hoat-hinh` |
+| Năm bài giảng hoạt hình 3D, bộ dựng và mô hình 3D dùng chung với web | `public/videos/bai-giang-3d`, `scripts/phim-3d` |
 | Bảng tra nhanh và cuốn hướng dẫn sử dụng web | `scripts/huong-dan`, bản Word ở `docs/huong-dan` |
 | Đoạn mã nhận bài vào Google Sheet | `public/giao-vien/nop-bai.gs` |
 
@@ -51,7 +52,7 @@ npm run dev
 |---|---|
 | Nội dung bài học | `node --experimental-strip-types --import ./scripts/test-resolver.mjs scripts/giao-an/xuat.mjs` để Word và phiếu in khớp với web |
 | Món trong kho học liệu | Xem `scripts/kho/README.md` |
-| Phim, nhân vật, hình minh hoạ | Xem `scripts/phim-hoat-hinh/README.md`, rồi chạy `scripts/kho/doan-phim.mjs` để cắt lại các đoạn không lời, `scripts/kho/dung.mjs`, và ba bộ soạn Word bên dưới vì trong đó có số phút của phim |
+| Phim, nhân vật, hình minh hoạ | Xem `scripts/phim-hoat-hinh/README.md`, `scripts/phim-3d/README.md`, rồi chạy `scripts/kho/dung.mjs` và ba bộ soạn Word bên dưới vì trong đó có số phút của phim |
 | Đề cương, bài báo, bộ công cụ | Lệnh như dòng đầu, đổi tệp thành `scripts/de-cuong/xuat.mjs`, `scripts/bai-bao/xuat.mjs`. Bộ công cụ đi cùng giáo án |
 | Giao diện web | `scripts/huong-dan/chup.mjs` rồi `scripts/huong-dan/dung.mjs` để cuốn hướng dẫn và bảng tra nhanh có hình mới |
 

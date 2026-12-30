@@ -29,6 +29,14 @@ const SIMS: Record<string, ComponentType> = {
   "khoi-pho": dynamic(() => import("./Spectrum").then(m => m.Spectrum), { ssr: false, loading }),
   "bang-hat-nhan": dynamic(() => import("./Nuclides").then(m => m.Nuclides), { ssr: false, loading }),
   "ong-thuoc": dynamic(() => import("./Syringe").then(m => m.Syringe), { ssr: false, loading }),
+  "nha-may-3d": dynamic(() => import("./Space").then(m => m.Plant3D), { ssr: false, loading }),
+  "loi-lo-3d": dynamic(() => import("./Space").then(m => m.Core3D), { ssr: false, loading }),
+  "nghin-hat-3d": dynamic(() => import("./Space").then(m => m.Cube3D), { ssr: false, loading }),
+  "nui-lien-ket-3d": dynamic(() => import("./Space").then(m => m.Ridge3D), { ssr: false, loading }),
+  "binh-phuong-3d": dynamic(() => import("./Space").then(m => m.Spread3D), { ssr: false, loading }),
+  "la-vang-3d": dynamic(() => import("./Space").then(m => m.Foil3D), { ssr: false, loading }),
+  "tan-xa-3d": dynamic(() => import("./Space").then(m => m.Aim3D), { ssr: false, loading }),
+  "chieu-xa-3d": dynamic(() => import("./Space").then(m => m.Belt3D), { ssr: false, loading }),
 };
 export const hasLibrarySim = (key: string) => key in SIMS;
 export function LibrarySim({ name }: { name: string }) { const Sim = SIMS[name]; return Sim ? <Sim /> : null; }

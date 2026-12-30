@@ -12,7 +12,7 @@ import { decodePlan, encodePlan, minutesOf, ownPart, planLink, samePlan, type Pl
 import { linesOf, plainText } from "@/lib/library/text";
 import raw from "@/data/kho/muc-luc.json";
 
-const entries = readIndex(raw as unknown as RawEntry[]), load = (id: string) => (JSON.parse(readFileSync(`public/kho/${id.slice(0, 2)}.json`, "utf8")) as Record<string, Item>)[id];
+const entries = readIndex(raw as unknown as RawEntry[], true), load = (id: string) => (JSON.parse(readFileSync(`public/kho/${id.slice(0, 2)}.json`, "utf8")) as Record<string, Item>)[id];
 const mine: Own = { loai: "n", cau: "Hạt nhân ¹²₆C có mấy neutron?", chon: ["6", "12", "", "18"], dapAn: 0, giai: "12 – 6 = 6." };
 const plan: Plan = { name: "Bài của tôi", kieu: "theo-cap", picks: [{ id: "n101", stage: "trong", minutes: 2 }, { id: "q001", stage: "trong", minutes: 7, own: mine }, { id: "q002", stage: "sau", minutes: 5, own: { loai: "q", ten: "Xem lại", chu: "Xem video rồi ghi hai ý.", link: "https://youtu.be/tSb32y0PZ_I" } }] };
 const open = (link: string) => { const url = new URL(link, "https://web.vn"); return decodePlan(url.searchParams, url.hash.slice(1)); };

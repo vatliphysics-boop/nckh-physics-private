@@ -1,5 +1,5 @@
 # Những thứ không đưa lên Vercel. Dấu / ở đầu dòng nghĩa là chỉ tính ở thư mục gốc:
-# tệp Word trong public/giao-vien và bộ vẽ trong scripts/phim-hoat-hinh thì web cần dùng.
+# tệp Word trong public/giao-vien và bộ vẽ trong scripts/phim-hoat-hinh, scripts/phim-3d thì web cần dùng.
 /node_modules
 .next*
 /tmp
@@ -12,6 +12,7 @@
 /video-mophong
 /scripts/*
 !/scripts/phim-hoat-hinh
+!/scripts/phim-3d
 !/scripts/kiem-ban-dung.mjs
 /public/learning/SGK-chuong-IV.pdf
 /public/videos/5-types-chemical-bonds.mp4

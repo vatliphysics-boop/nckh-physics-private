@@ -16,8 +16,10 @@ import { Pager, type PageState } from "./Pager";
 import { Question, TextAnswer } from "./Question";
 import { Rich } from "./Rich";
 import { hasSim, LessonSim } from "./sims";
+import { clock, partAt, PartList, Talk, type Part } from "./Talk";
 import { useDraft, type WorkApi } from "./work";
 import styles from "./lesson.module.css";
+import talk from "./talk.module.css";
 
 const PhysicsActivity = dynamic(() => import("@/components/physics/FixedPhysicsActivityRenderer").then(m => m.FixedPhysicsActivityRenderer), {
   ssr: false,
@@ -25,8 +27,6 @@ const PhysicsActivity = dynamic(() => import("@/components/physics/FixedPhysicsA
 });
 
 type Props<T extends import("@/lib/lesson/types").Block["type"]> = { block: BlockOf<T>; work: WorkApi; code: LessonCode };
-
-const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, "0")}`;
 
 type Cue = { start: number; text: string };
 function parseCaptions(vtt: string): Cue[] {
@@ -46,7 +46,7 @@ export function useWatched(code: LessonCode, block: string) {
 }
 
 /* ---------- Phim có điểm dừng ---------- */
-export function VideoBlock({ block, work, code }: Props<"video">) {
+export function VideoBlock({ block, work, code, free }: Props<"video"> & { /** Thầy cô xem trước hoặc trình chiếu: tới thẳng cảnh nào cũng được. */ free?: boolean }) {
   const video = useRef<HTMLVideoElement>(null), panel = useRef<HTMLDivElement>(null);
   const watched = useWatched(code, block.id), seen = useRef<Span[] | null>(null), before = useRef<number | null>(null), written = useRef(0);
   const [ended, setEnded] = useState(false);
@@ -54,6 +54,8 @@ export function VideoBlock({ block, work, code }: Props<"video">) {
   const [failed, setFailed] = useState(false);
   const [cues, setCues] = useState<Cue[] | null>(null);
   const [message, setMessage] = useState("");
+  /** Cảnh đang chiếu, và phim có đang chạy thẳng không dừng hỏi. */
+  const [scene, setScene] = useState(-1), [through, setThrough] = useState(false);
   const points = block.checkpoints;
   const answered = (index: number) => work.last[qid(block.id, points[index].id)] !== undefined;
   const nextOpen = points.findIndex((_, index) => !answered(index));
@@ -81,7 +83,7 @@ export function VideoBlock({ block, work, code }: Props<"video">) {
 
   function guard() {
     const player = video.current;
-    if (!player || nextOpen < 0) return;
+    if (!player || nextOpen < 0 || through) return;
     const at = points[nextOpen].at;
     if (at > 0 && player.currentTime >= at - 0.05) {
       player.pause();
@@ -105,6 +107,9 @@ export function VideoBlock({ block, work, code }: Props<"video">) {
   }
   /* Trình duyệt có thể chặn phát tự động; khi đó học sinh bấm nút phát của phim. */
   const play = () => { video.current?.play().catch(() => {}); };
+  /* Em chưa trả lời điểm dừng nào thì các cảnh sau điểm ấy chưa mở. */
+  const lock = free || full || nextOpen < 0 ? block.parts.length : block.parts.filter(p => p.at < points[nextOpen].at).length;
+  const jump = ({ at }: Part) => { if (!video.current) return; if (free) setThrough(true); setActive(null); video.current.currentTime = at; play(); };
   const current = active === null ? null : points[active];
   const done = points.filter((_, index) => answered(index)).length;
 
@@ -112,7 +117,7 @@ export function VideoBlock({ block, work, code }: Props<"video">) {
     <div className={styles.film} data-waiting={active !== null}>
     {!cues && !failed && <div className={styles.cinema} data-waiting={active !== null}>
       <video ref={video} controls playsInline preload="metadata" poster={block.poster} controlsList="nodownload"
-        onTimeUpdate={() => { track(); guard(); }} onSeeking={() => { before.current = null; guard(); }} onPlay={() => setEnded(false)} onEnded={() => { track(); setEnded(true); }}>
+        onTimeUpdate={event => { track(); guard(); setScene(partAt(block.parts, event.currentTarget.currentTime)); }} onSeeking={() => { before.current = null; guard(); }} onPlay={() => setEnded(false)} onEnded={() => { track(); setEnded(true); }}>
         {/* Màn hình nhỏ lấy bản nhẹ để đỡ tốn dung lượng. Tệp cuối cùng cũng không mở được thì mới báo hỏng. */}
         <source src={block.src} media="(min-width: 701px)" type="video/mp4" />
         <source src={block.light} type="video/mp4" onError={() => setFailed(true)} />
@@ -140,6 +145,11 @@ export function VideoBlock({ block, work, code }: Props<"video">) {
         <span>{point.at ? clock(point.at) : `Câu ${index + 1}`}</span>
       </li>)}
     </ol>
+    {!cues && !failed && block.parts.length > 0 && <details className={talk.scenes}>
+      <summary>Tới thẳng một cảnh</summary>
+      <PartList parts={block.parts} now={scene} label="Các cảnh của phim" lock={lock} goTo={jump} />
+      {through ? <p className={styles.hint}>Phim đang chạy thẳng, không dừng hỏi. <button type="button" className={styles.textButton} onClick={() => setThrough(false)}>Bật lại câu hỏi</button></p> : lock < block.parts.length && <p className={styles.hint}>Trả lời câu ở điểm dừng kế tiếp thì các cảnh sau mở ra.</p>}
+    </details>}
     <div className={styles.actions}>
       <button type="button" className={styles.quiet} onClick={openText}>{cues ? "Quay lại xem phim" : "Mạng yếu? Đọc bản chữ"}</button>
       <span className={styles.hint}>{full ? "Em đã xem hết phim. " : watched.percent > 0 ? `Đã xem ${watched.percent}% phim. ` : ""}Đã trả lời {done}/{points.length} điểm dừng. {block.credit}</span>
@@ -477,14 +487,10 @@ export function ActivityBlock({ block, work, code }: Props<"activity">) {
   </div>;
 }
 export function ClipBlock({ block, code }: { block: BlockOf<"clip">; code: LessonCode }) {
-  const video = useRef<HTMLVideoElement>(null), [part, setPart] = useState(-1);
-  const goTo = (at: number) => { if (!video.current) return; video.current.currentTime = at; video.current.play().catch(() => {}); };
-  return <><div className={styles.cinema}><video ref={video} controls playsInline preload="none" poster={block.poster} aria-label={block.title}
-    onTimeUpdate={event => { const now = event.currentTarget.currentTime + .05; setPart(block.parts.reduce((last, p, i) => p.at <= now ? i : last, -1)); }}>
-    <source src={block.src} media="(min-width: 701px)" type="video/mp4" />
-    <source src={block.light} type="video/mp4" />
-    <track kind="captions" srcLang="vi" label="Tiếng Việt" src={block.captions} />
-  </video></div>
-  <ol className={styles.parts} aria-label="Các phần của bài giảng">{block.parts.map((p, i) => <li key={p.at}><button type="button" aria-current={i === part ? "true" : undefined} onClick={() => goTo(p.at)}><small>{clock(p.at)}</small> {p.name}</button></li>)}</ol>
-  <LessonKeyPoints code={code} /></>;
+  const [id, setId] = useState(block.versions[0].id), now = block.versions.find(v => v.id === id)!;
+  return <>
+    <div className={talk.versions} role="group" aria-label="Chọn bản bài giảng">{block.versions.map(v => <button key={v.id} type="button" aria-pressed={v.id === id} onClick={() => setId(v.id)}>{v.name}<span>{clock(v.seconds)}</span></button>)}</div>
+    <Talk key={now.id} name={`${block.title}, bản ${now.name.toLowerCase()}`} src={now.src} light={now.light} poster={now.poster} captions={now.captions} parts={now.parts} />
+    <LessonKeyPoints code={code} />
+  </>;
 }

@@ -1,5 +1,6 @@
 /** Dụng cụ và cảnh lớn dùng trong phim: buồng tán xạ, lá vàng phóng to, sân vận động, máy đếm, lò phản ứng… vẽ bằng khoi.mjs. */
 import { M, W, clamp, lac, mix, mo, out, pop, rng, roi, sang, smooth, toi } from "./khoi.mjs";
+import { ELK } from "./nang-luong.mjs";
 
 /* ---------- Thí nghiệm tán xạ hạt α ---------- */
 /** Buồng tán xạ nhìn chếch từ trên xuống. Khe hở của màn quay về phía nguồn, chùm tia đi từ trái sang phải. */
@@ -97,7 +98,7 @@ export function voDai(p, x, y, s, truoc) {
     const coc = (X, Y, h) => { q.tru(X - 11, Y - h, 22, h, "#4563d8"); q.cau(X, Y - h, 15, "#ffd23f"); }; for (let i = 0; i < 3; i++) q.net(g => { g.moveTo(-430, -40 - i * 44); g.quadraticCurveTo(0, -34 - i * 44, 430, -40 - i * 44); }, ["#ffffff", "#ef4b5b", "#ffffff"][i], 6); coc(-430, 4, 150); coc(430, 4, 150); truoc?.(q); }, { scale: s });
 }
 /** Năng lượng liên kết riêng theo số khối (MeV/nucleon), số liệu tính từ khối lượng hạt nhân. */
-export const ELK = [[1, 0], [2, 1.11], [3, 2.7], [4, 7.07], [6, 5.33], [7, 5.61], [9, 6.46], [12, 7.68], [16, 7.98], [20, 8.03], [28, 8.45], [40, 8.55], [56, 8.79], [62, 8.79], [84, 8.72], [120, 8.5], [140, 8.35], [184, 8], [208, 7.87], [235, 7.59], [238, 7.57]];
+export { ELK };
 /** Khung đồ thị trên thẻ trắng. Trả về hàm đổi toạ độ. */
 export function khungDoThi(p, { x, y, w, h, xMax, yMax, xs = [], ys = [], xTen, yTen, k = 1, luoi = true, chu = 21 }) {
   const X = v => x + v / xMax * w, Y = v => y + h - v / yMax * h; if (k <= 0) return [X, Y];

@@ -23,9 +23,9 @@ export const c14Left = (years: number) => 2 ** (-years / C14);
 export const c14Age = (share: number) => -C14 * Math.log2(share);
 
 /* ---------- Khoảng cách, thời gian, che chắn ---------- */
-/** Suất liều cách 1 m một nguồn cesium-137 độ phóng xạ 1 GBq, khoảng 90 µSv mỗi giờ. */
+/** Suất liều cách 1 m một nguồn caesium-137 độ phóng xạ 1 GBq, khoảng 90 µSv mỗi giờ. */
 export const RATE_1M = 90;
-/** Bề dày làm tia γ của cesium-137 còn một nửa: chì 0,65 cm, nhôm 3,4 cm. */
+/** Bề dày làm tia γ của caesium-137 còn một nửa: chì 0,65 cm, nhôm 3,4 cm. */
 export const SHIELDS = [
   { id: "khong", name: "Không che", pass: 1, color: "" }, { id: "nhom", name: "Nhôm 1 cm", pass: 2 ** (-1 / 3.4), color: "#b9c6da" },
   { id: "chi2", name: "Chì 2 cm", pass: 2 ** (-2 / .65), color: "#5d6a80" }, { id: "chi5", name: "Chì 5 cm", pass: 2 ** (-5 / .65), color: "#3d4860" },
@@ -78,7 +78,7 @@ export function poisson(mean: number, random: () => number) {
 
 /* ---------- Ba nguồn bí ẩn và các tấm chắn ---------- */
 export type Ray = "α" | "β⁻" | "γ";
-/** Phần tia còn lại sau tấm chắn. β của yttrium-90 bay xa nhất khoảng 4 mm trong nhôm; γ của cesium-137 qua 3,4 cm nhôm hoặc 0,65 cm chì thì còn một nửa. */
+/** Phần tia còn lại sau tấm chắn. β của yttrium-90 bay xa nhất khoảng 4 mm trong nhôm; γ của caesium-137 qua 3,4 cm nhôm hoặc 0,65 cm chì thì còn một nửa. */
 export const BARRIERS: { id: string; name: string; pass: Record<Ray, number> }[] = [
   { id: "khong", name: "Không chắn", pass: { "α": 1, "β⁻": 1, "γ": 1 } }, { id: "giay", name: "Tờ giấy", pass: { "α": 0, "β⁻": .95, "γ": 1 } },
   { id: "nhom", name: "Nhôm 5 mm", pass: { "α": 0, "β⁻": 0, "γ": 2 ** (-.5 / 3.4) } }, { id: "chi", name: "Chì 2 cm", pass: { "α": 0, "β⁻": 0, "γ": 2 ** (-2 / .65) } },

@@ -284,3 +284,132 @@ Tìm nguồn thất lạc
 - Mỗi số đo cho một vòng tròn quanh chỗ đặt máy, có compa thì nhanh hơn
 - Ngoài đời, việc này do đội chuyên trách làm. Người dân thấy vật lạ có biển cảnh báo phóng xạ thì tránh xa và báo cơ quan chức năng
 = Từ số đo suy ra khoảng cách: số đo còn một phần tư thì xa gấp đôi. Ba lần đo ở ba chỗ không thẳng hàng là đủ để chỉ ra đúng một ô.
+
+21 B 91 mo-hinh
+Lật thẻ tìm cặp: ai làm thí nghiệm nào?
+* Làm 16 thẻ úp trên bàn: 8 thẻ tên người, 8 thẻ việc đã làm. Mỗi lượt lật hai thẻ. Đúng cặp thì giữ thẻ và nói thêm một câu về việc ấy, sai thì úp lại.
+- Dalton: nguyên tử là quả cầu đặc
+- Thomson: tìm ra electron
+- Rutherford: hạt α bật ngược khỏi lá vàng
+- Bohr: electron ở những quỹ đạo xác định
+- Chadwick: tìm ra neutron
+- Becquerel: tấm kính ảnh bị đen trong ngăn kéo
+- Marie Curie: tìm ra polonium và radium
+- Hahn và Meitner: hạt nhân uranium vỡ đôi
+= Tám cặp như danh sách trên. Muốn khó hơn thì thêm thẻ năm: 1803, 1897, 1911, 1913, 1932, 1896, 1898, 1938.
+
+21 H 94 kich-thuoc
+Đứng đúng chỗ trên thước
+* Dán lên tường một dải giấy chia vạch từ 10⁻¹⁵ m tới 10⁷ m, mỗi vạch gấp 10 lần vạch trước. Mỗi em nhận một thẻ, tự tìm chỗ đứng. Cả lớp kiểm lại từ trái sang phải.
+- Hạt nhân vàng
+- Nguyên tử vàng
+- Bề ngang phân tử DNA
+- Vi khuẩn
+- Sợi tóc
+- Hạt đậu
+- Học sinh lớp 12
+- Sân bóng đá
+- Đảo Phú Quốc, từ đầu này tới đầu kia
+- Trái Đất
+= Đường kính hạt nhân vàng 1,4·10⁻¹⁴ m; nguyên tử vàng 3·10⁻¹⁰ m; DNA 2·10⁻⁹ m; vi khuẩn 10⁻⁶ m; sợi tóc 7·10⁻⁵ m; hạt đậu gần 10⁻² m; học sinh 1,7 m; sân bóng 10² m; Phú Quốc 5·10⁴ m; Trái Đất 1,3·10⁷ m. Khoảng trống giữa hạt nhân và nguyên tử là chỗ rộng nhất không có ai đứng.
+
+22 H 101 lien-ket
+Ai tới sắt trước?
+* Vẽ một đường 240 ô. Đội Hydrogen đứng ở ô 1, đội Uranium đứng ở ô 238, cùng đi về ô 56. Mỗi lượt gieo hai xúc xắc: đội Hydrogen nhân tổng với 2 rồi tiến, đội Uranium nhân tổng với 6 rồi lùi. Trước khi đi phải nói đúng tên loại phản ứng đưa mình tới gần sắt.
+- Từ ô 1 đi lên: tổng hợp hạt nhân
+- Từ ô 238 đi xuống: phân hạch
+- Trả lời sai thì đứng yên một lượt
+- Đi quá ô 56 thì phải quay lại đúng số ô đã quá
+= Cả hai đội đều tới gần sắt vì vùng ấy có năng lượng liên kết riêng lớn nhất. Đi tới sắt thì toả năng lượng, đi ra xa sắt thì phải tốn năng lượng.
+
+22 V 97 phan-ung
+Chuỗi phản ứng nối đuôi
+* Đội một viết lên bảng một phản ứng cân bằng. Đội kế tiếp lấy một hạt ở vế phải làm hạt đầu tiên của phản ứng mới. Đội nào viết sai số khối hoặc điện tích thì dừng. Chuỗi dài nhất thắng.
+- Mở đầu mẫu: ⁴₂He + ¹⁴₇N → ¹⁷₈O + ¹₁H
+- Nối tiếp mẫu: ¹₁H + ⁷₃Li → ⁴₂He + ⁴₂He
+- Nối tiếp mẫu: ⁴₂He + ⁹₄Be → ¹²₆C + ¹₀n
+- Nối tiếp mẫu: ¹₀n + ¹⁰₅B → ⁷₃Li + ⁴₂He
+- Mỗi hạt nhân chỉ được làm hạt mở đầu tối đa hai lần
+= Kiểm hai phép cộng ở mỗi phản ứng: số khối trước bằng sau, điện tích trước bằng sau. Bốn phản ứng mẫu đều có thật và đã làm được trong phòng thí nghiệm.
+
+23 H 109 do-phong-xa
+Vỗ tay theo máy đếm
+* Một bạn làm “nguồn”, đi lại trong lớp. Bốn bạn làm “máy đếm” ngồi yên ở bốn góc, nhắm mắt lúc nguồn chọn chỗ. Nguồn gõ thước đều đều, máy đếm mở mắt rồi vỗ tay dồn hay thưa tuỳ nguồn ở gần hay xa. Các bạn còn lại quay lưng, nghe tiếng vỗ và đoán nguồn đang ở đâu.
+- Nguồn đứng sát góc: vỗ thật dồn
+- Nguồn ở giữa lớp: bốn góc vỗ như nhau
+- Có tấm bìa ghi CHÌ đứng giữa: vỗ thưa hẳn
+- Nguồn rời khỏi lớp: thỉnh thoảng vẫn vỗ một tiếng
+= So tiếng vỗ ở bốn góc thì đoán được nguồn gần góc nào. Tiếng vỗ thưa khi không có nguồn là phông phóng xạ: máy đếm không bao giờ im hẳn.
+
+23 V 107 chu-ki
+Cướp cờ phân số
+* Kẻ hai vạch, đặt ở giữa các thẻ 1/2, 1/4, 1/8, 1/16, 3/4, 7/8, 15/16. Thầy cô đọc đề, mỗi đội một bạn chạy lên giành thẻ. Lấy đúng thẻ và nói được vì sao thì có điểm.
+- T = 6 giờ, sau 12 giờ còn mấy phần?
+- T = 8 ngày, sau 8 ngày đã phân rã mấy phần?
+- T = 5 730 năm, sau 17 190 năm còn mấy phần?
+- T = 2 phút, sau 8 phút còn mấy phần?
+- T = 110 phút, sau 220 phút đã phân rã mấy phần?
+- T = 30 năm, sau 90 năm đã phân rã mấy phần?
+- T = 3 giờ, sau 12 giờ đã phân rã mấy phần?
+= 1/4; 1/2; 1/8; 1/16; 3/4; 7/8; 15/16. Chỗ hay chạy nhầm là câu hỏi phần đã phân rã, phải lấy 1 trừ phần còn lại.
+
+23 H 113 an-toan
+Truyền tin về phóng xạ
+* Mỗi hàng truyền thầm một câu từ đầu tới cuối. Bạn cuối hàng viết câu nghe được lên bảng. Cả lớp so với câu gốc, chỉ ra từ nào bị đổi và đổi như thế thì hiểu sai ra sao.
+- Tia γ yếu đi khi qua chì dày, chứ không bị chặn hết
+- Trái cây chiếu xạ không trở thành chất phóng xạ
+- Sau hai chu kì bán rã vẫn còn một phần tư
+- Phông phóng xạ có ở khắp nơi, không phải do nhà máy
+- Biển ba cánh nghĩa là có nguồn phóng xạ, không có nghĩa là đang rò rỉ
+= Lỗi thường gặp: mất chữ “không”, “yếu đi” thành “chặn hết”, “một phần tư” thành “hết sạch”. Tin đồn trên mạng cũng méo dần theo cách ấy, nên phải tìm về nguồn gốc.
+
+24 V 114 nha-may
+Thẻ sự cố và ba tấm chắn
+* Mỗi nhóm có ba tấm bìa: vỏ thanh nhiên liệu, thùng lò, nhà vòm. Thầy cô rút thẻ sự cố. Nhóm nói tấm chắn nào còn giữ được chất phóng xạ và phải làm gì đầu tiên.
+- Một thanh nhiên liệu bị nứt vỏ
+- Ống nước vòng một bị rò
+- Mất điện lưới từ bên ngoài
+- Nhiệt độ lõi lò tăng nhanh
+- Một van hơi ở vòng hai bị kẹt
+- Có người lạ thả vật bay gần nhà máy
+= Nứt vỏ: còn thùng lò và nhà vòm. Rò vòng một: còn nhà vòm, hạ thanh điều khiển và bơm nước bù. Mất điện: lò tự dừng, chạy máy phát dự phòng để bơm nước. Nhiệt tăng: hạ thanh điều khiển. Van vòng hai kẹt: nước vòng hai không đi qua lõi nên không rò chất phóng xạ, nhưng phải giảm công suất. Vật bay: báo an ninh, nhà vòm chịu được va đập. Nhiều lớp bảo vệ để hỏng một lớp vẫn còn lớp sau.
+
+24 V 115 nha-may
+Thắp sáng thành phố
+* Mỗi nhóm có 120 điểm tiền để mua nguồn điện. Ban ngày thành phố cần 20 phần điện, ban đêm cần 12 phần. Nhóm nào đủ điện mà thải ít CO₂ nhất thì thắng, rồi bảo vệ phương án trong một phút.
+- Than: 4 điểm cho 1 phần điện, chạy ngày đêm, thải 8 đơn vị CO₂
+- Khí: 5 điểm, chạy ngày đêm, thải 5 đơn vị
+- Hạt nhân: 7 điểm, chạy ngày đêm, không thải, phải mua ít nhất 6 phần và để riêng 10 điểm lo chất thải
+- Mặt trời: 3 điểm, chỉ chạy ban ngày, không thải
+- Gió: 4 điểm, tung đồng xu xem đêm nay có gió không, không thải
+- Pin tích trữ: 3 điểm, chuyển 1 phần điện ban ngày sang ban đêm
+= Không có đáp án duy nhất. Ví dụ 12 phần hạt nhân và 8 phần mặt trời hết 118 điểm, không thải CO₂. 12 phần gió và 8 phần mặt trời chỉ hết 72 điểm, nhưng đêm lặng gió thì cả thành phố mất điện. Điểm số do nhóm đề tài đặt cho dễ tính, không phải giá thật.
+
+25 V 119 van-dung
+Chuyền bút từng bước
+* Mỗi đội bốn em xếp hàng trước bảng. Em thứ nhất ghi dữ kiện, em thứ hai viết công thức, em thứ ba đổi đơn vị và thay số, em thứ tư tính rồi viết một câu nhận xét. Em sau thấy em trước sai thì được sửa, nhưng mất 5 giây.
+- Technetium-99m có T = 6 giờ, độ phóng xạ 400 MBq. Sau 15 giờ còn bao nhiêu?
+- Hạt nhân có độ hụt khối 0,1370 amu và 16 nucleon. Năng lượng liên kết riêng?
+- Mẫu có 6·10¹⁵ hạt nhân, T = 8 ngày. Độ phóng xạ?
+- Còn 20% carbon-14, T = 5 730 năm. Tuổi mẫu?
+= 400·2^(–2,5) ≈ 71 MBq. 0,1370·931,5 : 16 ≈ 7,98 MeV. λ = 0,693 : 691 200 s ≈ 1,0·10⁻⁶ s⁻¹ nên H ≈ 6·10⁹ Bq. 5 730·log₂5 ≈ 13 300 năm.
+
+25 H 119 on-chuong
+Xây tường đơn vị
+* Mỗi đội nhận một xấp “viên gạch” giấy, mỗi viên ghi một đại lượng, một đơn vị hoặc một cách đổi. Xếp ba viên đi với nhau thành một hàng. Tường cao nhất và không sai viên nào thì thắng.
+- Khối lượng hạt nhân, amu, 1 amu = 1,66054·10⁻²⁷ kg
+- Năng lượng, MeV, 1 MeV = 1,6·10⁻¹³ J
+- Độ phóng xạ, Bq, 1 Bq = 1 phân rã mỗi giây
+- Hằng số phóng xạ, s⁻¹, λ = 0,693/T
+- Bán kính hạt nhân, m, r = 1,2·10⁻¹⁵·A^(1/3)
+- Số hạt nhân, không có đơn vị, N = số mol × 6,022·10²³
+= Sáu hàng như trên. Viên hay đặt nhầm là hằng số phóng xạ: chu kì tính bằng ngày thì phải đổi ra giây mới nhân được với N để ra becquerel.
+
+25 V 121 on-chuong
+Mật mã bốn số
+* Chia lớp thành các nhóm ba, bốn em. Mỗi nhóm giải bốn câu, mỗi câu cho một chữ số, ghép lại thành mã mở hộp quà. Thử sai một lần thì phải chờ hai phút.
+- Số neutron của hạt nhân ⁹₄Be
+- Số khối của hạt còn thiếu: ²³⁸₉₂U → ²³⁴₉₀Th + ?
+- Sau bao nhiêu chu kì bán rã thì còn 1/8 số hạt nhân?
+- ²³²₉₀Th phóng xạ α rồi β⁻: số proton giảm đi bao nhiêu?
+= 5, 4, 3, 1. Mã là 5431. Câu cuối: α làm Z giảm 2, β⁻ làm Z tăng 1, vậy giảm 1.

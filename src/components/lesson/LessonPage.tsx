@@ -74,10 +74,10 @@ function useStuck(id: string, minutes: number, active: boolean) {
   return active && stuck === id;
 }
 
-function Body({ block, work, lesson }: { block: Block; work: WorkApi; lesson: Lesson }) {
+function Body({ block, work, lesson, free }: { block: Block; work: WorkApi; lesson: Lesson; free: boolean }) {
   const code = lesson.code;
   switch (block.type) {
-    case "video": return <VideoBlock block={block} work={work} code={code} />;
+    case "video": return <VideoBlock block={block} work={work} code={code} free={free} />;
     case "predict": return <PredictBlock block={block} work={work} code={code} />;
     case "quiz": return <QuizBlock block={block} work={work} code={code} />;
     case "exercises": return <ExerciseBlock block={block} work={work} code={code} />;
@@ -139,7 +139,8 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
   /* Học sinh làm xong bước nào thì bước kế mới mở. Thầy cô xem trước hay trình chiếu thì mọi bước đều mở. */
   const ready = useReady(), allowed = usePass(ALL_STEPS), door = `${code}.${stage}`, entered = usePass(door);
   /** Mở bằng link lớp là học sinh: không có nút của thầy cô. Thầy cô vào từ trang giáo viên thì có đủ. */
-  const pupil = !!klass && !teacherView, free = teacher || present || open || (allowed && !pupil), gated = ready && !free;
+  /* guide: thầy cô xem trước hoặc trình chiếu. free: thêm trường hợp thầy cô bỏ dấu “Bắt làm lần lượt”; khi ấy học sinh mở bước nào cũng được, nhưng phim vẫn dừng hỏi. */
+  const pupil = !!klass && !teacherView, guide = teacher || present || (allowed && !pupil), free = guide || open, gated = ready && !free;
   const gate = gated ? steps.findIndex(s => s.block && counts(s.block) && !finished(s)) : -1;
   const locked = (step: Step, i: number) => gate >= 0 && i > gate && !!step.block && !step.block.extra && !opened.includes(step.id);
   const [nudge, setNudge] = useState<string | null>(null), nudged = steps.find(s => s.id === nudge);
@@ -265,7 +266,7 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
               {["ask", "goal", "mistakes", "reflect"].includes(step.block.type) && <Art name={step.art} plain />}
             </div>
             {teacher && !present && <TeacherNote block={step.block} code={code} />}
-            <div hidden={present && closing === step.id}><Body block={step.block} work={work} lesson={lesson} /></div>
+            <div hidden={present && closing === step.id}><Body block={step.block} work={work} lesson={lesson} free={guide} /></div>
             {keyPointsOf(code, step.block) && <KeyPoints lines={keyPointsOf(code, step.block)!} leader={teacher || present} open={closing === step.id} done={finished(step)} onToggle={present ? undefined : () => setClosing(closing === step.id ? null : step.id)} />}
           </> : present ? <ClassEnd steps={steps} stage={stage} headingId={`${step.id}-t`} />
             : <SubmitPanel lesson={lesson} stage={stage} work={work} headingId={`${step.id}-t`} />}
