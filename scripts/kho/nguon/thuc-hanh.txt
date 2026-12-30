@@ -356,7 +356,7 @@ Mấy lớp giấy bóng kính thì còn một nửa?
 
 24 V 114 nha-may
 Nước ấm sôi trong ống tiêm
-* Ống tiêm nhựa lớn không kim, nước ấm khoảng 60 °C, nhiệt kế.
+* Ống tiêm nhựa lớn không kim, nước khoảng 60 °C, nhiệt kế. Thầy cô rót nước, vì 60 °C có thể gây bỏng.
 - Hút nước ấm vào một phần ba ống, đuổi hết không khí ra.
 - Bịt kín đầu ống bằng ngón tay, kéo mạnh pít-tông ra.
 - Buông tay cho pít-tông trở lại, nhìn bọt khí.

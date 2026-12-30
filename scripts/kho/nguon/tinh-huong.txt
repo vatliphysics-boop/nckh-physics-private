@@ -583,7 +583,7 @@ Hũ phản vật chất trong phim
 > Trong một bộ phim, kẻ xấu lấy trộm 0,25 g phản vật chất của một phòng thí nghiệm. Khi gặp vật chất thường, cả hai biến mất hoàn toàn và toả năng lượng. Một nhà khoa học ngoài đời cười: “Gom hết phản vật chất mà phòng thí nghiệm ấy từng làm ra cũng chỉ đủ thắp một bóng đèn vài phút.”
 ? Nếu có thật 0,25 g phản vật chất gặp 0,25 g vật chất, năng lượng toả ra bằng bao nhiêu jun?
 ? Mỗi phản ứng phân hạch chỉ làm hụt chưa tới một phần nghìn khối lượng. Vì sao con số ở đây lớn hơn nhiều?
-= Toàn bộ 0,5 g mất đi: E = 5·10⁻⁴ × (3·10⁸)² = 4,5·10¹³ J, bằng nhiệt của khoảng 1 700 tấn than. Ở đây hụt cả một trăm phần trăm khối lượng, còn phân hạch uranium-235 chỉ hụt khoảng 0,09%. Phim lấy đúng công thức nhưng lượng phản vật chất thì tưởng tượng.
+= Toàn bộ 0,5 g mất đi: E = 5·10⁻⁴ × (3·10⁸)² = 4,5·10¹³ J, bằng nhiệt của khoảng 1 500 tấn than. Ở đây hụt cả một trăm phần trăm khối lượng, còn phân hạch uranium-235 chỉ hụt khoảng 0,09%. Phim lấy đúng công thức nhưng lượng phản vật chất thì tưởng tượng.
 
 22 V 99 hut-khoi
 Pin cạn có nhẹ hơn pin đầy?
@@ -653,7 +653,7 @@ Máy tắt rồi có còn tia không?
 > Phòng xạ trị có hai máy. Máy thứ nhất dùng dòng điện bắn electron vào tấm kim loại để tạo tia X. Máy thứ hai chứa nguồn cobalt-60. Một đêm mất điện, chị lao công hỏi có vào quét dọn được không.
 ? Mất điện thì máy nào hết phát tia, máy nào vẫn còn?
 ? Vậy với máy thứ hai, an toàn dựa vào cái gì?
-= Máy tạo tia bằng điện thì tắt điện là hết tia. Cobalt-60 tự phân rã, không ai tắt được, nên nguồn phải tự rơi về hộp chì dày khi mất điện, cửa phòng khoá lại và có đèn báo dùng pin. Chị chờ người phụ trách đo xong, cho phép rồi mới vào.
+= Máy tạo tia bằng điện thì tắt điện là hết tia. Cobalt-60 tự phân rã, không ai tắt được, nên máy phải tự rút nguồn về hộp chì dày khi mất điện, cửa phòng khoá lại và có đèn báo dùng pin. Chị chờ người phụ trách đo xong, cho phép rồi mới vào.
 
 24 V 116 y-hoc
 Bể chờ sau khoa điều trị
@@ -664,7 +664,7 @@ Bể chờ sau khoa điều trị
 
 24 V 113 an-toan
 Sau cơn mưa, máy đo tăng vọt
-> Trạm quan trắc ghi độ phóng xạ của không khí suốt ngày đêm. Lúc 15 giờ trời đổ mưa to, số đo tăng gấp rưỡi trong mười phút. Mưa tạnh, chừng ba mươi phút sau phần tăng thêm chỉ còn một nửa, tới tối thì trở lại như cũ. Trên mạng có người hỏi có phải nhà máy nào bị rò không.
+> Trạm quan trắc ghi suất liều ngoài trời suốt ngày đêm. Lúc 15 giờ trời đổ mưa to, số đo tăng gấp rưỡi trong mười phút. Mưa tạnh, chừng ba mươi phút sau phần tăng thêm chỉ còn một nửa, tới tối thì trở lại như cũ. Trên mạng có người hỏi có phải nhà máy nào bị rò không.
 ? Khí radon từ đất bay lên sinh ra những chất phóng xạ bám vào bụi. Mưa đã làm gì với chúng?
 ? Vì sao từ tốc độ giảm có thể biết đây là chuyện tự nhiên?
 = Mưa kéo bụi mang chất phóng xạ xuống mặt đất nên máy đo tăng. Chúng có chu kì chừng nửa giờ, vài giờ là hết. Nếu là chất từ nhà máy như caesium-137, chu kì 30 năm, thì số đo không thể trở lại như cũ ngay trong buổi tối.

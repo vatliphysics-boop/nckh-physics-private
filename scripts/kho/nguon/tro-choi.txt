@@ -309,8 +309,9 @@ Lật thẻ tìm cặp: ai làm thí nghiệm nào?
 - Hạt đậu
 - Học sinh lớp 12
 - Sân bóng đá
+- Đảo Phú Quốc, từ đầu này tới đầu kia
 - Trái Đất
-= Đường kính hạt nhân vàng 1,4·10⁻¹⁴ m; nguyên tử vàng 3·10⁻¹⁰ m; DNA 2·10⁻⁹ m; vi khuẩn 10⁻⁶ m; sợi tóc 7·10⁻⁵ m; hạt đậu gần 10⁻² m; học sinh 1,7 m; sân bóng 10² m; Trái Đất 1,3·10⁷ m. Khoảng trống giữa hạt nhân và nguyên tử là chỗ rộng nhất không có ai đứng.
+= Đường kính hạt nhân vàng 1,4·10⁻¹⁴ m; nguyên tử vàng 3·10⁻¹⁰ m; DNA 2·10⁻⁹ m; vi khuẩn 10⁻⁶ m; sợi tóc 7·10⁻⁵ m; hạt đậu gần 10⁻² m; học sinh 1,7 m; sân bóng 10² m; Phú Quốc 5·10⁴ m; Trái Đất 1,3·10⁷ m. Khoảng trống giữa hạt nhân và nguyên tử là chỗ rộng nhất không có ai đứng.
 
 22 H 101 lien-ket
 Ai tới sắt trước?
@@ -375,14 +376,14 @@ Thẻ sự cố và ba tấm chắn
 
 24 V 115 nha-may
 Thắp sáng thành phố
-* Mỗi nhóm có 100 điểm tiền để mua nguồn điện, phải đủ 20 phần điện cả ngày lẫn đêm. Nhóm nào đủ điện mà thải ít CO₂ nhất thì thắng, rồi bảo vệ phương án trong một phút.
+* Mỗi nhóm có 120 điểm tiền để mua nguồn điện. Ban ngày thành phố cần 20 phần điện, ban đêm cần 12 phần. Nhóm nào đủ điện mà thải ít CO₂ nhất thì thắng, rồi bảo vệ phương án trong một phút.
 - Than: 4 điểm cho 1 phần điện, chạy ngày đêm, thải 8 đơn vị CO₂
 - Khí: 5 điểm, chạy ngày đêm, thải 5 đơn vị
 - Hạt nhân: 7 điểm, chạy ngày đêm, không thải, phải mua ít nhất 6 phần và để riêng 10 điểm lo chất thải
 - Mặt trời: 3 điểm, chỉ chạy ban ngày, không thải
 - Gió: 4 điểm, tung đồng xu xem đêm nay có gió không, không thải
 - Pin tích trữ: 3 điểm, chuyển 1 phần điện ban ngày sang ban đêm
-= Không có đáp án duy nhất. Nhiều nhóm trộn hạt nhân với mặt trời và pin để vừa đủ tiền vừa ít CO₂. Điểm số trong trò chơi do nhóm đề tài đặt cho dễ tính, không phải giá thật.
+= Không có đáp án duy nhất. Ví dụ 12 phần hạt nhân và 8 phần mặt trời hết 118 điểm, không thải CO₂. 12 phần gió và 8 phần mặt trời chỉ hết 72 điểm, nhưng đêm lặng gió thì cả thành phố mất điện. Điểm số do nhóm đề tài đặt cho dễ tính, không phải giá thật.
 
 25 V 119 van-dung
 Chuyền bút từng bước

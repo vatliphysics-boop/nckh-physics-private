@@ -407,14 +407,14 @@ Bể nước giặt khô bắt hạt từ Mặt Trời
 22 H 102 tong-hop
 Năng lượng từ hai phần mười miligam
 @ 2023
-> Trong lần chạy cuối cùng, lò tổng hợp hạt nhân JET ở Anh toả ra 69 triệu jun trong khoảng năm giây, chỉ dùng chừng 0,2 mg deuterium và tritium. Cùng ngần ấy năng lượng phải đốt khoảng 2,5 kg than. Sau bốn mươi năm hoạt động, lò được cho nghỉ, nhường việc cho lò ITER lớn hơn ở Pháp.
+> Trong đợt thí nghiệm cuối cùng, lò tổng hợp hạt nhân JET ở Anh toả ra 69 triệu jun trong khoảng năm giây, chỉ dùng chừng 0,2 mg deuterium và tritium. Cùng ngần ấy năng lượng phải đốt khoảng 2,5 kg than. Sau bốn mươi năm hoạt động, lò được cho nghỉ, nhường việc cho lò ITER lớn hơn đang xây ở Pháp.
 ? 0,2 mg nhiên liệu mà bằng 2,5 kg than. Tính theo khối lượng thì gấp bao nhiêu lần?
 = 2,5 kg bằng 2 500 000 mg, chia cho 0,2 mg được hơn mười hai triệu lần. Dù vậy, lò vẫn cần nhiều năng lượng để nung nóng hơn là thu được, nên chưa thể làm nhà máy điện.
 
 23 H 109 c14
 Ba phòng thí nghiệm, một tấm vải
 @ 1988
-> Tấm vải liệm ở Turin được nhiều người tin là đã hai nghìn năm tuổi. Nhà thờ đồng ý cho cắt một mẩu nhỏ, chia cho ba phòng thí nghiệm ở Anh, Thuỵ Sĩ và Mỹ. Mỗi nơi còn nhận thêm vài mẩu vải khác đã biết tuổi mà không được báo trước. Cả ba cho kết quả gần nhau: vải dệt trong khoảng năm 1260 tới 1390.
+> Tấm vải liệm ở Turin được nhiều người tin là đã hai nghìn năm tuổi. Nhà thờ đồng ý cho cắt một mẩu nhỏ, chia cho ba phòng thí nghiệm ở Anh, Thuỵ Sĩ và Mỹ. Mỗi nơi còn nhận thêm vài mẩu vải khác đã biết tuổi để đối chứng. Cả ba cho kết quả gần nhau: vải dệt trong khoảng năm 1260 tới 1390.
 ? Vì sao phải nhờ ba nơi, lại còn gửi kèm những mẩu vải đã biết tuổi?
 = Để kiểm tra lẫn nhau: một nơi có thể sai, ba nơi cùng sai giống hệt nhau thì rất khó. Mẩu vải đã biết tuổi cho thấy phép đo của từng nơi có đáng tin không. Vải khoảng bảy trăm năm tuổi thì còn chừng 92% carbon-14, hai nghìn năm thì chỉ còn chừng 79%.
 

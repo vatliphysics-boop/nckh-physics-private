@@ -30,7 +30,7 @@ export function SpaceStage<S>({ build, state, view, label, theme = "sang" }: { b
     const key = new THREE.DirectionalLight("#fff4e2", dark ? 2 : 2.3); key.position.set(5, 9, 7); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.normalBias = .04; Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, far: 40 }); const rim = new THREE.DirectionalLight(dark ? "#86a8ff" : "#ffffff", dark ? 2 : 1); rim.position.set(-6, 5, -8); scene.add(key, rim, new THREE.HemisphereLight("#ffffff", dark ? "#1a1440" : "#9cc3ea", dark ? .5 : .85));
     const model = build(scene), controls = new OrbitControls(camera, canvas); orbit.current = controls; controls.enablePan = controls.enableZoom = false; controls.enableDamping = true; controls.minPolarAngle = .25; controls.maxPolarAngle = Math.PI / 2 + .12; canvas.style.touchAction = "pan-y";
     let moving: { from: THREE.Vector3; at: THREE.Vector3; k: number } | null = null, shown = aim.current; camera.position.set(...shown.from); controls.target.set(...shown.at); controls.addEventListener("start", () => { moving = null; });
-    const fit = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = camera.aspect < 1.3 ? 50 : 36; camera.updateProjectionMatrix(); }; const size = new ResizeObserver(fit); size.observe(box); fit();
+    const fit = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = Math.max(36, 2 * Math.atan(.4663 / camera.aspect) * 180 / Math.PI); camera.updateProjectionMatrix(); }; const size = new ResizeObserver(fit); size.observe(box); fit();
     let seen = true, frame = 0, last = performance.now(), t = 0; const watch = new IntersectionObserver(([e]) => { seen = e.isIntersecting; }); watch.observe(box); const spans: HTMLSpanElement[] = [], v = new THREE.Vector3();
     const loop = (now: number) => {
       frame = requestAnimationFrame(loop); const dt = Math.min(.05, Math.max(0, now - last) / 1000); last = now; if (!seen || document.hidden) return; if (!calm) t += dt;
@@ -45,7 +45,8 @@ export function SpaceStage<S>({ build, state, view, label, theme = "sang" }: { b
   }, [build, theme, calm]);
   const nudge = (turn: number, zoom: number) => { const c = orbit.current; if (!c) return; const off = c.object.position.clone().sub(c.target); off.applyAxisAngle(new THREE.Vector3(0, 1, 0), turn).multiplyScalar(zoom); const far = off.length(); if (far < 2.2 || far > 24) return; c.object.position.copy(c.target).add(off); };
   if (failed) return <p className={styles.failed}>Máy này không mở được hình 3D. Thầy cô dùng video bài giảng 3D trong ngăn Bài giảng để thay.</p>;
-  return <div ref={host} className={styles.space} data-theme={theme} role="img" aria-label={label}>
+  return <div className={styles.space} data-theme={theme}>
+    <div ref={host} className={styles.view} role="img" aria-label={label} />
     <div ref={layer} className={styles.tags} aria-hidden="true" />
     <div className={styles.keys} role="group" aria-label="Xoay và phóng hình">
       <button type="button" aria-label="Xoay sang trái" onClick={() => nudge(-TURN, 1)}>↺</button><button type="button" aria-label="Xoay sang phải" onClick={() => nudge(TURN, 1)}>↻</button>

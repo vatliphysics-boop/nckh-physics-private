@@ -51,7 +51,7 @@ export const build = () => [
     ["Gọi tên ba tia; ba hộp bí ẩn", "Dấu điện tích; khả năng đâm xuyên", "Mỗi nguồn cho một kết quả khác nhau, phân biệt được"],
     ["Mười bốn bước từ uranium tới chì; bảng hạt nhân", "Quy tắc dịch chuyển; NUBASE2020", "8 lần α, 6 lần β⁻, kết thúc ở chì-206"],
     ["Đoán tuổi năm hiện vật", "t = T·log₂(N₀/N), T = 5 730 năm", "Tuổi và phần còn lại tính xuôi, tính ngược ra như nhau"],
-    ["Đứng đâu, bao lâu, che bằng gì", "Bình phương khoảng cách; tia γ của cesium-137, chì 0,65 cm giảm một nửa", "Xa gấp đôi còn 1/4; chì 5 cm còn 0,5%"],
+    ["Đứng đâu, bao lâu, che bằng gì", "Bình phương khoảng cách; tia γ của caesium-137, chì 0,65 cm giảm một nửa", "Xa gấp đôi còn 1/4; chì 5 cm còn 0,5%"],
     ["Máy đếm Geiger", "Số xung dao động theo phân bố Poisson", "Qua 6 000 lượt, phương sai bằng trung bình trong phạm vi 12%"],
     ["Chọn ống thuốc cho bệnh viện; máy PET", "Chu kì bán rã; hai photon bay ngược chiều", "Fluorine-18 sau 2 giờ còn 47%; mỗi yêu cầu chỉ hợp một ống"],
     ["Soi mối hàn", "Thép 1,3 cm làm tia γ của iridium-192 còn một nửa", "Chỗ rỗ cho qua nhiều hơn 1,5 lần"],
