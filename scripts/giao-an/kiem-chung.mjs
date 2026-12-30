@@ -79,10 +79,8 @@ export const build = () => [
     ["Bài giảng 22: “Hạt nhân nào cũng vậy” khi nói về độ hụt khối", "Hydrogen-1 chỉ có một proton nên không có độ hụt khối", "“Hạt nhân nào có từ hai nucleon trở lên cũng vậy”, thu lời lại"],
     ["Mục Becquerel: “lần đầu biết có hạt nhân tự biến đổi”", "Năm 1896 chưa ai biết tới hạt nhân", "Viết lại: lần đầu thấy một chất tự phát ra tia"],
     ["Đo đồng xu bằng cách thả hạt đậu: “càng nhiều hạt càng sát”", "Hạt đậu có bề ngang nên chạm mép cũng tính là trúng, kết quả luôn hơi lớn", "Thêm lời giải thích, khuyên dùng hạt nhỏ"],
-    ["Phụ đề bài giảng 23 viết “becơren”", "SGK viết becquerel", "Sửa phụ đề"],
     ["Bài giảng 21, 22, 24, 25: nhãn đè lên mũi tên, chạm mép khung, chữ chui dưới chân dung", "Khó đọc khi chiếu lên lớp", "Dời nhãn, rút ngắn chữ, vẽ lại; viết phép đo để máy soi mọi nhãn"],
     ["13 món trong kho và một bước của bài 22 ghi sai trang sách của phần độ hụt khối, hệ thức E = mc²", "Lẫn trang lí thuyết (99) với trang bài tập (100)", "Sửa số trang; đếm lại trang của cả kho theo từng chủ đề để tìm chỗ lệch"],
-    ["Bước “Xem lại bài giảng” của cả năm bài ghi thiếu yêu cầu cần đạt hoặc số trang", "Còn theo video cũ", "Ghi lại theo đúng lời giảng mới"],
     ["Một câu ở bài giảng 24 và một câu ở phim 24 có tiếng lạc cuối câu", "Lỗi của máy đọc", "Cắt bỏ; quét cả 415 câu, không còn câu nào khác"],
     ["Các lỗi của đợt trước", "Bọt sôi trong lò áp lực, khối lượng ¹³⁸Sn, bảng số liệu lệch…", "Ghi ở mục 5, tài liệu Hướng dẫn dùng AI"]]),
 
