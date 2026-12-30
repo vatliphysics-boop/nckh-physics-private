@@ -3,9 +3,9 @@ import { pieces } from "@/lib/lesson/markup";
 import { STAGES } from "@/lib/lesson/types";
 import { cellText, columnDigits, type Item } from "./items";
 import { kindName, kindUse, LEVELS, TOPICS, type Entry } from "./kinds";
-import { isModel, MODELS } from "./models";
+import { isModel, MODELS, stepOf } from "./models";
 import { formsIn } from "./bank";
-import { blocksOf, kindIdOf, minutesOf, STAGE_IDS, type Plan } from "./plan";
+import { blocksOf, kindIdOf, minutesOf, STAGE_IDS, type Pick, type Plan } from "./plan";
 import { linesOf } from "./text";
 import { tuGoc } from "@/lib/goc-web";
 
@@ -58,15 +58,17 @@ export async function planDocx(plan: Plan, sheets: Map<string, Sheet>, teacher: 
   };
   const name = plan.name.trim() || "Bài dạy của tôi", stages = STAGE_IDS.map(id => ({ stage: STAGES.find(s => s.id === id)!, picks: plan.picks.filter(x => x.stage === id) })).filter(x => x.picks.length);
   const h = (text: string) => new Paragraph({ heading: HeadingLevel.HEADING_1, children: runs(text, { bold: true, size: 28 }), spacing: { before: 260, after: 80 }, keepNext: true });
+  /* Bài có chia bước: tên bước đứng trên các món của bước. Bản giáo viên kèm việc cần làm. */
+  const opening = (pick: Pick, before?: Pick) => { const step = stepOf(plan.kieu, pick); return step && step !== stepOf(plan.kieu, before) ? [p(teacher ? `${step.name}. ${step.how}` : step.name, { bold: !teacher, italics: teacher, size: teacher ? 25 : 27, before: 200, after: 40, keep: true })] : []; };
   const list = (id: string) => sheets.get(id), model = isModel(plan.kieu) ? MODELS[plan.kieu] : null;
   const body = [
     ...(teacher ? [] : [p("Họ tên hoặc mã số: ……………………………………    Lớp: ……………", { size: 25, after: 120 })]),
     p(teacher ? "BÀI DẠY GHÉP TỪ KHO HỌC LIỆU" : "PHIẾU HỌC TẬP", { bold: true, size: 26, center: true, after: 20 }), p(name, { bold: true, size: 32, center: true, after: 120 }),
     ...(teacher ? [
       p(`Vật lí 12, chương Vật lí hạt nhân. Tổng ${minutesOf(plan.picks)} phút, ${plan.picks.length} món.${model ? ` Gợi ý tổ chức theo kiểu ${model.name.toLowerCase()}.` : ""}`, { center: true, after: 120 }),
-      new Table({ width: { size: Math.round(WIDE * CM), type: WidthType.DXA }, columnWidths: [1.2, 3, 9.8, 2.5].map(w => Math.round(w * CM)), rows: [["STT", "Giai đoạn", "Món", "Số phút"], ...stages.flatMap(({ stage, picks }) => blocksOf(picks).map(b => [stage.name, b.set ? `Bộ câu hỏi: ${formsIn(b.picks.map(kindIdOf))}` : list(b.picks[0].id)?.entry.title ?? b.picks[0].id, String(minutesOf(b.picks)), b.picks.length] as const)).reduce<{ at: number; rows: string[][] }>(({ at, rows }, [where, what, long, n]) => ({ at: at + n, rows: [...rows, [n > 1 ? `${at + 1}–${at + n}` : String(at + 1), where, what, long]] }), { at: 0, rows: [] }).rows].map((row, r) => new TableRow({ tableHeader: r === 0, cantSplit: true, children: row.map((v, c) => cell(v, [1.2, 3, 9.8, 2.5][c], r === 0)) })) }), p("", { size: 12 }),
+      new Table({ width: { size: Math.round(WIDE * CM), type: WidthType.DXA }, columnWidths: [1.2, 3, 9.8, 2.5].map(w => Math.round(w * CM)), rows: [["STT", "Giai đoạn", "Món", "Số phút"], ...stages.flatMap(({ stage, picks }) => blocksOf(picks).map(b => [[stage.name, stepOf(plan.kieu, b.picks[0])?.name].filter(Boolean).join(": "), b.set ? `Bộ câu hỏi: ${formsIn(b.picks.map(kindIdOf))}` : list(b.picks[0].id)?.entry.title ?? b.picks[0].id, String(minutesOf(b.picks)), b.picks.length] as const)).reduce<{ at: number; rows: string[][] }>(({ at, rows }, [where, what, long, n]) => ({ at: at + n, rows: [...rows, [n > 1 ? `${at + 1}–${at + n}` : String(at + 1), where, what, long]] }), { at: 0, rows: [] }).rows].map((row, r) => new TableRow({ tableHeader: r === 0, cantSplit: true, children: row.map((v, c) => cell(v, [1.2, 3, 9.8, 2.5][c], r === 0)) })) }), p("", { size: 12 }),
     ] : []),
-    ...stages.flatMap(({ stage, picks }) => [...(teacher || stages.length > 1 ? [h(teacher ? `${stage.name}: ${minutesOf(picks)} phút` : stage.name)] : []), ...(teacher && model ? model.steps.filter(s => s.stage === stage.id).map(s => p(`${s.name}. ${s.how}`, { italics: true, size: 24, after: 40, keep: true })) : []), ...blocksOf(picks).flatMap(b => [...(b.set ? [p(teacher ? `Bộ câu hỏi: ${b.picks.length} câu, ${minutesOf(b.picks)} phút` : `Bộ câu hỏi: ${b.picks.length} câu`, { bold: true, size: 27, before: 200, after: 30, keep: true })] : []), ...b.picks.flatMap(x => { const sheet = list(x.id); return sheet ? show(sheet, b.set) : []; })])]),
+    ...stages.flatMap(({ stage, picks }) => [...(teacher || stages.length > 1 ? [h(teacher ? `${stage.name}: ${minutesOf(picks)} phút` : stage.name)] : []), ...(teacher && model && !picks.some(x => x.step !== undefined) ? model.steps.filter(s => s.stage === stage.id).map(s => p(`${s.name}. ${s.how}`, { italics: true, size: 24, after: 40, keep: true })) : []), ...blocksOf(picks).flatMap((b, i, blocks) => [...opening(b.picks[0], blocks[i - 1]?.picks[0]), ...(b.set ? [p(teacher ? `Bộ câu hỏi: ${b.picks.length} câu, ${minutesOf(b.picks)} phút` : `Bộ câu hỏi: ${b.picks.length} câu`, { bold: true, size: 27, before: 200, after: 30, keep: true })] : []), ...b.picks.flatMap(x => { const sheet = list(x.id); return sheet ? show(sheet, b.set) : []; })])]),
   ];
   return new Document({
     creator: "Vật lí hạt nhân 12", title: name, styles: { default: { document: { run: { font: FONT, size: 26 } }, heading1: { run: { font: FONT, size: 28, bold: true, color: "000000" }, paragraph: { spacing: { before: 260, after: 80 }, keepNext: true } } } },

@@ -93,7 +93,7 @@ export const ID = /^[a-z][0-5]\d{2,3}$/;
 export function readIndex(raw: RawEntry[], steps = false): Entry[] {
   return raw.filter(x => steps || !x[8]).map(([id, level, topic, art, title, about, href, shelf, step]) => {
     const kind = id[0] as KindId;
-    return { id, kind, lesson: lessonOf(id), level: level as Level | "", topic: topic as TopicId | "", title, about, art, href, shelf: (shelf as Shelf | undefined) ?? KINDS[kind].shelf, ...(step ? { step: true as const } : {}) };
+    return { id, kind, lesson: lessonOf(id), level: level as Level | "", topic: topic as TopicId | "", title, about, art, href: href?.startsWith("/bai-hoc/") ? href.replace("#", "&mo=1#") : href, shelf: (shelf as Shelf | undefined) ?? KINDS[kind].shelf, ...(step ? { step: true as const } : {}) };
   });
 }
 export const fileOf = (id: string) => `/kho/${id.slice(0, 2)}.json`;

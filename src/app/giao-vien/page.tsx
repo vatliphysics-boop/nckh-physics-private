@@ -20,8 +20,9 @@ const TROUBLE: [string, string][] = [
 ];
 
 const TOOLS: { art: ArtName; name: string; about: string; href: string }[] = [
+  { art: "muc-tieu", name: "Bài dạy dựng sẵn", about: "Chọn bài, chọn một trong mười hai kiểu dạy, chọn bản. Đủ phần ở nhà, 45 phút trên lớp và sau giờ. Sửa lại được hết.", href: "/giao-vien/bai-dung-san" },
   { art: "ghep-bai", name: "Ghép bài dạy của tôi", about: "Trộn món trong kho với câu hỏi, video thầy cô tự làm. Rồi chiếu, gửi link cho lớp hoặc tải Word.", href: "/giao-vien/ghep-bai" },
-  { art: "hai-mat", name: "Chín kiểu lớp học đảo ngược", about: "Mỗi kiểu dùng khi nào, làm ra sao, nghiên cứu nói gì. Chỉ là gợi ý, thầy cô chọn hoặc trộn.", href: "/giao-vien/kieu-day" },
+  { art: "hai-mat", name: "Mười hai kiểu lớp học đảo ngược", about: "Mỗi kiểu dùng khi nào, làm ra sao, nghiên cứu nói gì. Chỉ là gợi ý, thầy cô chọn hoặc trộn.", href: "/giao-vien/kieu-day" },
   { art: "tong-hop-lop", name: "Bảng tổng hợp lớp", about: "Câu nào nhiều em sai, em nào chưa nộp, học sinh hỏi gì. Xuất bảng cho SPSS.", href: "/giao-vien/tong-hop" },
   { art: "bang-tinh", name: "Nhận bài vào Google Sheet", about: "Làm một lần, dùng cho mọi lớp. Dữ liệu nằm trong tài khoản của thầy cô.", href: "/giao-vien/nhan-bai" },
   { art: "tao-de", name: "Tạo đề kiểm tra", about: "Hơn bốn trăm câu có lời giải. Đổi số câu theo ma trận, trộn mã đề, xuất Word.", href: "/giao-vien/tao-de" },

@@ -72,8 +72,8 @@ test("bài ghép và câu tự luận: thầy cô soạn được cả bốn ki�
   const edited = changesFrom(essay, fid, { ...before, dap: "Lời giải mới" })!, shown = itemOf(edited, essay) as Extract<Item, { loai: "f" }>; assert.equal(shown.y.length, 1); assert.equal(shown.y[0].dap, "Lời giải mới"); assert.ok(essay.loai === "f" && shown.de.includes(essay.y[0].hoi));
   const [jid, set] = pool("j"), changed = changesFrom(set, jid, { ...ownFrom(set), lenh: "Câu lệnh mới" })!; assert.deepEqual(changed, { loai: "j", goc: jid, lenh: "Câu lệnh mới" }); assert.equal((itemOf(changed, set) as Extract<Item, { loai: "j" }>).lenh, "Câu lệnh mới");
 });
-test("chín kiểu dạy: bài ghép ra vừa một tiết, đủ nguồn, không bắt buộc điều gì", () => {
-  assert.equal(MODEL_IDS.length, 9); assert.equal(COMMON.length, 3); assert.ok(isModel("theo-cap") && !isModel("toString") && !isModel(undefined));
+test("mười hai kiểu dạy: bài ghép ra vừa một tiết, đủ nguồn, không bắt buộc điều gì", () => {
+  assert.equal(MODEL_IDS.length, 12); assert.equal(COMMON.length, 3); assert.ok(isModel("theo-cap") && !isModel("toString") && !isModel(undefined));
   for (const id of MODEL_IDS) {
     const model: Model = MODELS[id]; assert.ok(model.sources.length && model.sources.every(s => s.href.startsWith("https://")), id); assert.ok(model.proof.length > 60 && model.care.length > 20, id);
     for (const lesson of [21, 22, 23, 24, 25]) for (const seed of [0, 1]) {
