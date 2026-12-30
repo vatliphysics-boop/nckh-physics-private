@@ -44,7 +44,7 @@ export function SpaceStage<S>({ build, state, view, label, theme = "sang" }: { b
     return () => { cancelAnimationFrame(frame); size.disconnect(); watch.disconnect(); controls.dispose(); orbit.current = null; spans.forEach(s => s.remove()); scene.traverse(o => { const m = o as THREE.Mesh; m.geometry?.dispose?.(); for (const x of [m.material].flat()) x?.dispose?.(); }); env.dispose(); renderer.dispose(); canvas.remove(); };
   }, [build, theme, calm]);
   const nudge = (turn: number, zoom: number) => { const c = orbit.current; if (!c) return; const off = c.object.position.clone().sub(c.target); off.applyAxisAngle(new THREE.Vector3(0, 1, 0), turn).multiplyScalar(zoom); const far = off.length(); if (far < 2.2 || far > 24) return; c.object.position.copy(c.target).add(off); };
-  if (failed) return <p className={styles.failed}>Máy này không mở được hình 3D. Thầy cô dùng video bài giảng 3D trong ngăn Bài giảng để thay.</p>;
+  if (failed) return <p className={styles.failed}>Máy này không mở được hình 3D. Xem video bài giảng 3D trong Kho học liệu để thay.</p>;
   return <div className={styles.space} data-theme={theme}>
     <div ref={host} className={styles.view} role="img" aria-label={label} />
     <div ref={layer} className={styles.tags} aria-hidden="true" />

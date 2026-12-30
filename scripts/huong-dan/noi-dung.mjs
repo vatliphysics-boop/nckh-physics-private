@@ -26,6 +26,7 @@ export const TRA_NHANH = {
     ["Lớp mở bước nào cũng được", "Việc 2, bỏ dấu **Bắt làm lần lượt**, chép lại tin nhắn", "Học sinh thấy mọi bước đều mở", "{{gui}}"],
     ["Bỏ bớt hoạt động", "**Giáo viên**, **Bàn soạn kế hoạch**", "Tổng số phút từng tiết hiện ở góc phải", "{{bot}}"],
     ["Tự chọn học liệu", "**Kho học liệu**, bấm một món, **Chọn vào bài dạy**", "Món nằm trong **Ghép bài dạy của tôi**", "{{kho}}"],
+    ["Chiếu bài giảng 3D", "**Kho học liệu**, **Video bài giảng**, bấm một video", "Tên từng phần nằm dưới video, bấm là tới", "{{video}}"],
     ["Lấy câu hỏi", "**Kho học liệu**, **Bộ câu hỏi**, bấm một mục, **Lấy 5 câu bất kì**", "Năm câu nằm chung một khối trong bài dạy", "{{bo-cau-hoi}}"],
     ["Tự viết hoặc sửa một món", "**Ghép bài dạy của tôi**, bấm **Tự viết một món** hoặc **Sửa nội dung**", "Bên cạnh hiện đúng hình học sinh sẽ thấy", "{{tu-soan}}"],
     ["Tìm món theo kiểu dạy", "**Kho học liệu**, ô **Kiểu dạy**", "Các bước của kiểu ấy, mỗi bước có món sẵn", "{{kieu-day}}"],
