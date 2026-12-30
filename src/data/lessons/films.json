@@ -2,6 +2,52 @@
   "B21": {
     "title": "Cú bật ngược",
     "seconds": 219.85,
+    "parts": [
+      {
+        "name": "Nguyên tử như bánh mận?",
+        "at": 3.3
+      },
+      {
+        "name": "Buồng tán xạ",
+        "at": 29.52
+      },
+      {
+        "name": "Bắn hạt α qua lá vàng",
+        "at": 54.64
+      },
+      {
+        "name": "Hạt bật ngược",
+        "at": 70.33
+      },
+      {
+        "name": "Vì sao bật ngược?",
+        "at": 92.52
+      },
+      {
+        "name": "Hạt đậu giữa sân vận động",
+        "at": 112.17
+      },
+      {
+        "name": "Proton và neutron",
+        "at": 122.73
+      },
+      {
+        "name": "Viết kí hiệu hạt nhân",
+        "at": 149.52
+      },
+      {
+        "name": "Đồng vị",
+        "at": 168.3
+      },
+      {
+        "name": "Bán kính hạt nhân",
+        "at": 185.28
+      },
+      {
+        "name": "Nhìn lại",
+        "at": 199.07
+      }
+    ],
     "checkpoints": {
       "dithang": 66.83,
       "batnguoc": 89.02,
@@ -18,6 +64,48 @@
   "B22": {
     "title": "Vụ mất trộm trên bàn cân",
     "seconds": 223.14,
+    "parts": [
+      {
+        "name": "Bốn nghi phạm lên cân",
+        "at": 3.4
+      },
+      {
+        "name": "Độ hụt khối và E = mc²",
+        "at": 41.01
+      },
+      {
+        "name": "Năng lượng liên kết",
+        "at": 65.87
+      },
+      {
+        "name": "Ai bền vững nhất?",
+        "at": 86.67
+      },
+      {
+        "name": "Năng lượng liên kết riêng",
+        "at": 109.54
+      },
+      {
+        "name": "Uranium vỡ đôi",
+        "at": 136.79
+      },
+      {
+        "name": "Phản ứng dây chuyền",
+        "at": 156.06
+      },
+      {
+        "name": "Hai proton đẩy nhau",
+        "at": 167.22
+      },
+      {
+        "name": "Trong lòng Mặt Trời",
+        "at": 187.28
+      },
+      {
+        "name": "Khép lại vụ án",
+        "at": 209.4
+      }
+    ],
     "checkpoints": {
       "hutkhoi": 37.51,
       "emc": 62.37,
@@ -36,6 +124,88 @@
   "B23": {
     "title": "Bí mật trong ngăn kéo",
     "seconds": 505.86,
+    "parts": [
+      {
+        "name": "Trời âm u ở Paris",
+        "at": 3.6
+      },
+      {
+        "name": "Tấm kính ảnh bị đen",
+        "at": 27.46
+      },
+      {
+        "name": "Gặp Bi, hạt nhân phóng xạ",
+        "at": 48.4
+      },
+      {
+        "name": "Nung nóng, làm lạnh, ép",
+        "at": 85.9
+      },
+      {
+        "name": "Phân rã là gì?",
+        "at": 105.79
+      },
+      {
+        "name": "Gieo xúc xắc mỗi giây",
+        "at": 130.77
+      },
+      {
+        "name": "Tám trăm hạt",
+        "at": 164.93
+      },
+      {
+        "name": "Mỗi chu kì còn một nửa",
+        "at": 196.22
+      },
+      {
+        "name": "Mỗi đồng vị một nhịp",
+        "at": 213.06
+      },
+      {
+        "name": "Đường cong phân rã",
+        "at": 236.44
+      },
+      {
+        "name": "Đếm phân rã",
+        "at": 268.27
+      },
+      {
+        "name": "Độ phóng xạ",
+        "at": 299.74
+      },
+      {
+        "name": "Chuối cũng phóng xạ",
+        "at": 316.36
+      },
+      {
+        "name": "Ba tia chạy đua",
+        "at": 332.99
+      },
+      {
+        "name": "Ba tia lộ mặt",
+        "at": 355.9
+      },
+      {
+        "name": "Tách ba tia bằng điện trường",
+        "at": 385.97
+      },
+      {
+        "name": "Khi tia α lọt vào cơ thể",
+        "at": 405.29
+      },
+      {
+        "name": "Hạt nhân con là ai?",
+        "at": 416.76
+      },
+      {
+        "name": "Biển báo và ba nguyên tắc",
+        "at": 453.37
+      },
+      {
+        "name": "Gom lại",
+        "at": 476.0
+      }
+    ],
     "checkpoints": {
       "tuphat": 44.9,
       "mothat": 127.27,
@@ -54,6 +224,48 @@
   "B24": {
     "title": "Chuyến đi của Nơ",
     "seconds": 190.82,
+    "parts": [
+      {
+        "name": "Mất điện!",
+        "at": 3.4
+      },
+      {
+        "name": "Trong lõi lò",
+        "at": 15.3
+      },
+      {
+        "name": "Từ nhiệt tới điện",
+        "at": 40.96
+      },
+      {
+        "name": "Neutron đông dần",
+        "at": 57.68
+      },
+      {
+        "name": "Thanh điều khiển",
+        "at": 76.04
+      },
+      {
+        "name": "Trong bệnh viện",
+        "at": 94.72
+      },
+      {
+        "name": "Chụp hình và xạ trị",
+        "at": 116.12
+      },
+      {
+        "name": "Xoài qua phòng chiếu",
+        "at": 136.66
+      },
+      {
+        "name": "Xoài có phóng xạ không?",
+        "at": 156.12
+      },
+      {
+        "name": "Được gì, phải lo gì?",
+        "at": 165.95
+      }
+    ],
     "checkpoints": {
       "chuoi": 37.46,
       "thanh": 72.54,
@@ -70,6 +282,40 @@
   "B25": {
     "title": "Vụ án mẩu gỗ cổ",
     "seconds": 149.23,
+    "parts": [
+      {
+        "name": "Mẩu gỗ dưới hố khảo cổ",
+        "at": 3.4
+      },
+      {
+        "name": "Carbon-14 trong cây",
+        "at": 19.59
+      },
+      {
+        "name": "Chiếc đồng hồ bắt đầu chạy",
+        "at": 43.67
+      },
+      {
+        "name": "Tính tuổi mẩu gỗ",
+        "at": 55.67
+      },
+      {
+        "name": "Máy đếm vẫn kêu",
+        "at": 71.85
+      },
+      {
+        "name": "Trừ phông",
+        "at": 88.25
+      },
+      {
+        "name": "Tuổi của đá núi lửa",
+        "at": 98.17
+      },
+      {
+        "name": "Ba bước phá án",
+        "at": 125.01
+      }
+    ],
     "checkpoints": {
       "ngunglay": 40.17,
       "motnua": 61.53,

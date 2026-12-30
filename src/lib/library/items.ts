@@ -30,14 +30,14 @@ export type Particle = { chu: string; kh: string; a: number; z: number; heSo: nu
 export type EquationItem = Base & { loai: "p"; pt: string; trai: Particle[]; phai: Particle[]; /** Vị trí hạt bị che, đếm từ trái sang; –1 là hỏi số neutron. */ che: number; nho: string; q: number };
 export type DataItem = Base & { loai: "b"; ten: string; nguon: string; cot: string[]; hang: (string | number)[][]; hoi: string[]; dap: string[]; ve?: { x: number; y: number | number[]; kieu: "diem" | "cot" | "duong"; loga?: boolean } };
 export type PictureItem = Base & { loai: "i"; ten: string; hinh: string; hoi: string };
-/** loi: đoạn trích từ bài giảng, có lời và phụ đề. Không có loi: đoạn hoạt hình để thầy cô tự thuyết minh. */
-export type ClipItem = Base & { loai: "a"; ten: string; tep: string; giay: number; hoi: string; goiY: string; loi?: true };
+/** Video bài giảng trọn bài, có lời và phụ đề. ban: hoạt hình 3D hay viết bảng; phan: các phần và giây bắt đầu, bấm là tới. */
+export type TalkItem = Base & { loai: "a"; ten: string; ban: "3d" | "bang"; tep: string; /** Bản nhẹ cho điện thoại. */ nhe: string; bia: string; phuDe: string; giay: number; phan: { name: string; at: number }[]; hoi: string; goiY: string };
 export type SimItem = Base & { loai: "o"; ten: string; moPhong: string; hoi: string; goiY: string };
 /** Nhà khoa học trong dòng thời gian của chương; ảnh nằm ở public/nha-khoa-hoc. */
 export type ScientistItem = Base & { loai: "y"; ma: string; ten: string; song: string; nuoc: string; giai?: string; nam: string; anh: string[]; nguonAnh: string; viec: string; cach: string; y: string; hoi: string; goiY: string };
 /** Lời dặn, đoạn đọc, link hay video do thầy cô tự đưa vào bài. */
 export type NoteItem = Base & { loai: "q"; ten: string; chu: string; link: string };
-export type Item = NoteItem | EssayItem | MatchItem | ScientistItem | ChoiceItem | TrueFalseItem | NumberItem | CaseItem | FaultItem | WarmUpItem | DebateItem | StoryItem | HandsOnItem | GameItem | ExitItem | TaskItem | TermItem | NuclideItem | EquationItem | DataItem | PictureItem | ClipItem | SimItem;
+export type Item = NoteItem | EssayItem | MatchItem | ScientistItem | ChoiceItem | TrueFalseItem | NumberItem | CaseItem | FaultItem | WarmUpItem | DebateItem | StoryItem | HandsOnItem | GameItem | ExitItem | TaskItem | TermItem | NuclideItem | EquationItem | DataItem | PictureItem | TalkItem | SimItem;
 
 const LEN = "⁰¹²³⁴⁵⁶⁷⁸⁹", XUONG = "₀₁₂₃₄₅₆₇₈₉";
 export const sup = (n: number | string) => [...String(n)].map(c => c === "-" || c === "–" ? "⁻" : LEN[Number(c)] ?? c).join("");

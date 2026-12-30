@@ -1,0 +1,11 @@
+# bản (3d hoặc bang) | bài | trang | chủ đề | câu hỏi sau khi xem | gợi ý
+3d | 21 | 91 | cau-tao | Bằng chứng nào cho biết nguyên tử gần như rỗng, còn hạt nhân thì rất nhỏ và rất nặng? | Hầu hết hạt α đi thẳng; một số rất ít bật ngược trở lại, nên điện tích dương và gần hết khối lượng dồn vào một vùng rất nhỏ.
+3d | 22 | 99 | hut-khoi | Phản ứng deuterium với tritium: khối lượng hụt đi bao nhiêu, toả ra bao nhiêu năng lượng? Tính lại từ số trên hai bàn cân. | 5,0291 – 5,0102 = 0,0189 amu; 0,0189 · 931,5 ≈ 17,6 MeV.
+3d | 23 | 104 | chu-ki | Vì sao không đoán được hạt nào phân rã trước, mà vẫn đoán được khoảng bao nhiêu hạt còn lại? | Mỗi hạt có cùng xác suất phân rã trong mỗi giây nên từng hạt là ngẫu nhiên; với rất nhiều hạt, cứ sau một chu kì bán rã còn khoảng một nửa.
+3d | 24 | 114 | nha-may | Kể lại đường đi của năng lượng từ lõi lò tới bóng đèn. Nước nào đi qua lõi, nước nào không? | Năng lượng hạt nhân, nhiệt, cơ năng của tua-bin, điện năng. Chỉ vòng nước thứ nhất đi qua lõi; hơi quay tua-bin và nước ở tháp làm mát thì không.
+3d | 25 | 119 | van-dung | Trong ba ổ khoá, ổ nào em mở chậm nhất? Viết lại lời giải ổ ấy theo bốn bước. | Viết cái đã biết, chọn công thức, đổi đơn vị, xem đáp số có hợp lí không.
+bang | 21 | 91 | cau-tao | Vì sao biết nguyên tử có hạt nhân? Đọc kí hiệu hạt nhân nhôm trong bài giảng. | Có hạt α bật ngược. Nhôm có 13 proton, 14 neutron, số khối 27.
+bang | 22 | 96 | lien-ket | Chép lại các bước tính năng lượng liên kết riêng của helium-4. | Cộng khối lượng bốn nucleon rời, trừ khối lượng hạt nhân, nhân 931,5 MeV, chia cho 4.
+bang | 23 | 104 | do-phong-xa | Chép lại lời giải ví dụ về phosphorus-32. Theo cách ấy, sau 56 ngày độ phóng xạ còn bao nhiêu? | 56 ngày là bốn chu kì: 640, 320, 160, 80, rồi 40 Bq.
+bang | 24 | 114 | nha-may | Nêu hai điều được, hai điều mất của điện hạt nhân được nói tới trong bài giảng. | Được: ít khí nhà kính, cần rất ít nhiên liệu. Mất: chất thải phóng xạ lâu, vốn lớn, đòi hỏi an toàn rất cao.
+bang | 25 | 119 | on-chuong | Ba dạng bài trong bài giảng, mỗi dạng bắt đầu từ đâu? | Tìm hạt còn thiếu: cân bằng số khối và điện tích. Phần còn lại và tuổi cổ vật: đếm xem đã qua mấy chu kì, lẻ thì dùng lôgarit.

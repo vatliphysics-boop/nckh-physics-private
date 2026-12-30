@@ -27,6 +27,14 @@
   "title": "Máy khối phổ: cân từng loại đồng vị",
   "about": "Bảng tuần hoàn ghi chlorine 35,45 amu. Có nguyên tử nào nặng đúng như thế không?"
  },
+ "la-vang-3d": {
+  "title": "Lá vàng dày bao nhiêu nguyên tử?",
+  "about": "Lá vàng dày cả nghìn lớp nguyên tử, vì sao hầu hết hạt α vẫn đi thẳng?"
+ },
+ "tan-xa-3d": {
+  "title": "Ngắm bắn hạt nhân vàng",
+  "about": "Hạt α phải bay sát tâm tới mức nào thì mới bật ngược lại?"
+ },
  "nuclear_fission": {
   "title": "Một phân hạch, xem từng bước",
   "about": "Trước khi bấm: sau khi vỡ, tổng số nucleon thay đổi không?"
@@ -38,6 +46,10 @@
  "buong-suong": {
   "title": "Tìm vết rẽ trong buồng sương",
   "about": "Vì sao nhìn vết sương mà biết đã có phản ứng hạt nhân?"
+ },
+ "nui-lien-ket-3d": {
+  "title": "Leo dãy núi năng lượng liên kết riêng",
+  "about": "Hạt nhân nhẹ và hạt nhân nặng, mỗi bên phải làm gì để lên tới đỉnh?"
  },
  "gieo-dong-xu": {
   "title": "Gieo 200 đồng xu, gieo 200 xúc xắc",
@@ -71,6 +83,14 @@
   "title": "Bảng hạt nhân: chạm để xem, bấm để phân rã",
   "about": "Theo em, hạt nhân phóng xạ nằm ở giữa hay ở hai bên dải hạt nhân bền?"
  },
+ "nghin-hat-3d": {
+  "title": "Khối một nghìn hạt nhân",
+  "about": "Xếp hai khối giống hệt nhau, sau một chu kì số hạt còn lại có bằng nhau không?"
+ },
+ "binh-phuong-3d": {
+  "title": "Tia trải ra trong không gian",
+  "about": "Đứng xa nguồn gấp ba lần thì máy đếm còn mấy phần?"
+ },
  "ong-thuoc": {
   "title": "Chọn ống thuốc cho bệnh viện",
   "about": "Vì sao không có một đồng vị nào hợp với mọi việc?"
@@ -86,5 +106,17 @@
  "nha-may-hai-vong": {
   "title": "Đường đi của năng lượng trong nhà máy điện hạt nhân",
   "about": "Nước chạy qua lõi lò có vào tới tua-bin không?"
+ },
+ "nha-may-3d": {
+  "title": "Nhà máy điện hạt nhân cắt đôi, xoay được",
+  "about": "Hơi nước làm quay tua-bin có đi qua lõi lò không?"
+ },
+ "loi-lo-3d": {
+  "title": "Giữ lò chạy đều bằng thanh điều khiển",
+  "about": "Công suất đang ở 60%. Muốn nó đứng yên thì hệ số nhân neutron phải bằng bao nhiêu?"
+ },
+ "chieu-xa-3d": {
+  "title": "Chỉnh băng chuyền chiếu xạ thanh long",
+  "about": "Nguồn phóng xạ không vặn to nhỏ được. Vậy làm sao cho trái cây nhận nhiều hay ít tia?"
  }
 }

@@ -8,7 +8,7 @@ const viet = (x, n) => x.toFixed(n).replace(".", ",");
 function bonNguoi(p, x, y, r, rap, t, s, o = {}) { HAI.forEach(([kind, a, b], i) => { const X = mix((i - 1.5) * r * 2.36, a * r * .8, rap), Y = mix(0, b * r * .74 - r * .3, rap); p.nv(kind, x + X, y + Y - Math.sin(clamp(rap) * 3.14) * 40, r, t, { noi: i === 0 ? s.say("p") : 0, tay: rap < .5, dau: kind === "p" ? "+" : undefined, seed: i * 1.7, bong: .001, vui: o.vui ?? "vui", k: o.k?.(i), gio: o.gio ?? 0, yen: rap > .9 }); }); }
 
 export const film = {
-  code: "B22", title: "Vụ mất trộm trên bàn cân", nen: TIM, poster: [1, "om", .9],
+  code: "B22", muc: ["", "Bốn nghi phạm lên cân", "Độ hụt khối và E = mc²", "Năng lượng liên kết", "Ai bền vững nhất?", "Năng lượng liên kết riêng", "Uranium vỡ đôi", "Phản ứng dây chuyền", "Hai proton đẩy nhau", "Trong lòng Mặt Trời", "Khép lại vụ án"], title: "Vụ mất trộm trên bàn cân", nen: TIM, poster: [1, "om", .9],
   scenes: [
     { music: "bi-an", nen: TOI, lead: .3, tail: .4, beats: [{ cue: "ten", sfx: "mo-man", wait: 2.7 }],
       draw(p, s, c) { denPha(p, 960, -20, 600, 40, 300, "#ffe9b0", .4 * s.k("ten", .7)); canDienTu(p, 960, 470, "?,???? amu"); HAI.forEach(([k], i) => p.nv(k, 810 + i * 100, 408, 42, s.T, { seed: i, k: s.k("ten", .5, .7 + i * .12), bong: .001, dau: k === "p" ? "+" : undefined, nhin: -.6 })); p.chu("Vụ mất trộm", 70, 300, s.k("ten", .6, .3), { size: 96, color: "#ffffff", align: "left" }); p.chu("trên bàn cân", 70, 402, s.k("ten", .6, .55), { size: 96, color: "#ffd86b", align: "left" }); p.nhan_("Bài 22. Phản ứng hạt nhân và năng lượng liên kết", 344, 480, s.k("ten", .4, 1), { size: 23 }); },

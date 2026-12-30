@@ -13,7 +13,7 @@ const bay = (p, pts, u, color, w = 7) => { if (u <= 0) return den(pts, 0); p.duo
 const VANG = NEN.vang, DEM = NEN.dem;
 
 export const film = {
-  code: "B21", title: "Cú bật ngược", nen: VANG, poster: [4, "bat", .55],
+  code: "B21", muc: ["", "Nguyên tử như bánh mận?", "Buồng tán xạ", "Bắn hạt α qua lá vàng", "Hạt bật ngược", "Vì sao bật ngược?", "Hạt đậu giữa sân vận động", "Proton và neutron", "Viết kí hiệu hạt nhân", "Đồng vị", "Bán kính hạt nhân", "Nhìn lại"], title: "Cú bật ngược", nen: VANG, poster: [4, "bat", .55],
   scenes: [
     { music: "vui", lead: .3, tail: .4, beats: [{ cue: "ten", sfx: "mo-man", wait: 2.6 }],
       draw(p, s, c) { const k = s.k("ten", 2.4, .15); p.quang(930, 360, 330, "#fff6d0", .9 * s.on("ten", .8)); MO_DAU.forEach((o, i) => bay(p, o, k * 1.5 - i * .06, M.p, 6)); p.nhan(930, 360, 197, 79, 118 * pop(s.k("ten", .6, .1)), { quay: s.T * .5, t: s.T }); p.chu("Cú bật", 90, 330, s.k("ten", .6, .35), { size: 132, color: c.ink, align: "left" }); p.chu("ngược", 90, 460, s.k("ten", .6, .55), { size: 132, color: c.ink, align: "left" }); p.nhan_("Bài 21. Cấu trúc hạt nhân", 282, 540, s.k("ten", .4, 1), { size: 30 }); },

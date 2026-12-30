@@ -1,0 +1,28 @@
+/** Kiểu của những đồ vật 3D mà web dùng chung với video bài giảng. */
+import type * as THREE from "three";
+type Shape = { bong?: boolean; nhan?: boolean; x?: number; y?: number; z?: number };
+export function nhua(color: string, o?: THREE.MeshPhysicalMaterialParameters): THREE.MeshPhysicalMaterial;
+export function mo_(color: string, o?: THREE.MeshStandardMaterialParameters): THREE.MeshStandardMaterial;
+export function kim(color: string, o?: THREE.MeshStandardMaterialParameters): THREE.MeshStandardMaterial;
+export function kinh(color: string, a?: number, o?: THREE.MeshPhysicalMaterialParameters): THREE.MeshPhysicalMaterial;
+export function phat(color: string, k?: number, o?: THREE.MeshBasicMaterialParameters): THREE.MeshBasicMaterial;
+export function khoi(shape: THREE.BufferGeometry, material: THREE.Material, o?: Shape): THREE.Mesh;
+export function cau(r: number, material: THREE.Material, o?: Shape): THREE.Mesh;
+export function tru(r1: number, r2: number, h: number, material: THREE.Material, o?: Shape): THREE.Mesh;
+export function hop(w: number, h: number, d: number, material: THREE.Material, o?: Shape & { r?: number }): THREE.Mesh;
+export function nhom(...x: THREE.Object3D[]): THREE.Group;
+export function quang(color: string, r: number, a?: number, add?: boolean): THREE.Sprite;
+export function hatSang(color: string, r: number, k?: number): THREE.Group;
+export function songGamma(l?: number, bien?: number, buoc?: number, r?: number, mau?: string): THREE.Group;
+export function hatNhan(A: number, Z: number, o?: { r?: number; chon?: number[] }): THREE.Group & { R: number };
+export function mangVang(n?: number, lop?: number, r?: number): THREE.InstancedMesh & { rung(t: number): void };
+export function tanXa(b: number, D?: number, x0?: number, v?: number): [number, number][] & { dt: number };
+export function xA(A: number): number;
+export function yE(e: number): number;
+export function nangRieng(A: number): number;
+export function nuiLienKet(): THREE.Mesh;
+export function khoiHat(n?: number, buoc?: number, seed?: number): THREE.Group & { dat(tau: number, k?: number): number };
+export function catLop(): THREE.Group & { dk: THREE.Group; chay(t: number, k1?: number, k2?: number): void };
+export function loiLo(): THREE.Group & { dat(t: number, sau: number, dong: number, cam?: THREE.Vector3): void };
+export function thanhLong(s?: number): THREE.Group;
+export function khuan(r?: number, mau?: string): THREE.Group;

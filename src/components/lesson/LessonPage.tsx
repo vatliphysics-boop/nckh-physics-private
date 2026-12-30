@@ -74,10 +74,10 @@ function useStuck(id: string, minutes: number, active: boolean) {
   return active && stuck === id;
 }
 
-function Body({ block, work, lesson }: { block: Block; work: WorkApi; lesson: Lesson }) {
+function Body({ block, work, lesson, free }: { block: Block; work: WorkApi; lesson: Lesson; free: boolean }) {
   const code = lesson.code;
   switch (block.type) {
-    case "video": return <VideoBlock block={block} work={work} code={code} />;
+    case "video": return <VideoBlock block={block} work={work} code={code} free={free} />;
     case "predict": return <PredictBlock block={block} work={work} code={code} />;
     case "quiz": return <QuizBlock block={block} work={work} code={code} />;
     case "exercises": return <ExerciseBlock block={block} work={work} code={code} />;
@@ -265,7 +265,7 @@ export function LessonPage({ code, stage, klass, deployment, teacherView, startP
               {["ask", "goal", "mistakes", "reflect"].includes(step.block.type) && <Art name={step.art} plain />}
             </div>
             {teacher && !present && <TeacherNote block={step.block} code={code} />}
-            <div hidden={present && closing === step.id}><Body block={step.block} work={work} lesson={lesson} /></div>
+            <div hidden={present && closing === step.id}><Body block={step.block} work={work} lesson={lesson} free={free} /></div>
             {keyPointsOf(code, step.block) && <KeyPoints lines={keyPointsOf(code, step.block)!} leader={teacher || present} open={closing === step.id} done={finished(step)} onToggle={present ? undefined : () => setClosing(closing === step.id ? null : step.id)} />}
           </> : present ? <ClassEnd steps={steps} stage={stage} headingId={`${step.id}-t`} />
             : <SubmitPanel lesson={lesson} stage={stage} work={work} headingId={`${step.id}-t`} />}

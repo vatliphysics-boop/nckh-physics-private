@@ -249,3 +249,63 @@ Thí nghiệm thất bại cũng phải được viết vào báo cáo
 + Người sau khỏi lặp lại sai lầm; chỉ kể lần thành công thì người đọc tưởng việc gì cũng dễ.
 - Báo cáo dài, người đọc rối; có khi thất bại chỉ vì cẩu thả, không có gì đáng học.
 = Ví dụ một thất bại dẫn tới phát hiện mới; cách ghi ngắn gọn; yêu cầu của thầy cô về báo cáo thực hành.
+
+21 B 91 mo-hinh
+Nên đặt lại tên cho “nguyên tử”, vì atom vốn có nghĩa là không chia được
++ Tên gọi làm người mới học hiểu nhầm; nguyên tử chia được thành hạt nhân và electron, hạt nhân còn chia được nữa.
+- Cả thế giới đã quen dùng, đổi tên chỉ gây rối; tên cũ còn nhắc người học rằng khoa học từng nghĩ khác.
+= Vài tên khoa học khác cũng không còn đúng nghĩa gốc; có nơi nào từng đổi tên khái niệm chưa và kết quả ra sao.
+
+21 H 92 tan-xa
+Giải thưởng chỉ ghi tên một người là bất công với những người đếm đốm sáng
++ Geiger và Marsden ngồi trong phòng tối đếm hàng trăm nghìn đốm sáng; không có số liệu ấy thì không có mô hình hạt nhân.
+- Người nghĩ ra câu hỏi và cách giải thích mới làm thay đổi hiểu biết; ghi hết mọi người thì giải thưởng mất ý nghĩa.
+= Ai thiết kế, ai đo, ai giải thích trong thí nghiệm lá vàng; ngày nay một bài báo có thể có hàng nghìn tác giả, người ta chia công thế nào.
+
+22 H 102 tong-hop
+Phản ứng tổng hợp hạt nhân là nguồn năng lượng sạch tuyệt đối
++ Nhiên liệu lấy được từ nước biển và lithium; sản phẩm chính là helium, không thải CO₂ khi chạy; mất điều khiển thì tự tắt.
+- Neutron làm thành lò trở nên phóng xạ; tritium là chất phóng xạ phải giữ kín; tới nay chưa có nhà máy nào bán được điện.
+= Tritium có chu kì bán rã bao lâu; phần thép bị kích hoạt phải cất bao nhiêu năm; tiến độ của các dự án lớn.
+
+22 B 99 hut-khoi
+Phim khoa học viễn tưởng phải đúng kiến thức thì mới nên chiếu cho học sinh
++ Học sinh dễ nhớ hình ảnh sai rất lâu, sau này khó sửa; đã gọi là khoa học thì phải đúng.
+- Phim để giải trí và gợi trí tưởng tượng; tìm chỗ sai trong phim cũng là một cách học rất vui.
+= Chọn một cảnh phim nói về năng lượng hạt nhân, chỉ ra điều đúng, điều sai; hỏi các bạn còn nhớ cảnh ấy như thế nào.
+
+23 H 109 do-phong-xa
+Nên ghi độ phóng xạ lên nhãn của mọi loại thực phẩm
++ Người mua có quyền biết; con số cho thấy phóng xạ tự nhiên là chuyện bình thường.
+- Con số không kèm lời giải thích sẽ làm người ta sợ vô cớ; tốn tiền đo mà không giúp ăn uống an toàn hơn.
+= Độ phóng xạ của vài món quen thuộc; giới hạn do nhà nước quy định; thử hỏi người thân nghĩ gì khi thấy nhãn ghi 13 Bq.
+
+23 H 113 an-toan
+Đất gần nơi từng có sự cố hạt nhân thì không bao giờ nên trồng trọt lại, dù số đo đã an toàn
++ Máy đo có thể bỏ sót; niềm tin của người mua mất rồi thì nông sản cũng không bán được.
+- Độ phóng xạ giảm theo quy luật tính được; bỏ hoang mãi thì người dân mất nhà, mất nghề mà không an toàn hơn.
+= Chu kì bán rã của caesium-137; cách làm sạch đất; kết quả đo nông sản ở Fukushima những năm gần đây.
+
+24 H 114 nha-may
+Robot nên làm hết mọi việc trong vùng có phóng xạ, con người không được vào
++ Robot không bị ung thư; làm được việc ở nơi con người chỉ đứng được vài phút.
+- Tia phóng xạ mạnh cũng làm hỏng mạch điện tử; có việc cần người quyết định tại chỗ; robot kẹt lại thì ai đi lấy.
+= Ví dụ robot dùng trong nhà máy điện hạt nhân; vì sao vài con robot đã dừng hẳn giữa chừng; giới hạn liều của nhân viên.
+
+24 V 114 nha-may
+Lò phản ứng đủ 40 tuổi thì phải đóng cửa, dù còn chạy tốt
++ Thép bị neutron bắn phá lâu ngày trở nên giòn; công nghệ mới an toàn hơn; quy định rõ ràng thì dễ quản lí.
+- Nhiều lò được kiểm tra kĩ, thay bộ phận rồi cho chạy tiếp tới 60 năm; đóng sớm thì phải bù bằng than hoặc khí.
+= Ai kiểm tra và kiểm tra những gì khi xin gia hạn; chi phí tháo dỡ một lò; lượng CO₂ khi thay bằng nguồn khác.
+
+24 B 117 cong-nghiep
+Học sinh nên được tham quan cơ sở hạt nhân trước khi bàn về điện hạt nhân
++ Nhìn tận mắt thì bớt sợ và bớt tin đồn; hỏi được người làm việc thật.
+- Nơi tham quan chỉ cho thấy mặt tốt; đi lại tốn kém, không phải trường nào cũng tới được.
+= Lò Đà Lạt có nhận khách tham quan không, cần đăng kí thế nào; có thể thay bằng chuyến tham quan qua video không.
+
+25 B 119 on-chuong
+Bài kiểm tra vật lí nên cho mang theo một tờ công thức
++ Đỡ phải học thuộc, dành sức để hiểu và vận dụng; ngoài đời kĩ sư cũng tra sổ tay.
+- Không thuộc công thức thì khó thấy mối liên hệ; có tờ giấy rồi lại ỷ lại, không ôn bài.
+= Đề thi tốt nghiệp hiện nay cho sẵn những hằng số nào; thử làm hai đề giống nhau, một lần có và một lần không có tờ công thức.

@@ -4,10 +4,11 @@ import { Fragment, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { Art } from "@/components/lesson/Art";
 import { Rich } from "@/components/lesson/Rich";
+import { Talk } from "@/components/lesson/Talk";
 import type { ArtName } from "@/data/lessons/art";
 import { chartSvg, plotSvg } from "@/lib/library/chart";
 import { canCheck, gradeItem, isFilled } from "@/lib/library/check";
-import { ENOUGH, playedThrough } from "@/lib/library/gate";
+import { ENOUGH } from "@/lib/library/gate";
 import { cellText, columnDigits, sub, sup, vn, type DataItem, type EquationItem, type EssayItem, type Item, type NoteItem, type NuclideItem, type Plot } from "@/lib/library/items";
 import { askedParticle, balanceText, energyText, hiddenEquation, nuclideFacts } from "@/lib/library/text";
 import { viewOf } from "@/lib/library/own";
@@ -18,7 +19,7 @@ import { ScientistCard } from "./Scientist";
 const SimulationView = dynamic(() => import("./SimulationView").then(m => m.SimulationView), { ssr: false, loading: () => <p>Đang mở mô phỏng…</p> });
 /** xem: thầy cô xem trước trong kho. chieu: chiếu lên lớp. lam: học sinh tự làm trên máy mình. */
 export type Mode = "xem" | "chieu" | "lam";
-type Props = { item: Item; mode: Mode; open: boolean; value?: string; onValue?: (value: string) => void; /** Hình bìa của món trong kho. */ art?: string; /** Học sinh đã xem hết đoạn hình. */ onSeen?: () => void };
+type Props = { item: Item; mode: Mode; open: boolean; value?: string; onValue?: (value: string) => void; /** Hình bìa của món trong kho. */ art?: string; /** Học sinh đã xem hết video. */ onSeen?: () => void };
 const letter = (index: number) => "ABCD"[index];
 
 /** Phần chỉ hiện khi đã mở đáp án. */
@@ -162,7 +163,7 @@ function Body({ item, mode, open: show, value, onValue, onSeen }: Props) {
     case "w": return <><p className={styles.note}><b>Sản phẩm:</b> <Rich text={item.sanPham} /></p><Steps lines={item.buoc} /><Answer show={show || mode === "lam"} label="Cách chấm"><p><Rich text={item.cham} /></p></Answer></>;
     case "k": return <><p className={styles.term}><Rich text={item.ten} /></p><Answer show={show}><p className={styles.meaning}><Rich text={item.nghia} /></p></Answer></>;
     case "i": return <figure className={styles.picture}><Art name={item.hinh as ArtName} eager wide="(max-width: 700px) 92vw, 900px" /><figcaption><Ask>{item.hoi}</Ask></figcaption></figure>;
-    case "a": return <figure className={styles.picture}><video src={item.tep} poster={item.tep.replace(".mp4", ".webp")} autoPlay={!item.loi} muted={!item.loi} loop={!item.loi && mode !== "lam"} playsInline controls aria-label={item.ten} onEnded={onSeen && (event => { const film = event.currentTarget; if (playedThrough(film.played, film.duration)) onSeen(); })}>{item.loi && <track kind="captions" srcLang="vi" label="Tiếng Việt" src={item.tep.replace(".mp4", ".vtt")} />}</video><figcaption><Ask>{item.hoi}</Ask><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></figcaption></figure>;
+    case "a": return <div className={styles.trial}><Talk key={item.tep} name={item.ten} src={item.tep} light={item.nhe} poster={item.bia} captions={item.phuDe} parts={item.phan} onSeen={onSeen} /><Ask>{item.hoi}</Ask><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></div>;
     case "o": return <div className={styles.trial}><Ask>{item.hoi}</Ask><div className={styles.lab}><SimulationView name={item.moPhong} /></div><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></div>;
   }
 }

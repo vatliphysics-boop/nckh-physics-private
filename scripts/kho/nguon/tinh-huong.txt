@@ -556,3 +556,143 @@ Mặt dây chuyền “ion âm”
 ? Vì sao mặt dây làm không khí xung quanh có nhiều ion?
 ? Đeo 24 giờ mỗi ngày suốt một năm thì vùng da dưới mặt dây nhận khoảng bao nhiêu mSv? Em khuyên người mua thế nào?
 = Trong mặt dây có lẫn chất phóng xạ, tia của nó ion hoá không khí. 2,0 × 24 × 365 ≈ 17 500 µSv, tức khoảng 17,5 mSv cho vùng da ấy mỗi năm mà không có ích lợi gì. Nên bỏ ra, cho vào hộp kín và hỏi cơ quan quản lí. Năm 2021, Hà Lan đã cảnh báo nhiều món hàng như vậy.
+
+21 H 94 kich-thuoc
+Tấm ảnh chụp nguyên tử
+> Lan xem trên mạng một tấm ảnh chụp bằng kính hiển vi quét xuyên hầm. Trên mặt đồng có những chấm tròn xếp thành vòng, chú thích ghi “ảnh chụp từng nguyên tử sắt”. Lan khoe: “Vậy là người ta nhìn thấy cả hạt nhân rồi!”
+? Mỗi chấm trong ảnh rộng cỡ một phần mười tỉ mét. Hạt nhân nhỏ hơn chấm ấy khoảng bao nhiêu lần?
+? Vậy kính ấy đang cho thấy cái gì của nguyên tử?
+= Hạt nhân nhỏ hơn nguyên tử cỡ mười nghìn tới một trăm nghìn lần, nên trong một chấm rộng 1 mm trên màn hình thì hạt nhân chưa tới một phần mười nghìn milimét. Kính dò theo đám mây electron ở lớp ngoài, không thấy hạt nhân. Muốn dò hạt nhân phải bắn hạt vào nó như Rutherford đã làm.
+
+21 V 95 dong-vi
+Cốc nước đo sức tiêu hao
+> Trước một giải đấu, bác sĩ đội tuyển cho vận động viên uống một cốc nước có thêm một chút deuterium và oxygen-18, cả hai đều bền, không phóng xạ. Mỗi ngày, bác sĩ đo tỉ lệ hai đồng vị ấy trong nước tiểu để biết cơ thể đốt bao nhiêu năng lượng.
+? Vì sao cơ thể dùng nước có đồng vị nặng gần giống như nước thường?
+? Vì sao vẫn phân biệt được hai loại nước bằng máy khối phổ?
+= Tính chất hoá học do số proton và electron quyết định, đồng vị nào của hydrogen, oxygen cũng như nhau nên cơ thể dùng gần giống nhau. Khối lượng thì khác: deuterium nặng gần gấp đôi hydrogen thường, oxygen-18 hơn oxygen-16 hai neutron, nên máy khối phổ tách ra được.
+
+21 B 93 cau-tao
+Viên kim cương và ruột bút chì
+> Bảo tàng trưng bày một viên kim cương cạnh một cây bút chì với dòng chữ: “Hai thứ này làm từ cùng một loại nguyên tử”. Một bạn thắc mắc: “Vậy chắc hạt nhân bên trong kim cương phải cứng hơn, đặc hơn.”
+? Hạt nhân carbon-12 trong kim cương và trong ruột bút chì có gì khác nhau không?
+? Vậy vì sao một thứ cứng nhất, một thứ lại mềm tới mức vạch ra giấy được?
+= Hạt nhân giống hệt nhau: 6 proton, 6 neutron. Khác nhau ở cách các nguyên tử liên kết với nhau, tức là chuyện của electron lớp ngoài. Hạt nhân quyết định đó là nguyên tố nào, còn độ cứng là do cách xếp nguyên tử.
+
+22 V 99 hut-khoi
+Hũ phản vật chất trong phim
+> Trong một bộ phim, kẻ xấu lấy trộm 0,25 g phản vật chất của một phòng thí nghiệm. Khi gặp vật chất thường, cả hai biến mất hoàn toàn và toả năng lượng. Một nhà khoa học ngoài đời cười: “Gom hết phản vật chất mà phòng thí nghiệm ấy từng làm ra cũng chỉ đủ thắp một bóng đèn vài phút.”
+? Nếu có thật 0,25 g phản vật chất gặp 0,25 g vật chất, năng lượng toả ra bằng bao nhiêu jun?
+? Mỗi phản ứng phân hạch chỉ làm hụt chưa tới một phần nghìn khối lượng. Vì sao con số ở đây lớn hơn nhiều?
+= Toàn bộ 0,5 g mất đi: E = 5·10⁻⁴ × (3·10⁸)² = 4,5·10¹³ J, bằng nhiệt của khoảng 1 700 tấn than. Ở đây hụt cả một trăm phần trăm khối lượng, còn phân hạch uranium-235 chỉ hụt khoảng 0,09%. Phim lấy đúng công thức nhưng lượng phản vật chất thì tưởng tượng.
+
+22 V 99 hut-khoi
+Pin cạn có nhẹ hơn pin đầy?
+> Minh đọc được hệ thức E = mc² rồi nảy ra ý: sạc đầy điện thoại, đem cân, dùng cạn pin rồi cân lại, chắc chắn sẽ thấy nhẹ đi. Pin điện thoại của Minh chứa khoảng 15 Wh, tức 54 000 J.
+? Khối lượng ứng với 54 000 J là bao nhiêu?
+? Cân nhà bếp, cân phòng thí nghiệm có đo được không? Vì sao với hạt nhân thì đo được?
+= m = 54 000 : (9·10¹⁶) = 6·10⁻¹³ kg, chưa tới một phần tỉ gam. Cân nhạy nhất của phòng thí nghiệm cũng không thấy. Minh hiểu đúng nguyên tắc nhưng phản ứng hoá học toả quá ít năng lượng. Với hạt nhân, phần hụt chiếm tới gần một phần trăm khối lượng nên khối phổ kế đo được.
+
+22 H 102 tong-hop
+Hai lò cùng mất điện
+> Một buổi tọa đàm so sánh hai loại lò. Người dẫn chuyện hỏi: nếu mất điện hoàn toàn, lò phân hạch và lò tổng hợp hạt nhân sẽ ra sao? Kĩ sư thứ nhất nói phản ứng dây chuyền đã dừng nhưng vẫn phải bơm nước nhiều ngày. Kĩ sư thứ hai nói: “Lò của tôi nguội trong vài giây rồi thôi.”
+? Vì sao lò phân hạch đã dừng phản ứng mà vẫn nóng?
+? Vì sao mất điện thì phản ứng tổng hợp tự tắt?
+= Các mảnh vỡ sau phân hạch là chất phóng xạ, chúng còn phân rã và toả nhiệt: ngay lúc dừng khoảng 6–7% công suất, một ngày sau còn dưới 1%. Phản ứng tổng hợp chỉ xảy ra khi khí nóng hàng chục triệu độ và được từ trường giữ lại; mất từ trường thì khí nguội ngay. Lò tổng hợp vẫn phải lo phần thép bị neutron bắn vào trở nên phóng xạ.
+
+23 B 105 tu-phat
+Đồng hồ nguyên tử có phóng xạ không?
+> Tin tức viết: “Giờ chuẩn quốc tế được giữ bằng đồng hồ nguyên tử caesium.” Em của Hà lo lắng: caesium là chất phóng xạ trong tin về sự cố nhà máy điện hạt nhân, sao người ta lại để cạnh máy tính?
+? Caesium trong đồng hồ là caesium-133, có đủ mọi hạt nhân caesium trong tự nhiên. Vậy nó có phóng xạ không?
+? Caesium-137 khác caesium-133 ở chỗ nào?
+= Caesium-133 bền, không phóng xạ. Đồng hồ đếm nhịp dao động của electron ở lớp ngoài, không dùng phân rã. Caesium-137 có thêm bốn neutron, là chất phóng xạ sinh ra trong lò phản ứng. Cùng một nguyên tố mà đồng vị này bền, đồng vị kia phóng xạ.
+
+23 V 109 do-phong-xa
+Quảng cáo “sữa không phóng xạ”
+> Một nhãn sữa in dòng chữ thật to: “Cam kết 0% phóng xạ”. Bạn Tú tra được: mỗi lít sữa có khoảng 1,5 g potassium, và mỗi gam potassium trong tự nhiên có độ phóng xạ khoảng 32 Bq vì lẫn một chút potassium-40.
+? Một lít sữa ấy có độ phóng xạ khoảng bao nhiêu becquerel?
+? Câu quảng cáo đúng hay sai? Nên viết lại thế nào cho đúng?
+= 1,5 × 32 = 48 Bq mỗi lít. Câu ấy sai: thức ăn nào có potassium cũng có một chút phóng xạ tự nhiên, và đó là mức bình thường, vô hại. Nên viết: “Độ phóng xạ nằm trong giới hạn an toàn theo quy định”, kèm kết quả kiểm nghiệm.
+
+23 V 109 do-phong-xa
+Muối cho người cao huyết áp
+> Cô giáo đặt máy đếm cạnh một hũ muối ăn thường: máy kêu thưa như lúc không có gì. Cô đổi sang hũ muối giảm natri, loại có pha potassium chloride cho người cao huyết áp: máy kêu dồn hơn hẳn. Cả lớp giật mình.
+? Chất nào trong hũ thứ hai làm máy kêu nhiều hơn?
+? Một thìa 5 g muối ấy chứa khoảng 1,3 g potassium, mỗi gam có độ phóng xạ khoảng 32 Bq. Tính độ phóng xạ của thìa muối và cho biết có nguy hiểm không.
+= Potassium tự nhiên có 0,012% là potassium-40, chất phóng xạ. 1,3 × 32 ≈ 42 Bq, chỉ bằng khoảng một phần trăm lượng potassium-40 có sẵn trong người. Cơ thể tự giữ lượng potassium ổn định nên ăn vào không làm tăng thêm mãi.
+
+23 H 106 ba-tia
+Cái còi báo khói
+> Khách sạn gắn trên trần một loại còi báo khói đời cũ. Bên trong có một mẩu americium-241 bé xíu phát tia α. Tia α làm không khí giữa hai bản cực dẫn điện. Khi có khói, dòng điện giảm và còi hú.
+? Vì sao người ta chọn chất phát tia α mà không chọn chất phát tia γ?
+? Khách ngủ ngay dưới còi có phải lo không? Khi thay còi cũ thì nên bỏ vào đâu?
+= Tia α ion hoá không khí rất mạnh, chỉ đi được vài xentimét và bị vỏ nhựa chặn lại, nên vừa nhạy vừa không ra tới người. Tia γ thì gần như không ion hoá lớp không khí mỏng ấy mà lại xuyên ra ngoài. Không được tháo vỏ, đập vỡ; còi cũ gửi lại nơi bán hoặc nơi thu gom theo quy định.
+
+23 V 107 chu-ki
+Viên topaz xanh
+> Tiệm trang sức bán topaz xanh giá rẻ. Người bán nói thật: đá vốn không màu, được bắn neutron trong lò phản ứng để thành màu xanh, rồi cất trong kho cho tới khi đo thấy an toàn mới đem bán. Lúc vừa ra khỏi lò, chất phóng xạ sinh ra trong viên đá có chu kì bán rã 84 ngày và độ phóng xạ gấp 60 lần mức cho phép.
+? Phải cất ít nhất khoảng bao nhiêu ngày?
+? Vì sao xoài qua tia γ thì không phóng xạ, mà viên đá này lại có?
+= Phải chia đôi gần sáu lần vì 2⁶ = 64: khoảng 6 × 84 ≈ 500 ngày. Tia γ dùng cho trái cây chỉ làm hỏng tế bào, không đổi hạt nhân. Neutron thì chui được vào hạt nhân, biến vài hạt nhân trong đá thành chất phóng xạ.
+
+24 H 117 cong-nghiep
+Bồn kín không có cửa sổ
+> Nhà máy có một bồn thép kín chứa chất lỏng rất nóng, không khoan lỗ, không nhìn vào được. Kĩ sư gắn một nguồn phát tia γ ở một bên thành bồn, máy đếm ở bên kia, cùng độ cao. Khi chất lỏng dâng tới vạch ấy, số đếm tụt hẳn.
+? Vì sao số đếm tụt khi chất lỏng dâng tới vạch?
+? Vì sao dùng tia γ mà không dùng tia β?
+= Chất lỏng hấp thụ thêm một phần tia γ nên số tia tới máy ít đi, từ đó biết mức chất lỏng mà không cần chạm vào. Tia β bị chính thành thép chặn hết, không qua nổi bồn. Nguồn phải đặt trong hộp chì, chỉ hở về phía máy đếm.
+
+24 H 116 y-hoc
+Kim tiêm trong túi kín
+> Trên túi đựng kim tiêm có dòng chữ nhỏ: “Tiệt trùng bằng tia γ”. Điều dưỡng giải thích: kim đã nằm sẵn trong túi dán kín, rồi cả thùng mới đi qua phòng chiếu. Hấp nóng thì ống nhựa chảy mất.
+? Vì sao chiếu tia γ tiệt trùng được mà không cần mở túi?
+? Có người sợ kim ấy còn “nhiễm phóng xạ”. Em giải thích thế nào?
+= Tia γ xuyên qua thùng, qua túi, tới tận trong lòng kim và diệt vi khuẩn mà không làm nóng nhựa. Tia đi qua rồi hết, không để lại chất phóng xạ, giống trái cây chiếu xạ. Túi dán kín từ trước nên vi khuẩn bên ngoài không vào lại được.
+
+24 B 116 an-toan
+Máy tắt rồi có còn tia không?
+> Phòng xạ trị có hai máy. Máy thứ nhất dùng dòng điện bắn electron vào tấm kim loại để tạo tia X. Máy thứ hai chứa nguồn cobalt-60. Một đêm mất điện, chị lao công hỏi có vào quét dọn được không.
+? Mất điện thì máy nào hết phát tia, máy nào vẫn còn?
+? Vậy với máy thứ hai, an toàn dựa vào cái gì?
+= Máy tạo tia bằng điện thì tắt điện là hết tia. Cobalt-60 tự phân rã, không ai tắt được, nên nguồn phải tự rơi về hộp chì dày khi mất điện, cửa phòng khoá lại và có đèn báo dùng pin. Chị chờ người phụ trách đo xong, cho phép rồi mới vào.
+
+24 V 116 y-hoc
+Bể chờ sau khoa điều trị
+> Nước tiểu của người vừa uống iodine-131 không được xả thẳng ra cống mà chảy vào bể ngầm, chờ cho phóng xạ giảm bớt. Bệnh viện muốn trước khi xả, độ phóng xạ còn chưa tới một phần nghìn. Chu kì bán rã của iodine-131 là 8 ngày.
+? Phải giữ ít nhất bao nhiêu ngày?
+? Vì sao bệnh viện xây hai bể mà không xây một bể thật to?
+= 2¹⁰ = 1 024 nên cần 10 chu kì, tức 80 ngày. Nếu chỉ có một bể, nước mới chảy vào liên tục thì không bao giờ đủ 80 ngày. Hai bể thay phiên: một bể đang nhận, một bể khoá lại để chờ.
+
+24 V 113 an-toan
+Sau cơn mưa, máy đo tăng vọt
+> Trạm quan trắc ghi độ phóng xạ của không khí suốt ngày đêm. Lúc 15 giờ trời đổ mưa to, số đo tăng gấp rưỡi trong mười phút. Mưa tạnh, chừng ba mươi phút sau phần tăng thêm chỉ còn một nửa, tới tối thì trở lại như cũ. Trên mạng có người hỏi có phải nhà máy nào bị rò không.
+? Khí radon từ đất bay lên sinh ra những chất phóng xạ bám vào bụi. Mưa đã làm gì với chúng?
+? Vì sao từ tốc độ giảm có thể biết đây là chuyện tự nhiên?
+= Mưa kéo bụi mang chất phóng xạ xuống mặt đất nên máy đo tăng. Chúng có chu kì chừng nửa giờ, vài giờ là hết. Nếu là chất từ nhà máy như caesium-137, chu kì 30 năm, thì số đo không thể trở lại như cũ ngay trong buổi tối.
+
+25 V 119 so-lieu
+Ca trước quên ghi giờ
+> Trong sổ của khoa y học hạt nhân, ca sáng ghi: “Ống technetium-99m, 800 MBq”, nhưng quên ghi giờ đo. Lúc 15 giờ, ca chiều đo lại đúng ống ấy được 283 MBq. Chu kì bán rã là 6 giờ. Bác sĩ cần biết ống đã pha lúc nào.
+? Từ lúc ca sáng đo tới 15 giờ là mấy chu kì bán rã?
+? Ca sáng đo lúc mấy giờ? Thử lại xem có hợp lí không.
+= 800 : 283 ≈ 2,83 = 2^1,5, tức 1,5 chu kì, bằng 9 giờ. Ca sáng đo lúc 6 giờ, đúng vào giờ làm của ca sáng nên hợp lí. Muốn tính số mũ, lấy lôgarit cơ số hai của 2,83.
+
+25 H 119 c14
+Hai con số chu kì của carbon-14
+> Hai bạn cùng tính tuổi một khúc gỗ còn 25% carbon-14. Bạn thứ nhất tra sách, lấy chu kì 5 730 năm. Bạn thứ hai đọc báo cáo của phòng thí nghiệm, thấy ghi 5 568 năm. Hai kết quả lệch nhau hơn ba trăm năm.
+? Mỗi bạn tính ra bao nhiêu năm? Lệch nhau bao nhiêu phần trăm?
+? Vì sao phòng thí nghiệm vẫn dùng con số cũ?
+= 11 460 năm và 11 136 năm, lệch khoảng 3%. Con số 5 568 do Libby đo từ năm 1949; các phòng thí nghiệm giữ lại để kết quả của mọi thời kì so được với nhau, sau đó mới hiệu chỉnh bằng vòng cây. Làm bài thì dùng số đề cho và ghi rõ đã dùng số nào.
+
+25 V 119 so-lieu
+Hai máy đếm, một nguồn
+> Nhóm Một đo nguồn cobalt bằng máy A được 1 200 xung mỗi phút, phông 30. Nhóm Hai đo đúng nguồn ấy bằng máy B, đặt cùng khoảng cách, được 640 xung mỗi phút, phông 40. Hai nhóm cãi nhau: nguồn mạnh hay yếu?
+? Trừ phông rồi, tỉ số giữa hai máy là bao nhiêu?
+? Hôm sau máy B đo một nguồn khác được 340 xung mỗi phút. Nếu dùng máy A thì sẽ được khoảng bao nhiêu?
+= Máy A: 1 170; máy B: 600; tỉ số 1,95. Nguồn chỉ là một, khác nhau vì mỗi máy bắt được một phần tia khác nhau. Nguồn thứ hai: 340 – 40 = 300, nhân 1,95 được 585, cộng phông 30 của máy A, vậy khoảng 615 xung mỗi phút.
+
+25 H 119 so-lieu
+Biểu đồ bị cắt chân
+> Hai tờ báo cùng đăng một số liệu: suất liều ở một trạm đo tăng từ 0,10 lên 0,12 µSv/h sau cơn mưa. Biểu đồ của báo thứ nhất có trục đứng bắt đầu từ 0. Báo thứ hai cho trục bắt đầu từ 0,09, cột thứ hai cao gấp ba cột thứ nhất, kèm tít “Phóng xạ tăng dựng đứng”.
+? Thật ra suất liều tăng bao nhiêu phần trăm?
+? Báo thứ hai có ghi sai con số nào không? Vì sao người đọc vẫn hiểu sai?
+= Tăng 20%, và 0,12 µSv/h vẫn nằm trong mức phông bình thường. Con số không sai, nhưng trục bị cắt làm chiều cao cột không còn tỉ lệ với giá trị: 0,01 với 0,03 phần nhô lên. Đọc biểu đồ cột thì nhìn trục đứng trước.

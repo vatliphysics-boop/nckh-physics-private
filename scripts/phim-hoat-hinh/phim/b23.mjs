@@ -9,7 +9,7 @@ const BANG = { x: 74, y: 156, w: 800, h: 440 };
 const bi = (p, s, x, y, r, o = {}) => p.nv("nn", x, y, r, s.T, { ...BI, noi: s.say("bi"), ...o });
 
 export const film = {
-  code: "B23", title: "Bí mật trong ngăn kéo", nen: HA, poster: [7, "chay", 2.4],
+  code: "B23", muc: ["", "Trời âm u ở Paris", "Tấm kính ảnh bị đen", "Gặp Bi, hạt nhân phóng xạ", "Nung nóng, làm lạnh, ép", "Phân rã là gì?", "Gieo xúc xắc mỗi giây", "Tám trăm hạt", "Mỗi chu kì còn một nửa", "Mỗi đồng vị một nhịp", "Đường cong phân rã", "Đếm phân rã", "Độ phóng xạ", "Chuối cũng phóng xạ", "Ba tia chạy đua", "Ba tia lộ mặt", "Tách ba tia bằng điện trường", "Khi tia α lọt vào cơ thể", "Hạt nhân con là ai?", "Biển báo và ba nguyên tắc", "Gom lại"], title: "Bí mật trong ngăn kéo", nen: HA, poster: [7, "chay", 2.4],
   scenes: [
     { music: "bi-an", nen: TOI, lead: .3, tail: .4, beats: [{ cue: "ten", sfx: "mo-man", wait: 2.9 }],
       draw(p, s) { const k = s.k("ten", .7, .1); p.quang(930, 380, 360, "#ff8f7d", .55 * k); for (let i = 0; i < 3; i++) { const u = (s.T * .3 + i / 3) % 1; p.net(g => g.arc(930, 380, 150 + u * 240, 0, 7), mo("#ff9f8c", .6 * (1 - u) * k), 4); } bi(p, s, 930, 380, 132, { k, nhin: -.6, gio: [0, .9] }); p.chu("Bí mật", 80, 320, s.k("ten", .6, .4), { size: 124, color: "#ffffff", align: "left" }); p.chu("trong ngăn kéo", 80, 432, s.k("ten", .6, .6), { size: 92, color: "#ffd86b", align: "left" }); p.nhan_("Bài 23. Hiện tượng phóng xạ", 300, 512, s.k("ten", .4, 1), { size: 30 }); },

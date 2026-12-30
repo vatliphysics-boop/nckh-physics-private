@@ -8,7 +8,7 @@ const tt = (p, s, x, y, k, o = {}) => p.nguoi("tt", x, y, k, s.T, { vong: M.xanh
 const nam = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
 export const film = {
-  code: "B25", title: "Vụ án mẩu gỗ cổ", nen: CAT, poster: [1, "nc", 1.2],
+  code: "B25", muc: ["", "Mẩu gỗ dưới hố khảo cổ", "Carbon-14 trong cây", "Chiếc đồng hồ bắt đầu chạy", "Tính tuổi mẩu gỗ", "Máy đếm vẫn kêu", "Trừ phông", "Tuổi của đá núi lửa", "Ba bước phá án"], title: "Vụ án mẩu gỗ cổ", nen: CAT, poster: [1, "nc", 1.2],
   scenes: [
     { music: "bi-an", nen: NEN.toi, lead: .3, tail: .4, beats: [{ cue: "ten", sfx: "mo-man", wait: 2.7 }],
       draw(p, s) { denPha(p, 930, -20, 560, 40, 290, "#ffe9b0", .4 * s.k("ten", .7)); khucGo(p, 930, 480, 1.3, { k: s.k("ten", .6, .3) }); p.chu("Vụ án", 80, 300, s.k("ten", .6, .4), { size: 116, color: "#ffffff", align: "left" }); p.chu("mẩu gỗ cổ", 80, 414, s.k("ten", .6, .6), { size: 116, color: "#ffd86b", align: "left" }); p.nhan_("Bài 25. Bài tập về vật lí hạt nhân", 306, 494, s.k("ten", .4, 1), { size: 28 }); },

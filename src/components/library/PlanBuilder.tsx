@@ -22,7 +22,7 @@ import { toPng } from "./download";
 import { pictureOf } from "./picture";
 import { ItemDialog } from "./ItemDialog";
 import { Face } from "./Library";
-import { ENTRIES, entryOf, entryOfPick, loadPicks, useHash } from "./load";
+import { ALL_ENTRIES, entryOf, entryOfPick, loadPicks, useHash } from "./load";
 import { OwnEditor } from "./OwnEditor";
 import styles from "./plan.module.css";
 
@@ -39,7 +39,7 @@ export function PlanBuilder() {
   const waiting = sent.picks.length > 0 && !skip && !same(sent, plan);
   /** Lỡ tay thì lấy lại được: ghi lại bài trước khi bỏ món, đổi bộ hay xoá bài đã cất. */
   const undoable = (text: string, act: () => void) => { const restore = basket.mark(); act(); setBack({ text, restore }); };
-  const start = (index: number, next = 0, kieu: string | undefined = frame || undefined) => { setRecipe(index); setSeed(next); basket.open(isModel(kieu) ? composeModel(ENTRIES, RECIPES[index].lesson, kieu, next) : compose(ENTRIES, RECIPES[index], next)); setNote(""); };
+  const start = (index: number, next = 0, kieu: string | undefined = frame || undefined) => { setRecipe(index); setSeed(next); basket.open(isModel(kieu) ? composeModel(ALL_ENTRIES, RECIPES[index].lesson, kieu, next) : compose(ALL_ENTRIES, RECIPES[index], next)); setNote(""); };
   /** Sửa lời một món. Món của kho thì phải có nội dung gốc trong tay mới biết đổi chỗ nào. */
   const rewrite = async (pick: Pick) => { const source = pick.own?.goc ?? (pick.own ? "" : pick.id), entry = source ? entryOf(source) : undefined; if (!entry) { setFixing({ pick }); return; } try { const items = await loadPicks([{ ...pick, id: source, own: undefined }]); if (items[source]) setFixing({ pick, from: { entry, item: items[source] } }); } catch { setNote("Chưa mở được món này. Kiểm tra mạng rồi thử lại."); } };
   const copy = async (text: string, done: string) => { try { await navigator.clipboard.writeText(text); setNote(done); } catch { setNote(`Chép tay link này: ${text}`); } };

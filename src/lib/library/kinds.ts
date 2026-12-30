@@ -10,7 +10,7 @@ type Kind = { name: string; shelf: Shelf; art: ArtName; stage: Stage; minutes: n
 /** Các dạng món trong kho. Chữ cái đứng đầu mã của món, ví dụ n312 là câu bốn lựa chọn số 12 của bài 23. */
 export const KINDS = {
   e: { name: "Hoạt động trong bài học", shelf: "cau-hoi", art: "soan-ke-hoach", stage: "trong", minutes: 10, use: "Mở thẳng tới hoạt động trong bài học trên web." },
-  a: { name: "Đoạn hoạt hình không lời", shelf: "hoat-hinh", art: "bia-22", stage: "trong", minutes: 2, use: "Chiếu lặp lại để thầy cô tự thuyết minh hoặc cho học sinh lồng tiếng." },
+  a: { name: "Video bài giảng", shelf: "bai-giang", art: "bai-giang", stage: "sau", minutes: 5, use: "Giao xem ở nhà, hoặc chiếu trên lớp. Muốn chiếu một phần thì bấm tên phần dưới khung hình." },
   o: { name: "Mô phỏng", shelf: "mo-phong", art: "lo-phan-ung", stage: "trong", minutes: 8, use: "Cho dự đoán trước, rồi mới chạy." },
   x: { name: "Làm thử với đồ dễ kiếm", shelf: "mo-phong", art: "muoi-hat", stage: "trong", minutes: 15, use: "Dùng khi thiếu máy, hoặc muốn học sinh tự tay làm." },
   i: { name: "Hình minh hoạ", shelf: "infographic", art: "nguyen-tu", stage: "trong", minutes: 3, use: "Chiếu lên, hỏi một câu, chưa giảng vội." },
@@ -76,18 +76,24 @@ export type Entry = {
   id: string; kind: KindId; lesson: number; level: Level | ""; topic: TopicId | ""; title: string; about: string; art: string;
   /** Món mở ở trang khác: hoạt động trong bài, tài liệu in, trang ngoài. */
   href?: string; shelf: Shelf;
+  /** Bước khuôn chung của bài học: chỉ dùng khi ghép bài theo kiểu dạy, kho không bày ra. */
+  step?: true;
 };
-/** Tên dạng để hiện cho người dùng. Đoạn trích từ bài giảng có lời nên gọi khác đoạn hoạt hình không lời. */
-export const kindName = ({ kind, shelf }: { kind: KindId; shelf?: Shelf | "" }) => kind === "a" && shelf === "bai-giang" ? "Đoạn bài giảng có lời" : KINDS[kind].name;
-export const kindUse = ({ kind, shelf }: { kind: KindId; shelf?: Shelf | "" }) => kind === "a" && shelf === "bai-giang" ? "Giao xem trước ở nhà, hoặc chiếu trên lớp để nghe giảng đúng một ý rồi trả lời câu hỏi." : KINDS[kind].use;
-export type RawEntry = [id: string, level: string, topic: string, art: string, title: string, about: string, href?: string, shelf?: string];
+export const kindName = ({ kind }: { kind: KindId }) => KINDS[kind].name;
+export const kindUse = ({ kind }: { kind: KindId }) => KINDS[kind].use;
+/** Các dạng là thẻ rời của một bộ: trong kho gom thành một bộ thẻ, mở ra mới thấy từng thẻ. */
+export const DECKS = { h: { name: "Bộ thẻ hạt nhân", about: "Mỗi thẻ một hạt nhân: số proton, số neutron, khối lượng, chu kì. In ra làm thẻ bài." }, k: { name: "Bộ thẻ khái niệm", about: "Mỗi thẻ một từ và nghĩa của nó. Dùng ôn từ khoá hoặc ghép sơ đồ tư duy." } } as const satisfies Partial<Record<KindId, { name: string; about: string }>>;
+export type DeckId = keyof typeof DECKS;
+export const isDeck = (kind: string): kind is DeckId => Object.hasOwn(DECKS, kind);
+export type RawEntry = [id: string, level: string, topic: string, art: string, title: string, about: string, href?: string, shelf?: string, step?: number];
 /** Số cuối của bài: 1 là bài 21, 0 là cả chương. */
 export const lessonOf = (id: string) => id[1] === "0" ? 0 : 20 + Number(id[1]);
 export const ID = /^[a-z][0-5]\d{2,3}$/;
-export function readIndex(raw: RawEntry[]): Entry[] {
-  return raw.map(([id, level, topic, art, title, about, href, shelf]) => {
+/** steps: lấy cả những bước khuôn chung của bài học. */
+export function readIndex(raw: RawEntry[], steps = false): Entry[] {
+  return raw.filter(x => steps || !x[8]).map(([id, level, topic, art, title, about, href, shelf, step]) => {
     const kind = id[0] as KindId;
-    return { id, kind, lesson: lessonOf(id), level: level as Level | "", topic: topic as TopicId | "", title, about, art, href, shelf: (shelf as Shelf | undefined) ?? KINDS[kind].shelf };
+    return { id, kind, lesson: lessonOf(id), level: level as Level | "", topic: topic as TopicId | "", title, about, art, href, shelf: (shelf as Shelf | undefined) ?? KINDS[kind].shelf, ...(step ? { step: true as const } : {}) };
   });
 }
 export const fileOf = (id: string) => `/kho/${id.slice(0, 2)}.json`;

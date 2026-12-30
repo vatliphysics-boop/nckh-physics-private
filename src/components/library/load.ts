@@ -7,8 +7,10 @@ import { entryOfOwn, itemOf } from "@/lib/library/own";
 import type { Pick } from "@/lib/library/plan";
 import raw from "@/data/kho/muc-luc.json";
 
-export const ENTRIES: Entry[] = readIndex(raw as unknown as RawEntry[]);
-const BY_ID = new Map(ENTRIES.map(e => [e.id, e]));
+/** Kèm cả những bước khuôn chung của bài học, để ghép bài theo kiểu dạy. */
+export const ALL_ENTRIES: Entry[] = readIndex(raw as unknown as RawEntry[], true);
+export const ENTRIES = ALL_ENTRIES.filter(e => !e.step);
+const BY_ID = new Map(ALL_ENTRIES.map(e => [e.id, e]));
 export const entryOf = (id: string) => BY_ID.get(id);
 
 /** Dòng mục lục của một món trong bài dạy, kể cả món thầy cô tự soạn. */

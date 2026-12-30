@@ -37,8 +37,8 @@ if (step === "phim" || step === "ve") {
   execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-ss", String(poster), "-i", path.join(target, `${name}.mp4`), "-frames:v", "1", "-vf", "scale=1280:-2:flags=lanczos", "-c:v", "libwebp", "-quality", "76", path.join(target, `${name}.webp`)]);
   writeFileSync(path.join(target, `${name}.vi.vtt`), captions(tl));
   const file = path.join(root, "src/data/lessons", giang ? "lectures.json" : "films.json"), films = JSON.parse(readFileSync(file, "utf8")), near = x => Math.round(x * 100) / 100, moc = key => Object.fromEntries(Object.entries(tl.checkpoints).map(([id, c]) => [id, near(c[key])]));
-  /* Bài giảng ghi thêm lúc bắt đầu của từng mục để web hiện nút nhảy tới đúng mục. */
-  films[bai] = { title: film.title, seconds: near(tl.seconds), ...(giang ? { parts: film.muc.flatMap((ten, i) => ten ? [{ name: ten, at: near(tl.scenes[i].start) }] : []) } : { checkpoints: moc("at"), resume: moc("resume") }) };
+  /* Ghi lúc bắt đầu của từng cảnh để web hiện nút tới thẳng cảnh ấy. */
+  films[bai] = { title: film.title, seconds: near(tl.seconds), parts: film.muc.flatMap((ten, i) => ten ? [{ name: ten, at: near(tl.scenes[i].start) }] : []), ...(!giang && { checkpoints: moc("at"), resume: moc("resume") }) };
   writeFileSync(file, `${JSON.stringify(Object.fromEntries(Object.entries(films).sort()), null, 2)}\n`);
   light();
 }

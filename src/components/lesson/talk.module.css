@@ -1,0 +1,15 @@
+.talk video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; background: #0b1030; }
+.parts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; padding: 0; }
+.parts button { min-height: 44px; padding: 8px 14px; border: 2px solid var(--border); border-radius: 999px; background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
+.parts button:hover:not(:disabled) { border-color: var(--text-primary); }
+.parts button:disabled { color: var(--text-muted); border-style: dashed; cursor: not-allowed; }
+.parts button[aria-current="true"] { border-color: var(--text-primary); background: var(--gamma-glow); }
+.parts small { margin-right: 4px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.versions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.versions button { min-height: 48px; padding: 8px 20px; border: 2px solid var(--border); border-radius: 14px; background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 700; cursor: pointer; }
+.versions button span { margin-left: 6px; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.versions button[aria-pressed="true"] { border-color: var(--text-primary); background: var(--gamma-glow); }
+.versions button[aria-pressed="true"] span { color: var(--text-primary); }
+.scenes { margin: 14px 0 0; }
+.scenes summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
+.scenes p { margin: 4px 0 0; }

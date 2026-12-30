@@ -83,7 +83,7 @@ type Base = {
   extra?: boolean;
 };
 export type Block = Base & (
-  | { type: "video"; src: string; /** Bản nhẹ cho màn hình nhỏ. */ light: string; poster: string; captions: string; seconds: number; checkpoints: Checkpoint[]; credit: string }
+  | { type: "video"; src: string; /** Bản nhẹ cho màn hình nhỏ. */ light: string; poster: string; captions: string; seconds: number; /** Các cảnh của phim và giây bắt đầu, để tới thẳng cảnh cần xem. */ parts: { name: string; at: number }[]; checkpoints: Checkpoint[]; credit: string }
   | { type: "predict"; items: Prediction[] }
   | { type: "quiz"; items: Choice[] }
   | { type: "exercises"; items: Exercise[] }
@@ -97,7 +97,7 @@ export type Block = Base & (
   /** Sổ lỗi: web liệt kê câu từng sai, học sinh chọn một câu và nói vì sao. */
   | { type: "mistakes" }
   | { type: "lab"; lab: "alpha-beta" | "one-many" | "decay-table" | "measured-table" }
-  | { type: "clip"; src: string; light: string; poster: string; captions: string; seconds: number; /** Các phần của bài giảng và giây bắt đầu. */ parts: { name: string; at: number }[] }
+  | { type: "clip"; /** Cùng một bài, nhiều cách giảng: hoạt hình 3D, viết bảng. Các phần ghi tên và giây bắt đầu. */ versions: { id: "3d" | "bang"; name: string; src: string; light: string; poster: string; captions: string; seconds: number; parts: { name: string; at: number }[] }[] }
   | { type: "activity"; activity: CanonicalActivityKey; prompts: ReflectPrompt[] }
   | { type: "group"; tool: "mindmap" | "roleplay" | "game" }
   | { type: "infographic"; view: "rays" | "sheet" | "history"; /** Câu vận dụng vào đời sống, học sinh trả lời sau khi xem hình. */ ask: string }

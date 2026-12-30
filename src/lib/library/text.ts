@@ -60,7 +60,8 @@ export function linesOf(item: Item): Line[] {
     case "h": return [{ text: `${nuclideName(item.kh, item.a, item.z, item.kich)}: ${item.nho}` }, ...nuclideFacts(item).map(([name, value]): Line => ({ text: `${name}: ${value}`, as: "list" }))];
     case "b": { const digits = item.cot.map((_, c) => columnDigits(item.hang.map(row => row[c]))); return [{ text: item.nguon, as: "note" }, { text: item.cot.join(" | "), as: "head" }, ...item.hang.map((row): Line => ({ text: row.map((v, c) => cellText(v, digits[c])).join(" | "), as: "option" })), ...list(item.hoi), ...write(3), ...item.dap.map((text, i): Line => ({ text: `${i + 1}. ${text}`, answer: true }))]; }
     case "i": return [{ text: item.hoi }, ...write(1)];
-    case "a": case "o": return [{ text: item.hoi }, ...write(1), { text: `Gợi ý: ${item.goiY}`, answer: true }];
+    case "a": return [{ text: `Xem video “${item.ten.split(": ").slice(1).join(": ") || item.ten}”, ${Math.floor(item.giay / 60)} phút ${item.giay % 60} giây.` }, { text: item.hoi }, ...write(1), { text: `Gợi ý: ${item.goiY}`, answer: true }];
+    case "o": return [{ text: item.hoi }, ...write(1), { text: `Gợi ý: ${item.goiY}`, answer: true }];
   }
 }
 /** Chữ để dán vào Word hay tin nhắn. */

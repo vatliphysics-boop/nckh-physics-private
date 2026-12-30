@@ -1,22 +1,13 @@
 /** Máy quay 3D cho bài giảng: dựng cảnh bằng three.js trong trình duyệt, ghép nền và chữ vẽ phẳng. Khung chữ tính theo 1280 × 720 như phim hoạt hình. */
-import * as THREE from "three";
 import { congThuc, rongCongThuc } from "../phim-hoat-hinh/bang.mjs";
 import { stateAt } from "../phim-hoat-hinh/canh.mjs";
 import { But, H, M, NEN, W, clamp, mix, mo, out, pha, pop, rng, smooth } from "../phim-hoat-hinh/khoi.mjs";
-export { H, M, W, clamp, mix, mo, out, pha, pop, rng, smooth, THREE };
-export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+import { THREE, V, phongDen, tronMo } from "./goc.mjs";
+export { H, M, W, clamp, mix, mo, out, pha, pop, rng, smooth, THREE, V, tronMo };
 /** Nền cảnh: lấy bảng màu của phim hoạt hình. toi: cảnh tối, chữ sáng. */
 export const NEN3 = Object.fromEntries(Object.entries(NEN).map(([k, c]) => [k, { ...c, toi: k === "dem" || k === "toi" }]));
 
-/* Phòng đèn: vài tấm sáng lớn để bi, vàng, kim loại có vệt phản chiếu mềm. */
-function phongDen(R) {
-  const s = new THREE.Scene(), tam = (x, y, z, w, h, c, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })); m.material.color.set(c).multiplyScalar(k); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
-  const v = new THREE.Mesh(new THREE.SphereGeometry(30, 24, 16), new THREE.MeshBasicMaterial({ color: "#7f8cb6", side: THREE.BackSide })); s.add(v);
-  tam(0, 14, 2, 16, 12, "#ffffff", 9); tam(-14, 5, 8, 7, 14, "#fff0da", 6); tam(14, 4, 6, 6, 14, "#d8e6ff", 5); tam(0, 3, -16, 22, 5, "#ffffff", 3); tam(0, -14, 0, 26, 26, "#c9d2ee", .8);
-  const pm = new THREE.PMREMGenerator(R), t = pm.fromScene(s, .03).texture; pm.dispose(); return t;
-}
 const hat = (() => { let c; return () => { if (c) return c; c = document.createElement("canvas"); c.width = c.height = 220; const g = c.getContext("2d"), d = g.createImageData(220, 220), r = rng(3); for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 9; } g.putImageData(d, 0, 0); return c; }; })();
-let TRON; export const tronMo = () => TRON ??= (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"), l = g.createRadialGradient(64, 64, 0, 64, 64, 64); for (const [k, a] of [[0, 1], [.18, .72], [.42, .26], [.7, .06], [1, 0]]) l.addColorStop(k, `rgba(255,255,255,${a})`); g.fillStyle = l; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
 
 export class May {
   constructor(zoom = 1.5) {
@@ -44,9 +35,9 @@ export class May {
     const { p, R } = this, g = p.g, i = Math.max(0, tl.scenes.findIndex(s => T < s.end)), sc = tl.scenes[i], s = stateAt(sc, T), c = NEN3[film.nen[i]];
     const canh = this.canh[i] ??= this.moCanh(film.dung[i], c);
     g.setTransform(this.zoom, 0, 0, this.zoom, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
-    canh.ve(s, T); nen(p, canh.nen?.(s) ?? c, T, i); R.render(canh.s3, this.cam); g.drawImage(R.domElement, 0, 0, W, H);
-    dauTrang(p, film, i, s, c, tl.scenes.length); canh.chu?.(p, s, T);
-    const h = hat(); g.globalCompositeOperation = "overlay"; for (let x = 0; x < W; x += 220) for (let y = 0; y < H; y += 220) g.drawImage(h, x + (i * 37 + Math.floor(T * 12) * 71) % 97 - 97, y - (Math.floor(T * 12) * 53) % 89, 220, 220); g.globalCompositeOperation = "source-over";
+    canh.ve(s, T); const cc = canh.nen?.(s) ?? c; nen(p, cc, T, i); R.render(canh.s3, this.cam); g.drawImage(R.domElement, 0, 0, W, H);
+    dauTrang(p, film, i, s, cc, tl.scenes.length); canh.chu?.(p, s, T);
+    const h = hat(); g.globalCompositeOperation = "overlay"; for (let x = 0; x < W; x += 220) for (let y = 0; y < H; y += 220) g.drawImage(h, x, y, 220, 220); g.globalCompositeOperation = "source-over";
     const e = .34, mau = j => NEN3[film.nen[j]].deep; if (s.t < e && i) sap(p, 1 - s.t / e, mau(i)); if (s.left < e && i < tl.scenes.length - 1) sap(p, 1 - s.left / e, mau(i + 1));
     if (s.t < .5 && !i) p.rect(0, 0, W, H, mo("#0b1030", 1 - s.t / .5)); if (s.left < .7 && i === tl.scenes.length - 1) p.rect(0, 0, W, H, mo("#0b1030", 1 - s.left / .7));
   }
@@ -69,7 +60,7 @@ export function nhan(p, chu, x, y, k, { size = 32, mau = "#ffffff", chuMau = M.i
 /** Nhãn có đường dẫn tới một điểm trong cảnh 3D. */
 export function tro(p, may, chu, v, dx, dy, k, o = {}) { if (k <= 0) return; const [x, y, z] = may.chieu(v); if (z >= 1) return; const e = out(clamp(k * 1.6)), X = x + dx, Y = y + dy; p.net(g => { g.moveTo(x, y); g.lineTo(mix(x, X, e), mix(y, Y, e)); }, mo(o.day ?? "#ffffff", .95), 5); p.circle(x, y, 9 * e, "#ffffff"); p.circle(x, y, 5.5 * e, o.dot ?? M.do); nhan(p, chu, X, Y, clamp(k * 1.6 - .5), o); }
 /** Thẻ công thức nền trắng, tâm ở (x, y). phan viết như trong bang.mjs: chữ, [chữ, màu], { hn: [A, Z, X] }. */
-export function the(p, phan, x, y, k, { size = 58, max = 1100, nen: n = "#ffffff" } = {}) { if (k <= 0) return; const hn = phan.some(q => q.hn), h = size * (hn ? 1.75 : 1.5), w = Math.min(max, rongCongThuc(p, phan, size)) + 64; p.at(x, y, q => { q.rect(-w / 2 + 3, -h / 2 + 9, w, h, "rgba(20,12,50,.24)", { r: 24 }); q.rect(-w / 2, -h / 2, w, h, n, { r: 24 }); }, { scale: pop(clamp(k * 1.5)) }); congThuc(p, phan, x, y, clamp(k * 1.35 - .25), size, max, h); }
+export function the(p, phan, x, y, k, { size = 58, max = 1100, nen: n = "#ffffff" } = {}) { if (k <= 0) return; const hn = phan.some(q => q.hn), h = size * (hn ? 1.75 : 1.5), w = Math.min(max, rongCongThuc(p, phan, size)) + 64; x = clamp(x, w / 2 + 22, W - w / 2 - 22); p.at(x, y, q => { q.rect(-w / 2 + 3, -h / 2 + 9, w, h, "rgba(20,12,50,.24)", { r: 24 }); q.rect(-w / 2, -h / 2, w, h, n, { r: 24 }); }, { scale: pop(clamp(k * 1.5)) }); congThuc(p, phan, x, y, clamp(k * 1.35 - .25), size, max, h); }
 /** Vòng đếm lúc chờ em làm bài. */
 export function cho(p, s, x, y, giay = 5) { const t = s.since("nghi"); if (t < 0 || t > giay) return; const u = t / giay, k = Math.min(1, t * 4, (giay - t) * 4); p.at(x, y, q => { q.circle(0, 0, 54, "#ffffff"); q.net(g => g.arc(0, 0, 44, -1.571, -1.571 + 6.283 * (1 - u)), M.do, 11); q.text(String(Math.ceil(giay - t)), 0, 17, { size: 46, weight: 700 }); }, { scale: k }); }
 /** Dòng chữ lớn có gạch đầu dòng tròn, dùng ở phần chốt. */

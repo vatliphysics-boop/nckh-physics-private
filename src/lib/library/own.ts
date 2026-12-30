@@ -33,7 +33,7 @@ export const FORMS: Partial<Record<KindId, Form>> = {
   r: { name: "Phiếu ra về", about: "Vài câu cuối giờ", fields: [ten, { key: "hoi", label: "Câu hỏi, mỗi dòng một câu", as: "danh-sach", need: true }, { key: "xem", label: "Thế nào là đạt, chỉ thầy cô thấy", as: "doan" }] },
   c: { name: "Chuyện lịch sử", about: "Năm, chuyện kể, một câu hỏi", fields: [ten, { key: "nam", label: "Năm", as: "dong" }, { key: "ke", label: "Chuyện", as: "doan", need: true }, { key: "hoi", label: "Câu hỏi", as: "doan", need: true }, goiY] },
 };
-/** Hình, đoạn phim, mô phỏng, nhà khoa học: giữ nguyên hình, chỉ đổi được câu hỏi. */
+/** Hình, video bài giảng, mô phỏng, nhà khoa học: giữ nguyên hình, chỉ đổi được câu hỏi. */
 const ASK: Field[] = [{ key: "hoi", label: "Câu hỏi cho học sinh", as: "doan", need: true }, goiY];
 const CHANGE: Partial<Record<KindId, Field[]>> = { i: [ASK[0]], a: ASK, o: ASK, y: ASK };
 export const fieldsOf = (kind: KindId): Field[] => FORMS[kind]?.fields ?? CHANGE[kind] ?? [];

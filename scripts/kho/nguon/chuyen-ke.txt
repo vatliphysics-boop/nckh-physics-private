@@ -382,3 +382,66 @@ Hoạ sĩ lừa được cả châu Âu
 > Sau chiến tranh, hoạ sĩ Hà Lan Han van Meegeren bị bắt vì bán tranh quý của Vermeer cho quân chiếm đóng. Ông khai một điều không ai tin: tranh ấy do chính ông vẽ. Mãi tới năm 1967, các nhà khoa học đo chì trong sơn trắng. Chì mới luyện có nhiều chì-210, chu kì 22 năm. Tranh thật ba trăm tuổi thì chì-210 dư ra phải hết từ lâu, vậy mà trong tranh này vẫn còn nhiều.
 ? Vì sao ba trăm năm là đủ để chì-210 dư ra biến mất?
 = Ba trăm năm là hơn 13 chu kì, còn chưa tới một phần tám nghìn. Sơn còn nhiều chì-210 thì phải được làm trong thế kỉ 20, nên tranh là giả. Ông nói thật.
+
+21 V 91 ba-tia
+Ống thuỷ tinh mỏng một phần trăm milimét
+@ 1908
+> Rutherford tin tia α chính là hạt nhân helium nhưng chưa có bằng chứng chắc chắn. Ông nhờ thợ thổi thuỷ tinh Otto Baumbach làm một ống thành mỏng chừng một phần trăm milimét: không khí không lọt qua được, hạt α thì xuyên qua. Ông bơm radon vào trong, bọc ngoài một ống nữa đã rút hết không khí, rồi chờ. Vài ngày sau, phóng điện qua ống ngoài, ánh sáng phát ra có đúng vạch màu của helium.
+? Vì sao phải làm ống trong thật mỏng, mà vẫn phải thật kín?
+= Mỏng để hạt α xuyên qua được, kín để chính khí bên trong không rò ra ngoài. Nhờ vậy, helium trong ống ngoài chỉ có thể do hạt α nhặt thêm electron mà thành.
+
+22 H 102 tong-hop
+Luận án bị khuyên sửa lại
+@ 1925
+> Cecilia Payne, 25 tuổi, phân tích ánh sáng các ngôi sao và thấy chúng chủ yếu làm bằng hydrogen và helium. Khi ấy, ai cũng tin Mặt Trời có thành phần giống Trái Đất. Một nhà thiên văn nổi tiếng khuyên viết thêm rằng kết quả ấy “gần như chắc chắn không có thật”. Bốn năm sau, chính ông đo bằng cách khác, ra cùng kết quả và thừa nhận Payne đã đúng.
+? Phát hiện của Payne giúp gì cho việc giải thích vì sao Mặt Trời toả nắng?
+= Có rất nhiều hydrogen thì mới có nhiên liệu cho phản ứng tổng hợp hạt nhân. Nếu Mặt Trời làm bằng sắt và đá như Trái Đất thì không thể toả năng lượng theo cách ấy.
+
+22 V 102 tong-hop
+Bể nước giặt khô bắt hạt từ Mặt Trời
+@ 1968
+> Raymond Davis đặt một bể 600 tấn chất lỏng dùng để giặt khô xuống đáy mỏ vàng sâu gần 1,5 km. Ông không giặt đồ. Ông chờ neutrino từ lõi Mặt Trời bay tới, biến vài nguyên tử chlorine thành argon. Mỗi tuần chỉ bắt được vài nguyên tử, và chỉ bằng một phần ba con số người ta tính. Hơn ba mươi năm sau mới rõ: neutrino đổi loại trên đường bay nên bể chỉ thấy được một phần.
+? Vì sao phải đặt bể sâu dưới lòng đất?
+= Để hàng trăm mét đá chặn tia vũ trụ, nếu không máy sẽ đếm nhầm. Neutrino xuyên qua đá dễ dàng nên vẫn tới được bể. Phép đo khó tin ấy là bằng chứng trực tiếp cho thấy trong lõi Mặt Trời đang có phản ứng tổng hợp hạt nhân.
+
+22 H 102 tong-hop
+Năng lượng từ hai phần mười miligam
+@ 2023
+> Trong lần chạy cuối cùng, lò tổng hợp hạt nhân JET ở Anh toả ra 69 triệu jun trong khoảng năm giây, chỉ dùng chừng 0,2 mg deuterium và tritium. Cùng ngần ấy năng lượng phải đốt khoảng 2,5 kg than. Sau bốn mươi năm hoạt động, lò được cho nghỉ, nhường việc cho lò ITER lớn hơn ở Pháp.
+? 0,2 mg nhiên liệu mà bằng 2,5 kg than. Tính theo khối lượng thì gấp bao nhiêu lần?
+= 2,5 kg bằng 2 500 000 mg, chia cho 0,2 mg được hơn mười hai triệu lần. Dù vậy, lò vẫn cần nhiều năng lượng để nung nóng hơn là thu được, nên chưa thể làm nhà máy điện.
+
+23 H 109 c14
+Ba phòng thí nghiệm, một tấm vải
+@ 1988
+> Tấm vải liệm ở Turin được nhiều người tin là đã hai nghìn năm tuổi. Nhà thờ đồng ý cho cắt một mẩu nhỏ, chia cho ba phòng thí nghiệm ở Anh, Thuỵ Sĩ và Mỹ. Mỗi nơi còn nhận thêm vài mẩu vải khác đã biết tuổi mà không được báo trước. Cả ba cho kết quả gần nhau: vải dệt trong khoảng năm 1260 tới 1390.
+? Vì sao phải nhờ ba nơi, lại còn gửi kèm những mẩu vải đã biết tuổi?
+= Để kiểm tra lẫn nhau: một nơi có thể sai, ba nơi cùng sai giống hệt nhau thì rất khó. Mẩu vải đã biết tuổi cho thấy phép đo của từng nơi có đáng tin không. Vải khoảng bảy trăm năm tuổi thì còn chừng 92% carbon-14, hai nghìn năm thì chỉ còn chừng 79%.
+
+23 B 109 c14
+Vì sao “hiện nay” lại là năm 1950?
+@ 1950
+> Báo cáo định tuổi bằng carbon-14 luôn viết “cách nay” bao nhiêu năm, nhưng “nay” không phải năm người ta viết báo cáo. Các nhà khoa học thống nhất lấy mốc năm 1950. Ngay sau đó, những vụ thử vũ khí hạt nhân làm lượng carbon-14 trong không khí tăng gần gấp đôi, nên cây lớn lên sau mốc ấy không dùng làm mẫu so sánh được nữa.
+? Một khúc gỗ ghi “3 000 năm cách nay” thì cây ấy chết vào khoảng năm nào?
+= Lấy 1950 trừ 3 000 là khoảng năm 1050 trước Công nguyên. Chọn chung một mốc thì báo cáo viết năm 1970 hay 2020 đều so được với nhau.
+
+24 B 114 nha-may
+Nhà máy năm mêgaoát
+@ 1954
+> Tháng 6 năm 1954, ở thị trấn Obninsk gần Moskva, một lò phản ứng nhỏ bắt đầu đưa điện vào lưới điện. Công suất chỉ 5 MW, đủ cho vài nghìn gia đình, nhưng đó là lần đầu điện hạt nhân tới nhà dân qua đường dây chung. Lò chạy gần nửa thế kỉ, tới năm 2002 mới nghỉ hẳn và nay thành bảo tàng.
+? Lò lớn ngày nay khoảng 1 000 MW trở lên. Gấp bao nhiêu lần lò đầu tiên ấy?
+= Khoảng 200 lần. Lò nhỏ ban đầu không nhằm bán điện mà để chứng minh làm được, rồi học cách vận hành an toàn.
+
+24 B 117 sinh-hoc
+Bông hoa trên hộp trái cây
+@ Thập niên 1960
+> Ở Wageningen, Hà Lan, một xưởng thử nghiệm chiếu xạ thực phẩm nghĩ ra dấu hiệu để dán lên hàng của mình: một chấm tròn, hai chiếc lá, nằm trong vòng tròn đứt nét. Chấm tròn tượng trưng cho nguồn tia, hai chiếc lá là nông sản, các vạch đứt là tia đi xuyên qua bao bì. Dấu hiệu ấy tên là Radura, về sau nhiều nước dùng chung.
+? Dấu Radura khác biển cảnh báo ba cánh ở ý nghĩa nào?
+= Radura cho biết món hàng đã đi qua phòng chiếu xạ, bản thân món hàng không phóng xạ. Biển ba cánh báo ở đó có nguồn phóng xạ hoặc bức xạ, phải giữ khoảng cách.
+
+21 B 93 cau-tao
+Cái tên có nghĩa là “đầu tiên”
+@ 1920
+> Bắn hạt α vào khí nitrogen, Rutherford thấy có hạt mang điện dương văng ra, giống hệt hạt nhân hydrogen. Bắn vào chất khác cũng gặp lại hạt ấy. Ông tin rằng mọi hạt nhân đều chứa nó, nên đặt tên là proton, mượn từ tiếng Hi Lạp “protos”, nghĩa là đầu tiên.
+? Vì sao hạt nhân hydrogen lại xứng với cái tên ấy?
+= Hydrogen có hạt nhân đơn giản nhất, chỉ một proton, và là nguyên tố số 1. Mọi hạt nhân khác đều có proton; đếm số proton là biết đó là nguyên tố nào.
