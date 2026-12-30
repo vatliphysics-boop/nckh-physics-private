@@ -31,7 +31,7 @@ export const film = {
         ["ke", "Hạt nhân vỡ ra. Các mảnh văng đi làm thanh nhiên liệu nóng rực, và thanh đun nóng nước chảy quanh nó.", { cx: "hao" }], { cue: "nong", sfx: "lua", on: .42 },
         ["no", "Nước nóng chạy đi kìa! Đuổi theo!", { cx: "goi" }], { cue: "xem", sfx: "nuoc", wait: 1.2 },
         ["ke", "Đố bạn: từ lõi lò tới bóng đèn, năng lượng đi theo thứ tự nào?", { cx: "hoi" }],
-        { stop: "chuoi", ask: "Từ lõi lò tới bóng đèn, năng lượng\nđi theo thứ tự nào?" },
+        { stop: "chuoi", ask: "[Trong nhà máy điện hạt nhân, từ lõi lò tới bóng đèn, năng lượng chuyển hoá theo thứ tự nào?]", rong: 780 },
       ],
       draw(p, s, c) {
         const x = s.on("xem", .45);
@@ -68,7 +68,7 @@ export const film = {
         ["ke", "Mỗi phân hạch lại sinh ra hai, ba neutron mới. Nếu để mặc, phản ứng sẽ tăng lên rất nhanh.", { cx: "nghiem" }], { cue: "bao", sfx: "bao-dong", on: .7, wait: .2 },
         ["ks", "Hạ thanh điều khiển xuống!", { cx: "ra" }], { cue: "ha", sfx: "can", wait: .8 },
         ["ke", "Thanh điều khiển làm gì với các neutron?", { cx: "hoi" }],
-        { stop: "thanh", ask: "Hạ thanh điều khiển xuống sâu hơn\nđể giảm công suất. Thanh này làm gì?" },
+        { stop: "thanh", ask: "Muốn giảm công suất của lò, người ta hạ các thanh điều khiển xuống sâu hơn trong lõi lò. [Các thanh ấy làm gì với neutron?]", som: 2 },
       ],
       draw(p, s, c) {
         const q = clamp(s.t / 9), n = 10 + 46 * q ** 1.6, bao = s.since("bao") > 0 ? 1 : 0; if (bao && s.since("ha") < 0) p.fill(mo(M.do, .16 + .12 * Math.sin(s.T * 12)));
@@ -102,7 +102,7 @@ export const film = {
         ["bs", "Tôi cần xem tim của bệnh nhân hoạt động ra sao, mà không phải mổ.", { cx: "diem" }],
         ["ke", "Bác sĩ tiêm một lượng rất nhỏ dược chất phóng xạ. Nó theo máu tới đúng chỗ cần xem, rồi phát ra tia gamma."], { cue: "tiem", sfx: "cham", on: .25 }, { cue: "toi", sfx: "ding", on: .72 },
         ["ke", "Máy dò đặt ở bên ngoài. Vì sao nó thấy được bên trong?", { cx: "hoi" }], { cue: "may", sfx: "can", on: .05 },
-        { stop: "danhdau", ask: "Máy dò đặt bên ngoài cơ thể.\nVì sao nó thấy được bên trong?" },
+        { stop: "danhdau", ask: "Bác sĩ tiêm một lượng rất nhỏ dược chất phóng xạ vào người bệnh. Máy dò đặt bên ngoài cơ thể. [Vì sao máy thấy được bên trong?]", som: 2.5 },
       ],
       draw(p, s, c) {
         const chay = s.since("tiem") > 0 ? clamp(s.since("tiem") / Math.max(.5, s.since("tiem") - s.since("toi"))) : 0; giuongBenh(p, s.T, { tim: s.on("toi", .5), chay }); mayDo(p, 610, 338, s.k("may", .7));
@@ -135,7 +135,7 @@ export const film = {
         ["ke", "Trên vỏ xoài có nấm mốc và vi khuẩn. Người ta cho xoài đi qua phòng chiếu tia gamma."], { cue: "chay", sfx: "nuoc", on: .55, wait: 1 }, { cue: "chieu", sfx: ["bip", "dien"], wait: .7 },
         ["vk", "Á á á!", { cx: "hoang" }], { cue: "ra", sfx: "pop", wait: .7 },
         ["xoai", "Khoan. Vậy tôi có thành chất phóng xạ luôn không?", { cx: "lo" }],
-        { stop: "chieuxa", ask: "Xoài vừa đi qua chùm tia γ.\nXoài có thành chất phóng xạ không?" },
+        { stop: "chieuxa", ask: "Quả xoài vừa đi qua phòng chiếu tia γ để diệt nấm mốc và vi khuẩn. [Quả xoài có trở thành chất phóng xạ không?]", som: 1 },
       ],
       draw(p, s, c) {
         const a = s.on("chay", Math.max(.8, s.since("chay") - s.since("chieu") > 0 ? s.since("chay") - s.since("chieu") : 1.4)), b = s.on("ra", .9), X = mix(mix(280, 640, a), 1010, b), chieu = s.since("chieu"), dong = (a > 0 && a < 1) || (b > 0 && b < 1); bangChuyen(p, 556, s.T, dong ? s.T * 170 : 0);

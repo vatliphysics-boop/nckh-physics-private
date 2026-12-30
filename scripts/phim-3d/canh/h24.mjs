@@ -1,5 +1,7 @@
 /** Cảnh của bài giảng 3D bài 24. */
-import { H, M, NEN3, THREE, V, W, cho, clamp, dong, mix, mo, nhan, out, pop, rng, smooth, the, tro } from "../khung.mjs";
+import { H, M, NEN3, THREE, V, W, cho, clamp, de, dong, khungDe, mix, mo, nhan, out, pop, rng, smooth, the, tro } from "../khung.mjs";
+/** Đề của bài tự làm, ghi trọn câu. */
+export const DE = { dem: de("Đêm khuya, thành phố dùng ít điện nên lò phản~ứng phải giảm công~suất. [Người vận~hành cần hạ các thanh điều~khiển xuống sâu hơn hay kéo các thanh ấy lên? Vì sao?]") };
 import { bayElectron, can, catLop, cau, congSuat, datLien, dauCong, dongThan, hatSang, hop, khoi, khuan, kim, kinh, loiLo, mo_, nguoi, nhaMay, nhay, nhom, nhua, noi, phat, quang, robot, songGamma, soCan, thanhLong, thanhPho, tru } from "../do-vat.mjs";
 import { ghiChu, tua } from "./h21.mjs";
 export const nen = ["troi", "dem", "troi", "cat", "bacha", "vang", "dem", "toi"];
@@ -54,8 +56,8 @@ export const dung = [
   /* 6. Đến lượt em */
   K => {
     const { may, them } = K, B = them(loiLo()), ro = them(robot()); ro.scale.setScalar(.42); const muc = s => mix(.72, .26, smooth(clamp((s.since("dap") - .5) / 1.8)));
-    return { ve(s, T) { B.dat(T, mix(.2, .92, smooth(clamp((s.since("dap") - .2) / 1.4))), muc(s), may.cam.position); ro.position.set(2.25, -.95 + .06 * Math.sin(T * 2.2), 2.6); ro.rotation.y = -.5; ro.dien(T, { mat: s.since("dap") > 0 ? "vui" : "nghi", tay: s.since("dap") > 0 ? "reo" : "chiT", ngo: [-.2, .1] }); may.nhin([-1 + .6 * Math.sin(T * .15), .6, 9.2], [.35, 0, 0], 36, T); }, nen: () => ({ ...K.c, bg: "#1d5fae", deep: "#123b7d", light: "#3f8fe0", pale: "#8fd0ff" }),
-      chu(p, s) { congSuat(p, 1196, 330, muc(s)); const h = 1 - s.k("dap", .25); nhan(p, "Đêm khuya: cần giảm công suất", 480, 140, s.k(0, .5, 1) * h, { size: 36, dot: M.tim }); nhan(p, "Hạ thanh điều khiển, hay kéo lên?", 480, 216, s.k(0, .5, 5) * h, { size: 36, dot: M.do }); cho(p, s, 480, 350); the(p, [["Hạ xuống", M.do], ": bớt neutron, bớt phân hạch"], 520, 630, s.k("dap", .8, .4), { size: 44 }); } };
+    return { ve(s, T) { B.dat(T, mix(.46, .92, smooth(clamp((s.since("dap") - .2) / 1.4))), muc(s), may.cam.position); ro.position.set(2.25, -.95 + .06 * Math.sin(T * 2.2), 2.6); ro.rotation.y = -.5; ro.dien(T, { mat: s.since("dap") > 0 ? "vui" : "nghi", tay: s.since("dap") > 0 ? "reo" : "chiT", ngo: [-.2, .1] }); may.nhin([-1 + .6 * Math.sin(T * .15), .6, 9.2], [.35, 0, 0], 36, T); }, nen: () => ({ ...K.c, bg: "#1d5fae", deep: "#123b7d", light: "#3f8fe0", pale: "#8fd0ff" }),
+      chu(p, s) { congSuat(p, 1196, 480, muc(s)); khungDe(p, DE.dem, clamp((s.t - .3) / .5)); cho(p, s, 560, 430); the(p, [["Hạ xuống", M.do], ": bớt neutron, bớt phân hạch"], 476, 640, s.k("dap", .8, .4), { size: 44 }); } };
   },
   /* 7. Chốt lại */
   K => {

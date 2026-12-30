@@ -106,7 +106,7 @@ export const B25: Lesson = {
         },
         {
           id: "q6", slip: "Chưa vận dụng chu kì bán rã vào lịch dùng thuốc",
-          prompt: "Hai bệnh nhân cùng cân nặng dùng chung một lô FDG chứa ¹⁸F (T = 110 phút). Người tiêm sau 60 phút cần lượng thuốc thế nào để có cùng độ phóng xạ?",
+          prompt: "Hai bệnh nhân cùng cân nặng dùng chung một lô FDG chứa ¹⁸F, chu kì bán rã 110 phút. Người tiêm sau 60 phút cần lượng thuốc thế nào để có cùng độ phóng xạ?",
           options: ["Ít hơn, vì thuốc để lâu mạnh lên", "Bằng nhau, vì cùng một lô thuốc", "Bằng nhau, vì cùng cân nặng", "Nhiều hơn, vì thuốc đã phân rã bớt"],
           answer: 3, explain: "Bài 24. Độ phóng xạ của thuốc đã giảm nên phải lấy nhiều hơn, khoảng 1,46 lần.",
         },
@@ -132,7 +132,7 @@ export const B25: Lesson = {
       items: [
         {
           id: "go", title: "Tuổi của mẩu gỗ", source: "SGK tr. 121",
-          context: "Mẩu gỗ chứa 25 g carbon, ghi nhận 240 phân rã mỗi phút. ¹⁴C có T = 5 730 năm. Lúc cây còn sống, 25 g carbon chứa 1,255·10¹² hạt ¹⁴C.",
+          context: "Mẩu gỗ chứa 25 g carbon, ghi nhận 240 phân rã mỗi phút. Chu kì bán rã của ¹⁴C là 5 730 năm. Lúc cây còn sống, 25 g carbon chứa 1,255·10¹² hạt ¹⁴C.",
           ask: "Mẩu gỗ khoảng bao nhiêu năm tuổi? Làm tròn đến hàng chục.",
           answer: 1530, tolerance: 40, unit: "năm", slip: "Chưa dùng được x = x₀e^(–λt) khi thời gian không chẵn chu kì",
           hints: ["Độ phóng xạ hiện nay H = 240 : 60 = 4 Bq. Tính N = H/λ, nhớ đổi T ra giây.", "λ = 0,693/(5 730 × 365 × 86 400) ≈ 3,836·10⁻¹² s⁻¹ nên N ≈ 1,043·10¹² hạt."],
@@ -140,7 +140,7 @@ export const B25: Lesson = {
         },
         {
           id: "coban", title: "Lịch bảo dưỡng máy xạ trị", source: "Theo ví dụ SGK tr. 120",
-          context: "Máy dùng nguồn ⁶⁰Co có T = 5,3 năm. Máy phải được chỉnh lại trước khi độ phóng xạ giảm 7%.",
+          context: "Máy dùng nguồn ⁶⁰Co có chu kì bán rã 5,3 năm. Máy phải được chỉnh lại trước khi độ phóng xạ giảm 7%.",
           ask: "Sau bao nhiêu tháng thì độ phóng xạ giảm 7%? Lấy một chữ số thập phân.",
           answer: 6.7, tolerance: 0.15, unit: "tháng", slip: "Nhầm số hạt còn lại với số hạt đã phân rã",
           hints: ["Giảm 7% nghĩa là còn 93%.", "t = 5,3 × log₂(1 : 0,93) năm, rồi nhân 12."],
@@ -165,7 +165,7 @@ export const B25: Lesson = {
       items: [
         {
           id: "chieuxa", title: "Nguồn cobalt yếu dần", source: "SGK tr. 122",
-          context: "Tháng 1/2022, chiếu xạ một xe thuốc đông y mất 150 phút. Trung tâm vẫn dùng nguồn ⁶⁰Co ấy, T = 5,3 năm.",
+          context: "Tháng 1/2022, chiếu xạ một xe thuốc đông y mất 150 phút. Trung tâm vẫn dùng nguồn ⁶⁰Co ấy, chu kì bán rã 5,3 năm.",
           ask: "Tháng 6/2024 (sau 29 tháng), chiếu lượng thuốc như vậy mất bao nhiêu phút?",
           answer: 206, tolerance: 4, unit: "phút", slip: "Chưa lập được quan hệ tỉ lệ nghịch giữa thời gian chiếu và độ phóng xạ",
           hints: ["Nguồn còn bao nhiêu phần? Đổi 29 tháng ra năm.", "Độ phóng xạ còn 2^(–29/63,6) ≈ 0,729 lần. Thời gian chiếu phải tăng 1/0,729 lần."],
@@ -207,7 +207,7 @@ export const B25: Lesson = {
           repair: { title: "Về bài 22", text: "Xem lại bảng so sánh sắt và uranium.", goto: "/bai-hoc/B22?giai-doan=trong#bangben", gotoLabel: "Mở phần độ bền vững ở bài 22" },
           second: {
             id: "n2b", slip: "So độ bền bằng tổng năng lượng liên kết",
-            prompt: "Hạt nhân A = 100 có E_lk = 850 MeV. Năng lượng liên kết riêng là",
+            prompt: "Hạt nhân có 100 nucleon, năng lượng liên kết 850 MeV. Năng lượng liên kết riêng của nó là",
             options: ["8,5 MeV/nucleon", "85 000 MeV/nucleon", "750 MeV/nucleon"],
             answer: 0, explain: "850 : 100 = 8,5.",
           },

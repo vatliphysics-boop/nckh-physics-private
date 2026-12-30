@@ -24,7 +24,7 @@ export const film = {
         ["tt", "Thiếu mất 0,0304 amu! Ai lấy?", { cx: "sung", say: "Thiếu mất không phẩy không ba không bốn a-mu! Ai lấy?" }], { cue: "thieu", sfx: "sai", on: .1 },
         ["p", "Không phải em! Tụi em vẫn đủ bốn đứa đây mà!", { cx: "cai" }],
         ["ke", "Số hạt vẫn đủ, mà khối lượng lại nhỏ đi. Phần chênh lệch ấy gọi là gì?", { cx: "hoi" }],
-        { stop: "hutkhoi", ask: "Bốn nucleon rời nặng hơn hạt nhân helium.\nPhần chênh lệch ấy gọi là gì?" },
+        { stop: "hutkhoi", ask: "Bốn nucleon rời nhau nặng {4,0319 amu}. Hạt nhân helium ghép từ bốn nucleon ấy chỉ nặng {4,0015 amu}. [Phần khối lượng chênh lệch gọi là gì?]" },
       ],
       draw(p, s, c) {
         const len = s.since("len"), om = s.on("om", .5), so = om >= 1 ? mix(4.0319, 4.0015, clamp((s.since("om") - .5) / .5)) : len > .45 ? mix(0, 4.0319, clamp((len - .45) / .4)) : 0, X = 800, Y = 474;
@@ -44,7 +44,7 @@ export const film = {
         ["ke", "Muốn phá án, phải nhờ một chuyên gia.", { cx: "bi" }], { cue: "ein", sfx: ["thinh", "tada"], wait: .4 },
         ["ein", "E bằng m c bình phương!", { cx: "reo", say: "E bằng em xê bình phương!" }],
         ["ke", "Theo công thức của Einstein, phần khối lượng hụt đi tương ứng với điều gì?", { cx: "hoi" }],
-        { stop: "emc", ask: "E = mc². Phần khối lượng hụt đi\ntương ứng với điều gì?" },
+        { stop: "emc", ask: "Theo hệ thức E = mc² của Einstein, [phần khối lượng hụt đi khi các nucleon ghép thành hạt nhân tương ứng với điều gì?]" },
       ],
       draw(p, s, c) {
         const e = s.on("ein", .4);
@@ -81,7 +81,7 @@ export const film = {
         ["u", "Ta là uranium 235! Năng lượng liên kết của ta tới 1 784 mega electronvolt. Ta bền nhất!", { cx: "khoe" }],
         ["fe", "Khoan đã. Anh có tới 235 nucleon cơ mà.", { cx: "diem" }],
         ["ke", "Sắt nói đúng. Muốn so độ bền vững cho công bằng, ta phải so đại lượng nào?", { cx: "hoi" }],
-        { stop: "rieng", ask: "Muốn so độ bền vững của các hạt nhân,\nta phải so đại lượng nào?" },
+        { stop: "rieng", ask: "Helium-4, sắt-56 và uranium-235 có số nucleon khác nhau. [Muốn so độ bền vững của ba hạt nhân ấy, ta phải so đại lượng nào?]" },
       ],
       draw(p, s, c) {
         khanGia(p, 232, s.T, c.deep, s.since("dai") > 0 && s.since(2) < 0 ? 1 : .15); for (const [x, d] of [[300, .1], [980, -.1]]) p.at(x, -20, q => denPha(q, 0, 0, 640, 26, 240, "#ffffff", .3), { turn: d + Math.sin(s.T * .9) * .05 });
@@ -121,7 +121,7 @@ export const film = {
         ["no", "Mình chỉ ghé uranium 235 chơi một chút thôi mà.", { cx: "treu" }], { cue: "vao", sfx: ["vut", "nay"], wait: .8 },
         ["u", "Ơ, sao bụng ta lạ quá. Á!", { cx: "hoang", gap: .1 }], { cue: "vo", sfx: "bup", wait: 1.1 },
         ["ke", "Uranium 235 nhận một neutron, rồi vỡ thành hai mảnh, kèm theo vài neutron mới. Quá trình ấy gọi là gì?", { cx: "hoi" }],
-        { stop: "phanhach", ask: "Uranium-235 nhận một neutron rồi vỡ\nthành hai mảnh. Quá trình ấy gọi là gì?" },
+        { stop: "phanhach", ask: "Hạt nhân uranium-235 nhận một neutron, rồi vỡ thành hai mảnh, kèm theo vài neutron mới. [Quá trình ấy gọi là gì?]" },
       ],
       draw(p, s, c) {
         p.ban(110, 580, 1060, 76, c); const v = s.since("vao"), o = s.since("vo"), x0 = 720, y0 = 372, R = 150;
@@ -162,7 +162,7 @@ export const film = {
         ["p", "Lại đây nào, bạn ơi!", { cx: "goi" }], { cue: "gan", sfx: "vut", wait: .6 }, { cue: "bat", sfx: "nay", wait: .4 },
         ["p2", "Không được đâu! Tụi mình cùng điện dương, đẩy nhau mà!", { cx: "lo" }],
         ["ke", "Vì sao phải có nhiệt độ rất cao thì chúng mới nhập được vào nhau?", { cx: "hoi" }],
-        { stop: "mattroi", ask: "Vì sao tổng hợp hạt nhân\ncần nhiệt độ rất cao?" },
+        { stop: "mattroi", ask: "[Vì sao phải có nhiệt độ rất cao thì các hạt nhân nhẹ mới tổng hợp được với nhau thành hạt nhân nặng hơn?]" },
       ],
       draw(p, s, c) {
         plasma(p, s.T, c); const v = s.since("bat"), g = s.since("gan"), gan = v > 0 ? 1 - out(clamp(v / .5)) : smooth(clamp(g / .6)), d = mix(250, 92, gan), day = clamp(1 - Math.abs((g > 0 && v < 0 ? g / .6 : 1 + v / .7) - 1) * 1.3);

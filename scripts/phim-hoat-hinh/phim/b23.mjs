@@ -1,5 +1,6 @@
 /** Bài 23. Hiện tượng phóng xạ. Sự kiện năm 1896 và 1898 có thật, lời thoại do nhóm sáng tác. Độ dài 7 đến 9 phút theo Bảng 3 của giảng viên hướng dẫn. */
 import { M, NEN, W, clamp, mix, mo, out, pop, rng, sang, smooth } from "../khoi.mjs";
+import { de, deBai } from "../de-bai.mjs";
 import { DUA, bang, bangHat, chuoiQua, dongHoTron, duongDua, haiBan, hinhNguoi, khanGia, khungDoThi, kinhAnh, loMau, lua, manHinh, mayDem, mayEp, muoiUran, phongBec, tiaSang, trumKhan, xucXac } from "../dung-cu.mjs";
 import { ketPhim, phaoGiay, theLat } from "../chung.mjs";
 const HA = NEN.bacha, TOI = NEN.toi, DEM = NEN.dem, BI = { A: 90, Z: 38 }, CON = { A: 86, Z: 36, mau: "#2f9fc4", mauP: "#45b9dd", mauN: "#c9ecf7" };
@@ -8,6 +9,11 @@ const LUOT = (() => { for (let seed = 1; ; seed++) { const r = rng(seed), L = Ar
 const BANG = { x: 74, y: 156, w: 800, h: 440 };
 const bi = (p, s, x, y, r, o = {}) => p.nv("nn", x, y, r, s.T, { ...BI, noi: s.say("bi"), ...o });
 
+/** Hai ví dụ tìm hạt nhân con, ghi trọn đề. */
+const VI_DU = [
+  de("Hạt nhân uranium-238 phóng xạ α. [Hạt nhân con có số khối và số proton bằng bao nhiêu? Đó là hạt nhân nào?] Cho biết {Z = 88} là radium~(Ra), {Z = 90} là thorium~(Th)."),
+  de("Hạt nhân strontium-90 phóng xạ β⁻. [Hạt nhân con có số khối và số proton bằng bao nhiêu? Đó là hạt nhân nào?] Cho biết {Z = 37} là rubidium~(Rb), {Z = 39} là yttrium~(Y)."),
+], KHUNG = { x: 60, y: 22, w: 1160, size: 34 };
 export const film = {
   code: "B23", muc: ["", "Trời âm u ở Paris", "Tấm kính ảnh bị đen", "Gặp Bi, hạt nhân phóng xạ", "Nung nóng, làm lạnh, ép", "Phân rã là gì?", "Gieo xúc xắc mỗi giây", "Tám trăm hạt", "Mỗi chu kì còn một nửa", "Mỗi đồng vị một nhịp", "Đường cong phân rã", "Đếm phân rã", "Độ phóng xạ", "Chuối cũng phóng xạ", "Ba tia chạy đua", "Ba tia lộ mặt", "Tách ba tia bằng điện trường", "Khi tia α lọt vào cơ thể", "Hạt nhân con là ai?", "Biển báo và ba nguyên tắc", "Gom lại"], title: "Bí mật trong ngăn kéo", nen: HA, poster: [7, "chay", 2.4],
   scenes: [
@@ -37,11 +43,11 @@ export const film = {
         ["bec", "Cái gì thế này? Đậm như vậy ư?", { cx: "sung" }],
         ["ke", "Khoan đã. Trong ngăn kéo tối om. Không có nắng, cũng không có đèn.", { cx: "bi" }],
         ["ke", "Vậy cái gì đã làm đen tấm kính ảnh?", { cx: "hoi" }],
-        { stop: "tuphat", ask: "Trong ngăn kéo tối, cái gì đã\nlàm đen tấm kính ảnh?" },
+        { stop: "tuphat", ask: "Tấm kính ảnh bọc kín trong giấy đen, nằm cùng muối uranium trong ngăn kéo tối, không có nắng, không có đèn. [Cái gì đã làm đen tấm kính ảnh?]", tu: -2 },
       ],
       draw(p, s, c) {
         p.quang(860, 80, 460, "#ff5a4a", .4 + .05 * Math.sin(s.T * 9)); p.net(g => { g.moveTo(860, 0); g.lineTo(860, 52); }, "#2a1016", 6); p.cau(860, 72, 24, "#ff6a5a"); p.ban(110, 612, 1060, 62, c); const h = s.since("hien"); p.at(840, 402, q => kinhAnh(q, 0, 0, 1.28, { den: h > 0 ? clamp(h / .5) : .1 * s.on("trong", 1.4) }), { turn: h > 0 && h < .6 ? Math.sin(h * 40) * .02 : 0 });
-        p.nguoi("bec", 270, 410, 1.85, s.T, { vong: "#c8566a", noi: s.say("bec"), vui: h > 0 ? "sung" : "vui", nhin: .8 }); p.nhan_("không có nắng", 1120, 216, s.k(2, .35, 1.4), { size: 26 }); p.nhan_("không có đèn", 1126, 282, s.k(2, .35, 2.2), { size: 26 });
+        p.nguoi("bec", 270, 410, 1.85, s.T, { vong: "#c8566a", noi: s.say("bec"), vui: h > 0 ? "sung" : "vui", nhin: .8 }); p.nhan_("không có nắng", 1120, 244, s.k(2, .35, 1.4), { size: 26 }); p.nhan_("không có đèn", 1126, 306, s.k(2, .35, 2.2), { size: 26 });
       },
     },
     { // 3. Chui vào hạt nhân
@@ -85,7 +91,7 @@ export const film = {
         ["ke", "Đúng vậy. Số proton đã thay đổi, nên nó thành nguyên tố khác."],
         ["bi", "Thế bao giờ thì tới lượt mình?", { cx: "lo" }],
         ["ke", "Câu này hay đấy. Về riêng Bi, ta nói trước được điều gì?", { cx: "hoi" }],
-        { stop: "mothat", ask: "Bao giờ thì tới lượt Bi?\nTa nói trước được điều gì?" },
+        { stop: "mothat", ask: "Bi là một hạt nhân phóng xạ chưa phân rã. [Về riêng hạt nhân Bi, ta nói trước được điều gì?]" },
       ],
       draw(p, s, c) {
         p.ban(150, 590, 980, 70, c); const b = s.since("bung"), g = s.since("rung"); bi(p, s, 390, 410, 118, { nhin: .8, vui: b > 0 && b < 2.2 ? "sung" : s.who === "bi" ? "lo" : "vui", gio: b > 0 && b < 1.4 ? 1 : .1 });
@@ -118,7 +124,7 @@ export const film = {
         ["ke", "Dừng lại! Còn khoảng bốn trăm hạt.", { cx: "ra" }],
         ["ke", "Khoảng thời gian để số hạt còn lại một nửa gọi là chu kì bán rã, kí hiệu là T.", { cx: "cham" }],
         ["ke", "Bây giờ ta sẽ chạy thêm đúng một chu kì nữa. Nhưng đoán trước đã: còn khoảng bao nhiêu hạt?", { cx: "hoi" }],
-        { stop: "nuaconlai", ask: "Ban đầu 800 hạt. Sau hai chu kì\nbán rã còn khoảng bao nhiêu hạt?" },
+        { stop: "nuaconlai", ask: "Ban đầu có {800 hạt} nhân phóng xạ. Sau một chu~kì bán~rã còn khoảng {400 hạt}. [Sau thêm đúng một chu~kì bán~rã nữa, còn khoảng bao nhiêu hạt?]", thu: .84 },
       ],
       draw(p, s) {
         if (s.since("dong") < 0) { bi(p, s, 640, 390, 150, { vui: "lo" }); return; } const t = clamp(s.since("chay") / 5), con = bangHat(p, LUOT, t, { ...BANG, k: s.k("dong", .5), nhay: s.since("chay") < 5 ? 1 : 0 }); phuDem(p, s, con, t); p.nhan_("mỗi chấm sáng là một hạt chưa phân rã", 474, 92, s.k(2, .4) * (1 - s.on("dung", .2)), { size: 27 }); p.the([["T", M.do], [": thời gian để còn một nửa", M.ink]], 474, 92, s.k(4, 1, .6) * (1 - s.on(5, .2)), { size: 34, pad: 26 });
@@ -169,7 +175,7 @@ export const film = {
         ["ke", "Máy chỉ bắt được một phần số tia bay ra. Nhưng phân rã càng nhiều thì máy kêu càng dày."],
         ["ke", "Số phân rã trong một giây gọi là độ phóng xạ, kí hiệu là H. Đơn vị là becquerel.", { cx: "cham" }], { cue: "h", sfx: "ding", on: .5 }, { cue: "bec", sfx: "nay", wait: .15 }, ["bec", "Ồ, tên của tôi đấy!", { cx: "khoe" }],
         ["ke", "Trên chiếc lọ này ghi năm trăm becquerel. Con số ấy nghĩa là gì?", { cx: "hoi" }],
-        { stop: "hoatdo", ask: "Lọ này ghi 500 Bq.\nCon số ấy nghĩa là gì?" },
+        { stop: "hoatdo", ask: "Trên lọ đựng mẫu phóng xạ có ghi độ phóng xạ {500 Bq}. [Con số ấy cho biết điều gì?]" },
       ],
       draw(p, s, c) {
         p.ban(70, 566, 1140, 76, c); const m = s.since("may"), keu = m > 0 ? .35 + .3 * Math.abs(Math.sin(s.T * 5.3)) * Math.abs(Math.sin(s.T * 8.9)) : 0; loMau(p, 270, 440, 1.25, s.since(5) > 0 ? "500 Bq" : "mẫu", s.k(0, .5, .3)); if (m > 0) { mayDem(p, 900, 462, 1.05, keu, Math.sin(s.T * 23) > .2); for (let i = 0; i < 7; i++) { const u = (s.T * 1.4 + i / 7) % 1, a = [-.5, -.25, .02, .06, -.04, .3, .52][i]; p.at(0, 0, q => q.vet([[352 + u * 200 - 30, 470 + Math.tan(a) * (u * 200 - 30)], [352 + u * 200, 470 + Math.tan(a) * u * 200]], "#ff7a3c", 7), { alpha: 1 - u * (Math.abs(a) > .1 ? 1 : .2) }); } }
@@ -214,7 +220,7 @@ export const film = {
         ["ke", "Sẵn sàng. Ba, hai, một, chạy!", { cx: "mc", gap: .05 }], { cue: "chay", sfx: ["coi", "chay"], wait: .95 }, { cue: "cham", sfx: "thinh", wait: .5 },
         ["ke", "Ôi! Một bạn vừa gặp tờ giấy đã phải dừng.", { cx: "gap" }],
         ["ke", "Đố bạn, đó là tia nào?", { cx: "hoi" }],
-        { stop: "batia", ask: "Một tia bị tờ giấy chặn lại.\nĐó là tia nào?" },
+        { stop: "batia", ask: "Một nguồn phóng xạ phát ra một loại tia. Tia ấy bị một tờ giấy chặn lại. [Đó là tia nào: α, β hay γ?]", som: 2 },
       ],
       draw(p, s, c) {
         khanGia(p, 60, s.T, c.deep, s.since("chay") > 0 ? 1 : .3); duongDua(p, s.T, s.since("vat") > 0 ? clamp(s.since("vat") / 2.6) : 0); const u = s.since("chay"), v = u > 0 ? clamp(u / .95) : 0; DUA.y.forEach((y, i) => { const x = i === 0 ? mix(196, DUA.giay - 50, v) : mix(196, [0, DUA.nhom - 96, DUA.nhom - 70][i], clamp(v * .92 + Math.max(0, u - .95) * .02)), nay = u > 0 && v < 1 ? Math.abs(Math.sin(u * 16 + i)) * 14 : 0; p.bong(x, y + 54, 46, .24); trumKhan(p, x, y - nay, 44, s.T + i); });
@@ -267,8 +273,9 @@ export const film = {
       ],
       draw(p, s, c) {
         const hat = (x, y, r, A, Z, kh, mau, k, an) => { if (k <= 0) return; p.at(x, y, q => { q.bong(0, r * 1.15, r, .2); q.nhan(0, 0, A, Z, r, { quay: s.T * .3 + x, ...mau }); q.circle(0, 0, r * .74, mo("#ffffff", .9)); if (an) q.text("?", 0, r * .3, { size: r * .95, weight: 700, color: M.do }); else { const hai = kh.length > 1; q.text(kh, r * (hai ? .3 : .24), r * .22, { size: r * (hai ? .52 : .68), weight: 700, color: M.ink }); q.text(String(A), -r * (hai ? .02 : .08), -r * .08, { size: r * .28, weight: 700, color: "#0f7dc2", align: "right" }); q.text(String(Z), -r * (hai ? .02 : .08), r * .36, { size: r * .28, weight: 700, color: "#c8283a", align: "right" }); } }, { scale: pop(k) }); }, lan2 = s.on(3, .45), H2 = 1 - lan2;
-        const hoi = s.k(0, .45, .35) * (1 - s.on("u", .3)); if (hoi > 0) { hat(640, 380, 134, 234, 90, "Th", CON, hoi, true); p.nhan_("hạt nhân con là ai?", 640, 590, hoi, { size: 34 }); }
-        p.the([["Số khối", "#0f7dc2"], [" và ", M.ink], ["điện tích", "#c8283a"], [" bằng nhau ở hai vế", M.ink]], 640, 88, s.k("can", .9), { size: 38, pad: 30 });
+        const hoi = s.k(0, .45, .35) * (1 - s.on("u", .3)); if (hoi > 0) { hat(640, 380, 134, 234, 90, "Th", CON, hoi, true); p.nhan_("Sau khi phóng xạ, hạt nhân con là hạt nhân nào?", 640, 590, hoi, { size: 34 }); }
+        p.the([["Số khối", "#0f7dc2"], [" và ", M.ink], ["điện tích", "#c8283a"], [" bằng nhau ở hai vế", M.ink]], 640, mix(88, 662, s.on("u", .5, -.3)), s.k("can", .9), { size: mix(38, 34, s.on("u", .5, -.3)), pad: 30 });
+        deBai(p, VI_DU[0], s.k("u", .45, -.2) * H2, { ...KHUNG, nhan: "Ví dụ 1" }); deBai(p, VI_DU[1], s.k("sr", .45, -.3), { ...KHUNG, nhan: "Ví dụ 2" });
         if (H2 > 0) p.at(-lan2 * 1300, 0, () => { hat(210, 330, 112, 238, 92, "U", {}, s.k("u", .45)); p.mui(350, 330, 450, 330, s.k("he", .4), { color: c.ink, w: 14 }); hat(590, 330, 108, 234, 90, "Th", CON, s.k("he", .45, .3), s.since("ra") < 0); p.text("+", 770, 350, { size: 72, weight: 700, color: c.ink, alpha: s.k("he", .3, .4) }); const k = s.k("he", .45, .5); if (k > 0) p.at(900, 330, q => { q.nhan(0, 0, 4, 2, 62, { quay: s.T }); }, { scale: pop(k) }); p.nhan_("⁴₂He", 1030, 330, s.k("he", .4, .7), { size: 40 }); p.the([["238", "#0f7dc2"], [" – 4 = ", M.ink], ["234", "#0f7dc2"]], 440, 560, s.k(2, .8, .2), { size: 50 }); p.the([["92", "#c8283a"], [" – 2 = ", M.ink], ["90", "#c8283a"]], 850, 560, s.k(2, .8, 1.1), { size: 50 }); });
         if (lan2 > 0) p.at(H2 * 1300, 0, () => { hat(210, 330, 104, 90, 38, "Sr", { mauP: "#a77cf0", mauN: "#d9c8ff" }, s.k("sr", .45)); p.mui(340, 330, 440, 330, s.k("sr", .4, .5), { color: c.ink, w: 14 }); hat(580, 330, 104, 90, 39, "Y", { mauP: "#35bfae", mauN: "#b8efe6" }, s.k("sr", .45, .8), s.since("yt") < 0); p.text("+", 760, 350, { size: 72, weight: 700, color: c.ink, alpha: s.k("sr", .3, .9) }); const u = (s.T * .8) % 1, k = s.k("sr", .4, 1); if (k > 0) { p.vet([[840, 330], [880 + 8 * Math.sin(u * 6.28), 330]], M.e, 14); p.cau(894, 330, 27 * pop(k), M.e); p.dau(894, 330, 24, "-"); } p.nhan_("β⁻", 1000, 330, s.k("sr", .4, 1.2), { size: 40 }); p.the([["A", "#0f7dc2"], [": 90 = ", M.ink], ["90", "#0f7dc2"], [" + 0", M.ink]], 420, 560, s.k(3, .8, 2.6), { size: 44 }); p.the([["Z", "#c8283a"], [": 38 = ", M.ink], ["39", "#c8283a"], [" – 1", M.ink]], 860, 560, s.k(3, .8, 4), { size: 44 }); });
       },

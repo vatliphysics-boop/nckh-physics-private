@@ -66,7 +66,7 @@ export const film = {
         ["an", "Ủa? Trống trơn à! Mình có đụng trúng cái gì đâu.", { cx: "ngo" }],
         ["ke", "Hàng nghìn hạt alpha bay qua lá vàng, và hầu hết đi gần như thẳng tắp.", { cx: "kinh" }], { cue: "mua", sfx: "vut", on: .1 }, { sfx: "vut", on: .45 }, { sfx: "vut", on: .75 },
         ["ke", "Cứ như trước mặt chúng chẳng có gì. Điều đó cho biết gì về nguyên tử?", { cx: "hoi" }],
-        { stop: "dithang", ask: "Phần lớn hạt α đi thẳng qua lá vàng.\nĐiều đó cho biết gì về nguyên tử?" },
+        { stop: "dithang", ask: "Hàng nghìn hạt α bay qua lá vàng, hầu hết đi gần như thẳng. [Điều đó cho biết gì về cấu tạo của nguyên tử?]", tu: -2 },
       ],
       draw(p, s) {
         p.fill("#ffdf78"); const go = s.on("mua", .9), troi = (s.t * 190 * (1 - go * .75)) % 236; p.at(-troi, 0, q => mangVang(q, s.T, { hien: 0 }));
@@ -82,7 +82,7 @@ export const film = {
         ["an", "Á! Bật ngược lại rồi!", { cx: "hoang" }],
         ["ruth", "Không thể tin nổi! Y như bắn đạn pháo vào tờ giấy lụa, mà viên đạn bật ngược lại trúng mình!", { cx: "sung" }],
         ["ke", "Cái gì bên trong nguyên tử đủ sức hất ngược một hạt alpha?", { cx: "hoi" }],
-        { stop: "batnguoc", ask: "Cái gì bên trong nguyên tử đủ sức\nhất ngược một hạt alpha?" },
+        { stop: "batnguoc", ask: "Cứ khoảng {10 000 hạt α} bắn vào lá vàng thì có {1 hạt} bật ngược trở lại. [Bên trong nguyên tử phải có gì mới hất ngược được hạt α?]" },
       ],
       draw(p, s, c) {
         const r = s.on(3, .45, -.1);
@@ -148,7 +148,7 @@ export const film = {
         ["no", "Còn mình là neutron. Mình trung hoà, không mang điện.", { cx: "treu" }],
         ["ke", "Hai loại hạt này gọi chung là nucleon. Số proton kí hiệu là Z. Tổng số proton và neutron gọi là số khối A."], { cue: "z", sfx: "ding", on: .5 }, { cue: "a", sfx: "ding", on: .78 },
         ["ke", "Đây là một hạt nhân carbon, có sáu proton và sáu neutron. Số khối của nó bằng bao nhiêu?", { cx: "hoi" }], { cue: "c", sfx: "len", on: .08 },
-        { stop: "nucleon", ask: "Hạt nhân carbon có 6 proton, 6 neutron.\nSố khối A bằng bao nhiêu?" },
+        { stop: "nucleon", ask: "Một hạt nhân carbon có {6 proton} và {6 neutron}. [Số khối A của hạt nhân này bằng bao nhiêu?]" },
       ],
       draw(p, s, c) {
         const v = s.since("vao"); if (v < .35) { const e = smooth((s.t - .3) / Math.max(.6, s.t - .3 - v)); p.nhan(640, 370, 60, 27, mix(120, 620, e ** 2.2), { quay: s.T * .5, t: s.T, a: 1 }); if (v < 0) return; }
@@ -168,7 +168,7 @@ export const film = {
         ["ke", "Người ta viết thế này: số khối ở trên, số proton ở dưới, bên cạnh là kí hiệu nguyên tố."],
         ["no", "Ê, cho tụi mình vào với!", { cx: "goi" }], { cue: "vao", sfx: ["nay", "pop"], wait: .8 },
         ["ke", "Thêm hai neutron nữa. Bây giờ nó là hạt nhân gì?", { cx: "hoi" }],
-        { stop: "dongvi", ask: "Carbon-12 nhận thêm hai neutron\nthì thành hạt nhân gì?" },
+        { stop: "dongvi", ask: "Hạt nhân carbon-12 có {6 proton} và {6 neutron}. Thêm {2 neutron} nữa [thì nó thành hạt nhân gì?]" },
       ],
       draw(p, s, c) {
         const v = s.since("vao"); p.ban(70, 560, 1140, 78, c); p.bong(330, 566, 160, .24); p.nhan(330, 398, 14, 6, 156, { quay: s.T * .45, t: s.T, dau: true, hien: (i, la) => !la && THEM.has(i) ? clamp((v - .45) / .25) : 1 });

@@ -1,73 +1,73 @@
 {
   "B21": {
     "title": "Bài giảng bài 21: Cấu trúc hạt nhân",
-    "seconds": 165.38,
+    "seconds": 165.46,
     "parts": [
       {
         "name": "Thí nghiệm nói gì?",
-        "at": 13.44
+        "at": 13.06
       },
       {
         "name": "Hạt nhân gồm gì?",
-        "at": 39.76
+        "at": 38.99
       },
       {
         "name": "Đọc kí hiệu hạt nhân",
-        "at": 57.3
+        "at": 56.15
       },
       {
         "name": "Làm mẫu: uranium-235",
-        "at": 74.24
+        "at": 72.7
       },
       {
         "name": "Hạt nhân lớn cỡ nào?",
-        "at": 88.32
+        "at": 89.74
       },
       {
         "name": "Đồng vị",
-        "at": 110.92
+        "at": 111.96
       },
       {
         "name": "Đến lượt em",
-        "at": 124.08
+        "at": 124.73
       },
       {
         "name": "Chốt lại",
-        "at": 144.62
+        "at": 144.89
       }
     ]
   },
   "B22": {
     "title": "Bài giảng bài 22: Năng lượng liên kết",
-    "seconds": 181.5,
+    "seconds": 182,
     "parts": [
       {
         "name": "Phản ứng hạt nhân",
-        "at": 11.65
+        "at": 11.52
       },
       {
         "name": "Độ hụt khối",
-        "at": 38.16
+        "at": 37.9
       },
       {
         "name": "Năng lượng liên kết",
-        "at": 59.01
+        "at": 58.61
       },
       {
         "name": "Làm mẫu: helium-4",
-        "at": 80.15
+        "at": 79.62
       },
       {
         "name": "Hạt nhân nào bền hơn?",
-        "at": 104.48
+        "at": 105.38
       },
       {
         "name": "Đến lượt em",
-        "at": 131.17
+        "at": 131.94
       },
       {
         "name": "Chốt lại",
-        "at": 162.06
+        "at": 162.7
       }
     ]
   },
@@ -145,35 +145,35 @@
   },
   "B25": {
     "title": "Bài giảng bài 25: Bài tập hạt nhân",
-    "seconds": 166.39,
+    "seconds": 166.4,
     "parts": [
       {
         "name": "Ba bước cho mọi bài",
-        "at": 13
+        "at": 12.76
       },
       {
         "name": "Dạng 1: tìm hạt còn thiếu",
-        "at": 23.85
+        "at": 23.37
       },
       {
         "name": "Dạng 2: phần còn lại",
-        "at": 53.94
+        "at": 55.14
       },
       {
         "name": "Dạng 3: tuổi cổ vật",
-        "at": 85.25
+        "at": 86.21
       },
       {
         "name": "Lỗi hay gặp",
-        "at": 109.57
+        "at": 110.29
       },
       {
         "name": "Đến lượt em",
-        "at": 125.61
+        "at": 126.09
       },
       {
         "name": "Chốt lại",
-        "at": 150.71
+        "at": 150.95
       }
     ]
   }

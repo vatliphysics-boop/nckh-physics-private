@@ -50,7 +50,7 @@ Nhẩm một dòng
 
 23 V 107 chu-ki
 Một bài trong một phút
-? T = 5 phút, ban đầu 1 600 hạt. Sau 20 phút còn bao nhiêu hạt? Đã phân rã bao nhiêu hạt?
+? Một mẫu ban đầu có 1 600 hạt nhân phóng xạ, chu kì bán rã 5 phút. Sau 20 phút còn bao nhiêu hạt? Đã phân rã bao nhiêu hạt?
 = 4 chu kì: còn 100 hạt, đã phân rã 1 500 hạt.
 
 23 B 106 ba-tia
@@ -180,7 +180,7 @@ Tờ giấy, tấm nhôm, khối chì
 
 23 H 108 do-phong-xa
 Đọc nhãn thuốc
-? Nhãn ghi: 400 MBq lúc 8 giờ, chu kì 6 giờ. Lúc 14 giờ còn bao nhiêu? Lúc 20 giờ?
+? Nhãn lọ thuốc ghi độ phóng xạ 400 MBq lúc 8 giờ, chu kì bán rã 6 giờ. Lúc 14 giờ, độ phóng xạ còn bao nhiêu? Lúc 20 giờ còn bao nhiêu?
 = 200 MBq và 100 MBq. Viết được cả cách nhẩm là đạt.
 
 23 H 109 do-phong-xa
@@ -240,5 +240,5 @@ Tối nay em kể gì ở nhà?
 
 25 V 121 van-dung
 Đổi ngày ra giây
-? Bạn tính độ phóng xạ của 10²⁰ hạt nhân iodine-131 (T = 8 ngày) như sau: H = (0,693 : 8)·10²⁰ ≈ 8,7·10¹⁸ Bq. Bạn quên điều gì? Kết quả đúng là bao nhiêu?
+? Bạn tính độ phóng xạ của 10²⁰ hạt nhân iodine-131 (chu kì bán rã 8 ngày) như sau: H = (0,693 : 8)·10²⁰ ≈ 8,7·10¹⁸ Bq. Bạn quên điều gì? Kết quả đúng là bao nhiêu?
 = Becquerel là số phân rã trong mỗi giây, nên phải đổi 8 ngày = 691 200 s. Kết quả đúng là H ≈ 1,0·10¹⁴ Bq, nhỏ hơn 86 400 lần.

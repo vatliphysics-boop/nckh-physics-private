@@ -1,9 +1,11 @@
 /** Máy quay 3D cho bài giảng: dựng cảnh bằng three.js trong trình duyệt, ghép nền và chữ vẽ phẳng. Khung chữ tính theo 1280 × 720 như phim hoạt hình. */
 import { congThuc, rongCongThuc } from "../phim-hoat-hinh/bang.mjs";
 import { stateAt } from "../phim-hoat-hinh/canh.mjs";
+import { deBai } from "../phim-hoat-hinh/de-bai.mjs";
 import { But, H, M, NEN, W, clamp, mix, mo, out, pha, pop, rng, smooth } from "../phim-hoat-hinh/khoi.mjs";
 import { THREE, V, phongDen, tronMo } from "./goc.mjs";
 export { H, M, W, clamp, mix, mo, out, pha, pop, rng, smooth, THREE, V, tronMo };
+export { de } from "../phim-hoat-hinh/de-bai.mjs";
 /** Nền cảnh: lấy bảng màu của phim hoạt hình. toi: cảnh tối, chữ sáng. */
 export const NEN3 = Object.fromEntries(Object.entries(NEN).map(([k, c]) => [k, { ...c, toi: k === "dem" || k === "toi" }]));
 
@@ -24,12 +26,14 @@ export class May {
     return { s3, K, ...dung(K) };
   }
   /** Đặt máy quay. Máy lắc rất nhẹ cho cảnh có hơi thở. */
-  nhin(vt, dich, goc = 35, T = 0, lac = 1) { const { cam } = this; cam.fov = goc; cam.up.set(0, 1, 0); cam.position.set(vt[0] + Math.sin(T * .43) * .05 * lac, vt[1] + Math.sin(T * .31 + 1) * .04 * lac, vt[2]); cam.lookAt(dich[0], dich[1], dich[2]); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
+  nhin(vt, dich, goc = 35, T = 0, lac = 1) { const { cam } = this; this.co = 1; cam.clearViewOffset(); cam.fov = goc; cam.up.set(0, 1, 0); cam.position.set(vt[0] + Math.sin(T * .43) * .05 * lac, vt[1] + Math.sin(T * .31 + 1) * .04 * lac, vt[2]); cam.lookAt(dich[0], dich[1], dich[2]); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
+  /** Dời cả hình 3D xuống dy điểm và thu còn co lần, nhường chỗ phía trên cho khung đề bài. Gọi sau nhin. */
+  ha(dy, co = 1, dx = 0) { this.co = co; this.cam.setViewOffset(W, H, W / 2 - (W / 2 + dx) / co, H / 2 - (H / 2 + dy) / co, W / co, H / co); this.cam.updateMatrixWorld(); }
   /** Chuyển giữa hai chỗ đặt máy [vị trí, đích, góc]. */
   luot(a, b, k, T, lac) { k = smooth(k); const v = i => a[i].map((x, j) => mix(x, b[i][j], k)); this.nhin(v(0), v(1), mix(a[2] ?? 35, b[2] ?? 35, k), T, lac); }
   /** Điểm 3D rơi vào đâu trên khung chữ. */
   chieu(v) { const q = v.clone().project(this.cam); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H, q.z]; }
-  coTai(v, r) { const a = this.chieu(v), d = this.cam.position.distanceTo(v); return r / d / Math.tan(this.cam.fov * Math.PI / 360) * H / 2 * (a[2] < 1 ? 1 : 0); }
+  coTai(v, r) { const a = this.chieu(v), d = this.cam.position.distanceTo(v); return r / d / Math.tan(this.cam.fov * Math.PI / 360) * H / 2 * this.co * (a[2] < 1 ? 1 : 0); }
 
   ve(film, tl, T) {
     const { p, R } = this, g = p.g, i = Math.max(0, tl.scenes.findIndex(s => T < s.end)), sc = tl.scenes[i], s = stateAt(sc, T), c = NEN3[film.nen[i]];
@@ -61,6 +65,8 @@ export function nhan(p, chu, x, y, k, { size = 32, mau = "#ffffff", chuMau = M.i
 export function tro(p, may, chu, v, dx, dy, k, o = {}) { if (k <= 0) return; const [x, y, z] = may.chieu(v); if (z >= 1) return; const e = out(clamp(k * 1.6)), X = x + dx, Y = y + dy; p.net(g => { g.moveTo(x, y); g.lineTo(mix(x, X, e), mix(y, Y, e)); }, mo(o.day ?? "#ffffff", .95), 5); p.circle(x, y, 9 * e, "#ffffff"); p.circle(x, y, 5.5 * e, o.dot ?? M.do); nhan(p, chu, X, Y, clamp(k * 1.6 - .5), o); }
 /** Thẻ công thức nền trắng, tâm ở (x, y). phan viết như trong bang.mjs: chữ, [chữ, màu], { hn: [A, Z, X] }. */
 export function the(p, phan, x, y, k, { size = 58, max = 1100, nen: n = "#ffffff" } = {}) { if (k <= 0) return; const hn = phan.some(q => q.hn), h = size * (hn ? 1.75 : 1.5), w = Math.min(max, rongCongThuc(p, phan, size)) + 64; x = clamp(x, w / 2 + 22, W - w / 2 - 22); p.at(x, y, q => { q.rect(-w / 2 + 3, -h / 2 + 9, w, h, "rgba(20,12,50,.24)", { r: 24 }); q.rect(-w / 2, -h / 2, w, h, n, { r: 24 }); }, { scale: pop(clamp(k * 1.5)) }); congThuc(p, phan, x, y, clamp(k * 1.35 - .25), size, max, h); }
+/** Khung đề bài trên đầu cảnh: ghi trọn đề, giữ nguyên từ lúc đọc đề tới hết lời giải. Trả về mép dưới để đặt hình và lời giải. */
+export const khungDe = (p, de, k, { x = 44, w = 1192, size = 36, ...o } = {}) => deBai(p, de, k, { x, y: 96, w, size, ...o });
 /** Vòng đếm lúc chờ em làm bài. */
 export function cho(p, s, x, y, giay = 5) { const t = s.since("nghi"); if (t < 0 || t > giay) return; const u = t / giay, k = Math.min(1, t * 4, (giay - t) * 4); p.at(x, y, q => { q.circle(0, 0, 54, "#ffffff"); q.net(g => g.arc(0, 0, 44, -1.571, -1.571 + 6.283 * (1 - u)), M.do, 11); q.text(String(Math.ceil(giay - t)), 0, 17, { size: 46, weight: 700 }); }, { scale: k }); }
 /** Dòng chữ lớn có gạch đầu dòng tròn, dùng ở phần chốt. */

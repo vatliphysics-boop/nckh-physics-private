@@ -344,13 +344,13 @@ Vỗ tay theo máy đếm
 23 V 107 chu-ki
 Cướp cờ phân số
 * Kẻ hai vạch, đặt ở giữa các thẻ 1/2, 1/4, 1/8, 1/16, 3/4, 7/8, 15/16. Thầy cô đọc đề, mỗi đội một bạn chạy lên giành thẻ. Lấy đúng thẻ và nói được vì sao thì có điểm.
-- T = 6 giờ, sau 12 giờ còn mấy phần?
-- T = 8 ngày, sau 8 ngày đã phân rã mấy phần?
-- T = 5 730 năm, sau 17 190 năm còn mấy phần?
-- T = 2 phút, sau 8 phút còn mấy phần?
-- T = 110 phút, sau 220 phút đã phân rã mấy phần?
-- T = 30 năm, sau 90 năm đã phân rã mấy phần?
-- T = 3 giờ, sau 12 giờ đã phân rã mấy phần?
+- Một chất có chu kì bán rã 6 giờ. Sau 12 giờ, chất ấy còn mấy phần?
+- Iodine-131 có chu kì bán rã 8 ngày. Sau 8 ngày, đã phân rã mấy phần?
+- Carbon-14 có chu kì bán rã 5 730 năm. Sau 17 190 năm, còn mấy phần?
+- Một chất có chu kì bán rã 2 phút. Sau 8 phút, chất ấy còn mấy phần?
+- Fluorine-18 có chu kì bán rã 110 phút. Sau 220 phút, đã phân rã mấy phần?
+- Caesium-137 có chu kì bán rã 30 năm. Sau 90 năm, đã phân rã mấy phần?
+- Một chất có chu kì bán rã 3 giờ. Sau 12 giờ, đã phân rã mấy phần?
 = 1/4; 1/2; 1/8; 1/16; 3/4; 7/8; 15/16. Chỗ hay chạy nhầm là câu hỏi phần đã phân rã, phải lấy 1 trừ phần còn lại.
 
 23 H 113 an-toan
@@ -388,10 +388,10 @@ Thắp sáng thành phố
 25 V 119 van-dung
 Chuyền bút từng bước
 * Mỗi đội bốn em xếp hàng trước bảng. Em thứ nhất ghi dữ kiện, em thứ hai viết công thức, em thứ ba đổi đơn vị và thay số, em thứ tư tính rồi viết một câu nhận xét. Em sau thấy em trước sai thì được sửa, nhưng mất 5 giây.
-- Technetium-99m có T = 6 giờ, độ phóng xạ 400 MBq. Sau 15 giờ còn bao nhiêu?
-- Hạt nhân có độ hụt khối 0,1370 amu và 16 nucleon. Năng lượng liên kết riêng?
-- Mẫu có 6·10¹⁵ hạt nhân, T = 8 ngày. Độ phóng xạ?
-- Còn 20% carbon-14, T = 5 730 năm. Tuổi mẫu?
+- Lọ technetium-99m có độ phóng xạ 400 MBq, chu kì bán rã 6 giờ. Sau 15 giờ, độ phóng xạ còn bao nhiêu?
+- Hạt nhân có 16 nucleon, độ hụt khối 0,1370 amu. Năng lượng liên kết riêng bằng bao nhiêu?
+- Mẫu có 6·10¹⁵ hạt nhân phóng xạ, chu kì bán rã 8 ngày. Độ phóng xạ của mẫu bằng bao nhiêu?
+- Mẫu gỗ cổ còn 20% lượng carbon-14 so với gỗ mới, chu kì bán rã 5 730 năm. Mẫu gỗ bao nhiêu tuổi?
 = 400·2^(–2,5) ≈ 71 MBq. 0,1370·931,5 : 16 ≈ 7,98 MeV. λ = 0,693 : 691 200 s ≈ 1,0·10⁻⁶ s⁻¹ nên H ≈ 6·10⁹ Bq. 5 730·log₂5 ≈ 13 300 năm.
 
 25 H 119 on-chuong

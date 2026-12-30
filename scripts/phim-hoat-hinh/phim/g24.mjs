@@ -1,6 +1,7 @@
 /** Bài giảng bài 24. Công nghiệp hạt nhân. Nội dung theo sách giáo khoa Vật lí 12 (Kết nối tri thức), trang 114–118. */
 import { M, NEN, clamp, mix, mo, pop, smooth } from "../khoi.mjs";
 import { baiGiang, moDau } from "../bang.mjs";
+import { de } from "../de-bai.mjs";
 import { giuongBenh, loiLo, neutronTrongLoi, nhaMay, xoai } from "../dung-cu.mjs";
 export const film = baiGiang({
   code: "G24", bai: "Bài 24", ten: "Công nghiệp hạt nhân", nen: NEN.troi,
@@ -31,7 +32,8 @@ export const film = baiGiang({
       hinh: (p, s, T) => { const u = (s.t * .28) % 1.2, x = mix(-40, 430, clamp(u)); p.hop(112, 34, 168, 246, 20, "#7f93e0", { r: 20 }); p.rect(134, 74, 124, 206, "#1b2350", { r: 10 }); for (let i = 0; i < 4; i++) p.wave(152 + i * 30, 80, 152 + i * 30, 274, mo(M.g, .9), { amp: 6, width: 5, phase: T * -26 + i, length: 20 }); p.hop(-20, 286, 440, 20, 10, "#5d6f94", { r: 10 }); xoai(p, x, 252, 32, T, { tay: false }); p.bienPX(196, 54, .24); } },
     { ten: "Đến lượt em", nen: NEN.cat, hoi: "nghi",
       beats: [["Đến lượt em. Để chụp hình bên trong cơ thể, vì sao chọn tia γ mà không chọn tia α?", "hoi"], ["Dừng video, tự trả lời rồi hãy xem tiếp nhé.", "chi"], { cue: "nghi", wait: 5.3 }, ["Tia γ đâm xuyên mạnh nên ra được ngoài cơ thể để máy ghi lại.", "chi"], ["Tia α bị chặn ngay trong người, máy không thấy gì, mà tế bào xung quanh lại bị hại.", "cham"]],
-      bang: [[.4, "y", "Chụp hình: vì sao dùng γ, không dùng α?", { mau: M.do }], [2, "b", "γ xuyên ra ngoài, máy ghi được", { so: "1" }], [3, "b", "α bị chặn trong người, hại tế bào", { so: "2" }], [3.7, "kq", ["Chọn ", ["tia γ", M.la]]]],
+      de: de("Để chụp hình bên trong cơ thể, bác sĩ đưa vào người bệnh một lượng nhỏ dược chất phóng xạ. [Vì sao chọn chất phát ra tia γ mà không chọn chất phát ra tia α?]"),
+      bang: [[2, "b", "γ xuyên ra ngoài, máy ghi được"], [3, "b", "α bị chặn trong người, hại tế bào"], [3.7, "kq", ["Chọn ", ["tia γ", M.la]]]],
       hinh: (p, s, T) => { p.ellipse(150, 184, 96, 130, "#ffd9b8"); p.net(g => g.ellipse(150, 184, 96, 130, 0, 0, 7), "#e8a87a", 5); p.hop(306, 90, 50, 190, 12, "#7f93e0", { r: 12 }); const g_ = s.since(2) < 0 || s.since(2) > 0, k = (T * .5) % 1; if (g_) p.wave(150, 146, mix(170, 300, k), 146, "#e8a400", { amp: 8, width: 6, phase: T * -20, length: 22 }); const a = Math.min(1, ((T * .5 + .4) % 1) * 2); p.net(g => { g.moveTo(150, 226); g.lineTo(150 + 34 * a, 226); }, M.p, 9); if (a >= 1) p.loe(186, 226, (T * 1.2) % 1, M.p, 30); p.cau(150, 146, 14, "#e8a400"); p.cau(150, 226, 14, M.p); p.text("γ", 118, 156, { size: 32, weight: 700, color: M.ink }); p.text("α", 118, 236, { size: 32, weight: 700, color: M.ink }); p.text("máy ghi", 326, 318, { size: 25, weight: 700, color: M.ink }); } },
     { ten: "Chốt lại", nen: NEN.troi,
       beats: [["Chốt lại. Nhà máy điện hạt nhân biến nhiệt của phân hạch thành điện.", "cham"], ["Y học dùng tia phóng xạ để chụp hình và chữa bệnh.", "cham"], ["Nông nghiệp dùng để bảo quản và tạo giống mới.", "cham"], ["Chỗ hay nhầm: hơi trắng trên tháp làm mát là hơi nước, không phải khói phóng xạ.", "nghiem"], ["Giờ em sang phần tiếp theo trên web, thử sức nhé!", "moi"]],

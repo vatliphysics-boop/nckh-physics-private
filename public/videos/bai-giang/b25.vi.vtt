@@ -1,145 +1,149 @@
 WEBVTT
 
 1
-00:00:01.400 --> 00:00:05.630
+00:00:01.281 --> 00:00:05.511
 Chào các em. Tiết này không có kiến thức mới. Cô trò mình luyện ba dạng bài.
 
 2
-00:00:05.870 --> 00:00:07.990
+00:00:05.751 --> 00:00:07.871
 Tìm hạt còn thiếu trong phản ứng.
 
 3
-00:00:08.230 --> 00:00:10.680
+00:00:08.111 --> 00:00:10.561
 Tính phần còn lại sau một thời gian.
 
 4
-00:00:10.920 --> 00:00:12.260
+00:00:10.801 --> 00:00:12.141
 Và tính tuổi cổ vật.
 
 5
-00:00:13.500 --> 00:00:14.990
+00:00:13.143 --> 00:00:14.633
 Bài nào cũng đi ba bước.
 
 6
-00:00:15.230 --> 00:00:17.500
+00:00:14.873 --> 00:00:17.143
 Một, ghi dữ kiện kèm đơn vị.
 
 7
-00:00:17.740 --> 00:00:20.120
+00:00:17.383 --> 00:00:19.763
 Hai, chọn công thức rồi mới thay số.
 
 8
-00:00:20.360 --> 00:00:23.110
+00:00:20.003 --> 00:00:22.753
 Ba, thử lại xem kết quả có hợp lí không.
 
 9
-00:00:24.350 --> 00:00:30.852
+00:00:23.755 --> 00:00:30.257
 Uranium-235 nuốt một neutron, vỡ thành cerium-140 và zirconium-94,
 
 10
-00:00:30.852 --> 00:00:33.610
+00:00:30.257 --> 00:00:33.015
 kèm x neutron và y electron.
 
 11
-00:00:33.850 --> 00:00:42.230
-Cân bằng số khối: 235 cộng 1 bằng 140 cộng 94 cộng x. Vậy x bằng 2.
+00:00:33.255 --> 00:00:34.925
+Hãy tìm hai số ấy nhé.
 
 12
-00:00:42.470 --> 00:00:48.450
-Cân bằng điện tích: 92 bằng 58 cộng 40, trừ y. Vậy y bằng 6.
+00:00:35.165 --> 00:00:43.545
+Cân bằng số khối: 235 cộng 1 bằng 140 cộng 94 cộng x. Vậy x bằng 2.
 
 13
-00:00:48.690 --> 00:00:53.200
-Nhớ nhé: electron có điện tích âm một, nên y mang dấu trừ.
+00:00:43.785 --> 00:00:49.765
+Cân bằng điện tích: 92 bằng 58 cộng 40, trừ y. Vậy y bằng 6.
 
 14
-00:00:54.440 --> 00:00:57.711
-Máy xạ trị dùng cobalt-60, chu kì 5,3 năm.
+00:00:50.005 --> 00:00:54.515
+Nhớ nhé: electron có điện tích âm một, nên y mang dấu trừ.
 
 15
-00:00:57.711 --> 00:01:02.150
-Độ phóng xạ giảm 7% thì phải hiệu chỉnh. Bao lâu một lần?
+00:00:55.517 --> 00:00:58.788
+Máy xạ trị dùng cobalt-60, chu kì 5,3 năm.
 
 16
-00:01:02.390 --> 00:01:05.620
-Giảm 7% nghĩa là còn 93%.
+00:00:58.788 --> 00:01:03.227
+Độ phóng xạ giảm 7% thì phải hiệu chỉnh. Bao lâu một lần?
 
 17
-00:01:05.860 --> 00:01:10.564
-Thay vào công thức, rồi lấy lôgarit cơ số hai. Thời gian tính bằng năm,
+00:01:03.467 --> 00:01:06.697
+Giảm 7% nghĩa là còn 93%.
 
 18
-00:01:10.564 --> 00:01:11.690
-được khoảng 0,55.
+00:01:06.937 --> 00:01:11.641
+Thay vào công thức, rồi lấy lôgarit cơ số hai. Thời gian tính bằng năm,
 
 19
-00:01:11.930 --> 00:01:18.730
-Đổi ra tháng: khoảng 6,7 tháng. Vậy cứ sáu tháng là kiểm tra máy một lần.
+00:01:11.641 --> 00:01:12.767
+được khoảng 0,55.
 
 20
-00:01:18.970 --> 00:01:24.510
-Thử lại: mới hơn nửa năm so với chu kì 5,3 năm, giảm chút ít là hợp lí.
+00:01:13.007 --> 00:01:19.807
+Đổi ra tháng: khoảng 6,7 tháng. Vậy cứ sáu tháng là kiểm tra máy một lần.
 
 21
-00:01:25.750 --> 00:01:30.830
-Một mẩu gỗ cổ chỉ còn 25% carbon-14 so với gỗ mới. Nó bao nhiêu tuổi?
+00:01:20.047 --> 00:01:25.587
+Thử lại: mới hơn nửa năm so với chu kì 5,3 năm, giảm chút ít là hợp lí.
 
 22
-00:01:31.070 --> 00:01:35.000
-25% là một phần tư, tức là đã qua hai chu kì.
+00:01:26.589 --> 00:01:31.669
+Một mẩu gỗ cổ chỉ còn 25% carbon-14 so với gỗ mới. Nó bao nhiêu tuổi?
 
 23
-00:01:35.240 --> 00:01:42.070
-Chu kì của carbon-14 là 5 730 năm. Nhân đôi, được 11 460 năm.
+00:01:31.909 --> 00:01:35.839
+25% là một phần tư, tức là đã qua hai chu kì.
 
 24
-00:01:42.310 --> 00:01:48.830
-Số phần trăm lẻ, ví dụ 60%, thì dùng lôgarit như dạng hai.
+00:01:36.079 --> 00:01:42.909
+Chu kì của carbon-14 là 5 730 năm. Nhân đôi, được 11 460 năm.
 
 25
-00:01:50.070 --> 00:01:56.900
-Ba lỗi hay mất điểm. Lỗi thứ nhất: quên đổi đơn vị, ngày với giờ, amu với MeV.
+00:01:43.149 --> 00:01:49.669
+Số phần trăm lẻ, ví dụ 60%, thì dùng lôgarit như dạng hai.
 
 26
-00:01:57.140 --> 00:02:00.630
-Lỗi thứ hai: lẫn phần còn lại với phần đã phân rã.
+00:01:50.671 --> 00:01:57.501
+Ba lỗi hay mất điểm. Lỗi thứ nhất: quên đổi đơn vị, ngày với giờ, amu với MeV.
 
 27
-00:02:00.870 --> 00:02:04.870
-Lỗi thứ ba: dùng số đếm của máy mà quên trừ phông nền.
+00:01:57.741 --> 00:02:01.231
+Lỗi thứ hai: lẫn phần còn lại với phần đã phân rã.
 
 28
-00:02:06.110 --> 00:02:11.297
-Đến lượt em. Sau 12 giờ, một mẫu chỉ còn một phần mười sáu số hạt ban đầu.
+00:02:01.471 --> 00:02:05.471
+Lỗi thứ ba: dùng số đếm của máy mà quên trừ phông nền.
 
 29
-00:02:11.297 --> 00:02:13.190
-Chu kì bán rã là bao nhiêu?
+00:02:06.473 --> 00:02:11.660
+Đến lượt em. Sau 12 giờ, một mẫu chỉ còn một phần mười sáu số hạt ban đầu.
 
 30
-00:02:13.430 --> 00:02:16.130
-Dừng video, tự tính rồi hãy xem tiếp nhé.
+00:02:11.660 --> 00:02:13.553
+Chu kì bán rã là bao nhiêu?
 
 31
-00:02:21.670 --> 00:02:26.260
-Một phần mười sáu là chia đôi bốn lần, vậy 12 giờ là bốn chu kì.
+00:02:13.793 --> 00:02:16.493
+Dừng video, tự tính rồi hãy xem tiếp nhé.
 
 32
-00:02:26.500 --> 00:02:29.970
-12 chia 4, chu kì bằng 3 giờ. Em làm đúng chưa?
+00:02:22.033 --> 00:02:26.623
+Một phần mười sáu là chia đôi bốn lần, vậy 12 giờ là bốn chu kì.
 
 33
-00:02:31.210 --> 00:02:34.560
-Chốt lại. Phản ứng: cân bằng số khối và điện tích.
+00:02:26.863 --> 00:02:30.333
+12 chia 4, chu kì bằng 3 giờ. Em làm đúng chưa?
 
 34
-00:02:34.800 --> 00:02:38.690
-Phóng xạ: đếm xem đã qua mấy chu kì. Lẻ thì dùng lôgarit.
+00:02:31.335 --> 00:02:34.685
+Chốt lại. Phản ứng: cân bằng số khối và điện tích.
 
 35
-00:02:38.930 --> 00:02:42.220
-Làm xong luôn thử lại xem con số có hợp lí không.
+00:02:34.925 --> 00:02:38.815
+Phóng xạ: đếm xem đã qua mấy chu kì. Lẻ thì dùng lôgarit.
 
 36
-00:02:42.460 --> 00:02:45.650
+00:02:39.055 --> 00:02:42.345
+Làm xong luôn thử lại xem con số có hợp lí không.
+
+37
+00:02:42.585 --> 00:02:45.775
 Chúc các em học tốt. Giờ thử sức với bài trên web nhé!

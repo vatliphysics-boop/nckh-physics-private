@@ -146,7 +146,7 @@ Chỗ đứng của người chụp X-quang
 
 23 H 109 do-phong-xa
 Hai lọ cùng ghi 1 000 Bq
-> Trong tủ có hai lọ cùng ghi độ phóng xạ 1 000 Bq. Lọ X chứa iodine-131 (T = 8 ngày), lọ Y chứa caesium-137 (T = 30 năm).
+> Trong tủ có hai lọ cùng ghi độ phóng xạ 1 000 Bq. Lọ X chứa iodine-131, chu kì bán rã 8 ngày. Lọ Y chứa caesium-137, chu kì bán rã 30 năm.
 ? Lọ nào có nhiều hạt nhân phóng xạ hơn?
 ? Sau ba tháng, lọ nào vẫn phải canh giữ cẩn thận?
 = Cùng H = λN, lọ Y có λ nhỏ hơn nhiều nên chứa nhiều hạt nhân hơn khoảng 1 400 lần. Sau ba tháng (khoảng 11 chu kì) lọ X gần như hết phóng xạ, lọ Y vẫn còn hơn 99%.
@@ -195,7 +195,7 @@ Bà ngại chụp PET
 
 24 V 115 nha-may
 Hầm chứa ba trăm năm
-> Một nhóm thiết kế hầm chứa chất thải có caesium-137 (T = 30 năm). Yêu cầu: khi mở hầm, lượng caesium phải giảm ít nhất 1 000 lần.
+> Một nhóm thiết kế hầm chứa chất thải có caesium-137, chu kì bán rã 30 năm. Yêu cầu: khi mở hầm, lượng caesium phải giảm ít nhất 1 000 lần.
 ? Hầm phải giữ kín ít nhất bao nhiêu năm?
 ? Kể ba điều cần tính tới khi chọn nơi đặt hầm.
 = 1 000 lần gần bằng 2¹⁰ nên cần khoảng 10 chu kì, tức 300 năm. Nơi đặt hầm phải xa nguồn nước ngầm, ít động đất, xa khu dân cư, có đất đá ổn định và có biển báo mà người đời sau hiểu được.
@@ -244,7 +244,7 @@ Kho khoai tây
 
 25 V 121 van-dung
 Mẩu than trong hang
-> Nhà khảo cổ tìm thấy than củi trong hang. Máy đếm ghi 78 xung mỗi phút, trong đó phông nền 30. Than mới cùng khối lượng cho 222 xung mỗi phút trên cùng máy. T = 5 730 năm.
+> Nhà khảo cổ tìm thấy than củi trong hang. Máy đếm ghi 78 xung mỗi phút, trong đó phông nền là 30 xung. Than mới cùng khối lượng cho 222 xung mỗi phút trên cùng máy. Chu kì bán rã của ¹⁴C là 5 730 năm.
 ? Tính tuổi của mẩu than.
 ? Nếu quên trừ phông nền thì kết quả lệch bao nhiêu?
 = Trừ phông: 48 so với 192, còn 1/4 nên t = 2 × 5 730 = 11 460 năm. Quên trừ: 78/222 = 0,351, t ≈ 8 650 năm, trẻ hơn thật khoảng 2 800 năm.
@@ -258,7 +258,7 @@ Mẩu than trong hang
 
 25 V 121 van-dung
 Lịch chỉnh máy xạ trị
-> Kĩ sư đề nghị chỉnh máy xạ trị mỗi 6 tháng, vì nguồn cobalt-60 (T = 5,3 năm) giảm khoảng 6% sau thời gian đó. Giám đốc muốn kéo ra 12 tháng cho đỡ tốn.
+> Kĩ sư đề nghị chỉnh máy xạ trị mỗi 6 tháng, vì nguồn cobalt-60 có chu kì bán rã 5,3 năm, sau thời gian đó giảm khoảng 6%. Giám đốc muốn kéo ra 12 tháng cho đỡ tốn.
 ? Sau 12 tháng độ phóng xạ giảm bao nhiêu phần trăm?
 ? Quy định cho phép lệch nhiều nhất 7%. Em ủng hộ ai?
 = Sau 12 tháng: 1 – 2^(–1/5,3) ≈ 12,3%, vượt mức 7%. Bệnh nhân sẽ nhận thiếu liều nên phải theo đề nghị của kĩ sư.
@@ -279,7 +279,7 @@ Bạn chép bài của AI
 
 25 V 122 van-dung
 Hai bệnh nhân, một lọ thuốc
-> Lọ FDG lúc 8 giờ có 600 MBq trong 3,0 mL. Bệnh nhân thứ nhất cần 300 MBq lúc 8 giờ. Bệnh nhân thứ hai cũng cần 300 MBq nhưng tới lúc 9 giờ 50 phút. T = 110 phút.
+> Lọ FDG lúc 8 giờ có 600 MBq trong 3,0 mL. Bệnh nhân thứ nhất cần 300 MBq lúc 8 giờ. Bệnh nhân thứ hai cũng cần 300 MBq nhưng tới lúc 9 giờ 50 phút. Chu kì bán rã của ¹⁸F trong FDG là 110 phút.
 ? Sau khi tiêm cho người thứ nhất, lọ còn bao nhiêu mililít?
 ? Phần còn lại có đủ cho người thứ hai không?
 = Người thứ nhất dùng 1,5 mL, còn 1,5 mL chứa 300 MBq. Tới 9 giờ 50 (một chu kì) chỉ còn 150 MBq nên thiếu một nửa.
