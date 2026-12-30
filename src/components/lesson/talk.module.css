@@ -4,6 +4,7 @@
 .parts button:hover:not(:disabled) { border-color: var(--text-primary); }
 .parts button:disabled { color: var(--text-muted); border-style: dashed; cursor: not-allowed; }
 .parts button[aria-current="true"] { border-color: var(--text-primary); background: var(--gamma-glow); }
+.parts button[aria-current="true"] small { color: var(--text-primary); }
 .parts small { margin-right: 4px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .versions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
 .versions button { min-height: 48px; padding: 8px 20px; border: 2px solid var(--border); border-radius: 14px; background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 700; cursor: pointer; }
