@@ -51,3 +51,153 @@
 23 V 106 phan-ra-beta-cong | ³⁰₁₅P → ³⁰₁₄Si + ⁰₁e + neutrino | 2 | Phosphorus-30 do Joliot-Curie tạo ra phân rã trong vài phút.
 23 V 106 phan-ra-beta-cong | ²²₁₁Na → ²²₁₀Ne + ⁰₁e + neutrino | 1 | Nguồn positron để thử máy PET.
 24 V 116 phan-ra-beta-cong | ⁶⁸₃₁Ga → ⁶⁸₃₀Zn + ⁰₁e + neutrino | 2 | Đồng vị PET lấy được ngay tại bệnh viện.
+23 V 106 phan-ra-beta | ²³⁴₉₁Pa → ²³⁴₉₂U + ⁰₋₁e + phản neutrino | 1 | Sau hai lần phát β⁻, chuỗi trở về uranium nhưng nhẹ hơn 4 đơn vị số khối.
+23 V 106 phan-ra-alpha | ²³⁴₉₂U → ²³⁰₉₀Th + ⁴₂He | 2 | Bước thứ tư trong chuỗi của uranium-238.
+23 V 106 phan-ra-alpha | ²³⁰₉₀Th → ²²⁶₈₈Ra + ⁴₂He | 1 | Nhờ bước này mà trong quặng uranium luôn có radium để Marie Curie tách ra.
+23 V 106 phan-ra-alpha | ²¹⁸₈₄Po → ²¹⁴₈₂Pb + ⁴₂He | 2 | Chu kì khoảng 3 phút. Chì sinh ra ở đây chưa bền, còn phân rã tiếp.
+23 V 106 phan-ra-beta | ²¹⁴₈₂Pb → ²¹⁴₈₃Bi + ⁰₋₁e + phản neutrino | 2 | Số khối không đổi, số proton tăng 1.
+23 V 106 phan-ra-beta | ²¹⁴₈₃Bi → ²¹⁴₈₄Po + ⁰₋₁e + phản neutrino | 1 | Thường kèm tia γ; máy đo dựa vào đó để biết trong nhà có nhiều radon không.
+23 V 106 phan-ra-alpha | ²¹⁴₈₄Po → ²¹⁰₈₂Pb + ⁴₂He | 2 | Hạt α bay ra có năng lượng tới 7,7 MeV.
+23 V 106 phan-ra-beta | ²¹⁰₈₂Pb → ²¹⁰₈₃Bi + ⁰₋₁e + phản neutrino | 1 | Dựa vào bước này tính được tuổi lớp bùn đáy hồ trong khoảng 100 năm trở lại.
+23 V 106 phan-ra-beta | ²¹⁰₈₃Bi → ²¹⁰₈₄Po + ⁰₋₁e + phản neutrino | 2 | Bước áp chót của chuỗi: polonium-210 còn phân rã α một lần nữa rồi thành chì bền.
+23 V 106 phan-ra-beta | ²²⁸₈₈Ra → ²²⁸₈₉Ac + ⁰₋₁e + phản neutrino | 2 | Cùng là radium mà radium-226 lại phát tia α.
+23 V 106 phan-ra-beta | ²²⁸₈₉Ac → ²²⁸₉₀Th + ⁰₋₁e + phản neutrino | 1 | Thorium xuất hiện trở lại trong chuỗi của thorium-232.
+23 V 106 phan-ra-alpha | ²²⁸₉₀Th → ²²⁴₈₈Ra + ⁴₂He | 2 | Chu kì gần 2 năm, trong khi thorium-232 là 14 tỉ năm.
+23 V 106 phan-ra-alpha | ²²⁴₈₈Ra → ²²⁰₈₆Rn + ⁴₂He | 2 | Bình lấy khí radon cho thí nghiệm đo chu kì bán rã hoạt động nhờ bước này.
+23 V 106 phan-ra-alpha | ²¹⁶₈₄Po → ²¹²₈₂Pb + ⁴₂He | 1 | Chu kì chỉ khoảng 0,15 giây.
+23 V 106 phan-ra-beta | ²¹²₈₂Pb → ²¹²₈₃Bi + ⁰₋₁e + phản neutrino | 2 | Chu kì gần 11 giờ, chậm nhất trong đoạn cuối của chuỗi thorium.
+23 V 106 phan-ra-beta | ²¹²₈₃Bi → ²¹²₈₄Po + ⁰₋₁e + phản neutrino | 2 | Khoảng hai phần ba số hạt bismuth-212 đi lối này.
+23 V 106 phan-ra-alpha | ²¹²₈₃Bi → ²⁰⁸₈₁Tl + ⁴₂He | 2 | Khoảng một phần ba số hạt bismuth-212 đi lối này: cùng một hạt nhân mà có hai cách phân rã.
+23 V 106 phan-ra-alpha | ²¹²₈₄Po → ²⁰⁸₈₂Pb + ⁴₂He | 1 | Điểm dừng của chuỗi thorium-232 là chì-208 bền.
+23 V 106 phan-ra-beta | ²⁰⁸₈₁Tl → ²⁰⁸₈₂Pb + ⁰₋₁e + phản neutrino | 1 | Dù rẽ lối nào, chuỗi thorium-232 cũng dừng ở cùng một hạt nhân chì.
+23 V 106 phan-ra-beta | ²³¹₉₀Th → ²³¹₉₁Pa + ⁰₋₁e + phản neutrino | 1 | Bước thứ hai trong chuỗi của uranium-235.
+23 V 106 phan-ra-alpha | ²³¹₉₁Pa → ²²⁷₈₉Ac + ⁴₂He | 2 | Vì sinh ra actinium nên nguyên tố mẹ có tên protactinium.
+23 V 106 phan-ra-beta | ²²⁷₈₉Ac → ²²⁷₉₀Th + ⁰₋₁e + phản neutrino | 2 | Gần 99% số hạt actinium-227 phân rã theo cách này.
+23 V 106 phan-ra-alpha | ²²⁷₈₉Ac → ²²³₈₇Fr + ⁴₂He | 2 | Chỉ hơn 1% số hạt đi lối này, vậy mà nhờ nó Marguerite Perey tìm ra francium.
+23 V 106 phan-ra-alpha | ²²⁷₉₀Th → ²²³₈₈Ra + ⁴₂He | 1 | Radium-223 lấy từ đây được dùng trong thuốc Xofigo.
+23 V 106 phan-ra-alpha | ²¹⁹₈₆Rn → ²¹⁵₈₄Po + ⁴₂He | 2 | Khí radon này chỉ khoảng 4 giây đã còn một nửa.
+23 V 106 phan-ra-alpha | ²¹⁵₈₄Po → ²¹¹₈₂Pb + ⁴₂He | 1 | Polonium-215 có chu kì chưa tới hai phần nghìn giây.
+23 V 106 phan-ra-beta | ²¹¹₈₂Pb → ²¹¹₈₃Bi + ⁰₋₁e + phản neutrino | 2 | Không phải chì nào cũng bền: chì-211 chỉ hơn nửa giờ đã còn một nửa.
+23 V 106 phan-ra-alpha | ²¹¹₈₃Bi → ²⁰⁷₈₁Tl + ⁴₂He | 2 | Số proton giảm 2: từ 83 còn 81.
+23 V 106 phan-ra-beta | ²⁰⁷₈₁Tl → ²⁰⁷₈₂Pb + ⁰₋₁e + phản neutrino | 2 | Điểm dừng của chuỗi uranium-235 là chì-207.
+24 H 117 phan-ra-beta | ²⁴₁₁Na → ²⁴₁₂Mg + ⁰₋₁e + phản neutrino | 2 | Kèm hai tia γ mạnh nên đứng trên mặt đất vẫn dò được chỗ rò của ống ngầm.
+24 V 117 phan-ra-beta | ³³₁₅P → ³³₁₆S + ⁰₋₁e + phản neutrino | 1 | Tia β yếu, dùng để đánh dấu DNA.
+24 V 117 phan-ra-beta | ³⁵₁₆S → ³⁵₁₇Cl + ⁰₋₁e + phản neutrino | 2 | Nhờ đồng vị này, Hershey và Chase đánh dấu được protein của virus.
+24 V 117 phan-ra-beta | ⁴⁵₂₀Ca → ⁴⁵₂₁Sc + ⁰₋₁e + phản neutrino | 2 | Dùng khi nghiên cứu xương hấp thụ calcium.
+24 V 116 phan-ra-beta | ⁵⁹₂₆Fe → ⁵⁹₂₇Co + ⁰₋₁e + phản neutrino | 2 | Dùng khi theo dõi sắt đi vào hồng cầu.
+24 V 117 phan-ra-beta | ⁶³₂₈Ni → ⁶³₂₉Cu + ⁰₋₁e + phản neutrino | 1 | Toả năng lượng rất nhỏ nên một lớp vỏ mỏng cũng chặn được tia.
+24 V 117 phan-ra-beta | ⁸⁵₃₆Kr → ⁸⁵₃₇Rb + ⁰₋₁e + phản neutrino | 2 | Bơm khí này vào bình kín, chỗ nào có tia thoát ra là chỗ ấy bị hở.
+24 V 117 phan-ra-beta | ⁸⁹₃₈Sr → ⁸⁹₃₉Y + ⁰₋₁e + phản neutrino | 1 | Strontium vào xương như calcium, tia β giúp người bệnh bớt đau.
+24 V 117 phan-ra-beta | ⁹⁰₃₉Y → ⁹⁰₄₀Zr + ⁰₋₁e + phản neutrino | 2 | Tia β này đi được tới khoảng 1 cm trong mô, đủ để chữa khối u gan.
+24 V 117 phan-ra-beta | ¹⁰⁶₄₄Ru → ¹⁰⁶₄₅Rh + ⁰₋₁e + phản neutrino | 2 | Rhodium vừa sinh ra đã phân rã tiếp, chính tia của nó chữa khối u trong mắt.
+24 V 117 phan-ra-beta | ¹⁵³₆₂Sm → ¹⁵³₆₃Eu + ⁰₋₁e + phản neutrino | 2 | Có trong thuốc giảm đau cho người bị ung thư lan vào xương.
+24 V 117 phan-ra-beta | ¹⁶⁶₆₇Ho → ¹⁶⁶₆₈Er + ⁰₋₁e + phản neutrino | 1 | Các hạt nhựa siêu nhỏ mang holmium được đưa vào mạch máu nuôi khối u.
+24 V 117 phan-ra-beta | ¹⁸⁸₇₅Re → ¹⁸⁸₇₆Os + ⁰₋₁e + phản neutrino | 2 | Trộn trong một lớp kem đặt lên trên khối u ở da để chữa mà không phải mổ.
+24 V 117 phan-ra-beta | ¹⁹²₇₇Ir → ¹⁹²₇₈Pt + ⁰₋₁e + phản neutrino | 2 | Các tia γ đi kèm mới là thứ dùng để soi mối hàn.
+24 V 117 phan-ra-beta | ¹⁹⁸₇₉Au → ¹⁹⁸₈₀Hg + ⁰₋₁e + phản neutrino | 2 | Vàng biến thành thuỷ ngân, ngược hẳn với giấc mơ của các nhà giả kim.
+24 V 117 phan-ra-beta | ²⁰⁴₈₁Tl → ²⁰⁴₈₂Pb + ⁰₋₁e + phản neutrino | 1 | Tờ giấy dày hơn thì ít tia β đi qua hơn, máy đo nhờ vậy mà biết.
+24 V 117 phan-ra-beta | ¹⁴⁷₆₁Pm → ¹⁴⁷₆₂Sm + ⁰₋₁e + phản neutrino | 2 | Từng có trong sơn phát sáng, thay cho radium nguy hiểm hơn.
+24 V 115 phan-ra-beta | ²⁴¹₉₄Pu → ²⁴¹₉₅Am + ⁰₋₁e + phản neutrino | 2 | Americium trong máy báo khói có nguồn gốc từ bước này.
+24 V 115 phan-ra-beta | ¹²⁹₅₃I → ¹²⁹₅₄Xe + ⁰₋₁e + phản neutrino | 2 | Chu kì khoảng 16 triệu năm nên chất thải phải được cất rất lâu.
+24 V 115 phan-ra-beta | ⁹⁹₄₃Tc → ⁹⁹₄₄Ru + ⁰₋₁e + phản neutrino | 1 | Ruthenium-99 bền, nên technetium phân rã xong là hết phóng xạ.
+24 V 115 phan-ra-beta | ¹³⁴₅₅Cs → ¹³⁴₅₆Ba + ⁰₋₁e + phản neutrino | 2 | Chu kì khoảng 2 năm, ngắn hơn nhiều so với caesium-137.
+24 V 116 phan-ra-beta | ¹³³₅₄Xe → ¹³³₅₅Cs + ⁰₋₁e + phản neutrino | 2 | Người bệnh hít khí này rồi máy chụp cho thấy phần phổi nào thông khí kém.
+23 V 107 phan-ra-beta | ¹⁰₄Be → ¹⁰₅B + ⁰₋₁e + phản neutrino | 1 | Dùng để tính tuổi lớp băng ở hai cực.
+23 V 107 phan-ra-beta | ³⁹₁₈Ar → ³⁹₁₉K + ⁰₋₁e + phản neutrino | 2 | Cho biết nước ở đáy biển đã nằm dưới đó bao lâu.
+23 V 107 phan-ra-beta | ⁸⁷₃₇Rb → ⁸⁷₃₈Sr + ⁰₋₁e + phản neutrino | 2 | Chiếc đồng hồ dùng để đo tuổi đá mang về từ Mặt Trăng.
+23 V 107 phan-ra-beta | ¹¹⁵₄₉In → ¹¹⁵₅₀Sn + ⁰₋₁e + phản neutrino | 2 | Chậm tới mức trong một miligam indium, hơn một giờ mới có một hạt nhân phân rã.
+23 V 107 phan-ra-beta | ³⁶₁₇Cl → ³⁶₁₈Ar + ⁰₋₁e + phản neutrino | 1 | Dùng để tính tuổi những mạch nước ngầm rất cổ.
+22 V 101 phan-ra-beta | ²³⁹₉₂U → ²³⁹₉₃Np + ⁰₋₁e + phản neutrino | 2 | Xảy ra trong lò, sau khi uranium-238 bắt một neutron.
+22 V 101 phan-ra-beta | ²³⁹₉₃Np → ²³⁹₉₄Pu + ⁰₋₁e + phản neutrino | 1 | Nhờ bước này lò phản ứng tự tạo thêm nhiên liệu trong lúc chạy.
+22 V 101 phan-ra-beta | ²³³₉₀Th → ²³³₉₁Pa + ⁰₋₁e + phản neutrino | 2 | Một chặng trên đường biến thorium thành nhiên liệu phân hạch.
+22 V 101 phan-ra-beta | ²³³₉₁Pa → ²³³₉₂U + ⁰₋₁e + phản neutrino | 2 | Uranium-233 tạo thành cũng phân hạch được như uranium-235.
+22 V 101 phan-ra-beta | ¹³⁵₅₃I → ¹³⁵₅₄Xe + ⁰₋₁e + phản neutrino | 2 | Xenon-135 hút neutron rất mạnh, làm lò vừa tắt khó chạy lại ngay.
+22 V 101 phan-ra-beta | ¹⁴⁰₅₆Ba → ¹⁴⁰₅₇La + ⁰₋₁e + phản neutrino | 1 | Mảnh phân hạch còn thừa neutron nên thường phát tia β⁻.
+22 V 101 phan-ra-beta | ¹⁴⁰₅₇La → ¹⁴⁰₅₈Ce + ⁰₋₁e + phản neutrino | 2 | Cerium-140 bền nên chuỗi dừng lại ở đây.
+22 V 101 phan-ra-beta | ⁹⁵₄₀Zr → ⁹⁵₄₁Nb + ⁰₋₁e + phản neutrino | 2 | Zirconium này là mảnh phân hạch, khác với zirconium bền làm vỏ thanh nhiên liệu.
+22 V 101 phan-ra-beta | ⁹⁵₄₁Nb → ⁹⁵₄₂Mo + ⁰₋₁e + phản neutrino | 1 | Molybdenum-95 bền, chiếm gần 16% molybdenum trong tự nhiên.
+24 V 115 phan-ra-beta | ¹⁶₇N → ¹⁶₈O + ⁰₋₁e + phản neutrino | 1 | Nitrogen này sinh ra trong nước làm mát khi lò chạy. Tắt lò vài phút là gần như hết.
+24 V 116 phan-ra-beta-cong | ⁸²₃₇Rb → ⁸²₃₆Kr + ⁰₁e + neutrino | 2 | Dùng chụp PET tim, chu kì chỉ hơn một phút.
+24 V 116 phan-ra-beta-cong | ⁶⁴₂₉Cu → ⁶⁴₂₈Ni + ⁰₁e + neutrino | 1 | Positron bay ra giúp máy PET ghi hình.
+24 V 116 phan-ra-beta | ⁶⁴₂₉Cu → ⁶⁴₃₀Zn + ⁰₋₁e + phản neutrino | 2 | Cùng đồng vị này còn có lúc phát β⁺ để thành nickel.
+24 V 116 phan-ra-beta-cong | ⁸⁹₄₀Zr → ⁸⁹₃₉Y + ⁰₁e + neutrino | 2 | Gắn vào kháng thể thì vài ngày sau khi tiêm vẫn chụp được.
+23 V 107 phan-ra-beta-cong | ²⁶₁₃Al → ²⁶₁₂Mg + ⁰₁e + neutrino | 2 | Magnesium-26 thừa ra trong thiên thạch cho thấy Hệ Mặt Trời non trẻ từng có nhiều aluminium-26.
+23 V 106 phan-ra-alpha | ²⁰⁹₈₃Bi → ²⁰⁵₈₁Tl + ⁴₂He | 2 | Hiếm tới mức năm 2003 người ta mới đo được.
+23 V 107 phan-ra-alpha | ¹⁴⁷₆₂Sm → ¹⁴³₆₀Nd + ⁴₂He | 2 | Dùng để tính tuổi những loại đá cổ nhất trên Trái Đất.
+24 V 117 phan-ra-alpha | ²⁴⁴₉₆Cm → ²⁴⁰₉₄Pu + ⁴₂He | 1 | Xe tự hành ở Sao Hoả chiếu hạt α này vào đá để biết đá có những nguyên tố nào.
+24 V 117 phan-ra-alpha | ²²⁵₈₉Ac → ²²¹₈₇Fr + ⁴₂He | 2 | Mở đầu một chuỗi có bốn lần phát tia α, đang được thử để chữa ung thư.
+24 V 117 phan-ra-alpha | ²¹¹₈₅At → ²⁰⁷₈₃Bi + ⁴₂He | 1 | Astatine cùng nhóm với iodine, là nguyên tố hiếm nhất trong vỏ Trái Đất.
+22 V 101 phan-ra-alpha | ²⁵²₉₈Cf → ²⁴⁸₉₆Cm + ⁴₂He | 2 | Cứ 100 hạt nhân thì khoảng 97 hạt phân rã α, 3 hạt còn lại tự phân hạch.
+22 V 101 phan-ra-alpha | ²³³₉₂U → ²²⁹₉₀Th + ⁴₂He | 2 | Chu kì khoảng 159 nghìn năm, đủ lâu để dùng làm nhiên liệu.
+24 V 115 phan-ra-alpha | ²⁴⁰₉₄Pu → ²³⁶₉₂U + ⁴₂He | 1 | Có trong nhiên liệu đã dùng, chu kì hơn 6 500 năm.
+23 V 107 phan-ra-alpha | ²³⁷₉₃Np → ²³³₉₁Pa + ⁴₂He | 2 | Chu kì khoảng 2,1 triệu năm, quá ngắn so với tuổi Trái Đất nên neptunium lúc ban đầu đã hết.
+24 V 117 phan-ung | ¹₀n + ²³₁₁Na → ²⁴₁₁Na + γ | 3 | Cách làm ra sodium-24 để dò rò đường ống.
+24 V 117 phan-ung | ¹₀n + ³¹₁₅P → ³²₁₅P + γ | 3 | Cách làm ra phosphorus-32 để theo dõi phân bón.
+24 V 117 phan-ung | ¹₀n + ³²₁₆S → ³²₁₅P + ¹₁H | 4 | Lấy lưu huỳnh làm nguyên liệu cũng ra được phosphorus-32.
+24 V 117 phan-ung | ¹₀n + ¹⁹¹₇₇Ir → ¹⁹²₇₇Ir + γ | 2 | Cách làm ra nguồn soi mối hàn.
+24 V 115 phan-ung | ¹₀n + ¹⁹⁷₇₉Au → ¹⁹⁸₇₉Au + γ | 3 | Đặt lá vàng mỏng vào lò rồi đo tia nó phát ra thì biết trong lò có nhiều neutron hay ít.
+24 V 116 phan-ung | ¹₀n + ¹³⁰₅₂Te → ¹³¹₅₂Te + γ | 3 | Bước đầu để làm ra iodine-131 trong lò phản ứng nghiên cứu.
+24 V 116 phan-ra-beta | ¹³¹₅₂Te → ¹³¹₅₃I + ⁰₋₁e + phản neutrino | 2 | Lấy tellurium đã chiếu trong lò ra, chờ nó phân rã là có iodine-131.
+24 V 117 phan-ung | ¹₀n + ¹⁷⁶₇₁Lu → ¹⁷⁷₇₁Lu + γ | 3 | Cách làm ra lutetium-177 cho thuốc Lutathera.
+24 V 115 phan-ung | ¹₀n + ¹¹³₄₈Cd → ¹¹⁴₄₈Cd + γ | 3 | Cadmium trong thanh điều khiển bắt neutron như thế này.
+24 V 115 phan-ung | ¹₀n + ¹⁵⁷₆₄Gd → ¹⁵⁸₆₄Gd + γ | 2 | Gadolinium trộn trong nhiên liệu hút bớt neutron khi lò vừa nạp đầy.
+24 V 115 phan-ung | ¹₀n + ¹³⁵₅₄Xe → ¹³⁶₅₄Xe + γ | 3 | Mỗi neutron bị xenon bắt là bớt một neutron gây phân hạch.
+22 V 101 phan-ung | ¹₀n + ²³⁸₉₂U → ²³⁹₉₂U + γ | 3 | Uranium-238 khó phân hạch, nhưng bắt neutron rồi dần thành plutonium-239.
+22 V 101 phan-ung | ¹₀n + ²³²₉₀Th → ²³³₉₀Th + γ | 3 | Bước đầu để dùng thorium làm nhiên liệu.
+22 V 101 phan-ung | ¹₀n + ²³⁵₉₂U → ²³⁶₉₂U + γ | 3 | Cứ khoảng bảy lần bắt neutron chậm thì có một lần uranium-235 không vỡ mà đi lối này.
+22 V 101 phan-ung | ¹₀n + ²³⁹₉₄Pu → ²⁴⁰₉₄Pu + γ | 3 | Không phải lần nào bắt neutron, plutonium-239 cũng vỡ.
+24 V 115 phan-ung | ¹₀n + ¹⁶₈O → ¹⁶₇N + ¹₁H | 4 | Xảy ra trong nước làm mát khi lò chạy, nên ống dẫn nước này phải được che chắn.
+24 V 115 phan-ung | ¹₀n + ²₁H → ³₁H + γ | 3 | Lò dùng nước nặng sinh ra một ít tritium theo cách này.
+22 H 97 phan-ung | ¹₀n + ¹₁H → ²₁H + γ | 3 | Trong vài phút đầu của vũ trụ, deuterium sinh ra theo cách này.
+22 V 97 phan-ung | γ + ²₁H → ¹₁H + ¹₀n | 3 | Muốn tách proton khỏi neutron trong deuterium, tia γ phải cấp ít nhất 2,2 MeV.
+24 V 117 phan-ung | ¹₀n + ³₂He → ³₁H + ¹₁H | 3 | Ống đếm neutron chứa khí helium-3 hoạt động nhờ phản ứng này.
+24 V 116 phan-ung | ¹₁H + ¹⁴₇N → ¹¹₆C + ⁴₂He | 3 | Máy gia tốc trong bệnh viện làm ra carbon-11 theo cách này.
+24 V 116 phan-ung | ¹₁H + ¹⁶₈O → ¹³₇N + ⁴₂He | 3 | Cách làm ra nitrogen-13 để chụp tim. Phản ứng thu năng lượng nên proton phải bay rất nhanh.
+24 V 116 phan-ung | ²₁H + ¹⁴₇N → ¹⁵₈O + ¹₀n | 3 | Cách làm ra oxygen-15 để theo dõi dòng máu lên não.
+24 V 116 phan-ung | ¹₁H + ⁶⁴₂₈Ni → ⁶⁴₂₉Cu + ¹₀n | 3 | Cách làm ra copper-64 cho máy PET.
+24 V 116 phan-ung | ¹₁H + ⁸⁹₃₉Y → ⁸⁹₄₀Zr + ¹₀n | 3 | Yttrium-89 là đồng vị bền duy nhất của yttrium, nên nguyên liệu rất sẵn.
+24 V 116 phan-ung | ¹₁H + ⁶⁸₃₀Zn → ⁶⁷₃₁Ga + 2 ¹₀n | hệ số | Cách làm ra gallium-67 để tìm ổ viêm.
+24 V 117 phan-ung | ⁴₂He + ²⁰⁹₈₃Bi → ²¹¹₈₅At + 2 ¹₀n | 3 | Cách làm ra astatine-211 để nghiên cứu chữa ung thư.
+24 V 117 phan-ung | ¹₀n + ²⁰⁹₈₃Bi → ²¹⁰₈₃Bi + γ | 3 | Bismuth-210 phân rã β⁻ tiếp thành polonium-210.
+22 V 97 phan-ung | ²₁H + ⁹⁶₄₂Mo → ⁹⁷₄₃Tc + ¹₀n | 3 | Năm 1937, technetium trở thành nguyên tố đầu tiên do con người tạo ra.
+22 V 97 phan-ung | ⁴₂He + ²³⁹₉₄Pu → ²⁴²₉₆Cm + ¹₀n | 3 | Năm 1944, nhóm của Seaborg tạo ra nguyên tố mang tên ông bà Curie.
+22 V 97 phan-ung | ⁴₂He + ²⁴¹₉₅Am → ²⁴³₉₇Bk + 2 ¹₀n | 3 | Berkelium mang tên thành phố nơi nó được tạo ra năm 1949.
+22 V 97 phan-ung | ⁴₂He + ²⁴²₉₆Cm → ²⁴⁵₉₈Cf + ¹₀n | 3 | Lần đầu tiên, năm 1950, người ta chỉ tạo được vài nghìn nguyên tử californium.
+22 V 97 phan-ung | ⁴₂He + ²³₁₁Na → ²⁶₁₂Mg + ¹₁H | 3 | Rutherford và Chadwick bắn hạt α vào nhiều nguyên tố nhẹ, cũng thấy proton bật ra.
+22 V 97 phan-ung | ⁴₂He + ²⁷₁₃Al → ³⁰₁₄Si + ¹₁H | 3 | Cùng bắn vào nhôm, có lúc proton bật ra, có lúc lại là neutron.
+22 V 97 phan-ung | ⁴₂He + ¹⁹₉F → ²²₁₀Ne + ¹₁H | 4 | Hạt bật ra là hạt nhân của nguyên tố nhẹ nhất.
+22 V 97 phan-ung | ⁴₂He + ³¹₁₅P → ³⁴₁₆S + ¹₁H | 2 | Lưu huỳnh tạo thành là đồng vị bền.
+23 V 106 phan-ung | ⁴₂He + ¹⁰₅B → ¹³₇N + ¹₀n | 3 | Năm 1934, ông bà Joliot-Curie cũng tạo ra nitrogen-13 phóng xạ theo cách này.
+24 V 116 phan-ung | ⁴₂He + ¹⁹₉F → ²²₁₁Na + ¹₀n | 3 | Một cách tạo ra sodium-22 làm nguồn positron.
+22 V 97 phan-ung | ¹₁H + ¹¹₅B → ⁴₂He + ⁴₂He + ⁴₂He | 2 | Không sinh ra neutron, nên có nhóm nghiên cứu muốn dùng làm nguồn năng lượng ít chất thải.
+22 V 97 phan-ung | ¹₁H + ⁹₄Be → ⁶₃Li + ⁴₂He | 3 | Proton đánh bật một hạt α ra khỏi beryllium.
+22 V 97 phan-ung | ¹₁H + ¹⁹₉F → ¹⁶₈O + ⁴₂He | 3 | Một máy gia tốc nhỏ cũng đủ gây ra phản ứng này.
+22 V 103 phan-ung | ¹₁H + ²³₁₁Na → ²⁰₁₀Ne + ⁴₂He | 3 | Xảy ra trong những ngôi sao nặng hơn Mặt Trời.
+22 V 102 tong-hop | ³₁H + ³₁H → ⁴₂He + 2 ¹₀n | hệ số | Phản ứng phụ xảy ra trong lò tổng hợp dùng tritium.
+22 V 102 tong-hop | ³₂He + ³₁H → ⁴₂He + ¹₁H + ¹₀n | 3 | Có lúc cùng cặp hạt nhân này lại cho helium-4 và deuterium.
+22 V 102 tong-hop | ²₁H + ⁶₃Li → ⁴₂He + ⁴₂He | 2 | Toả nhiều năng lượng hơn phản ứng deuterium với tritium, nhưng khó xảy ra hơn.
+22 V 103 tong-hop | ¹₁H + ¹²₆C → ¹³₇N + γ | 3 | Mở đầu chu trình carbon trong các ngôi sao nặng hơn Mặt Trời.
+22 V 103 tong-hop | ¹₁H + ¹³₆C → ¹⁴₇N + γ | 3 | Phần lớn nitrogen em đang thở ra đời theo cách này trong lòng các ngôi sao.
+22 V 103 tong-hop | ¹₁H + ¹⁴₇N → ¹⁵₈O + γ | 3 | Bước chậm nhất, quyết định cả chu trình carbon chạy nhanh hay chậm.
+22 V 103 tong-hop | ¹₁H + ¹⁵₇N → ¹²₆C + ⁴₂He | 3 | Bước cuối của chu trình: carbon trở lại như cũ, chỉ hydrogen đã thành helium.
+22 V 103 tong-hop | ³₂He + ⁴₂He → ⁷₄Be + γ | 3 | Một nhánh phụ của chuỗi phản ứng trong Mặt Trời.
+22 V 103 tong-hop | ⁴₂He + ⁴₂He + ⁴₂He → ¹²₆C + γ | 4 | Carbon trong cơ thể em sinh ra theo cách này, trong lòng những ngôi sao già.
+22 V 103 tong-hop | ⁴₂He + ¹⁶₈O → ²⁰₁₀Ne + γ | 3 | Ghép thêm một hạt α thì số proton tăng 2.
+22 V 103 tong-hop | ⁴₂He + ²⁰₁₀Ne → ²⁴₁₂Mg + γ | 3 | Magnesium trong lá cây có nguồn gốc từ các ngôi sao nặng.
+22 V 103 tong-hop | ⁴₂He + ²⁴₁₂Mg → ²⁸₁₄Si + γ | 3 | Một cách các ngôi sao tạo ra silicon, nguyên tố có nhiều trong cát.
+22 V 103 tong-hop | ¹²₆C + ¹²₆C → ²⁰₁₀Ne + ⁴₂He | 3 | Cần nhiệt độ hơn 500 triệu độ, chỉ có trong những ngôi sao rất nặng.
+22 V 103 tong-hop | ¹²₆C + ¹²₆C → ²³₁₁Na + ¹₁H | 3 | Một cách các ngôi sao nặng tạo ra sodium có trong muối ăn.
+22 V 103 tong-hop | ¹⁶₈O + ¹⁶₈O → ²⁸₁₄Si + ⁴₂He | 3 | Cần hơn một tỉ độ, xảy ra vào cuối đời của ngôi sao rất nặng.
+22 V 103 tong-hop | ⁴₂He + ¹³₆C → ¹⁶₈O + ¹₀n | 4 | Neutron sinh ra ở đây giúp các ngôi sao tạo nguyên tố nặng hơn sắt.
+22 V 103 tong-hop | ⁴₂He + ²²₁₀Ne → ²⁵₁₂Mg + ¹₀n | 3 | Phản ứng thu một ít năng lượng, xảy ra khi lòng sao nóng vài trăm triệu độ.
+22 V 101 phan-hach | ¹₀n + ²³⁵₉₂U → ¹⁴⁴₅₆Ba + ⁸⁹₃₆Kr + 3 ¹₀n | 4 | Krypton là chất khí nên phải giữ kín trong vỏ thanh nhiên liệu.
+22 V 101 phan-hach | ¹₀n + ²³⁵₉₂U → ¹³²₅₀Sn + ¹⁰¹₄₂Mo + 3 ¹₀n | hệ số | Uranium hiếm khi vỡ làm hai phần bằng nhau, thường là một mảnh nặng và một mảnh nhẹ.
+22 V 101 phan-hach | ¹₀n + ²³⁵₉₂U → ¹³⁹₅₄Xe + ⁹⁵₃₈Sr + 2 ¹₀n | 3 | Hai mảnh bay ra với tốc độ rất lớn rồi hãm lại trong nhiên liệu, làm nhiên liệu nóng lên.
+22 V 101 phan-hach | ¹₀n + ²³⁵₉₂U → ¹⁴⁶₅₇La + ⁸⁷₃₅Br + 3 ¹₀n | 4 | Cùng một loại uranium mà mỗi lần vỡ có thể cho một cặp mảnh khác nhau.
+22 V 101 phan-hach | ¹₀n + ²³⁵₉₂U → ¹⁴³₅₅Cs + ⁹⁰₃₇Rb + 3 ¹₀n | 3 | Vỡ kiểu nào thì số proton của hai mảnh cộng lại cũng bằng 92.
+22 V 101 phan-hach | ¹₀n + ²³⁵₉₂U → ¹³⁵₅₃I + ⁹⁷₃₉Y + 4 ¹₀n | hệ số | Số neutron bay ra mỗi lần một khác, trung bình hơn 2.
+22 V 101 phan-hach | ¹₀n + ²³⁵₉₂U → ¹³⁴₅₂Te + ⁹⁹₄₀Zr + 3 ¹₀n | 3 | Zirconium-99 chỉ khoảng 2 giây đã còn một nửa.
+22 V 101 phan-hach | ¹₀n + ²³⁵₉₂U → ¹⁴²₅₆Ba + ⁹¹₃₆Kr + 3 ¹₀n | hệ số | Chính barium trong sản phẩm làm Hahn sửng sốt năm 1938.
+22 V 101 phan-hach | ¹₀n + ²³³₉₂U → ¹³⁹₅₆Ba + ⁹³₃₆Kr + 2 ¹₀n | 4 | Uranium-233 làm từ thorium cũng phân hạch khi bắt neutron.
+22 V 101 phan-hach | ¹₀n + ²³⁹₉₄Pu → ¹³⁷₅₅Cs + ¹⁰⁰₃₉Y + 3 ¹₀n | 4 | Một phần đáng kể nhiệt của lò tới từ plutonium sinh ra ngay trong lò.
+22 V 101 phan-hach | ²⁵²₉₈Cf → ¹⁴⁰₅₄Xe + ¹⁰⁸₄₄Ru + 4 ¹₀n | hệ số | Californium có thể tự phân hạch, không cần neutron bắn vào.

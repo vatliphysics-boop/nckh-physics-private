@@ -75,6 +75,7 @@
 .write textarea[maxlength] { display: block; width: 100%; padding: .7em .9em; border: 2px solid var(--border-dark); border-radius: .75em; background: var(--bg-surface); color: var(--text-primary); font: inherit; line-height: 1.55; resize: vertical; }
 .options button:focus-visible, .statements button:focus-visible, .quiet:focus-visible, .check:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
 /* Trên màn chiếu: hình một bên, câu hỏi một bên; bảng số liệu gọn lại để câu hỏi còn thấy được. */
+@media (min-width: 900px) { :global([data-present]) .bullets[data-many] { display: block; columns: 2; column-gap: 1em; } :global([data-present]) .bullets[data-many] li { break-inside: avoid; margin-bottom: .5em; } :global([data-present]) .beside:has(.bullets[data-many]) { grid-template-columns: minmax(0, 1fr); } :global([data-present]) .beside:has(.bullets[data-many]) > :last-child { display: none; } }
 :global([data-present]) .picture { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.2em; align-items: center; }
 :global([data-present]) .picture :is(img, video) { width: 100%; max-height: 66dvh; margin: 0; object-fit: contain; }
 /* Bảng số liệu khi chiếu: bảng một bên, đồ thị và câu hỏi một bên. Không có đồ thị thì câu hỏi đứng cạnh bảng. */
@@ -86,10 +87,27 @@
 :global([data-present]) .data[data-open="true"] .chart svg { max-height: 20dvh; } :global([data-present]) .data .why { margin: .15em 0 .2em; padding: .15em .7em; line-height: 1.4; }
  :global([data-present]) .data figure .quiet { position: absolute; right: .8em; top: .3em; min-height: 0; margin: 0; padding: .4em .7em; border-radius: .5em; background: var(--gamma-glow); text-decoration: none; }
 :global([data-present]) .statements { gap: .2em; } :global([data-present]) .statements li { padding: .2em 0; } :global([data-present]) .statements .why { padding: .15em .7em; font-size: .85em; }
+/* Câu hỏi có hình hoặc đồ thị */
+.shown { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); gap: 1em 1.5em; align-items: start; } .shown > img { display: block; width: 100%; height: auto; border: 2px solid var(--text-primary); border-radius: .9em; }
+.shown .options[data-short="true"] { grid-template-columns: minmax(0, 1fr); } .shown .statements li { grid-template-columns: 1.6em minmax(0, 1fr); } .shown .statements li > div { grid-column: 2; }
+/* Câu tự luận */
+.essay { list-style: none; margin: 0 0 .8em; padding: 0; display: grid; gap: .8em; } .essay[data-many] { counter-reset: y; } .essay[data-many] > li { counter-increment: y; display: grid; grid-template-columns: 1.6em minmax(0, 1fr); } .essay[data-many] > li::before { content: counter(y, lower-alpha) ")"; font-weight: 700; line-height: 1.55; } .essay[data-many] > li > * { grid-column: 2; }
+.essay > li > p { margin: 0 0 .35em; line-height: 1.55; } .essay .why p { margin: 0; line-height: 1.55; } .points { color: var(--text-secondary); font-size: .9375em; white-space: nowrap; }
+.essay summary { display: inline-flex; align-items: center; min-height: 2.75em; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; } .essay details p { margin: 0 0 .5em; padding: .45em .8em; border-radius: .5em; background: var(--bg-surface-elevated); line-height: 1.5; }
+:global([data-present]) .shown .chart svg { max-height: 60dvh; } :global([data-present]) .essay { gap: .4em; }
 @media (max-width: 760px) {
+  .shown { grid-template-columns: minmax(0, 1fr); }
   .beside { display: block; } .beside > img { display: none; }
   .statements li { grid-template-columns: 1.6em minmax(0, 1fr); } .statements li > div { grid-column: 2; }
   .options[data-short="true"], .sides, .nuclide { grid-template-columns: minmax(0, 1fr); } .data[data-chart="true"] { grid-template: "bang" auto "ve" auto "hoi" auto / minmax(0, 1fr); }
   .equation { font-size: 1.25em; padding: .7em .6em; }
   .face img { width: 11em; }
 }
+/* Chiếu mô phỏng: cả khung thu lại vừa một màn, xem PlanPlayer. Gợi ý hiện ngay dưới câu hỏi, khỏi đẩy khung dài thêm. */
+:global([data-present]) .trial { display: flex; flex-direction: column; } :global([data-present]) .trial > .lab { order: 1; } :global([data-present]) .trial > :not(.lab) { margin-top: 0; margin-bottom: .4em; }
+:global([data-present]) .lab { zoom: var(--shrink, 1); }
+:global([data-present]) .lab > div { margin-bottom: 6px; }
+:global([data-present]) .trial .answer { margin: 0; padding: .3em .8em; border-radius: .6em; font-size: .92em; } :global([data-present]) .trial .answer :is(b, p) { display: inline; line-height: 1.4; } :global([data-present]) .trial .answer > b::after { content: ": "; }
+
+.embed { margin: 0 0 .9em; aspect-ratio: 16 / 9; max-width: min(100%, calc(64dvh * 16 / 9)); border: 2px solid var(--text-primary); border-radius: 14px; overflow: hidden; background: #000; } .embed iframe { display: block; width: 100%; height: 100%; border: 0; }
+.pasted { display: block; max-width: 100%; max-height: 64dvh; margin: 0 0 .9em; border: 2px solid var(--text-primary); border-radius: 14px; } a.check { display: inline-flex; align-items: center; text-decoration: none; }

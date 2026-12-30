@@ -1,6 +1,6 @@
-import videoMetadata from "@/data/nuclear-video-metadata.json";
+import lectures from "@/data/lessons/lectures.json";
 
-export const NUCLEAR_VIDEO_METADATA = videoMetadata;
+export const LECTURES = lectures;
 
 export const NUCLEAR_LAB_PATH = "/hoc-lieu/phong-hat-nhan";
 
@@ -44,5 +44,5 @@ export function nuclearLabUrl(code: NuclearLabLesson["code"], target?: "mo-hinh"
 }
 
 export function nuclearVideoUrl(code: NuclearLabLesson["code"]) {
-  return `/videos/nuclear-lessons/${code.toLowerCase()}.mp4`;
+  return `/videos/bai-giang/${code.toLowerCase()}.mp4`;
 }

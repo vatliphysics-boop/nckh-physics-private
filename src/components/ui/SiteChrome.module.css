@@ -39,6 +39,7 @@
   .brandText { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .mark i { width: 9px; height: 9px; }
   .navLink { padding: 0 9px; font-size: .9688rem; }
+  .navigation { gap: clamp(0px, .8vw, 4px); } .navLink { padding: 0 clamp(4px, 2.3vw, 9px); font-size: min(.9688rem, 4.55vw); }
 }
 
 .inApp { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--gamma-soft); border-bottom: 2px solid var(--gamma-glow); }

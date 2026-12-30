@@ -56,3 +56,6 @@
   .matrix tbody th { width: 76px; padding-left: 10px; } .matrix tbody th span { display: none; }
   .options { grid-template-columns: minmax(0, 1fr); } .paper ol > li { padding: 12px 14px; }
 }
+/* Chỉ hiện trên màn hình hẹp, nơi bảng phải vuốt ngang. */
+.swipe { display: none; }
+@media (max-width: 760px) { .swipe { display: inline; font-weight: 600; } }

@@ -14,10 +14,10 @@ export const film = {
       tuNen: true, nen: NEN.cat,
       beats: [
         { cue: "dau", wait: .9 }, { cue: "tat", sfx: "sai", wait: .4 },
-        ["hs", "Ôi không, mất điện rồi! Mai kiểm tra mà.", { cx: "sung" }], { cue: "no", sfx: "nay", wait: .3 },
-        ["no", "Để mình lo! Mình là Nơ, một neutron.", { cx: "hao" }],
-        ["hs", "Bé xíu như bạn mà thắp được đèn á?", { cx: "hoi" }],
-        ["no", "Đi theo mình rồi biết!", { cx: "hao" }], { cue: "di", sfx: "vut", wait: .5 },
+        ["hs", "Ôi không, mất điện rồi! Mai kiểm tra mà.", { cx: "hoang" }], { cue: "no", sfx: "nay", wait: .3 },
+        ["no", "Để mình lo! Mình là Nơ, một neutron.", { cx: "khoe" }],
+        ["hs", "Bé xíu như bạn mà thắp được đèn á?", { cx: "ngo" }],
+        ["no", "Đi theo mình rồi biết!", { cx: "treu" }], { cue: "di", sfx: "vut", wait: .5 },
       ],
       draw(p, s) {
         const toi_ = s.since("tat") > 0 ? 1 : 0, n = s.since("no"), d = s.since("di"); phongHoc(p, s.T); p.nguoi("hs", 420, 380, 1.7, s.T, { noi: s.say("hs"), vui: toi_ && n < 0 ? "lo" : n > 0 && s.since(1) < 1 ? "sung" : "vui", nhin: n > 0 ? .9 : 0 }); banHoc(p, s.T, toi_ ? 0 : 1);
@@ -29,7 +29,7 @@ export const film = {
       beats: [
         ["ke", "Nơ chui vào lõi lò phản ứng. Nước trong lò làm Nơ chậm lại, rồi Nơ gặp một hạt nhân uranium 235 trong thanh nhiên liệu."], { cue: "lo", sfx: "nuoc", on: .22 }, { cue: "vo", sfx: "bup", wait: .7 },
         ["ke", "Hạt nhân vỡ ra. Các mảnh văng đi làm thanh nhiên liệu nóng rực, và thanh đun nóng nước chảy quanh nó.", { cx: "hao" }], { cue: "nong", sfx: "lua", on: .42 },
-        ["no", "Nước nóng chạy đi kìa! Đuổi theo!", { cx: "sung" }], { cue: "xem", sfx: "nuoc", wait: 1.2 },
+        ["no", "Nước nóng chạy đi kìa! Đuổi theo!", { cx: "goi" }], { cue: "xem", sfx: "nuoc", wait: 1.2 },
         ["ke", "Đố bạn: từ lõi lò tới bóng đèn, năng lượng đi theo thứ tự nào?", { cx: "hoi" }],
         { stop: "chuoi", ask: "Từ lõi lò tới bóng đèn, năng lượng\nđi theo thứ tự nào?" },
       ],
@@ -64,9 +64,9 @@ export const film = {
     { // 4. Đông quá
       music: "hanh-dong",
       beats: [
-        ["no", "Ơ, sao càng lúc càng đông bạn mình thế này?", { cx: "sung" }],
-        ["ke", "Mỗi phân hạch lại sinh ra hai, ba neutron mới. Nếu để mặc, phản ứng sẽ tăng lên rất nhanh."], { cue: "bao", sfx: "bao-dong", on: .7, wait: .2 },
-        ["ks", "Hạ thanh điều khiển xuống!", { cx: "sung" }], { cue: "ha", sfx: "can", wait: .8 },
+        ["no", "Ơ, sao càng lúc càng đông bạn mình thế này?", { cx: "lo" }],
+        ["ke", "Mỗi phân hạch lại sinh ra hai, ba neutron mới. Nếu để mặc, phản ứng sẽ tăng lên rất nhanh.", { cx: "nghiem" }], { cue: "bao", sfx: "bao-dong", on: .7, wait: .2 },
+        ["ks", "Hạ thanh điều khiển xuống!", { cx: "ra" }], { cue: "ha", sfx: "can", wait: .8 },
         ["ke", "Thanh điều khiển làm gì với các neutron?", { cx: "hoi" }],
         { stop: "thanh", ask: "Hạ thanh điều khiển xuống sâu hơn\nđể giảm công suất. Thanh này làm gì?" },
       ],
@@ -81,10 +81,10 @@ export const film = {
       music: "vui",
       beats: [
         { cue: "xuong", sfx: "ep", gain: .6, wait: .5 },
-        ["no", "Úi, nó nuốt mất mấy bạn mình rồi!", { cx: "sung" }],
+        ["no", "Úi, nó nuốt mất mấy bạn mình rồi!", { cx: "hoang" }],
         ["ke", "Thanh điều khiển hấp thụ bớt neutron. Ít neutron hơn thì ít phân hạch hơn, và công suất giảm xuống."],
-        ["ke", "Lò chạy ổn định khi mỗi phân hạch, tính trung bình, chỉ gây ra đúng một phân hạch tiếp theo."], { cue: "on", sfx: "ding", on: .86, wait: .4 }, { cue: "den", sfx: "dien", wait: .3 },
-        ["hs", "Có điện rồi! Cảm ơn Nơ nha!", { cx: "sung" }],
+        ["ke", "Lò chạy ổn định khi mỗi phân hạch, tính trung bình, chỉ gây ra đúng một phân hạch tiếp theo.", { cx: "cham" }], { cue: "on", sfx: "ding", on: .86, wait: .4 }, { cue: "den", sfx: "dien", wait: .3 },
+        ["hs", "Có điện rồi! Cảm ơn Nơ nha!", { cx: "reo" }],
       ],
       draw(p, s, c) {
         const d = s.on("den", .45), x = s.on("xuong", 1.6), q = 1 - .72 * smooth(clamp(s.since("xuong") / 6));
@@ -98,8 +98,8 @@ export const film = {
     { // 6. Bệnh viện
       nen: NEN.bacha, music: "am-ap",
       beats: [
-        ["ke", "Nhưng hạt nhân không chỉ làm ra điện. Mình ghé bệnh viện nhé.", { cx: "hao" }],
-        ["bs", "Tôi cần xem tim của bệnh nhân hoạt động ra sao, mà không phải mổ."],
+        ["ke", "Nhưng hạt nhân không chỉ làm ra điện. Mình ghé bệnh viện nhé.", { cx: "am" }],
+        ["bs", "Tôi cần xem tim của bệnh nhân hoạt động ra sao, mà không phải mổ.", { cx: "diem" }],
         ["ke", "Bác sĩ tiêm một lượng rất nhỏ dược chất phóng xạ. Nó theo máu tới đúng chỗ cần xem, rồi phát ra tia gamma."], { cue: "tiem", sfx: "cham", on: .25 }, { cue: "toi", sfx: "ding", on: .72 },
         ["ke", "Máy dò đặt ở bên ngoài. Vì sao nó thấy được bên trong?", { cx: "hoi" }], { cue: "may", sfx: "can", on: .05 },
         { stop: "danhdau", ask: "Máy dò đặt bên ngoài cơ thể.\nVì sao nó thấy được bên trong?" },
@@ -113,9 +113,9 @@ export const film = {
     { // 7. Vì tia gamma xuyên được
       nen: NEN.bacha,
       beats: [
-        ["ga", "Vì mình xuyên qua cơ thể, bay ra tới tận máy dò!", { cx: "hao" }], { cue: "bay", sfx: "vut", on: .3 },
+        ["ga", "Vì mình xuyên qua cơ thể, bay ra tới tận máy dò!", { cx: "khoe" }], { cue: "bay", sfx: "vut", on: .3 },
         ["ke", "Máy ghi lại rồi dựng thành hình. Chất hay dùng là technetium 99m. Chu kì bán rã của nó khoảng sáu giờ, nên giảm nhanh sau khi chụp."], { cue: "hinh", sfx: "ding", on: .12 },
-        ["ke", "Còn khi chiếu những chùm tia mạnh và tập trung, người ta dùng chính bức xạ để tiêu diệt tế bào ung thư. Đó là xạ trị."], { cue: "xt", sfx: "thinh", on: .82, gain: .6 },
+        ["ke", "Còn khi chiếu những chùm tia mạnh và tập trung, người ta dùng chính bức xạ để tiêu diệt tế bào ung thư. Đó là xạ trị.", { cx: "am" }], { cue: "xt", sfx: "thinh", on: .82, gain: .6 },
       ],
       draw(p, s, c) {
         const e = s.on(2, .45, -.1);
@@ -130,11 +130,11 @@ export const film = {
     { // 8. Quả xoài
       nen: NEN.cat, music: "vui",
       beats: [
-        ["xoai", "Tôi là Xoài. Tôi sắp được xuất khẩu!", { cx: "hao" }],
-        ["vk", "Cho tụi này đi ké với!", { cx: "sung" }],
+        ["xoai", "Tôi là Xoài. Tôi sắp được xuất khẩu!", { cx: "khoe" }],
+        ["vk", "Cho tụi này đi ké với!", { cx: "goi" }],
         ["ke", "Trên vỏ xoài có nấm mốc và vi khuẩn. Người ta cho xoài đi qua phòng chiếu tia gamma."], { cue: "chay", sfx: "nuoc", on: .55, wait: 1 }, { cue: "chieu", sfx: ["bip", "dien"], wait: .7 },
-        ["vk", "Á á á!", { cx: "sung" }], { cue: "ra", sfx: "pop", wait: .7 },
-        ["xoai", "Khoan. Vậy tôi có thành chất phóng xạ luôn không?", { cx: "hoi" }],
+        ["vk", "Á á á!", { cx: "hoang" }], { cue: "ra", sfx: "pop", wait: .7 },
+        ["xoai", "Khoan. Vậy tôi có thành chất phóng xạ luôn không?", { cx: "lo" }],
         { stop: "chieuxa", ask: "Xoài vừa đi qua chùm tia γ.\nXoài có thành chất phóng xạ không?" },
       ],
       draw(p, s, c) {
@@ -146,9 +146,9 @@ export const film = {
     { // 9. Bị chiếu khác với nhiễm
       nen: NEN.cat,
       beats: [
-        ["ke", "Không đâu. Xoài chỉ bị tia đi xuyên qua, chứ không nhận thêm chất phóng xạ nào.", { cx: "hao" }], { cue: "khong", sfx: "ding", on: .06 },
-        ["ke", "Cũng như bạn chụp X-quang xong, bạn đâu có phát ra tia X.", { say: "Cũng như bạn chụp ích-quang xong, bạn đâu có phát ra tia ích." }],
-        ["xoai", "Hú hồn!", { cx: "sung" }],
+        ["ke", "Không đâu. Xoài chỉ bị tia đi xuyên qua, chứ không nhận thêm chất phóng xạ nào.", { cx: "am" }], { cue: "khong", sfx: "ding", on: .06 },
+        ["ke", "Cũng như bạn chụp X-quang xong, bạn đâu có phát ra tia X.", { cx: "treu", say: "Cũng như bạn chụp ích-quang xong, bạn đâu có phát ra tia ích." }],
+        ["xoai", "Hú hồn!", { cx: "phao" }],
       ],
       draw(p, s, c) {
         p.ban(100, 580, 1080, 74, c); xoai(p, 290, 440, 118, s.T, { noi: s.say("xoai"), vui: s.since(2) > 0 ? "cuoi" : "vui", gio: s.since(2) > 0 ? 1 : .1 }); p.chu("Không!", 290, 190, s.k("khong", .5), { size: 116, color: "#c8283a" });
@@ -159,13 +159,13 @@ export const film = {
       tuNen: true, music: "am-ap", tail: 4.2,
       beats: [
         ["ke", "Hạt nhân giúp ta nhiều việc. Nhà máy điện hạt nhân thải rất ít khí nhà kính khi vận hành."], { cue: "loi", sfx: "cham", on: .62 },
-        ["ke", "Nhưng nó đòi hỏi an toàn rất nghiêm ngặt, và chất thải phóng xạ phải được cất giữ rất lâu."], { cue: "at", sfx: "cham", on: .3 }, { cue: "ct", sfx: "cham", on: .72 },
+        ["ke", "Nhưng nó đòi hỏi an toàn rất nghiêm ngặt, và chất thải phóng xạ phải được cất giữ rất lâu.", { cx: "nghiem" }], { cue: "at", sfx: "cham", on: .3 }, { cue: "ct", sfx: "cham", on: .72 },
         ["ke", "Có nên xây một nhà máy như thế ở gần nơi bạn sống? Ở lớp, bạn sẽ ngồi vào ghế hội đồng và bảo vệ ý kiến của mình.", { cx: "hoi" }],
-        ["no", "Xong việc rồi! Nhớ tắt đèn khi ra khỏi phòng nha!", { cx: "hao" }], { cue: "ket", sfx: "tada", wait: .2 },
+        ["no", "Xong việc rồi! Nhớ tắt đèn khi ra khỏi phòng nha!", { cx: "treu" }], { cue: "ket", sfx: "tada", wait: .2 },
       ],
       draw(p, s, c) {
         phongCanh(p, s.T, { nhamay: s.k(0, .8, .5) }); p.nhan_("ít khí nhà kính khi vận hành", 380, 236, s.k("loi", .4), { size: 30, color: "#ffffff", back: M.la }); p.nhan_("an toàn nghiêm ngặt", 380, 312, s.k("at", .4), { size: 30, color: "#ffffff", back: M.dat }); p.nhan_("cất giữ chất thải rất lâu", 380, 388, s.k("ct", .4), { size: 30, color: "#ffffff", back: M.do }); p.chu("Có nên xây không?", 640, 130, s.k(2, .6, .3), { size: 96, color: "#0e2f57" });
-        if (s.since(3) > -.2) p.nv("n", 640, 560, 88, s.T, { noi: s.say("no"), gio: [.1, 1], k: s.k(3, .45, -.2) }); phaoGiay(p, s.k("ket", 2.6)); ketPhim(p, s.on("ket", .6, 1), c, "Chuyến đi của Nơ", ["Bài 24. Công nghiệp hạt nhân", "Hình đã giản lược, không theo tỉ lệ. Nhà máy vẽ theo sơ đồ lò nước áp lực.", "Giọng đọc tổng hợp ZeroTTS (giấy phép MIT). Nhạc và tiếng động do nhóm tạo bằng mã."]);
+        if (s.since(3) > -.2) p.nv("n", 640, 560, 88, s.T, { noi: s.say("no"), gio: [.1, 1], k: s.k(3, .45, -.2) }); phaoGiay(p, s.k("ket", 2.6)); ketPhim(p, s.on("ket", .6, 1), c, "Chuyến đi của Nơ", ["Bài 24. Công nghiệp hạt nhân", "Hình đã giản lược, không theo tỉ lệ. Nhà máy vẽ theo sơ đồ lò nước áp lực.", "Giọng đọc tổng hợp VoxCPM2 (giấy phép Apache-2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
       },
     },
   ],

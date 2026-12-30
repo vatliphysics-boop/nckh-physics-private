@@ -78,7 +78,42 @@
 .key[aria-pressed="true"], .key[aria-pressed="true"]:hover:not(:disabled) { background: var(--text-primary); color: #fff; }
 .next:not([data-quiet="true"]):hover { background: var(--color-primary-hover); }
 
+/* ---------- Làm xong mới đi tiếp ---------- */
+.stop[data-shut="true"] { color: var(--text-secondary); }
+.stop[data-shut="true"] .thumb img { filter: grayscale(1); opacity: .5; }
+.lock { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-primary); }
+/* Chỗ của nút đi tiếp: cho biết còn phải làm gì. Xong thì nút hiện ra ở đúng chỗ này. */
+.wait { display: grid; grid-template-columns: 92px auto; align-items: center; gap: 2px 14px; min-height: 48px; margin: 0; font-size: 1rem; line-height: 1.3; color: var(--text-primary); }
+.wait b { display: block; font-weight: 600; }
+.wait small { font-size: .9375rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.wait button { grid-column: 1 / -1; justify-self: end; min-height: 40px; padding: 0; border: 0; background: none; color: var(--text-primary); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.meter { height: 12px; border: 2px solid var(--text-primary); border-radius: 8px; background: var(--bg-surface); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--semantic-success); transition: width .4s ease; }
+.bar .next { animation: hien .35s ease-out; }
+@keyframes hien { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .bar .next { animation: none; } .meter i { transition: none; } }
+.nudge { position: sticky; bottom: 70px; z-index: 31; padding: 0 24px; pointer-events: none; }
+.nudge > div { max-width: 760px; margin: 0 auto 12px; padding: 16px 20px; border: 2px solid var(--text-primary); border-radius: 16px; background: var(--gamma-soft); box-shadow: 0 8px 24px rgb(23 33 74 / 18%); pointer-events: auto; }
+.nudge p { margin: 0 0 12px; font-size: 1.0625rem; line-height: 1.5; }
+.doorRow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.doorRow .next { max-width: none; animation: none; }
+.plain { min-height: 48px; padding: 0 10px; border: 0; background: none; color: var(--text-primary); font: inherit; font-size: 1.0625rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.layout[data-door="true"] { grid-template-columns: minmax(0, 760px); justify-content: center; }
+.door { padding: 26px 28px; border: 2px solid var(--text-primary); border-radius: 18px; background: var(--bg-surface); }
+.door h2 { margin: 0 0 8px; font-size: clamp(1.4375rem, 2.4vw, 1.875rem); font-weight: 700; line-height: 1.22; text-wrap: balance; }
+.door > p { margin: 0 0 16px; font-size: 1.0938rem; line-height: 1.55; color: var(--text-secondary); }
+.door ul { list-style: none; margin: 0 0 20px; padding: 0; border-top: 1px solid var(--border); }
+.door li { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; border-bottom: 1px solid var(--border); }
+.door li a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.door li span { flex: none; color: var(--text-muted); font-size: 1rem; }
+
 /* ---------- Trình chiếu ---------- */
+.end h2 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; }
+.end h2:focus { outline: none; }
+.end p { margin: 0; max-width: 62ch; font-size: 1.1875rem; line-height: 1.5; color: var(--text-secondary); }
+.end ol { list-style: none; margin: 20px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.end li { display: grid; gap: 8px; align-content: start; font-size: 1.0312rem; line-height: 1.3; }
+.end img { display: block; width: 100%; height: auto; border: 2px solid var(--text-primary); border-radius: 14px; }
 .page[data-present="true"] { position: fixed; inset: 0; z-index: 60; min-height: 0; overflow: auto; background: var(--bg-page); }
 .page[data-present="true"] :is(.head, .rail, .more) { display: none; }
 .page[data-present="true"] .layout { grid-template-columns: minmax(0, 1fr); max-width: 1180px; padding-top: 18px; }
@@ -137,6 +172,12 @@
   .back { padding: 0 14px; }
   .back span:last-child:not(:only-child) { display: none; }
   .next { flex: 1; max-width: none; min-width: 0; padding: 0 14px; }
+  .wait { flex: 1; grid-template-columns: minmax(0, 1fr); gap: 4px; font-size: .9688rem; }
+  .meter { height: 8px; border-width: 1px; }
+  .nudge { bottom: 64px; padding: 0 12px; }
+  .nudge > div { padding: 14px 16px; }
+  .doorRow > * { flex: 1 1 100%; }
+  .door { padding: 20px 18px; }
   :global([data-chu="to"]) .next { gap: 6px; padding: 0 8px; font-size: .9375rem; }
 }
 /* Màn hình thấp: phần đầu trang và thanh dưới gọn lại, để thấy được nội dung của bước. */

@@ -53,7 +53,7 @@ export function ExamBuilder() {
       <div className={styles.presets} role="group" aria-label="Cỡ đề">{EXAM_PRESETS.map(p => <button key={p.id} type="button" aria-pressed={preset === p.id} onClick={() => use(p.id)}><b>{p.name}</b><span>{p.about}</span></button>)}</div>
 
       <h2 className={styles.head}>2. Sửa số câu nếu cần</h2>
-      <p className={shared.note}>Mỗi ô là số câu lấy ra, số nhỏ bên dưới là số câu đang có trong ngân hàng.</p>
+      <p className={shared.note}>Mỗi ô là số câu lấy ra, số nhỏ bên dưới là số câu đang có trong ngân hàng.<span className={styles.swipe}> Vuốt ngang bảng để thấy phần Đúng sai và Trả lời ngắn.</span></p>
       <div className={styles.wrap}><table className={styles.matrix}>
         <thead>
           <tr><th rowSpan={2} scope="col">Bài</th>{EXAM_KINDS.map(k => <th key={k.id} colSpan={3} scope="colgroup" data-kind={k.id}>{k.name}</th>)}<th rowSpan={2} scope="col">Điểm</th></tr>

@@ -97,6 +97,11 @@ fieldset:disabled .option { cursor: default; }
 .beats li { flex: 1; padding-top: 6px; border-top: 5px solid var(--border); font-size: .9062rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .beats li[data-done="true"] { border-color: var(--semantic-success); }
 .beats li[data-now="true"] { border-color: var(--text-primary); color: var(--text-primary); font-weight: 600; }
+.parts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; padding: 0; }
+.parts button { min-height: 44px; padding: 8px 14px; border: 2px solid var(--border); border-radius: 999px; background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
+.parts button:hover { border-color: var(--text-primary); }
+.parts button[aria-current="true"] { border-color: var(--text-primary); background: var(--gamma-glow); }
+.parts small { margin-right: 4px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .stop .question { margin: 0; }
 .transcript { margin-top: 14px; }
 .transcript p { max-width: 68ch; font-size: 1.0938rem; line-height: 1.75; }

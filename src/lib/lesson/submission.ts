@@ -1,6 +1,6 @@
 import type { Lesson, LessonCode, Stage } from "./types";
 import { isLessonCode } from "./types";
-import { gradablesOf, lessonGradables, requiredIds } from "./scoring";
+import { gradablesOf, lessonGradables, requiredIds, WATCHED } from "./scoring";
 
 /** Một lần nộp. Không chứa họ tên, số điện thoại hay email: học sinh dùng mã số do giáo viên phát. */
 export type Submission = {
@@ -28,11 +28,13 @@ const PREFIX = "VLHN1";
 const MAX_TEXT = 1500;
 const MAX_KEYS = 200;
 
-export function classLink(origin: string, lesson: LessonCode, stage: Stage, klass: string, deployment?: string) {
+/** free: thầy cô cho cả lớp mở bước nào cũng được, không phải làm lần lượt. */
+export function classLink(origin: string, lesson: LessonCode, stage: Stage, klass: string, deployment?: string, free = false) {
   const url = new URL(`/bai-hoc/${lesson}`, origin);
   url.searchParams.set("giai-doan", stage);
   url.searchParams.set("lop", klass);
   if (deployment) url.searchParams.set("nop", deployment);
+  if (free) url.searchParams.set("mo", "1");
   return url.href;
 }
 
@@ -209,7 +211,7 @@ export function readableRow(lesson: Lesson, submission: Submission) {
 }
 
 export type ItemStat = { id: string; prompt: string; slip: string; blockTitle: string; answered: number; wrongFirst: number; wrongLast: number; topWrong: { text: string; count: number }[] };
-export type StudentRow = { klass: string; student: string; stage: Stage; at: string; attempts: number; done: number; total: number; rightFirst: number; rightLast: number; graded: number };
+export type StudentRow = { klass: string; student: string; stage: Stage; at: string; attempts: number; done: number; total: number; rightFirst: number; rightLast: number; graded: number; film: string | null };
 
 export function summarize(lesson: Lesson, stage: Stage, latest: (Submission & { attempts: number })[]) {
   const mine = latest.filter(s => s.lesson === lesson.code && s.stage === stage);
@@ -236,6 +238,8 @@ export function summarize(lesson: Lesson, stage: Stage, latest: (Submission & { 
     const graded = items.filter(item => s.last[item.id] !== undefined);
     return {
       klass: s.klass, student: s.student, stage, at: s.at, attempts: s.attempts,
+      /** "xem": xem hết phim; "chu": đọc bản chữ thay phim; rỗng: chưa xem hết; null: phần này không có phim. */
+      film: blocks.some(block => block.type === "video") ? Object.entries(s.last).find(([id]) => id.endsWith(`.${WATCHED}`))?.[1] ?? "" : null,
       total: blocks.length,
       done: blocks.filter(block => blockDone(block, s.last)).length,
       graded: graded.length,

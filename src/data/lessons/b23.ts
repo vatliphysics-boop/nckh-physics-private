@@ -384,6 +384,6 @@ export const B23: Lesson = {
         { id: "th9", label: "Em sửa cách hiểu khi có bằng chứng" },
       ],
     },
-    { ...lecture("B23", "sau", ["YC9", "YC11"], "tr. 104–109"), extra: true },
+    { ...lecture("B23", "sau", ["YC9", "YC10", "YC11", "YC12", "YC13", "YC14", "YC15"], "tr. 104–112"), extra: true },
   ],
 };

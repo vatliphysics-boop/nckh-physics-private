@@ -18,6 +18,11 @@
 .kinds .every b { padding: 0; font-family: var(--font-display); font-weight: 800; font-size: 4.5rem; line-height: .9; }
 .kinds .every span { color: var(--text-primary); font-size: 1.0625rem; font-weight: 600; }
 
+/* Tìm theo kiểu dạy: một dải dưới các ngăn; chọn rồi thì hiện các bước của kiểu ấy */
+.kinds .byModel { grid-column: 1 / -1; padding: 6px 0 0; } .byModel h2 { margin: 0 0 12px; font-size: 1.25rem; } .kinds .byModel a { flex-direction: row; height: auto; padding: 0 16px; border: 2px solid var(--border); border-radius: 23px; } .kinds .byModel a:hover { transform: none; box-shadow: none; border-color: var(--text-primary); }
+.model { display: grid; gap: 12px; margin: 0 0 18px; padding: 16px 18px; border: 2px solid var(--text-primary); border-radius: 16px; background: #fff6df; } .model p { margin: 0; font-size: 1.0625rem; line-height: 1.55; }
+.model .ways { display: flex; flex-wrap: wrap; gap: 4px 22px; } .ways a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
+
 .library { padding-bottom: 60px; }
 /* ---------- Hàng lọc hẹp hơn: dạng, chủ đề, mức độ ---------- */
 .narrow { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; margin: 18px 0 16px; }
@@ -74,7 +79,7 @@
 .sheet > header p { margin: 0 0 2px; font-size: 1rem; color: var(--text-secondary); } .sheet > header h2 { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
 .close { flex: none; min-height: 44px; padding: 0 18px; border: 2px solid var(--text-primary); border-radius: 12px; background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
 .body { flex: 1; min-height: 0; padding: 6px 22px 14px; overflow-y: auto; font-size: 1.0625rem; }
-.usage { margin: 1em 0 0; padding-top: .8em; border-top: 1px solid var(--border); font-size: 1rem; line-height: 1.5; color: var(--text-secondary); }
+.usage { margin: 1em 0 0; padding-top: .8em; border-top: 1px solid var(--border); font-size: 1rem; line-height: 1.5; color: var(--text-secondary); } .usage p { margin: 0; } .usage ul { list-style: disc; margin: .5em 0 0; padding-left: 1.2em; display: grid; gap: .3em; } .usage a { font-weight: 600; color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
 .body [role="alert"] button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .sheet > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 22px; border-top: 2px solid var(--text-primary); background: var(--bg-surface); }
 .sheet > footer :is(button, summary) { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 2px solid var(--text-primary); border-radius: 12px; background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
@@ -106,3 +111,4 @@
   .sheet > footer :is(button, summary) { padding: 0 13px; } .turn { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .kinds a, .card, .add { transition: none; } }
+.shot[data-face] img { object-fit: cover; object-position: center 12%; }

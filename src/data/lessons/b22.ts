@@ -173,7 +173,7 @@ export const B22: Lesson = {
       ],
     },
     {
-      id: "emc2", stage: "trong", act: "2.3", period: 1, type: "cases", kind: "dong-vai", yc: ["YC5"], sgk: "tr. 100",
+      id: "emc2", stage: "trong", act: "2.3", period: 1, type: "cases", kind: "dong-vai", yc: ["YC5"], sgk: "tr. 99–100",
       title: "Ý nghĩa của hệ thức E = mc²", minutes: 18,
       lead: "Hai câu nói hay gặp trên mạng. Nhóm quyết định câu nào sai ở đâu.",
       product: "Lời sửa cho từng câu nói",
@@ -411,6 +411,6 @@ export const B22: Lesson = {
         { id: "th10", label: "Khi bí, em hỏi đúng chỗ mình vướng" },
       ],
     },
-    { ...lecture("B22", "sau", ["YC7"], "tr. 100–102"), extra: true },
+    { ...lecture("B22", "sau", ["YC4", "YC5", "YC6", "YC7"], "tr. 96–102"), extra: true },
   ],
 };

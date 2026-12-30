@@ -15,10 +15,12 @@ export const KINDS = {
   x: { name: "Làm thử với đồ dễ kiếm", shelf: "mo-phong", art: "muoi-hat", stage: "trong", minutes: 15, use: "Dùng khi thiếu máy, hoặc muốn học sinh tự tay làm." },
   i: { name: "Hình minh hoạ", shelf: "infographic", art: "nguyen-tu", stage: "trong", minutes: 3, use: "Chiếu lên, hỏi một câu, chưa giảng vội." },
   h: { name: "Thẻ hạt nhân", shelf: "infographic", art: "dung-hat-nhan", stage: "trong", minutes: 2, use: "In ra làm thẻ bài, hoặc lấy số liệu cho bài tập." },
+  y: { name: "Nhà khoa học", shelf: "infographic", art: "dong-thoi-gian", stage: "truoc", minutes: 4, use: "Hỏi lớp: người này đã làm thí nghiệm gì, vì sao kết quả ấy đáng tin?" },
   c: { name: "Chuyện lịch sử", shelf: "infographic", art: "dong-thoi-gian", stage: "truoc", minutes: 4, use: "Kể đầu giờ hoặc giữa giờ khi lớp mệt." },
   n: { name: "Câu hỏi bốn lựa chọn", shelf: "cau-hoi", art: "quiz-nhanh", stage: "trong", minutes: 2, use: "Hỏi nhanh cả lớp bằng giơ tay hoặc thẻ A, B, C, D." },
   d: { name: "Câu đúng sai", shelf: "cau-hoi", art: "quiz-nhanh", stage: "trong", minutes: 3, use: "Theo dạng câu đúng sai của đề tốt nghiệp." },
   s: { name: "Câu trả lời ngắn", shelf: "cau-hoi", art: "luyen-de", stage: "sau", minutes: 3, use: "Theo dạng câu trả lời ngắn của đề tốt nghiệp." },
+  f: { name: "Câu tự luận", shelf: "cau-hoi", art: "soan-ke-hoach", stage: "trong", minutes: 6, use: "Dùng cho phần tự luận của đề kiểm tra, hoặc cho nhóm trình bày trên bảng." },
   p: { name: "Phương trình phản ứng", shelf: "cau-hoi", art: "can-bang-n14", stage: "trong", minutes: 2, use: "Che một hạt, cho học sinh tìm số khối và điện tích." },
   l: { name: "Tìm lỗi trong lời giải", shelf: "cau-hoi", art: "so-loi", stage: "trong", minutes: 4, use: "Chiếu lời giải sai, cho nhóm chỉ ra đúng dòng sai." },
   m: { name: "Câu hỏi khởi động", shelf: "cau-hoi", art: "gui-cau-hoi", stage: "trong", minutes: 5, use: "Mở đầu tiết, để học sinh đoán và nêu lí do." },
@@ -28,8 +30,10 @@ export const KINDS = {
   t: { name: "Tình huống thực tế", shelf: "dong-vai", art: "benh-vien", stage: "trong", minutes: 8, use: "Nhóm đọc, bàn, trả lời từng câu hỏi." },
   v: { name: "Đề tài tranh luận", shelf: "dong-vai", art: "hai-mat", stage: "trong", minutes: 15, use: "Chia hai phe, mỗi ý kiến phải có căn cứ." },
   w: { name: "Nhiệm vụ nhóm", shelf: "dong-vai", art: "hoi-dong", stage: "sau", minutes: 45, use: "Giao về nhà, có sản phẩm nộp." },
+  j: { name: "Ghép, xếp, điền", shelf: "tro-choi", art: "quiz-nhanh", stage: "trong", minutes: 4, use: "Học sinh chạm để ghép, máy chấm ngay. Chiếu lên thì mời từng em lên bảng ghép." },
   g: { name: "Trò chơi", shelf: "tro-choi", art: "dau-truong", stage: "trong", minutes: 10, use: "Ôn cuối tiết hoặc đổi không khí." },
   u: { name: "Tài liệu in", shelf: "in", art: "phieu-in", stage: "trong", minutes: 10, use: "Tải về và in." },
+  q: { name: "Lời dặn, link, video", shelf: "ngoai", art: "soan-ke-hoach", stage: "truoc", minutes: 5, use: "Thầy cô tự viết hoặc dán link vào." },
   z: { name: "Trang ngoài", shelf: "ngoai", art: "nguon-ngoai", stage: "truoc", minutes: 10, use: "Mở trang của đơn vị khác, cần có mạng." },
 } satisfies Record<string, Kind>;
 export type KindId = keyof typeof KINDS;
@@ -73,6 +77,9 @@ export type Entry = {
   /** Món mở ở trang khác: hoạt động trong bài, tài liệu in, trang ngoài. */
   href?: string; shelf: Shelf;
 };
+/** Tên dạng để hiện cho người dùng. Đoạn trích từ bài giảng có lời nên gọi khác đoạn hoạt hình không lời. */
+export const kindName = ({ kind, shelf }: { kind: KindId; shelf?: Shelf | "" }) => kind === "a" && shelf === "bai-giang" ? "Đoạn bài giảng có lời" : KINDS[kind].name;
+export const kindUse = ({ kind, shelf }: { kind: KindId; shelf?: Shelf | "" }) => kind === "a" && shelf === "bai-giang" ? "Giao xem trước ở nhà, hoặc chiếu trên lớp để nghe giảng đúng một ý rồi trả lời câu hỏi." : KINDS[kind].use;
 export type RawEntry = [id: string, level: string, topic: string, art: string, title: string, about: string, href?: string, shelf?: string];
 /** Số cuối của bài: 1 là bài 21, 0 là cả chương. */
 export const lessonOf = (id: string) => id[1] === "0" ? 0 : 20 + Number(id[1]);

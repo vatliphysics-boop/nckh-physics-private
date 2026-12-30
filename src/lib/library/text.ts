@@ -1,3 +1,4 @@
+import { letterOf, matchOf } from "./match";
 import { cellText, columnDigits, sub, sup, vn, type EquationItem, type Item, type NuclideItem } from "./items";
 
 /** Một món viết ra chữ: để chép vào Word, để in phiếu, để đọc bằng máy. answer: dòng chỉ có trong bản của giáo viên. */
@@ -36,12 +37,21 @@ export function linesOf(item: Item): Line[] {
     case "n": return [{ text: item.cau }, ...item.chon.map((c, i): Line => ({ text: `${letter(i)}. ${c}`, as: "option" })), { text: `Đáp án ${letter(item.dapAn)}. ${item.giai}`, answer: true }];
     case "d": return [{ text: item.cau }, ...item.y.map((y, i): Line => ({ text: `${"abcd"[i]}) ${y.cau}`, as: "option" })), ...item.y.map((y, i): Line => ({ text: `${"abcd"[i]}) ${y.dung ? "Đúng" : "Sai"}. ${y.giai}`, answer: true }))];
     case "s": return [{ text: item.cau }, ...write(1), { text: `Đáp số: ${item.dapSo} ${item.donVi}. ${item.giai}`.replace(" . ", ". "), answer: true }];
+    case "f": { const many = item.y.length > 1, name = (i: number) => many ? `${"abcdef"[i]}) ` : "", points = (n: number) => n ? ` (${vn(n)} điểm)` : "";
+      return [...(item.de ? item.de.split("\n").map((text): Line => ({ text })) : []), ...item.y.flatMap((y, i): Line[] => [...(y.hoi ? [{ text: `${name(i)}${y.hoi}${points(y.diem)}` }] : []), ...write(many ? 3 : 6)]), ...item.y.flatMap((y, i) => y.dap.split("\n").map((text, k): Line => ({ text: `${k ? "" : name(i)}${text}`, answer: true })))]; }
+    case "j": { const { slots, options, right, parts } = matchOf(item), cards = options.map((o, i): Line => ({ text: `${letterOf(i)}. ${o}`, as: "option" })), note: Line[] = item.giai ? [{ text: item.giai, answer: true }] : [];
+      if (item.kieu === "xep") return [{ text: item.lenh }, ...options.map((o): Line => ({ text: `(…) ${o}`, as: "option" })), { text: `Thứ tự đúng: ${right.map(x => options[x]).join(" → ")}`, answer: true }, ...note];
+      if (item.kieu === "nhom") return [{ text: item.lenh }, { text: `Các nhóm: ${options.join("; ")}`, as: "note" }, ...slots.map((s): Line => ({ text: `${s}: ………………`, as: "option" })), ...options.map((o, k): Line => ({ text: `${o}: ${slots.filter((_, i) => right[i] === k).join("; ")}`, answer: true })), ...note];
+      if (item.kieu === "dien") return [{ text: item.lenh }, ...parts!.map((t, i) => i < slots.length ? `${t}(${i + 1}) …………` : t).join("").split("\n").map((text): Line => ({ text })), { text: `Từ cho sẵn: ${options.join("; ")}`, as: "note" }, { text: right.map((x, i) => `(${i + 1}) ${options[x]}`).join("; "), answer: true }, ...note];
+      return [{ text: item.lenh }, ...slots.map((s, i): Line => ({ text: `${i + 1}. ${s}`, as: "option" })), ...cards, { text: right.map((x, i) => `${i + 1} – ${letterOf(x)}`).join("; "), answer: true }, ...note]; }
     case "p": return [{ text: item.che < 0 ? "Tìm số neutron x." : "Tìm hạt còn thiếu." }, { text: hiddenEquation(item), as: "head" }, ...write(1), { text: item.pt, answer: true }, ...balanceText(item).map((text): Line => ({ text, answer: true })), { text: `${item.nho} ${energyText(item.q)}`, as: "note", answer: true }];
     case "t": return [{ text: item.ke }, ...list(item.hoi), ...write(3), { text: `Gợi ý: ${item.goiY}`, answer: true }];
     case "l": return [{ text: "Lời giải dưới đây có một chỗ sai. Tìm chỗ sai và sửa lại." }, ...item.baiLam.map((text): Line => ({ text, as: "option" })), ...write(2), { text: `Chỗ sai: ${item.loiSai}`, answer: true }, { text: `Sửa: ${item.sua}`, answer: true }];
     case "m": return [{ text: item.hoi }, ...(item.cach ? [{ text: `Cách làm: ${item.cach}`, as: "note", answer: true } as Line] : []), ...write(2), { text: `Chốt: ${item.chot}`, answer: true }];
     case "v": return [{ text: `Ủng hộ: ${item.ungHo}` }, { text: `Phản đối: ${item.phanDoi}` }, ...write(3), { text: `Điều cần kiểm chứng: ${item.kiem}`, answer: true }];
     case "c": return [{ text: `Năm ${item.nam}. ${item.ke}` }, { text: item.hoi, as: "list" }, ...write(2), { text: `Gợi ý: ${item.goiY}`, answer: true }];
+    case "q": return [...item.chu.split("\n").filter(x => x.trim()).map((text): Line => ({ text })), ...(item.link ? [{ text: item.link, as: "note" } as Line] : [])];
+    case "y": return [{ text: `${item.nam}. ${item.song}. ${item.nuoc}.${item.giai ? ` ${item.giai}.` : ""}`, as: "note" }, { text: `Đã làm gì: ${item.viec}`, as: "list" }, { text: `Làm bằng cách nào: ${item.cach}`, as: "list" }, { text: `Nhờ đó ta biết: ${item.y}`, as: "list" }, { text: item.hoi }, ...write(2), { text: `Gợi ý: ${item.goiY}`, answer: true }];
     case "x": return [{ text: `Cần có: ${item.canCo}` }, ...list(item.buoc), { text: item.hoi }, ...write(3), { text: `Chốt: ${item.chot}`, answer: true }];
     case "g": return [{ text: item.cach }, ...list(item.noiDung), { text: `Đáp án: ${item.dapAn}`, answer: true }];
     case "r": return [...item.hoi.map((text): Line => ({ text })), ...write(3), { text: `Thế nào là đạt: ${item.xem}`, answer: true }];

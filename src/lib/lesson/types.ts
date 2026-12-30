@@ -97,7 +97,7 @@ export type Block = Base & (
   /** Sổ lỗi: web liệt kê câu từng sai, học sinh chọn một câu và nói vì sao. */
   | { type: "mistakes" }
   | { type: "lab"; lab: "alpha-beta" | "one-many" | "decay-table" | "measured-table" }
-  | { type: "clip"; src: string; poster: string; captions: string; seconds: number }
+  | { type: "clip"; src: string; light: string; poster: string; captions: string; seconds: number; /** Các phần của bài giảng và giây bắt đầu. */ parts: { name: string; at: number }[] }
   | { type: "activity"; activity: CanonicalActivityKey; prompts: ReflectPrompt[] }
   | { type: "group"; tool: "mindmap" | "roleplay" | "game" }
   | { type: "infographic"; view: "rays" | "sheet" | "history"; /** Câu vận dụng vào đời sống, học sinh trả lời sau khi xem hình. */ ask: string }

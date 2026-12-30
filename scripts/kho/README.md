@@ -22,16 +22,27 @@ Các món cách nhau một dòng trống. Dòng đầu là `bài mức trang ch�
 | `chuyen-ke.txt` | Chuyện lịch sử | tên, `@` năm, `>` kể, `?` hỏi, `=` gợi ý |
 | `thuc-hanh.txt` | Làm thử | tên, `*` cần có, các dòng `-` bước, `?` hỏi, `=` chốt |
 | `tro-choi.txt` | Trò chơi | tên, `*` luật, các dòng `-` nội dung, `=` đáp án |
+| `tu-luan.txt` | Tự luận | tên, `>` đề, rồi từng ý: `? điểm \| câu hỏi`, `*` gợi ý, `=` lời giải có ghi điểm; `~ tinh kết quả \| phép tính` để máy tính lại |
+| `ghep.txt` | Ghép, xếp, điền | tên, `@` kiểu (`ghep`, `xep`, `nhom`, `dien`), `>` câu lệnh, các dòng `-` nội dung (hai vế ngăn bằng `\|`; bài điền đặt từ trong `[ ]`), `!` thẻ thừa, `=` lời nhắn |
 | `ra-ve.txt` | Phiếu ra về | tên, `?` hỏi, `=` thế nào là đạt |
 | `nhiem-vu.txt` | Nhiệm vụ nhóm | tên, `>` sản phẩm, các dòng `-` bước, `=` cách chấm |
 | `khai-niem.txt` | Thẻ khái niệm | mỗi dòng: `bài mức trang chủ-đề \| thuật ngữ \| nghĩa` |
+| `doan-phim.txt` | Đoạn phim không lời | mỗi dòng: phim, bài, mức, trang, chủ đề, từ, tới, tên, câu hỏi, gợi ý; rồi chạy `doan-phim.mjs` để cắt |
+| `trich-giang.txt` | Đoạn bài giảng có lời | mỗi dòng: bài giảng, phần thứ mấy, bài, mức, trang, chủ đề, tên, câu hỏi, gợi ý; rồi chạy `doan-phim.mjs` để cắt |
+| `mo-phong.txt` | Mô phỏng | mỗi dòng: khoá của mô phỏng (đăng kí ở `src/components/library/sims/index.tsx`), bài, mức, trang, chủ đề, hình, tên, câu hỏi trước khi chạy, gợi ý |
 | `hinh.txt` | Hình minh hoạ | mỗi dòng: tên tệp, bài, trang, chủ đề, tên, câu hỏi khi chiếu |
+
+Câu hỏi (`n`, `ds`, `so`, `tu-luan`) kèm được hình hoặc đồ thị bằng một dòng bắt đầu bằng `~`:
+
+- `~ hinh ba-tia`: hình có sẵn trong `public/minh-hoa`.
+- `~ do t (ngày) 0..40/8 | N (10⁹ hạt) 0..8/2 | X: mu 8 8 | Y: tang 8 8 | số đo: cham 0:8 8:4.1`: hai trục, rồi các đường. `mu a T` giảm một nửa sau mỗi T, `tang a T` tăng dần tới a, `p` nối các điểm, `cham` chỉ chấm điểm. Số thập phân viết bằng dấu chấm.
 
 ## Số liệu lấy từ đâu
 
 - `hat-nhan.txt` chỉ ghi điều đáng nhớ. Khối lượng, chu kì bán rã, tỉ lệ đồng vị do `hat-nhan.py` lấy từ bảng AME2020, NUBASE2020 và ICRP-107 (gói `radioactivedecay`, `periodictable`), ghi ra `hat-nhan.json`.
 - Năng lượng trong `phuong-trinh.json` do `phuong-trinh.py` tính từ cùng bảng khối lượng.
 - `so-lieu.mjs` tạo các bộ số liệu. Bộ nào do máy tính sinh ra đều ghi rõ là số liệu mô hình, không gọi là số đo.
+- `dong-vi-tu-nhien.json` là danh sách hạt nhân có trong tự nhiên, dùng cho mô phỏng Bảng hạt nhân (`src/data/kho/bang-hat-nhan.json`, do `dung.mjs` ghép ra).
 - Hình thẻ hạt nhân vẽ bằng `ve-hat-nhan.mjs`, cùng bộ hình với phim.
 
 ## Không đưa vào kho

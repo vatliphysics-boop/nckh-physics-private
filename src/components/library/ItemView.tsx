@@ -5,16 +5,20 @@ import dynamic from "next/dynamic";
 import { Art } from "@/components/lesson/Art";
 import { Rich } from "@/components/lesson/Rich";
 import type { ArtName } from "@/data/lessons/art";
-import { chartSvg } from "@/lib/library/chart";
+import { chartSvg, plotSvg } from "@/lib/library/chart";
 import { canCheck, gradeItem, isFilled } from "@/lib/library/check";
-import { cellText, columnDigits, sub, sup, type DataItem, type EquationItem, type Item, type NuclideItem } from "@/lib/library/items";
+import { ENOUGH, playedThrough } from "@/lib/library/gate";
+import { cellText, columnDigits, sub, sup, vn, type DataItem, type EquationItem, type EssayItem, type Item, type NoteItem, type NuclideItem, type Plot } from "@/lib/library/items";
 import { askedParticle, balanceText, energyText, hiddenEquation, nuclideFacts } from "@/lib/library/text";
+import { viewOf } from "@/lib/library/own";
 import styles from "./item.module.css";
+import { MatchBoard } from "./Match";
+import { ScientistCard } from "./Scientist";
 
 const SimulationView = dynamic(() => import("./SimulationView").then(m => m.SimulationView), { ssr: false, loading: () => <p>Đang mở mô phỏng…</p> });
 /** xem: thầy cô xem trước trong kho. chieu: chiếu lên lớp. lam: học sinh tự làm trên máy mình. */
 export type Mode = "xem" | "chieu" | "lam";
-type Props = { item: Item; mode: Mode; open: boolean; value?: string; onValue?: (value: string) => void; /** Hình bìa của món trong kho. */ art?: string };
+type Props = { item: Item; mode: Mode; open: boolean; value?: string; onValue?: (value: string) => void; /** Hình bìa của món trong kho. */ art?: string; /** Học sinh đã xem hết đoạn hình. */ onSeen?: () => void };
 const letter = (index: number) => "ABCD"[index];
 
 /** Phần chỉ hiện khi đã mở đáp án. */
@@ -63,6 +67,26 @@ function Equation({ item, show, value, pick }: { item: EquationItem; show: boole
   </>;
 }
 
+/** Câu có hình hoặc đồ thị: hình một bên, câu hỏi một bên. */
+function Shown({ item, children }: { item: { hinh?: string; dt?: Plot }; children: ReactNode }) {
+  if (!item.hinh && !item.dt) return children;
+  return <div className={styles.shown}>{item.dt ? <div className={styles.chart} dangerouslySetInnerHTML={{ __html: plotSvg(item.dt) }} /> : <Art name={item.hinh as ArtName} plain wide="(max-width: 760px) 92vw, 460px" />}<div>{children}</div></div>;
+}
+/** Câu tự luận: từng ý có điểm; gợi ý mở riêng, lời giải hiện khi mở đáp án. */
+const PART = " ‖ ";
+function Essay({ item, show, mode, value, pick }: { item: EssayItem; show: boolean; mode: Mode; value?: string; pick: (value: string) => void }) {
+  const many = item.y.length > 1, mine = (value ?? "").split(PART), write = (i: number, text: string) => pick(item.y.map((_, k) => k === i ? text.replaceAll(PART.trim(), "") : mine[k] ?? "").join(PART));
+  return <>
+    {item.de && item.de.split("\n").map((line, i) => <Tale key={i}>{line}</Tale>)}
+    <ol className={styles.essay} data-many={many || undefined}>{item.y.map((y, i) => <li key={i}>
+      {y.hoi && <p><Rich text={y.hoi} />{!!y.diem && <span className={styles.points}> {vn(y.diem)} điểm</span>}</p>}
+      {y.goi && !show && mode !== "chieu" && <details><summary>Gợi ý</summary><p><Rich text={y.goi} /></p></details>}
+      {mode === "lam" && <label className={styles.write}><span className={many ? "sr-only" : undefined}>{many ? `Bài làm ý ${"abcdef"[i]}` : "Bài làm của em"}</span><textarea rows={many ? 2 : 4} maxLength={1500} value={mine[i] ?? ""} onChange={event => write(i, event.target.value)} /></label>}
+      {show && <div className={styles.why}>{y.dap.split("\n").map((line, k) => <p key={k}><Rich text={line} /></p>)}</div>}
+    </li>)}</ol>
+  </>;
+}
+
 /** Thẻ hạt nhân: mặt trước là hình và kí hiệu, mặt sau là số liệu. */
 function NuclideCard({ item }: { item: NuclideItem }) {
   return <div className={styles.nuclide}>
@@ -91,10 +115,22 @@ function DataSet({ item, show, mode }: { item: DataItem; show: boolean; mode: Mo
     {mode === "xem" && !show && <p className={styles.small}>Lời giải mở bằng nút Hiện đáp án.</p>}
   </>;
 }
-const Steps = ({ lines, ordered = true }: { lines: string[]; ordered?: boolean }) => ordered ? <ol className={styles.questions}>{lines.map(line => <li key={line}><Rich text={line} /></li>)}</ol> : <ul className={styles.bullets}>{lines.map(line => <li key={line}><Rich text={line} /></li>)}</ul>;
+const Steps = ({ lines, ordered = true }: { lines: string[]; ordered?: boolean }) => ordered ? <ol className={styles.questions}>{lines.map(line => <li key={line}><Rich text={line} /></li>)}</ol> : <ul className={styles.bullets} data-many={lines.length > 5 || undefined}>{lines.map(line => <li key={line}><Rich text={line} /></li>)}</ul>;
 const Tale = ({ children }: { children: string }) => <p className={styles.story}><Rich text={children} /></p>;
 const Ask = ({ children }: { children: string }) => <h3 className={styles.ask}><Rich text={children} /></h3>;
 
+/** Lời dặn của thầy cô, kèm video hoặc hình hiện ngay trong bài, hoặc nút mở trang khác. */
+function Note({ item, mode, onSeen }: { item: NoteItem; mode: Mode; onSeen?: () => void }) {
+  const view = item.link ? viewOf(item.link) : null;
+  return <>
+    {item.chu.split("\n").filter(x => x.trim()).map((line, i) => <Tale key={i}>{line}</Tale>)}
+    {view?.as === "video" && <div className={styles.embed}><iframe src={view.src} title={item.ten || "Video thầy cô gửi"} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /></div>}
+    {/* eslint-disable-next-line @next/next/no-img-element -- hình thầy cô dán từ trang khác */}
+    {view?.as === "hinh" && <img className={styles.pasted} src={view.src} alt={item.ten} referrerPolicy="no-referrer" />}
+    {view?.as === "trang" && view.src && <p className={styles.workBar}><a className={styles.check} href={view.src} target="_blank" rel="noreferrer" onClick={onSeen}>Mở ra làm</a><span className={styles.small}>{new URL(view.src).hostname}</span></p>}
+    {view?.as === "video" && mode === "lam" && <div className={styles.workBar}><button type="button" className={styles.check} onClick={onSeen}>Em xem xong rồi</button></div>}
+  </>;
+}
 /** Nội dung một món. Phần cần học sinh nghĩ luôn hiện trước, đáp án chỉ mở khi open. */
 export function ItemBody({ art, ...props }: Props) {
   /* Món chỉ có chữ thì đặt hình bìa bên cạnh; điện thoại không đủ chỗ nên không hiện và cũng không tải hình. */
@@ -102,12 +138,14 @@ export function ItemBody({ art, ...props }: Props) {
   return side ? <div className={`${styles.root} ${styles.beside}`}><div><Body {...props} /></div><Art name={art as ArtName} plain wide="(max-width: 760px) 1px, 420px" /></div> : <div className={styles.root}><Body {...props} /></div>;
 }
 const PICTURED = "mtcxgw";
-function Body({ item, mode, open: show, value, onValue }: Props) {
+function Body({ item, mode, open: show, value, onValue, onSeen }: Props) {
   const pick = onValue ?? (() => {});
   switch (item.loai) {
-    case "n": return <Choices item={item} show={show} value={value} pick={pick} />;
-    case "d": return <TrueFalse item={item} show={show} value={value} pick={pick} />;
-    case "s": return <NumberAnswer item={item} show={show} value={value} pick={pick} />;
+    case "n": return <Shown item={item}><Choices item={item} show={show} value={value} pick={pick} /></Shown>;
+    case "d": return <Shown item={item}><TrueFalse item={item} show={show} value={value} pick={pick} /></Shown>;
+    case "s": return <Shown item={item}><NumberAnswer item={item} show={show} value={value} pick={pick} /></Shown>;
+    case "f": return <Shown item={item}><Essay item={item} show={show} mode={mode} value={value} pick={pick} /></Shown>;
+    case "j": return <><MatchBoard item={item} show={show} value={value} pick={pick} />{item.giai && <Answer show={show}><p><Rich text={item.giai} /></p></Answer>}</>;
     case "p": return <Equation item={item} show={show} value={value} pick={pick} />;
     case "h": return <NuclideCard item={item} />;
     case "b": return <DataSet item={item} show={show} mode={mode} />;
@@ -116,33 +154,36 @@ function Body({ item, mode, open: show, value, onValue }: Props) {
     case "m": return <><Ask>{item.hoi}</Ask>{item.cach && mode !== "lam" && <p className={styles.note}><b>Cách làm:</b> <Rich text={item.cach} /></p>}<Answer show={show} label="Chốt lại"><p><Rich text={item.chot} /></p></Answer></>;
     case "v": return <><div className={styles.sides}><section><h4>Bên ủng hộ</h4><p><Rich text={item.ungHo} /></p></section><section><h4>Bên phản đối</h4><p><Rich text={item.phanDoi} /></p></section></div><Answer show={show} label="Điều cần kiểm chứng"><p><Rich text={item.kiem} /></p></Answer></>;
     case "c": return <><p className={styles.year}>{item.nam}</p><Tale>{item.ke}</Tale><Ask>{item.hoi}</Ask><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></>;
+    case "q": return <Note item={item} mode={mode} onSeen={onSeen} />;
+    case "y": return <ScientistCard who={item}><Ask>{item.hoi}</Ask><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></ScientistCard>;
     case "x": return <><p className={styles.note}><b>Cần có:</b> <Rich text={item.canCo} /></p><Steps lines={item.buoc} /><Ask>{item.hoi}</Ask><Answer show={show} label="Chốt lại"><p><Rich text={item.chot} /></p></Answer></>;
     case "g": return <><Tale>{item.cach}</Tale><Steps lines={item.noiDung} ordered={false} /><Answer show={show} label="Đáp án"><p><Rich text={item.dapAn} /></p></Answer></>;
     case "r": return <>{item.hoi.map(ask => <Ask key={ask}>{ask}</Ask>)}{mode !== "lam" && <Answer show={show} label="Thế nào là đạt"><p><Rich text={item.xem} /></p></Answer>}</>;
     case "w": return <><p className={styles.note}><b>Sản phẩm:</b> <Rich text={item.sanPham} /></p><Steps lines={item.buoc} /><Answer show={show || mode === "lam"} label="Cách chấm"><p><Rich text={item.cham} /></p></Answer></>;
     case "k": return <><p className={styles.term}><Rich text={item.ten} /></p><Answer show={show}><p className={styles.meaning}><Rich text={item.nghia} /></p></Answer></>;
     case "i": return <figure className={styles.picture}><Art name={item.hinh as ArtName} eager wide="(max-width: 700px) 92vw, 900px" /><figcaption><Ask>{item.hoi}</Ask></figcaption></figure>;
-    case "a": return <figure className={styles.picture}><video src={item.tep} poster={item.tep.replace(".mp4", ".webp")} autoPlay muted loop playsInline controls aria-label={item.ten} /><figcaption><Ask>{item.hoi}</Ask><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></figcaption></figure>;
-    case "o": return <><Ask>{item.hoi}</Ask><SimulationView name={item.moPhong} /><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></>;
+    case "a": return <figure className={styles.picture}><video src={item.tep} poster={item.tep.replace(".mp4", ".webp")} autoPlay={!item.loi} muted={!item.loi} loop={!item.loi && mode !== "lam"} playsInline controls aria-label={item.ten} onEnded={onSeen && (event => { const film = event.currentTarget; if (playedThrough(film.played, film.duration)) onSeen(); })}>{item.loi && <track kind="captions" srcLang="vi" label="Tiếng Việt" src={item.tep.replace(".mp4", ".vtt")} />}</video><figcaption><Ask>{item.hoi}</Ask><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></figcaption></figure>;
+    case "o": return <div className={styles.trial}><Ask>{item.hoi}</Ask><div className={styles.lab}><SimulationView name={item.moPhong} /></div><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></div>;
   }
 }
 /** Loại món có phần đáp án để giấu đi. */
-export const hasAnswer = (item: Item) => item.loai !== "h" && item.loai !== "i";
+export const hasAnswer = (item: Item) => item.loai !== "h" && item.loai !== "i" && item.loai !== "q";
 
 /** Học sinh tự làm: câu có đáp án thì bấm Kiểm tra, câu mở thì viết vài dòng rồi mới xem gợi ý. */
-export function ItemWork({ item, art, value, first, onValue, onCheck }: { item: Item; art?: string; value?: string; first?: string; onValue: (value: string) => void; onCheck: (value: string) => void }) {
+export function ItemWork({ item, art, value, first, onValue, onCheck, onSeen }: { item: Item; art?: string; value?: string; first?: string; onValue: (value: string) => void; onCheck: (value: string) => void; onSeen?: () => void }) {
   const [shown, setShown] = useState(false), checked = first !== undefined, score = gradeItem(item, value);
   if (canCheck(item)) return <>
     <ItemBody item={item} mode="lam" open={shown} value={value} onValue={next => { setShown(false); onValue(next); }} />
     <div className={styles.workBar}>{!shown && <button type="button" className={styles.check} disabled={!isFilled(item, value)} onClick={() => { if (value !== undefined && !checked) onCheck(value); setShown(true); }}>Kiểm tra</button>}
-      {shown && <p className={styles.verdict} data-state={score === 1 ? "right" : "wrong"} role="status">{score === 1 ? "Đúng rồi." : item.loai === "d" && score ? "Đúng một phần, xem lại các ý còn sai." : "Chưa đúng. Em đọc lời giải rồi làm lại một lần."}</p>}</div>
+      {shown && <p className={styles.verdict} data-state={score === 1 ? "right" : "wrong"} role="status">{score === 1 ? "Đúng rồi." : (item.loai === "d" || item.loai === "j") && score ? "Đúng một phần, xem lại các ý còn sai." : "Chưa đúng. Em đọc lời giải rồi làm lại một lần."}</p>}</div>
   </>;
+  if (item.loai === "q") return <ItemBody item={item} mode="lam" open={false} onSeen={onSeen} />;
   if (item.loai === "h" || item.loai === "i" && !item.hoi) return <ItemBody item={item} mode="lam" open={false} />;
   if (item.loai === "k") return <><ItemBody item={item} mode="lam" open={shown} /><div className={styles.workBar}><button type="button" className={styles.check} onClick={() => setShown(!shown)}>{shown ? "Úp thẻ lại" : "Lật thẻ"}</button></div></>;
-  const long = item.loai === "w" || item.loai === "g", enough = (value ?? "").trim().length >= 10;
+  const long = item.loai === "w" || item.loai === "g", enough = (value ?? "").replaceAll(PART, "").trim().length >= ENOUGH, essay = item.loai === "f";
   return <>
-    <ItemBody item={item} art={art} mode="lam" open={shown} />
-    {!long && <label className={styles.write}><span>Ý của em</span><textarea rows={3} maxLength={1500} value={value ?? ""} onChange={event => onValue(event.target.value)} /></label>}
-    {hasAnswer(item) && item.loai !== "r" && item.loai !== "w" && <div className={styles.workBar}><button type="button" className={styles.check} disabled={!shown && !long && !enough} onClick={() => setShown(!shown)}>{shown ? "Cất gợi ý" : "Xem gợi ý"}</button>{!shown && !long && !enough && <span className={styles.small}>Viết ý của em trước, gợi ý sẽ mở ra.</span>}</div>}
+    <ItemBody item={item} art={art} mode="lam" open={shown} value={essay ? value : undefined} onValue={essay ? onValue : undefined} onSeen={onSeen} />
+    {!long && !essay && <label className={styles.write}><span>Ý của em</span><textarea rows={3} maxLength={1500} value={value ?? ""} onChange={event => onValue(event.target.value)} /></label>}
+    {hasAnswer(item) && item.loai !== "r" && item.loai !== "w" && <div className={styles.workBar}><button type="button" className={styles.check} disabled={!shown && !long && !enough} onClick={() => setShown(!shown)}>{essay ? shown ? "Cất lời giải" : "Xem lời giải" : shown ? "Cất gợi ý" : "Xem gợi ý"}</button>{!shown && !long && !enough && <span className={styles.small}>{essay ? "Viết bài làm trước, lời giải sẽ mở ra." : "Viết ý của em trước, gợi ý sẽ mở ra."}</span>}</div>}
   </>;
 }

@@ -221,6 +221,7 @@ const NGUOI = {
   ein: { ao: "#7a5fc4", trong: "#ffffff", toc: "bu", mauToc: "#f1eef6", rau: "ria", mauRau: "#d9d4e2", mauMay: "#b9b3c6" },
   tt: { ao: "#b5834a", trong: "#fff6e6", ca: "#7a3b2e", toc: "re", mauToc: "#4a3226", mu: "tham tu", mauMu: "#8a5a34" },
   hs: { ao: "#f5f8ff", co: "#ffffff", toc: "dai", mauToc: "#2a2230", kep: "#ff6f91" },
+  co: { ao: "#e4607a", co: "#ffffff", toc: "dai", mauToc: "#4a2c2a" },
   bs: { ao: "#ffffff", trong: "#7fd3e0", toc: "bui", mauToc: "#3a2a2e", kinh: true, ongnghe: true },
   ks: { ao: "#ff8a3c", trong: "#2f4a7a", toc: "ngan", mauToc: "#2a2230", mu: "bao ho", mauMu: "#ffd23f", phanquang: true },
   thay: { ao: "#2f7df0", co: "#ffffff", toc: "ngan", mauToc: "#2b2230", kinh: true },

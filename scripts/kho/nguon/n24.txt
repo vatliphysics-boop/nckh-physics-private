@@ -1,7 +1,7 @@
 B 114 nha-may
 Bộ phận chính của nhà máy điện hạt nhân, nơi xảy ra phân hạch, là
 + lò phản ứng hạt nhân
-- bộ ngưng tụ hơi
+- bộ ngưng tụ hơi nước
 - tháp làm mát
 - máy phát điện
 = Nhiệt sinh ra trong lò được dùng để tạo hơi nước quay tua-bin.
@@ -226,7 +226,7 @@ V 117 cong-nghiep
 Muốn tìm chỗ rò của một ống nước ngầm, nên pha vào nước một đồng vị phát tia
 + γ, có chu kì bán rã vài giờ tới vài ngày
 - α, có chu kì bán rã vài nghìn năm
-- γ, có chu kì bán rã vài nghìn năm
+- γ, có chu kì bán rã vài trăm tới vài nghìn năm
 - α, có chu kì bán rã vài giây
 = Tia γ xuyên qua đất tới máy dò; chu kì ngắn để phóng xạ mau hết sau khi đo xong.
 
@@ -253,3 +253,339 @@ Khi bàn về điện hạt nhân, câu nào là một căn cứ có thể kiể
 - Ai phản đối điện hạt nhân đều chưa hiểu vấn đề
 - Điện hạt nhân nghe tên đã thấy rất đáng sợ
 = Căn cứ là điều kiểm tra được bằng số liệu hoặc nguồn tin cậy, không phải cảm xúc hay lời chê bai.
+
+B 114 nha-may
+Hai dấu hỏi trong hình lần lượt là
+~ hinh nha-may
++ tua-bin và máy phát điện
+- lò phản ứng và bộ sinh hơi
+- bộ ngưng tụ và tháp làm mát
+- máy bơm và lò phản ứng
+= Hơi nước làm quay tua-bin, tua-bin kéo máy phát điện.
+
+B 115 nha-may
+Các thanh sẫm màu thả từ trên xuống trong hình là
+~ hinh lo-phan-ung
++ thanh điều khiển
+- thanh nhiên liệu
+- ống dẫn hơi nước
+- dây dẫn điện
+= Thanh điều khiển hấp thụ neutron. Thả càng sâu thì phân hạch càng chậm.
+
+V 114 nha-may
+Nhà máy trong hình phát 1 400 MW điện với hiệu suất 35%. Chỗ dấu hỏi ở lò phải ghi
+~ hinh cong-suat
++ 4 000 MW
+- 490 MW
+- 1 890 MW
+- 2 600 MW
+= 1 400 : 0,35 = 4 000 MW.
+
+H 115 nha-may
+Chất làm chậm trong lò phản ứng có tác dụng
++ làm neutron chậm lại để dễ gây phân hạch
+- làm các thanh nhiên liệu nguội đi thật nhanh
+- làm uranium phân rã chậm hơn bình thường
+- làm tua-bin quay chậm lại khi thừa điện
+= Uranium-235 bắt neutron chậm dễ hơn neutron nhanh nhiều lần.
+
+H 114 nha-may
+Nước trong chu trình thứ nhất nóng hơn 300 °C mà không sôi, vì nước ấy
++ được giữ ở áp suất rất cao
+- có pha rất nhiều muối
+- chảy quá nhanh qua lò
+- không chạm vào nhiên liệu
+= Áp suất càng cao thì nhiệt độ sôi càng cao, giống như trong nồi áp suất.
+
+H 114 nha-may
+Hiệu suất của nhà máy điện hạt nhân khoảng 35%. Khoảng 65% năng lượng còn lại
++ thành nhiệt thải ra môi trường
+- nằm lại trong nhiên liệu đã dùng
+- bị thanh điều khiển hấp thụ hết
+- biến thành khối lượng của lò
+= Vì vậy nhà máy cần nhiều nước làm mát.
+
+H 115 nha-may
+Nhiên liệu vừa lấy ra khỏi lò được ngâm trong bể nước nhiều năm. Nước có tác dụng
++ làm nguội và cản bớt tia
+- hoà tan hết chất phóng xạ
+- làm chất phóng xạ mau hết
+- rửa sạch lớp uranium thừa
+= Nhiên liệu mới lấy ra vẫn toả nhiệt và phát tia rất mạnh.
+
+H 114 nha-may
+Tàu ngầm hạt nhân lặn được nhiều tháng mà không cần nổi lên lấy không khí cho lò, vì phân hạch
++ không cần oxygen
+- tự sinh ra oxygen
+- dùng nước biển làm nhiên liệu
+- không toả ra nhiệt
+= Phân hạch không phải phản ứng cháy nên không cần không khí.
+
+H 116 y-hoc
+Trong dược chất phóng xạ, đồng vị được gắn vào một phân tử được chọn kĩ, để
++ thuốc tới đúng cơ quan cần xem
+- tia phát ra mạnh gấp nhiều lần
+- chu kì bán rã của đồng vị dài ra
+- thuốc có màu cho dễ nhìn thấy
+= Phân tử quyết định thuốc đi đâu, đồng vị cho biết thuốc đang ở đâu.
+
+H 116 y-hoc
+Thuốc FDG dùng khi chụp PET là một loại đường có gắn fluorine-18. Trên hình, khối u thường hiện sáng, vì tế bào ung thư
++ hấp thụ nhiều đường hơn
+- tự phát ra tia γ rất mạnh
+- phản xạ ánh sáng tốt hơn
+- lạnh hơn các tế bào khác
+= Chỗ nào gom nhiều thuốc thì phát ra nhiều tia hơn.
+
+V 116 y-hoc
+So với chụp X-quang, chụp bằng dược chất phóng xạ cho bác sĩ biết thêm
++ cơ quan đang hoạt động ra sao
+- hình dạng của xương rõ hơn
+- màu sắc thật của các cơ quan
+- nhóm máu của người bệnh
+= X-quang cho thấy hình dạng, dược chất phóng xạ cho thấy máu, thuốc đi tới đâu và nhanh hay chậm.
+
+V 117 y-hoc
+Thuốc Xofigo chứa radium-223 phát tia α, dùng khi ung thư đã lan vào xương. Tia α hợp với việc này vì nó
++ chỉ phá huỷ tế bào ở ngay cạnh thuốc
+- xuyên qua toàn bộ cơ thể người bệnh
+- thoát được ra ngoài cho máy ghi hình
+- không làm ion hoá tế bào nào cả
+= Radium tới xương giống như calcium, tia α tác dụng trong khoảng chưa tới một phần mười milimét.
+
+H 117 y-hoc
+Người vừa uống iodine-131 để chữa bệnh phải tránh ôm trẻ nhỏ vài ngày, vì
++ trong người họ còn chất phóng xạ
+- bệnh ung thư có thể lây sang trẻ
+- họ rất dễ bị cảm lạnh lúc này
+- mùi thuốc làm trẻ khó chịu
+= Khác với người chụp X-quang, họ mang chất phóng xạ trong người cho tới khi nó phân rã và được thải bớt.
+
+B 113 an-toan
+Nhân viên khoa xạ trị đeo một liều kế nhỏ trên áo để
++ biết mình đã nhận bao nhiêu tia
+- chặn bớt tia chiếu vào người
+- phát tia để kiểm tra máy
+- báo giờ hết ca làm việc
+= Liều được cộng dồn và kiểm tra định kì để không vượt giới hạn 20 mSv mỗi năm.
+
+H 118 sinh-hoc
+Chiếu xạ diệt được vi khuẩn mà thực phẩm hầu như không nóng lên. Nhờ vậy có thể khử khuẩn cho
++ trái cây tươi và gia vị khô
+- chỉ các món đã nấu chín
+- chỉ các loại nước ngọt có gas
+- riêng thực phẩm đóng hộp sắt
+= Những thứ này không đun nóng được vì sẽ mất độ tươi hoặc mất mùi.
+
+V 117 sinh-hoc
+Muốn biết cây hút phân qua lá hay qua rễ nhanh hơn, cách nào hợp lí nhất?
++ Dùng phân có phosphorus-32 rồi dò tia trong cây
+- Cân cả cây trước và sau khi bón phân một ngày
+- Nhuộm màu cho rễ rồi chờ lá cây đổi màu theo
+- Chiếu tia γ vào ruộng rồi đếm số lá mọc thêm
+= Bón cho hai nhóm cây, một nhóm qua lá, một nhóm qua rễ, rồi so thời điểm tia xuất hiện ở thân.
+
+B 117 cong-nghiep
+Người ta mang nguồn γ tới công trường đường ống dẫn khí để
++ tìm chỗ rỗng trong mối hàn
+- làm khí cháy mạnh hơn
+- hàn nối hai đoạn ống
+- làm thép cứng thêm
+= Tia γ xuyên qua thép và để lại hình trên phim, giống như chụp X-quang cho đường ống.
+
+V 117 cong-nghiep
+Chụp mối hàn bằng tia γ, chỗ bị rỗng hiện lên trên phim
++ đậm hơn, vì tia đi qua nhiều hơn
+- nhạt hơn, vì tia bị giữ lại nhiều hơn
+- như các chỗ khác, vì thép không cản tia
+- có màu đỏ, vì chỗ rỗng nóng hơn
+= Chỗ rỗng ít kim loại nên cản tia ít hơn, phim nhận nhiều tia hơn.
+
+V 117 cong-nghiep
+Nước mưa mới có một lượng tritium nhất định (chu kì bán rã 12,3 năm). Nước giếng sâu chỉ có 1/4 lượng ấy. Nước đã ngấm xuống đất khoảng
++ 25 năm
+- 12 năm
+- 49 năm
+- 100 năm
+= Còn 1/4 là hai chu kì: 2 × 12,3 ≈ 25 năm. Cách này giúp biết nguồn nước ngầm được bổ sung nhanh hay chậm.
+
+H 115 nha-may
+Điện hạt nhân vẫn có một ít phát thải CO₂ nếu tính cả vòng đời, chủ yếu ở khâu
++ khai thác quặng và xây dựng
+- phân hạch trong lõi lò
+- hơi nước quay tua-bin
+- cất giữ nhiên liệu đã dùng
+= Máy đào, xe chở, xi măng, thép đều thải CO₂. Riêng phân hạch thì không.
+
+V 115 nha-may
+Sau vài năm phải thay thanh nhiên liệu dù trong thanh vẫn còn một ít uranium-235, vì
++ uranium-235 đã quá ít, lại có thêm chất hút neutron
+- uranium-235 còn lại đã biến thành than chì
+- thanh nhiên liệu đã nguội hẳn, không nóng lại được
+- vỏ thanh đã đổi màu nên nước không chảy qua được
+= Một số mảnh phân hạch hấp thụ neutron rất mạnh, làm phản ứng khó duy trì.
+
+H 116 nha-may
+Ở Fukushima năm 2011, lò đã dừng phân hạch mà nhiên liệu vẫn nóng chảy, vì
++ mất điện nên không bơm được nước làm mát
+- các thanh điều khiển bị rút hết ra ngoài
+- nước biển làm uranium phân hạch mạnh hơn
+- thanh nhiên liệu bị cháy trong không khí
+= Các mảnh phân hạch vẫn phân rã và toả nhiệt nhiều ngày sau khi lò dừng.
+
+B 115 y-hoc
+Lò phản ứng nghiên cứu ở Đà Lạt chủ yếu dùng để
++ sản xuất dược chất phóng xạ và nghiên cứu
+- cung cấp điện cho các tỉnh Tây Nguyên
+- làm giàu uranium cho các nước khác
+- xử lí rác thải sinh hoạt của thành phố
+= Công suất của lò chỉ 500 kW, quá nhỏ để phát điện nhưng đủ neutron để làm thuốc.
+
+V 117 cong-nghiep
+Máy báo khói có một nguồn α rất yếu làm không khí trong máy dẫn điện. Khi có khói thì máy kêu, vì khói
++ làm dòng điện trong máy giảm xuống
+- làm nguồn α phát tia mạnh hơn hẳn
+- phát ra tia γ mà máy thu được
+- làm nóng chảy một dây dẫn nhỏ
+= Hạt khói giữ các ion lại nên ít điện tích đi qua hơn, mạch điện nhận ra và báo động.
+
+B 118 sinh-hoc
+Nhiều nước chỉ nhập trái cây tươi đã chiếu xạ, chủ yếu để
++ côn trùng gây hại không theo vào nước họ
+- trái cây có vị ngọt hơn khi tới nơi
+- vỏ trái cây cứng hơn, khó bị dập
+- trái cây chín đều cùng một lúc
+= Một ổ trứng sâu lọt vào có thể gây hại cho cả vùng trồng trọt.
+
+V 116 y-hoc
+Đồ thị cho độ phóng xạ của một ống thuốc. Mỗi lần chụp cần ít nhất 200 MBq. Ống thuốc dùng được tới khoảng
+~ do t (giờ) 0..24/3 | H (MBq) 0..800/100 | mu 800 6
++ 12 giờ sau khi pha
+- 6 giờ sau khi pha
+- 18 giờ sau khi pha
+- 24 giờ sau khi pha
+= Kẻ ngang ở mức 200 MBq, gặp đường cong lúc 12 giờ.
+
+V 115 nha-may
+Mỗi kilôoát giờ điện hạt nhân thay cho điện than giúp giảm khoảng 0,80 kg CO₂. Nhà dùng 250 kWh mỗi tháng thì mỗi năm giảm được
++ 2,4 tấn CO₂
+- 0,20 tấn CO₂
+- 24 tấn CO₂
+- 240 tấn CO₂
+= 250 × 12 × 0,80 = 2 400 kg.
+
+B 114 nha-may
+Cột trắng bốc lên từ tháp trong hình là
+~ hinh thap-lam-mat
++ hơi nước ngưng tụ
+- khói do đốt uranium
+- khí phóng xạ của lò
+- khí CO₂ thải ra
+= Tháp làm mát cho nước bay hơi để lấy bớt nhiệt. Phân hạch không sinh ra khói.
+
+H 118 sinh-hoc
+Trái xoài đi ra khỏi buồng chiếu tia γ thì
+~ hinh trai-cay
++ không phát tia phóng xạ
+- phát tia γ trong vài giờ
+- phát tia γ suốt vài năm
+- phải để nguội mới an toàn
+= Tia γ chỉ đi qua trái xoài, không biến nó thành chất phóng xạ.
+
+H 116 y-hoc
+Máy trong hình ghi được ảnh quả tim nhờ tia nào phát ra từ thuốc?
+~ hinh chup-tim
++ Tia γ
+- Tia α
+- Tia β⁻
+- Tia hồng ngoại
+= Chỉ tia γ mới đi qua được mô và ra tới máy ở bên ngoài.
+
+H 116 y-hoc
+Vì sao trong hình thuốc tập trung ở cổ chứ không ở tay hay chân?
+~ hinh tuyen-giap
++ Tuyến giáp thu lấy iodine
+- Cổ là nơi tiêm thuốc vào
+- Iodine nặng nên bị giữ lại
+- Máu không chảy xuống dưới
+= Tuyến giáp cần iodine để tạo hormone, không phân biệt được iodine thường và iodine-131.
+
+V 115 nha-may
+Trong nhiều lò phản ứng, nước vừa tải nhiệt vừa làm chậm neutron. Nếu lò mất nước thì phản ứng dây chuyền
++ yếu đi vì neutron không được làm chậm
+- mạnh lên vì không còn gì cản neutron
+- vẫn giữ nguyên như khi có đủ nước
+- chuyển sang phản ứng tổng hợp hạt nhân
+= Đây là một đặc điểm an toàn. Tuy vậy nhiên liệu vẫn nóng do các mảnh phân hạch, nên vẫn phải bơm nước vào làm mát.
+
+V 114 nha-may
+Áp suất không khí trong vòm bảo vệ được giữ thấp hơn bên ngoài một chút, để
++ có khe hở thì khí chỉ lọt vào, không lọt ra
+- nhân viên bên trong hít thở dễ dàng hơn
+- nước trong lò sôi ở nhiệt độ thấp hơn
+- vòm nhẹ bớt nên đỡ đè nặng lên nền đất
+= Không khí luôn đi từ nơi áp suất cao sang nơi áp suất thấp.
+
+B 117 y-hoc
+“Dao gamma” dùng trong bệnh viện là
++ nhiều chùm tia γ cùng chiếu vào một điểm
+- con dao mổ được khử trùng bằng tia γ
+- con dao có lưỡi làm bằng kim loại phóng xạ
+- máy chụp cho thấy hình của các con dao
+= Mỗi chùm đều yếu, chỉ chỗ chúng gặp nhau mới nhận đủ liều để diệt khối u.
+
+V 117 y-hoc
+Đặt những hạt phóng xạ nhỏ ngay trong khối u có lợi vì
++ ra xa vài xentimét liều đã giảm rất nhiều
+- hạt phóng xạ càng gần khối u càng lâu hết
+- khối u hút hết tia nên không cần tính liều
+- hạt phóng xạ chỉ phát tia khi gặp tế bào bệnh
+= Liều giảm theo bình phương khoảng cách nên mô lành ở xa nhận rất ít.
+
+H 116 y-hoc
+Máy PET thường ghép chung với máy chụp cắt lớp, vì
++ một máy cho biết hoạt động, một máy cho biết vị trí
+- hai máy dùng chung một nguồn phóng xạ cho đỡ tốn
+- máy chụp cắt lớp làm thuốc phóng xạ mau hết hơn
+- máy PET không chạy được nếu đứng riêng một mình
+= Ghép hai hình lại, bác sĩ biết chỗ bất thường nằm chính xác ở đâu.
+
+V 116 y-hoc
+Trước khi chụp PET bằng thuốc FDG, người bệnh phải nhịn ăn vài giờ, vì
++ đường trong máu sẽ tranh chỗ với thuốc
+- thức ăn làm fluorine-18 phân rã nhanh hơn
+- thức ăn trong dạ dày chặn hết tia γ lại
+- máy PET không chịu được mùi thức ăn
+= FDG là một loại đường. Máu có nhiều đường thì tế bào ung thư hấp thụ ít thuốc hơn, hình kém rõ.
+
+V 117 cong-nghiep
+Hai bên một thùng sữa kín đặt nguồn γ và máy đếm ở cùng độ cao. Khi rót sữa, số đếm bỗng giảm mạnh lúc
++ mực sữa vừa dâng tới ngang nguồn
+- sữa vừa chạm tới đáy của thùng
+- thùng đã đầy sữa được một giờ
+- máy rót vừa mới được bật lên
+= Sữa cản tia nhiều hơn không khí. Nhờ vậy biết mực sữa mà không phải mở thùng.
+
+V 114 nha-may
+Nhà máy điện 1 200 MW chạy 90% thời gian trong năm (8 760 giờ). Mỗi năm nhà máy phát khoảng
++ 9,5 tỉ kWh
+- 0,95 tỉ kWh
+- 10,5 triệu kWh
+- 95 tỉ kWh
+= 1,2·10⁶ kW × 8 760 h × 0,90 ≈ 9,5·10⁹ kWh.
+
+B 114 nha-may
+Một viên nhiên liệu nhỏ bằng đầu ngón tay cho năng lượng bằng khoảng
++ một tấn than
+- một thìa than
+- một kilôgam than
+- một nghìn tấn than
+= Viên nặng chừng 7 g, chỉ vài phần trăm là uranium-235.
+
+V 117 sinh-hoc
+Thí nghiệm theo dõi phân bón kéo dài 50 ngày. Phosphorus-32 có chu kì 14 ngày, phosphorus-33 có chu kì 25 ngày. Chọn phosphorus-33 vì cuối đợt
++ còn 25% để đo, thay vì khoảng 8%
+- còn 50% để đo, thay vì khoảng 25%
+- còn 8% để đo, thay vì khoảng 25%
+- cả hai đều hết, chọn loại nào cũng được
+= 50 ngày là 2 chu kì của phosphorus-33 và khoảng 3,6 chu kì của phosphorus-32.

@@ -263,6 +263,6 @@ export const B25: Lesson = {
         { id: "th9", label: "Em đổi cách học khi cách cũ không hiệu quả" },
       ],
     },
-    { ...lecture("B25", "sau", ["YC11"], "Bảng 25.1, tr. 121"), extra: true },
+    { ...lecture("B25", "sau", ["YC4", "YC11", "YC12"], "tr. 119–121"), extra: true },
   ],
 };

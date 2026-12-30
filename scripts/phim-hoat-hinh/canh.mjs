@@ -51,7 +51,7 @@ function stateAt(scene, T) {
   const since = key => { const at = typeof key === "number" ? scene.lines[key]?.start : scene.cues[key]; return at === undefined ? NEVER : T - at; };
   const speaking = scene.lines.find(l => T >= l.start && T < l.end);
   return {
-    t, T, d: scene.end - scene.start, left: scene.end - T, since, who: speaking?.who,
+    t, T, dong: scene.lines, d: scene.end - scene.start, left: scene.end - T, since, who: speaking?.who,
     after: i => (scene.lines[i] ? T - scene.lines[i].end : NEVER),
     k: (key, dur = .45, delay = 0) => clamp((since(key) - delay) / dur),
     on: (key, dur, delay) => smooth(clamp((since(key) - (delay ?? 0)) / (dur ?? .45))),

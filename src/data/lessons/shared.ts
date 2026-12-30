@@ -1,7 +1,7 @@
 import type { BlockOf, Choice, LessonCode, Stage } from "@/lib/lesson/types";
 import type { OutcomeId } from "@/lib/lesson/outcomes";
-import clips from "@/data/nuclear-video-metadata.json";
 import films from "./films.json";
+import lectures from "./lectures.json";
 
 type FilmTiming = { title?: string; seconds: number; checkpoints: Record<string, number>; resume?: Record<string, number> };
 
@@ -23,16 +23,16 @@ export function film(code: LessonCode, lead: string, teacher: string, yc: Outcom
   };
 }
 
+/** Bài giảng của bài: cô giảng lại cả bài trên bảng. Mốc các phần do bộ dựng phim ghi ra. */
 export function lecture(code: LessonCode, stage: Stage, yc: OutcomeId[], sgk: string, period?: number): BlockOf<"clip"> {
-  const base = `/videos/nuclear-lessons/${code.toLowerCase()}`;
-  const seconds = Math.round(clips[code].durationSeconds);
+  const base = `/videos/bai-giang/${code.toLowerCase()}`, { seconds, parts } = lectures[code], minutes = Math.max(2, Math.round(seconds / 60));
   return {
     id: "baigiang", stage, period, type: "clip", kind: "bai-giang", yc, sgk,
-    title: "Xem lại bài giảng tóm tắt", minutes: 3,
-    lead: "Bản tóm tắt ngắn để ôn lại ý chính. Vừa xem vừa đối chiếu với vở ghi.",
+    title: "Xem lại bài giảng", minutes: minutes + 1,
+    lead: `Cô giảng lại cả bài trong khoảng ${minutes} phút. Vừa xem vừa bổ sung vào vở. Chỗ nào còn vướng thì bấm tên phần ấy để nghe lại.`,
     product: "Vở ghi đã bổ sung ý còn thiếu",
-    teacher: "Dùng khi học sinh vắng tiết hoặc cần ôn nhanh đầu giờ.",
-    src: `${base}.mp4`, poster: `${base}.jpg`, captions: `${base}.vi.vtt`, seconds,
+    teacher: "Dùng khi học sinh vắng tiết hoặc cần ôn nhanh đầu giờ. Thầy cô có thể chỉ chiếu một phần: bấm tên phần dưới khung phim.",
+    src: `${base}.mp4`, light: `${base}-nhe.mp4`, poster: `${base}.webp`, captions: `${base}.vi.vtt`, seconds, parts,
   };
 }
 

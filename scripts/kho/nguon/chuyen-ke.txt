@@ -40,7 +40,7 @@ Cái tên trong cuốn tiểu thuyết
 ? Có phải cứ chia nhỏ mãi thì sẽ tìm ra hạt mới không?
 = Tới nay chưa thấy quark và electron có cấu tạo bên trong. Muốn trả lời phải có máy gia tốc mạnh hơn.
 
-22 B 100 hut-khoi
+22 B 99 hut-khoi
 Nhân viên phòng sáng chế
 @ 1905
 > Albert Einstein khi đó 26 tuổi, làm việc tại phòng cấp bằng sáng chế ở Bern. Chỉ trong một năm ông gửi đăng bốn bài báo lớn. Bài cuối, chỉ ba trang, có kết luận mà ngày nay ta viết là E = mc².
@@ -85,7 +85,7 @@ Mượn chữ của sinh học
 22 H 101 phan-hach
 Lò phản ứng dưới khán đài
 @ 1942
-> Ngày 2 tháng 12 năm 1942, dưới khán đài sân vận động của Đại học Chicago, nhóm của Enrico Fermi rút từ từ thanh điều khiển ra khỏi khối than chì xếp xen uranium. Máy đếm kêu nhanh dần rồi thành một tiếng rít liền. Phản ứng dây chuyền có điều khiển đầu tiên chạy được khoảng 28 phút thì Fermi cho dừng.
+> Ngày 2 tháng 12 năm 1942, dưới khán đài sân vận động của Đại học Chicago, nhóm của Enrico Fermi rút từ từ thanh điều khiển ra khỏi khối than chì xếp xen uranium. Máy đếm kêu nhanh dần rồi thành một tiếng rít liền. Phản ứng dây chuyền có điều khiển đầu tiên chạy chưa đầy nửa giờ thì Fermi cho dừng.
 ? Than chì trong lò có tác dụng gì? Thanh điều khiển có tác dụng gì?
 = Than chì làm neutron chậm lại để dễ gây phân hạch. Thanh điều khiển hấp thụ neutron để giữ hoặc tắt phản ứng.
 
@@ -190,7 +190,7 @@ Ba cánh màu gì?
 23 H 111 an-toan
 Ánh sáng xanh trong đống phế liệu
 @ 1987
-> Ở Goiânia, Brazil, hai người nhặt phế liệu tháo một máy xạ trị bị bỏ lại trong bệnh viện cũ và cạy vỏ nguồn cesium-137. Bột bên trong phát sáng xanh trong tối, họ chia cho người thân làm quà. Bốn người chết, hơn một trăm nghìn người phải đi kiểm tra.
+> Ở Goiânia, Brazil, hai người nhặt phế liệu tháo một máy xạ trị bị bỏ lại trong bệnh viện cũ và cạy vỏ nguồn caesium-137. Bột bên trong phát sáng xanh trong tối, họ chia cho người thân làm quà. Bốn người chết, hơn một trăm nghìn người phải đi kiểm tra.
 ? Kể ba việc mà nếu làm đúng thì tai nạn đã không xảy ra.
 = Bệnh viện phải bàn giao nguồn; nguồn phải có biển báo và được khoá; người nhặt được vật lạ phải báo cơ quan chức năng thay vì tự mở.
 
@@ -228,3 +228,157 @@ Xe chụp X-quang ra mặt trận
 > Khi chiến tranh nổ ra, Marie Curie gắn máy X-quang lên ô tô, tự học lái xe và sửa máy, cùng con gái Irène 17 tuổi tới bệnh viện dã chiến. Khoảng hai mươi chiếc xe như vậy giúp bác sĩ tìm mảnh đạn trong người thương binh mà không phải mổ dò.
 ? Tia X và tia γ giống nhau ở bản chất nào?
 = Đều là sóng điện từ có bước sóng rất ngắn, đâm xuyên mạnh. Tia γ phát ra từ hạt nhân.
+
+21 B 91 mo-hinh
+Ý tưởng hai nghìn bốn trăm năm
+@ khoảng 400 trước Công nguyên
+> Triết gia Hi Lạp Democritus lập luận: cắt đôi một vật, rồi cắt nữa, cắt mãi thì phải tới lúc còn những mẩu không cắt được. Ông gọi chúng là “atomos”, nghĩa là không chia được. Ông không có thí nghiệm nào để chứng minh, nên hơn hai nghìn năm sau ý tưởng ấy mới được chấp nhận.
+? Ý tưởng của Democritus đúng ở đâu và sai ở đâu so với điều ta biết hôm nay?
+= Đúng: vật chất gồm những hạt rất nhỏ. Sai: nguyên tử vẫn chia được, bên trong có electron và hạt nhân. Trong khoa học, ý hay còn phải có bằng chứng.
+
+21 H 92 mo-hinh
+Nguyên tử giống Sao Thổ
+@ 1904
+> Bảy năm trước Rutherford, nhà vật lí Nhật Bản Nagaoka Hantaro đã nghĩ nguyên tử giống Sao Thổ: ở giữa là một khối lớn mang điện dương, electron chạy thành vòng xung quanh. Mô hình không giải thích được vì sao các vòng electron bền, và ông cũng chưa có thí nghiệm nào để kiểm chứng nên từ bỏ.
+? Vì sao người ta nhớ tới Rutherford nhiều hơn Nagaoka?
+= Rutherford có số liệu tán xạ hạt α và công thức tính được số hạt ở từng góc, phép đo sau đó khớp với công thức. Một mô hình chỉ đứng vững khi dự đoán được kết quả đo. Trong bài báo năm 1911, Rutherford có nhắc tới Nagaoka.
+
+21 H 94 cau-tao
+Người đánh số cho các nguyên tố
+@ 1913
+> Henry Moseley, 26 tuổi, chiếu electron vào từng nguyên tố và đo tia X mà chúng phát ra. Ông thấy tần số tia X tăng theo quy luật, mỗi nguyên tố hơn nguyên tố trước đúng một bậc, và số bậc chính là số điện tích dương trong hạt nhân. Nhờ vậy ông chỉ ra bảng tuần hoàn còn trống ở những ô nào. Hai năm sau, ông tử trận trong Thế chiến thứ nhất.
+? Trước Moseley, người ta xếp các nguyên tố theo khối lượng. Vì sao xếp theo số proton hợp lí hơn?
+= Số proton quyết định nguyên tố là gì. Xếp theo khối lượng thì vài cặp bị đảo chỗ, ví dụ argon nặng hơn potassium nhưng phải đứng trước.
+
+21 H 95 dong-vi
+Chiếc cân nguyên tử của Aston
+@ 1919
+> Francis Aston chế tạo máy khối phổ: cho ion bay qua điện trường và từ trường, hạt nặng nhẹ khác nhau rơi vào những chỗ khác nhau trên phim. Ông thấy neon có hai vạch 20 và 22, chlorine có hai vạch 35 và 37. Ông lần lượt tìm ra hơn 200 đồng vị trong tự nhiên.
+? Vì sao trước đó người ta tưởng chlorine có khối lượng 35,5?
+= Đó là khối lượng trung bình của hai đồng vị theo tỉ lệ khoảng 3 phần chlorine-35 và 1 phần chlorine-37. Không có nguyên tử chlorine nào nặng đúng 35,5 amu.
+
+21 V 95 dong-vi
+Vài lít hydrogen lỏng còn một mililít
+@ 1931
+> Harold Urey đoán hydrogen phải có một đồng vị nặng gấp đôi nhưng rất hiếm. Ông nhờ bạn cho bay hơi vài lít hydrogen lỏng, chỉ giữ lại khoảng một mililít cuối cùng, vì loại nặng bay hơi chậm hơn. Trong quang phổ của phần còn lại hiện ra vạch mới: đó là deuterium. Ông nhận giải Nobel năm 1934.
+? Vì sao phải cho bay hơi gần hết mới thấy được deuterium?
+= Deuterium chỉ chiếm khoảng một phần sáu nghìn. Loại nhẹ bay hơi nhanh hơn nên phần còn lại giàu deuterium hơn, vạch quang phổ mới đủ sáng để nhận ra.
+
+22 H 102 phan-hach
+Chiếc đèn giao thông ở London
+@ 1933
+> Tháng 9 năm 1933, Leo Szilard đọc báo thấy Rutherford nói rằng ai mong lấy năng lượng từ nguyên tử là nói chuyện hão huyền. Vừa bực vừa nghĩ, ông dừng ở một ngã tư chờ đèn. Đèn xanh bật lên, ông bước xuống đường và nảy ra ý: nếu một neutron làm vỡ hạt nhân và giải phóng hai neutron thì phản ứng sẽ tự nối tiếp nhau.
+? Lúc ấy chưa ai biết phân hạch. Ý tưởng của Szilard còn thiếu điều gì?
+= Thiếu một hạt nhân cụ thể làm được việc đó. Năm năm sau, phân hạch uranium được tìm ra và mỗi lần vỡ đúng là sinh ra hơn hai neutron.
+
+22 V 101 phan-hach
+Lời nhắc không ai nghe
+@ 1934
+> Khi Fermi bắn neutron vào uranium và tin rằng mình tạo ra nguyên tố mới nặng hơn, nhà hoá học Đức Ida Noddack viết bài phản đối: phải kiểm tra mọi nguyên tố nhẹ hơn trước đã, vì hạt nhân có thể vỡ thành vài mảnh lớn. Không ai làm theo. Bốn năm sau, Hahn và Strassmann tìm thấy barium, và phân hạch được công nhận.
+? Vì sao ý kiến của Noddack bị bỏ qua? Bài học ở đây là gì?
+= Lúc ấy ai cũng nghĩ neutron nhỏ như vậy chỉ làm bật ra vài hạt nhỏ, và bà cũng không tự làm thí nghiệm để chứng minh. Khi có kết quả lạ, phải xét cả những khả năng khó tin và tìm cách kiểm tra chúng.
+
+22 V 102 tong-hop
+Mặt trời trong ống nghiệm
+@ 1989
+> Hai nhà hoá học ở Mĩ họp báo tuyên bố thực hiện được phản ứng tổng hợp hạt nhân ngay ở nhiệt độ phòng, chỉ với nước nặng và điện cực palladium. Cả thế giới xôn xao. Hàng trăm phòng thí nghiệm làm lại nhưng không ra. Người ta hỏi: nếu có tổng hợp hạt nhân mạnh như thế thì neutron ở đâu?
+? Vì sao câu hỏi về neutron lại quan trọng?
+= Deuterium tổng hợp với deuterium thì khoảng một nửa số lần sinh ra neutron. Toả nhiều nhiệt như họ nói thì lượng neutron phải đủ gây chết người trong phòng. Không có neutron nghĩa là không có phản ứng. Kết quả khoa học phải để người khác làm lại được.
+
+22 H 102 tong-hop
+Hơn ba mươi nước xây chung một cái lò
+@ từ 2007
+> Ở miền nam nước Pháp, hơn ba mươi nước cùng xây ITER, lò thử nghiệm phản ứng tổng hợp hạt nhân lớn nhất thế giới. Khối khí bên trong sẽ nóng khoảng 150 triệu độ, được từ trường giữ lơ lửng để không chạm vào thành lò. Mục tiêu là toả ra nhiều gấp 10 lần phần nhiệt đưa vào khối khí.
+? Vì sao không vật liệu nào chứa được khối khí ấy mà phải dùng từ trường?
+= Ở 150 triệu độ mọi vật liệu đều bay hơi, và chạm vào thành thì khối khí nguội ngay. Khối khí gồm các hạt mang điện nên từ trường giữ được chúng.
+
+23 H 111 do-phong-xa
+Tia lạ từ trên trời
+@ 1912
+> Người ta nghĩ phông phóng xạ chỉ tới từ mặt đất nên lên cao phải giảm. Victor Hess ngồi khinh khí cầu bay lên hơn 5 km, mang theo ba máy đo. Ban đầu số chỉ giảm nhẹ, rồi tăng dần, ở 5 km cao gấp hơn hai lần dưới đất. Ông kết luận có tia từ ngoài vũ trụ chiếu xuống, sau gọi là tia vũ trụ.
+? Hess còn bay lúc có nhật thực. Ông muốn loại trừ khả năng nào?
+= Khả năng tia ấy tới từ Mặt Trời. Khi Mặt Trời bị che, số chỉ không giảm, nên nguồn chính nằm ở nơi khác. Ông nhận giải Nobel năm 1936.
+
+23 V 106 ba-tia
+Lá thư gửi các quý ông quý bà phóng xạ
+@ 1930
+> Trong phân rã β, năng lượng của electron lúc nhiều lúc ít, như thể một phần năng lượng biến mất. Có người muốn bỏ luôn định luật bảo toàn năng lượng. Wolfgang Pauli viết thư cho một hội nghị, mở đầu bằng câu “Thưa các quý bà và quý ông phóng xạ”, đề nghị có một hạt trung hoà rất nhẹ mang phần năng lượng ấy đi. Tới năm 1956 người ta mới bắt được hạt đó.
+? Vì sao phải mất 26 năm mới thấy được neutrino?
+= Neutrino không mang điện, hầu như không tác dụng với vật chất, đi xuyên cả Trái Đất. Hai nhà khoa học phải đặt bể đo lớn cạnh lò phản ứng, nơi có vô số neutrino, mới bắt được vài hạt mỗi giờ.
+
+23 H 105 tu-phat
+Cô gái đo chất khí lạ
+@ 1901
+> Harriet Brooks là học trò cao học đầu tiên của Rutherford ở Canada. Cô cùng thầy chứng minh thứ thoát ra từ radium là một chất khí nặng, chứ không phải bụi radium. Chất khí ấy nay gọi là radon. Rutherford coi cô là người phụ nữ giỏi nhất ngành phóng xạ, chỉ sau Marie Curie. Khi cô đính hôn, trường đại học bảo cô phải thôi việc.
+? Phát hiện rằng radium sinh ra một chất khí khác hẳn nó có ý nghĩa gì?
+= Đó là một trong những bằng chứng đầu tiên cho thấy nguyên tố này biến thành nguyên tố khác khi phóng xạ, trái với niềm tin nguyên tử không thay đổi.
+
+23 H 111 an-toan
+Chai nước uống có radium
+@ 1932
+> Đầu thế kỉ 20, radium được bán như thần dược: kem dưỡng da, kem đánh răng, nước uống. Doanh nhân Mĩ Eben Byers uống khoảng 1 400 chai nước pha radium trong vài năm. Xương hàm ông hoại tử và ông qua đời năm 1932. Sau cái chết ấy, nhiều nước siết chặt việc bán chất phóng xạ.
+? Radium phát tia α, giấy cũng cản được. Vì sao uống vào lại nguy hiểm đến thế?
+= Radium giống calcium nên đọng lại trong xương và phát tia α ngay sát tế bào suốt nhiều năm. Nguồn α ở ngoài da ít nguy hiểm, vào trong người thì rất nguy hiểm.
+
+23 V 108 tu-phat
+Những tấm phim bị đốm
+@ 1945
+> Mùa thu năm 1945, hãng phim Kodak nhận hàng loạt lời phàn nàn: phim mới mà đầy đốm đen. Nhà vật lí Julian Webb của hãng lần theo và thấy bìa các-tông gói phim có chất phóng xạ. Bìa ấy làm từ rơm và nước sông ở bang Indiana, cách bãi thử hạt nhân đầu tiên hơn 1 500 km.
+? Chất phóng xạ làm sao đi được từ bãi thử vào tấm bìa?
+= Bụi phóng xạ theo gió bay xa, theo mưa rơi xuống sông, xuống ruộng rồi vào bìa. Phim ảnh bị tia phóng xạ làm đen giống như bị ánh sáng chiếu vào, đúng như điều Becquerel thấy năm 1896.
+
+23 V 107 chu-ki
+Cụ già ngủ gật và tuổi Trái Đất
+@ 1904
+> Rutherford sắp giảng về tuổi Trái Đất thì thấy trong phòng có Huân tước Kelvin, 80 tuổi, người từng tính Trái Đất chỉ khoảng vài chục triệu năm. Kelvin ngủ gật, Rutherford thở phào. Tới đoạn quan trọng, cụ mở một mắt nhìn. Rutherford nhanh trí nói: “Huân tước Kelvin đã giới hạn tuổi Trái Đất, với điều kiện không có nguồn nhiệt mới nào. Tối nay ta nói về nguồn nhiệt đó: radium!” Cụ già mỉm cười.
+? Phóng xạ làm thay đổi cách tính tuổi Trái Đất ở hai chỗ nào?
+= Thứ nhất, phân rã trong đất đá toả nhiệt nên Trái Đất nguội chậm hơn Kelvin nghĩ. Thứ hai, đo uranium và chì trong đá cho biết thẳng tuổi của đá, ngày nay ta biết là khoảng 4,5 tỉ năm.
+
+23 H 110 c14
+Người băng trên dãy Alps
+@ 1991
+> Hai người leo núi thấy một xác người nhô khỏi băng ở biên giới Áo – Ý, tưởng là nạn nhân mới gặp nạn. Cạnh xác có chiếc rìu đồng kì lạ. Bốn phòng thí nghiệm đo carbon-14 trong mẩu mô và cỏ khô, cùng cho kết quả khoảng 5 300 năm. Người băng được đặt tên là Ötzi.
+? Sau 5 300 năm, tỉ lệ carbon-14 còn khoảng bao nhiêu phần trăm? Vì sao gửi mẫu cho nhiều phòng thí nghiệm?
+= Gần một chu kì 5 730 năm nên theo công thức còn khoảng 53%. Nhiều nơi đo độc lập mà ra cùng kết quả thì đáng tin hơn hẳn một nơi đo.
+
+24 H 116 y-hoc
+Đo một phần tỉ gam trong giọt máu
+@ 1959
+> Rosalyn Yalow học vật lí hạt nhân khi rất ít trường nhận phụ nữ. Cùng bác sĩ Solomon Berson, bà gắn iodine-131 vào insulin rồi cho nó tranh chỗ với insulin trong máu người bệnh. Đếm tia phóng xạ là biết trong máu có bao nhiêu insulin, dù chỉ một phần tỉ gam. Bà nhận giải Nobel năm 1977.
+? Vì sao đánh dấu bằng chất phóng xạ lại phát hiện được lượng nhỏ đến thế?
+= Máy đếm nghe được từng hạt nhân phân rã, trong khi cân hay thuốc thử hoá học cần tới hàng tỉ tỉ phân tử mới thấy. Cách đo này sau được dùng để sàng lọc máu và tìm bệnh tuyến giáp ở trẻ mới sinh.
+
+24 H 117 sinh-hoc
+Trái bưởi ruột đỏ
+@ 1959
+> Người trồng bưởi ở Texas thích loại ruột đỏ nhưng cây hay bị thoái hoá, trái nhạt màu dần. Các nhà khoa học chiếu tia vào hạt và mầm bưởi, trồng hàng nghìn cây rồi kiên nhẫn chọn suốt hơn mười năm. Hai giống ruột đỏ thẫm, nhiều nước, ít hạt ra đời từ đó, nay được trồng ở nhiều nước.
+? Trái bưởi ấy có phóng xạ không? Vì sao phải mất hơn mười năm?
+= Không, tia chỉ đi qua hạt giống một lần từ mấy chục năm trước. Đột biến xảy ra ngẫu nhiên, đa số không tốt, nên phải trồng, nếm và chọn qua nhiều vụ mới được vài cây tốt mà ổn định.
+
+25 V 121 so-lieu
+Con số ai cũng ngại nói khác
+@ sau 1913
+> Millikan đo điện tích electron rất giỏi, nhưng dùng sai một chút độ nhớt của không khí nên kết quả hơi nhỏ. Những người đo sau ra số lớn hơn một chút, rồi lớn hơn chút nữa, mãi mới tới số đúng. Nhà vật lí Feynman kể: ai đo ra số lệch xa Millikan thì tự nghi mình sai và tìm lí do bỏ đi, ai đo ra số gần Millikan thì không kiểm tra kĩ.
+? Nhóm em đo chu kì bán rã khác hẳn nhóm giỏi nhất lớp. Em nên làm gì?
+= Kiểm tra lại cách đo của mình, và cũng nên xem lại nhóm kia. Ghi đúng số đo được, nói rõ điều kiện đo. Không sửa số cho giống người khác.
+
+25 V 121 so-lieu
+Hạt chạy nhanh hơn ánh sáng?
+@ 2011
+> Một nhóm hơn 150 nhà khoa học đo thấy neutrino bay 730 km tới sớm hơn ánh sáng 60 phần tỉ giây. Họ kiểm tra suốt nhiều tháng vẫn không thấy lỗi, bèn công bố và mời cả thế giới tìm giúp. Vài tháng sau, chính họ phát hiện một đầu dây cáp quang cắm chưa chặt làm đồng hồ lệch.
+? Nhóm này làm đúng hay sai khi công bố một kết quả khó tin?
+= Họ làm đúng: không giấu, không vội khẳng định, nói rõ là cần kiểm tra. Kết quả trái với điều đã được kiểm chứng rất nhiều lần thì trước hết phải nghi phép đo.
+
+25 H 119 van-dung
+Có bao nhiêu thợ chỉnh đàn?
+@ thập niên 1950
+> Enrico Fermi hay hỏi sinh viên những câu không có trong sách: “Thành phố này có bao nhiêu thợ chỉnh đàn piano?” Không ai được tra cứu. Phải tự ước lượng: bao nhiêu gia đình, mấy nhà có đàn, mỗi đàn chỉnh mấy lần, mỗi thợ làm được mấy đàn mỗi ngày. Kết quả thường đúng cỡ độ lớn.
+? Hãy ước lượng theo kiểu Fermi: trong cơ thể em mỗi giây có bao nhiêu hạt nhân phân rã, nếu biết mỗi kilôgam cơ thể khoảng 100 Bq?
+= Một bạn 50 kg thì khoảng 5 000 hạt nhân mỗi giây. Không cần chính xác, chỉ cần biết đó là vài nghìn chứ không phải vài hạt hay vài tỉ. Ước lượng như vậy giúp phát hiện đáp số vô lí.
+
+23 V 107 chu-ki
+Hoạ sĩ lừa được cả châu Âu
+@ 1945
+> Sau chiến tranh, hoạ sĩ Hà Lan Han van Meegeren bị bắt vì bán tranh quý của Vermeer cho quân chiếm đóng. Ông khai một điều không ai tin: tranh ấy do chính ông vẽ. Mãi tới năm 1967, các nhà khoa học đo chì trong sơn trắng. Chì mới luyện có nhiều chì-210, chu kì 22 năm. Tranh thật ba trăm tuổi thì chì-210 dư ra phải hết từ lâu, vậy mà trong tranh này vẫn còn nhiều.
+? Vì sao ba trăm năm là đủ để chì-210 dư ra biến mất?
+= Ba trăm năm là hơn 13 chu kì, còn chưa tới một phần tám nghìn. Sơn còn nhiều chì-210 thì phải được làm trong thế kỉ 20, nên tranh là giả. Ông nói thật.

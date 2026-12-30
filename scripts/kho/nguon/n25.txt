@@ -197,3 +197,340 @@ Hạt nhân X phân rã α thành ²⁰⁸₈₂Pb. X là
 - ²⁰⁴₈₀Hg
 - ²¹⁰₈₄Po
 = A = 208 + 4 = 212, Z = 82 + 2 = 84.
+
+H 121 so-lieu
+Theo các điểm đo trong hình, độ phóng xạ giảm từ khoảng 150 còn 75 Bq mất
+~ hinh bang-so-do
++ khoảng 40 s
+- khoảng 10 s
+- khoảng 120 s
+- khoảng 240 s
+= Lúc 30 s còn 85 Bq, lúc 60 s còn 55 Bq, nên mức 75 Bq nằm giữa hai điểm này.
+
+H 121 so-lieu
+Các điểm cuối trong hình giảm rất chậm và không về sát 0. Lí do hợp lí nhất là
+~ hinh bang-so-do
++ số đo có lẫn phông nền
+- mẫu đã ngừng phân rã
+- chu kì bán rã bằng 0
+- máy đếm chạy nhanh dần
+= Phông nền gần như không đổi nên khi mẫu yếu đi, số đo chỉ còn lại phông nền.
+
+H 119 van-dung
+Đề cho khối lượng và chu kì bán rã của một mẫu iodine-131, hỏi độ phóng xạ. Phải tính gì trước tiên?
++ Số hạt nhân trong mẫu
+- Bán kính của hạt nhân
+- Năng lượng liên kết
+- Số neutron của hạt nhân
+= H = λN, nên cần N từ khối lượng và λ từ chu kì.
+
+B 119 van-dung
+Muốn đổi 5 730 năm ra giây, phép tính nào đúng?
++ 5 730 × 365 × 24 × 3 600
+- 5 730 × 365 × 24 × 60
+- 5 730 × 12 × 24 × 3 600
+- 5 730 × 365 × 3 600
+= Năm có 365 ngày, ngày có 24 giờ, giờ có 3 600 giây.
+
+V 121 so-lieu
+Vẽ lôgarit của độ phóng xạ theo thời gian thì các điểm nằm trên
++ một đường thẳng đi xuống
+- một đường cong đi lên
+- một đường thẳng nằm ngang
+- một nửa đường tròn
+= log₂H = log₂H₀ – t/T, là hàm bậc nhất của t. Đường thẳng dễ vẽ và dễ đọc chu kì hơn.
+
+H 119 on-chuong
+Kết quả nào chắc chắn sai mà không cần tính lại?
++ Số hạt còn lại nhiều hơn số hạt ban đầu
+- Chu kì bán rã của một đồng vị là 3,8 ngày
+- Năng lượng liên kết riêng bằng 8,1 MeV
+- Độ phóng xạ của một mẫu bằng 2,0·10⁶ Bq
+= Phân rã chỉ làm số hạt giảm. Ba giá trị kia đều có thể gặp trong thực tế.
+
+H 121 van-dung
+Đề hỏi bao nhiêu phần trăm hạt nhân đã phân rã sau hai chu kì. Bạn trả lời 25%. Chỗ sai là
++ 25% là phần còn lại, không phải phần đã mất
+- phải lấy 50% cho mỗi chu kì, cộng lại 100%
+- quên đổi chu kì bán rã ra giây trước khi tính
+- phải nhân 25% với số khối của hạt nhân
+= Còn lại 25% nên đã phân rã 75%.
+
+V 121 so-lieu
+Máy đếm chỉ ghi được 20% số tia phát ra. Sau khi trừ phông nền, máy ghi 1 200 xung mỗi phút. Độ phóng xạ của mẫu là
++ 100 Bq
+- 20 Bq
+- 1 200 Bq
+- 6 000 Bq
+= 1 200 : 60 = 20 xung mỗi giây; 20 : 0,20 = 100 phân rã mỗi giây.
+
+V 121 so-lieu
+Đếm trong 1 phút thì số đếm dao động khoảng 10%. Muốn dao động còn khoảng 5% thì nên đếm trong
++ 4 phút
+- 2 phút
+- 10 phút
+- 20 phút
+= Dao động tương đối giảm theo căn bậc hai của số đếm: giảm một nửa thì phải đếm nhiều gấp bốn.
+
+H 121 so-lieu
+Đại lượng nào giảm theo cùng kiểu với phóng xạ?
++ Mỗi phút mất 10% của số đang có
+- Mỗi phút mất đúng 10 đơn vị
+- Mỗi phút mất nhiều hơn phút trước
+- Mất hết ngay trong phút đầu tiên
+= Mất một tỉ lệ không đổi của số đang có thì ra đường cong hàm mũ.
+
+V 120 van-dung
+Tĩnh điện kế được tích điện âm. Đưa nguồn α lại gần thì kim
++ cũng tụt về 0, vì không khí dẫn điện
+- đứng yên, vì hạt α mang điện dương
+- lệch thêm ra, vì hạt α đẩy kim
+- quay một vòng, vì hạt α rất nặng
+= Không khí bị ion hoá có cả ion dương và ion âm nên điện tích dấu nào cũng thoát đi được.
+
+V 120 van-dung
+Nếu dùng nguồn có chu kì bán rã gấp đôi thì khoảng cách giữa hai lần hiệu chỉnh máy xạ trị
++ dài gấp đôi
+- như cũ
+- còn một nửa
+- dài gấp bốn
+= Thời gian để giảm 7% bằng T × log₂(1/0,93), tỉ lệ thuận với T.
+
+V 121 van-dung
+Hai nhà máy cùng công suất điện. Hiệu suất của X là 36%, của Y là 30%. So với X, lượng uranium-235 mà Y dùng
++ nhiều gấp 1,2 lần
+- ít hơn 1,2 lần
+- như nhau
+- nhiều gấp 6 lần
+= Nhiệt cần có tỉ lệ nghịch với hiệu suất: 0,36 : 0,30 = 1,2.
+
+V 121 van-dung
+Phân hạch hết 1 kg uranium-235 toả 8,2·10¹³ J. Nhà máy có hiệu suất 36%, 1 kWh = 3,6·10⁶ J. Điện thu được khoảng
++ 8,2 triệu kWh
+- 2,3 triệu kWh
+- 23 triệu kWh
+- 82 triệu kWh
+= 8,2·10¹³ × 0,36 : 3,6·10⁶ = 8,2·10⁶ kWh.
+
+H 122 van-dung
+Muốn mọi lô hàng nhận cùng liều, thời gian chiếu xạ phải tỉ lệ
++ nghịch với độ phóng xạ của nguồn
+- thuận với độ phóng xạ của nguồn
+- thuận với chu kì bán rã của nguồn
+- nghịch với số khối của nguồn
+= Liều bằng suất liều nhân thời gian; nguồn yếu đi bao nhiêu lần thì phải chiếu lâu hơn bấy nhiêu lần.
+
+B 119 on-chuong
+Trong ba quá trình: (1) phóng xạ α, (2) phân hạch uranium-235 bằng neutron, (3) tổng hợp deuterium với tritium, quá trình nào tự phát?
++ Chỉ (1)
+- Chỉ (2)
+- (1) và (2)
+- Cả ba
+= Phân hạch cần neutron bắn vào, tổng hợp cần nhiệt độ rất cao.
+
+B 119 on-chuong
+Đơn vị nào không cùng nhóm với ba đơn vị còn lại?
++ Femtômét
+- Becquerel
+- Curi
+- Sievert
+= Ba đơn vị kia đo phóng xạ hoặc liều. Femtômét đo độ dài.
+
+B 119 on-chuong
+So sánh nào đúng?
++ Hạt nhân nhỏ hơn nguyên tử khoảng 10⁴ lần
+- Electron nặng hơn proton khoảng 1 840 lần
+- Tia α đâm xuyên mạnh hơn tia γ nhiều lần
+- Than cho nhiều năng lượng hơn uranium
+= Ba câu kia đều nói ngược.
+
+V 120 van-dung
+Lấy tờ bìa dày chắn giữa mẫu phát tia α và tĩnh điện kế. So với lúc không chắn, kim sẽ
+~ hinh tinh-dien-ke
++ tụt chậm hơn hẳn
+- tụt nhanh hơn hẳn
+- tụt nhanh như cũ
+- lệch thêm ra ngoài
+= Tờ bìa chặn tia α nên không khí quanh tĩnh điện kế ít bị ion hoá.
+
+H 121 so-lieu
+Một nhóm đo chu kì bán rã bốn lần: 29 s; 31 s; 30 s; 44 s. Việc nên làm trước tiên là
++ xem lại vì sao có kết quả 44 s
+- bỏ ngay 44 s rồi lấy trung bình
+- lấy luôn 44 s vì là số lớn nhất
+- sửa 44 s thành 30 s cho đều
+= Tìm nguyên nhân rồi mới quyết định. Nếu bỏ thì phải ghi rõ lí do.
+
+H 121 so-lieu
+Ba lần đo cho 29 s; 31 s; 30 s. Cách ghi kết quả nào hợp lí nhất?
++ T ≈ 30 s, dao động khoảng 1 s
+- T = 30,000 s
+- T = 30, không cần đơn vị
+- T nằm trong khoảng 0 tới 60 s
+= Ghi đủ giá trị, đơn vị và mức dao động; không ghi thừa chữ số mà phép đo không cho phép.
+
+H 119 on-chuong
+Câu nào nối đúng kiến thức của hai bài học?
++ Năng lượng của lò phản ứng tới từ độ hụt khối
+- Tia γ giữ các nucleon ở lại trong hạt nhân
+- Số khối càng lớn thì chu kì bán rã càng dài
+- Hai đồng vị luôn có chu kì bán rã như nhau
+= Phân hạch làm khối lượng nghỉ giảm, phần ấy thành năng lượng theo E = mc².
+
+B 119 van-dung
+Năng lượng 8,0·10⁻¹³ J bằng bao nhiêu MeV? Cho 1 MeV = 1,6·10⁻¹³ J.
++ 5,0 MeV
+- 0,20 MeV
+- 12,8 MeV
+- 50 MeV
+= 8,0 : 1,6 = 5,0.
+
+V 121 so-lieu
+Một mẫu lẫn hai đồng vị: X sống ngắn, Y sống dài. Chờ thật lâu rồi mới đo, chu kì đọc được gần bằng
++ chu kì của Y
+- chu kì của X
+- tổng hai chu kì
+- hiệu hai chu kì
+= Đồng vị sống ngắn đã phân rã gần hết, chỉ còn Y phát tia.
+
+V 119 van-dung
+Nguồn dùng trong lớp học có độ phóng xạ 5,0 µCi. Cho 1 Ci = 3,7·10¹⁰ Bq. Đổi ra becquerel được
++ 1,85·10⁵ Bq
+- 1,85·10² Bq
+- 1,85·10⁸ Bq
+- 1,85·10¹¹ Bq
+= 5,0·10⁻⁶ × 3,7·10¹⁰ = 1,85·10⁵ Bq.
+
+V 121 van-dung
+Đường cong H(t) đi qua hai điểm (10 phút; 900 Bq) và (30 phút; 225 Bq). Chu kì bán rã là
++ 10 phút
+- 5 phút
+- 15 phút
+- 20 phút
+= Trong 20 phút giảm 4 lần, tức là hai chu kì.
+
+H 121 van-dung
+Đọc đồ thị: lúc 40 phút, độ phóng xạ còn
+~ do t (phút) 0..80/10 | H (Bq) 0..1000/100 | mu 1000 20
++ 250 Bq
+- 125 Bq
+- 400 Bq
+- 500 Bq
+= 40 phút là hai chu kì, mỗi chu kì 20 phút.
+
+V 121 so-lieu
+Đồ thị cho độ phóng xạ theo số hạt nhân của một đồng vị. Hằng số phóng xạ của nó bằng
+~ do N (10¹⁰ hạt) 0..10/2 | H (10⁵ Bq) 0..5/1 | p 0:0 10:5
++ 5·10⁻⁶ s⁻¹
+- 2·10⁻⁶ s⁻¹
+- 5·10⁻⁵ s⁻¹
+- 2·10⁻⁵ s⁻¹
+= λ = H/N = 5·10⁵ : 10·10¹⁰ = 5·10⁻⁶ s⁻¹, chính là độ dốc của đường thẳng.
+
+H 122 van-dung
+Ống bên trái chứa liều thuốc lúc 0 phút. Dùng cùng lô thuốc sau 60 phút (chu kì 110 phút) thì phải lấy thể tích
+~ hinh fdg
++ gấp khoảng 1,5 lần
+- gấp khoảng 1,1 lần
+- gấp khoảng 2 lần
+- bằng lúc đầu
+= 2^(60/110) ≈ 1,46.
+
+H 122 van-dung
+Nguồn trong buồng chiếu đã yếu đi, còn 80% so với lúc đầu. Mỗi xe hàng phải ở trong buồng lâu hơn
+~ hinh chieu-xa
++ 1,25 lần
+- 1,20 lần
+- 1,80 lần
+- 5,00 lần
+= Thời gian tỉ lệ nghịch với độ phóng xạ: 1 : 0,80 = 1,25.
+
+V 120 van-dung
+Máy trong hình dùng nguồn ⁶⁰Co có chu kì 5,3 năm. Sau 5 năm, mỗi lượt chiếu phải kéo dài
+~ hinh coban
++ gần gấp đôi lúc đầu
+- gấp 5 lần lúc đầu
+- gấp 5,3 lần lúc đầu
+- đúng bằng lúc đầu
+= 5 năm gần bằng một chu kì, độ phóng xạ còn khoảng 52%.
+
+H 119 van-dung
+Đề bài: “Một mẫu radon-222 có N₀ hạt nhân, chu kì 3,8 ngày, thể tích 2 lít. Tính số hạt nhân còn lại sau 7,6 ngày.” Dữ kiện nào không cần dùng?
++ Thể tích 2 lít
+- Chu kì 3,8 ngày
+- Thời gian 7,6 ngày
+- Số hạt N₀
+= N = N₀·2^(–t/T), không có thể tích.
+
+H 119 van-dung
+Đề bài: “Tính độ phóng xạ của 2,0 g một chất có chu kì bán rã 10 ngày.” Đề còn thiếu
++ khối lượng mol của chất
+- nhiệt độ của chất ấy
+- màu sắc của chất ấy
+- số khối của hạt α
+= Phải biết khối lượng mol mới đổi được 2,0 g ra số hạt nhân.
+
+H 119 van-dung
+Phép tính 5 730 × log₂(1/0,30) trả lời câu hỏi nào?
++ Mẫu gỗ còn 30% carbon-14 thì bao nhiêu tuổi?
+- Mẫu gỗ 30 năm tuổi còn bao nhiêu carbon-14?
+- Mẫu gỗ đã mất 30% carbon-14 thì bao nhiêu tuổi?
+- Carbon-14 có chu kì bán rã bao nhiêu năm?
+= Trong phép tính, 0,30 là phần còn lại.
+
+V 121 van-dung
+Không bấm máy, ước lượng phần còn lại sau 4,3 chu kì:
++ khoảng 5%
+- khoảng 1%
+- khoảng 12%
+- khoảng 23%
+= Sau 4 chu kì còn 6,25%, sau 5 chu kì còn 3,1%; 4,3 chu kì phải nằm giữa.
+
+V 121 so-lieu
+Đồ thị vẽ log₂H theo thời gian của hai nguồn. Chu kì bán rã của Y là
+~ do t (giờ) 0..40/5 | log₂H 0..10/1 | X: p 0:10 40:0 | Y: p 0:9 40:5
++ 10 giờ
+- 4 giờ
+- 5 giờ
+- 40 giờ
+= log₂H của Y giảm 4 đơn vị trong 40 giờ, mỗi đơn vị là một chu kì.
+
+V 121 van-dung
+Lúc đầu, cách một ống technetium-99m (chu kì 6 giờ) 1 m, suất liều là R. Sau 12 giờ, ở cách ống 2 m, suất liều là
++ R/16
+- R/4
+- R/8
+- R/6
+= Hai chu kì làm giảm 4 lần, xa gấp đôi làm giảm thêm 4 lần.
+
+V 119 van-dung
+Lọ kín chứa 8 mg iodine-131. Sau 24 ngày (ba chu kì), khối lượng các chất trong lọ
++ gần như vẫn là 8 mg
+- chỉ còn khoảng 1 mg
+- giảm còn khoảng 4 mg
+- tăng lên khoảng 15 mg
+= Iodine-131 còn 1 mg, 7 mg kia đã thành xenon-131 có cùng số khối và vẫn ở trong lọ.
+
+H 120 phan-ung
+Bắn proton vào ²⁷₁₃Al thu được ²⁴₁₂Mg và hạt X. Hạt X là
++ hạt α
+- neutron
+- proton
+- positron
+= A = 1 + 27 – 24 = 4, Z = 1 + 13 – 12 = 2.
+
+B 119 van-dung
+Bấm máy 2^(–0,5) được khoảng 0,71. Con số ấy cho biết điều gì?
++ Sau nửa chu kì còn 71% số hạt
+- Sau một chu kì còn 71% số hạt
+- Sau nửa chu kì mất 71% số hạt
+- Sau 0,71 chu kì còn một nửa
+= Trong N = N₀·2^(–t/T), số mũ –0,5 ứng với t = T/2.
+
+H 121 so-lieu
+Hai nhóm đo cùng một nguồn: T = 30 ± 2 s và T = 33 ± 2 s. Nhận xét hợp lí nhất là
++ hai kết quả còn phù hợp với nhau
+- chắc chắn một nhóm đã làm sai
+- nguồn đã đổi chu kì giữa hai lần
+- phải bỏ cả hai kết quả rồi đo lại
+= Hai khoảng 28–32 s và 31–35 s có phần chung.

@@ -1,0 +1,1331 @@
+# Câu tự luận. Dòng đầu: bài mức trang chủ-đề; dòng hai: tên; “>” đề; “? điểm | câu hỏi”; “*” gợi ý; “=” lời giải; “~ tinh kết quả | phép tính”.
+
+21 H 92 tan-xa
+Từ đốm sáng tới hạt nhân
+> Trong thí nghiệm tán xạ, đa số hạt α đi thẳng qua lá vàng, một số ít lệch hướng, cỡ một phần vạn số hạt bật ngược trở lại.
+? 0,5 | Kết quả nào cho thấy phần lớn nguyên tử là khoảng trống? Vì sao?
+* Nghĩ xem hạt α sẽ ra sao nếu trên đường đi có nhiều vật cản.
+= Đa số hạt α đi thẳng, nghĩa là trên đường đi chúng không gặp vật cản đáng kể (0,25).
+= Vậy phần lớn thể tích nguyên tử là khoảng trống (0,25).
+? 0,5 | Kết quả nào cho thấy điện tích dương tập trung ở một vùng rất nhỏ? Vì sao?
+* Hạt α mang điện dương. Muốn hất ngược nó phải có lực đẩy rất lớn.
+= Có hạt α bật ngược, tức là chịu lực đẩy tĩnh điện rất lớn, nên phải tới rất gần một vùng tích điện dương mạnh (0,25).
+= Chỉ một phần vạn số hạt bật ngược nên vùng ấy phải rất nhỏ (0,25).
+? 0,5 | Vì sao phải hút hết không khí trong buồng thí nghiệm?
+* Trong không khí hạt α chỉ đi được vài xentimét.
+= Hạt α va chạm và ion hoá các phân tử khí nên mất năng lượng, chỉ đi được vài xentimét (0,25).
+= Có chân không thì hạt α mới tới được lá vàng và màn, và mọi độ lệch đều do lá vàng (0,25).
+
+21 H 92 mo-hinh
+Vì sao phải bỏ mô hình bánh ngọt có mận khô?
+> Theo Thomson, điện tích dương trải đều khắp nguyên tử, electron nằm lấm tấm bên trong.
+? 0,5 | Nếu nguyên tử đúng như vậy thì chùm hạt α đi qua lá vàng sẽ ra sao?
+* Điện tích trải rộng thì lực đẩy ở mỗi chỗ mạnh hay yếu?
+= Điện tích dương trải đều nên ở đâu lực đẩy cũng yếu (0,25).
+= Mọi hạt α phải đi gần như thẳng, không hạt nào bật ngược (0,25).
+? 0,5 | Kết quả nào trái với dự đoán ấy? Phải sửa mô hình thế nào?
+= Có hạt α bật ngược, cỡ một phần vạn số hạt (0,25).
+= Điện tích dương phải dồn vào một vùng rất nhỏ ở tâm, đó là hạt nhân (0,25).
+
+21 H 94 cau-tao
+Đếm hạt trong nguyên tử kẽm
+> Nguyên tử kẽm trung hoà có hạt nhân ⁶⁴₃₀Zn. Cho e = 1,6·10⁻¹⁹ C.
+? 0,5 | Hạt nhân có bao nhiêu proton, bao nhiêu neutron?
+= Z = 30 nên có 30 proton (0,25).
+= N = 64 – 30 = 34 neutron (0,25).
+? 0,5 | Điện tích của hạt nhân là bao nhiêu culông?
+* Chỉ proton mang điện.
+= q = Z·e (0,25).
+= q = 30 × 1,6·10⁻¹⁹ = 4,8·10⁻¹⁸ C (0,25).
+~ tinh 4.8e-18 | 30*1.6e-19
+? 0,25 | Nguyên tử có bao nhiêu electron? Vì sao?
+= Có 30 electron, vì nguyên tử trung hoà có số electron bằng số proton (0,25).
+
+21 V 95 dong-vi
+Tìm tỉ lệ hai đồng vị của chlorine
+> Chlorine tự nhiên gồm ³⁵₁₇Cl (34,97 amu) và ³⁷₁₇Cl (36,97 amu). Khối lượng nguyên tử trung bình là 35,45 amu.
+? 0,5 | Gọi x là phần của ³⁵Cl. Viết phương trình cho khối lượng trung bình.
+* Phần của ³⁷Cl là 1 – x.
+= 34,97·x + 36,97·(1 – x) = 35,45 (0,5).
+? 0,5 | Mỗi đồng vị chiếm bao nhiêu phần trăm?
+= x = (36,97 – 35,45) : 2,00 = 0,76 (0,25).
+~ tinh 0.76 | (36.97-35.45)/2
+= ³⁵Cl chiếm khoảng 76%, ³⁷Cl khoảng 24% (0,25).
+
+21 V 94 kich-thuoc
+Hạt nhân đặc tới mức nào?
+> Hạt nhân ¹²₆C nặng 12 amu, 1 amu = 1,66·10⁻²⁷ kg. Bán kính tính theo R = 1,2·10⁻¹⁵·A^(1/3) (m).
+? 0,5 | Tính bán kính của hạt nhân.
+= R = 1,2·10⁻¹⁵ × 12^(1/3) (0,25).
+= R ≈ 2,75·10⁻¹⁵ m (0,25).
+~ tinh 2.75e-15 | 1.2e-15*12**(1/3)
+? 0,5 | Tính khối lượng riêng của hạt nhân.
+* Thể tích quả cầu bằng 4/3·π·R³.
+= V ≈ 8,7·10⁻⁴⁴ m³ (0,25).
+~ tinh 8.7e-44 | 4/3*3.14159*(1.2e-15)**3*12
+= Khối lượng riêng: 12 × 1,66·10⁻²⁷ : 8,7·10⁻⁴⁴ ≈ 2,3·10¹⁷ kg/m³ (0,25).
+~ tinh 2.3e17 | 12*1.66e-27/8.7e-44
+? 0,5 | Hạt nhân nặng hơn có khối lượng riêng lớn hơn không? Vì sao?
+* Thay A vào công thức khối lượng và công thức thể tích.
+= Khối lượng tỉ lệ với A, thể tích tỉ lệ với R³ tức là cũng tỉ lệ với A (0,25).
+= Thương không phụ thuộc A nên mọi hạt nhân có khối lượng riêng gần bằng nhau (0,25).
+
+21 V 94 kich-thuoc
+Hạt nhân vàng và viên bi
+> Trong sách giáo khoa, nguyên tử vàng có bán kính 1,7·10⁻¹⁰ m, hạt nhân vàng có bán kính 5,4·10⁻¹⁵ m.
+? 0,5 | Bán kính nguyên tử gấp bao nhiêu lần bán kính hạt nhân?
+= 1,7·10⁻¹⁰ : 5,4·10⁻¹⁵ ≈ 31 500 lần (0,5).
+~ tinh 31500 | 1.7e-10/5.4e-15
+? 0,5 | Nếu hạt nhân là viên bi bán kính 0,5 cm đặt giữa sân thì mép nguyên tử cách viên bi bao xa? Ở khoảng giữa có gì?
+= 0,005 × 31 500 ≈ 157 m (0,25).
+~ tinh 157 | 0.005*1.7e-10/5.4e-15
+= Ở khoảng giữa gần như trống rỗng, chỉ có electron rất nhỏ (0,25).
+
+21 V 94 kich-thuoc
+Thử công thức bán kính với số đo
+> Sách giáo khoa cho bán kính hạt nhân sắt-56 là 3,7 fm, vàng-197 là 5,4 fm. Công thức gần đúng là R = 1,2·A^(1/3) (fm).
+? 0,5 | Tính bán kính của hai hạt nhân theo công thức.
+= Sắt: 1,2 × 3,83 ≈ 4,6 fm (0,25).
+~ tinh 4.6 | 1.2*56**(1/3)
+= Vàng: 1,2 × 5,82 ≈ 7,0 fm (0,25).
+~ tinh 7.0 | 1.2*197**(1/3)
+? 0,5 | So với số trong bảng, công thức đúng ở điểm nào, chưa đúng ở điểm nào?
+* So cả giá trị lẫn tỉ số giữa hai hạt nhân.
+= Giá trị tính ra lớn hơn số trong bảng khoảng một phần tư (0,25).
+= Nhưng tỉ số giữa vàng và sắt gần như nhau, khoảng 1,5 lần, nên quy luật theo căn bậc ba vẫn đúng (0,25).
+
+21 H 95 dong-vi
+Ba hạt nhân cùng số khối 40
+> Xét ba hạt nhân ⁴⁰₁₈Ar, ⁴⁰₁₉K và ⁴⁰₂₀Ca.
+? 0,5 | Chúng giống và khác nhau ở điểm nào?
+= Giống: đều có 40 nucleon (0,25).
+= Khác: có 18, 19, 20 proton nên có 22, 21, 20 neutron (0,25).
+? 0,5 | Chúng có phải đồng vị của nhau không? Vì sao?
+= Không (0,25).
+= Đồng vị phải có cùng số proton, ở đây là ba nguyên tố khác nhau (0,25).
+
+21 V 92 tan-xa
+Đổi lá vàng, đổi tốc độ hạt α
+> Trong thí nghiệm tán xạ, em thử thay đổi từng yếu tố một.
+? 0,5 | Thay lá vàng (Z = 79) bằng lá nhôm (Z = 13) cùng độ dày. Số hạt α bật ngược tăng hay giảm? Vì sao?
+= Giảm (0,25).
+= Hạt nhân nhôm mang ít điện tích hơn nên lực đẩy yếu hơn nhiều (0,25).
+? 0,5 | Giữ lá vàng, cho hạt α bay nhanh hơn. Số hạt bật ngược tăng hay giảm? Vì sao?
+= Giảm (0,25).
+= Hạt α nhanh hơn thì khó bị đẩy ngược, phải bay thẳng sát tâm hơn mới bật lại (0,25).
+
+21 V 92 tan-xa
+Vì sao phải đếm hàng triệu hạt?
+> Trung bình cứ 10 000 hạt α tới lá vàng thì có 1 hạt lệch quá 90°.
+? 0,5 | Nếu chỉ quan sát 2 000 hạt thì có chắc gặp hạt lệch quá 90° không?
+= Trung bình chỉ được 2 000 : 10 000 = 0,2 hạt (0,25).
+~ tinh 0.2 | 2000/10000
+= Không chắc, rất có thể không thấy hạt nào (0,25).
+? 0,5 | Nếu nhóm Rutherford dừng lại ở 2 000 hạt thì kết luận sẽ ra sao? Em rút ra điều gì?
+= Có thể tưởng rằng mọi hạt đều đi thẳng và giữ mô hình cũ (0,25).
+= Hiện tượng hiếm chỉ hiện ra khi số lần đo đủ lớn (0,25).
+
+21 H 95 dong-vi
+Nước nặng
+> Nước nặng có công thức như nước thường, nhưng hydrogen là đồng vị ²₁H.
+? 0,5 | Vì sao nước nặng và nước thường có tính chất hoá học gần như nhau?
+= ²₁H và ¹₁H cùng có 1 proton nên nguyên tử cùng có 1 electron (0,25).
+= Tính chất hoá học do electron quyết định (0,25).
+? 0,5 | Phân tử nước thường nặng 18 amu. Phân tử nước nặng nặng hơn bao nhiêu phần trăm?
+= Hai hạt nhân ²₁H thêm 2 neutron nên phân tử nặng khoảng 20 amu (0,25).
+= 20 : 18 ≈ 1,11, tức nặng hơn khoảng 11% (0,25).
+~ tinh 1.11 | 20/18
+
+21 H 93 mo-hinh
+Mô hình hành tinh: được và chưa được
+? 0,5 | Nêu hai điều mà mô hình nguyên tử của Rutherford chưa giải thích được.
+= Vì sao nguyên tử bền vững (0,25).
+= Vì sao nguyên tử phát ra quang phổ vạch (0,25).
+? 0,5 | Như vậy mô hình ấy có vô ích không? Vì sao?
+= Không, nó giải thích được kết quả tán xạ hạt α (0,25).
+= Bohr và Schrödinger đã dựa vào nó để đi tới mô hình tốt hơn (0,25).
+
+21 V 93 cau-tao
+Electron nặng bao nhiêu phần nguyên tử?
+> Nguyên tử carbon-12 nặng 12 amu, có 6 electron. Mỗi electron nặng 5,486·10⁻⁴ amu.
+? 0,5 | Các electron nặng bằng bao nhiêu phần trăm nguyên tử?
+= 6 × 5,486·10⁻⁴ ≈ 3,3·10⁻³ amu (0,25).
+~ tinh 0.0033 | 6*5.486e-4
+= 3,3·10⁻³ : 12 ≈ 0,027% (0,25).
+~ tinh 0.0274 | 100*6*5.486e-4/12
+? 0,25 | Rút ra kết luận về chỗ tập trung khối lượng của nguyên tử.
+= Gần như toàn bộ khối lượng nằm ở hạt nhân (0,25).
+
+21 H 94 cau-tao
+Ion nhôm
+> Xét ion ²⁷₁₃Al³⁺.
+? 0,5 | Ion này có bao nhiêu proton, neutron và electron?
+= 13 proton và 27 – 13 = 14 neutron (0,25).
+= 13 – 3 = 10 electron (0,25).
+? 0,25 | So với nguyên tử nhôm trung hoà, hạt nhân có gì thay đổi không?
+= Không, chỉ lớp vỏ mất đi 3 electron (0,25).
+
+21 H 93 cau-tao
+Hạt khó tìm nhất
+> Electron được tìm ra năm 1897, proton khoảng năm 1919, còn neutron mãi tới năm 1932.
+? 0,5 | Vì sao neutron khó phát hiện hơn hai hạt kia?
+= Neutron không mang điện nên không lệch trong điện trường, không để lại vệt trong buồng sương (0,25).
+= Chỉ biết có nó nhờ những hạt khác bị nó va phải (0,25).
+? 0,5 | Trước năm 1932, khối lượng hạt nhân helium có điều gì khó hiểu? Neutron giải thích ra sao?
+= Helium có 2 proton mà nặng gấp khoảng 4 lần proton (0,25).
+= Hai neutron cho thêm khối lượng mà không làm điện tích tăng (0,25).
+
+21 H 93 cau-tao
+Cobalt đứng trước nickel
+> Cobalt có Z = 27, khối lượng nguyên tử 58,93 amu. Nickel có Z = 28, khối lượng nguyên tử 58,69 amu.
+? 0,5 | Trong bảng tuần hoàn, nguyên tố nào đứng trước? Vì sao?
+= Cobalt (0,25).
+= Bảng xếp theo số proton, không theo khối lượng (0,25).
+? 0,5 | Vì sao nickel nhiều proton hơn mà nguyên tử lại nhẹ hơn?
+* Tính số neutron của ⁵⁹₂₇Co và ⁵⁸₂₈Ni.
+= Khối lượng còn phụ thuộc số neutron (0,25).
+= ⁵⁹₂₇Co có 32 neutron, ⁵⁸₂₈Ni phổ biến nhất chỉ có 30 neutron (0,25).
+
+21 V 93 cau-tao
+Trong một gam vàng có gì?
+> Vàng tự nhiên chỉ gồm ¹⁹⁷₇₉Au. Cho N_A = 6,02·10²³ mol⁻¹, e = 1,6·10⁻¹⁹ C.
+? 0,5 | Trong 1,0 g vàng có bao nhiêu hạt nhân?
+= N = 1,0 : 197 × 6,02·10²³ (0,25).
+= N ≈ 3,06·10²¹ hạt nhân (0,25).
+~ tinh 3.06e21 | 6.02e23/197
+? 0,5 | Tổng điện tích dương của các hạt nhân ấy là bao nhiêu?
+= Số proton: 79 × 3,06·10²¹ ≈ 2,42·10²³ (0,25).
+~ tinh 2.42e23 | 79*6.02e23/197
+= Điện tích: 2,42·10²³ × 1,6·10⁻¹⁹ ≈ 3,9·10⁴ C (0,25).
+~ tinh 3.9e4 | 2.42e23*1.6e-19
+? 0,25 | Vì sao miếng vàng vẫn không tích điện?
+= Vì có đúng bấy nhiêu electron mang điện âm (0,25).
+
+21 V 92 tan-xa
+Tự làm một thí nghiệm tán xạ bằng bi
+> Dùng tấm bìa, miếng gỗ và vài viên bi, em thiết kế một thí nghiệm giống thí nghiệm của Rutherford.
+? 0,5 | Nêu cách làm.
+= Giấu miếng gỗ dưới tấm bìa, lăn bi vào từ nhiều phía (0,25).
+= Ghi hướng bi đi vào và đi ra của từng lần lăn (0,25).
+? 0,5 | Thí nghiệm của em giống và khác thí nghiệm thật ở điểm nào?
+= Giống: đoán vật không nhìn thấy từ hướng bay của nhiều hạt (0,25).
+= Khác: bi phải chạm vào gỗ, còn hạt α bị lực tĩnh điện đẩy từ xa (0,25).
+
+21 H 95 dong-vi
+Hai đồng vị của uranium
+> Uranium tự nhiên gồm chủ yếu ²³⁸₉₂U và một ít ²³⁵₉₂U.
+? 0,5 | So sánh số proton và số neutron của hai hạt nhân.
+= Cùng có 92 proton (0,25).
+= Số neutron là 146 và 143 (0,25).
+? 0,5 | Vì sao không tách được chúng bằng phản ứng hoá học? Phải dựa vào khác biệt nào?
+= Nguyên tử của chúng có cùng số electron nên phản ứng hoá học như nhau (0,25).
+= Phải dựa vào khác biệt rất nhỏ về khối lượng (0,25).
+
+22 V 99 lien-ket
+Lithium-6 bền tới đâu?
+> Hạt nhân ⁶₃Li nặng 6,01348 amu. Cho m_p = 1,00728 amu; m_n = 1,00866 amu; 1 amu·c² = 931,5 MeV.
+? 0,5 | Tính độ hụt khối.
+= Tổng khối lượng nucleon rời: 3 × 1,00728 + 3 × 1,00866 = 6,04782 amu (0,25).
+= Δm = 6,04782 – 6,01348 = 0,03434 amu (0,25).
+~ tinh 0.03434 | 3*mp+3*mn-6.01348
+? 0,5 | Tính năng lượng liên kết.
+= E_lk = 0,03434 × 931,5 ≈ 32,0 MeV (0,5).
+~ tinh 32.0 | 0.03434*u
+? 0,5 | Helium-4 có năng lượng liên kết riêng 7,07 MeV/nucleon. Hạt nhân nào bền vững hơn?
+= Lithium-6: 32,0 : 6 ≈ 5,33 MeV/nucleon (0,25).
+~ tinh 5.33 | 32.0/6
+= Nhỏ hơn 7,07 nên helium-4 bền vững hơn (0,25).
+
+22 H 98 lien-ket
+Tổng lớn chưa chắc đã bền
+> Năng lượng liên kết của ⁵⁶₂₆Fe là 492,3 MeV, của ²³⁵₉₂U là 1 783,9 MeV.
+? 0,5 | Tính năng lượng liên kết riêng của hai hạt nhân.
+= Sắt: 492,3 : 56 ≈ 8,79 MeV/nucleon (0,25).
+~ tinh 8.79 | 492.3/56
+= Uranium: 1 783,9 : 235 ≈ 7,59 MeV/nucleon (0,25).
+~ tinh 7.59 | 1783.9/235
+? 0,5 | Vì sao không được so độ bền vững bằng năng lượng liên kết của cả hạt nhân?
+= Hạt nhân nhiều nucleon thì tổng đương nhiên lớn (0,25).
+= Độ bền tuỳ mỗi nucleon được giữ chặt tới đâu, nên phải chia cho số khối (0,25).
+
+22 V 97 phan-ung
+Uranium nuốt neutron rồi vỡ
+> Khi ²³⁵₉₂U hấp thụ một neutron, chúng hợp thành hạt nhân X. Ngay sau đó X vỡ thành ⁹⁹₄₂Mo, ba neutron và hạt nhân Y.
+? 0,5 | Tìm hạt nhân X.
+= A = 235 + 1 = 236, Z = 92 (0,25).
+= X là ²³⁶₉₂U ở trạng thái kích thích (0,25).
+? 0,5 | Tìm hạt nhân Y.
+= A = 236 – 99 – 3 = 134, Z = 92 – 42 = 50 (0,25).
+= Y là ¹³⁴₅₀Sn (0,25).
+
+22 V 101 phan-hach
+Một kilôgam uranium thay bao nhiêu than?
+> Phân hạch hoàn toàn 1,0 kg ²³⁵₉₂U, mỗi phân hạch toả 200 MeV. Cho N_A = 6,02·10²³ mol⁻¹, 1 MeV = 1,6·10⁻¹³ J, than toả 30 MJ mỗi kilôgam.
+? 0,5 | Có bao nhiêu hạt nhân ²³⁵₉₂U?
+= N = 1 000 : 235 × 6,02·10²³ ≈ 2,56·10²⁴ (0,5).
+~ tinh 2.56e24 | 1000/235*6.02e23
+? 0,5 | Năng lượng toả ra là bao nhiêu jun?
+= E = 2,56·10²⁴ × 200 × 1,6·10⁻¹³ (0,25).
+= E ≈ 8,2·10¹³ J (0,25).
+~ tinh 8.2e13 | 2.56e24*200*1.6e-13
+? 0,5 | Phải đốt bao nhiêu tấn than để có năng lượng ấy?
+= 8,2·10¹³ : 3,0·10⁷ ≈ 2,7·10⁶ kg (0,25).
+~ tinh 2.73e6 | 8.2e13/3e7
+= Khoảng 2 700 tấn than (0,25).
+
+22 H 100 lien-ket
+Vỡ ra cũng toả, nhập lại cũng toả
+~ hinh do-thi-lien-ket
+? 0,5 | Dựa vào đồ thị, giải thích vì sao hạt nhân nặng vỡ ra thì toả năng lượng.
+= Hạt nhân nặng có năng lượng liên kết riêng nhỏ hơn hạt nhân có số khối trung bình (0,25).
+= Các mảnh vỡ bền vững hơn, phần chênh lệch toả ra ngoài (0,25).
+? 0,5 | Vì sao hai hạt nhân rất nhẹ nhập lại cũng toả năng lượng?
+= Hạt nhân rất nhẹ cũng có năng lượng liên kết riêng nhỏ (0,25).
+= Sản phẩm nằm gần đỉnh đồ thị hơn nên bền vững hơn (0,25).
+? 0,5 | Hai hạt nhân sắt nhập lại thì sao?
+= Phải cung cấp năng lượng, không toả ra (0,25).
+= Sắt ở đỉnh đồ thị, sản phẩm nặng hơn có năng lượng liên kết riêng nhỏ hơn (0,25).
+
+22 H 97 phan-ung
+Phản ứng hạt nhân khác phản ứng hoá học ở đâu?
+? 1 | Nêu hai điểm khác nhau cơ bản.
+= Phản ứng hoá học chỉ sắp xếp lại electron, nguyên tố giữ nguyên; phản ứng hạt nhân làm hạt nhân biến đổi thành hạt nhân khác (0,5).
+= Tính cho một nguyên tử, năng lượng của phản ứng hạt nhân lớn hơn hàng triệu lần (0,5).
+? 0,5 | Nêu một điều cả hai loại đều tuân theo.
+= Tổng điện tích, hoặc năng lượng toàn phần, được bảo toàn (0,5).
+
+22 V 102 tong-hop
+Nhiên liệu của lò nhiệt hạch
+> Xét phản ứng ²₁H + ³₁H → X + ¹₀n. Khối lượng: ²₁H 2,01355 amu; ³₁H 3,01550 amu; X 4,00151 amu; neutron 1,00866 amu. Cho 1 amu·c² = 931,5 MeV.
+? 0,5 | X là hạt nhân nào?
+= A = 2 + 3 – 1 = 4, Z = 1 + 1 – 0 = 2 (0,25).
+= X là ⁴₂He (0,25).
+? 0,5 | Phản ứng toả bao nhiêu năng lượng?
+= Khối lượng giảm 5,02905 – 5,01017 = 0,01888 amu (0,25).
+~ tinh 0.01888 | 2.01355+3.01550-4.00151-1.00866
+= Toả 0,01888 × 931,5 ≈ 17,6 MeV (0,25).
+~ tinh 17.6 | 0.01888*u
+? 0,5 | Vì sao phản ứng này cần nhiệt độ rất cao?
+= Hai hạt nhân cùng mang điện dương nên đẩy nhau (0,25).
+= Phải lao vào nhau thật nhanh mới tới đủ gần cho lực hạt nhân tác dụng (0,25).
+
+22 H 102 phan-hach
+Phản ứng dây chuyền
+? 0,5 | Phản ứng phân hạch dây chuyền là gì?
+= Neutron sinh ra ở một phân hạch gây ra phân hạch tiếp theo (0,25).
+= Các phân hạch nối nhau liên tiếp (0,25).
+? 0,5 | Muốn phản ứng tự duy trì thì cần điều kiện gì?
+= Trung bình mỗi phân hạch có ít nhất một neutron gây phân hạch tiếp, tức k ≥ 1 (0,25).
+= Khối chất phân hạch không nhỏ hơn khối lượng tới hạn, để neutron không thoát ra quá nhiều (0,25).
+? 0,5 | Trong lò phản ứng, người ta giữ k bằng bao nhiêu và bằng cách nào?
+= Giữ k = 1 để công suất ổn định (0,25).
+= Dùng thanh điều khiển chứa boron hoặc cadmium hấp thụ bớt neutron (0,25).
+
+22 V 96 phan-ung
+Phản ứng đầu tiên do con người gây ra
+> Xét phản ứng ⁴₂He + ¹⁴₇N → ¹⁷₈O + ¹₁H. Khối lượng các hạt lần lượt là 4,00151; 13,99923; 16,99474 và 1,00728 amu. Cho 1 amu·c² = 931,5 MeV.
+? 0,5 | Phản ứng toả hay thu năng lượng, bao nhiêu?
+= Trước: 18,00074 amu; sau: 18,00202 amu (0,25).
+~ tinh 18.00074 | 4.00151+13.99923
+= Khối lượng tăng 0,00128 amu nên phản ứng thu khoảng 1,2 MeV (0,25).
+~ tinh 1.19 | (16.99474+1.00728-4.00151-13.99923)*u
+? 0,5 | Phần năng lượng thu vào lấy từ đâu?
+= Từ động năng của hạt α bay tới (0,25).
+= Hạt α bay chậm quá thì phản ứng không xảy ra (0,25).
+? 0,5 | Vì sao Blackett phải chụp hơn hai mươi nghìn tấm ảnh mới thấy được vài lần phản ứng?
+= Hạt nhân rất nhỏ nên hiếm khi hạt α bay trúng (0,25).
+= Hiện tượng hiếm thì phải quan sát rất nhiều lần (0,25).
+
+22 V 102 tong-hop
+Mặt Trời còn sáng được bao lâu?
+> Mỗi giây Mặt Trời phát ra 3,8·10²⁶ J. Khối lượng Mặt Trời là 2,0·10³⁰ kg. Lấy c = 3,0·10⁸ m/s.
+? 0,5 | Mỗi giây Mặt Trời nhẹ đi bao nhiêu?
+= m = E/c² (0,25).
+= m = 3,8·10²⁶ : 9,0·10¹⁶ ≈ 4,2·10⁹ kg (0,25).
+~ tinh 4.22e9 | 3.8e26/9e16
+? 0,5 | Sau một tỉ năm (3,15·10¹⁶ s), Mặt Trời mất bao nhiêu phần trăm khối lượng?
+= 4,2·10⁹ × 3,15·10¹⁶ ≈ 1,3·10²⁶ kg (0,25).
+~ tinh 1.32e26 | 4.2e9*3.15e16
+= Chỉ khoảng 0,0066% khối lượng Mặt Trời (0,25).
+~ tinh 0.0066 | 100*4.2e9*3.15e16/2e30
+
+22 H 98 luc-hat-nhan
+Vì sao hạt nhân nặng cần nhiều neutron?
+> So sánh ¹⁶₈O với ²⁰⁸₈₂Pb.
+? 0,5 | Tính tỉ số giữa số neutron và số proton của mỗi hạt nhân.
+= Oxygen: 8 : 8 = 1 (0,25).
+= Chì: 126 : 82 ≈ 1,54 (0,25).
+~ tinh 1.54 | (208-82)/82
+? 0,5 | Giải thích vì sao hạt nhân nặng cần tỉ lệ neutron cao hơn.
+* Lực đẩy tác dụng xa, lực hạt nhân chỉ tác dụng gần.
+= Mỗi proton bị mọi proton khác đẩy, nhưng chỉ được vài nucleon ở sát bên hút (0,25).
+= Thêm neutron là thêm lực hút mà không thêm lực đẩy (0,25).
+
+22 V 99 hut-khoi
+Một kilôgam gạo
+> Lấy c = 3,0·10⁸ m/s. Ăn hết 1,0 kg gạo, cơ thể nhận được khoảng 1,5·10⁷ J.
+? 0,5 | Theo E = mc², 1,0 kg gạo ứng với năng lượng nghỉ bao nhiêu?
+= E = 1,0 × (3,0·10⁸)² = 9,0·10¹⁶ J (0,5).
+~ tinh 9.0e16 | 3e8*3e8
+? 0,5 | Năng lượng cơ thể nhận được bằng bao nhiêu phần năng lượng ấy? Vì sao ít như vậy?
+= 1,5·10⁷ : 9,0·10¹⁶ ≈ 1,7·10⁻¹⁰, chưa tới một phần tỉ (0,25).
+~ tinh 1.67e-10 | 1.5e7/9e16
+= Tiêu hoá là phản ứng hoá học, hạt nhân giữ nguyên nên khối lượng nghỉ hầu như không đổi (0,25).
+
+22 V 98 lien-ket
+Tách một neutron khỏi oxygen-17
+> Năng lượng liên kết của ¹⁷₈O là 131,76 MeV, của ¹⁶₈O là 127,62 MeV.
+? 0,5 | Cần ít nhất bao nhiêu năng lượng để tách một neutron khỏi ¹⁷₈O?
+= Bằng hiệu hai năng lượng liên kết: 131,76 – 127,62 = 4,14 MeV (0,5).
+~ tinh 4.14 | 131.76-127.62
+? 0,5 | So với năng lượng liên kết riêng của ¹⁷₈O, em rút ra nhận xét gì?
+= Năng lượng liên kết riêng: 131,76 : 17 ≈ 7,75 MeV/nucleon (0,25).
+~ tinh 7.75 | 131.76/17
+= Neutron thứ chín được giữ lỏng hơn mức trung bình (0,25).
+
+22 V 100 phan-hach
+Con số 200 MeV ở đâu ra?
+> Xét phản ứng ¹₀n + ²³⁵₉₂U → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3 ¹₀n. Năng lượng liên kết: ²³⁵₉₂U 1 783,9 MeV; ¹⁴¹₅₆Ba 1 174,0 MeV; ⁹²₃₆Kr 783,2 MeV.
+? 0,5 | Phản ứng toả bao nhiêu năng lượng?
+= Bằng tổng năng lượng liên kết sau trừ đi trước (0,25).
+= 1 174,0 + 783,2 – 1 783,9 = 173,3 MeV (0,25).
+~ tinh 173.3 | 1174.0+783.2-1783.9
+? 0,5 | Vì sao người ta thường lấy khoảng 200 MeV cho mỗi phân hạch?
+= Các mảnh vỡ còn phóng xạ, phân rã tiếp và toả thêm (0,25).
+= Cộng cả phần ấy và tính trung bình nhiều cách vỡ thì được khoảng 200 MeV (0,25).
+
+22 H 103 tong-hop
+So sánh phân hạch và tổng hợp
+? 0,5 | Nhiên liệu của hai phản ứng khác nhau thế nào?
+= Phân hạch dùng hạt nhân nặng như ²³⁵₉₂U, ²³⁹₉₄Pu (0,25).
+= Tổng hợp dùng hạt nhân nhẹ như ²₁H, ³₁H (0,25).
+? 0,5 | Điều kiện xảy ra khác nhau thế nào?
+= Phân hạch cần neutron chậm và đủ khối lượng tới hạn (0,25).
+= Tổng hợp cần nhiệt độ rất cao, mật độ đủ lớn và đủ thời gian (0,25).
+? 0,5 | Nêu hai lí do nhiều nước vẫn theo đuổi phản ứng tổng hợp.
+= Deuterium lấy được từ nước biển, sản phẩm chính là helium (0,25).
+= Không có phản ứng dây chuyền nên không bùng lên mất kiểm soát (0,25).
+
+22 H 98 luc-hat-nhan
+Điều gì giữ hạt nhân lại?
+? 0,5 | Hai proton trong hạt nhân chịu những lực nào của nhau? Vì sao hạt nhân không vỡ?
+= Lực đẩy tĩnh điện và lực hút hạt nhân (0,25).
+= Ở khoảng cách rất gần, lực hạt nhân mạnh hơn lực đẩy (0,25).
+? 0,5 | Nêu hai điểm khác nhau giữa lực hạt nhân và lực tĩnh điện.
+= Lực hạt nhân không phụ thuộc điện tích, lực tĩnh điện chỉ có giữa các hạt mang điện (0,25).
+= Lực hạt nhân chỉ tác dụng ở khoảng cách cỡ 10⁻¹⁵ m, lực tĩnh điện tác dụng cả ở xa (0,25).
+
+22 H 97 phan-ung
+Phản ứng giúp tìm ra neutron
+> Năm 1932, Chadwick nghiên cứu phản ứng ⁴₂He + ⁹₄Be → ¹²₆C + X.
+? 0,5 | X là hạt gì?
+= A = 4 + 9 – 12 = 1, Z = 2 + 4 – 6 = 0 (0,25).
+= X là neutron (0,25).
+? 0,5 | Vì sao về sau người ta dùng neutron, không dùng proton, để làm vỡ uranium?
+= Neutron không mang điện nên không bị hạt nhân uranium đẩy ra (0,25).
+= Neutron chậm cũng tới được hạt nhân, còn proton phải bay rất nhanh (0,25).
+
+22 V 102 tong-hop
+Một gam deuterium dùng được bao lâu?
+> Mỗi phản ứng ²₁H + ³₁H toả 17,6 MeV. Cho N_A = 6,02·10²³ mol⁻¹, 1 MeV = 1,6·10⁻¹³ J, 1 kWh = 3,6·10⁶ J.
+? 0,5 | Tổng hợp hết 1,0 g ²₁H với đủ ³₁H thì toả bao nhiêu jun?
+= Số hạt: 1,0 : 2 × 6,02·10²³ = 3,01·10²³ (0,25).
+= E = 3,01·10²³ × 17,6 × 1,6·10⁻¹³ ≈ 8,5·10¹¹ J (0,25).
+~ tinh 8.5e11 | 6.02e23/2*17.6*1.6e-13
+? 0,5 | Một gia đình dùng 250 kWh mỗi tháng. Năng lượng ấy đủ dùng bao nhiêu năm, nếu đổi hết thành điện?
+= Mỗi năm: 3 000 × 3,6·10⁶ = 1,08·10¹⁰ J (0,25).
+~ tinh 1.08e10 | 250*12*3.6e6
+= 8,5·10¹¹ : 1,08·10¹⁰ ≈ 79 năm (0,25).
+~ tinh 79 | 8.5e11/1.08e10
+
+23 H 104 tu-phat
+Có tắt được phóng xạ không?
+? 0,5 | Đun nóng, nén mạnh hay ngâm acid có làm một chất hết phóng xạ không? Vì sao?
+= Không (0,25).
+= Phân rã xảy ra bên trong hạt nhân, không phụ thuộc nhiệt độ, áp suất hay phản ứng hoá học (0,25).
+? 0,5 | Vậy với một nguồn nguy hiểm, con người làm được gì?
+= Che chắn, giữ khoảng cách, giảm thời gian ở gần nguồn (0,25).
+= Cất giữ an toàn và chờ nó phân rã dần (0,25).
+
+23 H 105 tu-phat
+Máy đếm ghi 1, 3, 2, 0, 3, 1
+> Máy đếm đặt cạnh một nguồn yếu ghi số tia trong sáu khoảng 5 giây liên tiếp: 1; 3; 2; 0; 3; 1.
+? 0,5 | Em nhận xét gì về các số đếm?
+= Các khoảng bằng nhau mà số tia khác nhau, lên xuống không theo quy luật (0,25).
+= Không đoán được khoảng tiếp theo có bao nhiêu tia (0,25).
+? 0,5 | Trung bình mỗi giây có bao nhiêu tia?
+= Tổng 10 tia trong 30 giây (0,25).
+= Khoảng 0,33 tia mỗi giây (0,25).
+~ tinh 0.333 | (1+3+2+0+3+1)/30
+? 0,5 | Muốn số trung bình đáng tin hơn thì làm thế nào? Vì sao?
+= Đếm trong thời gian dài hơn (0,25).
+= Tổng số đếm càng lớn thì phần dao động ngẫu nhiên càng nhỏ so với nó (0,25).
+
+23 H 105 ba-tia
+Ba tia giữa hai bản tích điện
+? 0,75 | Tia α, β⁻, γ lệch thế nào khi đi vào giữa hai bản tích điện trái dấu? Giải thích.
+= Tia α mang điện dương nên lệch về bản âm (0,25).
+= Tia β⁻ mang điện âm nên lệch về bản dương (0,25).
+= Tia γ không mang điện nên đi thẳng (0,25).
+? 0,5 | Vì sao tia β⁻ lệch nhiều hơn hẳn tia α?
+= Electron nhẹ hơn hạt α hơn bảy nghìn lần (0,25).
+= Điện tích của nó chỉ nhỏ hơn hai lần, nên dễ bị kéo lệch hơn nhiều (0,25).
+
+23 H 106 ba-tia
+Vì sao tia thì dừng ở giấy, tia thì phải dùng chì?
+? 0,75 | Giải thích khả năng đâm xuyên của từng loại tia.
+= Tia α ion hoá rất mạnh nên mất năng lượng nhanh, một tờ bìa đã chặn được (0,25).
+= Tia β ion hoá vừa nên đi xa hơn, phải dùng nhôm dày cỡ 1 mm (0,25).
+= Tia γ không mang điện, ít tương tác nên xuyên mạnh nhất, phải dùng chì hoặc bê tông dày (0,25).
+? 0,25 | Rút ra quan hệ giữa khả năng ion hoá và khả năng đâm xuyên.
+= Ion hoá càng mạnh thì đâm xuyên càng kém (0,25).
+
+23 H 106 ba-tia
+Viết ba phương trình phân rã
+? 0,5 | Hạt nhân ²³⁵₉₂U phân rã α.
+= ²³⁵₉₂U → ²³¹₉₀Th + ⁴₂He (0,5).
+? 0,5 | Hạt nhân ⁹⁰₃₈Sr phân rã β⁻.
+= ⁹⁰₃₈Sr → ⁹⁰₃₉Y + ⁰₋₁e + phản neutrino (0,5).
+? 0,5 | Hạt nhân ¹⁸₉F phân rã β⁺.
+= ¹⁸₉F → ¹⁸₈O + ⁰₁e + neutrino (0,5).
+
+23 V 109 do-phong-xa
+Thuốc chụp não
+> Thuốc Flortaucipir chứa ¹⁸₉F, chu kì bán rã 110 phút. Mỗi mililít thuốc lúc đầu có độ phóng xạ 1,0·10⁹ Bq. Cho ln2 = 0,693.
+? 0,5 | Sau bao lâu thì lượng ¹⁸₉F còn 10%, còn 1%?
+= Còn 10%: t = 110 × log₂10 ≈ 365 phút (0,25).
+~ tinh 365 | 110*log2(10)
+= Còn 1%: t = 110 × log₂100 ≈ 731 phút (0,25).
+~ tinh 731 | 110*log2(100)
+? 0,5 | Lúc đầu mỗi mililít có bao nhiêu hạt nhân ¹⁸₉F?
+= λ = 0,693 : 6 600 = 1,05·10⁻⁴ s⁻¹ (0,25).
+= N = H/λ = 1,0·10⁹ : 1,05·10⁻⁴ ≈ 9,5·10¹² hạt (0,25).
+~ tinh 9.5e12 | 1e9/(0.693/6600)
+? 0,5 | Sau một ngày còn bao nhiêu hạt?
+= Một ngày là 1 440 : 110 ≈ 13,1 chu kì (0,25).
+= N = 9,5·10¹² × 2^(–13,1) ≈ 1,1·10⁹ hạt (0,25).
+~ tinh 1.09e9 | 9.52e12*2**(-1440/110)
+
+23 V 110 c14
+Mẩu gỗ của con thuyền cổ
+> Gỗ mới có 15 phân rã ¹⁴C mỗi phút trong mỗi gam carbon. Mẩu gỗ thuyền chỉ có 4,5 phân rã mỗi phút. Chu kì bán rã của ¹⁴C là 5 730 năm.
+? 0,5 | Con thuyền khoảng bao nhiêu năm tuổi?
+= t = T·log₂(H₀/H) (0,25).
+= t = 5 730 × log₂(15/4,5) ≈ 9 950 năm (0,25).
+~ tinh 9950 | 5730*log2(15/4.5)
+? 0,5 | Kết quả này dựa vào những giả thiết nào?
+= Tỉ lệ ¹⁴C trong khí quyển ngày xưa gần như ngày nay (0,25).
+= Mẩu gỗ không bị lẫn carbon mới, ví dụ rễ cây hay nấm mốc (0,25).
+? 0,5 | Vì sao không làm được như vậy với chiếc mỏ neo bằng sắt?
+= Sắt không có nguồn gốc sinh vật nên không trao đổi carbon với khí quyển (0,5).
+
+23 V 109 do-phong-xa
+Hai nguồn đuổi kịp nhau
+~ do t (giờ) 0..24/4 | H (MBq) 0..800/100 | X: mu 800 4 | Y: mu 400 8
+> Đồ thị cho độ phóng xạ của hai nguồn X và Y theo thời gian.
+? 0,5 | Đọc chu kì bán rã của mỗi nguồn.
+= Nguồn X giảm từ 800 còn 400 MBq trong 4 giờ, T = 4 giờ (0,25).
+= Nguồn Y giảm từ 400 còn 200 MBq trong 8 giờ, T = 8 giờ (0,25).
+? 0,5 | Khi nào hai nguồn có độ phóng xạ bằng nhau?
+= Hai đường cắt nhau lúc 8 giờ (0,25).
+= Khi đó mỗi nguồn còn 200 MBq (0,25).
+? 0,5 | Lúc đầu nguồn nào có nhiều hạt nhân phóng xạ hơn?
+* H = λN và λ = ln2/T.
+= N = H·T/ln2 nên số hạt tỉ lệ với tích H·T (0,25).
+= 800 × 4 = 400 × 8, hai nguồn có số hạt bằng nhau (0,25).
+
+23 H 112 an-toan
+Bên trong phòng chụp X-quang
+? 0,75 | Kể ba nguyên tắc an toàn phóng xạ, mỗi nguyên tắc nêu một việc kĩ thuật viên làm.
+= Khoảng cách: đứng xa máy, điều khiển từ phòng bên (0,25).
+= Che chắn: đứng sau vách chì, che phần cơ thể người bệnh không cần chụp (0,25).
+= Thời gian: chỉnh máy trước, tránh phải chụp lại (0,25).
+? 0,5 | Ở cách máy 1 m, suất liều là 60 µSv mỗi giờ. Ở cách 3 m còn bao nhiêu?
+= Khoảng cách gấp 3 nên suất liều giảm 9 lần (0,25).
+= 60 : 9 ≈ 6,7 µSv mỗi giờ (0,25).
+~ tinh 6.67 | 60/9
+
+23 V 113 an-toan
+Một năm làm việc ở cơ sở chiếu xạ
+> Một nhân viên làm việc 2 000 giờ mỗi năm, ở chỗ có suất liều 8,0 µSv mỗi giờ. Giới hạn cho người làm việc ở cơ sở bức xạ là 20 mSv mỗi năm, cho người dân là 1 mSv mỗi năm.
+? 0,5 | Tính liều người đó nhận trong một năm.
+= 8,0 × 2 000 = 16 000 µSv = 16 mSv (0,5).
+~ tinh 16 | 8*2000/1000
+? 0,5 | So với hai giới hạn trên, em nhận xét gì?
+= Còn dưới giới hạn 20 mSv của người làm nghề (0,25).
+= Nhưng gấp 16 lần giới hạn của người dân, nên phải đo liều thường xuyên (0,25).
+? 0,5 | Đề xuất một cách để giảm liều còn một nửa.
+= Giảm nửa thời gian ở gần nguồn, hoặc đứng xa gấp khoảng 1,4 lần, hoặc thêm tấm chắn cản một nửa tia (0,5).
+
+23 H 111 an-toan
+Khí radon trong nhà
+? 0,5 | Vì sao radon trong không khí nguy hiểm hơn khi phòng đóng kín lâu ngày?
+= Radon là khí thoát ra từ đất đá, phòng kín làm nó tích tụ (0,25).
+= Hít vào, radon phân rã phát tia α ngay trong phổi (0,25).
+? 0,25 | Nêu một việc đơn giản nên làm.
+= Mở cửa thông gió thường xuyên (0,25).
+? 0,5 | Chu kì bán rã của radon-222 là 3,8 ngày. Sau 15,2 ngày, một bình khí đóng kín còn bao nhiêu phần trăm radon?
+= 15,2 : 3,8 = 4 chu kì (0,25).
+= Còn 1/16, khoảng 6,3% (0,25).
+~ tinh 6.25 | 100/2**4
+
+23 V 106 ba-tia
+Từ uranium-235 tới chì-207
+> Hạt nhân ²³⁵₉₂U trải qua nhiều lần phân rã α và β⁻ rồi thành ²⁰⁷₈₂Pb bền.
+? 0,5 | Có bao nhiêu phân rã α?
+= Số khối giảm 235 – 207 = 28, mỗi phân rã α giảm 4 (0,25).
+= Có 28 : 4 = 7 phân rã α (0,25).
+~ tinh 7 | (235-207)/4
+? 0,5 | Có bao nhiêu phân rã β⁻?
+= 7 phân rã α làm điện tích giảm 14, còn 78 (0,25).
+= Thực tế là 82 nên có 4 phân rã β⁻ (0,25).
+~ tinh 4 | 82-(92-14)
+? 0,5 | Vì sao trong quặng uranium luôn tìm thấy radium và radon, dù chúng phân rã nhanh hơn nhiều?
+= Chúng là hạt nhân trung gian trong chuỗi phân rã của uranium (0,25).
+= Chúng vừa mất đi vừa được sinh ra thêm (0,25).
+
+23 H 110 an-toan
+Nguồn α: ngoài da và trong người
+? 0,5 | Vì sao nguồn phát tia α để ngoài cơ thể thì ít hại, nuốt vào thì rất hại?
+= Ở ngoài, lớp da chặn được tia α (0,25).
+= Ở trong, tia α ion hoá rất mạnh, phá huỷ tế bào ngay cạnh nguồn (0,25).
+? 0,5 | Với nguồn phát tia γ thì khác thế nào?
+= Tia γ xuyên mạnh nên nguồn ở ngoài vẫn gây hại cho cơ quan bên trong (0,25).
+= Phải đứng xa và dùng chì hoặc bê tông dày (0,25).
+
+23 V 107 chu-ki
+Đặt thuốc iodine cho bệnh viện
+> Sáng thứ sáu bệnh viện cần 800 MBq iodine-131. Thuốc giao vào sáng thứ hai cùng tuần. Chu kì bán rã là 8,0 ngày.
+? 0,5 | Lúc giao, thuốc phải có độ phóng xạ bao nhiêu?
+= Từ thứ hai tới thứ sáu là 4 ngày, bằng nửa chu kì (0,25).
+= H₀ = 800 × 2^(1/2) ≈ 1 130 MBq (0,25).
+~ tinh 1131 | 800*sqrt(2)
+? 0,5 | Vì sao không đặt dư thật nhiều cho chắc?
+= Người vận chuyển, bảo quản phải nhận thêm liều (0,25).
+= Phần thừa thành chất thải phóng xạ, vừa tốn tiền vừa phải cất giữ (0,25).
+
+23 H 109 do-phong-xa
+Chu kì ngắn hay chu kì dài thì đáng ngại hơn?
+> Hai mẫu cùng có 10¹⁵ hạt nhân. Mẫu X có chu kì bán rã 2 giờ, mẫu Y có chu kì bán rã 20 năm.
+? 0,5 | Lúc này mẫu nào có độ phóng xạ lớn hơn? Vì sao?
+= H = (ln2/T)·N, cùng N thì T nhỏ cho H lớn (0,25).
+= Mẫu X có độ phóng xạ lớn hơn (0,25).
+? 0,5 | Sau một tuần, mẫu nào còn phải canh giữ?
+= Mẫu X đã qua 84 chu kì, coi như hết phóng xạ (0,25).
+~ tinh 84 | 7*24/2
+= Mẫu Y hầu như chưa giảm nên vẫn phải canh giữ (0,25).
+
+23 H 106 ba-tia
+Electron từ đâu bay ra?
+> Trong phân rã β⁻, hạt nhân phóng ra một electron mà số proton lại tăng thêm 1.
+? 0,5 | Giải thích vì sao số proton tăng.
+= Trong hạt nhân, một neutron biến thành một proton (0,25).
+= Số proton tăng 1, tổng số nucleon không đổi (0,25).
+? 0,5 | Electron ấy có phải electron ở lớp vỏ nguyên tử không?
+= Không, nó được tạo ra lúc neutron biến đổi (0,25).
+= Hạt nhân vốn không chứa sẵn electron (0,25).
+? 0,25 | Vì sao phải có thêm phản neutrino?
+= Để năng lượng và động lượng được bảo toàn (0,25).
+
+23 V 106 ba-tia
+Nguồn lạ phát tia gì?
+> Em có một máy đếm, một tờ bìa, một tấm nhôm dày vài milimét và một tấm chì dày.
+? 0,75 | Nêu các bước để biết nguồn phát loại tia nào.
+= Đo phông nền, rồi đo số đếm khi chưa chắn gì (0,25).
+= Lần lượt chắn bằng bìa, nhôm, chì và ghi số đếm (0,25).
+= Bìa đã làm số đếm tụt về phông thì là tia α; phải tới nhôm là tia β; chỉ chì mới làm giảm nhiều là tia γ (0,25).
+? 0,5 | Chắn bìa thì số đếm giảm một phần, thêm nhôm thì tụt hẳn về phông nền. Nguồn phát những tia nào?
+= Phát cả tia α và tia β (0,25).
+= Phần mất đi sau bìa là α, phần mất đi sau nhôm là β, không có γ (0,25).
+
+23 V 107 chu-ki
+Bốn gam cobalt đi đâu?
+> Lúc đầu mẫu có 4,0 g ⁶⁰₂₇Co, chu kì bán rã 5,3 năm, phân rã β⁻.
+? 0,5 | Sau 10,6 năm còn bao nhiêu gam cobalt-60?
+= 10,6 : 5,3 = 2 chu kì (0,25).
+= Còn 4,0 : 4 = 1,0 g (0,25).
+~ tinh 1.0 | 4/2**(10.6/5.3)
+? 0,5 | Cả mẫu có nhẹ đi 3,0 g không? Vì sao?
+= Không, 3,0 g cobalt đã biến thành khoảng chừng ấy nickel-60 (0,25).
+= Electron bay ra rất nhẹ nên khối lượng cả mẫu gần như không đổi (0,25).
+
+24 B 114 nha-may
+Từ hạt nhân tới bóng đèn
+~ hinh nha-may
+? 0,75 | Mô tả đường đi của năng lượng trong nhà máy điện hạt nhân.
+= Phân hạch trong lò sinh nhiệt, nước của chu trình thứ nhất mang nhiệt tới bộ sinh hơi (0,25).
+= Nước của chu trình thứ hai hoá hơi, hơi làm quay tua-bin (0,25).
+= Tua-bin kéo máy phát điện; hơi ngưng tụ thành nước rồi quay lại (0,25).
+? 0,5 | Vì sao phải có hai chu trình nước tách rời nhau?
+= Nước chảy qua lõi lò có thể nhiễm phóng xạ (0,25).
+= Tách riêng thì hơi tới tua-bin không mang chất phóng xạ (0,25).
+
+24 H 116 nha-may
+Nhà máy bên bờ nước
+? 0,5 | Vì sao nhà máy điện hạt nhân thường xây cạnh sông, hồ, biển?
+= Cần rất nhiều nước để làm hơi ngưng tụ sau tua-bin (0,25).
+= Chỉ khoảng một phần ba nhiệt thành điện, phần còn lại phải nhờ nước mang đi (0,25).
+? 0,5 | Nước thải ấm hơn có thể gây ra điều gì? Nêu một cách giảm bớt.
+= Nước sông ấm lên thì ít oxygen hoà tan hơn, ảnh hưởng tới cá (0,25).
+= Dùng tháp làm mát hoặc giới hạn nhiệt độ nước thải (0,25).
+
+24 V 115 nha-may
+Một năm cần bao nhiêu uranium?
+> Nhà máy có công suất điện 600 MW, hiệu suất 33%, chạy suốt năm (3,15·10⁷ s). Phân hạch hết 1 kg ²³⁵U toả 8,2·10¹³ J.
+? 0,5 | Tính công suất nhiệt của lò.
+* Nhiệt lớn hơn điện, nên phải chia cho hiệu suất.
+= P = 600 : 0,33 ≈ 1 820 MW (0,5).
+~ tinh 1818 | 600/0.33
+? 0,5 | Trong một năm lò sinh ra bao nhiêu nhiệt?
+= E = 1,82·10⁹ × 3,15·10⁷ ≈ 5,7·10¹⁶ J (0,5).
+~ tinh 5.73e16 | 600e6/0.33*3.15e7
+? 0,5 | Khối lượng ²³⁵U phân hạch trong một năm là bao nhiêu?
+= m = 5,7·10¹⁶ : 8,2·10¹³ ≈ 700 kg (0,5).
+~ tinh 699 | 600e6/0.33*3.15e7/8.2e13
+
+24 H 115 nha-may
+Khi lò cần dừng gấp
+? 0,5 | Hệ số k vượt quá 1, người vận hành phải làm gì?
+= Hạ thanh điều khiển để hấp thụ bớt neutron (0,25).
+= Đưa k về 1 hoặc nhỏ hơn 1 tuỳ mức độ (0,25).
+? 0,5 | Ở nhiều lò, thanh dừng khẩn cấp được treo phía trên lõi. Cách này có lợi gì khi mất điện?
+= Thanh tự rơi xuống nhờ trọng lực (0,25).
+= Lò tự dừng mà không cần người hay động cơ (0,25).
+? 0,5 | Phân hạch đã dừng, vì sao vẫn phải tiếp tục làm mát?
+= Các mảnh phân hạch vẫn phóng xạ và toả nhiệt (0,25).
+= Không làm mát thì nhiên liệu có thể nóng chảy, như ở Fukushima năm 2011 (0,25).
+
+24 V 115 nha-may
+Cất giữ caesium-137
+> Trong nhiên liệu đã dùng có ¹³⁷₅₅Cs, chu kì bán rã 30 năm.
+? 0,5 | Sau 120 năm còn bao nhiêu phần trăm?
+= 120 : 30 = 4 chu kì (0,25).
+= Còn 1/16, khoảng 6,3% (0,25).
+~ tinh 6.25 | 100/2**4
+? 0,5 | Muốn giảm còn khoảng một phần nghìn thì mất bao lâu?
+= 2¹⁰ = 1 024 nên cần khoảng 10 chu kì (0,25).
+= Khoảng 300 năm (0,25).
+? 0,5 | Nêu hai yêu cầu đối với nơi cất giữ.
+= Vỏ chứa bền, chống gỉ, chắn được tia (0,25).
+= Xa nguồn nước, xa khu dân cư, ít động đất (0,25).
+
+24 H 117 y-hoc
+Vì sao chụp hình bằng tia γ?
+? 0,5 | Vì sao dùng đồng vị phát tia γ, không dùng đồng vị phát tia α hoặc β?
+= Tia γ đâm xuyên mạnh nên ra khỏi cơ thể, tới được máy (0,25).
+= Tia α và tia β bị mô giữ lại, vừa không chụp được vừa gây hại (0,25).
+? 0,5 | Vì sao chọn chu kì bán rã khoảng vài giờ?
+= Đủ thời gian cho thuốc tới cơ quan và cho máy chụp (0,25).
+= Sau đó phóng xạ mau hết, người bệnh nhận liều thấp (0,25).
+
+24 V 116 y-hoc
+Liều technetium trong ngày
+> Lúc 8 giờ, ống thuốc technetium-99m có độ phóng xạ 740 MBq. Chu kì bán rã 6,0 giờ.
+? 0,5 | Lúc 11 giờ độ phóng xạ còn bao nhiêu?
+= 3 giờ là nửa chu kì (0,25).
+= 740 × 2^(–1/2) ≈ 523 MBq (0,25).
+~ tinh 523 | 740/sqrt(2)
+? 0,5 | 8 giờ sáng hôm sau còn bao nhiêu?
+= 24 giờ là 4 chu kì (0,25).
+= 740 : 16 ≈ 46 MBq (0,25).
+~ tinh 46.25 | 740/16
+? 0,25 | Trong cơ thể người bệnh thực ra còn ít hơn. Vì sao?
+= Một phần thuốc đã được cơ thể thải ra ngoài (0,25).
+
+24 H 117 y-hoc
+Xạ trị và tế bào lành
+? 0,5 | Khi chiếu tia vào khối u, tế bào lành có bị ảnh hưởng không?
+= Có, tế bào lành trên đường tia cũng bị tổn thương (0,25).
+= Người bệnh có thể mệt mỏi, rụng tóc hoặc viêm da ở vùng chiếu (0,25).
+? 0,5 | Nêu hai cách bác sĩ làm giảm ảnh hưởng ấy.
+= Chiếu từ nhiều hướng để chỉ khối u nhận đủ liều (0,25).
+= Chia liều thành nhiều lần cho mô lành kịp hồi phục (0,25).
+
+24 H 118 sinh-hoc
+Giải thích cho người mua hàng
+> Một khách hàng cầm hộp vải có nhãn đã chiếu xạ và ngại không dám mua.
+? 0,5 | Quả vải ấy có phát tia phóng xạ không? Vì sao?
+= Không (0,25).
+= Tia γ chỉ đi qua để diệt vi khuẩn, côn trùng, không để lại chất phóng xạ (0,25).
+? 0,5 | Nêu một ưu điểm và một nhược điểm của trái cây chiếu xạ.
+= Ưu điểm: tươi lâu hơn, không cần hoá chất bảo quản (0,25).
+= Nhược điểm: có thể đổi màu, đổi vị, giá cao hơn (0,25).
+
+24 V 117 cong-nghiep
+Đo độ dày giấy mà không chạm vào
+> Khi chưa có giấy, máy đếm ghi 4 000 xung mỗi giây. Đặt một tờ giấy vào giữa thì còn 3 200 xung mỗi giây.
+? 0,5 | Mỗi tờ giấy để lọt bao nhiêu phần số tia?
+= 3 200 : 4 000 = 0,80 (0,5).
+~ tinh 0.8 | 3200/4000
+? 0,5 | Máy đếm ghi 2 048 xung mỗi giây. Có mấy tờ giấy chồng lên nhau?
+= Mỗi tờ nhân thêm 0,80: 4 000 × 0,80³ = 2 048 (0,25).
+~ tinh 2048 | 4000*0.8**3
+= Có 3 tờ giấy (0,25).
+? 0,5 | Vì sao việc này dùng tia β, không dùng tia α hay tia γ?
+= Tia α bị một tờ giấy chặn gần hết (0,25).
+= Tia γ qua giấy hầu như không giảm nên không phân biệt được dày mỏng (0,25).
+
+24 V 116 nha-may
+Bảo vệ một ý kiến về điện hạt nhân
+? 0,5 | Nêu hai lợi ích của điện hạt nhân có thể kiểm chứng được.
+= Khi vận hành không trực tiếp thải CO₂ (0,25).
+= Phát điện ổn định ngày đêm, cần rất ít nhiên liệu (0,25).
+? 0,5 | Nêu hai khó khăn phải giải quyết.
+= Phải xử lí và cất giữ chất thải phóng xạ lâu dài (0,25).
+= Vốn lớn, đòi hỏi nhân lực và quy định an toàn rất cao (0,25).
+? 0,5 | Theo em, nước ta nên hay chưa nên xây? Trình bày ý kiến.
+= Nêu rõ lựa chọn kèm điều kiện cụ thể (0,25).
+= Có ít nhất một số liệu hoặc nguồn tin cậy làm căn cứ (0,25).
+
+24 V 114 nha-may
+Một ngày của nhà máy điện than
+> Nhà máy điện than có công suất 1 000 MW, hiệu suất 40%. Than toả 27 MJ mỗi kilôgam, đốt 1 kg than thải khoảng 2,4 kg CO₂.
+? 0,5 | Mỗi ngày nhà máy đốt bao nhiêu tấn than?
+= Nhiệt mỗi ngày: 1,0·10⁹ : 0,40 × 86 400 = 2,16·10¹⁴ J (0,25).
+~ tinh 2.16e14 | 1e9/0.4*86400
+= 2,16·10¹⁴ : 2,7·10⁷ = 8,0·10⁶ kg, tức 8 000 tấn (0,25).
+~ tinh 8.0e6 | 2.16e14/2.7e7
+? 0,5 | Mỗi năm nhà máy thải bao nhiêu triệu tấn CO₂?
+= Mỗi ngày: 8 000 × 2,4 = 19 200 tấn (0,25).
+= Mỗi năm khoảng 7,0 triệu tấn (0,25).
+~ tinh 7.0 | 8000*2.4*365/1e6
+? 0,5 | Thay bằng nhà máy điện hạt nhân thì con số này đổi ra sao? Đổi lại phải lo điều gì?
+= Khi vận hành gần như không thải CO₂ (0,25).
+= Phải lo chất thải phóng xạ và an toàn của lò (0,25).
+
+24 H 117 sinh-hoc
+Giống cây từ tia phóng xạ
+? 0,5 | Tia phóng xạ giúp tạo giống mới bằng cách nào?
+= Tia làm thay đổi gene của hạt giống một cách ngẫu nhiên (0,25).
+= Người ta chọn những cây có đặc điểm tốt rồi nhân giống (0,25).
+? 0,5 | Trước khi trồng rộng rãi phải cân nhắc những gì?
+= Có thể ảnh hưởng tới côn trùng và hệ sinh thái (0,25).
+= Cần trồng thử nhiều vụ và kiểm tra an toàn thực phẩm (0,25).
+
+24 H 117 cong-nghiep
+Khử trùng kim tiêm
+? 0,5 | Vì sao kim tiêm nhựa được khử trùng bằng tia γ mà không đun sôi?
+= Nhựa bị biến dạng khi quá nóng (0,25).
+= Tia γ diệt vi khuẩn ở nhiệt độ thường, xuyên qua cả bao đã dán kín (0,25).
+? 0,5 | Có phải chờ cho kim tiêm hết phóng xạ rồi mới dùng không?
+= Không (0,25).
+= Kim không chứa chất phóng xạ, tia đi qua rồi thôi (0,25).
+
+24 V 116 y-hoc
+Chở thuốc phóng xạ đi xa
+> Xe chở thuốc từ lò phản ứng Đà Lạt tới một bệnh viện mất 8,0 giờ. Chu kì bán rã của technetium-99m là 6,0 giờ, của iodine-131 là 8,0 ngày.
+? 0,5 | Tới nơi, mỗi loại thuốc còn bao nhiêu phần trăm?
+= Technetium-99m: 2^(–8/6) ≈ 40% (0,25).
+~ tinh 39.7 | 100*2**(-8/6)
+= Iodine-131: 2^(–8/192) ≈ 97% (0,25).
+~ tinh 97.2 | 100*2**(-8/192)
+? 0,5 | Thực tế người ta chở molybdenum-99 (chu kì bán rã 66 giờ) tới bệnh viện, nó phân rã thành technetium-99m. Cách này có lợi gì?
+= Molybdenum-99 sống lâu hơn nên đi đường ít hao (0,25).
+= Bệnh viện lấy technetium-99m mới sinh ra ngay tại chỗ, dùng được nhiều ngày (0,25).
+
+24 V 115 nha-may
+Làm giàu uranium
+> Uranium tự nhiên chứa 0,72% ²³⁵U. Nhiên liệu của nhà máy cần 4,0% ²³⁵U.
+? 0,5 | Từ 1 000 kg uranium tự nhiên làm được nhiều nhất bao nhiêu kilôgam nhiên liệu?
+= Có 1 000 × 0,0072 = 7,2 kg ²³⁵U (0,25).
+= Nhiều nhất 7,2 : 0,040 = 180 kg, nếu lấy ra được hết (0,25).
+~ tinh 180 | 1000*0.0072/0.04
+? 0,5 | Vì sao nhiên liệu ở mức 4% không thể nổ như bom hạt nhân?
+= Tỉ lệ ²³⁵U quá thấp, nhiều neutron bị ²³⁸U hấp thụ (0,25).
+= Số phân hạch không thể tăng vọt trong tích tắc (0,25).
+
+24 H 116 an-toan
+Khi có tin sự cố ở lò phản ứng
+? 0,5 | Nêu hai nguy cơ đối với con người và môi trường.
+= Chất phóng xạ thoát ra không khí, đất, nước (0,25).
+= Con người bị nhiễm qua hít thở, ăn uống (0,25).
+? 0,5 | Người dân gần đó nên làm gì trước tiên?
+= Vào nhà, đóng kín cửa, nghe thông báo của cơ quan chức năng (0,25).
+= Không ăn rau, uống nước để ngoài trời; sơ tán khi được yêu cầu (0,25).
+
+25 H 119 van-dung
+Vì sao kim tĩnh điện kế tụt nhanh?
+~ hinh tinh-dien-ke
+> Đưa mẫu phóng xạ lại gần tĩnh điện kế đã tích điện thì kim tụt nhanh về 0.
+? 0,5 | Nêu hai cách giải thích có thể có.
+= Không khí bị ion hoá nên dẫn điện, điện tích thoát đi (0,25).
+= Các hạt trong tia mang điện trái dấu tới trung hoà điện tích (0,25).
+? 0,5 | Quan sát nào giúp chọn được cách giải thích đúng?
+= Nếu do hạt mang điện tới trung hoà thì kim về 0 rồi phải lệch ra trở lại (0,25).
+= Thực tế kim về 0 và đứng yên, nên nguyên nhân là không khí dẫn điện (0,25).
+
+25 V 120 phan-ung
+Phân hạch rồi còn phát ra electron
+> ¹₀n + ²³⁵₉₂U → ⁹⁵₄₂Mo + ¹³⁹₅₇La + x ¹₀n + y ⁰₋₁e.
+? 0,5 | Tìm x.
+= 236 = 95 + 139 + x (0,25).
+= x = 2 (0,25).
+~ tinh 2 | 236-95-139
+? 0,5 | Tìm y.
+* Electron có điện tích –1.
+= 92 = 42 + 57 – y (0,25).
+= y = 7 (0,25).
+~ tinh 7 | 42+57-92
+? 0,5 | Electron ấy từ đâu ra?
+= Các mảnh vỡ lúc đầu thừa neutron nên phân rã β⁻ nhiều lần (0,25).
+= Mỗi lần, một neutron thành proton và một electron bay ra (0,25).
+
+25 V 121 van-dung
+Máy xạ trị dùng iridium
+> Máy dùng nguồn ¹⁹²₇₇Ir, chu kì bán rã 74 ngày.
+? 0,5 | Phải hiệu chỉnh máy khi độ phóng xạ giảm 5%. Bao nhiêu ngày phải hiệu chỉnh một lần?
+= t = 74 × log₂(1/0,95) (0,25).
+= t ≈ 5,5 ngày (0,25).
+~ tinh 5.48 | 74*log2(1/0.95)
+? 0,5 | Phải thay nguồn khi độ phóng xạ chỉ còn 25%. Sau bao nhiêu ngày?
+= Còn 25% là đã qua 2 chu kì (0,25).
+= Sau 148 ngày (0,25).
+? 0,5 | Vì sao máy này phải thay nguồn thường xuyên hơn máy dùng cobalt-60 (5,3 năm)?
+= Chu kì bán rã ngắn hơn nhiều nên nguồn yếu đi nhanh (0,25).
+= Nguồn yếu thì mỗi lượt chiếu kéo dài, người bệnh phải nằm yên lâu (0,25).
+
+25 V 121 so-lieu
+Hai chu kì khác nhau từ một bảng số
+~ do t (s) 0..360/60 | H (Bq) 0..160/20 | cham 0:151 30:85 60:55 120:31 180:22 240:15 300:11 360:9
+> Các điểm trên đồ thị là số đo trong bảng của sách giáo khoa.
+? 0,5 | Ước lượng chu kì bán rã từ đoạn đầu đồ thị.
+= Một nửa của 151 là khoảng 75 Bq (0,25).
+= Đường cong đi qua mức ấy lúc gần 40 s nên T khoảng 40 s (0,25).
+? 0,5 | Từ 180 s tới 360 s, độ phóng xạ giảm từ 22 còn 9 Bq. Chu kì tính ra là bao nhiêu?
+= T = 180 : log₂(22/9) ≈ 140 s (0,5).
+~ tinh 140 | 180/log2(22/9)
+? 0,5 | Vì sao hai kết quả khác nhau? Nên sửa thế nào?
+= Số đo gồm cả phông nền; ở đoạn cuối phông nền chiếm phần lớn (0,25).
+= Đo riêng phông nền rồi trừ đi trước khi tính (0,25).
+
+25 V 122 van-dung
+Pha thuốc FDG cho một người bệnh
+> Người bệnh nặng 60 kg, cần 0,10 mCi cho mỗi kilôgam. FDG chứa ¹⁸₉F, chu kì bán rã 110 phút. Cho 1 mCi = 37 MBq.
+? 0,5 | Người bệnh cần độ phóng xạ bao nhiêu MBq?
+= 60 × 0,10 = 6,0 mCi (0,25).
+= 6,0 × 37 = 222 MBq (0,25).
+~ tinh 222 | 60*0.1*37
+? 0,5 | Lúc 7 giờ, mỗi mililít thuốc có 500 MBq. Lúc 8 giờ 50 phút phải tiêm bao nhiêu mililít?
+= Sau 110 phút mỗi mililít còn 250 MBq (0,25).
+= 222 : 250 ≈ 0,89 mL (0,25).
+~ tinh 0.888 | 222/250
+? 0,5 | ¹⁸₉F được tạo ra khi bắn một hạt X vào ¹⁸₈O, sinh thêm một neutron. X là hạt gì?
+= A = 18 + 1 – 18 = 1, Z = 9 + 0 – 8 = 1 (0,25).
+= X là proton (0,25).
+
+25 V 110 chu-ki
+Tuổi của hòn đá núi lửa
+> Khi nham thạch nguội, đá có potassium-40 (chu kì bán rã 1,25 tỉ năm). Nay lượng potassium-40 chỉ còn một phần tư.
+? 0,5 | Hòn đá bao nhiêu tuổi?
+= Còn 1/4 là đã qua 2 chu kì (0,25).
+= 2 × 1,25 = 2,5 tỉ năm (0,25).
+~ tinh 2.5 | 2*1.25
+? 0,5 | Vì sao không dùng carbon-14 cho hòn đá này?
+= Đá không lấy carbon từ khí quyển như sinh vật (0,25).
+= Carbon-14 chỉ có chu kì 5 730 năm, sau hàng tỉ năm không còn gì để đo (0,25).
+
+25 V 119 on-chuong
+Một câu gom cả chương: polonium-210
+> Polonium-210 phát tia α, chu kì bán rã 138 ngày. Khối lượng: ²¹⁰₈₄Po 209,93679 amu; hạt nhân con 205,92948 amu; ⁴₂He 4,00151 amu. Cho 1 amu·c² = 931,5 MeV.
+? 0,5 | Viết phương trình phân rã.
+= ²¹⁰₈₄Po → ²⁰⁶₈₂Pb + ⁴₂He (0,5).
+? 0,5 | Mỗi phân rã toả bao nhiêu năng lượng?
+= Khối lượng giảm 209,93679 – 205,92948 – 4,00151 = 0,00580 amu (0,25).
+~ tinh 0.0058 | 209.93679-205.92948-4.00151
+= E = 0,00580 × 931,5 ≈ 5,4 MeV (0,25).
+~ tinh 5.4 | 0.0058*u
+? 0,5 | Lúc đầu có 2,1 g polonium-210. Sau 276 ngày có bao nhiêu gam chì tạo thành?
+* Số nguyên tử chì bằng số nguyên tử polonium đã phân rã.
+= Sau 2 chu kì, 75% số hạt đã phân rã (0,25).
+= m = 2,1 × 0,75 × 206 : 210 ≈ 1,5 g (0,25).
+~ tinh 1.545 | 2.1*0.75*206/210
+
+25 V 121 van-dung
+Lò phản ứng trên tàu phá băng
+> Lò có công suất nhiệt 150 MW. Mỗi phân hạch toả 3,2·10⁻¹¹ J. Cho N_A = 6,02·10²³ mol⁻¹.
+? 0,5 | Mỗi giây có bao nhiêu phân hạch?
+= 1,5·10⁸ : 3,2·10⁻¹¹ ≈ 4,7·10¹⁸ (0,5).
+~ tinh 4.69e18 | 1.5e8/3.2e-11
+? 0,5 | Mỗi ngày dùng hết bao nhiêu gam ²³⁵U?
+= Số hạt mỗi ngày: 4,7·10¹⁸ × 86 400 ≈ 4,05·10²³ (0,25).
+~ tinh 4.05e23 | 1.5e8/3.2e-11*86400
+= m = 4,05·10²³ : 6,02·10²³ × 235 ≈ 158 g (0,25).
+~ tinh 158 | 4.05e23/6.02e23*235
+? 0,5 | Vì sao tàu đi nhiều năm mới phải thay nhiên liệu?
+= Mỗi ngày chỉ dùng cỡ trăm gam ²³⁵U (0,25).
+= Lượng nhiên liệu nạp một lần đủ cho hàng nghìn ngày (0,25).
+
+25 H 119 on-chuong
+Phản biện một câu trên mạng
+> Một trang mạng viết: “Chất phóng xạ nào cũng chỉ cần hai chu kì bán rã là sạch hẳn”.
+? 0,5 | Câu viết sai ở đâu?
+= Chu kì thứ hai chỉ mất một nửa của phần còn lại (0,25).
+= Sau hai chu kì vẫn còn 25% số hạt nhân (0,25).
+? 0,5 | Viết lại cho đúng, có con số.
+= Câu đúng về mặt vật lí, ví dụ: sau mười chu kì còn khoảng một phần nghìn (0,5).
+
+25 V 121 so-lieu
+Thiết kế phép đo chu kì bán rã
+> Trường em có máy đếm và một mẫu có chu kì bán rã khoảng vài phút.
+? 0,75 | Nêu các bước đo và xử lí số liệu.
+= Đo phông nền khi chưa có mẫu (0,25).
+= Đếm xung trong những khoảng thời gian bằng nhau, ghi bảng, trừ phông nền (0,25).
+= Vẽ đồ thị, đọc thời gian để số đếm còn một nửa ở ít nhất hai chỗ rồi lấy trung bình (0,25).
+? 0,5 | Nêu hai nguyên nhân làm kết quả lệch.
+= Phân rã ngẫu nhiên nên số đếm dao động (0,25).
+= Khoảng đếm quá ngắn, hoặc phông nền thay đổi trong lúc đo (0,25).
+
+25 V 117 cong-nghiep
+Chọn đúng nguồn cho đúng việc
+> Có bốn đồng vị: technetium-99m (γ, 6 giờ), cobalt-60 (γ, 5,3 năm), krypton-85 (β, 10,8 năm), americium-241 (α, 432 năm).
+? 0,5 | Chụp hình thận nên dùng đồng vị nào? Vì sao?
+= Technetium-99m (0,25).
+= Tia γ ra khỏi cơ thể, chu kì vài giờ nên mau hết (0,25).
+? 0,5 | Đo độ dày giấy trong nhà máy nên dùng đồng vị nào? Vì sao?
+= Krypton-85 (0,25).
+= Tia β bị giấy cản một phần; chu kì dài nên lâu mới phải thay (0,25).
+? 0,5 | Máy báo khói nên dùng đồng vị nào? Vì sao?
+= Americium-241 (0,25).
+= Tia α làm không khí dẫn điện tốt, lại bị vỏ máy chặn nên an toàn (0,25).
+
+25 H 119 on-chuong
+Phóng xạ, phân hạch, tổng hợp
+? 0,75 | Nêu một đặc điểm riêng của mỗi quá trình.
+= Phóng xạ: hạt nhân tự biến đổi, không cần hạt nào bắn vào (0,25).
+= Phân hạch: hạt nhân nặng hấp thụ neutron rồi vỡ (0,25).
+= Tổng hợp: hai hạt nhân nhẹ nhập lại ở nhiệt độ rất cao (0,25).
+? 0,5 | Nêu hai điểm chung của cả ba.
+= Tổng số nucleon và tổng điện tích được bảo toàn (0,25).
+= Đều có thể toả năng lượng vì sản phẩm bền vững hơn (0,25).
+
+25 H 121 so-lieu
+Bốn điểm đo, bảy điểm trên đồ thị
+> Một nhóm chỉ kịp đo bốn điểm, rồi tự thêm ba điểm nữa cho đồ thị đẹp.
+? 0,5 | Vì sao không được làm như vậy?
+= Ba điểm ấy không phải kết quả đo nên kết luận không còn đáng tin (0,25).
+= Đó là gian dối, người khác đo lại sẽ không thấy như thế (0,25).
+? 0,5 | Nhóm nên làm gì khi thiếu số liệu?
+= Đo thêm nếu còn thời gian (0,25).
+= Nếu không, vẽ đúng bốn điểm và ghi rõ hạn chế trong báo cáo (0,25).
+
+25 V 116 van-dung
+Trong người có bao nhiêu lít máu?
+> Tiêm vào máu một lượng nhỏ sodium-24 có độ phóng xạ 7 400 Bq. Chu kì bán rã của sodium-24 là 15 giờ. Sau 7,5 giờ, lấy 1,00 cm³ máu thì đo được 1,05 Bq.
+? 0,5 | Sau 7,5 giờ, độ phóng xạ trong toàn cơ thể còn bao nhiêu?
+= 7,5 giờ là nửa chu kì (0,25).
+= 7 400 × 2^(–1/2) ≈ 5 230 Bq (0,25).
+~ tinh 5233 | 7400/sqrt(2)
+? 0,5 | Coi sodium-24 trộn đều trong máu. Tính thể tích máu.
+= 5 230 : 1,05 ≈ 4 980 cm³ (0,25).
+~ tinh 4980 | 5230/1.05
+= Khoảng 5,0 lít (0,25).
+
+21 V 92 tan-xa
+Hai lá kim loại, một thí nghiệm
+> Chiếu cùng một chùm hạt α lần lượt vào lá nhôm (Z = 13) và lá vàng (Z = 79) có cùng số nguyên tử trên mỗi mét vuông.
+? 0,5 | Lá nào làm nhiều hạt α lệch mạnh hơn? Giải thích bằng lực đẩy.
+* Lực đẩy phụ thuộc điện tích của hạt nhân thế nào?
+= Lá vàng (0,25).
+= Hạt nhân vàng mang điện tích +79e, đẩy hạt α mạnh gấp khoảng 6 lần hạt nhân nhôm ở cùng khoảng cách (0,25).
+? 0,5 | Số hạt lệch mạnh tỉ lệ với Z². Lá vàng cho nhiều gấp bao nhiêu lần lá nhôm?
+= (79/13)² (0,25) ≈ 37 lần (0,25).
+~ tinh 37 | (79/13)**2
+? 0,5 | Nêu một lí do nữa khiến vàng được chọn làm bia.
+* Nghĩ tới bề dày của lá.
+= Vàng rất dẻo, dát được thành lá cực mỏng (0,25) nên hầu như mỗi hạt α chỉ gặp nhiều nhất một hạt nhân (0,25).
+
+21 H 95 dong-vi
+Chlorine trong muối ăn
+> Chlorine tự nhiên có hai đồng vị bền: ³⁵₁₇Cl chiếm 75,8% và ³⁷₁₇Cl chiếm 24,2%.
+? 0,5 | Hai đồng vị giống nhau và khác nhau ở điểm nào?
+= Giống: cùng 17 proton (0,25). Khác: số neutron là 18 và 20 (0,25).
+? 0,5 | Lấy khối lượng nguyên tử theo amu bằng số khối. Tính khối lượng nguyên tử trung bình, làm tròn đến một chữ số thập phân.
+* Nhân số khối với tỉ lệ rồi cộng lại.
+= 0,758 × 35 + 0,242 × 37 (0,25) ≈ 35,5 amu (0,25).
+~ tinh 35,5 | 0.758*35+0.242*37
+? 0,5 | Bạn nói: “Có nguyên tử chlorine nặng 35,5 amu.” Nhận xét.
+= Sai (0,25). 35,5 là giá trị trung bình, mỗi nguyên tử nặng khoảng 35 hoặc khoảng 37 amu (0,25).
+
+21 V 94 kich-thuoc
+Hạt nhân có thể tích bao nhiêu?
+> Bán kính hạt nhân tính theo R = 1,2·10⁻¹⁵·A^(1/3) (m). Xét hạt nhân ²⁷₁₃Al.
+? 0,5 | Tính bán kính của hạt nhân.
+* Căn bậc ba của 27 là số đẹp.
+= R = 1,2·10⁻¹⁵ × 3 (0,25) = 3,6·10⁻¹⁵ m (0,25).
+~ tinh 3,6 | 1.2*27**(1/3)
+? 0,5 | Nguyên tử nhôm có bán kính 1,4·10⁻¹⁰ m. Bán kính nguyên tử gấp khoảng bao nhiêu nghìn lần bán kính hạt nhân?
+= 1,4·10⁻¹⁰ : 3,6·10⁻¹⁵ (0,25) ≈ 39 000 lần, tức khoảng 39 nghìn lần (0,25).
+~ tinh 39 | 1.4e-10/3.6e-15/1000
+? 0,5 | Vì sao nói vật chất quanh ta gần như trống rỗng, trong khi khối lượng lại dồn vào hạt nhân?
+= Hạt nhân chỉ chiếm phần thể tích vô cùng nhỏ (0,25).
+= Nucleon nặng hơn electron khoảng 1 840 lần nên gần như toàn bộ khối lượng nằm trong hạt nhân (0,25).
+
+22 V 100 hut-khoi
+Từ khối lượng tới năng lượng: hạt nhân nitrogen
+> Hạt nhân ¹⁴₇N nặng 13,99923 amu. Cho m_p = 1,00728 amu; m_n = 1,00866 amu; 1 amu ứng với 931,5 MeV.
+? 0,5 | Tính độ hụt khối.
+* Cộng khối lượng 7 proton và 7 neutron rồi trừ khối lượng hạt nhân.
+= Δm = 7 × 1,00728 + 7 × 1,00866 – 13,99923 (0,25) ≈ 0,1124 amu (0,25).
+~ tinh 0,1124 | 7*1.00728+7*1.00866-13.99923
+? 0,5 | Tính năng lượng liên kết, làm tròn đến hàng đơn vị.
+= E = 0,1124 × 931,5 (0,25) ≈ 105 MeV (0,25).
+~ tinh 105 | (7*1.00728+7*1.00866-13.99923)*931.5
+? 0,5 | Hạt nhân ¹⁶₈O có năng lượng liên kết riêng 7,98 MeV/nucleon. Hạt nhân nào bền vững hơn?
+= ¹⁴₇N: 105 : 14 ≈ 7,5 MeV/nucleon (0,25). Nhỏ hơn 7,98 nên ¹⁶₈O bền vững hơn (0,25).
+~ tinh 7,5 | (7*1.00728+7*1.00866-13.99923)*931.5/14
+
+22 V 102 phan-hach
+Lò phản ứng ăn hết bao nhiêu uranium?
+> Một lò có công suất nhiệt 3 200 MW. Mỗi phân hạch toả 200 MeV; 1 MeV = 1,6·10⁻¹³ J; N_A = 6,02·10²³ mol⁻¹.
+? 0,5 | Mỗi giây có bao nhiêu hạt nhân phân hạch?
+* Đổi 200 MeV ra jun rồi lấy công suất chia.
+= Mỗi phân hạch toả 200 × 1,6·10⁻¹³ = 3,2·10⁻¹¹ J (0,25).
+= Số phân hạch: 3,2·10⁹ : 3,2·10⁻¹¹ = 1,0·10²⁰ hạt mỗi giây (0,25).
+~ tinh 1,0 | 3.2e9/(200*1.6e-13)/1e20
+? 0,75 | Mỗi ngày lò phân hạch hết bao nhiêu kilôgam uranium-235?
+= Số hạt mỗi ngày: 1,0·10²⁰ × 86 400 = 8,64·10²⁴ hạt (0,25).
+= Khối lượng: 8,64·10²⁴ : 6,02·10²³ × 235 (0,25) ≈ 3 400 g = 3,4 kg (0,25).
+~ tinh 3,4 | 1e20*86400/6.02e23*235/1000
+? 0,25 | Vì sao thanh nhiên liệu vẫn phải thay dù mỗi ngày chỉ hết vài kilôgam?
+= Lượng uranium-235 giảm dần và các mảnh phân hạch hút neutron tích lại, phản ứng khó duy trì (0,25).
+
+22 H 102 tong-hop
+Vì sao chưa có nhà máy điện từ phản ứng tổng hợp?
+> Phản ứng ²₁H + ³₁H → ⁴₂He + ¹₀n toả 17,6 MeV. Lò thử nghiệm phải giữ nhiên liệu nóng khoảng 150 triệu độ.
+? 0,5 | Vì sao phải nóng như vậy?
+= Hai hạt nhân đều mang điện dương nên đẩy nhau (0,25).
+= Nhiệt độ cao làm chúng chuyển động rất nhanh, lại gần nhau tới tầm của lực hạt nhân (0,25).
+? 0,5 | Giữ khối khí nóng ấy bằng cách nào? Vì sao không dùng bình thép?
+= Dùng từ trường mạnh giữ lơ lửng (0,25).
+= Không vật liệu nào chịu được, và chạm vào thành thì khối khí nguội ngay (0,25).
+? 0,5 | Nêu hai ưu điểm của nguồn năng lượng này so với phân hạch.
+= Nhiên liệu deuterium có nhiều trong nước biển (0,25).
+= Ít chất thải phóng xạ sống lâu, không có phản ứng dây chuyền mất kiểm soát (0,25).
+
+23 V 108 do-phong-xa
+Một miligam radium
+> Radium-226 có chu kì bán rã 1 600 năm. Cho 1 năm = 3,15·10⁷ s; N_A = 6,02·10²³ mol⁻¹; ln 2 = 0,693.
+? 0,5 | Tính số hạt nhân trong 1,0 mg radium-226.
+= N = 1,0·10⁻³ : 226 × 6,02·10²³ (0,25) ≈ 2,66·10¹⁸ hạt (0,25).
+~ tinh 2,66 | 1e-3/226*6.02e23/1e18
+? 0,75 | Tính độ phóng xạ.
+* Phải đổi chu kì ra giây trước.
+= T = 1 600 × 3,15·10⁷ ≈ 5,04·10¹⁰ s (0,25).
+= λ = 0,693 : 5,04·10¹⁰ ≈ 1,4·10⁻¹¹ s⁻¹ (0,25).
+= H = λN ≈ 3,7·10⁷ Bq (0,25).
+~ tinh 3,7 | 0.693/(1600*3.15e7)*1e-3/226*6.02e23/1e7
+? 0,25 | Giá trị ấy bằng bao nhiêu milicuri? Vì sao lại “đẹp” như vậy?
+= 1 mCi (0,25): đơn vị curi được đặt theo độ phóng xạ của 1 g radium.
+
+23 H 106 ba-tia
+Theo dấu một chuỗi phân rã
+> Hạt nhân ²²²₈₆Rn lần lượt phân rã α, α, β⁻, β⁻, α.
+? 0,75 | Viết kí hiệu ba hạt nhân đầu tiên sinh ra.
+* Mỗi lần α: A giảm 4, Z giảm 2. Mỗi lần β⁻: Z tăng 1.
+= Sau α thứ nhất: ²¹⁸₈₄Po (0,25). Sau α thứ hai: ²¹⁴₈₂Pb (0,25). Sau β⁻ thứ nhất: ²¹⁴₈₃Bi (0,25).
+? 0,5 | Hạt nhân cuối cùng của đoạn chuỗi này là gì?
+= Sau β⁻ thứ hai: ²¹⁴₈₄Po (0,25). Sau α cuối: ²¹⁰₈₂Pb (0,25).
+? 0,25 | Vì sao hít phải khí radon thì có hại cho phổi?
+= Các hạt nhân con là chất rắn, bám lại trong phổi và phát tia α ngay sát tế bào (0,25).
+
+23 V 112 an-toan
+Kế hoạch làm việc cạnh nguồn
+> Một nguồn γ nhỏ gây suất liều 60 µSv/h ở cách 1,0 m. Người thợ phải làm việc 30 phút.
+? 0,5 | Nếu đứng cách nguồn 1,0 m thì nhận liều bao nhiêu? Nếu đứng cách 2,0 m?
+= Cách 1,0 m: 60 × 0,50 = 30 µSv (0,25).
+= Cách 2,0 m: suất liều còn 1/4, nhận 7,5 µSv (0,25).
+~ tinh 7,5 | 60/4*0.5
+? 0,5 | Phải đứng cách 1,0 m. Tấm chì làm suất liều giảm một nửa sau mỗi 1,2 cm. Cần dày bao nhiêu để liều không quá 7,5 µSv?
+* Phải giảm mấy lần?
+= Phải giảm 30 : 7,5 = 4 lần (0,25), tức hai lần giảm một nửa: 2 × 1,2 = 2,4 cm (0,25).
+~ tinh 2,4 | 1.2*log2(30/7.5)
+? 0,5 | Nên chọn đứng xa hay dùng tấm chì? Nêu lí do.
+= Nên đứng xa nếu công việc cho phép vì không tốn gì mà giảm như nhau (0,25). Việc phải làm sát thì dùng tấm chì, và nên kết hợp với rút ngắn thời gian (0,25).
+
+24 V 114 nha-may
+Hai nhà máy, một thành phố
+> Thành phố cần 900 MW điện liên tục. Nhà máy than có hiệu suất 40%, mỗi kilôgam than toả 27 MJ. Nhà máy hạt nhân có hiệu suất 36%, mỗi kilôgam uranium-235 phân hạch hết toả 8,2·10¹³ J.
+? 0,5 | Mỗi ngày nhà máy than đốt bao nhiêu tấn than? Làm tròn đến hàng trăm.
+= Nhiệt mỗi ngày: 9,0·10⁸ : 0,40 × 86 400 ≈ 1,94·10¹⁴ J (0,25).
+= Khối lượng than: 1,94·10¹⁴ : 2,7·10⁷ ≈ 7,2·10⁶ kg = 7 200 tấn (0,25).
+~ tinh 72 | 9e8/0.4*86400/2.7e7/1000/100
+? 0,5 | Mỗi ngày nhà máy hạt nhân phân hạch hết bao nhiêu kilôgam uranium-235?
+= Nhiệt mỗi ngày: 9,0·10⁸ : 0,36 × 86 400 = 2,16·10¹⁴ J (0,25).
+= Khối lượng: 2,16·10¹⁴ : 8,2·10¹³ ≈ 2,63 kg (0,25).
+~ tinh 2,63 | 9e8/0.36*86400/8.2e13
+? 0,5 | Nêu một ưu điểm và một điều phải lo của nhà máy hạt nhân.
+= Ưu điểm: rất ít nhiên liệu, không trực tiếp thải CO₂ khi chạy (0,25). Phải lo: cất giữ chất thải phóng xạ lâu dài và phòng ngừa sự cố (0,25).
+
+24 H 116 y-hoc
+Chọn đồng vị cho đúng việc
+> Có ba đồng vị: technetium-99m (phát tia γ, chu kì 6 giờ), iodine-131 (phát tia β⁻ và γ, chu kì 8 ngày), radium-223 (phát tia α, chu kì 11 ngày).
+? 0,5 | Để chụp hình thận, nên chọn đồng vị nào? Vì sao?
+= Technetium-99m (0,25): tia γ ra khỏi cơ thể để máy ghi hình, chu kì ngắn nên người bệnh nhận liều nhỏ (0,25).
+? 0,5 | Để chữa bệnh tuyến giáp, vì sao iodine-131 phù hợp?
+= Tuyến giáp tự thu lấy iodine nên thuốc tới đúng chỗ (0,25); tia β⁻ diệt tế bào bệnh trong phạm vi vài milimét (0,25).
+? 0,5 | Vì sao không dùng radium-223 để chụp hình?
+= Tia α bị chặn ngay trong mô, không ra ngoài để máy ghi được (0,25), mà lại gây hại mạnh cho tế bào ở gần (0,25).
+
+24 H 118 sinh-hoc
+Trái cây lên đường xuất khẩu
+> Một lô thanh long được chiếu tia γ từ nguồn cobalt-60 với liều 0,40 kGy trước khi xuất khẩu.
+? 0,5 | Mỗi kilôgam trái cây hấp thụ bao nhiêu jun? Nhiệt độ của trái tăng thêm khoảng bao nhiêu? Lấy nhiệt dung riêng 4 000 J/(kg·K).
+= 0,40 kGy = 400 J mỗi kilôgam (0,25). Nhiệt độ tăng 400 : 4 000 = 0,10 °C, coi như không nóng lên (0,25).
+~ tinh 0,1 | 400/4000
+? 0,5 | Vì sao phải chiếu xạ thay vì đun nóng?
+= Diệt hoặc triệt sản côn trùng nằm sâu bên trong (0,25) mà trái vẫn tươi (0,25).
+? 0,5 | Người mua hỏi: “Trái này có phóng xạ không?” Em trả lời thế nào?
+= Không, vì tia γ chỉ đi qua, không để lại chất phóng xạ trong trái (0,25). Nguồn cobalt-60 luôn được bọc kín, không chạm vào trái cây (0,25).
+
+25 V 121 so-lieu
+Xử lí một bảng đo
+> Số đếm của một nguồn, mỗi lần đo trong 10 giây: lúc 0 phút 830 xung; 5 phút 430 xung; 10 phút 230 xung; 15 phút 130 xung. Khi cất nguồn đi, máy đếm được 30 xung.
+? 0,5 | Trừ phông nền, tính số đếm riêng của nguồn ở bốn thời điểm.
+= 800; 400 (0,25); 200; 100 xung (0,25).
+? 0,5 | Xác định chu kì bán rã và nêu cách làm.
+= Cứ 5 phút số đếm giảm một nửa (0,25) nên T = 5 phút (0,25).
+~ tinh 5 | 15/log2(800/100)
+? 0,5 | Nếu quên trừ phông nền, lấy hai số đầu và cuối thì chu kì tính ra lớn hơn hay nhỏ hơn?
+* So 830 : 130 với 8 lần.
+= 830 : 130 ≈ 6,4 lần, ít hơn 8 lần (0,25) nên chu kì tính ra dài hơn 5 phút (0,25).
+~ tinh 5,6 | 15/log2(830/130)
+
+25 V 120 van-dung
+Lịch thay nguồn của bệnh viện
+> Máy xạ trị dùng nguồn cobalt-60 có chu kì bán rã 5,3 năm. Khi mới lắp, mỗi lượt chiếu kéo dài 1,5 phút.
+? 0,5 | Sau 5,3 năm mỗi lượt chiếu phải kéo dài bao nhiêu phút? Vì sao?
+= Độ phóng xạ còn một nửa nên thời gian phải gấp đôi (0,25): 3,0 phút (0,25).
+? 0,5 | Bệnh viện thay nguồn khi mỗi lượt chiếu dài quá 2,5 phút. Phải thay sau bao nhiêu năm?
+* Thời gian chiếu gấp mấy lần lúc đầu?
+= Độ phóng xạ còn 1,5 : 2,5 = 0,60 (0,25). t = 5,3 × log₂(1/0,60) ≈ 3,9 năm (0,25).
+~ tinh 3,9 | 5.3*log2(2.5/1.5)
+? 0,5 | Nguồn cũ tháo ra có bỏ vào rác thường được không?
+= Không (0,25). Nguồn vẫn còn 60% độ phóng xạ, phải để trong bình chì và giao cho nơi quản lí chất thải phóng xạ (0,25).
+
+25 H 119 on-chuong
+Một hạt nhân, bốn câu hỏi
+> Xét hạt nhân cobalt-60: ⁶⁰₂₇Co, chu kì bán rã 5,3 năm, phân rã β⁻ thành nickel.
+? 0,25 | Hạt nhân có bao nhiêu proton, bao nhiêu neutron?
+= 27 proton và 33 neutron (0,25).
+? 0,5 | Viết phương trình phân rã.
+= ⁶⁰₂₇Co → ⁶⁰₂₈Ni + ⁰₋₁e + phản neutrino (0,5).
+? 0,25 | Sau 15,9 năm còn lại bao nhiêu phần trăm số hạt?
+= 15,9 năm là 3 chu kì, còn 12,5% (0,25).
+~ tinh 12,5 | 100*2**(-15.9/5.3)
+? 0,5 | Nêu một ứng dụng của cobalt-60 và một điều phải cẩn thận.
+= Xạ trị, khử trùng dụng cụ y tế, chiếu xạ thực phẩm hoặc soi mối hàn (0,25). Nguồn phát tia γ mạnh nên phải để trong bình chì, đứng xa và làm nhanh (0,25).
+
+21 V 95 dong-vi
+Đọc biểu đồ của máy khối phổ
+> Máy khối phổ đếm ion magnesium: 7 900 ion nặng 24 amu, 1 000 ion nặng 25 amu, 1 100 ion nặng 26 amu.
+? 0,5 | Magnesium trong mẫu có mấy đồng vị? Đồng vị nào nhiều nhất, chiếm bao nhiêu phần trăm?
+= Có ba đồng vị (0,25). Nhiều nhất là magnesium-24, chiếm 7 900 : 10 000 = 79% (0,25).
+~ tinh 79 | 100*7900/(7900+1000+1100)
+? 0,5 | Tính khối lượng nguyên tử trung bình, làm tròn đến một chữ số thập phân.
+= (7 900 × 24 + 1 000 × 25 + 1 100 × 26) : 10 000 (0,25) ≈ 24,3 amu (0,25).
+~ tinh 24,3 | (7900*24+1000*25+1100*26)/10000
+? 0,5 | Hạt nhân của ba đồng vị khác nhau ở điểm nào? Nêu số neutron của từng hạt nhân, biết Z = 12.
+= Khác số neutron (0,25): 12, 13 và 14 neutron (0,25).
+
+21 H 92 tan-xa
+Chuyện gì xảy ra trên đường bay của một hạt α?
+> Một hạt α bay thẳng tới tâm một hạt nhân vàng rồi bật ngược trở lại.
+? 0,5 | Lực nào làm hạt α chậm lại? Lực ấy thay đổi thế nào khi hạt α tới gần hơn?
+= Lực đẩy tĩnh điện giữa hai hạt nhân cùng mang điện dương (0,25). Càng gần lực càng lớn, tỉ lệ nghịch với bình phương khoảng cách (0,25).
+? 0,5 | Tại điểm gần nhất, động năng của hạt α đã đi đâu?
+= Động năng giảm về 0 (0,25), đã chuyển thành thế năng tương tác điện (0,25).
+? 0,5 | Hạt α thứ hai bay lệch tâm một chút. Đường bay của nó khác hạt thứ nhất ra sao?
+= Không bật thẳng trở lại mà cong đi (0,25). Càng bay xa tâm thì lệch càng ít (0,25).
+
+22 V 98 lien-ket
+Ghép hay vỡ thì toả năng lượng?
+> Năng lượng liên kết riêng: ²₁H 1,1; ⁴₂He 7,1; ⁵⁶₂₆Fe 8,8; ²³⁵₉₂U 7,6 MeV/nucleon.
+? 0,5 | Xếp bốn hạt nhân từ kém bền nhất tới bền nhất.
+= ²₁H, ⁴₂He, ²³⁵₉₂U, ⁵⁶₂₆Fe (0,5).
+? 0,5 | Hai hạt nhân ²₁H ghép thành ⁴₂He toả khoảng bao nhiêu MeV?
+* Lấy năng lượng liên kết sau trừ trước.
+= 4 × 7,1 – 2 × 2 × 1,1 (0,25) = 24 MeV (0,25).
+~ tinh 24 | 4*7.1-4*1.1
+? 0,5 | Vì sao phân hạch ²³⁵₉₂U toả năng lượng còn phân hạch ⁵⁶₂₆Fe thì không?
+= Mảnh vỡ của uranium bền hơn uranium nên tổng năng lượng liên kết tăng (0,25). Mảnh vỡ của sắt kém bền hơn sắt nên phải tốn năng lượng (0,25).
+
+22 H 97 phan-ung
+Ba phương trình còn thiếu
+> Trong mỗi phương trình có một hạt chưa biết.
+? 0,5 | ¹₁H + ¹¹₅B → X + 2 ⁴₂He. Tìm X, nêu cách làm.
+= A = 12 – 8 = 4, Z = 6 – 4 = 2 (0,25). X là ⁴₂He (0,25).
+? 0,5 | ¹₀n + ⁶₃Li → ³₁H + X. Tìm X.
+= A = 7 – 3 = 4, Z = 3 – 1 = 2 (0,25). X là ⁴₂He (0,25).
+? 0,5 | ⁹⁹₄₂Mo → ⁹⁹₄₃Tc + X + phản neutrino. Tìm X, gọi tên loại phân rã.
+= A = 0, Z = –1: X là electron ⁰₋₁e (0,25). Đây là phân rã β⁻ (0,25).
+
+23 V 107 chu-ki
+Đọc đồ thị hai mẫu phóng xạ
+> Đồ thị cho độ phóng xạ của hai mẫu X và Y theo thời gian.
+~ do t (ngày) 0..24/4 | H (MBq) 0..160/20 | X: mu 160 4 | Y: mu 40 12
+? 0,5 | Đọc chu kì bán rã của mỗi mẫu.
+= X: 4 ngày (0,25). Y: 12 ngày (0,25).
+? 0,5 | Sau 12 ngày, độ phóng xạ của mỗi mẫu là bao nhiêu? Hai mẫu có bằng nhau không?
+= X còn 160 : 8 = 20 MBq. Y còn 40 : 2 = 20 MBq (0,25). Hai mẫu bằng nhau (0,25).
+~ tinh 20 | 160/2**(12/4)
+? 0,5 | Lúc đầu mẫu nào chứa nhiều hạt nhân phóng xạ hơn?
+* So H·T của hai mẫu.
+= N tỉ lệ với H·T (0,25): X có 160 × 4 = 640, Y có 40 × 12 = 480 nên X nhiều hơn (0,25).
+
+23 V 109 c14
+Hai cách định tuổi một hang động
+> Trong hang có than củi và nhũ đá. Than củi còn 40% carbon-14 so với gỗ mới. Chu kì bán rã của carbon-14 là 5 730 năm.
+? 0,5 | Tính tuổi của than củi, làm tròn đến hàng trăm.
+= t = 5 730 × log₂(1/0,40) (0,25) ≈ 7 600 năm (0,25).
+~ tinh 7600 | 5730*log2(1/0.4)
+? 0,5 | Vì sao không dùng carbon-14 để tính tuổi lớp nhũ đá hình thành cách đây khoảng 200 nghìn năm?
+= 200 nghìn năm là khoảng 35 chu kì (0,25), carbon-14 còn lại quá ít, không đo được (0,25).
+? 0,5 | Người ta dùng thorium-230 có chu kì khoảng 75 nghìn năm cho nhũ đá. Vì sao hợp lí hơn?
+= Tuổi cần đo chỉ cỡ vài chu kì của thorium-230 (0,25) nên lượng còn lại đủ lớn để đo chính xác (0,25).
+
+24 V 117 cong-nghiep
+Đo bề dày tấm giấy bằng tia β
+> Tia β đi qua giấy dày 0,12 mm thì số đếm còn một nửa. Khi không có giấy, máy đếm 2 000 xung mỗi giây.
+? 0,5 | Giấy dày 0,24 mm thì máy đếm được bao nhiêu xung mỗi giây?
+= 0,24 mm là hai lần 0,12 mm (0,25) nên còn 2 000 : 4 = 500 xung (0,25).
+~ tinh 500 | 2000*2**(-0.24/0.12)
+? 0,5 | Máy đang đếm 1 000 xung mỗi giây bỗng tăng lên 1 150. Giấy đang dày lên hay mỏng đi? Máy cán phải làm gì?
+= Giấy mỏng đi vì tia qua nhiều hơn (0,25). Máy cán phải ép nhẹ bớt (0,25).
+? 0,5 | Vì sao nên dùng nguồn có chu kì bán rã nhiều năm?
+= Nguồn chu kì ngắn yếu đi nhanh, số đếm giảm dù giấy không đổi (0,25), máy sẽ hiểu nhầm là giấy dày lên (0,25).
+
+24 H 115 nha-may
+Khi lò dừng mà vẫn nóng
+> Ngay sau khi thả hết thanh điều khiển, lò 3 000 MW nhiệt vẫn toả khoảng 7% công suất ban đầu, sau một ngày còn khoảng 0,5%.
+? 0,5 | Nhiệt ấy từ đâu ra khi phân hạch đã dừng?
+= Các mảnh phân hạch vẫn phóng xạ (0,25), tia bị nhiên liệu hấp thụ và biến thành nhiệt (0,25).
+? 0,5 | Tính công suất nhiệt ngay sau khi dừng và sau một ngày.
+= Ngay sau khi dừng: 3 000 × 7% = 210 MW (0,25). Sau một ngày: 3 000 × 0,5% = 15 MW (0,25).
+~ tinh 210 | 3000*0.07
+~ tinh 15 | 3000*0.005
+? 0,5 | Từ đó giải thích vì sao nhà máy phải có máy bơm và nguồn điện dự phòng.
+= Phải bơm nước làm mát liên tục nhiều ngày (0,25). Mất điện mà không có dự phòng thì nhiên liệu nóng chảy, như ở Fukushima năm 2011 (0,25).
+
+25 V 122 van-dung
+Một ngày của phòng sản xuất fluorine-18
+> Proton bắn vào ¹⁸₈O tạo ra ¹⁸₉F. Lúc 6 giờ, lò cho ra 40 GBq fluorine-18, chu kì 110 phút.
+? 0,5 | Viết phương trình phản ứng, chỉ ra hạt còn thiếu.
+= ¹₁H + ¹⁸₈O → ¹⁸₉F + ¹₀n (0,25). Hạt còn thiếu là neutron (0,25).
+? 0,5 | Xe chở thuốc tới bệnh viện lúc 9 giờ 40 phút. Lúc đó còn bao nhiêu GBq?
+= Từ 6 giờ tới 9 giờ 40 phút là 220 phút, tức hai chu kì (0,25). Còn 40 : 4 = 10 GBq (0,25).
+~ tinh 10 | 40*2**(-220/110)
+? 0,5 | Mỗi người bệnh cần 0,40 GBq. Lúc 9 giờ 40 phút đủ cho bao nhiêu người nếu tiêm cùng lúc? Vì sao thực tế ít hơn?
+= 10 : 0,40 = 25 người (0,25). Thực tế tiêm lần lượt, thuốc yếu dần nên người sau phải tiêm nhiều hơn (0,25).
+~ tinh 25 | 10/0.4
+
+25 H 121 so-lieu
+Viết phần nhận xét cho báo cáo
+> Một nhóm đo chu kì bán rã của một mẫu năm lần được: 52; 55; 54; 53; 56 s. Tài liệu ghi 55,6 s.
+? 0,5 | Tính giá trị trung bình và chỉ ra lần đo lệch nhiều nhất so với trung bình.
+= Trung bình (52 + 55 + 54 + 53 + 56) : 5 = 54 s (0,25). Lần 52 s và lần 56 s lệch nhiều nhất, 2 s (0,25).
+~ tinh 54 | (52+55+54+53+56)/5
+? 0,5 | So với tài liệu, kết quả lệch bao nhiêu phần trăm? Có chấp nhận được không?
+= (55,6 – 54) : 55,6 ≈ 2,9% (0,25). Chấp nhận được vì độ lệch 1,6 s nhỏ hơn mức dao động giữa các lần đo (0,25).
+~ tinh 2,9 | 100*(55.6-54)/55.6
+? 0,5 | Đề xuất hai cách làm cho kết quả tốt hơn.
+= Đếm lâu hơn hoặc dùng mẫu mạnh hơn để số đếm lớn (0,25). Đo phông nền trước và trừ đi, đo lại nhiều lần (0,25).

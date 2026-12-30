@@ -104,14 +104,14 @@ try {
     const page = await context.newPage();
     for (const code of codes) {
       const media = [];
-      const onRequest = request => { if (request.url().includes("/videos/nuclear-lessons/")) media.push(request.url()); };
+      const onRequest = request => { if (request.url().includes("/videos/bai-giang/")) media.push(request.url()); };
       page.on("request", onRequest);
       await page.goto(`${base}/hoc-lieu/phong-hat-nhan?bai=${code}#video`, navigation);
       await page.getByRole("button", { name: new RegExp(`Mở video ${code}`) }).waitFor();
       assert.equal(media.length, 0, "Video fetched before opening");
       await verifyPlayer(page, page, code, "public", width);
       page.off("request", onRequest);
-      const response = await page.request.get(`${base}/videos/nuclear-lessons/${code.toLowerCase()}.mp4`, { headers: { Range: "bytes=1000-1999" } });
+      const response = await page.request.get(`${base}/videos/bai-giang/${code.toLowerCase()}.mp4`, { headers: { Range: "bytes=1000-1999" } });
       assert.equal(response.status(), 206);
       assert.equal((await response.body()).length, 1000);
       assert.match(response.headers()["content-range"], /^bytes 1000-1999\//);

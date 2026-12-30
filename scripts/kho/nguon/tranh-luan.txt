@@ -40,7 +40,7 @@ Nên dồn tiền nghiên cứu phản ứng tổng hợp hạt nhân thay vì x
 - Chưa phát điện thương mại được, còn nhiều khó khăn kĩ thuật; nhu cầu điện thì đang có ngay bây giờ.
 = Kết quả các thí nghiệm mới nhất; thời gian dự kiến; chi phí của hai hướng.
 
-22 H 100 hut-khoi
+22 H 99 hut-khoi
 Nhà khoa học phải chịu trách nhiệm về cách người khác dùng phát minh của mình
 + Họ hiểu rõ nhất hậu quả; lên tiếng sớm có thể ngăn việc dùng sai mục đích.
 - Phát minh thuộc về mọi người, việc sử dụng do xã hội và nhà nước quyết định; không ai lường hết được.
@@ -147,3 +147,105 @@ Thí nghiệm chỉ có 1 phần vạn hạt bật ngược thì có thể coi l
 + Tỉ lệ quá nhỏ, dễ do thiết bị hoặc người đếm mệt mỏi.
 - Lặp lại nhiều lần vẫn thấy, đo ở nhiều góc đều có quy luật; bỏ qua sẽ mất phát hiện lớn nhất.
 = Số lần đếm; kết quả với các lá kim loại khác nhau; cách phân biệt sai số với hiện tượng thật.
+
+21 H 92 mo-hinh
+Hình vẽ nguyên tử trong sách nên đúng tỉ lệ, dù rất khó nhìn
++ Hình sai tỉ lệ làm người học tưởng nguyên tử đặc; vẽ đúng thì nhớ mãi rằng nguyên tử gần như trống rỗng.
+- Đúng tỉ lệ thì hạt nhân nhỏ hơn dấu chấm, không thấy proton và neutron; hình sai tỉ lệ giúp hiểu cấu tạo, chỉ cần ghi chú.
+= Kích thước thật của hạt nhân và nguyên tử; học sinh lớp mình hiểu thế nào sau khi xem hai loại hình; cách sách ghi chú tỉ lệ.
+
+21 V 95 cau-tao
+Nhà nước không nên tốn tiền cho nghiên cứu hạt quark khi chưa thấy ích lợi gì
++ Tiền có hạn, nên ưu tiên bệnh viện, trường học; máy gia tốc rất đắt mà chưa biết dùng vào đâu.
+- Khi tìm ra electron cũng chưa ai thấy ích lợi; máy gia tốc nay dùng để chữa ung thư, trang web đầu tiên ra đời từ một trung tâm nghiên cứu hạt.
+= Chi phí so với các khoản khác; những phát minh đi kèm; thời gian từ lúc phát hiện tới lúc ứng dụng.
+
+22 V 102 tong-hop
+Loài người nên lên Mặt Trăng khai thác helium-3 làm nhiên liệu
++ Helium-3 tổng hợp với deuterium sinh rất ít neutron nên ít chất thải; trên Trái Đất hầu như không có.
+- Phản ứng này cần nóng hơn nhiều, tới nay chưa lò nào làm được; phải xúc hàng trăm triệu tấn đất Mặt Trăng mới được vài tấn.
+= Nhiệt độ cần đạt; lượng helium-3 trong mỗi tấn đất; giá đưa một kilôgam hàng từ Mặt Trăng về; các nguồn năng lượng khác.
+
+22 H 101 phan-hach
+Học bài phân hạch thì phải học cả chuyện bom nguyên tử
++ Không nói tới thì học sinh tự tìm trên mạng, dễ hiểu sai; hiểu hậu quả mới quý hoà bình.
+- Nội dung nặng nề, dễ lấn át phần ứng dụng; tiết học ngắn, nên để môn Lịch sử nói kĩ hơn.
+= Yêu cầu cần đạt của bài; ý kiến của thầy cô môn Lịch sử; cách kể sao cho đúng và không gây sợ hãi.
+
+22 H 99 hut-khoi
+Nói “khối lượng biến thành năng lượng” là sai, không nên dùng
++ Khối lượng và năng lượng luôn đi cùng nhau; năng lượng toàn phần được bảo toàn, không có gì biến mất cả.
+- Câu nói ngắn gọn, dễ nhớ, ai cũng hiểu là khối lượng nghỉ của các hạt giảm đi; quá chặt chẽ làm người học nản.
+= Cách viết trong sách giáo khoa; ví dụ cốc nước nóng nặng hơn cốc nước nguội; định luật bảo toàn nào đúng trong mọi phản ứng.
+
+23 H 111 an-toan
+Nhà ở phải đo khí radon trước khi bán
++ Radon là nguyên nhân gây ung thư phổi đứng thứ hai sau thuốc lá; người mua có quyền được biết; đo rất rẻ.
+- Ở vùng nóng nhà thường mở cửa thoáng, radon ít tích lại; thêm một thủ tục là thêm tốn kém và phiền hà.
+= Số liệu đo ở Việt Nam và ở xứ lạnh; loại đất đá trong vùng; giá một lần đo; quy định của các nước khác.
+
+23 H 113 an-toan
+Phi công và tiếp viên phải được theo dõi liều như nhân viên X-quang
++ Bay đường dài nhiều giờ mỗi tháng, liều tia vũ trụ có thể tới vài mSv mỗi năm; cần sắp lịch cho người mang thai.
+- Liều vẫn thấp hơn nhiều so với giới hạn 20 mSv; đeo liều kế làm hành khách lo sợ; có thể tính từ lịch bay.
+= Suất liều ở độ cao 10 km; số giờ bay mỗi năm; quy định ở châu Âu; cách tính liều không cần đeo máy.
+
+23 V 111 an-toan
+Nên phát sẵn viên iodine cho mọi nhà ở gần nhà máy điện hạt nhân
++ Khi có sự cố phải uống trong vài giờ đầu mới có tác dụng, lúc ấy đi phát thì không kịp.
+- Dân dễ tự ý uống khi chưa cần, có người bị tác dụng phụ; phát thuốc làm dân nghĩ nhà máy sắp có sự cố.
+= Thời điểm uống có tác dụng; hạn dùng của thuốc; cách làm ở Thuỵ Sĩ và Pháp; cách tuyên truyền đi kèm.
+
+23 H 105 tu-phat
+Nên cấm bán mọi đồ cổ có chất phóng xạ, kể cả đồng hồ dạ quang
++ Radium trong mặt số còn mạnh cả nghìn năm; mặt kính vỡ thì bụi dễ vào phổi; người mua thường không biết.
+- Để nguyên trong tủ thì liều rất nhỏ; đồ cổ có giá trị lịch sử; chỉ cần ghi nhãn cảnh báo.
+= Suất liều đo sát mặt đồng hồ; chuyện gì xảy ra khi tháo ra lau chùi; quy định về nguồn phóng xạ ở Việt Nam.
+
+24 V 115 nha-may
+Nên tái chế nhiên liệu đã dùng thay vì chôn hết
++ Trong đó còn nhiều uranium và plutonium dùng lại được; phần phải cất giữ lâu ít đi hẳn.
+- Nhà máy tái chế rất đắt; quá trình tách sinh thêm chất thải lỏng; plutonium tách ra phải canh giữ nghiêm ngặt.
+= Tỉ lệ chất còn dùng được; giá uranium mới; kinh nghiệm của Pháp và Nhật Bản; quy định quốc tế về plutonium.
+
+24 H 115 nha-may
+Việt Nam nên xây lò nghiên cứu lớn trước khi xây nhà máy điện hạt nhân
++ Lò nghiên cứu đào tạo kĩ sư, làm thuốc phóng xạ cho bệnh viện; có người giỏi rồi mới vận hành nhà máy an toàn.
+- Cần điện gấp, chờ thêm nhiều năm thì thiếu điện; có thể gửi người đi học ở nước đã có nhà máy.
+= Nhu cầu thuốc phóng xạ mỗi năm; số kĩ sư cần có; công việc hiện nay của lò Đà Lạt; thời gian xây mỗi loại lò.
+
+24 V 116 nha-may
+Lò phản ứng cỡ nhỏ nên đặt ngay cạnh khu công nghiệp
++ Dùng được cả điện và hơi nóng; công suất nhỏ nên lượng nhiên liệu ít; ghép dần từng lò theo nhu cầu.
+- Nhiều lò nhỏ thì phải canh giữ nhiều nơi; giá mỗi kilôoát giờ có thể cao hơn; dân ở gần lo lắng.
+= Số lò cỡ nhỏ đang chạy trên thế giới; khoảng cách an toàn; giá điện dự kiến; ai chịu trách nhiệm về chất thải.
+
+24 H 117 sinh-hoc
+Nên thả côn trùng đã triệt sản bằng tia γ thay cho phun thuốc trừ sâu
++ Không để lại thuốc trên trái cây, không hại ong và cá; chỉ đánh trúng một loài.
+- Phải nuôi và thả hàng triệu con mỗi tuần; chỉ dùng được cho vài loài; nông dân lẻ không tự làm được.
+= Chi phí cho mỗi hecta; loài sâu hại chính ở địa phương; kết quả ở những nơi đã làm; tác động tới loài khác.
+
+24 H 116 y-hoc
+Bệnh viện tỉnh nào cũng nên có máy PET
++ Người bệnh khỏi đi xa, phát hiện ung thư sớm hơn; thuốc fluorine-18 không chở đi xa được lâu.
+- Máy và lò làm thuốc rất đắt, cần kĩ sư, bác sĩ chuyên môn; tỉnh ít bệnh nhân thì máy nằm không.
+= Giá một máy và chi phí mỗi năm; số ca cần chụp của tỉnh; quãng đường tới nơi có máy; số người đã được đào tạo.
+
+25 H 121 so-lieu
+Kết quả đo khác sách giáo khoa thì chắc chắn mình đo sai
++ Số liệu trong sách đã được đo và kiểm tra rất nhiều lần, dụng cụ của trường thì thô sơ.
+- Khác sách cũng có thể vì điều kiện khác; nếu vội sửa cho giống thì không bao giờ phát hiện được điều mới.
+= Sai số của dụng cụ; kết quả của các nhóm khác; điều kiện đo ghi trong sách; chuyện Millikan và chuyện neutrino năm 2011.
+
+25 H 119 van-dung
+Bài thi nên chấm cả cách làm, không chỉ chấm đáp số
++ Biết học sinh sai ở bước nào để giúp; làm đúng hướng mà bấm nhầm máy vẫn đáng có điểm.
+- Hàng triệu bài thi phải chấm nhanh và công bằng; chấm cách làm tốn người, dễ chênh lệch giữa hai người chấm.
+= Cấu trúc đề thi tốt nghiệp hiện nay; thời gian chấm; thử chấm cùng một bài bằng hai cách rồi so sánh.
+
+25 H 121 so-lieu
+Thí nghiệm thất bại cũng phải được viết vào báo cáo
++ Người sau khỏi lặp lại sai lầm; chỉ kể lần thành công thì người đọc tưởng việc gì cũng dễ.
+- Báo cáo dài, người đọc rối; có khi thất bại chỉ vì cẩu thả, không có gì đáng học.
+= Ví dụ một thất bại dẫn tới phát hiện mới; cách ghi ngắn gọn; yêu cầu của thầy cô về báo cáo thực hành.

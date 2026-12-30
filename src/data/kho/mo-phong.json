@@ -7,6 +7,26 @@
   "title": "Phóng to tới tận hạt nhân",
   "about": "Đoán xem: phóng to một nguyên tử bao nhiêu lần thì mới thấy hạt nhân?"
  },
+ "mo-hinh-nguyen-tu": {
+  "title": "Mô hình nguyên tử đổi thay qua bảy thời kì",
+  "about": "Vì sao người ta phải bỏ một mô hình đang dùng để dựng mô hình khác?"
+ },
+ "so-ban-kinh": {
+  "title": "So bán kính hai hạt nhân",
+  "about": "Số nucleon gấp 8 lần thì bán kính gấp mấy lần?"
+ },
+ "dong-thoi-gian": {
+  "title": "Mười bốn nhà khoa học trên một dòng thời gian",
+  "about": "Ai làm trước, ai làm sau? Người sau dựa vào kết quả nào của người trước?"
+ },
+ "hop-kin": {
+  "title": "Lăn bi vào hộp kín",
+  "about": "Không mở nắp thì làm sao biết trong hộp có vật hình gì?"
+ },
+ "khoi-pho": {
+  "title": "Máy khối phổ: cân từng loại đồng vị",
+  "about": "Bảng tuần hoàn ghi chlorine 35,45 amu. Có nguyên tử nào nặng đúng như thế không?"
+ },
  "nuclear_fission": {
   "title": "Một phân hạch, xem từng bước",
   "about": "Trước khi bấm: sau khi vỡ, tổng số nucleon thay đổi không?"
@@ -15,12 +35,16 @@
   "title": "Tổng hợp hạt nhân: nóng bao nhiêu thì đủ?",
   "about": "Vì sao để nguội thì hai hạt nhân không chịu nhập vào nhau?"
  },
+ "buong-suong": {
+  "title": "Tìm vết rẽ trong buồng sương",
+  "about": "Vì sao nhìn vết sương mà biết đã có phản ứng hạt nhân?"
+ },
  "gieo-dong-xu": {
   "title": "Gieo 200 đồng xu, gieo 200 xúc xắc",
   "about": "Đồng xu và xúc xắc, loại nào có “chu kì bán rã” dài hơn?"
  },
  "lech-tia": {
-  "title": "Gọi tên ba tia bằng điện trường",
+  "title": "Gọi tên ba tia bằng điện trường, từ trường",
   "about": "Tia nào sẽ lệch về bản âm, tia nào đi thẳng?"
  },
  "chuoi-uranium": {
@@ -35,8 +59,32 @@
   "title": "Đứng đâu, bao lâu, che bằng gì?",
   "about": "Trong ba cách giữ an toàn, em nghĩ cách nào làm giảm liều nhiều nhất?"
  },
+ "may-dem-geiger": {
+  "title": "Máy đếm Geiger: đếm mãi không ra một số",
+  "about": "Đếm hai lần, không đổi gì cả, số xung có bằng nhau không?"
+ },
+ "xuyen-qua": {
+  "title": "Ba hộp bí ẩn: hộp nào phát tia gì?",
+  "about": "Chỉ có tờ giấy, tấm nhôm, tấm chì và máy đếm, làm sao gọi tên được ba tia?"
+ },
+ "bang-hat-nhan": {
+  "title": "Bảng hạt nhân: chạm để xem, bấm để phân rã",
+  "about": "Theo em, hạt nhân phóng xạ nằm ở giữa hay ở hai bên dải hạt nhân bền?"
+ },
  "ong-thuoc": {
   "title": "Chọn ống thuốc cho bệnh viện",
   "about": "Vì sao không có một đồng vị nào hợp với mọi việc?"
+ },
+ "may-pet": {
+  "title": "Máy PET tìm khối u",
+  "about": "Một cặp photon bay ngược chiều nhau có đủ để biết khối u ở đâu không?"
+ },
+ "soi-moi-han": {
+  "title": "Soi mối hàn bằng tia γ",
+  "about": "Máy đếm đi qua chỗ thép bị rỗ thì số xung tăng hay giảm?"
+ },
+ "nha-may-hai-vong": {
+  "title": "Đường đi của năng lượng trong nhà máy điện hạt nhân",
+  "about": "Nước chạy qua lõi lò có vào tới tua-bin không?"
  }
 }

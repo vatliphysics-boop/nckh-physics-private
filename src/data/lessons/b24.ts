@@ -310,6 +310,6 @@ export const B24: Lesson = {
         { id: "th10", label: "Khi bí, em hỏi đúng chỗ mình vướng" },
       ],
     },
-    { ...lecture("B24", "sau", ["YC8"], "tr. 114–116"), extra: true },
+    { ...lecture("B24", "sau", ["YC8"], "tr. 114–118"), extra: true },
   ],
 };

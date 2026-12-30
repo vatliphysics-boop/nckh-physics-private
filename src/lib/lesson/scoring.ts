@@ -80,9 +80,12 @@ export function lessonGradables(lesson: Lesson) {
   return lesson.blocks.flatMap(gradablesOf);
 }
 
+/** Ô ghi rằng em đã xem hết phim ("xem") hoặc đọc hết bản chữ khi máy không phát được phim ("chu"). */
+export const WATCHED = "het";
 /** Những ô phải có nội dung để tính là đã làm xong một hoạt động. */
 export function requiredIds(block: Block): string[] {
   switch (block.type) {
+    case "video": return [...block.checkpoints.map(item => qid(block.id, item.id)), qid(block.id, WATCHED)];
     case "predict": return block.items.map(item => qid(block.id, item.id));
     case "reflect": return [qid(block.id, "dat"), ...block.prompts.map(p => qid(block.id, p.id)), ...block.self.map(s => qid(block.id, s.id))];
     case "goal": return [qid(block.id, "dieu"), qid(block.id, "dat")];

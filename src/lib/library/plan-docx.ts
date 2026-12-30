@@ -2,7 +2,8 @@ import type { Document, ParagraphChild } from "docx";
 import { pieces } from "@/lib/lesson/markup";
 import { STAGES } from "@/lib/lesson/types";
 import { cellText, columnDigits, type Item } from "./items";
-import { KINDS, LEVELS, TOPICS, type Entry } from "./kinds";
+import { kindName, kindUse, LEVELS, TOPICS, type Entry } from "./kinds";
+import { isModel, MODELS } from "./models";
 import { minutesOf, STAGE_IDS, type Plan } from "./plan";
 import { linesOf } from "./text";
 
@@ -21,10 +22,10 @@ export async function planDocx(plan: Plan, sheets: Map<string, Sheet>, teacher: 
 
   let order = 0;
   const show = ({ entry, item, minutes, picture: image }: Sheet) => {
-    const kind = KINDS[entry.kind], number = ++order, secret = !teacher && entry.kind === "l";
+    const number = ++order, secret = !teacher && entry.kind === "l";
     const title = "ndsp".includes(entry.kind) || (!teacher && entry.kind === "k") ? "" : secret ? "Tìm lỗi trong lời giải" : entry.title;
-    const head = [`${number}.`, title || (teacher ? kind.name : "")].filter(Boolean).join(" "), out: (InstanceType<typeof Paragraph> | InstanceType<typeof Table>)[] = [];
-    if (teacher) out.push(p(`${head} (${minutes} phút)`, { bold: true, before: 160, after: 30, keep: true }), p([`${kind.name}, mã ${entry.id}`, entry.topic && TOPICS[entry.topic].name, entry.level && `Mức ${LEVELS[entry.level]}`, item && item.trang > 0 && `SGK trang ${item.trang}`].filter(Boolean).join(". ") + `. ${kind.use}`, { italics: true, size: 23, after: 50 }));
+    const head = [`${number}.`, title || (teacher ? kindName(entry) : "")].filter(Boolean).join(" "), out: (InstanceType<typeof Paragraph> | InstanceType<typeof Table>)[] = [];
+    if (teacher) out.push(p(`${head} (${minutes} phút)`, { bold: true, before: 160, after: 30, keep: true }), p([`${kindName(entry)}, ${entry.id.startsWith("q") ? "thầy cô tự soạn" : `mã ${entry.id}`}`, entry.topic && TOPICS[entry.topic].name, entry.level && `Mức ${LEVELS[entry.level]}`, item && item.trang > 0 && `SGK trang ${item.trang}`].filter(Boolean).join(". ") + `. ${kindUse(entry)}`, { italics: true, size: 23, after: 50 }));
     if (!item) {
       if (!teacher) out.push(p(head, { bold: true, before: 160, after: 40, keep: true }));
       if (entry.about) out.push(p(entry.about));
@@ -35,7 +36,8 @@ export async function planDocx(plan: Plan, sheets: Map<string, Sheet>, teacher: 
     /* Phiếu học sinh: câu hỏi đứng liền sau số thứ tự, không có tên món. */
     if (!teacher) { if (title) out.push(p(head, { bold: true, before: 160, after: 40, keep: true })); else { const first = given.shift()!; out.push(new Paragraph({ keepNext: true, spacing: { before: 160, after: 60, line: 276 }, children: [...runs(`${number}. `, { bold: true }), ...runs(first.text)] })); } }
     if (item.loai === "h" && image) out.push(picture(image, 4));
-    if (item.loai === "i" && image) out.push(picture(image, 12));
+    if ((item.loai === "i" || item.loai === "y") && image) out.push(picture(image, 12));
+    if ("ndsf".includes(item.loai) && image) out.push(picture(image, 10));
     if (item.loai === "b") {
       const digits = item.cot.map((_, c) => columnDigits(item.hang.map(row => row[c]))), size = Math.min(WIDE / item.cot.length, item.cot.length === 2 ? 6 : 5.5), widths = item.cot.map(() => size);
       out.push(p(item.nguon, { italics: true, size: 23, after: 60 }));
@@ -45,22 +47,22 @@ export async function planDocx(plan: Plan, sheets: Map<string, Sheet>, teacher: 
     } else for (const [i, l] of given.entries()) {
       /* Bốn phương án không để rớt sang trang khác với câu hỏi. */
       if (l.as === "write") { if (!teacher) out.push(write()); }
-      else out.push(p(l.as === "list" ? `– ${l.text}` : !teacher && item.loai === "d" && l.as === "option" ? `${l.text}  (Đ / S)` : l.text, { keep: "nd".includes(item.loai) && i < given.length - 1, bold: l.as === "head", center: l.as === "head", indent: l.as === "option" || l.as === "list" ? .6 : 0, after: 50, italics: l.as === "note" }));
+      else out.push(p(l.as === "list" ? `– ${l.text}` : !teacher && item.loai === "d" && l.as === "option" ? `${l.text}  (Đ / S)` : l.text, { keep: "ndj".includes(item.loai) && i < given.length - 1, bold: l.as === "head", center: l.as === "head", indent: l.as === "option" || l.as === "list" ? .6 : 0, after: 50, italics: l.as === "note" }));
     }
     if (teacher && answers.length) out.push(boxed(answers), p("", { size: 10, after: 40 }));
     return out;
   };
   const name = plan.name.trim() || "Bài dạy của tôi", stages = STAGE_IDS.map(id => ({ stage: STAGES.find(s => s.id === id)!, picks: plan.picks.filter(x => x.stage === id) })).filter(x => x.picks.length);
   const h = (text: string) => new Paragraph({ heading: HeadingLevel.HEADING_1, children: runs(text, { bold: true, size: 28 }), spacing: { before: 260, after: 80 }, keepNext: true });
-  const list = (id: string) => sheets.get(id);
+  const list = (id: string) => sheets.get(id), model = isModel(plan.kieu) ? MODELS[plan.kieu] : null;
   const body = [
     ...(teacher ? [] : [p("Họ tên hoặc mã số: ……………………………………    Lớp: ……………", { size: 25, after: 120 })]),
     p(teacher ? "BÀI DẠY GHÉP TỪ KHO HỌC LIỆU" : "PHIẾU HỌC TẬP", { bold: true, size: 26, center: true, after: 20 }), p(name, { bold: true, size: 32, center: true, after: 120 }),
     ...(teacher ? [
-      p(`Vật lí 12, chương Vật lí hạt nhân. Tổng ${minutesOf(plan.picks)} phút, ${plan.picks.length} món.`, { center: true, after: 120 }),
+      p(`Vật lí 12, chương Vật lí hạt nhân. Tổng ${minutesOf(plan.picks)} phút, ${plan.picks.length} món.${model ? ` Gợi ý tổ chức theo kiểu ${model.name.toLowerCase()}.` : ""}`, { center: true, after: 120 }),
       new Table({ width: { size: Math.round(WIDE * CM), type: WidthType.DXA }, columnWidths: [1.2, 3, 9.8, 2.5].map(w => Math.round(w * CM)), rows: [["STT", "Giai đoạn", "Món", "Số phút"], ...stages.flatMap(({ stage, picks }) => picks.map(x => [stage.name, list(x.id)?.entry.title ?? x.id, String(x.minutes)])).map((row, i) => [String(i + 1), ...row])].map((row, r) => new TableRow({ tableHeader: r === 0, cantSplit: true, children: row.map((v, c) => cell(v, [1.2, 3, 9.8, 2.5][c], r === 0)) })) }), p("", { size: 12 }),
     ] : []),
-    ...stages.flatMap(({ stage, picks }) => [...(teacher || stages.length > 1 ? [h(teacher ? `${stage.name}: ${minutesOf(picks)} phút` : stage.name)] : []), ...picks.flatMap(x => { const sheet = list(x.id); return sheet ? show(sheet) : []; })]),
+    ...stages.flatMap(({ stage, picks }) => [...(teacher || stages.length > 1 ? [h(teacher ? `${stage.name}: ${minutesOf(picks)} phút` : stage.name)] : []), ...(teacher && model ? model.steps.filter(s => s.stage === stage.id).map(s => p(`${s.name}. ${s.how}`, { italics: true, size: 24, after: 40, keep: true })) : []), ...picks.flatMap(x => { const sheet = list(x.id); return sheet ? show(sheet) : []; })]),
   ];
   return new Document({
     creator: "Vật lí hạt nhân 12", title: name, styles: { default: { document: { run: { font: FONT, size: 26 } }, heading1: { run: { font: FONT, size: 28, bold: true, color: "000000" }, paragraph: { spacing: { before: 260, after: 80 }, keepNext: true } } } },

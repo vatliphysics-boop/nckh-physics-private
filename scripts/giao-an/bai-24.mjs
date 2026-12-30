@@ -1,5 +1,5 @@
 /** Kế hoạch bài dạy bài 24. Công nghiệp hạt nhân, 2 tiết. */
-import { daiPhim, giaoAn, mucDuDoan, mucNhanh, mucQuiz, phieuDanDo, phieuHocTap, phutPhim, TRO_LI, tuDanhGia } from "./khuon.mjs";
+import { daiGiang, daiPhim, giaoAn, mucDuDoan, mucNhanh, mucQuiz, phieuDanDo, phieuHocTap, phutPhim, TRO_LI, tuDanhGia } from "./khuon.mjs";
 
 export const meta = { file: "giao-an-bai-24-cong-nghiep-hat-nhan.docx", footer: "Kế hoạch bài dạy. Bài 24: Công nghiệp hạt nhân", titleText: "Kế hoạch bài dạy bài 24: Công nghiệp hạt nhân" };
 /** Phiếu học tập của bài. Giáo án và bản in trong phụ lục cùng lấy từ đây. */
@@ -49,7 +49,7 @@ export const bai = {
   phamChat: ["Trách nhiệm: cân nhắc lợi ích và rủi ro đối với cộng đồng, phát biểu có căn cứ (hoạt động 2.5).", "Trung thực: số liệu chưa có nguồn thì ghi “cần kiểm chứng” (hoạt động 2.5, 3.2)."],
   hinh: ["Phim “Chuyến đi của Nơ”, dừng lại để hỏi", "Mô phỏng thanh điều khiển trong lõi lò", "Bốn vai trong hội đồng xét dự án"],
   gv: ["Bài học số “Bài 24” trên web của đề tài; GV tạo link lớp ở mục Giáo viên và gửi HS qua Zalo.", `Trước giờ học: video “Chuyến đi của Nơ” (${daiPhim("B24")}, 4 câu hỏi nhúng); mô phỏng dòng năng lượng và thanh điều khiển; quiz 6 câu.`,
-    "Trong giờ học: sơ đồ nhà máy điện hạt nhân; bộ 8 thẻ ba dòng nước; bốn thẻ vai; giấy A3, bút màu; máy chiếu; PHT số 1, 2.", "Sau giờ học: quiz phân nhánh, infographic, phiếu phản tư.", TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: sơ đồ nhà máy in sẵn trong PHT số 1; sơ đồ tư duy vẽ trên giấy A3."],
+    "Trong giờ học: sơ đồ nhà máy điện hạt nhân; bộ 8 thẻ ba dòng nước; bốn thẻ vai; giấy A3, bút màu; máy chiếu; PHT số 1, 2.", `Sau giờ học: quiz phân nhánh, infographic, phiếu phản tư; bài giảng có lời (${daiGiang("B24")}) để ôn lại, không bắt buộc.`, TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: sơ đồ nhà máy in sẵn trong PHT số 1; sơ đồ tư duy vẽ trên giấy A3."],
   hs: ["Hoàn thành Phiếu dặn dò trước khi đến lớp; đọc thẻ vai trước tiết 2.", "SGK, máy tính cầm tay; điện thoại hoặc máy tính, hai HS dùng chung một máy."],
   tiet: ["Nhà máy điện hạt nhân", "Ứng dụng, lợi ích và rủi ro của công nghiệp hạt nhân"],
   hoatDong: [
@@ -64,7 +64,7 @@ export const bai = {
       muctieu: ["N1. Nêu được chuỗi chuyển hoá năng lượng.", "N4. Giải thích được vai trò của thanh điều khiển."],
       noidung: "HS xem video, trả lời ở từng điểm dừng; thử ba mức cắm của thanh điều khiển; làm quiz 6 câu (mục III, IV, V của Phiếu dặn dò).",
       sanpham: ["Chuỗi chuyển hoá: năng lượng hạt nhân → nhiệt → cơ → điện.", "Bảng ba mức cắm: nông thì số phân hạch tăng, vừa thì ổn định, sâu thì giảm. Thanh điều khiển hấp thụ bớt neutron để giữ phản ứng dây chuyền ổn định."],
-      giao: "HS thực hiện mục III, IV, V của Phiếu dặn dò (nhiệm vụ cá nhân).", lam: "HS trả lời câu hỏi thì video chạy tiếp; ghi dự đoán trước, chạy mô phỏng sau; làm lại câu quiz sai. Mô phỏng là mô hình khái niệm, không phải hướng dẫn vận hành lò.", baocao: "GV theo dõi trên bảng tổng hợp, ghi lại câu sai nhiều và nhắc HS chưa làm.", ketluan: "Hệ thống phản hồi ngay sau từng câu; GV chọn lỗi phổ biến để chữa ở hoạt động 2.1." },
+      giao: "HS thực hiện mục III, IV, V của Phiếu dặn dò (nhiệm vụ cá nhân).", lam: "HS trả lời câu hỏi thì video chạy tiếp, xem hết video thì web mới mở bước sau; ghi dự đoán trước, chạy mô phỏng sau; làm lại câu quiz sai. Mô phỏng là mô hình khái niệm, không phải hướng dẫn vận hành lò.", baocao: "GV theo dõi trên bảng tổng hợp (cột “Xem phim” cho biết HS đã xem hết hay chưa), ghi lại câu sai nhiều và nhắc HS chưa làm.", ketluan: "Hệ thống phản hồi ngay sau từng câu; GV chọn lỗi phổ biến để chữa ở hoạt động 2.1." },
     { so: "1.3", ten: "Đặt câu hỏi, đề xuất cách giải quyết", phut: 3, pha: 1, loai: "Mở đầu", kt: "Đặt câu hỏi", sp: "Câu hỏi của HS, danh sách thông tin cần tìm",
       muctieu: ["T3. Nêu được thông tin cần tìm để đánh giá một ứng dụng.", "TH10. Đặt được câu hỏi cụ thể."], noidung: "HS viết điều còn chưa rõ và nêu thông tin cần tìm (mục VI của Phiếu dặn dò).",
       sanpham: ["Câu hỏi có kèm cách đã thử. Thông tin cần tìm, ví dụ: ứng dụng hoạt động nhờ tính chất nào của tia, lợi ích, rủi ro, cách bảo đảm an toàn, nguồn của số liệu."],

@@ -20,11 +20,11 @@ export const film = {
     },
     { // 1. Chiếc bánh
       beats: [
-        ["ke", "Manchester, nước Anh, năm 1909. Ngày ấy, nhiều người tin nguyên tử giống một chiếc bánh.", { cx: "hao" }], { cue: "banh", sfx: "pop", on: .62 },
-        ["ke", "Phần tích điện dương trải đều khắp bánh. Còn electron lấm tấm bên trong, như mận khô."], { cue: "nt", sfx: "len", on: .1 },
-        ["ruth", "Muốn biết trong bánh có gì, cứ bắn thứ gì đó vào là biết!", { cx: "sung" }],
+        ["ke", "Manchester, nước Anh, năm 1909. Ngày ấy, nhiều người tin nguyên tử giống một chiếc bánh.", { cx: "mo" }], { cue: "banh", sfx: "pop", on: .62 },
+        ["ke", "Phần tích điện dương trải đều khắp bánh. Còn electron lấm tấm bên trong, như mận khô.", { cx: "treu" }], { cue: "nt", sfx: "len", on: .1 },
+        ["ruth", "Muốn biết trong bánh có gì, cứ bắn thứ gì đó vào là biết!", { cx: "hao" }],
         ["ke", "Đó là Ernest Rutherford. Ông chọn bắn hạt alpha vào một lá vàng cực mỏng.", { cx: "hao" }], { cue: "la", sfx: "pop", on: .68 },
-        ["ke", "Người ngồi đếm là Geiger và Marsden. Marsden khi ấy mới hai mươi tuổi, còn đang là sinh viên."],
+        ["ke", "Người ngồi đếm là Geiger và Marsden. Marsden khi ấy mới hai mươi tuổi, còn đang là sinh viên.", { cx: "am" }],
       ],
       draw(p, s, c) {
         const m = s.on("nt", .7), r = s.on(2, .5), l = s.on("la", .5), e = s.on(4, .45); p.ban(120, 590, 1040, 64, c, s.k(0, .7, .1));
@@ -45,8 +45,8 @@ export const film = {
         ["ke", "Lá vàng dựng ở giữa. Màn huỳnh quang vòng quanh, hạt alpha đập vào đâu thì chỗ đó loé sáng."], { cue: "la", sfx: "pop", on: .04 }, { cue: "man", sfx: "len", on: .3 }, { cue: "thu", sfx: "ding", on: .86 },
         ["ke", "Tất cả đặt trong buồng chân không, để không khí khỏi cản đường."], { cue: "chuong", sfx: "vut", on: .1 },
         { cue: "an", sfx: "nay", wait: .25 },
-        ["an", "Mình là An, hạt alpha. Mình mang điện dương, và nặng gấp hơn bảy nghìn lần electron.", { cx: "hao" }],
-        ["an", "Sẵn sàng rồi. Bắn mình đi!", { cx: "sung" }], { cue: "ban", sfx: ["thinh", "vut"], wait: 1.35 },
+        ["an", "Mình là An, hạt alpha. Mình mang điện dương, và nặng gấp hơn bảy nghìn lần electron.", { cx: "khoe" }],
+        ["an", "Sẵn sàng rồi. Bắn mình đi!", { cx: "hao" }], { cue: "ban", sfx: ["thinh", "vut"], wait: 1.35 },
       ],
       draw(p, s, c) {
         const b = s.since("ban"), z = b > .35 ? 1 + 9 * smooth((b - .35) / 1) ** 2 : 1, dich = [mix(640, TX.x, smooth((b - .3) / .5)), mix(360, TX.y - 50, smooth((b - .3) / .5))];
@@ -63,8 +63,8 @@ export const film = {
     { // 3. Trống trơn
       tuNen: true,
       beats: [
-        ["an", "Ủa? Trống trơn à! Mình có đụng trúng cái gì đâu.", { cx: "sung" }],
-        ["ke", "Hàng nghìn hạt alpha bay qua lá vàng, và hầu hết đi gần như thẳng tắp."], { cue: "mua", sfx: "vut", on: .1 }, { sfx: "vut", on: .45 }, { sfx: "vut", on: .75 },
+        ["an", "Ủa? Trống trơn à! Mình có đụng trúng cái gì đâu.", { cx: "ngo" }],
+        ["ke", "Hàng nghìn hạt alpha bay qua lá vàng, và hầu hết đi gần như thẳng tắp.", { cx: "kinh" }], { cue: "mua", sfx: "vut", on: .1 }, { sfx: "vut", on: .45 }, { sfx: "vut", on: .75 },
         ["ke", "Cứ như trước mặt chúng chẳng có gì. Điều đó cho biết gì về nguyên tử?", { cx: "hoi" }],
         { stop: "dithang", ask: "Phần lớn hạt α đi thẳng qua lá vàng.\nĐiều đó cho biết gì về nguyên tử?" },
       ],
@@ -77,9 +77,9 @@ export const film = {
     { // 4. Cú bật ngược
       music: "bi-an", shake: ["bat"],
       beats: [
-        ["ke", "Nguyên tử không hề đặc. Phần lớn không gian bên trong nó là khoảng trống.", { cx: "hao" }],
-        ["ke", "Nhưng khoan! Cứ khoảng mười nghìn hạt, lại có một hạt", { cx: "sung" }], { cue: "bat", sfx: ["bup", "vut"], wait: .7 },
-        ["an", "Á! Bật ngược lại rồi!", { cx: "sung" }],
+        ["ke", "Nguyên tử không hề đặc. Phần lớn không gian bên trong nó là khoảng trống.", { cx: "nga" }],
+        ["ke", "Nhưng khoan! Cứ khoảng mười nghìn hạt, lại có một hạt", { cx: "gap" }], { cue: "bat", sfx: ["bup", "vut"], wait: .7 },
+        ["an", "Á! Bật ngược lại rồi!", { cx: "hoang" }],
         ["ruth", "Không thể tin nổi! Y như bắn đạn pháo vào tờ giấy lụa, mà viên đạn bật ngược lại trúng mình!", { cx: "sung" }],
         ["ke", "Cái gì bên trong nguyên tử đủ sức hất ngược một hạt alpha?", { cx: "hoi" }],
         { stop: "batnguoc", ask: "Cái gì bên trong nguyên tử đủ sức\nhất ngược một hạt alpha?" },
@@ -108,10 +108,10 @@ export const film = {
     { // 5. Hạt nhân lộ diện
       nen: DEM,
       beats: [
-        ["ke", "Phải có một vùng cực nhỏ, mang điện dương, và chứa gần hết khối lượng của nguyên tử."],
+        ["ke", "Phải có một vùng cực nhỏ, mang điện dương, và chứa gần hết khối lượng của nguyên tử.", { cx: "cham" }],
         ["ke", "Hai điện tích dương thì đẩy nhau. Bay xa tâm, hạt alpha gần như không lệch. Bay gần hơn thì lệch nhiều."], { cue: "xa", sfx: "vut", on: .34 }, { cue: "gan", sfx: "vut", on: .72 },
-        ["ke", "Còn lao thẳng vào tâm thì bị đẩy chậm dần, dừng lại, rồi bật ngược ra, chưa hề chạm tới.", { cx: "sung" }], { cue: "thang", sfx: "vut", on: .04 }, { cue: "bat", sfx: "nay", on: .52 },
-        ["ke", "Vùng ấy chính là hạt nhân.", { cx: "hao" }], { cue: "ten", sfx: "tada", on: .55, wait: .9 },
+        ["ke", "Còn lao thẳng vào tâm thì bị đẩy chậm dần, dừng lại, rồi bật ngược ra, chưa hề chạm tới.", { cx: "gap" }], { cue: "thang", sfx: "vut", on: .04 }, { cue: "bat", sfx: "nay", on: .52 },
+        ["ke", "Vùng ấy chính là hạt nhân.", { cx: "nga" }], { cue: "ten", sfx: "tada", on: .55, wait: .9 },
       ],
       draw(p, s) {
         const [hx, hy] = HN, k = pop(s.k(0, .6, .7)), z = mix(mix(2.1, 1, s.on(1, .7, -.1)), 2.15, s.on("thang", .8, -.15)) - 1.15 * s.on("ten", .7, -.2), lech = mix(mix(120, 0, s.on(1, .7, -.1)), 60, s.on("thang", .8, -.15)) * (1 - s.on("ten", .7, -.2));
@@ -130,8 +130,8 @@ export const film = {
     { // 6. Hạt đậu giữa sân
       nen: NEN.troi, music: "vui",
       beats: [
-        ["ke", "Nó nhỏ tới mức nào? Nếu nguyên tử to bằng cả một sân vận động, thì hạt nhân chỉ cỡ một hạt đậu đặt giữa sân.", { cx: "hao" }], { cue: "dau", sfx: "pop", on: .74 },
-        ["an", "Hèn gì mười nghìn bạn mới có một bạn bay trúng chỗ đó!", { cx: "hao" }],
+        ["ke", "Nó nhỏ tới mức nào? Nếu nguyên tử to bằng cả một sân vận động, thì hạt nhân chỉ cỡ một hạt đậu đặt giữa sân.", { cx: "kinh" }], { cue: "dau", sfx: "pop", on: .74 },
+        ["an", "Hèn gì mười nghìn bạn mới có một bạn bay trúng chỗ đó!", { cx: "nga" }],
       ],
       draw(p, s) {
         const z = s.on("dau", 1.1); p.may(640, mix(360, 372, z), 1 + .2 * z, q => { sanVanDong(q, 640, 400, .96, s.T); q.cau(640, 441, 4.6 * pop(s.k("dau", .4)), "#58b947"); });
@@ -143,9 +143,9 @@ export const film = {
     { // 7. Proton và neutron
       nen: NEN.bacha,
       beats: [
-        ["ke", "Giờ ta chui vào trong hạt nhân."], { cue: "vao", sfx: "vut", wait: .35 },
+        ["ke", "Giờ ta chui vào trong hạt nhân.", { cx: "bi" }], { cue: "vao", sfx: "vut", wait: .35 },
         ["p", "Chào! Mình là proton, mang một điện tích dương.", { cx: "hao" }],
-        ["no", "Còn mình là neutron. Mình trung hoà, không mang điện."],
+        ["no", "Còn mình là neutron. Mình trung hoà, không mang điện.", { cx: "treu" }],
         ["ke", "Hai loại hạt này gọi chung là nucleon. Số proton kí hiệu là Z. Tổng số proton và neutron gọi là số khối A."], { cue: "z", sfx: "ding", on: .5 }, { cue: "a", sfx: "ding", on: .78 },
         ["ke", "Đây là một hạt nhân carbon, có sáu proton và sáu neutron. Số khối của nó bằng bao nhiêu?", { cx: "hoi" }], { cue: "c", sfx: "len", on: .08 },
         { stop: "nucleon", ask: "Hạt nhân carbon có 6 proton, 6 neutron.\nSố khối A bằng bao nhiêu?" },
@@ -164,9 +164,9 @@ export const film = {
     { // 8. Kí hiệu
       nen: NEN.bacha,
       beats: [
-        ["ke", "Mười hai! Vì A bằng Z cộng N, tức là sáu cộng sáu.", { cx: "hao" }], { cue: "mh", sfx: "ding", on: .05 },
+        ["ke", "Mười hai! Vì A bằng Z cộng N, tức là sáu cộng sáu.", { cx: "reo" }], { cue: "mh", sfx: "ding", on: .05 },
         ["ke", "Người ta viết thế này: số khối ở trên, số proton ở dưới, bên cạnh là kí hiệu nguyên tố."],
-        ["no", "Ê, cho tụi mình vào với!", { cx: "sung" }], { cue: "vao", sfx: ["nay", "pop"], wait: .8 },
+        ["no", "Ê, cho tụi mình vào với!", { cx: "goi" }], { cue: "vao", sfx: ["nay", "pop"], wait: .8 },
         ["ke", "Thêm hai neutron nữa. Bây giờ nó là hạt nhân gì?", { cx: "hoi" }],
         { stop: "dongvi", ask: "Carbon-12 nhận thêm hai neutron\nthì thành hạt nhân gì?" },
       ],
@@ -180,9 +180,9 @@ export const film = {
     { // 9. Đồng vị
       nen: NEN.bacha,
       beats: [
-        ["ke", "Vẫn là carbon, vì vẫn có sáu proton. Nhưng số khối đã là mười bốn. Đó là carbon 14.", { cx: "hao" }], { cue: "muoibon", sfx: "ding", on: .1 },
-        ["ke", "Những hạt nhân cùng số proton, khác số neutron gọi là các đồng vị."], { cue: "dv", sfx: "ding", on: .72 },
-        ["ke", "Carbon 12 thì bền, còn carbon 14 lại phóng xạ. Chỉ khác nhau hai neutron thôi đấy."], { cue: "px", sfx: "tich", on: .42 },
+        ["ke", "Vẫn là carbon, vì vẫn có sáu proton. Nhưng số khối đã là mười bốn. Đó là carbon 14.", { cx: "nga" }], { cue: "muoibon", sfx: "ding", on: .1 },
+        ["ke", "Những hạt nhân cùng số proton, khác số neutron gọi là các đồng vị.", { cx: "cham" }], { cue: "dv", sfx: "ding", on: .72 },
+        ["ke", "Carbon 12 thì bền, còn carbon 14 lại phóng xạ. Chỉ khác nhau hai neutron thôi đấy.", { cx: "treu" }], { cue: "px", sfx: "tich", on: .42 },
       ],
       draw(p, s, c) {
         p.ban(90, 520, 1100, 74, c); const px = s.since("px"); [[330, 12, 1], [950, 14, 2]].forEach(([x, A, n]) => { const run = n === 2 && px > 0 ? 1.6 : 0; if (run) { p.quang(x, 352, 230, "#ffd23f", .75 * clamp(px / .4)); for (let i = 0; i < 3; i++) { const u = (px * .8 + i / 3) % 1; p.net(g => g.arc(x, 352, 140 + u * 110, 0, 7), mo("#ff9b2e", 1 - u), 5 * (1 - u) + 1); } } p.bong(x, 526, 140, .22); p.nhan(x, 356, A, 6, n === 1 ? 126 : 134, { quay: s.T * .5 + n, t: s.T, dau: true, rung: run }); });
@@ -205,14 +205,14 @@ export const film = {
     { // 11. Kết
       music: "vui", tail: 4.2,
       beats: [
-        ["an", "Vậy là nhờ mình bật ngược, mà người ta tìm ra trái tim của nguyên tử!", { cx: "hao" }],
-        ["ke", "Nhưng còn một chuyện lạ. Các proton đều mang điện dương, đáng lẽ phải đẩy nhau văng ra. Cái gì giữ chúng lại?", { cx: "hoi" }], { cue: "la", sfx: "sai", on: .78, gain: .6 },
-        ["ke", "Hẹn bạn ở lớp. Bạn sẽ tự tay bắn hạt alpha, rồi dựng một hạt nhân của riêng mình.", { cx: "hao" }], { cue: "ket", sfx: "tada", wait: .2 },
+        ["an", "Vậy là nhờ mình bật ngược, mà người ta tìm ra trái tim của nguyên tử!", { cx: "khoe" }],
+        ["ke", "Nhưng còn một chuyện lạ. Các proton đều mang điện dương, đáng lẽ phải đẩy nhau văng ra. Cái gì giữ chúng lại?", { cx: "bi" }], { cue: "la", sfx: "sai", on: .78, gain: .6 },
+        ["ke", "Hẹn bạn ở lớp. Bạn sẽ tự tay bắn hạt alpha, rồi dựng một hạt nhân của riêng mình.", { cx: "moi" }], { cue: "ket", sfx: "tada", wait: .2 },
       ],
       draw(p, s, c) {
         if (s.since(1) < 0) { p.ban(260, 560, 760, 74, c); p.quang(640, 390, 330, "#ffffff", .7); p.nv("an", 640, 400 - Math.abs(Math.sin(s.t * 5)) * 26, 128, s.T, { noi: s.say("an"), gio: 1, vui: "cuoi" }); for (let i = 0; i < 6; i++) p.at(230 + i * 164, 170 + (i % 2) * 50, q => { q.hinh(g => { for (let j = 0; j < 10; j++) { const a = j * .6283 - 1.571, r = j % 2 ? 15 : 34; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); }, "#ffffff"); }, { scale: pop(s.k(0, .4, .3 + i * .12)), turn: Math.sin(s.t * 3 + i) * .2 }); }
         else { p.ban(200, 560, 880, 74, c); const w = Math.sin(s.T * 27) * 4 * (1 - s.on(2, .3)), day = s.on(1, .5, 1.8), lui = day * 34; p.nv("p", 530 - lui + w, 400, 94, s.T, { dau: "+", vui: "lo", nhin: 1, gio: .3 }); p.nv("p", 750 + lui - w, 400, 94, s.T, { dau: "+", vui: "lo", nhin: -1, seed: 2, gio: .3 }); p.mui(386 - lui, 400, 246 - lui, 400, day, { color: M.do, w: 16 }); p.mui(894 + lui, 400, 1034 + lui, 400, day, { color: M.do, w: 16 }); p.chu("?", 640, 230, s.k("la", .4), { size: 200, color: c.ink }); }
-        phaoGiay(p, s.k("ket", 2.6)); ketPhim(p, s.on("ket", .6, 1), c, "Cú bật ngược", ["Bài 21. Cấu trúc hạt nhân", "Hình phóng to, không theo tỉ lệ. Thí nghiệm và câu ví đạn pháo có thật, lời thoại khác do nhóm sáng tác.", "Giọng đọc tổng hợp ZeroTTS (giấy phép MIT). Nhạc và tiếng động do nhóm tạo bằng mã."]);
+        phaoGiay(p, s.k("ket", 2.6)); ketPhim(p, s.on("ket", .6, 1), c, "Cú bật ngược", ["Bài 21. Cấu trúc hạt nhân", "Hình phóng to, không theo tỉ lệ. Thí nghiệm và câu ví đạn pháo có thật, lời thoại khác do nhóm sáng tác.", "Giọng đọc tổng hợp VoxCPM2 (giấy phép Apache-2.0). Nhạc và tiếng động do nhóm tạo bằng mã."]);
       },
     },
   ],

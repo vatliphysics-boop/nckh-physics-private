@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import JSZip from "jszip";
 import { LESSONS } from "@/data/lessons/all";
 import { CHOT } from "@/data/lessons/chot";
-import { GUIDE, LESSON_PLANS, PROJECT_FILES } from "@/components/teacher/plans";
+import { GUIDE, LESSON_PLANS, PROJECT_FILES, readable } from "@/components/teacher/plans";
 import { SAMPLE_HALF_LIVES, samplePoints } from "@/lib/lesson/decays";
 import { LESSON_CODES } from "@/lib/lesson/types";
 
@@ -21,6 +21,7 @@ test("mỗi bài có đúng một giáo án và một phụ lục, mọi tệp m
   assert.deepEqual(LESSON_PLANS.map(p => p.lesson), [...LESSON_CODES]);
   const offered = [...LESSON_PLANS.flatMap(p => [p.file, p.appendix]), ...PROJECT_FILES.map(f => f.file)];
   for (const file of offered) assert.ok(existsSync(`public${file}`), file);
+  for (const plan of LESSON_PLANS) for (const file of [plan.file, plan.appendix]) assert.ok(existsSync(`public${readable(file)}`), `thiếu bản đọc ngay của ${file}`);
   const left = readdirSync("public/giao-vien").filter(name => name.endsWith(".docx") && !offered.includes(`/giao-vien/${name}`));
   assert.deepEqual(left, [], "còn tệp Word cũ không được dẫn tới");
 });
@@ -114,9 +115,10 @@ test("cuốn hướng dẫn: có đủ hình, tên nút trùng với chữ trên
   const script = "../scripts/huong-dan/noi-dung.mjs", pages = (await import(script)).TRANG as { dan: string; khoi: Part[] }[];
   const parts = pages.flatMap(page => page.khoi);
   for (const name of parts.flatMap(k => [k.anh, ...(k.cap ?? []), ...(k.dienThoai ?? []).map(d => d[0])])) if (name) assert.ok(existsSync(`scripts/huong-dan/hinh/${name}.jpg`), name);
-  const web = ["src/app", "src/components", "src/lib/lesson"].flatMap(dir => readdirSync(dir, { recursive: true, encoding: "utf8" }).filter(f => /\.tsx?$/.test(f)).map(f => readFileSync(`${dir}/${f}`, "utf8"))).join("\n").toLowerCase();
+  const web = ["src/app", "src/components", "src/lib"].flatMap(dir => readdirSync(dir, { recursive: true, encoding: "utf8" }).filter(f => /\.tsx?$/.test(f)).map(f => readFileSync(`${dir}/${f}`, "utf8"))).join("\n").replace(/(^|[\s{(;])\/\*[\s\S]*?\*\//g, "$1").toLowerCase(); // bỏ chú thích trong mã, kẻo tên nút chỉ có ở chú thích cũng được tính
   /* Chữ in đậm trong sách là tên nút, tên mục trên web, trừ các nút của Google. */
-  const google = ["nâng cao", "đi tới", "cho phép"], text = [...pages.map(page => page.dan), ...parts.flatMap(k => [...(k.buoc ?? []), ...(k.y ?? []), ...(k.dienThoai ?? []).map(d => d[1]), k.chu ?? "", k.nho ?? ""])].join("\n");
+  const quick = (await import(script)).TRA_NHANH as { dan: string; gv: string[][]; hs: string[][] };
+  const google = ["nâng cao", "đi tới", "cho phép"], text = [quick.dan, ...[...quick.gv, ...quick.hs].flat(), ...parts.flatMap(k => ((k as { bang?: string[][] }).bang ?? []).flat()), ...pages.map(page => page.dan), ...parts.flatMap(k => [...(k.buoc ?? []), ...(k.y ?? []), ...(k.dienThoai ?? []).map(d => d[1]), k.chu ?? "", k.nho ?? ""])].join("\n");
   for (const [, name] of text.matchAll(/\*\*(.+?):?\*\*/g)) { const label = name.toLowerCase(); if (!google.includes(label)) assert.ok(web.includes(label), `Web không có chữ “${name}”`); }
 });
 
@@ -147,4 +149,10 @@ test("phần chốt kiến thức phủ các ý trong mục “Em đã học” 
     B25: ["đồ thị H(t)", "log₂", "Carbon-14"],
   };
   for (const [code, words] of Object.entries(need)) { const text = Object.values(CHOT[code as keyof typeof CHOT]).flat().join("\n").toLowerCase(); for (const word of words) assert.ok(text.includes(word.toLowerCase()), `${code} thiếu “${word}”`); }
+});
+
+test("bảng tra nhanh gọn đúng một trang và có trong thư mục tải xuống của giáo viên", () => {
+  const pdf = readFileSync("public/giao-vien/bang-tra-nhanh.pdf").toString("latin1");
+  assert.equal(pdf.match(/\/Type\s*\/Page[^s]/g)?.length, 1);
+  assert.ok(existsSync("docs/huong-dan/bang-tra-nhanh.docx"));
 });

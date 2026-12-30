@@ -40,7 +40,7 @@ Anh em sinh đôi khác cân
 * Cho cả lớp đoán, hỏi thêm: phần khối lượng ấy đi đâu?
 = Có, ở hạt nhân. Khi các nucleon liên kết, năng lượng toả ra làm khối lượng nghỉ của hệ giảm.
 
-22 B 100 hut-khoi
+22 B 99 hut-khoi
 Công thức nổi tiếng nhất
 ? Công thức vật lí nào hay được in trên áo phông? Em biết nó nói gì không?
 * Mời một bạn viết lên bảng, bạn khác đọc tên từng đại lượng.
@@ -189,3 +189,147 @@ Tắt nó đi được không?
 ? Bóng đèn tắt được, lửa dập được. Phóng xạ có tắt được không?
 * Hỏi: đun nóng, làm lạnh, ngâm axit, đập nhỏ, cách nào làm hết phóng xạ?
 = Không cách nào kể trên. Chỉ có thể chờ thời gian trôi qua và che chắn.
+
+21 B 94 kich-thuoc
+Thứ gì rỗng nhất trong phòng này?
+? Nhìn quanh lớp và chọn một vật em cho là rỗng nhất: quả bóng, cái cặp, viên gạch hay không khí?
+* Mỗi bàn chọn một vật, giơ tay theo nhóm. Ghi số phiếu lên bảng rồi mới giảng.
+= Vật nào cũng rỗng gần như nhau: trong mỗi nguyên tử của viên gạch, hạt nhân chiếm chưa tới một phần nghìn tỉ thể tích.
+
+21 B 95 dong-vi
+Tìm một chỗ khác nhau
+? Chiếu hai kí hiệu ²³⁵₉₂U và ²³⁸₉₂U trong 10 giây rồi tắt. Hai hạt nhân giống nhau ở đâu, khác nhau ở đâu?
+* Mỗi em viết hai chữ “giống” và “khác” vào giấy. So với bạn bên cạnh rồi chiếu lại hình.
+= Giống: 92 proton, cùng là uranium. Khác: 143 và 146 neutron.
+
+21 B 95 on-chuong
+Từ em từng nghe ở đâu đó
+? Em đã nghe những từ nào: nước nặng, làm giàu uranium, đồng vị, tia γ, nhà máy điện hạt nhân? Em nghĩ mỗi từ nghĩa là gì?
+* Dán năm tờ giấy lớn quanh lớp, học sinh đi vòng, viết điều mình biết và một câu hỏi. Giữ lại các tờ giấy, cuối chương quay lại sửa.
+= Chưa cần đúng ngay. Thầy cô đọc nhanh để biết lớp đang hiểu tới đâu.
+
+21 H 92 tan-xa
+Ba cột số bí ẩn
+? Bắn 10 000 hạt vào một lá vàng. Kết quả: 9 850 hạt đi gần thẳng, 149 hạt lệch thấy rõ, 1 hạt bật ngược. Con số nào làm em ngạc nhiên nhất?
+* Viết ba con số lên bảng, chưa nói tên thí nghiệm. Mỗi nhóm chọn một con số và giải thích trong 1 phút.
+= Con số 1. Nó nói rằng bên trong nguyên tử có một thứ rất nhỏ mà rất cứng cáp. Đây là số liệu mô hình để dễ nhớ.
+
+21 H 93 cau-tao
+Hai mươi câu hỏi có hoặc không
+? Thầy cô nghĩ tới một hạt nhân. Lớp chỉ được hỏi những câu trả lời “có” hoặc “không”. Cần ít nhất bao nhiêu câu để đoán ra?
+* Cử một bạn ghi số câu đã hỏi. Lớp nào đoán bằng ít câu hơn thì thắng.
+= Hỏi khéo thì mỗi câu loại được một nửa: “Z lớn hơn 40 phải không?”. Biết Z và A là đủ gọi tên hạt nhân.
+
+22 B 102 tong-hop
+Mặt Trời hôm nay nhẹ hơn hôm qua?
+? Theo em, sau một ngày chiếu sáng, Mặt Trời nặng thêm, nhẹ đi hay không đổi?
+* Giơ một, hai hoặc ba ngón tay. Hỏi lí do của mỗi nhóm.
+= Nhẹ đi. Mỗi giây Mặt Trời mất khoảng 4 triệu tấn vì khối lượng ấy ứng với năng lượng phát ra. So với cả Mặt Trời thì vẫn vô cùng nhỏ.
+
+22 H 99 lien-ket
+Vì sao sắt rẻ mà vàng đắt?
+? Trong vũ trụ, sắt nhiều hơn vàng hàng triệu lần. Vì sao thiên nhiên tạo ra nhiều sắt như thế?
+* Chiếu đồ thị năng lượng liên kết riêng nhưng che tên các hạt nhân. Cho lớp đoán vị trí của sắt và của vàng.
+= Các ngôi sao tổng hợp hạt nhân tới sắt thì dừng vì sắt nằm ở đỉnh đồ thị. Muốn có vàng phải tốn thêm năng lượng, chỉ xảy ra trong những vụ nổ và va chạm hiếm hoi giữa các sao.
+
+22 H 101 phan-hach
+Giọt nước vỡ đôi
+? Vẽ bốn hình cho thấy một giọt nước lớn đang rung thì vỡ thành hai giọt nhỏ. Điều gì giữ giọt nước, điều gì làm nó vỡ?
+* Vẽ trong 2 phút. Chọn ba bài dán lên bảng, giữ lại để so với hình hạt nhân uranium phân hạch.
+= Lực hút giữa các phân tử giữ giọt nước, rung mạnh làm nó thắt lại rồi đứt. Hạt nhân uranium cũng thắt lại như vậy, thêm lực đẩy giữa các proton nên hai mảnh văng ra rất nhanh.
+
+22 H 101 phan-hach
+Một que diêm bằng bao nhiêu phân hạch?
+? Đốt một que diêm toả khoảng 1 kJ. Theo em, bao nhiêu hạt nhân uranium phân hạch thì toả bằng chừng ấy: một, một triệu hay một nghìn tỉ?
+* Từng bàn ghi số đoán lên bảng con rồi cùng tính.
+= Mỗi phân hạch toả khoảng 3,2·10⁻¹¹ J nên cần khoảng 3·10¹³, tức ba mươi nghìn tỉ hạt. Nghe nhiều nhưng cả đám ấy chỉ nặng cỡ một phần trăm triệu gam.
+
+22 B 97 phan-ung
+Điền số còn thiếu
+? Điền số vào chỗ trống: 1 + 235 = 144 + 89 + … và 92 = 56 + …
+* Viết hai dòng lên bảng, chưa nói đây là gì. Ai xong trước lên điền, rồi hỏi: “Em vừa làm việc gì với một hạt nhân uranium?”
+= 3 và 36. Học sinh vừa dùng hai định luật bảo toàn để tìm số neutron và tìm ra krypton.
+
+23 B 107 tu-phat
+Nghe bỏng ngô nổ
+? Nghe tiếng bỏng ngô nổ trong nồi. Em có đoán được hạt nào nổ tiếp theo không? Có đoán được khi nào nổ gần hết không?
+* Mở đoạn ghi âm khoảng một phút, lớp nhắm mắt, giơ tay khi nghe tiếng nổ thưa đi.
+= Không đoán được từng hạt, nhưng cả nồi thì đoán được. Hạt nhân phóng xạ cũng vậy. Có một điểm khác: bỏng ngô nổ vì nóng, còn hạt nhân phân rã không cần lí do bên ngoài.
+
+23 B 112 an-toan
+Bếp lửa trại
+? Ba bạn ngồi quanh đống lửa: một bạn ngồi sát 10 phút, một bạn ngồi xa 1 giờ, một bạn ngồi sau tấm bạt. Ai nóng nhất? Muốn đỡ nóng thì có mấy cách?
+* Hỏi nhanh cả lớp, ghi các cách lên bảng thành ba cột.
+= Ba cách: lại xa ra, ngồi ít thôi, có vật che. Đó cũng là ba nguyên tắc an toàn phóng xạ.
+
+23 B 107 chu-ki
+Ba con số biết nói
+? 8 ngày. 5 730 năm. 4,5 tỉ năm. Ba con số này có gì chung?
+* Chiếu ba con số, mỗi nhóm nghĩ một câu chuyện có đủ ba con số trong 2 phút.
+= Đều là chu kì bán rã: iodine-131 chữa bệnh tuyến giáp, carbon-14 tính tuổi cổ vật, uranium-238 tính tuổi Trái Đất.
+
+23 H 113 an-toan
+Tin nhắn lúc nửa đêm
+? “KHẨN: đám mây phóng xạ sắp bay tới, mọi người đóng cửa, uống nước muối, gửi cho 10 người khác!” Em sẽ làm gì với tin nhắn này?
+* Cho đọc tin nhắn, từng cặp viết ba câu hỏi phải trả lời được trước khi gửi tiếp.
+= Ai đo? Đo được bao nhiêu, đơn vị gì? Cơ quan nào thông báo? Không trả lời được thì không gửi tiếp. Uống nước muối không có tác dụng gì với phóng xạ.
+
+23 B 106 ba-tia
+Xếp ba tấm chắn
+? Có tờ giấy, tấm nhôm dày vài milimét và khối chì dày. Tấm nào chặn được tia nào trong ba tia α, β, γ?
+* Mỗi nhóm có ba thẻ tia và ba thẻ tấm chắn, xếp rồi giữ nguyên trên bàn tới cuối tiết mới được sửa.
+= Giấy chặn tia α. Nhôm chặn tia β. Chì dày chỉ làm tia γ yếu đi nhiều. Chưa cần đúng ngay, điều quan trọng là có dự đoán để kiểm tra.
+
+24 B 117 cong-nghiep
+Trong nhà em có gì?
+? Kể những đồ vật trong nhà có thể đã nhờ tới tia phóng xạ hoặc năng lượng hạt nhân.
+* Mỗi nhóm có 2 phút viết càng nhiều càng tốt, sau đó thầy cô chiếu danh sách để đối chiếu.
+= Ống tiêm và găng y tế khử trùng bằng tia γ, gia vị chiếu xạ, giống lúa tạo bằng đột biến, giấy được đo bề dày bằng tia β, máy báo khói ở một số toà nhà.
+
+24 H 114 nha-may
+Mười giờ đêm, điện từ đâu tới?
+? Kể các nguồn điện đang cấp cho thành phố lúc 10 giờ đêm. Nguồn nào không phát được vào giờ này?
+* Vẽ một vòng tròn 24 giờ lên bảng, từng nhóm lên ghi nguồn điện vào khoảng giờ nó phát được.
+= Điện mặt trời thì không. Thuỷ điện, điện than, điện khí và điện gió có thể phát ban đêm. Nhà máy điện hạt nhân chạy gần như suốt ngày đêm.
+
+24 B 118 sinh-hoc
+Ống tiêm sạch bằng cách nào?
+? Ống tiêm bằng nhựa, được đóng kín trong túi mà vẫn vô khuẩn. Người ta diệt khuẩn bằng cách nào khi nhựa không chịu được nước sôi?
+* Cho học sinh cầm một ống tiêm còn nguyên túi, đọc chữ trên bao bì rồi đoán.
+= Nhiều loại được chiếu tia γ hoặc chùm electron sau khi đã đóng túi. Tia đi qua túi, diệt vi khuẩn mà không làm nóng nhựa.
+
+24 H 113 y-hoc
+Vì sao bác sĩ đứng ngoài, bệnh nhân nằm trong?
+? Khi chụp X-quang, kĩ thuật viên bước ra ngoài, còn người bệnh ở lại. Như thế có công bằng không?
+* Chia lớp hai bên: đóng vai kĩ thuật viên và người bệnh, mỗi bên nói một lí do.
+= Người bệnh nhận một lần và được lợi vì tìm ra bệnh. Kĩ thuật viên chụp hàng chục người mỗi ngày, nếu ở lại thì liều cộng dồn cả năm rất lớn mà không được lợi gì.
+
+24 B 118 on-chuong
+Nghề em thích có dùng phóng xạ không?
+? Viết ra một nghề em thích. Theo em nghề ấy có khi nào dùng tới tia phóng xạ không?
+* Dán các tờ giấy nhớ lên bảng thành hai cột “có” và “không”. Cuối bài quay lại chuyển cột.
+= Nhiều nghề có: bác sĩ, y tá, kĩ sư hàn, nông dân, nhà khảo cổ, nhân viên hải quan, lính cứu hoả, phi hành gia.
+
+25 B 121 so-lieu
+Đồ thị không lời
+? Chiếu một đường cong giảm nhanh rồi chậm dần, không ghi tên trục. Nó có thể kể câu chuyện gì?
+* Mỗi nhóm tự đặt tên hai trục và kể một câu chuyện 30 giây. Hỏi cả lớp: chuyện nào hợp, chuyện nào không?
+= Cốc nước nguội dần, số hạt nhân còn lại, lượng thuốc trong máu đều hợp. Tiền tiêu vặt mỗi ngày dùng 10 nghìn thì không hợp, vì giảm đều phải là đường thẳng.
+
+25 B 119 on-chuong
+Một con số, một đơn vị
+? Thầy cô đọc con số, lớp đáp đơn vị: 5 730… 1,2… 931,5… 200… 3,7·10¹⁰…
+* Đọc nhanh dần. Ai đáp sai thì đứng lên, đáp đúng câu sau thì ngồi xuống.
+= Năm (carbon-14); fm (bán kính của một nucleon); MeV (ứng với 1 amu); MeV (mỗi phân hạch); Bq (một curi).
+
+25 H 119 on-chuong
+Bốn góc lớp
+? Trong bốn bài đã học, bài nào em thấy khó giải thích cho người khác nhất?
+* Mỗi góc lớp là một bài. Học sinh đi về góc của mình, cùng các bạn ở đó viết một câu hỏi. Nhóm góc bên cạnh trả lời.
+= Không có góc sai. Góc nào đông nhất thì thầy cô dành nhiều thời gian ôn nhất.
+
+23 H 104 tu-phat
+Mười nghìn tuổi và mới sáng nay
+? Hạt nhân carbon-14 thứ nhất đã tồn tại 10 000 năm, hạt nhân thứ hai mới sinh ra sáng nay. Trong năm tới, hạt nào dễ phân rã hơn?
+* Giơ một ngón nếu chọn hạt thứ nhất, hai ngón nếu chọn hạt thứ hai, nắm tay nếu nghĩ như nhau. Mời mỗi phe một bạn nêu lí do.
+= Như nhau. Hạt nhân không già đi: trong một năm, hạt nào cũng có khả năng phân rã khoảng 0,012%. Người thì khác, càng già càng dễ ốm.

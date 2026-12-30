@@ -2,7 +2,7 @@
 
 Web dạy và học chương Vật lí hạt nhân (bài 21 đến 25, SGK Kết nối tri thức) theo mô hình lớp học đảo ngược. Đề tài nghiên cứu khoa học sinh viên, Trường Đại học Sài Gòn, giảng viên hướng dẫn PGS.TS. Nguyễn Thị Nhị.
 
-Giáo viên và học sinh không cần tài khoản. Cách dùng web, có hình từng bước: `public/giao-vien/huong-dan-su-dung-web.pdf`.
+Giáo viên và học sinh không cần tài khoản. Cách dùng web gói trong một trang: `public/giao-vien/bang-tra-nhanh.pdf`. Bản có hình từng bước: `public/giao-vien/huong-dan-su-dung-web.pdf`.
 
 ## Trong kho có gì
 
@@ -10,11 +10,14 @@ Giáo viên và học sinh không cần tài khoản. Cách dùng web, có hình
 |---|---|
 | Trang web | `src/app`, `src/components` |
 | Nội dung năm bài: hoạt động, câu hỏi, đáp án | `src/data/lessons` |
-| Kho hơn 1 000 học liệu và bộ dựng kho | `scripts/kho`, tệp web đọc ở `public/kho` |
-| Giáo án, phụ lục, phương án thực nghiệm, đề đo | `docs/thuc-nghiem` |
-| Bộ soạn giáo án Word | `scripts/giao-an` |
-| Năm phim hoạt hình và bộ dựng phim | `public/videos/phim`, `scripts/phim-hoat-hinh` |
-| Cuốn hướng dẫn sử dụng web | `scripts/huong-dan`, bản Word ở `docs/huong-dan` |
+| Kho hơn 2 500 học liệu và bộ dựng kho | `scripts/kho`, tệp web đọc ở `public/kho` |
+| Đề cương nghiên cứu, danh mục tài liệu tham khảo | `DE_CUONG_NGHIEN_CUU_HOAN_CHINH.docx`, `TAI_LIEU_THAM_KHAO_MENDELEY.ris`; bộ soạn ở `scripts/de-cuong` |
+| Bài báo giáo dục, theo mẫu 2026 của Tạp chí Giáo dục: bản ẩn danh và bản đủ thông tin tác giả | `docs/bai-bao`; bộ soạn ở `scripts/bai-bao` |
+| Giáo án, phụ lục, phương án thực nghiệm | `docs/thuc-nghiem`; bộ soạn ở `scripts/giao-an` |
+| Bộ công cụ thực nghiệm: bảng kiểm, phiếu hỏi, phiếu sản phẩm, đề đo, bảng mã SPSS | `docs/thuc-nghiem/bo-cong-cu-thuc-nghiem-su-pham.docx` |
+| Phiếu khảo sát giáo viên, học sinh và mã tạo Google Form | `docs/khao-sat` |
+| Năm phim hoạt hình, năm bài giảng có lời và bộ dựng phim | `public/videos/phim`, `public/videos/bai-giang`, `scripts/phim-hoat-hinh` |
+| Bảng tra nhanh và cuốn hướng dẫn sử dụng web | `scripts/huong-dan`, bản Word ở `docs/huong-dan` |
 | Đoạn mã nhận bài vào Google Sheet | `public/giao-vien/nop-bai.gs` |
 
 ## Đưa web lên mạng bằng Vercel
@@ -48,8 +51,9 @@ npm run dev
 |---|---|
 | Nội dung bài học | `node --experimental-strip-types --import ./scripts/test-resolver.mjs scripts/giao-an/xuat.mjs` để Word và phiếu in khớp với web |
 | Món trong kho học liệu | Xem `scripts/kho/README.md` |
-| Phim, nhân vật, hình minh hoạ | Xem `scripts/phim-hoat-hinh/README.md`, rồi chạy `scripts/kho/doan-phim.mjs` để cắt lại các đoạn không lời |
-| Giao diện web | `scripts/huong-dan/chup.mjs` rồi `scripts/huong-dan/dung.mjs` để cuốn hướng dẫn có hình mới |
+| Phim, nhân vật, hình minh hoạ | Xem `scripts/phim-hoat-hinh/README.md`, rồi chạy `scripts/kho/doan-phim.mjs` để cắt lại các đoạn không lời, `scripts/kho/dung.mjs`, và ba bộ soạn Word bên dưới vì trong đó có số phút của phim |
+| Đề cương, bài báo, bộ công cụ | Lệnh như dòng đầu, đổi tệp thành `scripts/de-cuong/xuat.mjs`, `scripts/bai-bao/xuat.mjs`. Bộ công cụ đi cùng giáo án |
+| Giao diện web | `scripts/huong-dan/chup.mjs` rồi `scripts/huong-dan/dung.mjs` để cuốn hướng dẫn và bảng tra nhanh có hình mới |
 
 ## Kiểm tra
 

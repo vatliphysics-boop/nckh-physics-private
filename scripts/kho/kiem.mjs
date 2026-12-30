@@ -28,7 +28,7 @@ export function soatPhuongTrinh(chu, boQua = () => false) {
   return sai;
 }
 /** Cách viết phải theo sách giáo khoa. */
-const CAM = [[/\bkỳ\b/i, "kì"], [/\bkỹ\b/i, "kĩ"], [/\blý\b/i, "lí"], [/\btỷ\b/i, "tỉ"], [/\bnơtron|nơ-trôn\b/i, "neutron"], [/\bprôtôn\b/i, "proton"], [/\bnuclôn\b/i, "nucleon"], [/\bhạt nhân nguyên tử\b.*\bu\b(?=[ .,;])/, "amu"], [/(?<!khối) (?:u|đvC)(?=[ .,;)]|$)/, "amu"], [/—/, "bỏ gạch ngang dài"], [/ {2,}/, "thừa dấu cách"], [/\s(?:[,.;?!]|:(?! (?:[\d(]|log)))/, "dấu câu dính chữ trước"], [/\bi-?ốt\b|\buran\b|\bheli\b|\bhiđrô\b/i, "tên quốc tế"], [/\bcũ\s+cũ\b/, ""]];
+const CAM = [[/\bkỳ\b/i, "kì"], [/\bkỹ\b/i, "kĩ"], [/\blý\b/i, "lí"], [/\btỷ\b/i, "tỉ"], [/\bnơtron|nơ-trôn\b/i, "neutron"], [/\bprôtôn\b/i, "proton"], [/\bnuclôn\b/i, "nucleon"], [/\bhạt nhân nguyên tử\b.*\bu\b(?=[ .,;])/, "amu"], [/(?<![Kk]hối) (?:u|đvC)(?=[ .,;)]|$)/, "amu"], [/—/, "bỏ gạch ngang dài"], [/ {2,}/, "thừa dấu cách"], [/\s(?:[,.;?!]|:(?! (?:[\d(]|log)))/, "dấu câu dính chữ trước"], [/\bi-?ốt\b|\buran\b|\bheli\b|\bhiđrô\b/i, "tên quốc tế"], [/\bcũ\s+cũ\b/, ""]];
 export const soatChu = chu => CAM.flatMap(([mau, nen]) => { const m = mau.exec(chu); return m ? [`“${m[0].trim()}” → ${nen}: …${chu.slice(Math.max(0, m.index - 20), m.index + 25)}…`] : []; });
 /** Tính lại đáp số từ phép tính ghi trong nguồn. */
 export function tinhLai(phep) {

@@ -1,0 +1,38 @@
+# bài giảng | cảnh | bài | mức | trang | chủ đề | tên | câu hỏi khi chiếu | gợi ý
+G21 | 1 | 21 | B | 92 | tan-xa | Nghe giảng: thí nghiệm lá vàng nói gì? | Ba kết quả của thí nghiệm, mỗi kết quả cho biết điều gì? | Đi thẳng: nguyên tử gần như rỗng. Lệch: bên trong có điện tích dương. Bật ngược: điện tích và khối lượng dồn vào một chỗ rất nhỏ.
+G21 | 2 | 21 | B | 93 | cau-tao | Nghe giảng: hạt nhân gồm gì? | Vì sao nguyên tử trung hoà về điện? | Số electron bằng số proton, điện tích bằng nhau và trái dấu.
+G21 | 3 | 21 | B | 94 | cau-tao | Nghe giảng: đọc kí hiệu hạt nhân | Trong kí hiệu, số nào cho biết đó là nguyên tố gì? | Số Z ở dưới: số proton.
+G21 | 4 | 21 | B | 94 | cau-tao | Xem làm mẫu: uranium-235 | Làm tương tự với uranium-238: có mấy neutron? | 238 – 92 = 146 neutron.
+G21 | 5 | 21 | H | 94 | kich-thuoc | Nghe giảng: hạt nhân lớn cỡ nào? | Số nucleon gấp 27 lần thì bán kính gấp mấy lần? | Gấp 3 lần, vì căn bậc ba của 27 là 3.
+G21 | 6 | 21 | B | 95 | dong-vi | Nghe giảng: đồng vị là gì? | Hai đồng vị giống nhau ở số nào, khác nhau ở số nào? | Giống số proton, khác số neutron.
+G21 | 7 | 21 | B | 94 | cau-tao | Tự làm rồi nghe chữa: hạt nhân nhôm | Dừng phim ở câu hỏi. Hạt nhân nhôm-27 có bao nhiêu proton, bao nhiêu neutron? | 13 proton, 14 neutron.
+G21 | 8 | 21 | B | 95 | on-chuong | Chốt bài 21 trong hai mươi giây | Trong ba ý chốt, ý nào em thấy khó nhớ nhất? | Chỗ hay nhầm: A là số khối, không phải số neutron.
+G22 | 1 | 22 | H | 97 | phan-ung | Nghe giảng: hai tổng không bao giờ đổi | Trong phản ứng của Rutherford, làm sao biết hạt bay ra là proton? | Số khối còn thiếu 1, điện tích còn thiếu 1.
+G22 | 2 | 22 | H | 99 | hut-khoi | Nghe giảng: độ hụt khối | Ghép bốn nucleon lại, số hạt không đổi mà vì sao nhẹ đi? | Khi ghép lại, năng lượng toả ra; phần khối lượng ứng với năng lượng ấy bị hụt đi.
+G22 | 3 | 22 | H | 99 | lien-ket | Nghe giảng: năng lượng liên kết | Muốn tách hạt nhân thành từng nucleon thì phải làm gì? | Cung cấp năng lượng ít nhất bằng năng lượng liên kết.
+G22 | 4 | 22 | V | 99 | hut-khoi | Xem làm mẫu: năng lượng liên kết của helium-4 | Kể lại ba bước tính theo thứ tự. | Cộng khối lượng các nucleon rời; trừ khối lượng hạt nhân; nhân với 931,5 MeV.
+G22 | 5 | 22 | H | 98 | lien-ket | Nghe giảng: hạt nhân nào bền hơn? | Vì sao phải chia cho số nucleon rồi mới so? | Hạt nhân lớn có tổng năng lượng lớn chỉ vì nhiều nucleon, chưa chắc đã bền hơn.
+G22 | 6 | 22 | V | 99 | lien-ket | Tự làm rồi nghe chữa: hạt nhân tritium | Dừng phim ở câu hỏi. Tính năng lượng liên kết riêng của tritium. | Khoảng 2,8 MeV mỗi nucleon.
+G22 | 7 | 22 | H | 103 | on-chuong | Chốt bài 22 trong hai mươi giây | Vì sao uranium có năng lượng liên kết rất lớn mà không bền nhất? | Chia cho 235 nucleon thì mỗi nucleon chỉ được khoảng 7,6 MeV, thua sắt.
+G23 | 1 | 23 | H | 105 | tu-phat | Nghe giảng: tự phát và ngẫu nhiên | Đoán được từng hạt nhân không? Đoán được cả mẫu không? | Từng hạt thì không, số đông thì tuân theo quy luật.
+G23 | 2 | 23 | B | 106 | ba-tia | Nghe giảng: ba loại tia | Tờ giấy, tấm nhôm, khối chì chặn được tia nào? | Giấy chặn α, nhôm chặn β, chì dày làm γ yếu đi nhiều.
+G23 | 3 | 23 | H | 107 | chu-ki | Nghe giảng: chu kì bán rã | Sau bốn chu kì còn lại mấy phần? | 1/16.
+G23 | 4 | 23 | H | 108 | do-phong-xa | Nghe giảng: độ phóng xạ | Độ phóng xạ đo số hạt đang có hay số hạt phân rã mỗi giây? | Số hạt phân rã mỗi giây.
+G23 | 5 | 23 | V | 109 | do-phong-xa | Xem làm mẫu: phosphorus-32 sau 42 ngày | Nếu hỏi sau 56 ngày thì kết quả là bao nhiêu? | Bốn chu kì: 640 : 16 = 40 Bq.
+G23 | 6 | 23 | B | 112 | an-toan | Nghe giảng: thấy biển này thì làm gì? | Kể ba cách giữ an toàn được nhắc tới. | Đứng xa, ở gần ít thôi, có tấm chắn.
+G23 | 7 | 23 | V | 107 | chu-ki | Tự làm rồi nghe chữa: 15 giờ, chu kì 5 giờ | Dừng phim ở câu hỏi. Bao nhiêu phần trăm số hạt đã phân rã? | 87,5%: còn 1/8 nên đã mất 7/8.
+G23 | 8 | 23 | H | 113 | on-chuong | Chốt bài 23 trong hai mươi giây | Vì sao sau hai chu kì vẫn chưa hết? | Chu kì thứ hai chỉ mất một nửa của phần còn lại, nên vẫn còn 1/4.
+G24 | 1 | 24 | H | 114 | nha-may | Nghe giảng: từ lõi lò tới bóng đèn | Vì sao phải có hai vòng nước tách riêng? | Để nước có chất phóng xạ không ra khỏi nhà lò.
+G24 | 2 | 24 | H | 115 | nha-may | Nghe giảng: thanh điều khiển làm gì? | Lò chạy ổn định khi mỗi phân hạch gây ra bao nhiêu phân hạch tiếp theo? | Đúng một.
+G24 | 3 | 24 | H | 116 | nha-may | Nghe giảng: được và mất của điện hạt nhân | Chọn một điểm mạnh và một điều phải lo, nêu căn cứ cho mỗi ý. | Ví dụ: ít khí nhà kính khi vận hành; chất thải phải cất giữ rất lâu.
+G24 | 4 | 24 | H | 116 | y-hoc | Nghe giảng: chụp hình và chữa bệnh | Đồng vị để chụp hình vì sao cần chu kì ngắn? | Để chóng hết trong người, liều nhận vào nhỏ.
+G24 | 5 | 24 | B | 118 | sinh-hoc | Nghe giảng: thực phẩm và cây trồng | Trái cây đã chiếu tia có trở thành chất phóng xạ không? | Không, tia chỉ đi qua.
+G24 | 6 | 24 | H | 116 | y-hoc | Tự trả lời rồi nghe chữa: tia γ hay tia α? | Dừng phim ở câu hỏi. Vì sao chụp hình phải dùng tia γ? | Tia γ ra được ngoài cơ thể tới máy; tia α bị chặn ngay trong người và làm hại tế bào ở gần.
+G24 | 7 | 24 | B | 118 | on-chuong | Chốt bài 24 trong hai mươi giây | Cột trắng trên tháp làm mát là gì? | Hơi nước, không phải khói phóng xạ.
+G25 | 1 | 25 | B | 119 | van-dung | Nghe giảng: ba bước cho mọi bài | Bước nào em hay bỏ qua nhất? | Ghi dữ kiện kèm đơn vị, chọn công thức rồi thay số, thử lại.
+G25 | 2 | 25 | V | 120 | phan-ung | Nghe giảng: tìm hạt còn thiếu trong phân hạch | Vì sao trong phương trình điện tích, y mang dấu trừ? | Mỗi electron có điện tích –1.
+G25 | 3 | 25 | V | 120 | van-dung | Nghe giảng: bao lâu phải chỉnh máy xạ trị? | Vì sao thay vào công thức con số 93% chứ không phải 7%? | 7% là phần đã giảm, công thức cần phần còn lại.
+G25 | 4 | 25 | V | 120 | c14 | Nghe giảng: tính tuổi mẩu gỗ cổ | Nếu mẩu gỗ còn 12,5% carbon-14 thì bao nhiêu tuổi? | Ba chu kì: 17 190 năm.
+G25 | 5 | 25 | H | 121 | van-dung | Nghe giảng: ba lỗi hay mất điểm | Trong ba lỗi, lỗi nào em từng mắc? | Quên đổi đơn vị; lẫn phần còn lại với phần đã mất; quên trừ phông nền.
+G25 | 6 | 25 | V | 121 | van-dung | Tự làm rồi nghe chữa: 12 giờ còn một phần mười sáu | Dừng phim ở câu hỏi. Chu kì bán rã là bao nhiêu? | 3 giờ, vì 12 giờ là bốn chu kì.
+G25 | 7 | 25 | H | 122 | on-chuong | Chốt bài 25 trong mười lăm giây | Khi nào mới cần dùng lôgarit? | Khi số chu kì đã qua không phải là số nguyên.

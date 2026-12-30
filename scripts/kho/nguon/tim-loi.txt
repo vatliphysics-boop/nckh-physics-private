@@ -291,3 +291,297 @@ Khối lượng uranium mỗi năm
 > Trên đồ thị H(t), H giảm một nửa từ 800 xuống 400 Bq khi t đi từ 20 s tới 50 s. Vậy T = 50 s.
 ! Lấy thời điểm cuối làm chu kì.
 = Chu kì là khoảng thời gian giữa hai thời điểm: 50 – 20 = 30 s.
+
+21 B 94 cau-tao
+Electron của ion sắt
+> Ion Fe³⁺ có 26 proton nên có 26 + 3 = 29 electron.
+! Dấu cộng ở ion nghĩa là mất electron, không phải thêm electron.
+= Nguyên tử sắt có 26 electron, mất 3 còn 23. Hạt nhân vẫn có 26 proton.
+
+21 H 94 kich-thuoc
+Hạt nhân to bằng vi khuẩn
+> Hạt nhân nhôm có bán kính 3,6 fm = 3,6·10⁻¹² m.
+! Đổi sai đơn vị femtômét.
+= 1 fm = 10⁻¹⁵ m, nên bán kính là 3,6·10⁻¹⁵ m. Con số trong bài lớn gấp 1 000 lần.
+
+21 H 94 kich-thuoc
+Quên lấy căn bậc ba
+> Hạt nhân có 125 nucleon, bán kính R = 1,2 × 125 = 150 fm.
+! Nhân thẳng với A thay vì với căn bậc ba của A.
+= Căn bậc ba của 125 là 5, R = 1,2 × 5 = 6,0 fm. Thể tích mới tỉ lệ với A.
+
+21 H 94 kich-thuoc
+Thể tích gấp 8 thì bán kính gấp 8
+> Hạt nhân X có số nucleon gấp 8 lần hạt nhân Y nên bán kính cũng gấp 8 lần.
+! Coi bán kính tăng như thể tích.
+= Thể tích gấp 8 thì bán kính chỉ gấp căn bậc ba của 8, tức là gấp 2.
+
+21 H 92 tan-xa
+Vì sao phần lớn hạt đi thẳng?
+> Hầu hết hạt α đi thẳng qua lá vàng vì hạt α rất nặng, đẩy bật các hạt nhân vàng ra hai bên.
+! Cho rằng hạt α húc văng hạt nhân vàng.
+= Hạt nhân vàng nặng gấp gần 50 lần hạt α nên không bị húc văng. Phần lớn hạt đi thẳng vì nguyên tử gần như trống rỗng, chúng không gặp hạt nhân nào.
+
+21 V 92 tan-xa
+Rutherford đã biết neutron?
+> Từ thí nghiệm lá vàng năm 1911, Rutherford kết luận hạt nhân gồm proton và neutron.
+! Gán cho thí nghiệm một kết luận mà nó không cho thấy.
+= Thí nghiệm chỉ cho thấy hạt nhân rất nhỏ, mang điện dương và gần như chứa hết khối lượng. Neutron tới năm 1932 mới được Chadwick tìm ra.
+
+21 B 92 cau-tao
+Hạt α là gì?
+> Hạt α là nguyên tử helium nên có 2 proton, 2 neutron và 2 electron.
+! Lẫn hạt nhân với nguyên tử.
+= Hạt α là hạt nhân helium: 2 proton, 2 neutron, không có electron, nên mang điện tích +2e. Khi nhận thêm 2 electron nó mới thành nguyên tử helium.
+
+21 H 95 dong-vi
+Đồng vị nào cũng phóng xạ?
+> Oxygen-18 là đồng vị của oxygen-16 nên là chất phóng xạ.
+! Coi chữ “đồng vị” đồng nghĩa với “phóng xạ”.
+= Đồng vị chỉ có nghĩa là cùng số proton, khác số neutron. Oxygen-16, 17, 18 đều bền. Mỗi nguyên tố có thể có cả đồng vị bền và đồng vị phóng xạ.
+
+21 V 93 cau-tao
+Hai gam khí hydrogen
+> Khối lượng mol của H₂ là 2,0 g/mol nên 2,0 g khí hydrogen có 6,02·10²³ nguyên tử.
+! Lẫn số phân tử với số nguyên tử.
+= 2,0 g có 6,02·10²³ phân tử H₂. Mỗi phân tử có hai nguyên tử nên có khoảng 1,2·10²⁴ nguyên tử.
+
+22 H 100 lien-ket
+Trừ ngược chiều
+> Phản ứng có năng lượng liên kết các hạt trước là 1 784 MeV, sau là 1 967 MeV. Năng lượng toả ra: 1 784 – 1 967 = –183 MeV, vậy phản ứng thu năng lượng.
+! Dùng công thức của khối lượng (trước trừ sau) cho năng lượng liên kết.
+= Với năng lượng liên kết phải lấy sau trừ trước: 1 967 – 1 784 = 183 MeV. Các hạt sau liên kết chặt hơn nên phản ứng toả năng lượng.
+
+22 H 99 hut-khoi
+Nhân 931,5 với kilôgam
+> Độ hụt khối là 5,0·10⁻²⁹ kg nên năng lượng liên kết là 5,0·10⁻²⁹ × 931,5 = 4,7·10⁻²⁶ MeV.
+! Hệ số 931,5 chỉ dùng cho khối lượng tính bằng amu.
+= Tính bằng kilôgam thì nhân với c²: 5,0·10⁻²⁹ × 9·10¹⁶ = 4,5·10⁻¹² J, tức khoảng 28 MeV.
+
+22 H 99 lien-ket
+Tách hết một hạt α
+> Năng lượng liên kết riêng của ⁴₂He là 7,1 MeV/nucleon nên cần 7,1 MeV để tách nó thành 4 nucleon rời.
+! Quên nhân với số nucleon.
+= Mỗi nucleon ứng với 7,1 MeV, có 4 nucleon nên cần 4 × 7,1 ≈ 28 MeV.
+
+22 H 98 lien-ket
+Nhiều năng lượng liên kết thì dễ nổ
+> Hạt nhân sắt chứa 492 MeV năng lượng liên kết nên sắt là nguồn năng lượng rất lớn.
+! Coi năng lượng liên kết là năng lượng cất sẵn trong hạt nhân.
+= Năng lượng liên kết là phần phải cấp vào mới tách được hạt nhân ra. Sắt có năng lượng liên kết riêng gần lớn nhất nên rất bền, không lấy được năng lượng từ nó.
+
+22 H 102 phan-hach
+Hệ số k bằng 0,9
+> Hệ số nhân neutron k = 0,9 vẫn lớn hơn 0 nên số phân hạch vẫn tăng, chỉ là tăng chậm.
+! So k với 0 thay vì với 1.
+= Mỗi thế hệ chỉ còn 0,9 lần thế hệ trước nên số phân hạch giảm dần rồi tắt. Muốn tăng thì k phải lớn hơn 1.
+
+22 V 102 phan-hach
+Mấy thế hệ thì được một nghìn?
+> Mỗi thế hệ số neutron gấp đôi. Từ 1 neutron muốn có khoảng 1 000 neutron thì cần 1 000 : 2 = 500 thế hệ.
+! Chia cho 2 thay vì nhân 2 liên tiếp.
+= 2¹⁰ = 1 024 nên chỉ cần 10 thế hệ. Đây là lí do phản ứng dây chuyền không kiểm soát lại nhanh như vậy.
+
+22 H 101 phan-hach
+Lò 1 000 MW
+> Lò có công suất 1 000 MW nghĩa là mỗi giờ toả 1 000 MJ.
+! Lẫn giữa công suất và năng lượng.
+= 1 MW là 1 MJ mỗi giây. Mỗi giờ lò toả 1 000 × 3 600 = 3,6·10⁶ MJ.
+
+22 H 102 tong-hop
+Nóng để làm gì?
+> Phản ứng tổng hợp cần nhiệt độ rất cao để hạt nhân nở to ra, dễ chạm vào nhau hơn.
+! Coi hạt nhân nở vì nhiệt như một vật.
+= Nhiệt độ cao làm các hạt nhân chuyển động rất nhanh, đủ động năng để thắng lực đẩy tĩnh điện và lại gần nhau tới tầm của lực hạt nhân.
+
+22 H 102 tong-hop
+Nhiên liệu của Mặt Trời
+> Mặt Trời toả năng lượng nhờ phản ứng deuterium với tritium.
+! Lẫn phản ứng trên Mặt Trời với phản ứng con người đang thử trong lò.
+= Mặt Trời bắt đầu từ hydrogen thường: qua nhiều bước, bốn proton thành một hạt nhân helium. Cặp deuterium – tritium được chọn cho lò trên Trái Đất vì dễ xảy ra hơn nhiều.
+
+23 H 108 do-phong-xa
+Tính độ phóng xạ bằng số mol
+> Mẫu có 2,0·10⁻⁶ mol, λ = 1,0·10⁻³ s⁻¹ nên H = 2,0·10⁻⁹ Bq.
+! Thay số mol vào chỗ của số hạt nhân.
+= N = 2,0·10⁻⁶ × 6,02·10²³ ≈ 1,2·10¹⁸ hạt, H = λN ≈ 1,2·10¹⁵ Bq. Một kết quả nhỏ hơn 1 Bq cho mẫu cân được là dấu hiệu để kiểm tra lại.
+
+23 H 109 do-phong-xa
+Công thức lộn ngược
+> Chu kì bán rã là 8,0 ngày nên λ = 8,0 : 0,693 = 11,5 ngày⁻¹.
+! Lấy T chia cho ln 2 thay vì ln 2 chia cho T.
+= λ = 0,693 : 8,0 ≈ 0,087 ngày⁻¹. Chu kì dài thì hằng số phóng xạ phải nhỏ.
+
+23 H 108 do-phong-xa
+Đổi milicuri
+> 5 mCi = 5 × 3,7·10¹⁰ = 1,85·10¹¹ Bq.
+! Bỏ quên chữ mili.
+= 1 mCi = 10⁻³ Ci = 3,7·10⁷ Bq nên 5 mCi = 1,85·10⁸ Bq. Sai một chữ mili là sai 1 000 lần liều thuốc.
+
+23 B 106 ba-tia
+Tia β⁺ là proton?
+> Hạt β⁺ mang điện tích +e và sinh ra từ hạt nhân nên đó là proton.
+! Chỉ nhìn điện tích mà quên khối lượng.
+= Hạt β⁺ là positron, có khối lượng bằng electron, nhẹ hơn proton khoảng 1 840 lần.
+
+23 H 107 ba-tia
+Phát tia γ xong thành chất khác
+> Hạt nhân technetium-99m phát tia γ nên biến thành nguyên tố có số proton lớn hơn 1.
+! Áp quy tắc của tia β cho tia γ.
+= Phát tia γ không làm đổi số proton và số khối. Hạt nhân vẫn là technetium-99, chỉ có năng lượng thấp hơn.
+
+23 V 107 chu-ki
+Trung bình của hai chu kì
+> Mẫu trộn hai đồng vị có chu kì bán rã 2 giờ và 6 giờ. Vậy cả mẫu có chu kì bán rã 4 giờ.
+! Coi hỗn hợp như một chất có một chu kì.
+= Mỗi đồng vị phân rã theo chu kì riêng. Lúc đầu độ phóng xạ giảm nhanh vì đồng vị 2 giờ, về sau giảm chậm theo chu kì 6 giờ. Không có một chu kì chung.
+
+23 H 108 do-phong-xa
+Gộp hai lọ làm một
+> Hai lọ iodine-131 giống hệt nhau đổ chung thì độ phóng xạ gấp đôi và chu kì bán rã cũng gấp đôi.
+! Cho rằng chu kì phụ thuộc lượng chất.
+= Độ phóng xạ gấp đôi vì số hạt nhân gấp đôi. Chu kì bán rã vẫn là 8 ngày.
+
+23 B 104 tu-phat
+Cất trong hộp chì cho lâu hết
+> Để nguồn giữ được lâu, người ta cất trong hộp chì cho nó phân rã chậm lại.
+! Cho rằng hộp chì tác động vào sự phân rã.
+= Hộp chì chỉ cản tia bay ra ngoài. Hạt nhân bên trong vẫn phân rã nhanh như khi để ngoài.
+
+23 H 106 ba-tia
+Nhẹ thì yếu
+> Electron nhẹ hơn hạt α hàng nghìn lần nên tia β đâm xuyên kém tia α.
+! Suy khả năng đâm xuyên từ khối lượng.
+= Hạt α mang điện tích lớn, bay chậm nên ion hoá mạnh, mất năng lượng nhanh và dừng sớm. Tia β ion hoá yếu hơn nên đi xa hơn.
+
+23 B 111 do-phong-xa
+Máy đếm bị hỏng?
+> Cất hết nguồn vào tủ mà máy vẫn kêu vài chục tiếng mỗi phút. Vậy máy đã hỏng.
+! Quên phông phóng xạ tự nhiên.
+= Quanh ta luôn có tia từ đất đá, không khí, tia vũ trụ. Số đếm khi không có nguồn chính là phông nền, phải đo trước để trừ đi.
+
+23 H 110 c14
+Tuổi của khủng long
+> Khủng long sống cách đây khoảng 70 triệu năm. Ta đo carbon-14 trong xương hoá thạch để biết chính xác hơn.
+! Dùng đồng hồ quá ngắn cho khoảng thời gian quá dài.
+= 70 triệu năm là hơn 12 000 chu kì của carbon-14, không còn hạt nào để đo. Phải dùng đồng vị có chu kì dài trong lớp đá quanh hoá thạch, ví dụ potassium-40.
+
+23 V 107 chu-ki
+Con gấp ba lần mẹ
+> Trong mẫu, số hạt nhân con gấp 3 lần số hạt nhân mẹ, lúc đầu không có hạt con. Vậy đã qua 3 chu kì.
+! Lấy tỉ số giữa con và mẹ làm số chu kì.
+= Mẹ chiếm 1 phần, con 3 phần, tổng 4 phần. Mẹ còn 1/4 nên đã qua 2 chu kì.
+
+24 H 114 nha-may
+Hiệu suất 300%
+> Lò toả nhiệt 3 000 MW, nhà máy phát điện 1 000 MW. Hiệu suất bằng 3 000 : 1 000 = 3, tức 300%.
+! Lấy phần vào chia cho phần ra.
+= Hiệu suất bằng phần có ích chia cho phần vào: 1 000 : 3 000 ≈ 33%. Hiệu suất không bao giờ vượt quá 100%.
+
+24 H 114 nha-may
+Nước trong lò chảy ra sông
+> Nhà máy lấy nước sông cho chảy qua lò phản ứng rồi trả lại sông, nên cá bị nhiễm phóng xạ.
+! Gộp ba dòng nước làm một.
+= Nước qua lò chạy trong ống kín. Nước sông chỉ đi qua bộ ngưng tụ để lấy bớt nhiệt, ngăn cách bằng thành ống. Điều phải kiểm soát ở nước trả về là nhiệt độ.
+
+24 H 116 y-hoc
+Chụp PET xong phải cách li một tháng
+> Sau khi chụp PET, người bệnh có chất phóng xạ trong người nên phải cách li một tháng.
+! Không để ý tới chu kì bán rã.
+= Fluorine-18 có chu kì 110 phút. Sau một ngày đã qua hơn 13 chu kì, gần như không còn gì. Người bệnh chỉ được dặn uống nhiều nước và tránh ôm trẻ nhỏ trong vài giờ.
+
+24 H 117 cong-nghiep
+Đo thép bằng tia α
+> Nhà máy đo bề dày tấm thép 5 cm bằng nguồn α cho an toàn.
+! Chọn tia không qua nổi vật cần đo.
+= Tia α bị chặn ngay lớp ngoài, số đếm bằng 0 dù thép dày hay mỏng. Thép dày phải dùng tia γ, kèm che chắn cho người làm.
+
+24 V 116 y-hoc
+Chu kì càng dài càng tốt?
+> Nên chọn đồng vị có chu kì vài chục năm để chụp hình, tiêm một lần dùng được cả đời.
+! Quên rằng chất phóng xạ cũng tiếp tục chiếu vào người.
+= Đồng vị để chụp hình cần chu kì vài giờ: đủ để chụp xong rồi mất nhanh, liều nhận vào nhỏ.
+
+24 B 117 y-hoc
+Xạ trị và hoá trị
+> Xạ trị là truyền thuốc hoá học vào máu để diệt tế bào ung thư.
+! Lẫn hai cách chữa bệnh.
+= Truyền thuốc hoá học là hoá trị. Xạ trị dùng tia phóng xạ hoặc tia X năng lượng cao chiếu vào khối u, hoặc đặt nguồn sát khối u.
+
+24 H 115 nha-may
+Làm giàu là thêm vào
+> Làm giàu uranium là trộn thêm uranium để viên nhiên liệu nặng hơn.
+! Hiểu chữ “giàu” là nhiều khối lượng.
+= Làm giàu là tăng tỉ lệ uranium-235, từ 0,7% trong tự nhiên lên vài phần trăm, bằng cách bỏ bớt uranium-238.
+
+25 H 119 van-dung
+Chia luỹ thừa của 10
+> N = H/λ = 3,7·10¹⁰ : 2,0·10⁻⁶ = 1,85·10⁴ hạt.
+! Lấy 10 trừ 6 thay vì trừ số âm.
+= 10¹⁰ : 10⁻⁶ = 10¹⁶ nên N = 1,85·10¹⁶ hạt. Một nguồn mạnh như vậy không thể chỉ có vài chục nghìn hạt nhân.
+
+25 H 119 van-dung
+Một năm có bao nhiêu giây?
+> 1 năm = 365 × 24 × 60 = 525 600 s.
+! Dừng ở phút mà ghi là giây.
+= 365 × 24 × 3 600 ≈ 3,15·10⁷ s. Con số 525 600 là số phút.
+
+25 V 121 van-dung
+Lôgarit cơ số nào?
+> Mẫu còn 20%, chu kì 5 730 năm. t = 5 730 × log₁₀(1/0,20) ≈ 4 000 năm.
+! Dùng lôgarit cơ số 10 thay cho cơ số 2.
+= t = 5 730 × log₂5 ≈ 13 300 năm. Kiểm tra nhanh: còn 25% là 2 chu kì, tức 11 460 năm, nên còn 20% phải lâu hơn thế.
+
+25 H 121 so-lieu
+Mười chữ số sau dấu phẩy
+> Đo bằng đồng hồ bấm giây được T = 29,8437162 s.
+! Ghi nhiều chữ số hơn phép đo cho phép.
+= Bấm tay lệch cỡ vài phần mười giây, số đếm lại dao động ngẫu nhiên. Nên ghi T ≈ 30 s.
+
+25 V 121 van-dung
+Làm tròn giữa chừng
+> T = 8,0 ngày, λ ≈ 0,1 ngày⁻¹. Sau 24 ngày còn e^(–0,1 × 24) ≈ 9%.
+! Làm tròn λ quá sớm.
+= λ = 0,0866 ngày⁻¹, còn e^(–2,08) ≈ 12,5%. Cách chắc hơn: 24 ngày là 3 chu kì nên còn 1/8 = 12,5%. Chỉ làm tròn ở kết quả cuối.
+
+25 H 119 van-dung
+So hai nguồn khác đơn vị
+> Nguồn X có 50 MBq, nguồn Y có 5 mCi. 50 lớn hơn 5 nên X mạnh hơn.
+! So hai con số mà chưa đổi về cùng đơn vị.
+= 5 mCi = 5 × 37 MBq = 185 MBq. Nguồn Y mạnh hơn gần 4 lần.
+
+21 H 95 dong-vi
+Vệt nào của đồng vị nặng?
+> Trên phim của máy khối phổ, vệt gần khe vào hơn là của đồng vị nặng hơn, vì vật nặng thì đi được gần.
+! Suy ra từ kinh nghiệm ném đồ vật, không phải từ lực từ.
+= Cùng tốc độ và cùng điện tích, ion nặng khó đổi hướng hơn nên đi theo vòng tròn lớn hơn và đập vào phim ở xa hơn.
+
+22 V 97 phan-ung
+Mất một proton?
+> Phương trình ¹₁H + ¹₁H → ²₁H + ⁰₁e + neutrino viết sai vì trước có hai proton, sau chỉ còn một.
+! Coi số proton là đại lượng được bảo toàn.
+= Phải so điện tích: trước 1 + 1 = 2, sau 1 + 1 = 2 vì positron mang +1. Một proton đã biến thành neutron, điều đó được phép.
+
+23 V 109 do-phong-xa
+Hai đường cắt nhau
+> Đồ thị độ phóng xạ của hai nguồn cắt nhau lúc 6 giờ, vậy từ lúc đó hai nguồn luôn bằng nhau.
+! Coi chỗ cắt nhau là chỗ hai đường nhập làm một.
+= Lúc 6 giờ hai nguồn chỉ bằng nhau trong khoảnh khắc. Sau đó nguồn có chu kì ngắn hơn tiếp tục giảm nhanh hơn nên yếu hơn.
+
+23 H 111 so-lieu
+Trừ rồi lại trừ
+> Máy đếm 520 xung khi có nguồn, 20 xung khi không có nguồn. Máy đã tự trừ phông nền nhưng để chắc ăn, ta trừ thêm 20 lần nữa: còn 480 xung.
+! Trừ phông nền hai lần.
+= Phải xem máy đã trừ hay chưa. Nếu 520 là số chưa trừ thì nguồn gây ra 500 xung; nếu đã trừ rồi thì chính là 520 xung.
+
+24 H 116 y-hoc
+Máy PET bắt positron
+> Máy PET đặt quanh người bệnh để hứng các positron bay ra từ cơ thể.
+! Quên rằng positron không ra khỏi cơ thể được.
+= Positron chỉ đi được vài milimét rồi gặp electron, cả hai biến thành hai tia γ bay ngược chiều nhau. Máy hứng hai tia γ ấy.
+
+25 V 121 so-lieu
+Đọc trục lôgarit như trục thường
+> Trên trục lôgarit, từ vạch 64 xuống vạch 16 cách nhau hai vạch nên số hạt giảm 2 hạt.
+! Đếm vạch như trên thước thẳng.
+= Mỗi vạch là chia đôi: 64 xuống 32 xuống 16. Hai vạch là giảm 4 lần, ứng với hai chu kì bán rã.

@@ -34,7 +34,7 @@ H 92 tan-xa
 Tần suất đốm sáng ở vị trí hạt α bật ngược chỉ cỡ 10⁻⁴ lần so với vị trí đi thẳng. Điều đó cho thấy
 + hạt nhân chiếm phần rất nhỏ của nguyên tử
 - lá vàng có nhiều lỗ thủng nhỏ
-- hạt α có khối lượng rất nhỏ
+- hạt α có khối lượng nhỏ hơn hạt nhân vàng
 - nguyên tử vàng có rất ít electron
 = Chỉ những hạt α tình cờ tới rất sát hạt nhân mới bật ngược, nên vùng mang điện dương phải rất nhỏ.
 
@@ -285,3 +285,433 @@ Hạt nhân helium-4 có khối lượng 4,00151 amu, 1 amu = 1,66054·10⁻²�
 - 2,41·10⁻²⁷ kg
 - 6,64·10⁻²⁴ kg
 = 4,00151 × 1,66054·10⁻²⁷ ≈ 6,64·10⁻²⁷ kg.
+
+H 92 tan-xa
+Trong hình, vì sao màn huỳnh quang uốn gần kín một vòng quanh lá vàng?
+~ hinh man-quan-sat
++ Để bắt được hạt α bay ra theo mọi hướng
+- Để không khí không lọt được vào bên trong
+- Để hạt α quay lại lá vàng thêm lần nữa
+- Để lá vàng nhận được nhiều ánh sáng hơn
+= Hạt α có thể đi thẳng, lệch ít hoặc bật ngược, nên phải có màn ở mọi phía.
+
+H 92 tan-xa
+Hình vẽ đường đi của nhiều hạt α khi tới gần một hạt nhân. Đường nào bị uốn mạnh nhất?
+~ hinh alpha-lech
++ Đường hướng gần như thẳng vào hạt nhân
+- Đường ở xa hạt nhân nhất
+- Đường nằm ngoài cùng ở phía trên
+- Mọi đường đều bị uốn như nhau
+= Càng tới gần hạt nhân thì lực đẩy càng lớn.
+
+B 92 tan-xa
+Mũi tên “rất ít” trong hình ứng với khoảng bao nhiêu hạt α?
+~ hinh rutherford
++ 1 trong 10 000 hạt
+- 1 trong 10 hạt
+- Một nửa số hạt
+- 9 trong 10 hạt
+= Sách giáo khoa: chỉ khoảng 1 trong 10⁴ hạt lệch hơn 90°.
+
+H 91 mo-hinh
+Hạt α sắp đi vào quả cầu trong hình. Nếu nguyên tử đúng là như vậy thì hạt α sẽ
+~ hinh thomson
++ đi xuyên qua, gần như không bị lệch
+- bật ngược ngay khi chạm vào quả cầu
+- bị giữ chặt lại giữa các electron
+- làm quả cầu vỡ ra thành nhiều mảnh
+= Điện tích dương trải đều thì ở đâu lực đẩy cũng yếu.
+
+H 94 mo-hinh
+Hình vẽ mô hình hành tinh nguyên tử. Chi tiết nào trong hình không đúng với tỉ lệ thật?
+~ hinh nguyen-tu
++ Hạt nhân vẽ quá to so với nguyên tử
+- Hạt nhân được đặt ở giữa nguyên tử
+- Mỗi electron được ghi một dấu trừ
+- Electron nằm bên ngoài hạt nhân
+= Hạt nhân nhỏ hơn nguyên tử mười nghìn lần. Vẽ đúng tỉ lệ thì không nhìn thấy nó trên trang giấy.
+
+H 94 kich-thuoc
+Nếu nguyên tử to bằng sân vận động rộng 200 m thì hạt nhân to cỡ
+~ hinh san-van-dong
++ một viên bi 2 cm
+- một quả bóng 20 cm
+- một chiếc ô tô 4 m
+- một hạt cát 0,2 mm
+= Nhỏ đi mười nghìn lần: 200 m : 10 000 = 2 cm.
+
+V 94 kich-thuoc
+Hạt nhân trong hình có 27 nucleon. Hạt nhân có bán kính gấp đôi nó thì có số khối là
+~ hinh nhom
++ 216
+- 54
+- 81
+- 108
+= Bán kính tỉ lệ với căn bậc ba của A nên A phải gấp 2³ = 8 lần: 27 × 8 = 216.
+
+V 92 tan-xa
+Nếu bắn neutron thay cho hạt α vào lá vàng thì neutron
++ không bị hạt nhân vàng đẩy bằng lực điện
+- bị hạt nhân vàng đẩy mạnh hơn hạt α
+- bị electron của vàng hút dính lại
+- luôn bật ngược trở lại nguồn phát
+= Neutron không mang điện nên không chịu lực đẩy tĩnh điện.
+
+V 92 tan-xa
+Khi hạt α cách hạt nhân vàng một khoảng d thì lực đẩy là F. Khi còn cách d/2 thì lực đẩy là
++ 4F
+- 2F
+- F/2
+- F/4
+= Lực tĩnh điện tỉ lệ nghịch với bình phương khoảng cách.
+
+V 92 tan-xa
+Hạt α bay thẳng tới hạt nhân vàng rồi bật ngược lại. Động năng của nó
++ giảm tới gần bằng 0 rồi tăng trở lại
+- tăng dần rồi giảm đột ngột về 0
+- không đổi trong suốt quá trình
+- giảm dần và không bao giờ tăng lại
+= Lúc tới gần, lực đẩy hãm nó lại. Lúc bay ra, chính lực đẩy ấy làm nó nhanh lên.
+
+V 92 tan-xa
+Một hạt α đi qua hơn một nghìn lớp nguyên tử vàng mà hiếm khi lệch mạnh tới hai lần, vì
++ gặp được một hạt nhân đã là chuyện rất hiếm
+- lần lệch đầu tiên đã làm hạt α biến mất
+- mỗi lớp nguyên tử chỉ có một hạt nhân
+- các hạt nhân vàng luôn né tránh nhau
+= Hạt nhân quá nhỏ so với nguyên tử, nên xác suất tới sát hai hạt nhân liên tiếp gần như bằng 0.
+
+H 93 mo-hinh
+Theo điện từ học, electron quay quanh hạt nhân phải mất dần năng lượng rồi rơi vào hạt nhân. Thực tế thì
++ nguyên tử vẫn bền, nên mô hình phải sửa
+- nguyên tử nào cũng tự tan sau vài giây
+- electron đứng yên một chỗ nên không rơi
+- hạt nhân luôn đẩy electron ra thật xa
+= Đây là một trong hai chỗ mô hình Rutherford chưa giải thích được.
+
+H 93 mo-hinh
+Trong mô hình đám mây electron, chỗ đám mây đậm hơn cho biết
++ ở đó dễ gặp electron hơn
+- ở đó có nhiều hạt nhân hơn
+- ở đó electron đứng yên
+- ở đó nguyên tử nóng hơn
+= Độ đậm của đám mây biểu diễn khả năng có mặt của electron.
+
+H 93 mo-hinh
+Bohr giữ lại điều gì từ mô hình của Rutherford?
++ Hạt nhân ở giữa, electron chuyển động quanh
+- Điện tích dương trải đều khắp nguyên tử
+- Electron nằm sẵn ở bên trong hạt nhân
+- Nguyên tử là một quả cầu đặc, không có gì
+= Bohr thêm các tiên đề để giải thích quang phổ vạch của hydrogen.
+
+V 93 kich-thuoc
+Proton nặng 1,67262·10⁻²⁷ kg, neutron nặng 1,67493·10⁻²⁷ kg. Neutron nặng hơn proton khoảng
++ 0,14%
+- 0,014%
+- 1,4%
+- 14%
+= (1,67493 – 1,67262) : 1,67262 ≈ 0,0014.
+
+B 93 cau-tao
+Điện tích của cả nguyên tử carbon trung hoà là
++ 0
+- +6e
+- –6e
+- +12e
+= Hạt nhân mang +6e, sáu electron mang –6e, cộng lại bằng 0.
+
+B 94 cau-tao
+Hạt nhân nào có số proton bằng số neutron?
++ ⁴⁰₂₀Ca
+- ⁴⁰₁₈Ar
+- ⁵⁶₂₆Fe
+- ²³₁₁Na
+= Calcium-40 có 20 proton và 20 neutron.
+
+H 94 cau-tao
+Hạt nhân nào có nhiều neutron nhất?
++ ²³⁸₉₂U
+- ²³⁵₉₂U
+- ²⁰⁸₈₂Pb
+- ¹⁹⁷₇₉Au
+= Số neutron lần lượt là 146; 143; 126 và 118.
+
+H 94 cau-tao
+Nguyên tử trung hoà có 17 electron, hạt nhân có 20 neutron. Hạt nhân ấy là
++ ³⁷₁₇Cl
+- ³⁵₁₇Cl
+- ³⁷₂₀Ca
+- ²⁰₁₇Cl
+= Z = 17, A = 17 + 20 = 37.
+
+H 95 dong-vi
+X có 8 proton, 8 neutron. Y có 8 proton, 10 neutron. T có 7 proton, 8 neutron. Hai hạt nhân nào là đồng vị của nhau?
++ X và Y
+- X và T
+- Y và T
+- Cả ba
+= Cùng số proton mới là đồng vị của nhau.
+
+H 95 dong-vi
+Lấy đi một neutron khỏi hạt nhân ¹³₆C thì được
++ ¹²₆C
+- ¹²₅B
+- ¹³₅B
+- ¹⁴₆C
+= Số proton giữ nguyên, số khối giảm 1.
+
+V 95 dong-vi
+Carbon tự nhiên có 1,1% là ¹³C. Trong 10 000 nguyên tử carbon có khoảng bao nhiêu nguyên tử ¹³C?
++ 110
+- 11
+- 989
+- 1 100
+= 10 000 × 0,011 = 110.
+
+H 95 dong-vi
+Bảng tuần hoàn ghi chlorine 35,45 amu. Con số này cho biết trong tự nhiên
++ đồng vị ³⁵Cl nhiều hơn đồng vị ³⁷Cl
+- mỗi nguyên tử chlorine nặng 35,45 amu
+- hạt nhân chlorine có 35,45 nucleon
+- hai đồng vị có số lượng bằng nhau
+= Giá trị trung bình nằm gần 35 hơn 37 vì ³⁵Cl chiếm phần lớn.
+
+H 94 kich-thuoc
+Bán kính hạt nhân tăng khi số nucleon tăng, vì các nucleon
++ nằm sát nhau, không lồng vào nhau
+- nở to ra khi đứng cạnh nhau
+- luôn đẩy nhau ra thật xa
+- quay tròn quanh tâm hạt nhân
+= Thêm hạt thì phải thêm chỗ, giống bỏ thêm bi vào túi.
+
+V 94 kich-thuoc
+Đồ thị vẽ bán kính hạt nhân theo căn bậc ba của số khối. Độ dốc của đường thẳng bằng
+~ do căn bậc ba của A 0..7/1 | R (fm) 0..9/1 | p 0:0 7:8.4
++ 1,2 fm
+- 0,8 fm
+- 7,0 fm
+- 8,4 fm
+= 8,4 : 7 = 1,2 fm, chính là hệ số trong công thức R = 1,2·A^(1/3) fm.
+
+H 94 kich-thuoc
+Đồ thị cho bán kính hạt nhân theo số khối. Hạt nhân có bán kính 6 fm thì có số khối khoảng
+~ do số khối A 0..250/25 | R (fm) 0..8/1 | p 0:0 1:1.2 3:1.73 8:2.4 16:3.02 27:3.6 45:4.27 64:4.8 90:5.38 125:6 160:6.51 200:7.02 250:7.56
++ 125
+- 50
+- 75
+- 200
+= Từ 6 fm trên trục đứng kẻ ngang tới đường cong rồi kẻ xuống trục ngang.
+
+B 95 dong-vi
+Đồng vị phóng xạ khác đồng vị bền ở chỗ nó
++ tự biến đổi thành hạt nhân khác
+- có số proton khác đồng vị bền
+- không có neutron trong hạt nhân
+- luôn nặng hơn mọi đồng vị bền
+= Hai loại đồng vị của một nguyên tố vẫn có cùng số proton.
+
+H 91 mo-hinh
+Tia âm cực bị lệch về phía bản tích điện dương. Từ đó Thomson kết luận tia này là
++ dòng hạt mang điện âm
+- sóng giống như ánh sáng
+- dòng hạt nhân helium
+- dòng hạt không mang điện
+= Trái dấu thì hút nhau. Hạt ấy về sau được gọi là electron.
+
+V 93 cau-tao
+Một người nặng 60 kg. Coi số proton bằng số neutron, mỗi nucleon nặng 1,67·10⁻²⁷ kg. Trong người có cỡ bao nhiêu proton?
++ 10²⁸
+- 10²⁰
+- 10²⁴
+- 10³³
+= Số nucleon: 60 : 1,67·10⁻²⁷ ≈ 3,6·10²⁸, một nửa là proton, khoảng 1,8·10²⁸.
+
+B 93 cau-tao
+Một nguyên tử mất hết electron thì phần còn lại là
++ hạt nhân của nguyên tử ấy
+- một đồng vị khác của nó
+- một neutron rất lớn
+- một nguyên tử nhẹ hơn
+= Hạt nhân giữ nguyên, chỉ lớp vỏ biến mất.
+
+H 91 cau-tao
+Hạt α khác nguyên tử helium ở chỗ hạt α
++ không có hai electron
+- có thêm hai neutron
+- nặng gấp hai lần
+- không có proton
+= Hạt α chính là hạt nhân của nguyên tử helium.
+
+B 93 cau-tao
+Dãy nào xếp đúng theo khối lượng tăng dần?
++ Electron, proton, hạt α, hạt nhân vàng
+- Proton, electron, hạt α, hạt nhân vàng
+- Electron, hạt α, proton, hạt nhân vàng
+- Hạt α, electron, hạt nhân vàng, proton
+= Khối lượng theo amu khoảng 0,0005; 1; 4 và 197.
+
+B 94 cau-tao
+Muốn biết số neutron của hạt nhân X trong hình, ta phải
+~ hinh ki-hieu
++ lấy A trừ Z
+- lấy Z trừ A
+- cộng A với Z
+- đọc thẳng số Z
+= A là tổng số proton và neutron, Z là số proton.
+
+H 95 dong-vi
+Hai hạt nhân trong hình đều có 6 proton nhưng số neutron khác nhau. Chúng là
+~ hinh dong-vi
++ hai đồng vị của carbon
+- hai nguyên tố khác nhau
+- hai ion của cùng một nguyên tử
+- hạt nhân mẹ và hạt nhân con
+= Số proton giống nhau nên cùng nguyên tố.
+
+V 94 kich-thuoc
+Tính bán kính hạt nhân ²³⁸₉₂U theo R = 1,2·A^(1/3) fm. So với số ghi ở Bảng 21.1 trong hình, kết quả
+~ hinh urani-bang
++ lớn hơn khoảng 1,5 fm
+- nhỏ hơn khoảng 1,5 fm
+- lớn hơn khoảng 15 fm
+- đúng bằng 5,9 fm
+= R = 1,2 × 6,2 ≈ 7,4 fm. Công thức chỉ là gần đúng, mỗi cách đo bán kính cho một giá trị hơi khác.
+
+H 95 dong-vi
+Trong máy khối phổ, các ion cùng điện tích, cùng tốc độ bay qua một từ trường. Ion lệch ít nhất là ion
++ nặng nhất
+- nhẹ nhất
+- có nhiều electron nhất
+- có màu đậm nhất
+= Lực từ như nhau, hạt càng nặng càng khó đổi hướng.
+
+V 95 dong-vi
+Từ hai đồng vị ¹H, ²H và ba đồng vị ¹⁶O, ¹⁷O, ¹⁸O có thể tạo ra bao nhiêu loại phân tử nước khác nhau?
++ 9 loại
+- 3 loại
+- 5 loại
+- 6 loại
+= Phần hydrogen có 3 cách chọn (¹H¹H, ¹H²H, ²H²H), phần oxygen có 3 cách: 3 × 3 = 9.
+
+H 95 dong-vi
+Một phân tử khí Cl₂ nặng 72 amu. Nó gồm
++ một ³⁵Cl và một ³⁷Cl
+- hai nguyên tử ³⁵Cl
+- hai nguyên tử ³⁷Cl
+- hai nguyên tử ³⁶Cl
+= 35 + 37 = 72. Chlorine-36 là đồng vị phóng xạ rất hiếm.
+
+V 95 dong-vi
+Chlorine có 75% ³⁵Cl và 25% ³⁷Cl. Lấy ngẫu nhiên một phân tử Cl₂, khả năng cả hai nguyên tử đều là ³⁵Cl khoảng
++ 56%
+- 25%
+- 38%
+- 75%
+= 0,75 × 0,75 ≈ 0,56.
+
+V 92 tan-xa
+Nếu hạt nhân vàng chỉ nhẹ như hạt α thì trong thí nghiệm tán xạ
++ hạt α khó bật ngược trở lại
+- mọi hạt α đều bật ngược lại
+- hạt α không còn bị đẩy nữa
+- kết quả vẫn không có gì khác
+= Hạt nhân nhẹ sẽ bị đẩy văng đi, giống viên bi đứng yên bị viên bi khác húc. Có hạt bật ngược chứng tỏ hạt nhân vàng rất nặng so với hạt α.
+
+V 92 tan-xa
+Thay chùm hạt α bằng chùm proton có cùng tốc độ. Khi đi qua cùng một chỗ gần hạt nhân vàng, proton
++ lệch nhiều hơn hạt α
+- lệch ít hơn hạt α
+- lệch bằng hạt α
+- bị hút vào hạt nhân
+= Lực đẩy lên proton chỉ bằng một nửa, nhưng proton nhẹ hơn 4 lần nên đổi hướng nhiều hơn.
+
+B 92 kich-thuoc
+Khoảng giữa hạt nhân và các electron trong nguyên tử chứa
++ khoảng trống
+- không khí rất loãng
+- các neutron tự do
+- một lớp chất lỏng
+= Không khí cũng gồm các nguyên tử nên không thể nằm bên trong nguyên tử.
+
+H 93 cau-tao
+Trong nguyên tử hydrogen thường, proton chiếm khoảng bao nhiêu phần trăm khối lượng?
++ 99,95%
+- 50%
+- 90%
+- 99%
+= Electron nhẹ hơn proton khoảng 1 840 lần, chỉ chiếm chừng 0,05%.
+
+H 93 cau-tao
+Một mol neutron (6,02·10²³ hạt) nặng khoảng
++ 1 g
+- 1 kg
+- 1 mg
+- 1 amu
+= Neutron nặng khoảng 1 amu, mà 6,02·10²³ amu đúng bằng 1 g.
+
+B 94 cau-tao
+Hạt nhân nào không có neutron?
++ ¹₁H
+- ²₁H
+- ³₂He
+- ⁴₂He
+= Hạt nhân hydrogen thường chỉ gồm một proton.
+
+H 95 dong-vi
+Nguyên tố technetium không có đồng vị bền nào. Điều đó nghĩa là
++ mọi hạt nhân technetium đều phóng xạ
+- technetium không có hạt nhân
+- technetium chỉ có đúng một đồng vị
+- technetium không tạo được hợp chất
+= Technetium có nhiều đồng vị, đồng vị nào cũng tự phân rã.
+
+H 94 cau-tao
+Đồ thị cho số neutron N theo số proton Z của các hạt nhân bền. Điểm có Z = 50 ứng với hạt nhân nào?
+~ do số proton Z 0..90/10 | số neutron N 0..140/10 | hạt nhân bền: p 0:0 8:8 20:20 26:30 38:50 50:70 79:118 82:126 | N = Z: p 0:0 90:90
++ ¹²⁰₅₀Sn
+- ¹⁰⁰₅₀Sn
+- ¹⁵⁰₅₀Sn
+- ⁷⁰₅₀Sn
+= Đọc được N = 70 nên A = 50 + 70 = 120.
+
+H 93 cau-tao
+Hạt nhân ¹⁴₆C có cùng số neutron với hạt nhân nào?
++ ¹⁶₈O
+- ¹⁴₇N
+- ¹²₆C
+- ¹³₆C
+= ¹⁴₆C có 8 neutron, ¹⁶₈O cũng có 8 neutron.
+
+H 91 mo-hinh
+Việc tìm ra electron và việc tìm ra hạt nhân cùng cho thấy
++ nguyên tử có cấu tạo bên trong
+- nguyên tử là hạt nhỏ nhất
+- nguyên tử luôn mang điện dương
+- mọi nguyên tử đều giống nhau
+= Trước năm 1897, nhiều người còn coi nguyên tử là hạt không chia được.
+
+V 94 kich-thuoc
+Hạt α vài MeV cho thấy có hạt nhân nhưng không cho biết bên trong hạt nhân có gì. Muốn nhìn được chi tiết nhỏ hơn, người ta dùng
++ các hạt có năng lượng lớn hơn nhiều
+- lá kim loại dày hơn nhiều lần
+- kính hiển vi quang học tốt hơn
+- nguồn phóng xạ có chu kì dài hơn
+= Hạt có năng lượng càng lớn thì tới càng gần, dò được chi tiết càng nhỏ. Vì vậy mới cần máy gia tốc.
+
+V 94 cau-tao
+Quark up mang điện tích +2e/3, quark down mang điện tích –e/3. Proton gồm
++ hai quark up, một quark down
+- một quark up, hai quark down
+- ba quark up
+- ba quark down
+= 2/3 + 2/3 – 1/3 = 1. Neutron gồm một quark up, hai quark down nên có điện tích bằng 0.
+
+B 91 tan-xa
+Dấu hỏi nằm phía sau lá vàng. Theo kết quả thí nghiệm, ở đó thấy
+~ hinh la-vang
++ rất nhiều hạt α
+- không có hạt α nào
+- toàn hạt nhân vàng
+- toàn neutron
+= Phần lớn hạt α đi qua lá vàng gần như không lệch hướng.

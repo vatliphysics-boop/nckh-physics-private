@@ -19,7 +19,7 @@ const teacherRoute = `/teacher/lessons/${lessonId}/before-class`;
 const labRoute = "/hoc-lieu/phong-hat-nhan";
 const codes = (process.env.VIDEO_CODES || "B21 B22 B23 B24 B25").split(/\s+/);
 const navigation = { waitUntil: "domcontentloaded", timeout: 60000 };
-const videoMetadata = JSON.parse(await readFile(new URL("../../src/data/nuclear-video-metadata.json", import.meta.url), "utf8"));
+const videoMetadata = JSON.parse(await readFile(new URL("../nuclear-videos/metadata-cu.json", import.meta.url), "utf8"));
 const draftTitle = `[Kiểm thử] Mô hình B23 ${Date.now()}`;
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -65,7 +65,7 @@ try {
     const page = await browser.newPage({ viewport, isMobile: true, hasTouch: true });
     for (const code of codes) {
       const media = [];
-      const noteRequest = request => { if (request.url().includes("/videos/nuclear-lessons/")) media.push(request.url()); };
+      const noteRequest = request => { if (request.url().includes("/videos/bai-giang/")) media.push(request.url()); };
       page.on("request", noteRequest);
       await page.goto(`${base}${labRoute}?bai=${code}#video`, navigation);
       await page.getByRole("heading", { name: `Video ${code}`, exact: true }).waitFor();

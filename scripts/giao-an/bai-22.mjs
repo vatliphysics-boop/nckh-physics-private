@@ -1,5 +1,5 @@
 /** Kế hoạch bài dạy bài 22. Phản ứng hạt nhân và năng lượng liên kết, 3 tiết. */
-import { daiPhim, giaoAn, mucDuDoan, mucNhanh, mucQuiz, phieuDanDo, phieuHocTap, phutPhim, TRO_LI, tuDanhGia } from "./khuon.mjs";
+import { daiGiang, daiPhim, giaoAn, mucDuDoan, mucNhanh, mucQuiz, phieuDanDo, phieuHocTap, phutPhim, TRO_LI, tuDanhGia } from "./khuon.mjs";
 
 export const meta = { file: "giao-an-bai-22-phan-ung-hat-nhan-va-nang-luong-lien-ket.docx", footer: "Kế hoạch bài dạy. Bài 22: Phản ứng hạt nhân và năng lượng liên kết", titleText: "Kế hoạch bài dạy bài 22: Phản ứng hạt nhân và năng lượng liên kết" };
 /** Phiếu học tập của bài. Giáo án và bản in trong phụ lục cùng lấy từ đây. */
@@ -57,7 +57,7 @@ export const bai = {
   phamChat: ["Trung thực: ghi đúng số liệu, không làm tròn để ra kết quả mong muốn (hoạt động 2.2, 2.8).", "Trách nhiệm: hoàn thành phần việc mà cả nhóm cần dùng tới (hoạt động 2.2, 2.4)."],
   hinh: ["Phim “Vụ mất trộm trên bàn cân”, dừng lại để hỏi", "Đồ thị năng lượng liên kết riêng do HS tự đặt điểm", "Cân hai vế của phương trình phản ứng hạt nhân"],
   gv: ["Bài học số “Bài 22” trên web của đề tài; GV tạo link lớp ở mục Giáo viên và gửi HS qua Zalo.", `Trước giờ học: video “Vụ mất trộm trên bàn cân” (${daiPhim("B22")}, 5 câu hỏi nhúng); đồ thị năng lượng liên kết riêng; quiz 6 câu; mô phỏng phân hạch, kèm PhET Nuclear Fission.`,
-    "Trong giờ học: bộ 8 thẻ hạt nhân, bộ 8 thẻ phản ứng; máy chiếu; PHT số 1, 2, 3.", "Sau giờ học: quiz phân nhánh, infographic phản ứng hạt nhân, phiếu phản tư.", TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: Hình 22.3 SGK thay đồ thị tương tác; xếp domino, mỗi quân làm đổ hai quân, để minh hoạ phản ứng dây chuyền."],
+    "Trong giờ học: bộ 8 thẻ hạt nhân, bộ 8 thẻ phản ứng; máy chiếu; PHT số 1, 2, 3.", `Sau giờ học: quiz phân nhánh, infographic phản ứng hạt nhân, phiếu phản tư; bài giảng có lời (${daiGiang("B22")}) để ôn lại, không bắt buộc.`, TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: Hình 22.3 SGK thay đồ thị tương tác; xếp domino, mỗi quân làm đổ hai quân, để minh hoạ phản ứng dây chuyền."],
   hs: ["Hoàn thành Phiếu dặn dò trước khi đến lớp.", "SGK, máy tính cầm tay; điện thoại hoặc máy tính, hai HS dùng chung một máy."],
   tiet: ["Độ hụt khối và năng lượng liên kết", "Năng lượng liên kết riêng và độ bền vững của hạt nhân", "Phản ứng hạt nhân: phân hạch và tổng hợp hạt nhân"],
   hoatDong: [
@@ -73,7 +73,7 @@ export const bai = {
       muctieu: ["N1. Nêu được độ hụt khối, năng lượng liên kết, phân hạch và tổng hợp hạt nhân.", "N2. Đọc được giá trị trên đồ thị năng lượng liên kết riêng."],
       noidung: "HS xem video, trả lời ở từng điểm dừng; đọc đồ thị năng lượng liên kết riêng; làm quiz 6 câu (mục III, IV, V của Phiếu dặn dò). Mục VII làm trước tiết 3.",
       sanpham: ["Giá trị đọc được: He-4 khoảng 7,1; Fe-56 khoảng 8,8; U-238 khoảng 7,6 MeV/nucleon. Kết quả quiz. Khối lượng hạt nhân nhỏ hơn tổng khối lượng các nucleon tạo thành, phần chênh lệch là độ hụt khối."],
-      giao: "HS thực hiện mục III, IV, V của Phiếu dặn dò (nhiệm vụ cá nhân).", lam: "HS trả lời câu hỏi thì video chạy tiếp; đọc ba giá trị trên đồ thị, lưu ý trục đứng là năng lượng tính cho một nucleon; làm lại câu quiz sai.", baocao: "GV theo dõi trên bảng tổng hợp, ghi lại câu sai nhiều và nhắc HS chưa làm.", ketluan: "Hệ thống phản hồi ngay sau từng câu; GV chọn lỗi phổ biến để chữa ở hoạt động 2.1." },
+      giao: "HS thực hiện mục III, IV, V của Phiếu dặn dò (nhiệm vụ cá nhân).", lam: "HS trả lời câu hỏi thì video chạy tiếp, xem hết video thì web mới mở bước sau; đọc ba giá trị trên đồ thị, lưu ý trục đứng là năng lượng tính cho một nucleon; làm lại câu quiz sai.", baocao: "GV theo dõi trên bảng tổng hợp (cột “Xem phim” cho biết HS đã xem hết hay chưa), ghi lại câu sai nhiều và nhắc HS chưa làm.", ketluan: "Hệ thống phản hồi ngay sau từng câu; GV chọn lỗi phổ biến để chữa ở hoạt động 2.1." },
     { so: "1.3", ten: "Đặt câu hỏi, đề xuất cách giải quyết", phut: 3, pha: 1, loai: "Mở đầu", kt: "Đặt câu hỏi", sp: "Câu hỏi của HS, đề xuất cách giải quyết",
       muctieu: ["T3. Nêu được số liệu cần có để kiểm tra dự đoán.", "TH10. Đặt được câu hỏi cụ thể."], noidung: "HS viết điều còn chưa rõ và nêu số liệu cần có để kiểm tra dự đoán (mục VI của Phiếu dặn dò).",
       sanpham: ["Câu hỏi có kèm cách đã thử. Số liệu cần có: khối lượng của proton, của neutron và của hạt nhân helium."],
