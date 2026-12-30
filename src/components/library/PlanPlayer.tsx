@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalS
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Rich } from "@/components/lesson/Rich";
-import { gradeItem } from "@/lib/library/check";
+import { canCheck, gradeItem } from "@/lib/library/check";
 import { isDone, NEED_TEXT, needOf } from "@/lib/library/gate";
 import type { Item } from "@/lib/library/items";
 import { KINDS, type Entry } from "@/lib/library/kinds";
@@ -122,12 +122,14 @@ function Timer({ minutes }: { minutes: number }) {
   return <div className={styles.timer} data-over={left <= 0 || undefined}><output>{clock(left)}</output><button type="button" onClick={() => setRunning(!running)}>{running ? "Dừng" : left === minutes * 60 ? "Bấm giờ" : "Chạy tiếp"}</button></div>;
 }
 
+/** Bài tự luận nhiều ý lưu chung một chuỗi, ghi ra thì tách lại a), b), c). */
+const sayAll = (text: string) => { const parts = text.split(" ‖ "); return parts.length < 2 ? text.trim() : parts.map((t, i) => `${"abcdef"[i]}) ${t.trim() || "chưa làm"}`).join(" "); };
 function Result({ plan, picks, entries, items, work, setCode, go }: { plan: string; picks: string[]; entries: Map<string, Entry>; items: Record<string, Item>; work: Work; setCode: (code: string) => void; go: (index: number) => void }) {
   const [note, setNote] = useState(""), [now] = useState(() => new Date());
-  const rows = picks.map((id, i) => { const entry = entries.get(id)!, item = items[id], first = item ? gradeItem(item, work.first[id]) : null, last = item ? gradeItem(item, work.answers[id]) : null, text = work.answers[id] ?? ""; return { id, i, entry, first, last, text, written: first === null && text.trim().length > 0, tested: !!item && ["n", "d", "s", "p"].includes(item.loai) }; });
+  const rows = picks.map((id, i) => { const entry = entries.get(id)!, item = items[id], first = item ? gradeItem(item, work.first[id]) : null, last = item ? gradeItem(item, work.answers[id]) : null, text = work.answers[id] ?? ""; return { id, i, entry, first, last, text, written: first === null && text.trim().length > 0, tested: !!item && canCheck(item) }; });
   const tested = rows.filter(r => r.tested), right = tested.filter(r => r.first === 1), wrong = tested.filter(r => r.first !== null && r.first < 1), blank = tested.filter(r => r.first === null), written = rows.filter(r => r.written);
   const numbers = (list: typeof rows) => list.map(r => r.i + 1).join(", ");
-  const report = [`${plan || "Bài dạy"} – mã số ${work.code || "chưa ghi"} – ${now.toLocaleDateString("vi-VN")}`, tested.length ? `Đúng ngay lần đầu ${right.length}/${tested.length} câu.` : "", wrong.length ? `Sai lần đầu: câu ${numbers(wrong)}.` : "", blank.length ? `Chưa làm: câu ${numbers(blank)}.` : "", ...written.map(r => `Câu ${r.i + 1}: ${r.text.trim()}`)].filter(Boolean).join("\n");
+  const report = [`${plan || "Bài dạy"} – mã số ${work.code || "chưa ghi"} – ${now.toLocaleDateString("vi-VN")}`, tested.length ? `Đúng ngay lần đầu ${right.length}/${tested.length} câu.` : "", wrong.length ? `Sai lần đầu: câu ${numbers(wrong)}.` : "", blank.length ? `Chưa làm: câu ${numbers(blank)}.` : "", ...written.map(r => `Câu ${r.i + 1}: ${sayAll(r.text)}`)].filter(Boolean).join("\n");
   const copy = async () => { try { await navigator.clipboard.writeText(report); setNote("Đã chép. Em dán vào tin nhắn gửi thầy cô."); } catch { setNote("Máy không cho chép tự động. Em bôi đen phần bên dưới rồi chép."); } };
   return <div className={styles.result}>
     <h2>Kết quả của em</h2>

@@ -2,11 +2,12 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { soatChu, soatKiHieu, soatPhuongTrinh, timTrung, tinhLai } from "../scripts/kho/kiem.mjs";
-import { nhieuLuaChon, traLoiNgan } from "../scripts/kho/doc.mjs";
+import { nhieuLuaChon, traLoiNgan, tuLuan } from "../scripts/kho/doc.mjs";
 import { dungKho } from "../scripts/kho/dung.mjs";
 import { ART_ALT } from "@/data/lessons/art";
-import { chartSvg, csvOf, ticks } from "@/lib/library/chart";
+import { chartSvg, csvOf, plotSvg, ticks } from "@/lib/library/chart";
 import { gradeItem, isFilled, readNumber } from "@/lib/library/check";
+import { matchOf, matchProblem, writePlaces } from "@/lib/library/match";
 import { vn, type Item } from "@/lib/library/items";
 import { ID, KINDS, LEVELS, readIndex, SHELVES, TOPICS, type Entry, type RawEntry } from "@/lib/library/kinds";
 import { compose, decodePlan, encodePlan, minutesOf, newPick, RECIPES, shift } from "@/lib/library/plan";
@@ -55,6 +56,31 @@ test("short answers match a fresh calculation and fit the four boxes of the exam
     assert.ok(Math.abs(tinhLai(q.tinh) - q.so) <= q.lech + Math.abs(q.so) * 1e-6 + 1e-9, `${q.cau}: ${q.dapSo}, tính ra ${tinhLai(q.tinh)}`);
     assert.ok(q.dapSo.replace(/\s/g, "").length <= 4, `${q.cau}: ${q.dapSo}`);
   }
+});
+test("essay parts add up, and their numbers match a fresh calculation", () => {
+  for (const q of tuLuan()) {
+    const total = q.y.reduce((sum, y) => sum + y.diem, 0); assert.ok(total >= .5 && total <= 3 && q.y.every(y => (y.diem * 4) % 1 === 0), `${q.ten}: ${total} điểm`);
+    /* Điểm ghi trong lời giải cộng lại đúng bằng điểm của ý. */
+    for (const y of q.y) { const parts = [...y.dap.matchAll(/\((0,25|0,5|0,75|1|1,25|1,5|2)\)/g)].reduce((sum, m) => sum + Number(m[1].replace(",", ".")), 0); assert.ok(Math.abs(parts - y.diem) < 1e-9, `${q.ten}, “${y.hoi.slice(0, 40)}”: ý ${y.diem} điểm, lời giải ghi ${parts}`); }
+    for (const [value, sum] of q.tinh) assert.ok(Math.abs(tinhLai(sum) - value) <= Math.abs(value) * .011 + 1e-12, `${q.ten}: ${value}, tính ra ${tinhLai(sum)}`);
+  }
+});
+test("matching sets can be solved, never start solved, and grade themselves", () => {
+  for (const [id, item] of Object.entries(items)) if (item.loai === "j") {
+    const { slots, options, right, once, parts } = matchOf(item); assert.equal(matchProblem(item), "", id);
+    assert.ok(slots.length >= 3 && slots.length <= 9 && options.length <= 12 && right.every(x => x >= 0), `${id}: ${slots.length} ô, ${options.length} thẻ`); assert.equal(new Set(options).size, options.length, id); assert.equal(new Set(slots).size, slots.length, id);
+    assert.equal(gradeItem(item, writePlaces(right)), 1, id); assert.ok(isFilled(item, writePlaces(right))); assert.ok(!isFilled(item, writePlaces(right.map((x, i) => i ? x : -1))), id);
+    if (item.kieu === "ghep" || item.kieu === "xep") { assert.ok(once, id); assert.notDeepEqual(right, right.map((_, i) => i), `${id} chưa trộn`); }
+    if (item.kieu === "nhom") assert.ok(options.length >= 2 && options.length <= 4, id); if (item.kieu === "dien") assert.equal(parts!.length, slots.length + 1, id);
+  }
+});
+test("pictures and plots that come with a question can be drawn", () => {
+  for (const [id, item] of Object.entries(items)) { const shown = item as { hinh?: string; dt?: Parameters<typeof plotSvg>[0] }; if (item.loai !== "i" && shown.hinh) assert.ok(shown.hinh in ART_ALT, `${id}: ${shown.hinh}`); if (shown.dt) assert.doesNotMatch(plotSvg(shown.dt), /NaN|Infinity|undefined/, id); }
+});
+test("wrong options are never equal to the right one, and the right one does not stand out by length", () => {
+  const list = nhieuLuaChon(), value = (t: string) => { const m = /^([\d ]+(?:,\d+)?)(?:·10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+))? ?(.*)$/.exec(t); return m ? [Number(m[1].replace(/ /g, "").replace(",", ".")) * 10 ** Number([...(m[2] ?? "0")].map(c => c === "⁻" ? "-" : "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c) < 0 ? c : "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join("")), m[3]] as const : null; };
+  for (const q of list) { const v = q.chon.map(value); for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) if (v[a] && v[b] && v[a]![1] === v[b]![1]) assert.ok(Math.abs(v[a]![0] - v[b]![0]) > 1e-3 * Math.max(v[a]![0], v[b]![0]), `${q.cau}: ${q.chon[a]} bằng ${q.chon[b]}`); }
+  const long = list.filter(q => { const size = q.chon.map((c: string) => c.length), other = Math.max(...size.filter((_: number, i: number) => i !== q.dapAn)); return size[q.dapAn] - other >= 8; }); assert.deepEqual(long.map(q => q.cau), []);
 });
 test("answer letters are spread out and the correct option is not always the longest", () => {
   const list = nhieuLuaChon(), at = [0, 1, 2, 3].map(i => list.filter(q => q.dapAn === i).length);

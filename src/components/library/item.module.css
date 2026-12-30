@@ -86,7 +86,16 @@
 :global([data-present]) .data[data-open="true"] .chart svg { max-height: 20dvh; } :global([data-present]) .data .why { margin: .15em 0 .2em; padding: .15em .7em; line-height: 1.4; }
  :global([data-present]) .data figure .quiet { position: absolute; right: .8em; top: .3em; min-height: 0; margin: 0; padding: .4em .7em; border-radius: .5em; background: var(--gamma-glow); text-decoration: none; }
 :global([data-present]) .statements { gap: .2em; } :global([data-present]) .statements li { padding: .2em 0; } :global([data-present]) .statements .why { padding: .15em .7em; font-size: .85em; }
+/* Câu hỏi có hình hoặc đồ thị */
+.shown { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); gap: 1em 1.5em; align-items: start; } .shown > img { display: block; width: 100%; height: auto; border: 2px solid var(--text-primary); border-radius: .9em; }
+.shown .options[data-short="true"] { grid-template-columns: minmax(0, 1fr); } .shown .statements li { grid-template-columns: 1.6em minmax(0, 1fr); } .shown .statements li > div { grid-column: 2; }
+/* Câu tự luận */
+.essay { list-style: none; margin: 0 0 .8em; padding: 0; display: grid; gap: .8em; } .essay[data-many] { counter-reset: y; } .essay[data-many] > li { counter-increment: y; display: grid; grid-template-columns: 1.6em minmax(0, 1fr); } .essay[data-many] > li::before { content: counter(y, lower-alpha) ")"; font-weight: 700; line-height: 1.55; } .essay[data-many] > li > * { grid-column: 2; }
+.essay > li > p { margin: 0 0 .35em; line-height: 1.55; } .essay .why p { margin: 0; line-height: 1.55; } .points { color: var(--text-secondary); font-size: .9375em; white-space: nowrap; }
+.essay summary { display: inline-flex; align-items: center; min-height: 2.75em; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; } .essay details p { margin: 0 0 .5em; padding: .45em .8em; border-radius: .5em; background: var(--bg-surface-elevated); line-height: 1.5; }
+:global([data-present]) .shown .chart svg { max-height: 60dvh; } :global([data-present]) .essay { gap: .4em; }
 @media (max-width: 760px) {
+  .shown { grid-template-columns: minmax(0, 1fr); }
   .beside { display: block; } .beside > img { display: none; }
   .statements li { grid-template-columns: 1.6em minmax(0, 1fr); } .statements li > div { grid-column: 2; }
   .options[data-short="true"], .sides, .nuclide { grid-template-columns: minmax(0, 1fr); } .data[data-chart="true"] { grid-template: "bang" auto "ve" auto "hoi" auto / minmax(0, 1fr); }

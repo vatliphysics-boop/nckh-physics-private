@@ -1,14 +1,15 @@
 import { deflateSync, inflateSync, strFromU8, strToU8 } from "fflate";
 import { readNumber } from "./check";
-import type { Item } from "./items";
+import { vn, type Item } from "./items";
 import { KINDS, type Entry, type KindId } from "./kinds";
+import { MATCH_MODES, matchProblem, type MatchMode } from "./match";
 
 /**
  * Món thầy cô tự soạn. Có hai loại: soạn mới thì ghi đủ nội dung; sửa món của kho thì ghi mã món gốc (goc) và phần đã đổi.
  * Nội dung đi theo đường link của bài dạy, nên lúc mở link phải lọc lại từng ô, không tin sẵn.
  */
 export type Own = { loai: KindId; goc?: string } & Record<string, unknown>;
-type As = "dong" | "doan" | "danh-sach" | "phuong-an" | "dung-sai" | "so" | "link";
+type As = "kieu" | "dong" | "doan" | "danh-sach" | "phuong-an" | "dung-sai" | "so" | "link";
 export type Field = { key: string; label: string; as: As; need?: boolean; hint?: string };
 export type Form = { name: string; about: string; fields: Field[] };
 const ten: Field = { key: "ten", label: "Tên món", as: "dong", need: true }, giai: Field = { key: "giai", label: "Lời giải", as: "doan", hint: "Hiện ra sau khi học sinh trả lời." }, goiY: Field = { key: "goiY", label: "Gợi ý trả lời", as: "doan", hint: "Học sinh viết ý của mình rồi mới xem được." };
@@ -23,6 +24,8 @@ export const FORMS: Partial<Record<KindId, Form>> = {
   t: { name: "Tình huống", about: "Một chuyện kể và vài câu hỏi cho nhóm", fields: [ten, { key: "ke", label: "Chuyện", as: "doan", need: true }, { key: "hoi", label: "Câu hỏi, mỗi dòng một câu", as: "danh-sach", need: true }, goiY] },
   l: { name: "Tìm lỗi trong lời giải", about: "Lời giải có một chỗ sai để lớp tìm", fields: [ten, { key: "baiLam", label: "Lời giải có lỗi, mỗi dòng một bước", as: "danh-sach", need: true }, { key: "loiSai", label: "Sai ở đâu", as: "doan", need: true }, { key: "sua", label: "Sửa lại cho đúng", as: "doan" }] },
   v: { name: "Đề tài tranh luận", about: "Hai phía, mỗi bên một ý kiến", fields: [ten, { key: "ungHo", label: "Bên ủng hộ nói gì", as: "doan", need: true }, { key: "phanDoi", label: "Bên phản đối nói gì", as: "doan", need: true }, { key: "kiem", label: "Điều cần kiểm chứng", as: "doan" }] },
+  f: { name: "Câu tự luận", about: "Đề bài, lời giải và thang điểm", fields: [ten, { key: "de", label: "Đề bài", as: "doan", need: true }, { key: "dap", label: "Lời giải, ghi điểm từng ý", as: "doan", need: true, hint: "Học sinh viết bài xong mới xem được." }] },
+  j: { name: "Ghép, xếp, điền", about: "Học sinh chạm để ghép, máy tự chấm", fields: [ten, { key: "kieu", label: "Kiểu bài", as: "kieu", need: true }, { key: "lenh", label: "Câu lệnh", as: "dong" }, { key: "dong", label: "Nội dung", as: "danh-sach", need: true }, { key: "thua", label: "Thẻ thừa cho khó đoán, mỗi dòng một thẻ", as: "danh-sach" }, { ...giai, label: "Lời nhắn sau khi chấm", hint: undefined }] },
   g: { name: "Trò chơi", about: "Luật chơi và nội dung", fields: [ten, { key: "cach", label: "Luật chơi", as: "doan", need: true }, { key: "noiDung", label: "Nội dung, mỗi dòng một câu hoặc một thẻ", as: "danh-sach", need: true }, { key: "dapAn", label: "Đáp án", as: "doan" }] },
   w: { name: "Nhiệm vụ nhóm", about: "Giao về nhà, có sản phẩm nộp", fields: [ten, { key: "sanPham", label: "Sản phẩm phải nộp", as: "doan", need: true }, { key: "buoc", label: "Các bước, mỗi dòng một bước", as: "danh-sach", need: true }, { key: "cham", label: "Cách chấm", as: "doan" }] },
   x: { name: "Làm thử với đồ dễ kiếm", about: "Dụng cụ, các bước, câu hỏi", fields: [ten, { key: "canCo", label: "Cần có", as: "doan", need: true }, { key: "buoc", label: "Các bước, mỗi dòng một bước", as: "danh-sach", need: true }, { key: "hoi", label: "Câu hỏi sau khi làm", as: "doan", need: true }, { key: "chot", label: "Ý chốt lại", as: "doan" }] },
@@ -36,14 +39,23 @@ const CHANGE: Partial<Record<KindId, Field[]>> = { i: [ASK[0]], a: ASK, o: ASK, 
 export const fieldsOf = (kind: KindId): Field[] => FORMS[kind]?.fields ?? CHANGE[kind] ?? [];
 export const canChange = (kind: KindId) => fieldsOf(kind).length > 0;
 /** Thứ tự hiện ra khi soạn mới: sáu dạng hay dùng đứng trước. */
-export const COMMON_FORMS: KindId[] = ["n", "s", "d", "m", "q"], MORE_FORMS: KindId[] = ["t", "l", "g", "v", "w", "x", "k", "r", "c"];
+export const COMMON_FORMS: KindId[] = ["n", "s", "d", "j", "m", "q"], MORE_FORMS: KindId[] = ["f", "t", "l", "g", "v", "w", "x", "k", "r", "c"];
 
+/** Cách gõ từng kiểu bài ghép, hiện dưới ô Nội dung. */
+export const MATCH_HINT: Record<MatchMode, string> = {
+  ghep: "Mỗi dòng một cặp, ví dụ: Tia α = hạt nhân helium. Vế nào có sẵn dấu bằng thì ngăn bằng dấu |.",
+  xep: "Mỗi dòng một mục, gõ theo đúng thứ tự. Máy tự trộn khi đưa cho học sinh.",
+  nhom: "Mỗi dòng: mục = tên nhóm, ví dụ: Tia γ = sóng điện từ.",
+  dien: "Gõ cả câu, đặt chữ cần điền trong dấu [ ]. Ví dụ: Tia [α] bị tờ giấy chặn lại.",
+};
+const isMode = (value: unknown): value is MatchMode => typeof value === "string" && Object.prototype.hasOwnProperty.call(MATCH_MODES, value);
 const LONG = 1600, SHORT = 160;
 const text = (value: unknown, max: number) => typeof value === "string" ? value.replace(/\r/g, "").replace(/[\u0000-\u0009\u000b-\u001f]/g, " ").slice(0, max).trim() : "";
 /** Chỉ nhận link http, https. Link kiểu khác (chạy mã, tệp trong máy) bị bỏ. */
 export function safeLink(value: unknown) { const t = text(value, 600); if (!t) return ""; try { const url = new URL(/^[a-z][a-z0-9+.-]*:/i.test(t) ? t : `https://${t}`); return (url.protocol === "https:" || url.protocol === "http:") && url.hostname.includes(".") ? url.href : ""; } catch { return ""; } }
 function read(field: Field, value: unknown): unknown {
   switch (field.as) {
+    case "kieu": return isMode(value) ? value : "ghep";
     case "dong": return text(value, SHORT);
     case "doan": return text(value, LONG);
     case "link": return safeLink(value);
@@ -64,14 +76,19 @@ export function cleanOwn(raw: unknown): Own | null {
   return own;
 }
 /** Món trống để bắt đầu soạn. */
-export const blankOwn = (loai: KindId): Own => ({ loai, ...Object.fromEntries(fieldsOf(loai).map(f => [f.key, f.as === "phuong-an" ? ["", "", "", ""] : f.as === "danh-sach" ? [] : f.as === "dung-sai" ? Array.from({ length: 4 }, () => ({ cau: "", dung: false, giai: "" })) : ""])), ...(loai === "n" && { dapAn: 0 }) });
+export const blankOwn = (loai: KindId): Own => ({ loai, ...Object.fromEntries(fieldsOf(loai).map(f => [f.key, f.as === "phuong-an" ? ["", "", "", ""] : f.as === "kieu" ? "ghep" : f.as === "danh-sach" ? [] : f.as === "dung-sai" ? Array.from({ length: 4 }, () => ({ cau: "", dung: false, giai: "" })) : ""])), ...(loai === "n" && { dapAn: 0 }) });
 /** Đưa món có sẵn vào khung soạn. */
-export const ownFrom = (item: Item): Own => { const from = item as unknown as Record<string, unknown>, own: Own = { loai: item.loai }; for (const f of fieldsOf(item.loai)) own[f.key] = f.key === "lech" ? (from.lech ? String(from.lech).replace(".", ",") : "") : from[f.key] ?? (f.as === "danh-sach" ? [] : ""); if (item.loai === "n") own.dapAn = item.dapAn; return own; };
+export const ownFrom = (item: Item): Own => { const from = item as unknown as Record<string, unknown>, own: Own = { loai: item.loai }; for (const f of fieldsOf(item.loai)) own[f.key] = f.key === "lech" ? (from.lech ? String(from.lech).replace(".", ",") : "") : from[f.key] ?? (f.as === "danh-sach" ? [] : ""); if (item.loai === "n") own.dapAn = item.dapAn;
+  /* Câu tự luận nhiều ý gộp lại thành một đề, một lời giải, để thầy cô sửa trong hai ô. */
+  if (item.loai === "f") { const many = item.y.length > 1, name = (i: number) => many ? `${"abcdef"[i]}) ` : ""; own.de = [item.de, ...item.y.map((y, i) => y.hoi && `${name(i)}${y.hoi}${y.diem ? ` (${vn(y.diem)} điểm)` : ""}`)].filter(Boolean).join("\n"); own.dap = item.y.map((y, i) => `${name(i)}${y.dap}`).join("\n"); }
+  return own; };
 /** Giữ lại những ô đã khác bản gốc, để đường link ngắn. null là chưa sửa gì. */
 export function changesFrom(item: Item, id: string, own: Own): Own | null {
   const before = ownFrom(item), keys = Object.keys(own).filter(k => k !== "loai" && k !== "goc" && JSON.stringify(own[k]) !== JSON.stringify(before[k]));
   if (!keys.length) return null;
   if (keys.includes("chon") || keys.includes("dapAn")) for (const k of ["chon", "dapAn"]) if (!keys.includes(k)) keys.push(k);
+  if (own.loai === "f" && (keys.includes("de") || keys.includes("dap"))) for (const k of ["de", "dap"]) if (!keys.includes(k)) keys.push(k);
+  if (own.loai === "j" && (keys.includes("kieu") || keys.includes("dong") || keys.includes("thua"))) for (const k of ["kieu", "dong", "thua"]) if (!keys.includes(k)) keys.push(k);
   return { loai: own.loai, goc: id, ...Object.fromEntries(keys.map(k => [k, own[k]])) };
 }
 /** Những chỗ còn thiếu, nói bằng lời để thầy cô biết điền vào đâu. */
@@ -84,6 +101,7 @@ export function missing(own: Own): string[] {
     else if (f.as === "so") { const t = String(value ?? "").trim(); if (!t ? f.need : Number.isNaN(readNumber(t))) out.push(`${f.label} phải là một con số`); }
     else if (f.need && !(Array.isArray(value) ? value.length : String(value ?? "").trim())) out.push(`Chưa có ${f.label.split(",")[0].toLowerCase()}`);
   }
+  if (own.loai === "j" && Array.isArray(own.dong) && own.dong.length) { const wrong = matchProblem({ kieu: isMode(own.kieu) ? own.kieu : "ghep", dong: own.dong as string[], thua: own.thua as string[] | undefined }); if (wrong) out.push(wrong); }
   if (own.loai === "q" && !String(own.chu ?? "").trim() && !String(own.link ?? "").trim()) out.push("Cần lời dặn hoặc đường link");
   return out;
 }
@@ -93,9 +111,12 @@ export function itemOf(own: Own, original?: Item): Item | undefined {
   const base = { bai: 0, muc: "H", trang: 0, chuDe: "" }, { goc, ...fields } = own, item = { ...(original ?? base), ...fields } as Record<string, unknown>; void goc;
   if (own.loai === "n" && Array.isArray(own.chon)) { const at = Number(own.dapAn), list = own.chon as string[], kept = list.map((x, i) => [x.trim(), i] as const).filter(([x]) => x); item.chon = kept.map(([x]) => x); item.dapAn = Math.max(0, kept.findIndex(([, i]) => i === at)); }
   if (own.loai === "s") { if ("dapSo" in own) item.so = readNumber(String(own.dapSo)); if ("lech" in own || !original) item.lech = Math.abs(readNumber(String(own.lech ?? ""))) || 0; item.donVi ??= ""; }
-  for (const f of fieldsOf(own.loai)) item[f.key] ??= f.as === "danh-sach" ? [] : "";
+  if (own.loai === "f" && ("dap" in own || !original)) { item.y = [{ hoi: "", diem: 0, dap: String(own.dap ?? "") }]; delete item.dap; }
+  if (own.loai === "j") { if (!isMode(item.kieu)) item.kieu = "ghep"; if (!String(item.lenh ?? "").trim()) item.lenh = MATCH_ASK[item.kieu as MatchMode]; }
+  for (const f of fieldsOf(own.loai)) if (f.key !== "dap") item[f.key] ??= f.as === "danh-sach" ? [] : "";
   return item as unknown as Item;
 }
+const MATCH_ASK: Record<MatchMode, string> = { ghep: "Ghép mỗi ô bên trái với một thẻ cho đúng.", xep: "Xếp các thẻ theo đúng thứ tự.", nhom: "Xếp từng mục vào đúng nhóm.", dien: "Chọn từ điền vào chỗ trống." };
 const headline = (own: Own) => String(own.ten || own.cau || (Array.isArray(own.hoi) ? own.hoi[0] : own.hoi) || "").split("\n")[0].slice(0, 160);
 /** Dòng mục lục của món tự soạn, để hiện chung danh sách với món của kho. */
 export function entryOfOwn(id: string, own: Own, original?: Entry): Entry {

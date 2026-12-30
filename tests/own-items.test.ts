@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { gradeItem } from "@/lib/library/check";
 import { isDone, needOf } from "@/lib/library/gate";
 import type { Item } from "@/lib/library/items";
+import { matchOf, writePlaces } from "@/lib/library/match";
 import { readIndex, type KindId, type RawEntry } from "@/lib/library/kinds";
 import { COMMON, composeModel, isModel, MODEL_IDS, MODELS, modelsFor, stepsFor, WAYS, type Model } from "@/lib/library/models";
 import { blankOwn, canChange, changesFrom, cleanOwn, COMMON_FORMS, entryOfOwn, fieldsOf, FORMS, freshId, itemOf, missing, MORE_FORMS, ownFrom, packOwn, safeLink, unpackOwn, viewOf, type Own } from "@/lib/library/own";
@@ -53,11 +54,23 @@ test("mọi dạng soạn mới đều có mẫu trống, báo thiếu bằng l�
   assert.deepEqual([...COMMON_FORMS, ...MORE_FORMS].sort(), Object.keys(FORMS).sort());
   for (const kind of [...COMMON_FORMS, ...MORE_FORMS]) {
     const blank = blankOwn(kind); assert.ok(missing(blank).length > 0, kind);
-    const full: Own = { ...blank, ...Object.fromEntries(fieldsOf(kind).map(f => [f.key, f.as === "phuong-an" ? ["1", "2", "", ""] : f.as === "danh-sach" ? ["một", "hai"] : f.as === "dung-sai" ? ["a", "b", "c", "d"].map(cau => ({ cau, dung: true, giai: "" })) : f.as === "so" ? "2,5" : f.as === "link" ? "https://a.vn" : "chữ"])) };
+    const full: Own = { ...blank, ...Object.fromEntries(fieldsOf(kind).map(f => [f.key, f.as === "phuong-an" ? ["1", "2", "", ""] : f.as === "kieu" ? "ghep" : f.as === "danh-sach" ? (kind === "j" && f.key === "dong" ? ["Tia α = hạt nhân helium", "Tia γ = sóng điện từ"] : ["một", "hai"]) : f.as === "dung-sai" ? ["a", "b", "c", "d"].map(cau => ({ cau, dung: true, giai: "" })) : f.as === "so" ? "2,5" : f.as === "link" ? "https://a.vn" : "chữ"])) };
     assert.deepEqual(missing(full), [], kind); const item = itemOf(cleanOwn(JSON.parse(JSON.stringify(full)))!)!; assert.ok(linesOf(item).length > 0, kind); assert.ok(entryOfOwn("q001", full).title.length > 0, kind);
   }
   assert.deepEqual(missing({ ...mine, dapAn: 2 }), ["Phương án đúng đang để trống"]); assert.deepEqual(missing({ ...mine, chon: ["6", "6", "", ""] }), ["Có hai phương án giống nhau"]);
   assert.equal(freshId(["q001", "q003"]), "q002");
+});
+test("bài ghép và câu tự luận: thầy cô soạn được cả bốn kiểu, sửa món của kho không mất ý nào", () => {
+  const make = (kieu: string, dong: string[], thua: string[] = []) => ({ ...blankOwn("j"), ten: "Thử", kieu, dong, thua }) as Own, play = (own: Own) => itemOf(cleanOwn(JSON.parse(JSON.stringify(own)))!) as Extract<Item, { loai: "j" }>;
+  for (const own of [make("ghep", ["Tia α = hạt nhân helium", "E = mc² | hệ thức Einstein"], ["thẻ thừa"]), make("xep", ["một", "hai", "ba"]), make("nhom", ["tia γ = sóng", "tia α = hạt", "tia β = hạt"]), make("dien", ["Tia [α] dừng ở [giấy]."], ["nhôm"])]) {
+    assert.deepEqual(missing(own), []); const item = play(own), { right, options } = matchOf(item); assert.equal(gradeItem(item, writePlaces(right)), 1); assert.ok(item.lenh.length > 5 && options.length >= 2); assert.deepEqual(unpackOwn(packOwn({ q001: own })).q001, cleanOwn(own));
+  }
+  assert.deepEqual(matchOf(play(make("ghep", ["E = mc² | hệ thức Einstein", "A = Z + N | số khối"]))).slots, ["E = mc²", "A = Z + N"]);
+  assert.deepEqual(missing(make("ghep", ["thiếu vế", "a = b"])), ["Mỗi dòng cần đủ hai vế, ngăn bằng dấu ="]); assert.deepEqual(missing(make("dien", ["không có chỗ trống"])), ["Đặt chữ cần điền trong dấu [ ]"]);
+  const pool = (kind: string) => Object.entries(JSON.parse(readFileSync(`public/kho/${kind}1.json`, "utf8")) as Record<string, Item>)[0];
+  const [fid, essay] = pool("f"), before = ownFrom(essay); assert.equal(changesFrom(essay, fid, before), null); assert.ok(essay.loai === "f" && essay.y.every(y => String(before.de).includes(y.hoi) && String(before.dap).includes(y.dap)));
+  const edited = changesFrom(essay, fid, { ...before, dap: "Lời giải mới" })!, shown = itemOf(edited, essay) as Extract<Item, { loai: "f" }>; assert.equal(shown.y.length, 1); assert.equal(shown.y[0].dap, "Lời giải mới"); assert.ok(essay.loai === "f" && shown.de.includes(essay.y[0].hoi));
+  const [jid, set] = pool("j"), changed = changesFrom(set, jid, { ...ownFrom(set), lenh: "Câu lệnh mới" })!; assert.deepEqual(changed, { loai: "j", goc: jid, lenh: "Câu lệnh mới" }); assert.equal((itemOf(changed, set) as Extract<Item, { loai: "j" }>).lenh, "Câu lệnh mới");
 });
 test("chín kiểu dạy: bài ghép ra vừa một tiết, đủ nguồn, không bắt buộc điều gì", () => {
   assert.equal(MODEL_IDS.length, 9); assert.equal(COMMON.length, 3); assert.ok(isModel("theo-cap") && !isModel("toString") && !isModel(undefined));

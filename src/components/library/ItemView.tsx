@@ -5,13 +5,14 @@ import dynamic from "next/dynamic";
 import { Art } from "@/components/lesson/Art";
 import { Rich } from "@/components/lesson/Rich";
 import type { ArtName } from "@/data/lessons/art";
-import { chartSvg } from "@/lib/library/chart";
+import { chartSvg, plotSvg } from "@/lib/library/chart";
 import { canCheck, gradeItem, isFilled } from "@/lib/library/check";
 import { ENOUGH, playedThrough } from "@/lib/library/gate";
-import { cellText, columnDigits, sub, sup, type DataItem, type EquationItem, type Item, type NoteItem, type NuclideItem } from "@/lib/library/items";
+import { cellText, columnDigits, sub, sup, vn, type DataItem, type EquationItem, type EssayItem, type Item, type NoteItem, type NuclideItem, type Plot } from "@/lib/library/items";
 import { askedParticle, balanceText, energyText, hiddenEquation, nuclideFacts } from "@/lib/library/text";
 import { viewOf } from "@/lib/library/own";
 import styles from "./item.module.css";
+import { MatchBoard } from "./Match";
 import { ScientistCard } from "./Scientist";
 
 const SimulationView = dynamic(() => import("./SimulationView").then(m => m.SimulationView), { ssr: false, loading: () => <p>Đang mở mô phỏng…</p> });
@@ -63,6 +64,26 @@ function Equation({ item, show, value, pick }: { item: EquationItem; show: boole
       ? <><label><span>Số khối A</span><input inputMode="numeric" autoComplete="off" value={a} onChange={event => pick(`${event.target.value},${z}`)} /></label><label><span>Điện tích Z</span><input inputMode="text" autoComplete="off" value={z} onChange={event => pick(`${a},${event.target.value}`)} /></label></>
       : <label><span>Số neutron x</span><input inputMode="numeric" autoComplete="off" value={a} onChange={event => pick(event.target.value)} /></label>}</div>
     <Answer show={show}>{balanceText(item).map(text => <p key={text}>{text}</p>)}<p>{item.nho} {energyText(item.q)}</p></Answer>
+  </>;
+}
+
+/** Câu có hình hoặc đồ thị: hình một bên, câu hỏi một bên. */
+function Shown({ item, children }: { item: { hinh?: string; dt?: Plot }; children: ReactNode }) {
+  if (!item.hinh && !item.dt) return children;
+  return <div className={styles.shown}>{item.dt ? <div className={styles.chart} dangerouslySetInnerHTML={{ __html: plotSvg(item.dt) }} /> : <Art name={item.hinh as ArtName} plain wide="(max-width: 760px) 92vw, 460px" />}<div>{children}</div></div>;
+}
+/** Câu tự luận: từng ý có điểm; gợi ý mở riêng, lời giải hiện khi mở đáp án. */
+const PART = " ‖ ";
+function Essay({ item, show, mode, value, pick }: { item: EssayItem; show: boolean; mode: Mode; value?: string; pick: (value: string) => void }) {
+  const many = item.y.length > 1, mine = (value ?? "").split(PART), write = (i: number, text: string) => pick(item.y.map((_, k) => k === i ? text.replaceAll(PART.trim(), "") : mine[k] ?? "").join(PART));
+  return <>
+    {item.de && item.de.split("\n").map((line, i) => <Tale key={i}>{line}</Tale>)}
+    <ol className={styles.essay} data-many={many || undefined}>{item.y.map((y, i) => <li key={i}>
+      {y.hoi && <p><Rich text={y.hoi} />{!!y.diem && <span className={styles.points}> {vn(y.diem)} điểm</span>}</p>}
+      {y.goi && !show && mode !== "chieu" && <details><summary>Gợi ý</summary><p><Rich text={y.goi} /></p></details>}
+      {mode === "lam" && <label className={styles.write}><span className={many ? "sr-only" : undefined}>{many ? `Bài làm ý ${"abcdef"[i]}` : "Bài làm của em"}</span><textarea rows={many ? 2 : 4} maxLength={1500} value={mine[i] ?? ""} onChange={event => write(i, event.target.value)} /></label>}
+      {show && <div className={styles.why}>{y.dap.split("\n").map((line, k) => <p key={k}><Rich text={line} /></p>)}</div>}
+    </li>)}</ol>
   </>;
 }
 
@@ -120,9 +141,11 @@ const PICTURED = "mtcxgw";
 function Body({ item, mode, open: show, value, onValue, onSeen }: Props) {
   const pick = onValue ?? (() => {});
   switch (item.loai) {
-    case "n": return <Choices item={item} show={show} value={value} pick={pick} />;
-    case "d": return <TrueFalse item={item} show={show} value={value} pick={pick} />;
-    case "s": return <NumberAnswer item={item} show={show} value={value} pick={pick} />;
+    case "n": return <Shown item={item}><Choices item={item} show={show} value={value} pick={pick} /></Shown>;
+    case "d": return <Shown item={item}><TrueFalse item={item} show={show} value={value} pick={pick} /></Shown>;
+    case "s": return <Shown item={item}><NumberAnswer item={item} show={show} value={value} pick={pick} /></Shown>;
+    case "f": return <Shown item={item}><Essay item={item} show={show} mode={mode} value={value} pick={pick} /></Shown>;
+    case "j": return <><MatchBoard item={item} show={show} value={value} pick={pick} />{item.giai && <Answer show={show}><p><Rich text={item.giai} /></p></Answer>}</>;
     case "p": return <Equation item={item} show={show} value={value} pick={pick} />;
     case "h": return <NuclideCard item={item} />;
     case "b": return <DataSet item={item} show={show} mode={mode} />;
@@ -152,15 +175,15 @@ export function ItemWork({ item, art, value, first, onValue, onCheck, onSeen }: 
   if (canCheck(item)) return <>
     <ItemBody item={item} mode="lam" open={shown} value={value} onValue={next => { setShown(false); onValue(next); }} />
     <div className={styles.workBar}>{!shown && <button type="button" className={styles.check} disabled={!isFilled(item, value)} onClick={() => { if (value !== undefined && !checked) onCheck(value); setShown(true); }}>Kiểm tra</button>}
-      {shown && <p className={styles.verdict} data-state={score === 1 ? "right" : "wrong"} role="status">{score === 1 ? "Đúng rồi." : item.loai === "d" && score ? "Đúng một phần, xem lại các ý còn sai." : "Chưa đúng. Em đọc lời giải rồi làm lại một lần."}</p>}</div>
+      {shown && <p className={styles.verdict} data-state={score === 1 ? "right" : "wrong"} role="status">{score === 1 ? "Đúng rồi." : (item.loai === "d" || item.loai === "j") && score ? "Đúng một phần, xem lại các ý còn sai." : "Chưa đúng. Em đọc lời giải rồi làm lại một lần."}</p>}</div>
   </>;
   if (item.loai === "q") return <ItemBody item={item} mode="lam" open={false} onSeen={onSeen} />;
   if (item.loai === "h" || item.loai === "i" && !item.hoi) return <ItemBody item={item} mode="lam" open={false} />;
   if (item.loai === "k") return <><ItemBody item={item} mode="lam" open={shown} /><div className={styles.workBar}><button type="button" className={styles.check} onClick={() => setShown(!shown)}>{shown ? "Úp thẻ lại" : "Lật thẻ"}</button></div></>;
-  const long = item.loai === "w" || item.loai === "g", enough = (value ?? "").trim().length >= ENOUGH;
+  const long = item.loai === "w" || item.loai === "g", enough = (value ?? "").replaceAll(PART, "").trim().length >= ENOUGH, essay = item.loai === "f";
   return <>
-    <ItemBody item={item} art={art} mode="lam" open={shown} onSeen={onSeen} />
-    {!long && <label className={styles.write}><span>Ý của em</span><textarea rows={3} maxLength={1500} value={value ?? ""} onChange={event => onValue(event.target.value)} /></label>}
-    {hasAnswer(item) && item.loai !== "r" && item.loai !== "w" && <div className={styles.workBar}><button type="button" className={styles.check} disabled={!shown && !long && !enough} onClick={() => setShown(!shown)}>{shown ? "Cất gợi ý" : "Xem gợi ý"}</button>{!shown && !long && !enough && <span className={styles.small}>Viết ý của em trước, gợi ý sẽ mở ra.</span>}</div>}
+    <ItemBody item={item} art={art} mode="lam" open={shown} value={essay ? value : undefined} onValue={essay ? onValue : undefined} onSeen={onSeen} />
+    {!long && !essay && <label className={styles.write}><span>Ý của em</span><textarea rows={3} maxLength={1500} value={value ?? ""} onChange={event => onValue(event.target.value)} /></label>}
+    {hasAnswer(item) && item.loai !== "r" && item.loai !== "w" && <div className={styles.workBar}><button type="button" className={styles.check} disabled={!shown && !long && !enough} onClick={() => setShown(!shown)}>{essay ? shown ? "Cất lời giải" : "Xem lời giải" : shown ? "Cất gợi ý" : "Xem gợi ý"}</button>{!shown && !long && !enough && <span className={styles.small}>{essay ? "Viết bài làm trước, lời giải sẽ mở ra." : "Viết ý của em trước, gợi ý sẽ mở ra."}</span>}</div>}
   </>;
 }

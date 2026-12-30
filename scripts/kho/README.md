@@ -22,10 +22,17 @@ Các món cách nhau một dòng trống. Dòng đầu là `bài mức trang ch�
 | `chuyen-ke.txt` | Chuyện lịch sử | tên, `@` năm, `>` kể, `?` hỏi, `=` gợi ý |
 | `thuc-hanh.txt` | Làm thử | tên, `*` cần có, các dòng `-` bước, `?` hỏi, `=` chốt |
 | `tro-choi.txt` | Trò chơi | tên, `*` luật, các dòng `-` nội dung, `=` đáp án |
+| `tu-luan.txt` | Tự luận | tên, `>` đề, rồi từng ý: `? điểm \| câu hỏi`, `*` gợi ý, `=` lời giải có ghi điểm; `~ tinh kết quả \| phép tính` để máy tính lại |
+| `ghep.txt` | Ghép, xếp, điền | tên, `@` kiểu (`ghep`, `xep`, `nhom`, `dien`), `>` câu lệnh, các dòng `-` nội dung (hai vế ngăn bằng `\|`; bài điền đặt từ trong `[ ]`), `!` thẻ thừa, `=` lời nhắn |
 | `ra-ve.txt` | Phiếu ra về | tên, `?` hỏi, `=` thế nào là đạt |
 | `nhiem-vu.txt` | Nhiệm vụ nhóm | tên, `>` sản phẩm, các dòng `-` bước, `=` cách chấm |
 | `khai-niem.txt` | Thẻ khái niệm | mỗi dòng: `bài mức trang chủ-đề \| thuật ngữ \| nghĩa` |
 | `hinh.txt` | Hình minh hoạ | mỗi dòng: tên tệp, bài, trang, chủ đề, tên, câu hỏi khi chiếu |
+
+Câu hỏi (`n`, `ds`, `so`, `tu-luan`) kèm được hình hoặc đồ thị bằng một dòng bắt đầu bằng `~`:
+
+- `~ hinh ba-tia`: hình có sẵn trong `public/minh-hoa`.
+- `~ do t (ngày) 0..40/8 | N (10⁹ hạt) 0..8/2 | X: mu 8 8 | Y: tang 8 8 | số đo: cham 0:8 8:4.1`: hai trục, rồi các đường. `mu a T` giảm một nửa sau mỗi T, `tang a T` tăng dần tới a, `p` nối các điểm, `cham` chỉ chấm điểm. Số thập phân viết bằng dấu chấm.
 
 ## Số liệu lấy từ đâu
 

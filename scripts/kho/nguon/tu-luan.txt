@@ -1,0 +1,17 @@
+# Câu tự luận. Dòng đầu: bài mức trang chủ-đề; dòng hai: tên; “>” đề; “? điểm | câu hỏi”; “*” gợi ý; “=” lời giải; “~ tinh kết quả | phép tính”.
+
+21 H 92 tan-xa
+Từ đốm sáng tới hạt nhân
+> Trong thí nghiệm tán xạ, đa số hạt α đi thẳng qua lá vàng, một số ít lệch hướng, cỡ một phần vạn số hạt bật ngược trở lại.
+? 0,5 | Kết quả nào cho thấy phần lớn nguyên tử là khoảng trống? Vì sao?
+* Nghĩ xem hạt α sẽ ra sao nếu trên đường đi có nhiều vật cản.
+= Đa số hạt α đi thẳng, nghĩa là trên đường đi chúng không gặp vật cản đáng kể (0,25).
+= Vậy phần lớn thể tích nguyên tử là khoảng trống (0,25).
+? 0,5 | Kết quả nào cho thấy điện tích dương tập trung ở một vùng rất nhỏ? Vì sao?
+* Hạt α mang điện dương. Muốn hất ngược nó phải có lực đẩy rất lớn.
+= Có hạt α bật ngược, tức là chịu lực đẩy tĩnh điện rất lớn, nên phải tới rất gần một vùng tích điện dương mạnh (0,25).
+= Chỉ một phần vạn số hạt bật ngược nên vùng ấy phải rất nhỏ (0,25).
+? 0,5 | Vì sao phải hút hết không khí trong buồng thí nghiệm?
+* Trong không khí hạt α chỉ đi được vài xentimét.
+= Hạt α va chạm và ion hoá các phân tử khí nên mất năng lượng, chỉ đi được vài xentimét (0,25).
+= Có chân không thì hạt α mới tới được lá vàng và màn, và mọi độ lệch đều do lá vàng (0,25).

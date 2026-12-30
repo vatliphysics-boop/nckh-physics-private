@@ -55,9 +55,9 @@ const nhaKhoaHoc = () => JSON.parse(nguon("nha-khoa-hoc.json")).sort((a, b) => a
 const doanPhim = () => { try { return JSON.parse(nguon("doan-phim.json")); } catch { return []; } };
 
 /** Dòng chữ nhỏ dưới tên món trong mục lục. */
-const VE = { t: m => m.ke, l: m => m.baiLam[0], m: m => m.hoi, v: m => m.ungHo, c: m => m.ke, x: m => `Cần: ${m.canCo}`, g: m => m.cach, r: m => m.hoi[0], w: m => m.sanPham, k: m => m.nghia, h: m => `${m.z} proton, ${m.a - m.z} neutron. ${m.ben ? "Bền." : `Chu kì ${m.chuKi}.`}`, b: m => m.cot.join(", "), i: m => m.hoi, a: m => m.hoi, o: m => m.hoi, y: m => `${m.nam}. ${m.viec}`, d: m => m.y[0].cau };
+const VE = { t: m => m.ke, l: m => m.baiLam[0], m: m => m.hoi, v: m => m.ungHo, c: m => m.ke, x: m => `Cần: ${m.canCo}`, g: m => m.cach, r: m => m.hoi[0], w: m => m.sanPham, k: m => m.nghia, h: m => `${m.z} proton, ${m.a - m.z} neutron. ${m.ben ? "Bền." : `Chu kì ${m.chuKi}.`}`, b: m => m.cot.join(", "), i: m => m.hoi, a: m => m.hoi, o: m => m.hoi, y: m => `${m.nam}. ${m.viec}`, d: m => m.y[0].cau, f: m => m.de.split("\n")[0] || m.y[0].hoi, j: m => m.lenh };
 export function dungKho() {
-  const moi = [...D.nhieuLuaChon(), ...D.dungSai(), ...D.traLoiNgan(), ...D.tinhHuong(), ...D.timLoi(), ...D.khoiDong(), ...D.tranhLuan(), ...D.chuyenKe(), ...D.thucHanh(), ...D.troChoi(), ...D.raVe(), ...D.nhiemVu(), ...D.theKhaiNiem(), ...JSON.parse(nguon("hat-nhan.json")), ...phuongTrinh(), ...boSoLieu(), ...hinhAnh(), ...moPhong(), ...nhaKhoaHoc(), ...doanPhim(), ...cauCu()];
+  const moi = [...D.nhieuLuaChon(), ...D.dungSai(), ...D.traLoiNgan(), ...D.tinhHuong(), ...D.timLoi(), ...D.khoiDong(), ...D.tranhLuan(), ...D.chuyenKe(), ...D.thucHanh(), ...D.troChoi(), ...D.tuLuan(), ...D.ghep(), ...D.raVe(), ...D.nhiemVu(), ...D.theKhaiNiem(), ...JSON.parse(nguon("hat-nhan.json")), ...phuongTrinh(), ...boSoLieu(), ...hinhAnh(), ...moPhong(), ...nhaKhoaHoc(), ...doanPhim(), ...cauCu()];
   const dem = {}, tep = {}, mucLuc = [], trongBai = [];
   for (const m of moi) {
     if (!TOPICS[m.chuDe]) throw new Error(`chủ đề lạ “${m.chuDe}”: ${m.ten ?? m.cau}`);
@@ -75,7 +75,7 @@ export function dungKho() {
     if (x.href.startsWith("/hoc-lieu/mo-phong/")) { dem[o]--; continue; }
     mucLuc.push([`${o}${String(n).padStart(2, "0")}`, "", "", x.art, x.title, ngan(x.about, 130), x.href, x.kind]);
   }
-  const cauHoi = Object.entries(tep).filter(([o]) => "nds".includes(o[0])).flatMap(([, mon]) => Object.entries(mon)).filter(([id]) => Number(id.slice(2)) < 900).map(([id, m]) => ({ id, ...m }));
+  const cauHoi = Object.entries(tep).filter(([o]) => "nds".includes(o[0])).flatMap(([, mon]) => Object.entries(mon)).filter(([id, m]) => Number(id.slice(2)) < 900 && !m.hinh && !m.dt).map(([id, m]) => ({ id, ...m }));
   return { tep, mucLuc, trongBai, cauHoi };
 }
 export function ghi() {

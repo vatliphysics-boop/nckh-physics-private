@@ -6,7 +6,7 @@ import { viewOf } from "./own";
 /** Việc học sinh phải làm ở một món thì nút Tiếp mới hiện: mở trang, xem hết đoạn hình, bấm Kiểm tra, viết vài dòng. null là món chỉ để đọc. */
 export type Need = "mo" | "xem" | "xem-link" | "kiem-tra" | "viet" | null;
 /** Các dạng có ô “Ý của em”. Thẻ hạt nhân, thẻ khái niệm chỉ đọc; trò chơi và nhiệm vụ nhóm làm chung ngoài màn hình. */
-const WRITTEN = "tlmvcxroby";
+const WRITTEN = "tlmvcxrobyf";
 export const ENOUGH = 10;
 export function needOf(entry: { href?: Entry["href"] } | undefined, item: Item | undefined): Need {
   if (entry?.href) return "mo";

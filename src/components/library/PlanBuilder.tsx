@@ -7,8 +7,7 @@ import { Art } from "@/components/lesson/Art";
 import { Rich } from "@/components/lesson/Rich";
 import { QrCode } from "@/components/teacher/QrCode";
 import teacher from "@/components/teacher/teacher.module.css";
-import { artSrc, COVER, type ArtName } from "@/data/lessons/art";
-import { chartSvg } from "@/lib/library/chart";
+import { COVER } from "@/data/lessons/art";
 import type { Item } from "@/lib/library/items";
 import { KINDS, type Entry } from "@/lib/library/kinds";
 import { composeModel, isModel, MODEL_IDS, MODELS, type ModelId, type ModelStep } from "@/lib/library/models";
@@ -19,6 +18,7 @@ import { STAGES, type LessonCode, type Stage } from "@/lib/lesson/types";
 import { createWordDownload, startWordDownload } from "@/lib/word-download";
 import { basket, useBasket } from "./basket";
 import { toPng } from "./download";
+import { pictureOf } from "./picture";
 import { ItemDialog } from "./ItemDialog";
 import { nuclideArt } from "./ItemView";
 import { Face } from "./Library";
@@ -49,8 +49,8 @@ export function PlanBuilder() {
       const [{ Packer }, { planDocx }, items] = await Promise.all([import("docx"), import("@/lib/library/plan-docx"), loadPicks(picks)]), sheets = new Map<string, Sheet>();
       for (const pick of picks) {
         const entry = entryOfPick(pick); if (!entry) continue;
-        const item = items[pick.id], source = item?.loai === "i" ? artSrc(item.hinh as ArtName) : item?.loai === "h" ? nuclideArt(item) : item?.loai === "y" ? `/kho/anh-dong/${item.ma}.webp` : item?.loai === "b" && item.ve ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(chartSvg({ cot: item.cot, hang: item.hang, ve: item.ve }, { points: forTeacher, name: item.ten }))}` : "";
-        const image = source ? await toPng(source, item?.loai === "b" ? 1520 : undefined).then(async x => ({ data: await x.blob.arrayBuffer(), width: x.width, height: x.height }), () => undefined) : undefined;
+        const item = items[pick.id], from = pictureOf(item, forTeacher);
+        const image = from ? await toPng(from.src, from.wide).then(async x => ({ data: await x.blob.arrayBuffer(), width: x.width, height: x.height }), () => undefined) : undefined;
         sheets.set(pick.id, { entry, item, minutes: pick.minutes, picture: image });
       }
       startWordDownload(await createWordDownload(await Packer.toBlob(await planDocx(plan, sheets, forTeacher, origin)), forTeacher ? "Bai-day-ban-giao-vien.docx" : "Phieu-hoc-tap.docx"));

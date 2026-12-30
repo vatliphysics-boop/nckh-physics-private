@@ -37,6 +37,7 @@ export async function planDocx(plan: Plan, sheets: Map<string, Sheet>, teacher: 
     if (!teacher) { if (title) out.push(p(head, { bold: true, before: 160, after: 40, keep: true })); else { const first = given.shift()!; out.push(new Paragraph({ keepNext: true, spacing: { before: 160, after: 60, line: 276 }, children: [...runs(`${number}. `, { bold: true }), ...runs(first.text)] })); } }
     if (item.loai === "h" && image) out.push(picture(image, 4));
     if ((item.loai === "i" || item.loai === "y") && image) out.push(picture(image, 12));
+    if ("ndsf".includes(item.loai) && image) out.push(picture(image, 10));
     if (item.loai === "b") {
       const digits = item.cot.map((_, c) => columnDigits(item.hang.map(row => row[c]))), size = Math.min(WIDE / item.cot.length, item.cot.length === 2 ? 6 : 5.5), widths = item.cot.map(() => size);
       out.push(p(item.nguon, { italics: true, size: 23, after: 60 }));
@@ -46,7 +47,7 @@ export async function planDocx(plan: Plan, sheets: Map<string, Sheet>, teacher: 
     } else for (const [i, l] of given.entries()) {
       /* Bốn phương án không để rớt sang trang khác với câu hỏi. */
       if (l.as === "write") { if (!teacher) out.push(write()); }
-      else out.push(p(l.as === "list" ? `– ${l.text}` : !teacher && item.loai === "d" && l.as === "option" ? `${l.text}  (Đ / S)` : l.text, { keep: "nd".includes(item.loai) && i < given.length - 1, bold: l.as === "head", center: l.as === "head", indent: l.as === "option" || l.as === "list" ? .6 : 0, after: 50, italics: l.as === "note" }));
+      else out.push(p(l.as === "list" ? `– ${l.text}` : !teacher && item.loai === "d" && l.as === "option" ? `${l.text}  (Đ / S)` : l.text, { keep: "ndj".includes(item.loai) && i < given.length - 1, bold: l.as === "head", center: l.as === "head", indent: l.as === "option" || l.as === "list" ? .6 : 0, after: 50, italics: l.as === "note" }));
     }
     if (teacher && answers.length) out.push(boxed(answers), p("", { size: 10, after: 40 }));
     return out;

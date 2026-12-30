@@ -1,4 +1,4 @@
-import { cellText, vn } from "./items";
+import { cellText, vn, type Plot } from "./items";
 
 /** Đồ thị của các bộ số liệu, trả về chuỗi SVG để vừa chiếu trên web, vừa tải về dán vào bài soạn. */
 export type ChartSpec = { cot: string[]; hang: (string | number)[][]; ve: { x: number; y: number | number[]; kieu: "diem" | "cot" | "duong"; loga?: boolean } };
@@ -49,6 +49,24 @@ export function chartSvg(spec: ChartSpec, { points = true, name = "" }: { points
     text((left + W - right) / 2, H - 12, spec.cot[spec.ve.x], { fill: INK, size: 16 }); if (!many) text(20, (top + H - foot) / 2, spec.cot[ys[0]], { fill: INK, size: 16, turn: true });
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${r(H)}" role="img" aria-label="${safe(name || "Đồ thị").replace(/"/g, "&quot;")}" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif">${body.join("")}</svg>`;
+}
+/** Đồ thị nhỏ của câu hỏi: đường cong trơn tính từ công thức, hoặc các điểm đo. Lưới đủ thưa để đọc được số. */
+export function plotSvg(plot: Plot, name = "") {
+  const W = 760, H = 430, left = 84, right = 28, top = 26, foot = 62, body: string[] = [], X = (v: number) => left + (W - left - right) * v / plot.xm, Y = (v: number) => H - foot - (H - foot - top) * v / plot.ym;
+  const text = (x: number, y: number, t: string, { size = 16, anchor = "middle", fill = SOFT, bold = false, turn = false } = {}) => body.push(`<text x="${r(x)}" y="${r(y)}" font-size="${size}" text-anchor="${anchor}" fill="${fill}"${bold ? ' font-weight="700"' : ""}${turn ? ` transform="rotate(-90 ${r(x)} ${r(y)})"` : ""}>${safe(t)}</text>`);
+  const steps = (max: number, step: number) => Array.from({ length: Math.round(max / step) + 1 }, (_, i) => Number((i * step).toPrecision(12)));
+  for (const t of steps(plot.ym, plot.yb)) { body.push(`<path d="M${left} ${r(Y(t))}H${W - right}" stroke="${GRID}" stroke-width="1.2"/>`); text(left - 10, Y(t) + 5, vn(t), { anchor: "end" }); }
+  for (const t of steps(plot.xm, plot.xb)) { body.push(`<path d="M${r(X(t))} ${top}V${H - foot}" stroke="${GRID}" stroke-width="1.2"/>`); text(X(t), H - foot + 23, vn(t)); }
+  body.push(`<path d="M${left} ${top}V${H - foot}H${W - right}" fill="none" stroke="${INK}" stroke-width="2"/>`);
+  plot.d.forEach((curve, s) => {
+    const color = SERIES[s % SERIES.length], at = (x: number) => curve.mu ? curve.mu[0] * 2 ** (-x / curve.mu[1]) : curve.tang![0] * (1 - 2 ** (-x / curve.tang![1])), line = curve.p ?? Array.from({ length: 97 }, (_, i): [number, number] => [plot.xm * i / 96, at(plot.xm * i / 96)]);
+    if (!curve.cham) body.push(`<path d="${line.map(([x, y], i) => `${i ? "L" : "M"}${r(X(x))} ${r(Y(y))}`).join("")}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linejoin="round"${s ? ` stroke-dasharray="${s === 1 ? "11 7" : "3 6"}"` : ""}/>`);
+    if (curve.cham) for (const [x, y] of line) body.push(mark(s, X(x), Y(y), color));
+    /* Tên đường đặt ở chỗ các đường tách xa nhau, trên nền trắng để không lẫn với lưới. */
+    if (curve.t) { const k = Math.round((line.length - 1) * (curve.p ? .55 : .24 + .17 * s)), [x, y] = line[k], tx = X(x) + 15, ty = Y(y) - 13; body.push(`<rect x="${r(tx - 5)}" y="${r(ty - 16)}" width="${curve.t.length * 9.6 + 10}" height="22" rx="4" fill="#fff" opacity=".9"/>`); text(tx, ty, curve.t, { anchor: "start", fill: color, bold: true, size: 17 }); }
+  });
+  text((left + W - right) / 2, H - 12, plot.x, { fill: INK, size: 17 }); text(20, (top + H - foot) / 2, plot.y, { fill: INK, size: 17, turn: true });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${safe(name || `Đồ thị ${plot.y} theo ${plot.x}`).replace(/"/g, "&quot;")}" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${body.join("")}</svg>`;
 }
 /** Tệp CSV mở được bằng Excel tiếng Việt: dấu chấm phẩy ngăn cột, dấu phẩy thập phân, có BOM để không lỗi chữ. */
 export const csvOf = (item: { cot: string[]; hang: (string | number)[][] }) => "\uFEFF" + [item.cot, ...item.hang].map(row => row.map(v => { const t = typeof v === "number" ? String(v).replace(".", ",") : v; return /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; }).join(";")).join("\r\n");

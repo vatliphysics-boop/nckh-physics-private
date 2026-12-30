@@ -1,0 +1,46 @@
+# Bài ghép, xếp, điền. Dòng đầu: bài mức trang chủ-đề; dòng hai: tên; “@” kiểu; “>” câu lệnh; “-” nội dung; “!” thẻ thừa; “=” lời nhắn.
+
+21 B 93 cau-tao
+Ghép hạt với điện tích của nó
+@ ghep
+> Ghép mỗi hạt với điện tích của nó.
+- Proton | +e
+- Neutron | 0
+- Electron | –e
+- Hạt α | +2e
+- Hạt nhân vàng ¹⁹⁷₇₉Au | +79e
+! +197e
+= Điện tích hạt nhân bằng số proton nhân với e. Số khối không cho biết điện tích.
+
+21 H 91 mo-hinh
+Con đường tới mô hình nguyên tử
+@ xep
+> Xếp các bước theo đúng thứ tự thời gian.
+- Thomson tìm ra electron
+- Thomson nêu mô hình bánh ngọt có mận khô
+- Geiger và Marsden đếm thấy hạt α bật ngược
+- Rutherford nêu mô hình có hạt nhân ở giữa
+- Chadwick tìm ra neutron
+= Các năm lần lượt là 1897, 1904, 1909, 1911 và 1932.
+
+21 H 92 mo-hinh
+Của Thomson hay của Rutherford?
+@ nhom
+> Mỗi ý thuộc mô hình nào?
+- Điện tích dương trải đều khắp nguyên tử | Thomson
+- Phần lớn nguyên tử là khoảng trống | Rutherford
+- Electron nằm lấm tấm như mận khô trong bánh | Thomson
+- Điện tích dương dồn vào một vùng rất nhỏ | Rutherford
+- Nguyên tử có electron mang điện âm | Cả hai
+- Nguyên tử trung hoà về điện | Cả hai
+= Hai mô hình khác nhau ở chỗ điện tích dương nằm ở đâu.
+
+21 B 93 cau-tao
+Điền cho đủ câu về hạt nhân
+@ dien
+> Chọn từ điền vào chỗ trống.
+- Hạt nhân gồm hai loại hạt là [proton] và [neutron], gọi chung là [nucleon].
+- Số [proton] cho biết đó là nguyên tố nào. Tổng số hai loại hạt gọi là số [khối].
+! electron
+! hiệu nguyên tử
+= Z là số proton, cũng là số hiệu nguyên tử. A là số khối.

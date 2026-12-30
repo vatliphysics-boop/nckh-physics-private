@@ -28,7 +28,7 @@ const byStep = (list: Entry[], model: ModelId | "") => { if (!model) return list
 const WHEN = { truoc: "Ở nhà", trong: "Trên lớp", sau: "Sau giờ" };
 const SHELF_IDS = Object.keys(SHELVES) as Shelf[], STEP = 24;
 /** Món chữ: mặt thẻ in luôn câu hỏi, đọc lướt là chọn được. */
-const TEXT_KINDS = "ndslrpk";
+const TEXT_KINDS = "ndslrpkfj";
 type Filter = { bai: string; loai: string; kieu: string; buoc: string; dang: string; muc: string; "chu-de": string; tim: string; "tat-ca": string; mon: string };
 const NAMES = ["bai", "loai", "kieu", "buoc", "dang", "muc", "chu-de", "tim", "tat-ca", "mon"] as const;
 const url = (filter: Partial<Filter>) => { const query = new URLSearchParams(NAMES.flatMap(name => filter[name] ? [[name, filter[name]]] : [])).toString(); return query ? `/hoc-lieu?${query}` : "/hoc-lieu"; };
