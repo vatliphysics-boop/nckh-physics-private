@@ -1,0 +1,76 @@
+# Mỗi lần gộp vào trang chính (main), GitHub tự dựng web, đưa lên GitHub Pages rồi kiểm từng trang, từng tệp.
+# Chủ kho bật một lần: Settings → Pages → Source → GitHub Actions.
+name: Đưa web lên mạng
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: web
+  cancel-in-progress: false
+jobs:
+  cua:
+    name: Xem Pages đã bật chưa
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: write
+    outputs:
+      bat: ${{ steps.pages.outcome == 'success' }}
+      goc: ${{ steps.pages.outputs.base_path }}
+    steps:
+      - id: pages
+        uses: actions/configure-pages@v6
+        continue-on-error: true
+      - if: steps.pages.outcome != 'success'
+        run: echo "::notice::Chưa bật Pages nên chưa đưa web lên. Mở Settings, Pages, ở ô Source chọn GitHub Actions, rồi chạy lại quy trình này."
+  dung:
+    name: Dựng web
+    needs: cua
+    if: needs.cua.outputs.bat == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Kiểm học liệu và tài liệu trước khi đưa lên
+        run: node --experimental-strip-types --import ./scripts/test-resolver.mjs --test tests/deploy-files.test.ts tests/web-tinh.test.ts tests/teacher-files.test.ts tests/library.test.ts tests/lesson-content.test.ts
+      - run: node scripts/web-tinh/dung.mjs --goc "${{ needs.cua.outputs.goc }}"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+  len-mang:
+    name: Đưa lên mạng
+    needs: dung
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
+  kiem:
+    name: Mở thử từng trang
+    needs: len-mang
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node scripts/web-tinh/kiem.mjs "${{ needs.len-mang.outputs.url }}"

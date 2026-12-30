@@ -20,6 +20,7 @@ import { clock, partAt, PartList, Talk, type Part } from "./Talk";
 import { useDraft, type WorkApi } from "./work";
 import styles from "./lesson.module.css";
 import talk from "./talk.module.css";
+import { tuGoc } from "@/lib/goc-web";
 
 const PhysicsActivity = dynamic(() => import("@/components/physics/FixedPhysicsActivityRenderer").then(m => m.FixedPhysicsActivityRenderer), {
   ssr: false,
@@ -99,7 +100,7 @@ export function VideoBlock({ block, work, code, free }: Props<"video"> & { /** T
   async function openText() {
     if (cues) { setCues(null); return; }
     try {
-      const response = await fetch(block.captions);
+      const response = await fetch(tuGoc(block.captions));
       if (!response.ok) throw new Error();
       setCues(parseCaptions(await response.text()));
       setMessage("");

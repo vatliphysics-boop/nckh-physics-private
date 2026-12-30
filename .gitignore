@@ -172,3 +172,6 @@ venv/
 /BAI_BAO_KHOA_HOC_CAP_NHAT_HOC_LIEU.docx
 /docs/templates/BAO_KHOA_HOC_DANG_KHOI.docx
 /ĐÃ SỬA - NCKH.docx
+
+# Bản chép tạm khi dựng web cho GitHub Pages
+/.web-tinh-*

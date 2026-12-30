@@ -43,7 +43,7 @@
 .stages a { display: flex; flex-direction: column; justify-content: center; min-height: 56px; padding: 6px 10px; border: 2px solid var(--border); border-radius: 12px; font-weight: 600; font-size: 1rem; line-height: 1.25; }
 .stages a small { font-weight: 400; font-size: .875rem; color: var(--text-muted); }
 .stages a:hover { border-color: var(--text-primary); background: var(--gamma-soft); }
-.extra a { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; height: 100%; min-height: 220px; padding: 24px; border: 2px solid var(--text-primary); border-radius: 20px; background: var(--gamma-glow) url("/minh-hoa/nv-khoa-hoc.webp") no-repeat 50% 0 / auto 66%; transition: transform .16s ease, box-shadow .16s ease; }
+.extra a { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; height: 100%; min-height: 220px; padding: 24px; border: 2px solid var(--text-primary); border-radius: 20px; background: var(--gamma-glow) url("../../../public/minh-hoa/nv-khoa-hoc.webp") no-repeat 50% 0 / auto 66%; transition: transform .16s ease, box-shadow .16s ease; }
 .extra a:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0 var(--text-primary); }
 /* Trang Bài học có hai lối đi thêm nằm chồng nhau trong ô thứ sáu. */
 .pair { display: grid; gap: 14px; height: 100%; }

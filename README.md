@@ -22,7 +22,25 @@ Giáo viên và học sinh không cần tài khoản. Cách dùng web gói trong
 | Bảng tra nhanh và cuốn hướng dẫn sử dụng web | `scripts/huong-dan`, bản Word ở `docs/huong-dan` |
 | Đoạn mã nhận bài vào Google Sheet | `public/giao-vien/nop-bai.gs` |
 
-## Đưa web lên mạng bằng Vercel
+## Đưa web lên mạng
+
+Web đặt trên GitHub Pages, ngay trong kho này: miễn phí, không cần tài khoản nào khác.
+
+1. Chủ kho làm một lần: mở **Settings**, **Pages**, ở ô **Source** chọn **GitHub Actions**.
+2. Từ đó, mỗi lần nhánh `main` thay đổi, GitHub tự dựng web, đưa lên, rồi mở thử từng trang và từng tệp. Xem tiến trình ở thẻ **Actions**, khoảng năm phút là xong.
+
+Địa chỉ: <https://vatliphysics-boop.github.io/nckh-physics-private/>. Phần cuối là tên kho; đổi tên kho thì địa chỉ đổi theo, web vẫn chạy.
+
+| Cần biết | |
+|---|---|
+| Web có thể tắt | Gói GitHub miễn phí chỉ chạy Pages cho kho công khai. Chuyển kho sang riêng tư thì web tắt |
+| Trợ lí Hỏi gợi ý | Dùng gợi ý soạn sẵn. Nơi này không có máy chủ nên không gọi AI trả lời tự do |
+| Giới hạn | Cả web tối đa 1 GB, đang khoảng 360 MB. Khoảng 100 GB dữ liệu mỗi tháng; xem trọn năm phim bản nhẹ hết khoảng 30 MB |
+| Chạy thử trên máy | `node scripts/web-tinh/dung.mjs --goc /nckh-physics-private`, rồi `node scripts/web-tinh/phuc-vu.mjs` |
+
+### Cách khác: Vercel
+
+Địa chỉ ngắn hơn, đổi lại phải có tài khoản Vercel.
 
 1. Mở [vercel.com/new](https://vercel.com/new), chọn đăng nhập bằng GitHub, dùng đúng tài khoản đang giữ kho này. Hỏi gói thì chọn **Hobby** (miễn phí, dành cho việc không thu tiền).
 2. Lần đầu, Vercel xin quyền vào GitHub: chọn **Only select repositories**, chọn `nckh-physics-private`, rồi bấm **Install**.
@@ -38,7 +56,7 @@ Giáo viên và học sinh không cần tài khoản. Cách dùng web gói trong
 | Mở địa chỉ ngắn mà bị đòi đăng nhập Vercel | Trong dự án, vào **Settings**, **Deployment Protection**, tắt **Vercel Authentication** |
 | Báo người viết commit không có quyền | Mở một tệp trên GitHub bằng tài khoản của mình, sửa một chữ, bấm Commit. Vercel dựng lại từ commit đó |
 
-Nối xong thì mỗi lần nhánh `main` thay đổi, web tự cập nhật. Nhánh khác có địa chỉ xem trước riêng. Gói miễn phí cho 100 GB dữ liệu mỗi tháng; xem trọn năm phim bản nhẹ hết khoảng 30 MB. Đã dựng thử sạch với Node 22, 24 và 26.
+Nối xong thì mỗi lần nhánh `main` thay đổi, web tự cập nhật. Đã dựng thử sạch với Node 22, 24 và 26.
 
 ## Chạy trên máy
 
