@@ -89,7 +89,7 @@ Lực giữ các nucleon ở cạnh nhau trong hạt nhân là
 B 98 luc-hat-nhan
 Lực hạt nhân chỉ tác dụng đáng kể khi các nucleon cách nhau
 + một khoảng không quá kích thước hạt nhân
-- một khoảng bằng kích thước nguyên tử
+- một khoảng cỡ kích thước của cả nguyên tử
 - bất kì khoảng nào trong chân không
 - xa hơn kích thước của phân tử
 = Bán kính tác dụng của lực hạt nhân cỡ 10⁻¹⁵ m.
@@ -122,7 +122,7 @@ B 100 hut-khoi
 Trong hệ thức E = mc², c là
 + tốc độ ánh sáng trong chân không
 - nhiệt dung riêng của chất
-- tốc độ của vật đang xét
+- tốc độ chuyển động của vật đang xét
 - hằng số phóng xạ
 = c ≈ 3·10⁸ m/s nên một khối lượng nhỏ ứng với năng lượng rất lớn.
 
@@ -194,7 +194,7 @@ V 98 lien-ket
 Năng lượng liên kết của ¹²₆C là 92,2 MeV, của ⁴₂He là 28,3 MeV. So với helium-4, carbon-12
 + bền vững hơn, vì 7,68 lớn hơn 7,07 MeV/nucleon
 - bền vững hơn, vì 92,2 MeV lớn hơn 28,3 MeV
-- kém bền vững hơn, vì có nhiều nucleon hơn
+- kém bền vững hơn, vì có nhiều nucleon hơn hẳn
 - bền vững như nhau, vì cùng là hạt nhân nhẹ
 = Phải chia cho số khối: 92,2 : 12 = 7,68; 28,3 : 4 = 7,07 MeV/nucleon.
 
@@ -225,7 +225,7 @@ Người làm thí nghiệm bắn neutron chậm vào uranium và phát hiện h
 B 101 phan-hach
 Trước khi vỡ, hạt nhân ²³⁵₉₂U phải
 + hấp thụ một neutron và chuyển sang trạng thái kích thích
-- phát ra một hạt α rồi biến thành hạt nhân thorium
+- phát ra một hạt α rồi biến thành hạt nhân của thorium
 - mất hết electron ở lớp vỏ vì bị nung nóng rất mạnh
 - va chạm với một hạt nhân uranium khác bay rất nhanh
 = Hạt nhân ²³⁶₉₂U ở trạng thái kích thích bị biến dạng rồi vỡ ra.
@@ -282,7 +282,7 @@ H 102 tong-hop
 Vì sao phản ứng tổng hợp hạt nhân cần nhiệt độ rất cao?
 + Để hạt nhân đủ động năng thắng lực đẩy tĩnh điện
 - Để làm yếu lực hạt nhân giữa các nucleon
-- Để proton trong hạt nhân biến thành neutron
+- Để proton trong hạt nhân biến thành neutron nhanh hơn
 - Để khối lượng nghỉ của các hạt nhân tăng lên
 = Hai hạt nhân cùng mang điện dương phải tới rất gần nhau thì lực hạt nhân mới phát huy tác dụng.
 

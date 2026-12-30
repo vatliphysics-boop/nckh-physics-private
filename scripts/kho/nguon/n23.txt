@@ -282,7 +282,7 @@ V 109 do-phong-xa
 Chu kì bán rã của technetium-99m là 6,0 giờ. Hằng số phóng xạ của nó khoảng
 + 3,2·10⁻⁵ s⁻¹
 - 0,12 s⁻¹
-- 1,2·10⁻¹ s⁻¹
+- 4,6·10⁻⁵ s⁻¹
 - 1,9·10⁻³ s⁻¹
 = T = 6,0 × 3 600 = 21 600 s. λ = 0,693 : 21 600 ≈ 3,2·10⁻⁵ s⁻¹.
 
@@ -329,7 +329,7 @@ Ba nguyên tắc an toàn phóng xạ là giữ khoảng cách, dùng tấm ch�
 H 110 an-toan
 Nguồn phát tia α nguy hiểm nhất khi
 + lọt vào trong cơ thể qua ăn uống hoặc hít thở
-- để cách người vài mét trong phòng rộng
+- để cách người vài mét trong một phòng rộng rãi
 - được đặt trong một hộp kín bằng giấy bìa
 - được cất trong hầm sâu cách li nguồn nước
 = Tia α đâm xuyên kém nhưng ion hoá rất mạnh, phá huỷ tế bào ở ngay cạnh nguồn.
@@ -370,7 +370,7 @@ H 106 ba-tia
 Vì sao ở phân rã β người ta nói có thêm hạt neutrino hoặc phản neutrino?
 + Để năng lượng và động lượng vẫn được bảo toàn
 - Để tổng số khối của hai vế bằng nhau
-- Để tổng điện tích của hai vế bằng nhau
+- Để tổng điện tích của hai vế phương trình bằng nhau
 - Để electron có thêm khối lượng nghỉ
 = Hạt này không mang điện, khối lượng nghỉ vô cùng nhỏ nên không làm thay đổi A và Z ở hai vế.
 

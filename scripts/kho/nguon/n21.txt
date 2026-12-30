@@ -34,7 +34,7 @@ H 92 tan-xa
 Tần suất đốm sáng ở vị trí hạt α bật ngược chỉ cỡ 10⁻⁴ lần so với vị trí đi thẳng. Điều đó cho thấy
 + hạt nhân chiếm phần rất nhỏ của nguyên tử
 - lá vàng có nhiều lỗ thủng nhỏ
-- hạt α có khối lượng rất nhỏ
+- hạt α có khối lượng nhỏ hơn hạt nhân vàng
 - nguyên tử vàng có rất ít electron
 = Chỉ những hạt α tình cờ tới rất sát hạt nhân mới bật ngược, nên vùng mang điện dương phải rất nhỏ.
 

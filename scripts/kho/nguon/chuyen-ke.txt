@@ -85,7 +85,7 @@ Mượn chữ của sinh học
 22 H 101 phan-hach
 Lò phản ứng dưới khán đài
 @ 1942
-> Ngày 2 tháng 12 năm 1942, dưới khán đài sân vận động của Đại học Chicago, nhóm của Enrico Fermi rút từ từ thanh điều khiển ra khỏi khối than chì xếp xen uranium. Máy đếm kêu nhanh dần rồi thành một tiếng rít liền. Phản ứng dây chuyền có điều khiển đầu tiên chạy được khoảng 28 phút thì Fermi cho dừng.
+> Ngày 2 tháng 12 năm 1942, dưới khán đài sân vận động của Đại học Chicago, nhóm của Enrico Fermi rút từ từ thanh điều khiển ra khỏi khối than chì xếp xen uranium. Máy đếm kêu nhanh dần rồi thành một tiếng rít liền. Phản ứng dây chuyền có điều khiển đầu tiên chạy chưa đầy nửa giờ thì Fermi cho dừng.
 ? Than chì trong lò có tác dụng gì? Thanh điều khiển có tác dụng gì?
 = Than chì làm neutron chậm lại để dễ gây phân hạch. Thanh điều khiển hấp thụ neutron để giữ hoặc tắt phản ứng.
 

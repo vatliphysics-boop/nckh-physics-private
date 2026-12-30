@@ -247,7 +247,7 @@ Mẩu than trong hang
 > Nhà khảo cổ tìm thấy than củi trong hang. Máy đếm ghi 78 xung mỗi phút, trong đó phông nền 30. Than mới cùng khối lượng cho 222 xung mỗi phút trên cùng máy. T = 5 730 năm.
 ? Tính tuổi của mẩu than.
 ? Nếu quên trừ phông nền thì kết quả lệch bao nhiêu?
-= Trừ phông: 48 so với 192, còn 1/4 nên t = 2 × 5 730 = 11 460 năm. Quên trừ: 78/222 = 0,351, t ≈ 8 650 năm, trẻ hơn thật gần 2 800 năm.
+= Trừ phông: 48 so với 192, còn 1/4 nên t = 2 × 5 730 = 11 460 năm. Quên trừ: 78/222 = 0,351, t ≈ 8 650 năm, trẻ hơn thật khoảng 2 800 năm.
 
 25 H 121 so-lieu
 Điểm lạc đàn

@@ -73,4 +73,8 @@ test("chín kiểu dạy: bài ghép ra vừa một tiết, đủ nguồn, khôn
   for (const e of entries.filter(e => !"eu".includes(e.kind))) assert.ok(modelsFor(e).length > 0, e.id);
   for (const [kind, ways] of Object.entries(WAYS)) for (const id of Object.keys(ways!)) assert.ok(isModel(id), `${kind} ${id}`);
   assert.ok(stepsFor(entries.find(e => e.kind === "n" && e.level === "H")!, "theo-cap").length <= 1);
+  /* Bộ lọc “Kiểu dạy” của kho: bước nào ở bài nào cũng phải có món, và dạng món nào có lời chỉ cách dùng thì phải nằm trong một bước. */
+  for (const id of MODEL_IDS) for (const step of MODELS[id].steps) for (const lesson of [21, 22, 23, 24, 25])
+    assert.ok(entries.some(e => (e.lesson === lesson || (e.lesson === 0 && e.kind !== "e")) && stepsFor(e, id).some(s => s.name === step.name)), `${id}, ${step.name}, bài ${lesson}: trống`);
+  for (const [kind, ways] of Object.entries(WAYS)) for (const id of Object.keys(ways!)) assert.ok(isModel(id) && MODELS[id].steps.some(s => s.take.some(t => t.kind === kind)), `${kind} chưa có bước trong ${id}`);
 });

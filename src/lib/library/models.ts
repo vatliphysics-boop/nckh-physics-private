@@ -2,7 +2,7 @@ import type { Stage } from "@/lib/lesson/types";
 import { KINDS, type Entry, type KindId, type Level } from "./kinds";
 import { newPick, type Pick, type Plan } from "./plan";
 
-/** Chọn món cho một bước. part: phần của bài học trên web, sau dấu # trong đường dẫn. words: chỉ lấy câu hỏi khái niệm, bỏ câu tính toán. */
+/** Chọn món cho một bước. count 0: món cũng hợp bước ấy nên kho lọc ra, nhưng không tự ghép vào bài. part: phần của bài học trên web, sau dấu # trong đường dẫn. words: chỉ lấy câu hỏi khái niệm, bỏ câu tính toán. */
 type Take = { kind: KindId; count: number; minutes?: number; level?: Level; part?: string; words?: true };
 export type ModelStep = { stage: Stage; name: string; how: string; take: Take[] };
 export type Model = { name: string; line: string; when: string; care: string; steps: ModelStep[]; proof: string; sources: { text: string; href: string }[] };
@@ -16,8 +16,8 @@ export const MODELS = {
   "co-ban": {
     name: "Đảo ngược cơ bản", line: "Ở nhà xem trước, lên lớp làm bài và hỏi.", when: "Lần đầu thử, hoặc muốn giữ tiết học đơn giản.", care: "Đừng giảng lại cả phim. Chỉ nói vào chỗ nhiều em còn sai.",
     steps: [
-      { stage: "truoc", name: "Xem trước", how: "Học sinh xem phim, trả lời lúc phim dừng, rồi làm vài câu kiểm tra.", take: [film, part("quiz", 6)] },
-      { stage: "trong", name: "Khởi động", how: "Một câu hỏi mở để biết lớp đã xem tới đâu.", take: [{ kind: "m", count: 1 }] },
+      { stage: "truoc", name: "Xem trước", how: "Học sinh xem phim, trả lời lúc phim dừng, rồi làm vài câu kiểm tra.", take: [film, part("quiz", 6), { kind: "k", count: 0 }] },
+      { stage: "trong", name: "Khởi động", how: "Một câu hỏi mở để biết lớp đã xem tới đâu.", take: [{ kind: "m", count: 1 }, { kind: "i", count: 0 }, { kind: "p", count: 0 }] },
       { stage: "trong", name: "Luyện tập", how: "Làm theo cặp hoặc nhóm. Thầy cô đi quanh lớp, giúp nhóm bị kẹt.", take: [{ kind: "n", count: 3 }, { kind: "b", count: 1 }, { kind: "l", count: 2 }, { kind: "d", count: 1 }] },
       { stage: "trong", name: "Chốt", how: "Thầy cô chốt lại ý chính, mỗi em viết phiếu ra về.", take: [{ kind: "r", count: 1 }] },
       { stage: "sau", name: "Làm thêm", how: "Vài câu tự luyện, sai câu nào xem lại đúng chỗ ấy.", take: [{ kind: "s", count: 2 }, { kind: "d", count: 1 }] },
@@ -31,7 +31,7 @@ export const MODELS = {
       { stage: "truoc", name: "Đặt mục tiêu, dự đoán", how: "Mỗi em ghi điều muốn chắc nhất và đoán trước câu trả lời.", take: [part("muctieu", 3), part("dudoan", 5)] },
       { stage: "truoc", name: "Xem và tự kiểm", how: "Xem phim, làm sáu câu, gửi điều chưa rõ cho thầy cô.", take: [film, part("quiz", 6), part("hoi", 4)] },
       { stage: "trong", name: "Chữa chỗ sai", how: "Bắt đầu từ câu nhiều em sai nhất. Nhóm tìm lỗi rồi nói cách sửa.", take: [{ kind: "l", count: 2 }, { kind: "n", count: 2 }, { kind: "b", count: 1 }, { kind: "t", count: 1 }] },
-      { stage: "trong", name: "Nhìn lại", how: "So với dự đoán ban đầu: đã đổi ý ở đâu, vì bằng chứng nào?", take: [{ kind: "d", count: 2 }, { kind: "r", count: 1 }] },
+      { stage: "trong", name: "Nhìn lại", how: "So với dự đoán ban đầu: đã đổi ý ở đâu, vì bằng chứng nào?", take: [{ kind: "d", count: 2 }, { kind: "r", count: 1 }, { kind: "v", count: 0 }] },
       { stage: "sau", name: "Tự chấm, lập kế hoạch", how: "Xem sổ lỗi, viết phản tư, chọn một việc sẽ làm khác đi.", take: [part("soloi", 5), part("phantu", 5), { kind: "s", count: 1 }] },
     ],
     proof: "Ở một trường tiểu học, lớp Toán đảo ngược có đặt mục tiêu và tự đánh giá đạt điểm cao hơn, tự tin hơn lớp đảo ngược thường. Em vốn tự quản lí tốt tiến bộ rõ, em yếu thì chưa rõ.",
@@ -41,9 +41,9 @@ export const MODELS = {
     name: "Đạt rồi mới đi tiếp", line: "Mỗi em học theo tốc độ của mình, đạt chặng này mới sang chặng sau.", when: "Lớp chênh lệch trình độ nhiều.", care: "Tốn thời gian hơn dạy cả lớp cùng lúc. Đặt hạn cuối, và giao câu khó hơn cho em đạt sớm.",
     steps: [
       { stage: "truoc", name: "Xem trước", how: "Xem phim và đọc vài thẻ khái niệm.", take: [film, { kind: "k", count: 3 }] },
-      { stage: "trong", name: "Chặng 1, câu dễ", how: "Đúng cả ba câu thì sang chặng 2. Sai thì xem lại đúng đoạn phim ấy.", take: [{ kind: "n", count: 3, level: "B", minutes: 3 }] },
+      { stage: "trong", name: "Chặng 1, câu dễ", how: "Đúng cả ba câu thì sang chặng 2. Sai thì xem lại đúng đoạn phim ấy.", take: [{ kind: "n", count: 3, level: "B", minutes: 3 }, { kind: "h", count: 0 }] },
       { stage: "trong", name: "Chặng 2, câu vừa", how: "Thầy cô ngồi với nhóm còn ở chặng 1.", take: [{ kind: "n", count: 2, level: "H", minutes: 3 }, { kind: "p", count: 1, minutes: 3 }, { kind: "d", count: 1, level: "H", minutes: 4 }] },
-      { stage: "trong", name: "Chặng 3, câu khó", how: "Em nào xong thì làm người giúp bạn.", take: [{ kind: "s", count: 2, level: "V", minutes: 4 }, { kind: "t", count: 1 }] },
+      { stage: "trong", name: "Chặng 3, câu khó", how: "Em nào xong thì làm người giúp bạn.", take: [{ kind: "s", count: 2, level: "V", minutes: 4 }, { kind: "t", count: 1 }, { kind: "w", count: 0 }] },
       { stage: "sau", name: "Chưa đạt thì làm lại", how: "Câu khác, cùng ý. Lần này đạt cũng tính như đạt.", take: [part("nhanh", 8), { kind: "d", count: 1, level: "B" }] },
     ],
     proof: "Tổng hợp 108 nghiên cứu về dạy theo mức thành thạo: điểm thi tăng, rõ hơn ở học sinh yếu, nhưng có thể mất nhiều giờ hơn.",
@@ -53,7 +53,7 @@ export const MODELS = {
     name: "Hỏi đáp theo cặp", line: "Chiếu câu hỏi, từng em chọn, bàn với bạn, rồi chọn lại.", when: "Cả lớp hay hiểu lầm một khái niệm. Học sinh không cần máy.", care: "Khoảng 30–70% chọn đúng lần đầu thì cho bàn. Ít hơn thì giảng lại, nhiều hơn thì sang câu khác.",
     steps: [
       { stage: "truoc", name: "Xem và gửi thắc mắc", how: "Các em gửi điều chưa rõ trước giờ. Thầy cô đọc rồi chọn câu hỏi cho tiết học.", take: [film, part("hoi", 4)] },
-      { stage: "trong", name: "Câu hỏi khái niệm", how: "Mỗi câu khoảng sáu phút: chọn một mình, bàn với bạn chọn khác mình, chọn lại, thầy cô chốt.", take: [{ kind: "n", count: 5, level: "H", minutes: 6, words: true }] },
+      { stage: "trong", name: "Câu hỏi khái niệm", how: "Mỗi câu khoảng sáu phút: chọn một mình, bàn với bạn chọn khác mình, chọn lại, thầy cô chốt.", take: [{ kind: "n", count: 5, level: "H", minutes: 6, words: true }, { kind: "a", count: 0 }, { kind: "i", count: 0 }] },
       { stage: "trong", name: "Chốt", how: "Thầy cô chốt chỗ hay nhầm, cả lớp tìm lỗi trong một lời giải.", take: [{ kind: "l", count: 2 }, { kind: "r", count: 1 }] },
       { stage: "sau", name: "Kiểm lại", how: "Hai câu đúng sai cùng khái niệm.", take: [{ kind: "d", count: 2 }] },
     ],
@@ -63,7 +63,7 @@ export const MODELS = {
   "thu-suc": {
     name: "Thử sức trước, học sau", line: "Cho làm bài khó khi chưa học, về nhà xem phim, lên lớp sửa.", when: "Khái niệm dễ hiểu hời hợt, như chu kì bán rã hay độ hụt khối.", care: "Nói trước là được phép sai và không chấm điểm. Đừng chữa ngay hôm ấy.",
     steps: [
-      { stage: "truoc", name: "Thử sức, cuối tiết trước", how: "Nhóm tự tìm cách làm trong mười lăm phút. Giữ lại bài làm.", take: [{ kind: "b", count: 1 }] },
+      { stage: "truoc", name: "Thử sức, cuối tiết trước", how: "Nhóm tự tìm cách làm trong mười lăm phút. Giữ lại bài làm.", take: [{ kind: "b", count: 1 }, { kind: "o", count: 0 }] },
       { stage: "truoc", name: "Xem giải thích ở nhà", how: "Xem phim, tự tìm chỗ bài làm hôm trước còn thiếu.", take: [film] },
       { stage: "trong", name: "So các cách làm", how: "Đặt hai, ba bài làm cạnh nhau. Bài nào gần đúng, thiếu gì?", take: [{ kind: "m", count: 1 }, { kind: "l", count: 2 }] },
       { stage: "trong", name: "Thầy cô chốt", how: "Giảng ngắn, nối thẳng vào chỗ các em đã vướng.", take: [{ kind: "i", count: 1, minutes: 5 }, { kind: "n", count: 2 }] },
@@ -77,7 +77,7 @@ export const MODELS = {
     name: "Đảo ngay tại lớp", line: "Không giao xem ở nhà. Trong lớp chia trạm, một trạm xem phim.", when: "Nhiều em không có máy hoặc mạng ở nhà.", care: "Mỗi trạm một tờ hướng dẫn. Phim ở đây không lời nên các trạm không ồn.",
     steps: [
       { stage: "trong", name: "Trạm xem", how: "Xem hai đoạn hình không lời, lượt hai tự thuyết minh cho nhau.", take: [{ kind: "a", count: 2, minutes: 5 }] },
-      { stage: "trong", name: "Trạm làm", how: "Một máy cho cả nhóm: đoán trước rồi mới chạy.", take: [{ kind: "o", count: 1, minutes: 10 }] },
+      { stage: "trong", name: "Trạm làm", how: "Một máy cho cả nhóm: đoán trước rồi mới chạy.", take: [{ kind: "o", count: 1, minutes: 10 }, { kind: "x", count: 0 }] },
       { stage: "trong", name: "Trạm hỏi", how: "Thầy cô ngồi ở trạm này, chữa bài cho từng nhóm.", take: [{ kind: "n", count: 3 }, { kind: "l", count: 1 }] },
       { stage: "trong", name: "Cả lớp chốt", how: "Các trạm báo lại một điều vừa học, rồi chơi một ván ngắn.", take: [{ kind: "g", count: 1 }, { kind: "r", count: 1 }] },
       { stage: "sau", name: "Làm thêm", how: "Một câu ngắn trên giấy, không cần mạng.", take: [{ kind: "s", count: 1 }] },
@@ -88,7 +88,7 @@ export const MODELS = {
   "du-an": {
     name: "Theo vấn đề, dự án", line: "Nhóm nhận một chuyện có thật, tự tìm kiến thức để giải quyết.", when: "Bài 24, hoặc cuối chương khi lớp đã có nền.", care: "Khi về nhà, các em thường yếu khâu tự theo dõi. Chia việc thành mốc nhỏ và hỏi thăm giữa chừng.",
     steps: [
-      { stage: "truoc", name: "Nhận chuyện, tìm hiểu", how: "Đọc chuyện và ghi ra: đã biết gì, còn thiếu gì?", take: [{ kind: "c", count: 1 }, { kind: "k", count: 3 }, film] },
+      { stage: "truoc", name: "Nhận chuyện, tìm hiểu", how: "Đọc chuyện và ghi ra: đã biết gì, còn thiếu gì?", take: [{ kind: "c", count: 1 }, { kind: "k", count: 3 }, film, { kind: "y", count: 0 }] },
       { stage: "trong", name: "Nhóm bàn cách giải", how: "Mỗi kết luận phải chỉ vào một con số hoặc một nguồn.", take: [{ kind: "t", count: 1, minutes: 10 }, { kind: "b", count: 1 }] },
       { stage: "trong", name: "Tranh luận, góp ý", how: "Nhóm khác hỏi, nhóm trình bày trả lời.", take: [{ kind: "v", count: 1 }, { kind: "r", count: 1 }] },
       { stage: "sau", name: "Làm sản phẩm", how: "Ba mốc nhỏ: dàn ý, bản nháp, bản cuối.", take: [{ kind: "w", count: 1 }] },
@@ -100,7 +100,7 @@ export const MODELS = {
     name: "Có trò chơi", line: "Ở nhà xem trước và tích điểm, lên lớp thi đua theo nhóm.", when: "Lớp uể oải, hoặc tiết ôn tập.", care: "Điểm thưởng để vui, không tính vào điểm môn. Dành năm phút cuối để chốt kiến thức.",
     steps: [
       { stage: "truoc", name: "Xem và tích điểm", how: "Xem phim, mỗi câu đúng được một điểm cho nhóm.", take: [film, { kind: "n", count: 3 }] },
-      { stage: "trong", name: "Thi đua", how: "Hai ván ngắn. Mỗi nhóm cử người trả lời luân phiên.", take: [{ kind: "g", count: 2, minutes: 12 }] },
+      { stage: "trong", name: "Thi đua", how: "Hai ván ngắn. Mỗi nhóm cử người trả lời luân phiên.", take: [{ kind: "g", count: 2, minutes: 12 }, { kind: "h", count: 0 }, { kind: "k", count: 0 }] },
       { stage: "trong", name: "Vòng tăng tốc", how: "Câu nhanh, giơ thẻ A, B, C, D. Đúng phải nói được lí do mới có điểm.", take: [{ kind: "n", count: 4 }, { kind: "p", count: 1 }] },
       { stage: "trong", name: "Chốt", how: "Xem lại câu cả lớp sai nhiều nhất.", take: [{ kind: "l", count: 1 }, { kind: "r", count: 1 }] },
       { stage: "sau", name: "Gỡ điểm", how: "Ai còn sai thì làm thêm để gỡ điểm cho nhóm.", take: [{ kind: "s", count: 2 }] },
@@ -111,12 +111,12 @@ export const MODELS = {
   "kham-pha": {
     name: "Khám phá năm bước", line: "Tò mò, tự thử, giải thích, vận dụng, nhìn lại.", when: "Muốn học sinh tự rút ra quy luật từ mô phỏng hoặc đồ làm thử.", care: "Bước nhìn lại hay bị bỏ quên. Chừa ít nhất năm phút.",
     steps: [
-      { stage: "truoc", name: "Tò mò", how: "Một chuyện lạ hoặc một thí nghiệm cũ. Hỏi mà chưa trả lời.", take: [{ kind: "y", count: 1 }, { kind: "m", count: 1 }] },
-      { stage: "truoc", name: "Tự thử", how: "Ghi dự đoán, chạy mô phỏng ba lần, ghi điều nhìn thấy.", take: [{ kind: "o", count: 1 }] },
+      { stage: "truoc", name: "Tò mò", how: "Một chuyện lạ hoặc một thí nghiệm cũ. Hỏi mà chưa trả lời.", take: [{ kind: "y", count: 1 }, { kind: "m", count: 1 }, { kind: "a", count: 0 }, { kind: "c", count: 0 }] },
+      { stage: "truoc", name: "Tự thử", how: "Ghi dự đoán, chạy mô phỏng ba lần, ghi điều nhìn thấy.", take: [{ kind: "o", count: 1 }, { kind: "x", count: 0 }] },
       { stage: "trong", name: "Giải thích", how: "Các nhóm nói quy luật mình tìm ra, rồi thầy cô gọi tên khái niệm.", take: [{ kind: "i", count: 1, minutes: 6 }, { kind: "n", count: 3, words: true }] },
       { stage: "trong", name: "Vận dụng", how: "Dùng quy luật ấy cho số liệu mới và một chuyện có thật.", take: [{ kind: "b", count: 1 }, { kind: "t", count: 1 }] },
       { stage: "trong", name: "Nhìn lại", how: "Dự đoán đầu tiên sai ở đâu? Bằng chứng nào làm em đổi ý?", take: [{ kind: "l", count: 1 }, { kind: "r", count: 1 }] },
-      { stage: "sau", name: "Mở rộng", how: "Hai câu tự luyện.", take: [{ kind: "s", count: 2 }] },
+      { stage: "sau", name: "Mở rộng", how: "Hai câu tự luyện.", take: [{ kind: "s", count: 2 }, { kind: "z", count: 0 }] },
     ],
     proof: "Ở Việt Nam, nhóm của cô Nguyễn Thị Nhị đã đề xuất quy trình dạy học khám phá theo lớp học đảo ngược cho môn Vật lí. Ở Síp, kiểu này đã dùng tại năm trường tiểu học. Khi thử với giáo viên Toán trung học, bản kế hoạch hay thiếu bước đánh giá.",
     sources: [{ text: "Trần Thị Hương Xuân, Nguyễn Bảo Hoàng Thanh, Nguyễn Thị Nhị, 2024", href: doi("10.34238/tnu-jst.9222") }, { text: "Loizou và Lee, 2020", href: doi("10.25304/rlt.v28.2287") }, { text: "Schallert-Vallaster và cộng sự, 2021", href: doi("10.1007/s10763-021-10167-0") }],

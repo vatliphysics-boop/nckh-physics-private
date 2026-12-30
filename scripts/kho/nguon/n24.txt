@@ -1,7 +1,7 @@
 B 114 nha-may
 Bộ phận chính của nhà máy điện hạt nhân, nơi xảy ra phân hạch, là
 + lò phản ứng hạt nhân
-- bộ ngưng tụ hơi
+- bộ ngưng tụ hơi nước
 - tháp làm mát
 - máy phát điện
 = Nhiệt sinh ra trong lò được dùng để tạo hơi nước quay tua-bin.
@@ -226,7 +226,7 @@ V 117 cong-nghiep
 Muốn tìm chỗ rò của một ống nước ngầm, nên pha vào nước một đồng vị phát tia
 + γ, có chu kì bán rã vài giờ tới vài ngày
 - α, có chu kì bán rã vài nghìn năm
-- γ, có chu kì bán rã vài nghìn năm
+- γ, có chu kì bán rã vài trăm tới vài nghìn năm
 - α, có chu kì bán rã vài giây
 = Tia γ xuyên qua đất tới máy dò; chu kì ngắn để phóng xạ mau hết sau khi đo xong.
 

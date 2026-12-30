@@ -18,6 +18,11 @@
 .kinds .every b { padding: 0; font-family: var(--font-display); font-weight: 800; font-size: 4.5rem; line-height: .9; }
 .kinds .every span { color: var(--text-primary); font-size: 1.0625rem; font-weight: 600; }
 
+/* Tìm theo kiểu dạy: một dải dưới các ngăn; chọn rồi thì hiện các bước của kiểu ấy */
+.kinds .byModel { grid-column: 1 / -1; padding: 6px 0 0; } .byModel h2 { margin: 0 0 12px; font-size: 1.25rem; } .kinds .byModel a { flex-direction: row; height: auto; padding: 0 16px; border: 2px solid var(--border); border-radius: 23px; } .kinds .byModel a:hover { transform: none; box-shadow: none; border-color: var(--text-primary); }
+.model { display: grid; gap: 12px; margin: 0 0 18px; padding: 16px 18px; border: 2px solid var(--text-primary); border-radius: 16px; background: #fff6df; } .model p { margin: 0; font-size: 1.0625rem; line-height: 1.55; }
+.model .ways { display: flex; flex-wrap: wrap; gap: 4px 22px; } .ways a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
+
 .library { padding-bottom: 60px; }
 /* ---------- Hàng lọc hẹp hơn: dạng, chủ đề, mức độ ---------- */
 .narrow { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; margin: 18px 0 16px; }

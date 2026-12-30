@@ -40,7 +40,7 @@ function cauCu() {
     if (q.kind === "true_false") return { loai: "d", ...chung, cau: q.prompt, y: q.statements.map(s => ({ cau: s.text, dung: s.answer, giai: s.explanation })) };
     const m = /^(–?[\d ]+(?:,\d+)?)\s*(.*)$/.exec(q.answerText), lech = /Chấp nhận lệch ±([\d,]+)/.exec(q.explanation); if (!m) throw new Error(`đáp số lạ: ${q.answerText}`);
     const so = vn(m[1].replace("–", "-")), le = (m[1].split(",")[1] ?? "").length;
-    return { loai: "s", ...chung, cau: q.prompt, dapSo: m[1].trim(), so, lech: lech ? vn(lech[1]) : le ? 1.5 * 10 ** -le : Math.max(1, Math.abs(so) * .01) * (Number.isInteger(so) && Math.abs(so) < 60 ? 0 : 1), donVi: m[2].trim(), giai: q.explanation };
+    return { loai: "s", ...chung, cau: q.prompt, dapSo: m[1].trim(), so, /* Số đếm hạt, đáp số nguyên: phải đúng hẳn. Số thập phân: cho lệch nửa đơn vị ở chữ số cuối. */ lech: lech ? vn(lech[1]) : le ? .5 * 10 ** -le : 0, donVi: m[2].trim(), giai: q.explanation };
   };
   return [...lessonQuestions().map(q => doi(q, true)), ...sharedQuestions().map(q => doi(q, false))];
 }
@@ -63,6 +63,8 @@ export function dungKho() {
     if (!TOPICS[m.chuDe]) throw new Error(`chủ đề lạ “${m.chuDe}”: ${m.ten ?? m.cau}`);
     const o = `${m.loai}${m.bai - 20}`, khoa = m.cu ? `${o}cu` : o, so = dem[khoa] = (dem[khoa] ?? (m.cu ? 900 : 0)) + 1, id = `${o}${String(so).padStart(2, "0")}`;
     const { cu, trongBai: coSan, tinh, hinhBia, ...mon } = m; if (coSan) trongBai.push(id);
+    /* Ý đúng hay đứng đầu thì học sinh đoán được: trộn bốn ý theo mã món, dựng lại lần nào cũng ra cùng thứ tự. */
+    if (mon.loai === "d") { const h = D.bam(`${id}y`); mon.y = [...mon.y]; for (let i = 3, k = h; i > 0; i--) { const j = k % (i + 1); k = Math.floor(k / (i + 1)); [mon.y[i], mon.y[j]] = [mon.y[j], mon.y[i]]; } }
     (tep[o] ??= {})[id] = mon;
     const hinhs = TOPICS[m.chuDe].art, hinh = m.loai === "i" ? m.hinh : m.loai === "h" ? `hn/${m.kh}-${m.a}` : hinhBia ?? hinhs[D.bam(id) % hinhs.length];
     mucLuc.push([id, m.muc, m.chuDe, hinh, m.loai === "p" ? m.pt : m.loai === "h" ? m.ten[0].toUpperCase() + m.ten.slice(1) : ngan(m.cau ?? m.ten, 150), VE[m.loai] ? ngan(VE[m.loai](m), 110) : ""]);
