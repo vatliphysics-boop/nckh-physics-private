@@ -8,5 +8,5 @@ import { LessonPage } from "./LessonPage";
 export function LessonRoute({ code }: { code: LessonCode }) {
   const query = useSearchParams(), on = (name: string) => query.get(name) === "1";
   const stage = STAGES.find(s => s.id === query.get("giai-doan"))?.id ?? "truoc";
-  return <LessonPage key={`${code}-${stage}`} code={code} stage={stage} klass={query.get("lop") ?? undefined} deployment={query.get("nop") ?? undefined} teacherView={on("gv")} startPresent={on("chieu")} open={on("mo")} />;
+  return <LessonPage key={`${code}-${stage}`} code={code} stage={stage} klass={query.get("lop") ?? undefined} deployment={query.get("nop") ?? undefined} teacherView={on("gv")} startPresent={on("chieu")} open={on("mo")} student={on("hs")} />;
 }
