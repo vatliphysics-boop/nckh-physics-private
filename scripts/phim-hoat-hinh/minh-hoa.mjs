@@ -12,6 +12,8 @@ import { But, H, M, NEN, W, mix, mo, rng, sang } from "./khoi.mjs";
 import { DUA, ELK, bangChuyen, bangHat, buongChieu, buongTanXa, canDienTu, canDon, dongHoTron, duongDua, giuongBenh, hoKhaoCo, khucGo, khungDoThi, laVang, loMau, loiLo, lua, matTroi, mayDem, mayDo, neutronTrongLoi, nguyenTuThomson, nhaMay, phongCanh, quyDao, sanVanDong, tiaSang, traiDat, trumKhan, voDai, xoai, kinhLup, denPha } from "./dung-cu.mjs";
 import { HAT, bangDen, binhHoa, bonHat, dienThoai, dong, dongThan, hoi, hopQua, khoi, kiHieu, lich, mt, nguonPX, nhietKe, nv, ongTiem, ten, the, tich, vongHoi, vongMay } from "./ve-minh-hoa.mjs";
 
+import { HINH_THEM } from "./minh-hoa-them.mjs";
+
 const V = NEN.vang, TIM = NEN.tim, HA = NEN.bacha, TROI = NEN.troi, CAT = NEN.cat, DEM = NEN.dem, TOI = NEN.toi, HONG = { bg: "#ffb7a0", deep: "#f58f74", light: "#ffd6c6", pale: "#ffe9e0", ink: "#5a1f1a" };
 const nen = (p, c, seed = 1, ban = [90, 600, 1100, 68]) => { p.nen(c, 1, seed); if (ban) p.ban(...ban, c); };
 const THOI_GIAN_SONG = (() => { const r = rng(12); return Array.from({ length: 800 }, () => -Math.log2(1 - r())); })();
@@ -176,6 +178,8 @@ export const INFOGRAPHIC = {
     p.quang(1420, 916, 96, "#ffe27a", 1); p.rect(1402, 946, 36, 30, "#8a97a8", { r: 7 }); g.fillStyle = p.toa(1420, 910, 48, ["#ffffff", "#fff3a8", "#ffd23f"], 1408, 896); g.beginPath(); g.arc(1420, 910, 46, 0, 7); g.fill();
   },
 };
+
+Object.assign(HINH, HINH_THEM);
 
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(here, "../..");
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
