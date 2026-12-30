@@ -31,7 +31,7 @@ test("đề cương đủ và đúng thứ tự các mục trong mẫu của gi�
 test("nguồn nào trong danh mục cũng được nhắc tới, nguồn nào nhắc tới cũng có trong danh mục", async () => {
   type Source = { tg: string[]; nam: string | number; dung: string };
   const file = "../scripts/de-cuong/nguon.mjs", sources = Object.values((await import(file)).NGUON as Record<string, Source>);
-  for (const [kind, path] of [["d", FILE], ["b", "docs/bai-bao/bai-bao-hoc-lieu-so-nang-luc-tu-hoc.docx"]]) {
+  for (const [kind, path] of [["d", FILE], ["b", "docs/bai-bao/ban-thao-an-danh.docx"], ["b", "docs/bai-bao/ban-thao-du-thong-tin-tac-gia.docx"]]) {
     const parts = documentXml(path).split("</w:p>").map(plain), end = parts.findLastIndex(t => /^tài liệu tham khảo$/i.test(t.trim())), body = parts.slice(0, end).join("\n"), own = sources.filter(s => s.dung.includes(kind));
     const first = (s: Source) => s.tg[0].split(",")[0].replace(/ \(Tổng.*$/, "");
     for (const s of own) assert.match(body, new RegExp(`${first(s)}[^.;()]{0,60}[ (]${s.nam}(?!\\d)`), `${path}: không thấy chỗ nhắc ${first(s)} (${s.nam})`);

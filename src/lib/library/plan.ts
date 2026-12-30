@@ -56,7 +56,7 @@ export const RECIPES: Recipe[] = [21, 22, 23, 24, 25].map(lesson => ({
   lesson, name: `Bài ${lesson}: một tiết 45 phút`,
   kinds: [["c", "truoc", 1], ["k", "truoc", 3], ["m", "trong", 1], ["i", "trong", 1], ["n", "trong", 2], ["b", "trong", 1], ["l", "trong", 1], ["g", "trong", 1], ["r", "trong", 1], ["s", "sau", 2], ["d", "sau", 1]],
 }));
-/** Chọn món cho bài mẫu. seed đổi thì ra bộ khác, để bấm “Đổi bộ khác”. Mỗi loại ưu tiên các chủ đề chưa có. */
+/** Chọn món cho bài mẫu. seed đổi thì ra bộ khác, để bấm “Đổi bộ món khác”. Mỗi loại ưu tiên các chủ đề chưa có. */
 export function compose(entries: Entry[], recipe: Recipe, seed = 0): Plan {
   const topics = new Set<string>(), picks: Pick[] = [];
   const order = (id: string) => { let h = 2166136261 ^ (seed * 2654435761); for (const c of id) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return (h ^ (h >>> 13)) >>> 0; };

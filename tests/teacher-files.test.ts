@@ -115,7 +115,7 @@ test("cuốn hướng dẫn: có đủ hình, tên nút trùng với chữ trên
   const script = "../scripts/huong-dan/noi-dung.mjs", pages = (await import(script)).TRANG as { dan: string; khoi: Part[] }[];
   const parts = pages.flatMap(page => page.khoi);
   for (const name of parts.flatMap(k => [k.anh, ...(k.cap ?? []), ...(k.dienThoai ?? []).map(d => d[0])])) if (name) assert.ok(existsSync(`scripts/huong-dan/hinh/${name}.jpg`), name);
-  const web = ["src/app", "src/components", "src/lib/lesson"].flatMap(dir => readdirSync(dir, { recursive: true, encoding: "utf8" }).filter(f => /\.tsx?$/.test(f)).map(f => readFileSync(`${dir}/${f}`, "utf8"))).join("\n").toLowerCase();
+  const web = ["src/app", "src/components", "src/lib"].flatMap(dir => readdirSync(dir, { recursive: true, encoding: "utf8" }).filter(f => /\.tsx?$/.test(f)).map(f => readFileSync(`${dir}/${f}`, "utf8"))).join("\n").replace(/(^|[\s{(;])\/\*[\s\S]*?\*\//g, "$1").toLowerCase(); // bỏ chú thích trong mã, kẻo tên nút chỉ có ở chú thích cũng được tính
   /* Chữ in đậm trong sách là tên nút, tên mục trên web, trừ các nút của Google. */
   const quick = (await import(script)).TRA_NHANH as { dan: string; gv: string[][]; hs: string[][] };
   const google = ["nâng cao", "đi tới", "cho phép"], text = [quick.dan, ...[...quick.gv, ...quick.hs].flat(), ...parts.flatMap(k => ((k as { bang?: string[][] }).bang ?? []).flat()), ...pages.map(page => page.dan), ...parts.flatMap(k => [...(k.buoc ?? []), ...(k.y ?? []), ...(k.dienThoai ?? []).map(d => d[1]), k.chu ?? "", k.nho ?? ""])].join("\n");

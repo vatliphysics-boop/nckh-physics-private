@@ -31,7 +31,7 @@ export const build = () => [
   ...lenh("Trong giờ 4. Trò chơi đồng đội", "Câu ngắn, trả lời trong 20 giây.", "Viết 15 câu chia 5 cột, 3 mức điểm 10, 20, 30, về độ hụt khối, năng lượng liên kết và ΔE = Δm·c². Mỗi câu có đáp án và một câu giải thích dưới 15 từ.", "giải lại mọi câu có số; mức điểm khớp độ khó."),
   h1("4. Đưa món vừa làm vào bài giảng của mình"),
   p("Bản nháp AI viết xong, thầy cô sửa rồi thì đưa vào web để chiếu, giao cho lớp hoặc in ra. Không cần tài khoản."),
-  ...list(["Vào **Giáo viên**, chọn **Ghép bài dạy từ kho**, bấm **Tự viết một món**, chọn dạng.", "Dán từng phần vào ô. Bên phải hiện đúng hình học sinh sẽ thấy, bấm thử được ngay.", "Bấm **Cho vào bài dạy**, xếp thứ tự, đặt số phút. Trộn với món có sẵn trong kho.", "Bấm **Chép link cho học sinh**, **Chiếu lên lớp** hoặc tải Word. Muốn nhờ người khác xem lại thì bấm **Gửi đồng nghiệp cùng sửa**."], { numbered: true, ref: "so4" }),
+  ...list(["Vào **Giáo viên**, chọn **Ghép bài dạy của tôi**, bấm **Tự viết một món**, chọn dạng.", "Dán từng phần vào ô. Bên phải hiện đúng hình học sinh sẽ thấy, bấm thử được ngay.", "Bấm **Cho vào bài dạy**, xếp thứ tự, đặt số phút. Trộn với món có sẵn trong kho.", "Bấm **Chép link cho học sinh**, **Chiếu lên lớp** hoặc tải Word. Muốn nhờ người khác xem lại thì bấm **Gửi đồng nghiệp cùng sửa**."], { numbered: true, ref: "so4" }),
   p("Thêm một dòng về **cách trình bày** vào câu lệnh thì dán vào web được luôn, khỏi gõ lại:", { before: 60 }),
   T([4, 12.5], [["Dạng món trên web", "Dòng thêm vào câu lệnh"],
     ["Bài ghép đôi", "Viết 5 cặp, mỗi dòng một cặp, hai vế cách nhau bằng dấu =. Không đánh số. Sau đó viết 2 thẻ thừa, mỗi dòng một thẻ."],

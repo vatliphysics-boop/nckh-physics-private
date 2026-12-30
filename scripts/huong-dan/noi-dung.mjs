@@ -25,8 +25,8 @@ export const TRA_NHANH = {
     ["Chiếu bài, cho lớp ghi vở", "**Giáo viên**, việc 4, **Trình chiếu**. Cần ghi vở thì bấm **Chốt kiến thức**", "Chữ to, menu ẩn đi. Phần chốt hiện kín màn hình", "{{day}}"],
     ["Lớp mở bước nào cũng được", "Việc 2, bỏ dấu **Bắt làm lần lượt**, chép lại tin nhắn", "Học sinh thấy mọi bước đều mở", "{{gui}}"],
     ["Bỏ bớt hoạt động", "**Giáo viên**, **Bàn soạn kế hoạch**", "Tổng số phút từng tiết hiện ở góc phải", "{{bot}}"],
-    ["Tự chọn học liệu", "**Kho học liệu**, bấm một món, **Chọn vào bài dạy**", "Món nằm trong **Ghép bài dạy từ kho**", "{{kho}}"],
-    ["Tự viết hoặc sửa một món", "**Ghép bài dạy từ kho**, bấm **Tự viết một món** hoặc **Sửa nội dung**", "Bên cạnh hiện đúng hình học sinh sẽ thấy", "{{tu-soan}}"],
+    ["Tự chọn học liệu", "**Kho học liệu**, bấm một món, **Chọn vào bài dạy**", "Món nằm trong **Ghép bài dạy của tôi**", "{{kho}}"],
+    ["Tự viết hoặc sửa một món", "**Ghép bài dạy của tôi**, bấm **Tự viết một món** hoặc **Sửa nội dung**", "Bên cạnh hiện đúng hình học sinh sẽ thấy", "{{tu-soan}}"],
     ["Tìm món theo kiểu dạy", "**Kho học liệu**, ô **Kiểu dạy**", "Các bước của kiểu ấy, mỗi bước có món sẵn", "{{kieu-day}}"],
     ["Ra đề kiểm tra", "**Giáo viên**, **Tạo đề kiểm tra**, **Chọn câu**", "Đề, đáp án, ma trận tải về bằng Word", "{{de}}"],
     ["Dạy khi mất mạng", "Tải sẵn **Phiếu in** ở việc 1", "Phiếu PDF, thẻ để cắt, cách thay mô phỏng bằng đồng xu", "{{truc-trac}}"]],
@@ -111,11 +111,11 @@ export const TRANG = [
     { buoc: ["Lọc theo bài.", "Gõ từ cần tìm, không cần gõ dấu.", "Hoặc mở một ngăn. Bên trong còn lọc được theo dạng, chủ đề, mức độ Biết, Hiểu, Vận dụng."] },
     { anh: "xem-mon", rong: 78 },
     { buoc: ["Bấm vào một món để xem kĩ, bấm **Hiện đáp án** để đọc lời giải.", "Ưng thì bấm **Chọn vào bài dạy**.", "**Dùng ngay**: chiếu riêng món này, chép chữ, tải hình, đoạn phim, ảnh động thí nghiệm, bảng số liệu cho Excel."] }] },
-  { phan: "Giáo viên", id: "ghep", ten: "Ghép món thành bài dạy", dan: "Vào **Giáo viên**, chọn **Ghép bài dạy từ kho**. Các món vừa chọn đã nằm sẵn ở đây.", khoi: [
+  { phan: "Giáo viên", id: "ghep", ten: "Ghép món thành bài dạy", dan: "Vào **Giáo viên**, chọn **Ghép bài dạy của tôi**. Các món vừa chọn đã nằm sẵn ở đây.", khoi: [
     { anh: "ghep-bai", rong: 82 },
-    { buoc: ["Đặt tên bài. Dùng bài mẫu thì bấm **Đổi bộ khác** để web chọn lại.", "Sửa số phút, đưa món lên xuống, chuyển sang giai đoạn khác hoặc bỏ đi. Trên điện thoại thì bấm **Sửa** ở món đó trước. Lỡ tay thì bấm **Lấy lại**.", "**Chiếu lên lớp**, xem trang sau.", "**Chép link cho học sinh**, hoặc cho lớp quét mã QR. Dấu **Bắt làm lần lượt** nghĩa là xong món này mới mở món sau.", "Tải Word: phiếu học sinh có chỗ viết, bản giáo viên có đáp án và cách dùng."] },
+    { buoc: ["Đặt tên bài. Dùng bài mẫu thì bấm **Đổi bộ món khác** để web chọn lại.", "Sửa số phút, đưa món lên xuống, chuyển sang giai đoạn khác hoặc bỏ đi. Trên điện thoại thì bấm **Sửa** ở món đó trước. Lỡ tay thì bấm **Lấy lại**.", "**Chiếu lên lớp**, xem trang sau.", "**Chép link cho học sinh**, hoặc cho lớp quét mã QR. Dấu **Bắt làm lần lượt** nghĩa là xong món này mới mở món sau.", "Tải Word: phiếu học sinh có chỗ viết, bản giáo viên có đáp án và cách dùng."] },
     { y: ["Chưa biết bắt đầu từ đâu thì bấm một trong năm **bài mẫu**: có phần tự học ở nhà, tám món vừa đúng 45 phút trên lớp và phần làm sau giờ.", "**Gửi đồng nghiệp cùng sửa** chép một link khác. Người nhận sửa thoải mái, bài của thầy cô không đổi.", "**Cất bài này** để dành cho lần sau. Bài cất nằm trên máy của thầy cô."] }] },
-  { phan: "Giáo viên", id: "tu-soan", ten: "Tự viết món của mình", dan: "Trong **Ghép bài dạy từ kho**, bấm **Tự viết một món** ở phần muốn thêm.", khoi: [
+  { phan: "Giáo viên", id: "tu-soan", ten: "Tự viết món của mình", dan: "Trong **Ghép bài dạy của tôi**, bấm **Tự viết một món** ở phần muốn thêm.", khoi: [
     { anh: "tu-soan-dang", rong: 72 },
     { y: ["Bốn dạng đầu máy tự chấm. Câu tự luận, tình huống, trò chơi, nhiệm vụ nhóm nằm trong **Dạng khác**.", "Video YouTube, tệp Drive, trang web: chọn **Lời dặn, link, video** rồi dán link."] },
     { anh: "tu-soan-ghep", rong: 80 },
