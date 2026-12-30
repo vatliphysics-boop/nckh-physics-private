@@ -42,6 +42,7 @@ export function linesOf(item: Item): Line[] {
     case "m": return [{ text: item.hoi }, ...(item.cach ? [{ text: `Cách làm: ${item.cach}`, as: "note", answer: true } as Line] : []), ...write(2), { text: `Chốt: ${item.chot}`, answer: true }];
     case "v": return [{ text: `Ủng hộ: ${item.ungHo}` }, { text: `Phản đối: ${item.phanDoi}` }, ...write(3), { text: `Điều cần kiểm chứng: ${item.kiem}`, answer: true }];
     case "c": return [{ text: `Năm ${item.nam}. ${item.ke}` }, { text: item.hoi, as: "list" }, ...write(2), { text: `Gợi ý: ${item.goiY}`, answer: true }];
+    case "q": return [...item.chu.split("\n").filter(x => x.trim()).map((text): Line => ({ text })), ...(item.link ? [{ text: item.link, as: "note" } as Line] : [])];
     case "y": return [{ text: `${item.nam}. ${item.song}. ${item.nuoc}.${item.giai ? ` ${item.giai}.` : ""}`, as: "note" }, { text: `Đã làm gì: ${item.viec}`, as: "list" }, { text: `Làm bằng cách nào: ${item.cach}`, as: "list" }, { text: `Nhờ đó ta biết: ${item.y}`, as: "list" }, { text: item.hoi }, ...write(2), { text: `Gợi ý: ${item.goiY}`, answer: true }];
     case "x": return [{ text: `Cần có: ${item.canCo}` }, ...list(item.buoc), { text: item.hoi }, ...write(3), { text: `Chốt: ${item.chot}`, answer: true }];
     case "g": return [{ text: item.cach }, ...list(item.noiDung), { text: `Đáp án: ${item.dapAn}`, answer: true }];

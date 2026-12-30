@@ -31,6 +31,7 @@ export const KINDS = {
   w: { name: "Nhiệm vụ nhóm", shelf: "dong-vai", art: "hoi-dong", stage: "sau", minutes: 45, use: "Giao về nhà, có sản phẩm nộp." },
   g: { name: "Trò chơi", shelf: "tro-choi", art: "dau-truong", stage: "trong", minutes: 10, use: "Ôn cuối tiết hoặc đổi không khí." },
   u: { name: "Tài liệu in", shelf: "in", art: "phieu-in", stage: "trong", minutes: 10, use: "Tải về và in." },
+  q: { name: "Lời dặn, link, video", shelf: "ngoai", art: "soan-ke-hoach", stage: "truoc", minutes: 5, use: "Thầy cô tự viết hoặc dán link vào." },
   z: { name: "Trang ngoài", shelf: "ngoai", art: "nguon-ngoai", stage: "truoc", minutes: 10, use: "Mở trang của đơn vị khác, cần có mạng." },
 } satisfies Record<string, Kind>;
 export type KindId = keyof typeof KINDS;
