@@ -14,6 +14,8 @@ if (!tools || !work) throw new Error("Cần PHIM_TOOLS và thư mục hình.");
 const { createCanvas, GlobalFonts, loadImage } = createRequire(path.join(tools, "film/x.js"))("@napi-rs/canvas");
 for (const [file, name] of [["BVP-400", "BVP"], ["BVP-600", "BVP"], ["BVP-700", "BVP"], ["Phudu-500", "Phudu"], ["Phudu-800", "Phudu"], ["Noto-600", "Noto"], ["NotoMath", "NotoMath"]]) GlobalFonts.registerFromPath(path.join(tools, "film/fonts", `${file}.ttf`), name);
 
+/* Bảng tra nhanh trong phim lấy thẳng từ tệp PDF đang có trên web. */
+if (mode !== "doan") execFileSync("pdftoppm", ["-r", "110", "-png", "-singlefile", path.join(root, "public/giao-vien/bang-tra-nhanh.pdf"), at("tra")]);
 if (mode !== "tam" && mode !== "doan") {
   writeFileSync(at("lines.json"), JSON.stringify(LOI.map((l, i) => ({ id: `hd-${i}`, who: "hd", cx: i === 0 || l.ket ? "moi" : "chi", text: l.chu, say: l.doc ?? l.chu }))));
   execFileSync(path.join(tools, "voxcpm/env/bin/python"), [path.join(root, "scripts/phim-hoat-hinh/giong.py"), tools, at("lines.json"), path.join(tools, "out/giong-vox")], { stdio: "inherit" });

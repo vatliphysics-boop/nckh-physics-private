@@ -375,3 +375,10 @@ Có bao nhiêu thợ chỉnh đàn?
 > Enrico Fermi hay hỏi sinh viên những câu không có trong sách: “Thành phố này có bao nhiêu thợ chỉnh đàn piano?” Không ai được tra cứu. Phải tự ước lượng: bao nhiêu gia đình, mấy nhà có đàn, mỗi đàn chỉnh mấy lần, mỗi thợ làm được mấy đàn mỗi ngày. Kết quả thường đúng cỡ độ lớn.
 ? Hãy ước lượng theo kiểu Fermi: trong cơ thể em mỗi giây có bao nhiêu hạt nhân phân rã, nếu biết mỗi kilôgam cơ thể khoảng 100 Bq?
 = Một bạn 50 kg thì khoảng 5 000 hạt nhân mỗi giây. Không cần chính xác, chỉ cần biết đó là vài nghìn chứ không phải vài hạt hay vài tỉ. Ước lượng như vậy giúp phát hiện đáp số vô lí.
+
+23 V 107 chu-ki
+Hoạ sĩ lừa được cả châu Âu
+@ 1945
+> Sau chiến tranh, hoạ sĩ Hà Lan Han van Meegeren bị bắt vì bán tranh quý của Vermeer cho quân chiếm đóng. Ông khai một điều không ai tin: tranh ấy do chính ông vẽ. Mãi tới năm 1967, các nhà khoa học đo chì trong sơn trắng. Chì mới luyện có nhiều chì-210, chu kì 22 năm. Tranh thật ba trăm tuổi thì chì-210 dư ra phải hết từ lâu, vậy mà trong tranh này vẫn còn nhiều.
+? Vì sao ba trăm năm là đủ để chì-210 dư ra biến mất?
+= Ba trăm năm là hơn 13 chu kì, còn chưa tới một phần tám nghìn. Sơn còn nhiều chì-210 thì phải được làm trong thế kỉ 20, nên tranh là giả. Ông nói thật.

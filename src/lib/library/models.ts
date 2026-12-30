@@ -106,7 +106,7 @@ export const MODELS = {
       { stage: "sau", name: "Gỡ điểm", how: "Ai còn sai thì làm thêm để gỡ điểm cho nhóm.", take: [{ kind: "s", count: 2 }] },
     ],
     proof: "Với 61 sinh viên học Vật lí, nhóm có trò chơi hứng thú hơn và điểm cao hơn nhóm đảo ngược không trò chơi. Một thí nghiệm khác với 205 sinh viên cũng thấy hứng thú tăng.",
-    sources: [{ text: "Aşıksoy, 2018", href: doi("10.1007/s11135-017-0597-1") }, { text: "Sailer và Sailer, 2020", href: doi("10.1111/bjet.12948") }],
+    sources: [{ text: "Aşıksoy, 2018", href: doi("10.1007/s11135-017-0597-1") }, { text: "Sailer và Sailer, 2021", href: doi("10.1111/bjet.12948") }],
   },
   "kham-pha": {
     name: "Khám phá năm bước", line: "Tò mò, tự thử, giải thích, vận dụng, nhìn lại.", when: "Muốn học sinh tự rút ra quy luật từ mô phỏng hoặc đồ làm thử.", care: "Bước nhìn lại hay bị bỏ quên. Chừa ít nhất năm phút.",
@@ -119,7 +119,7 @@ export const MODELS = {
       { stage: "sau", name: "Mở rộng", how: "Hai câu tự luyện.", take: [{ kind: "s", count: 2 }, { kind: "z", count: 0 }] },
     ],
     proof: "Ở Việt Nam, nhóm của cô Nguyễn Thị Nhị đã đề xuất quy trình dạy học khám phá theo lớp học đảo ngược cho môn Vật lí. Ở Síp, kiểu này đã dùng tại năm trường tiểu học. Khi thử với giáo viên Toán trung học, bản kế hoạch hay thiếu bước đánh giá.",
-    sources: [{ text: "Trần Thị Hương Xuân, Nguyễn Bảo Hoàng Thanh, Nguyễn Thị Nhị, 2024", href: doi("10.34238/tnu-jst.9222") }, { text: "Loizou và Lee, 2020", href: doi("10.25304/rlt.v28.2287") }, { text: "Schallert-Vallaster và cộng sự, 2021", href: doi("10.1007/s10763-021-10167-0") }],
+    sources: [{ text: "Trần Thị Hương Xuân, Nguyễn Bảo Hoàng Thanh, Nguyễn Thị Nhị, 2024", href: doi("10.34238/tnu-jst.9222") }, { text: "Loizou và Lee, 2020", href: doi("10.25304/rlt.v28.2287") }, { text: "Schallert-Vallaster và cộng sự, 2022", href: doi("10.1007/s10763-021-10167-0") }],
   },
 } satisfies Record<string, Model>;
 export type ModelId = keyof typeof MODELS;

@@ -1,6 +1,6 @@
 /** Phần mở đầu của đề cương, theo đúng tên mục trong mẫu đề tài của giảng viên hướng dẫn. */
 import { h1, h2, h3, list } from "../giao-an/khung.mjs";
-import { L, P, soMonKho, T, tenBang, tongPhim } from "./chung.mjs";
+import { L, P, soMonRieng, T, tenBang, tongPhim } from "./chung.mjs";
 
 export const moDau = () => [
   h1("MỞ ĐẦU"),
@@ -17,6 +17,7 @@ export const moDau = () => [
   P("Đó cũng là những chỗ học liệu số có lợi thế: mô phỏng chạy lại được nhiều lần, số liệu vẽ ngay thành đồ thị, phim kể được câu chuyện người ta đã tìm ra hạt nhân và phóng xạ như thế nào."),
   h3("1.5. Khoảng trống nghiên cứu"),
   P("Các công trình nhóm đã đọc phần lớn nối từng cặp yếu tố: LHĐN với kết quả học tập, LHĐN với tự học, học liệu số với một chủ đề Vật lí, AI với hứng thú học. Trong phạm vi tài liệu đã khảo sát, nhóm chưa thấy nghiên cứu nào gắn cả bốn yếu tố (học liệu số có AI hỗ trợ, LHĐN, năng lực tự học, Vật lí hạt nhân lớp 12) thành một tiến trình dạy học thống nhất. Còn hai câu hỏi cụ thể chưa có lời đáp rõ: AI nên giúp ở khâu nào của việc tự học và dừng ở đâu để không học thay HS; mỗi học liệu để lại minh chứng gì về năng lực tự học. Đề tài tập trung vào hai câu hỏi ấy."),
+  P("Về phía người dạy, những bộ học liệu nhóm đã xem phần lớn được giao thành bài trọn gói, khó sửa cho hợp từng lớp. Đề tài chia học liệu thành món nhỏ để GV chọn, sửa và tự viết thêm, đồng thời giới thiệu các kiểu lớp học đảo ngược đã được nghiên cứu như gợi ý, không như quy định."),
 
   h2("2. Mục tiêu nghiên cứu"),
   h3("2.1. Mục tiêu tổng quát"),
@@ -43,7 +44,7 @@ export const moDau = () => [
   P("Đề tài có năm đóng góp dự kiến theo mục 9 của thuyết minh. Bảng 0.2 ghi rõ phần nào đã có bản làm việc, phần nào còn chờ."),
   tenBang("0.2", "Sản phẩm và tình trạng đến cuối tháng 12/2026"),
   ...T([4.7, 7.6, 4.2], [["Sản phẩm", "Nội dung", "Tình trạng"],
-    ["1. Quy trình thiết kế và bộ học liệu số", `Quy trình sáu bước; trang web năm bài học theo ba giai đoạn; năm phim hoạt hình có câu hỏi, tổng khoảng ${tongPhim} phút; mô phỏng, câu hỏi, bộ số liệu, trò chơi; kho ${soMonKho} học liệu nhỏ để GV tự ghép bài`, "Đã có bản dùng thử. Chờ chuyên gia thẩm định"],
+    ["1. Quy trình thiết kế và bộ học liệu số", `Quy trình sáu bước; trang web năm bài học theo ba giai đoạn; năm phim hoạt hình có câu hỏi, tổng khoảng ${tongPhim} phút; năm bài giảng có lời; mô phỏng, câu hỏi, bộ số liệu, trò chơi; kho ${soMonRieng} học liệu nhỏ để GV chọn, sửa, viết thêm và ghép thành bài của mình`, "Đã có bản dùng thử. Chờ chuyên gia thẩm định"],
     ["2. Hướng dẫn dùng AI tạo sinh để tạo học liệu số", "Cách viết câu lệnh, câu lệnh mẫu cho chín loại học liệu, bảng kiểm, hồ sơ kiểm duyệt", "Đã có bản thảo"],
     ["3. Ba kế hoạch dạy học", "Năm giáo án cho mười tiết, xếp thành ba kế hoạch; kèm phiếu học tập, rubric", "Đã có bản thảo. Chờ giảng viên hướng dẫn duyệt"],
     ["4. Bộ công cụ đánh giá năng lực tự học", "Bốn nhóm công cụ, bảng tiêu chí mười biểu hiện, bốn mức (Phụ lục 2)", "Đã có bản thảo. Chờ thẩm định, thử nhóm nhỏ"],

@@ -1,5 +1,7 @@
 # Video Vật lí hạt nhân 12
 
+> **Đã thay (30/12/2026).** Năm video nói tới ở đây không còn trong web. Bài giảng mới nằm ở `public/videos/bai-giang`, dựng bằng `scripts/phim-hoat-hinh` (mã G21–G25). Link cũ tự chuyển sang bài giảng mới. Tệp cũ xem lại được trong lịch sử git.
+
 Các video dạy học B21–B25 dùng công thức, phụ đề và giọng đọc tổng hợp tiếng Việt. Mã dựng, ảnh nháp và mô hình giọng đọc nằm ngoài runtime. Website phục vụ MP4, ảnh bìa và VTT trong `public/videos/nuclear-lessons`. Bảng ghi các bản tiến trình có thuyết minh đã kiểm tra và tích hợp vào website cục bộ.
 
 | Bài | Thời lượng MP4 | Video | Nội dung trọng tâm |

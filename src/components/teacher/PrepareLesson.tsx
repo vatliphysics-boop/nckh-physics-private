@@ -105,7 +105,7 @@ export function PrepareLesson() {
       </section>
     </div>
     <section className={`${styles.panel} ${styles.inside} ${styles.own}`} aria-labelledby="tu-ghep">
-      <div><h3 id="tu-ghep">Muốn dạy theo ý mình?</h3><p>Kho có hơn 1 000 học liệu. Chọn món mình thích, ghép thành bài dạy riêng, rồi chiếu lên lớp, gửi link hoặc tải Word.</p></div>
+      <div><h3 id="tu-ghep">Muốn dạy theo ý mình?</h3><p>Kho có hơn 2 500 học liệu. Chọn món mình thích, ghép thành bài dạy riêng, rồi chiếu lên lớp, gửi link hoặc tải Word.</p></div>
       <p><Link className={styles.ghost} href={`/hoc-lieu?bai=${code}`}>Chọn món cho bài {number}</Link><Link className={styles.ghost} href="/giao-vien/ghep-bai">Dùng bài mẫu 45 phút</Link></p>
     </section>
     <details className={`${styles.panel} ${styles.inside} ${styles.fold}`}>

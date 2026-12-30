@@ -7,7 +7,7 @@ import { Rich } from "@/components/lesson/Rich";
 import { canCheck, gradeItem } from "@/lib/library/check";
 import { isDone, NEED_TEXT, needOf } from "@/lib/library/gate";
 import type { Item } from "@/lib/library/items";
-import { KINDS, type Entry } from "@/lib/library/kinds";
+import { kindName, KINDS, type Entry } from "@/lib/library/kinds";
 import { decodePlan, minutesOf } from "@/lib/library/plan";
 import { STAGES } from "@/lib/lesson/types";
 import { Face } from "./Library";
@@ -91,7 +91,7 @@ export function PlanPlayer() {
     {alive && lost > 0 && <p className={styles.cut} role="alert">Thiếu {lost} món thầy cô tự soạn vì đường link bị cắt mất đuôi. Em xin thầy cô gửi lại link.</p>}
     <main className={styles.item} data-lab={lab || undefined} ref={board}>
       {pick && entry ? <>
-        <p className={styles.kind}>{KINDS[entry.kind].name}</p>{heading && <h2><Rich text={heading} /></h2>}
+        <p className={styles.kind}>{kindName(entry)}</p>{heading && <h2><Rich text={heading} /></h2>}
         {entry.href ? <div className={styles.away}><div className={styles.awayArt}><Face entry={entry} eager /></div><div><p>{entry.about}</p><a className={styles.next} href={entry.href} target="_blank" rel="noreferrer" onClick={() => { if (!present) change({ seen: { ...saved.seen, [pick.id]: true } }); }}>Mở ra làm</a></div></div>
           : item ? present ? <ItemBody key={pick.id} item={item} art={entry.art} mode="chieu" open={open} value={mine(pick.id)} onValue={value => setShown({ ...shown, [pick.id]: value })} />
             : <ItemWork key={pick.id} item={item} art={entry.art} value={mine(pick.id)} first={saved.first[pick.id]} onValue={value => change({ answers: { ...saved.answers, [pick.id]: value } })} onCheck={value => change({ first: { ...saved.first, [pick.id]: value } })} onSeen={() => change({ seen: { ...saved.seen, [pick.id]: true } })} />

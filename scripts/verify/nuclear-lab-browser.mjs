@@ -65,7 +65,7 @@ try {
     const page = await browser.newPage({ viewport, isMobile: true, hasTouch: true });
     for (const code of codes) {
       const media = [];
-      const noteRequest = request => { if (request.url().includes("/videos/nuclear-lessons/")) media.push(request.url()); };
+      const noteRequest = request => { if (request.url().includes("/videos/bai-giang/")) media.push(request.url()); };
       page.on("request", noteRequest);
       await page.goto(`${base}${labRoute}?bai=${code}#video`, navigation);
       await page.getByRole("heading", { name: `Video ${code}`, exact: true }).waitFor();

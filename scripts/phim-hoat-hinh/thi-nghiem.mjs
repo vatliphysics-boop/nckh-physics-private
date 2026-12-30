@@ -114,7 +114,7 @@ function rutherford(p, u, t) {
   } else {
     const s = u - 5.9, k = pop(clamp(s / .4)); p.quang(700, 360, 330, "#ff9a5c", .42); p.nhan(700, 360, 197, 79, 54 * k, { quay: t * .2 });
     for (const [pts, luc] of GAN) { const f = clamp((s - .3 - luc) / 2), n = Math.floor(f * (pts.length - 1)); if (f <= 0) continue; const di = pts.slice(0, n + 1); p.net(g => di.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)), mo("#ff9d90", .75), 7); if (f < 1) { const [x, y] = pts[n]; p.nhan(x, y, 4, 2, 22, {}); } }
-    chu(p, "bay xa: gần như thẳng", 292, 204, len(s, 2.1), { size: 42 }); chu(p, "nhắm vào giữa: bật ngược", 284, 440, len(s, 3.6), { size: 42, back: M.g }); chu(p, "hạt nhân vàng", 1010, 664, giua(s, .5, 9), { chi: [728, 410] });
+    chu(p, "bay xa: gần như thẳng", 292, 204, len(s, 2.1), { size: 42 }); chu(p, "nhắm vào giữa: bật ngược", 338, 440, len(s, 3.6), { size: 42, back: M.g }); chu(p, "hạt nhân vàng", 1010, 664, giua(s, .5, 9), { chi: [728, 410] });
   }
 }
 

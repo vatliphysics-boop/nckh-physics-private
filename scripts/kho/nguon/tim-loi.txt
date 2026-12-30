@@ -549,3 +549,39 @@ So hai nguồn khác đơn vị
 > Nguồn X có 50 MBq, nguồn Y có 5 mCi. 50 lớn hơn 5 nên X mạnh hơn.
 ! So hai con số mà chưa đổi về cùng đơn vị.
 = 5 mCi = 5 × 37 MBq = 185 MBq. Nguồn Y mạnh hơn gần 4 lần.
+
+21 H 95 dong-vi
+Vệt nào của đồng vị nặng?
+> Trên phim của máy khối phổ, vệt gần khe vào hơn là của đồng vị nặng hơn, vì vật nặng thì đi được gần.
+! Suy ra từ kinh nghiệm ném đồ vật, không phải từ lực từ.
+= Cùng tốc độ và cùng điện tích, ion nặng khó đổi hướng hơn nên đi theo vòng tròn lớn hơn và đập vào phim ở xa hơn.
+
+22 V 97 phan-ung
+Mất một proton?
+> Phương trình ¹₁H + ¹₁H → ²₁H + ⁰₁e + neutrino viết sai vì trước có hai proton, sau chỉ còn một.
+! Coi số proton là đại lượng được bảo toàn.
+= Phải so điện tích: trước 1 + 1 = 2, sau 1 + 1 = 2 vì positron mang +1. Một proton đã biến thành neutron, điều đó được phép.
+
+23 V 109 do-phong-xa
+Hai đường cắt nhau
+> Đồ thị độ phóng xạ của hai nguồn cắt nhau lúc 6 giờ, vậy từ lúc đó hai nguồn luôn bằng nhau.
+! Coi chỗ cắt nhau là chỗ hai đường nhập làm một.
+= Lúc 6 giờ hai nguồn chỉ bằng nhau trong khoảnh khắc. Sau đó nguồn có chu kì ngắn hơn tiếp tục giảm nhanh hơn nên yếu hơn.
+
+23 H 111 so-lieu
+Trừ rồi lại trừ
+> Máy đếm 520 xung khi có nguồn, 20 xung khi không có nguồn. Máy đã tự trừ phông nền nhưng để chắc ăn, ta trừ thêm 20 lần nữa: còn 480 xung.
+! Trừ phông nền hai lần.
+= Phải xem máy đã trừ hay chưa. Nếu 520 là số chưa trừ thì nguồn gây ra 500 xung; nếu đã trừ rồi thì chính là 520 xung.
+
+24 H 116 y-hoc
+Máy PET bắt positron
+> Máy PET đặt quanh người bệnh để hứng các positron bay ra từ cơ thể.
+! Quên rằng positron không ra khỏi cơ thể được.
+= Positron chỉ đi được vài milimét rồi gặp electron, cả hai biến thành hai tia γ bay ngược chiều nhau. Máy hứng hai tia γ ấy.
+
+25 V 121 so-lieu
+Đọc trục lôgarit như trục thường
+> Trên trục lôgarit, từ vạch 64 xuống vạch 16 cách nhau hai vạch nên số hạt giảm 2 hạt.
+! Đếm vạch như trên thước thẳng.
+= Mỗi vạch là chia đôi: 64 xuống 32 xuống 16. Hai vạch là giảm 4 lần, ứng với hai chu kì bán rã.

@@ -1,5 +1,7 @@
 # Kiểm chứng video B21–B25 có lời đọc
 
+> **Đã thay (30/12/2026).** Năm video nói tới ở đây không còn trong web. Bài giảng mới nằm ở `public/videos/bai-giang`, dựng bằng `scripts/phim-hoat-hinh` (mã G21–G25). Link cũ tự chuyển sang bài giảng mới. Tệp cũ xem lại được trong lịch sử git.
+
 Ngày 06/11/2026, năm video dưới đây đã được thay vào website cục bộ. Tất cả dùng H.264 1920 × 1080, 30 fps và AAC mono 48 kHz. Giọng tổng hợp là Kim Thanh, preset của VieNeu-TTS v3 Turbo. [Metadata và SHA-256 của tệp đang phục vụ](previews/narrated-videos/asset-metadata.json)
 
 | Bài | MP4 | Số khung | Đoạn phụ đề | AAC, LUFS | Đỉnh thực AAC, dBTP | Ảnh đầu, giữa, cuối và chuyển cảnh |

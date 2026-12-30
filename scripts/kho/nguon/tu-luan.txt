@@ -1214,3 +1214,118 @@ Một hạt nhân, bốn câu hỏi
 ~ tinh 12,5 | 100*2**(-15.9/5.3)
 ? 0,5 | Nêu một ứng dụng của cobalt-60 và một điều phải cẩn thận.
 = Xạ trị, khử trùng dụng cụ y tế, chiếu xạ thực phẩm hoặc soi mối hàn (0,25). Nguồn phát tia γ mạnh nên phải để trong bình chì, đứng xa và làm nhanh (0,25).
+
+21 V 95 dong-vi
+Đọc biểu đồ của máy khối phổ
+> Máy khối phổ đếm ion magnesium: 7 900 ion nặng 24 amu, 1 000 ion nặng 25 amu, 1 100 ion nặng 26 amu.
+? 0,5 | Magnesium trong mẫu có mấy đồng vị? Đồng vị nào nhiều nhất, chiếm bao nhiêu phần trăm?
+= Có ba đồng vị (0,25). Nhiều nhất là magnesium-24, chiếm 7 900 : 10 000 = 79% (0,25).
+~ tinh 79 | 100*7900/(7900+1000+1100)
+? 0,5 | Tính khối lượng nguyên tử trung bình, làm tròn đến một chữ số thập phân.
+= (7 900 × 24 + 1 000 × 25 + 1 100 × 26) : 10 000 (0,25) ≈ 24,3 amu (0,25).
+~ tinh 24,3 | (7900*24+1000*25+1100*26)/10000
+? 0,5 | Hạt nhân của ba đồng vị khác nhau ở điểm nào? Nêu số neutron của từng hạt nhân, biết Z = 12.
+= Khác số neutron (0,25): 12, 13 và 14 neutron (0,25).
+
+21 H 92 tan-xa
+Chuyện gì xảy ra trên đường bay của một hạt α?
+> Một hạt α bay thẳng tới tâm một hạt nhân vàng rồi bật ngược trở lại.
+? 0,5 | Lực nào làm hạt α chậm lại? Lực ấy thay đổi thế nào khi hạt α tới gần hơn?
+= Lực đẩy tĩnh điện giữa hai hạt nhân cùng mang điện dương (0,25). Càng gần lực càng lớn, tỉ lệ nghịch với bình phương khoảng cách (0,25).
+? 0,5 | Tại điểm gần nhất, động năng của hạt α đã đi đâu?
+= Động năng giảm về 0 (0,25), đã chuyển thành thế năng tương tác điện (0,25).
+? 0,5 | Hạt α thứ hai bay lệch tâm một chút. Đường bay của nó khác hạt thứ nhất ra sao?
+= Không bật thẳng trở lại mà cong đi (0,25). Càng bay xa tâm thì lệch càng ít (0,25).
+
+22 V 98 lien-ket
+Ghép hay vỡ thì toả năng lượng?
+> Năng lượng liên kết riêng: ²₁H 1,1; ⁴₂He 7,1; ⁵⁶₂₆Fe 8,8; ²³⁵₉₂U 7,6 MeV/nucleon.
+? 0,5 | Xếp bốn hạt nhân từ kém bền nhất tới bền nhất.
+= ²₁H, ⁴₂He, ²³⁵₉₂U, ⁵⁶₂₆Fe (0,5).
+? 0,5 | Hai hạt nhân ²₁H ghép thành ⁴₂He toả khoảng bao nhiêu MeV?
+* Lấy năng lượng liên kết sau trừ trước.
+= 4 × 7,1 – 2 × 2 × 1,1 (0,25) = 24 MeV (0,25).
+~ tinh 24 | 4*7.1-4*1.1
+? 0,5 | Vì sao phân hạch ²³⁵₉₂U toả năng lượng còn phân hạch ⁵⁶₂₆Fe thì không?
+= Mảnh vỡ của uranium bền hơn uranium nên tổng năng lượng liên kết tăng (0,25). Mảnh vỡ của sắt kém bền hơn sắt nên phải tốn năng lượng (0,25).
+
+22 H 97 phan-ung
+Ba phương trình còn thiếu
+> Trong mỗi phương trình có một hạt chưa biết.
+? 0,5 | ¹₁H + ¹¹₅B → X + 2 ⁴₂He. Tìm X, nêu cách làm.
+= A = 12 – 8 = 4, Z = 6 – 4 = 2 (0,25). X là ⁴₂He (0,25).
+? 0,5 | ¹₀n + ⁶₃Li → ³₁H + X. Tìm X.
+= A = 7 – 3 = 4, Z = 3 – 1 = 2 (0,25). X là ⁴₂He (0,25).
+? 0,5 | ⁹⁹₄₂Mo → ⁹⁹₄₃Tc + X + phản neutrino. Tìm X, gọi tên loại phân rã.
+= A = 0, Z = –1: X là electron ⁰₋₁e (0,25). Đây là phân rã β⁻ (0,25).
+
+23 V 107 chu-ki
+Đọc đồ thị hai mẫu phóng xạ
+> Đồ thị cho độ phóng xạ của hai mẫu X và Y theo thời gian.
+~ do t (ngày) 0..24/4 | H (MBq) 0..160/20 | X: mu 160 4 | Y: mu 40 12
+? 0,5 | Đọc chu kì bán rã của mỗi mẫu.
+= X: 4 ngày (0,25). Y: 12 ngày (0,25).
+? 0,5 | Sau 12 ngày, độ phóng xạ của mỗi mẫu là bao nhiêu? Hai mẫu có bằng nhau không?
+= X còn 160 : 8 = 20 MBq. Y còn 40 : 2 = 20 MBq (0,25). Hai mẫu bằng nhau (0,25).
+~ tinh 20 | 160/2**(12/4)
+? 0,5 | Lúc đầu mẫu nào chứa nhiều hạt nhân phóng xạ hơn?
+* So H·T của hai mẫu.
+= N tỉ lệ với H·T (0,25): X có 160 × 4 = 640, Y có 40 × 12 = 480 nên X nhiều hơn (0,25).
+
+23 V 109 c14
+Hai cách định tuổi một hang động
+> Trong hang có than củi và nhũ đá. Than củi còn 40% carbon-14 so với gỗ mới. Chu kì bán rã của carbon-14 là 5 730 năm.
+? 0,5 | Tính tuổi của than củi, làm tròn đến hàng trăm.
+= t = 5 730 × log₂(1/0,40) (0,25) ≈ 7 600 năm (0,25).
+~ tinh 7600 | 5730*log2(1/0.4)
+? 0,5 | Vì sao không dùng carbon-14 để tính tuổi lớp nhũ đá hình thành cách đây khoảng 200 nghìn năm?
+= 200 nghìn năm là khoảng 35 chu kì (0,25), carbon-14 còn lại quá ít, không đo được (0,25).
+? 0,5 | Người ta dùng thorium-230 có chu kì khoảng 75 nghìn năm cho nhũ đá. Vì sao hợp lí hơn?
+= Tuổi cần đo chỉ cỡ vài chu kì của thorium-230 (0,25) nên lượng còn lại đủ lớn để đo chính xác (0,25).
+
+24 V 117 cong-nghiep
+Đo bề dày tấm giấy bằng tia β
+> Tia β đi qua giấy dày 0,12 mm thì số đếm còn một nửa. Khi không có giấy, máy đếm 2 000 xung mỗi giây.
+? 0,5 | Giấy dày 0,24 mm thì máy đếm được bao nhiêu xung mỗi giây?
+= 0,24 mm là hai lần 0,12 mm (0,25) nên còn 2 000 : 4 = 500 xung (0,25).
+~ tinh 500 | 2000*2**(-0.24/0.12)
+? 0,5 | Máy đang đếm 1 000 xung mỗi giây bỗng tăng lên 1 150. Giấy đang dày lên hay mỏng đi? Máy cán phải làm gì?
+= Giấy mỏng đi vì tia qua nhiều hơn (0,25). Máy cán phải ép nhẹ bớt (0,25).
+? 0,5 | Vì sao nên dùng nguồn có chu kì bán rã nhiều năm?
+= Nguồn chu kì ngắn yếu đi nhanh, số đếm giảm dù giấy không đổi (0,25), máy sẽ hiểu nhầm là giấy dày lên (0,25).
+
+24 H 115 nha-may
+Khi lò dừng mà vẫn nóng
+> Ngay sau khi thả hết thanh điều khiển, lò 3 000 MW nhiệt vẫn toả khoảng 7% công suất ban đầu, sau một ngày còn khoảng 0,5%.
+? 0,5 | Nhiệt ấy từ đâu ra khi phân hạch đã dừng?
+= Các mảnh phân hạch vẫn phóng xạ (0,25), tia bị nhiên liệu hấp thụ và biến thành nhiệt (0,25).
+? 0,5 | Tính công suất nhiệt ngay sau khi dừng và sau một ngày.
+= Ngay sau khi dừng: 3 000 × 7% = 210 MW (0,25). Sau một ngày: 3 000 × 0,5% = 15 MW (0,25).
+~ tinh 210 | 3000*0.07
+~ tinh 15 | 3000*0.005
+? 0,5 | Từ đó giải thích vì sao nhà máy phải có máy bơm và nguồn điện dự phòng.
+= Phải bơm nước làm mát liên tục nhiều ngày (0,25). Mất điện mà không có dự phòng thì nhiên liệu nóng chảy, như ở Fukushima năm 2011 (0,25).
+
+25 V 122 van-dung
+Một ngày của phòng sản xuất fluorine-18
+> Proton bắn vào ¹⁸₈O tạo ra ¹⁸₉F. Lúc 6 giờ, lò cho ra 40 GBq fluorine-18, chu kì 110 phút.
+? 0,5 | Viết phương trình phản ứng, chỉ ra hạt còn thiếu.
+= ¹₁H + ¹⁸₈O → ¹⁸₉F + ¹₀n (0,25). Hạt còn thiếu là neutron (0,25).
+? 0,5 | Xe chở thuốc tới bệnh viện lúc 9 giờ 40 phút. Lúc đó còn bao nhiêu GBq?
+= Từ 6 giờ tới 9 giờ 40 phút là 220 phút, tức hai chu kì (0,25). Còn 40 : 4 = 10 GBq (0,25).
+~ tinh 10 | 40*2**(-220/110)
+? 0,5 | Mỗi người bệnh cần 0,40 GBq. Lúc 9 giờ 40 phút đủ cho bao nhiêu người nếu tiêm cùng lúc? Vì sao thực tế ít hơn?
+= 10 : 0,40 = 25 người (0,25). Thực tế tiêm lần lượt, thuốc yếu dần nên người sau phải tiêm nhiều hơn (0,25).
+~ tinh 25 | 10/0.4
+
+25 H 121 so-lieu
+Viết phần nhận xét cho báo cáo
+> Một nhóm đo chu kì bán rã của một mẫu năm lần được: 52; 55; 54; 53; 56 s. Tài liệu ghi 55,6 s.
+? 0,5 | Tính giá trị trung bình và chỉ ra lần đo lệch nhiều nhất so với trung bình.
+= Trung bình (52 + 55 + 54 + 53 + 56) : 5 = 54 s (0,25). Lần 52 s và lần 56 s lệch nhiều nhất, 2 s (0,25).
+~ tinh 54 | (52+55+54+53+56)/5
+? 0,5 | So với tài liệu, kết quả lệch bao nhiêu phần trăm? Có chấp nhận được không?
+= (55,6 – 54) : 55,6 ≈ 2,9% (0,25). Chấp nhận được vì độ lệch 1,6 s nhỏ hơn mức dao động giữa các lần đo (0,25).
+~ tinh 2,9 | 100*(55.6-54)/55.6
+? 0,5 | Đề xuất hai cách làm cho kết quả tốt hơn.
+= Đếm lâu hơn hoặc dùng mẫu mạnh hơn để số đếm lớn (0,25). Đo phông nền trước và trừ đi, đo lại nhiều lần (0,25).

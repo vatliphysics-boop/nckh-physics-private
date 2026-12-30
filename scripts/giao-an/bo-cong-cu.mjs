@@ -1,7 +1,8 @@
 /** Bộ công cụ thực nghiệm sư phạm, sắp theo bốn nhóm công cụ trong bài của Trần Ngọc Thắng và Nguyễn Thị Nhị (2019):
  *  bảng kiểm quan sát, phiếu hỏi, phiếu đánh giá sản phẩm, bài kiểm tra. Có đề đo và đáp án nên không đặt lên web. */
 import { TH_OF_LESSON } from "@/data/lessons/tu-hoc";
-import { consent, diary, dictionary, expertForm, interview, observe, selfReport, taskKey, taskSheet, testKey, testMatrix, testSheet } from "./cong-cu-do.mjs";
+import { cauNguoc, consent, diary, dictionary, expertForm, GV02, HOC_LIEU, interview, lessonRubric, observe, selfReport, taskKey, taskSheet, teacherLog, teacherSurvey, testKey, testMatrix, testSheet } from "./cong-cu-do.mjs";
+import { BANG } from "./phuong-an.mjs";
 import { gap, h1, h2, h3, lines, list, p, pageBreak, sheet, table, title } from "./khung.mjs";
 import { rubric, TH, THANH_PHAN } from "./mau.mjs";
 
@@ -23,12 +24,6 @@ const SAN_PHAM = [
   ["Mục tiêu học tập", "TH1", "Nhật kí tự học, mục Mục tiêu; hoặc dòng đầu vở ghi"], ["Điều chưa rõ và câu hỏi gửi thầy cô", "TH2, TH10", "Câu hỏi gửi trước giờ học; số lần nhờ gợi ý"],
   ["Kế hoạch học tiếp", "TH3", "Nhật kí tự học, mục Kế hoạch"], ["Chọn nguồn và ghi chép", "TH4, TH5", "Vở ghi, sơ đồ tư duy, phần nêu nguồn trong phiếu học tập"], ["Xử lí số liệu, tính toán", "TH6", "Phiếu học tập: bảng, đồ thị, lời giải"],
   ["Theo dõi cách hiểu của mình", "TH7", "Câu trả lời lần đầu và lần sửa ở phim, quiz"], ["Kiểm chứng kết quả", "TH8", "Phần đối chiếu dự đoán với kết quả"], ["Sửa sai", "TH9", "Sổ lỗi, phần phản tư"],
-];
-/** Phiếu hỏi về học liệu, chỉ dùng cho lớp thực nghiệm sau khi học xong. Dấu * là câu ngược. */
-const HOC_LIEU = [
-  ["Giúp em tự học", ["Ở mỗi bước, em biết mình phải làm xong việc gì.", "Câu hỏi ở các điểm dừng của phim giúp em nhận ra chỗ mình chưa hiểu.", "Ghi dự đoán trước làm em chú ý hơn tới kết quả mô phỏng.", "Lời giải thích sau câu sai đủ để em tự sửa."]],
-  ["Dễ dùng, vừa sức", ["Em mở được bài và làm được trên máy em có.", "Phần trước giờ lấy của em quá nhiều thời gian.*", "Phải làm xong bước này mới sang bước sau khiến em bực mình hơn là giúp em học.*"]],
-  ["Dùng trợ lí gợi ý", ["Gợi ý của trợ lí giúp em nghĩ tiếp chứ không cho sẵn đáp án.", "Em kiểm tra lại gợi ý bằng sách giáo khoa hoặc mô phỏng.", "Không có trợ lí thì em vẫn biết cách tìm chỗ sai của mình."]],
 ];
 /** Biểu hiện nào đo bằng công cụ nào. Mỗi biểu hiện phải có ít nhất ba nguồn minh chứng. */
 export const MA_TRAN = {
@@ -56,8 +51,8 @@ export const noiDungBoCongCu = ({ trongDeCuong = false } = {}) => { const [H1, H
   H2("1. Căn cứ"),
   ...list(["**Đo cái gì:** năng lực tự học (NLTH), gồm bốn thành tố theo nghiên cứu về tự học môn Vật lí của Nguyen, Le, Nguyen Thi Nhi và Dang (2020), cụ thể hoá thành mười biểu hiện quan sát được.", "**Đo bằng gì:** bốn nhóm công cụ theo cách làm của Trần Ngọc Thắng và Nguyễn Thị Nhị (2019): bảng kiểm quan sát (giáo viên đánh giá), phiếu hỏi (học sinh), phiếu đánh giá sản phẩm (giáo viên và học sinh), bài kiểm tra (giáo viên đánh giá).", "**Vì sao cần cả bốn:** học sinh tự khai có thể khác với việc làm; một tiết quan sát không thấy hết phần tự học ở nhà; sản phẩm cho thấy kết quả nhưng khó biết ai giúp. Bốn nguồn bổ sung cho nhau, chỗ nào lệch nhau thì phải tìm hiểu."]),
   H2("2. Bốn nhóm công cụ"),
-  T([3.9, 3.4, 2.7, 3.3, 3.2], [["Công cụ", "Phiếu", "Ai đánh giá", "Khi nào", "Lớp nào"], ["**1. Bảng kiểm quan sát**", "BK-21 đến BK-25; QS-01", "Giáo viên, người quan sát", "Trong tiết học", "BK: lớp thực nghiệm. QS-01: cả hai lớp"], ["**2. Phiếu hỏi**", "TB; HL", "Học sinh", "TB: trước và sau. HL: sau", "TB: cả hai lớp. HL: lớp thực nghiệm"], ["**3. Phiếu đánh giá sản phẩm**", "SP", "Học sinh, rồi giáo viên", "Sau mỗi bài", "Lớp thực nghiệm"], ["**4. Bài kiểm tra**", "TH-A, TH-B; VL-A, VL-B", "Hai người chấm độc lập", "Trước và sau", "Cả hai lớp"], ["Công cụ hỗ trợ", "NK, PV, TĐ, thư ngỏ", "Nhóm nghiên cứu", "Suốt đợt", "Cả hai lớp"]]),
-  p("So sánh hai lớp chỉ dựa vào công cụ dùng cho **cả hai lớp**: TH, VL, TB, QS-01. Phiếu BK, SP, HL dùng để theo dõi sự tiến bộ trong lớp thực nghiệm và để giải thích kết quả.", { before: 60 }),
+  T([3.9, 3.4, 2.7, 3.3, 3.2], [["Công cụ", "Phiếu", "Ai đánh giá", "Khi nào", "Lớp nào"], ["**1. Bảng kiểm quan sát**", "BK-21 đến BK-25; QS-01", "Giáo viên, người quan sát", "Trong tiết học", "BK: lớp thực nghiệm. QS-01: cả hai lớp"], ["**2. Phiếu hỏi**", "TB; HL", "Học sinh", "TB: trước và sau. HL: sau", "TB: cả hai lớp. HL: lớp thực nghiệm"], ["**3. Phiếu đánh giá sản phẩm**", "SP", "Học sinh, rồi giáo viên", "Sau mỗi bài", "Lớp thực nghiệm"], ["**4. Bài kiểm tra**", "TH-A, TH-B; VL-A, VL-B", "Hai người chấm độc lập", "Trước và sau", "Cả hai lớp"], ["Công cụ hỗ trợ", "NK, PV, TĐ, thư ngỏ", "Nhóm nghiên cứu", "Suốt đợt", "Cả hai lớp"], ["Cho giáo viên tự làm bài dạy", "NS, GV-02, BGV", "Giáo viên; hai người chấm", "Tháng 1, trước đợt dạy", "Không cần lớp học"]]),
+  p("So sánh hai lớp chỉ dựa vào công cụ dùng cho **cả hai lớp**: TH, VL, TB, QS-01. Phiếu BK, SP, HL dùng để theo dõi sự tiến bộ trong lớp thực nghiệm và để giải thích kết quả. Bộ NS, GV-02, BGV đo việc khác: giáo viên có làm chủ được học liệu không (phần H, mục 5).", { before: 60 }),
   H2("3. Biểu hiện nào đo bằng công cụ nào"),
   T([4.9, 3, 3, 2.8, 2.8], [["Biểu hiện", "Bảng kiểm, bài", "Phiếu TB, câu", "Phiếu SP, dòng", "Bài TH"], ...[1, 2, 3, 4].flatMap(n => [[{ span: 5, text: `${n}. ${THANH_PHAN[n]}`, fill: "EEF2F0", bold: true }], ...CODES.filter(c => TH[c][0] === n).map(c => [`${c}. ${TH[c][1]}`, baiCo(c), ...MA_TRAN[c]])])], { center: [1, 2, 3, 4] }),
 
@@ -75,7 +70,7 @@ export const noiDungBoCongCu = ({ trongDeCuong = false } = {}) => { const [H1, H
   ...Object.keys(TEN_BAI).flatMap(bai => [...(bai === "B23" || bai === "B25" ? [pageBreak()] : []), ...kiemBai(bai)]), pageBreak(), ...observe(), pageBreak(),
 
   H1("D. CÔNG CỤ 2. PHIẾU HỎI"),
-  p("Hai phiếu. Phiếu TB hỏi cách học, làm hai lần ở cả hai lớp. Phiếu HL hỏi về học liệu, chỉ làm một lần ở lớp thực nghiệm. Ở phiếu HL, câu HL6 và HL7 là **câu ngược**: khi nhập liệu phải đảo điểm (1 thành 5, 2 thành 4)."), ...selfReport(), pageBreak(), ...phieuHocLieu(), pageBreak(),
+  p("Hai phiếu. Phiếu TB hỏi cách học, làm hai lần ở cả hai lớp. Phiếu HL hỏi về học liệu, chỉ làm một lần ở lớp thực nghiệm. Ở phiếu HL, câu " + cauNguoc(HOC_LIEU).map(i => `HL${i}`).join(" và ") + " là **câu ngược**: khi nhập liệu phải đảo điểm (1 thành 5, 2 thành 4)."), ...selfReport(), pageBreak(), ...phieuHocLieu(), pageBreak(),
 
   H1("E. CÔNG CỤ 3. PHIẾU ĐÁNH GIÁ SẢN PHẨM"),
   p("Học sinh tự chấm trước, nộp cùng sản phẩm. Giáo viên chấm mà không xem điểm học sinh tự cho. Lệch từ hai mức trở lên ở một dòng thì trao đổi riêng hai phút: em dựa vào đâu, thầy cô dựa vào đâu. Mức lệch giảm dần qua các bài là dấu hiệu em tự đánh giá đúng hơn."), ...phieuSanPham(), pageBreak(),
@@ -88,19 +83,22 @@ export const noiDungBoCongCu = ({ trongDeCuong = false } = {}) => { const [H1, H
 
   H1("H. CÔNG CỤ HỖ TRỢ"),
   H2("1. Nhật kí giáo viên"), ...diary(), H2("2. Câu hỏi phỏng vấn"), ...interview(), pageBreak(), H2("3. Phiếu thẩm định học liệu và công cụ"), ...expertForm(), pageBreak(), H2("4. Thư ngỏ và phiếu đồng thuận"), ...consent(), pageBreak(),
+  H2("5. Bộ phiếu cho giáo viên tự làm bài dạy"),
+  p("Web để giáo viên chọn, sửa và viết thêm học liệu theo ý mình, nên cần biết thầy cô có làm được không và bài làm ra tốt tới đâu. Mời 6–10 giáo viên Vật lí, mỗi người một buổi 75 phút, không cần lớp học:"), BANG.nhanhGV(),
+  p("Đây là phần bổ sung so với thuyết minh, chờ giảng viên hướng dẫn duyệt. Phiếu không ghi tên. Kết quả chỉ mô tả, không kiểm định thống kê vì ít người.", { size: 12, before: 60 }), ...teacherLog(), pageBreak(), ...teacherSurvey(), p(`Câu ${cauNguoc(GV02).map(i => `GV${i}`).join(" và ")} là **câu ngược**, nhập liệu thì đảo điểm. Hai nhóm câu đầu dựa trên mô hình của Davis (1989).`, { size: 12 }), pageBreak(), ...lessonRubric(), pageBreak(),
 
   H1("I. HƯỚNG DẪN SỬ DỤNG"),
   H2("1. Trước khi dùng"),
   T([1.2, 6.2, 5.3, 3.8], [["Bước", "Việc", "Đạt khi", "Chưa đạt thì"], ["1", "Xin 3–5 chuyên gia thẩm định bằng phiếu TĐ", "Không còn lỗi khoa học; mỗi tiêu chí từ 3 điểm", "Sửa, xin xem lại đúng chỗ đã sửa"], ["2", "Cho 10–15 em lớp 12 ngoài mẫu làm thử TH, VL, TB", "Kịp giờ, hiểu đúng yêu cầu", "Bớt câu, viết lại lời dẫn"], ["3", "Tính độ khó, độ phân biệt từng câu VL; so điểm đề A và đề B", "Độ khó 0,3–0,8; độ phân biệt từ 0,2; hai đề chênh không quá 0,5 điểm", "Thay câu rồi thử lại"], ["4", "Hai người chấm độc lập 10 bài TH, tính ICC", "ICC từ 0,75", "Thống nhất ví dụ cho từng mức, chấm lại 10 bài khác"]], { center: [0] }),
   H2("2. Lịch dùng"),
-  T([3.6, 8.6, 4.3], [["Lúc", "Phiếu", "Thời gian của học sinh"], ["Tuần tiền kiểm", "Buổi 1: TH, TB. Buổi 2: VL. Phát thư ngỏ và phiếu đồng thuận trước đó ba tuần", "30 phút; 35 phút"], ["Mỗi tiết", "QS-01 ở cả hai lớp (ít nhất bốn tiết mỗi lớp); BK ở lớp thực nghiệm; NK sau tiết", "Không mất"], ["Sau mỗi bài", "SP ở lớp thực nghiệm", "5 phút"], ["Tuần hậu kiểm", "TH, TB, VL như tiền kiểm, đổi đề; HL ở lớp thực nghiệm; phỏng vấn", "35 phút; 35 phút; 10 phút"]]),
+  T([3.6, 8.6, 4.3], [["Lúc", "Phiếu", "Thời gian của học sinh"], ["Tháng 1, trước đợt dạy", "Nhánh giáo viên: NS, GV-02; sau đó hai người chấm BGV", "Không mất"], ["Tuần tiền kiểm", "Buổi 1: TH, TB. Buổi 2: VL. Phát thư ngỏ và phiếu đồng thuận trước đó ba tuần", "30 phút; 35 phút"], ["Mỗi tiết", "QS-01 ở cả hai lớp (ít nhất bốn tiết mỗi lớp); BK ở lớp thực nghiệm; NK sau tiết", "Không mất"], ["Sau mỗi bài", "SP ở lớp thực nghiệm", "5 phút"], ["Tuần hậu kiểm", "TH, TB, VL như tiền kiểm, đổi đề; HL ở lớp thực nghiệm; phỏng vấn", "35 phút; 35 phút; 10 phút"]]),
   H2("3. Chấm và nhập liệu"),
   ...list(["Gỡ tên lớp và thời điểm khỏi bài, trộn bài hai lớp, hai người chấm độc lập. Lấy trung bình hai người; lệch từ hai mức trở lên thì chấm lại cùng nhau.", "Mỗi học sinh một dòng, mỗi biểu hiện một cột. Tên cột theo bảng ở mục 5, ví dụ th7\\_t là biểu hiện TH7, lần trước.", "Bỏ trống ô thiếu, ghi lí do ở cột ghi chú. Không điền 0, không tự điền số.", "Hai người nhập hai lần rồi so hai tệp."]),
   H2("4. Đọc kết quả"),
-  T([5.6, 5.4, 5.5], [["Câu hỏi", "Phép phân tích trong SPSS", "Viết vào báo cáo"], ["Bộ tiêu chí có nhất quán không", "Cronbach’s Alpha cho 10 biểu hiện, 15 câu TB", "Từ 0,70 là chấp nhận được; thấp hơn thì phân tích từng biểu hiện"], ["Hai người chấm có thống nhất không", "ICC, mô hình hai chiều, thống nhất tuyệt đối", "Giá trị và khoảng tin cậy 95%"], ["Lớp thực nghiệm có tiến bộ hơn không", "Phân tích hiệp phương sai (ANCOVA), điểm trước là hiệp biến", "Chênh lệch đã hiệu chỉnh, khoảng tin cậy 95%, cỡ ảnh hưởng"], ["Từng lớp thay đổi ra sao", "Paired-Samples T Test; không chuẩn thì Wilcoxon", "Trung bình trước, sau, cỡ ảnh hưởng"], ["Tự đánh giá có sát với giáo viên chấm không", "So điểm HS chấm và GV chấm ở phiếu SP qua năm bài", "Biểu đồ mức lệch theo bài"]]),
+  T([5.6, 5.4, 5.5], [["Câu hỏi", "Phép phân tích trong SPSS", "Viết vào báo cáo"], ["Bộ tiêu chí có nhất quán không", "Cronbach’s Alpha cho 10 biểu hiện, 15 câu TB", "Từ 0,70 là chấp nhận được; thấp hơn thì phân tích từng biểu hiện"], ["Hai người chấm có thống nhất không", "ICC, mô hình hai chiều, thống nhất tuyệt đối", "Giá trị và khoảng tin cậy 95%"], ["Lớp thực nghiệm có tiến bộ hơn không", "Phân tích hiệp phương sai (ANCOVA), điểm trước là hiệp biến", "Chênh lệch đã hiệu chỉnh, khoảng tin cậy 95%, cỡ ảnh hưởng"], ["Từng lớp thay đổi ra sao", "Paired-Samples T Test; không chuẩn thì Wilcoxon", "Trung bình trước, sau, cỡ ảnh hưởng"], ["Tự đánh giá có sát với giáo viên chấm không", "So điểm HS chấm và GV chấm ở phiếu SP qua năm bài", "Biểu đồ mức lệch theo bài"], ["Giáo viên có tự làm được bài dạy không", "Trung vị, nhỏ nhất, lớn nhất của số phút soạn, điểm BGV, phiếu GV-02", "Kể thêm từng trường hợp; không kiểm định"]]),
   p("Với hai đến bốn lớp, kết luận chỉ là **bước đầu**. Chưa có số liệu thật thì để trống mọi bảng kết quả, không điền số giả định.", { before: 60 }),
   H2("5. Từ điển biến để nhập SPSS"), ...dictionary(),
-  p("**Nguồn dùng trong đề đo.** Thẻ S1: Urone, P. P., & Hinrichs, R. (2022). //College Physics 2e//, mục 31.5. OpenStax. Số liệu pin của tàu Voyager (đã làm tròn): NASA Jet Propulsion Laboratory. Khối lượng hạt nhân: bảng AME2020.", { size: 11.5, before: 80 }),
+  p("**Nguồn dùng trong đề đo và phiếu hỏi.** Thẻ S1: Urone, P. P., & Hinrichs, R. (2022). //College Physics 2e//, mục 31.5. OpenStax. Số liệu pin của tàu Voyager (đã làm tròn): NASA Jet Propulsion Laboratory. Khối lượng hạt nhân: bảng AME2020. Phiếu GV-02: Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information technology. //MIS Quarterly, 13//(3), 319-340.", { size: 11.5, before: 80 }),
 ]; };
 export const build = () => [
   p("**TRƯỜNG ĐẠI HỌC SÀI GÒN**", { align: "center", after: 0, size: 12.5 }), p("KHOA SƯ PHẠM KHOA HỌC TỰ NHIÊN", { align: "center", after: 200, size: 12.5 }),

@@ -10,4 +10,6 @@ export const OLD_ROUTES: Rule[] = [
   to("/hoc-lieu/lop-hoc-dao-nguoc", "/giao-vien"),
   to("/hoc-lieu/soan-ke-hoach", "/giao-vien/soan-ke-hoach"),
   to("/hoc-lieu/ai-giao-vien", "/giao-vien/tao-de"),
+  /* Năm video bài giảng cũ đã thay bằng bài giảng dựng lại. */
+  ...[[".mp4", ".mp4"], [".vi.vtt", ".vi.vtt"], [".jpg", ".webp"]].map(([old, now]) => to(`/videos/nuclear-lessons/:bai(b2[1-5])${old}`, `/videos/bai-giang/:bai${now}`)),
 ];

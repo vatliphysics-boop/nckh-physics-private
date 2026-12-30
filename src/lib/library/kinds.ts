@@ -77,6 +77,9 @@ export type Entry = {
   /** Món mở ở trang khác: hoạt động trong bài, tài liệu in, trang ngoài. */
   href?: string; shelf: Shelf;
 };
+/** Tên dạng để hiện cho người dùng. Đoạn trích từ bài giảng có lời nên gọi khác đoạn hoạt hình không lời. */
+export const kindName = ({ kind, shelf }: { kind: KindId; shelf?: Shelf | "" }) => kind === "a" && shelf === "bai-giang" ? "Đoạn bài giảng có lời" : KINDS[kind].name;
+export const kindUse = ({ kind, shelf }: { kind: KindId; shelf?: Shelf | "" }) => kind === "a" && shelf === "bai-giang" ? "Giao xem trước ở nhà, hoặc chiếu trên lớp để nghe giảng đúng một ý rồi trả lời câu hỏi." : KINDS[kind].use;
 export type RawEntry = [id: string, level: string, topic: string, art: string, title: string, about: string, href?: string, shelf?: string];
 /** Số cuối của bài: 1 là bài 21, 0 là cả chương. */
 export const lessonOf = (id: string) => id[1] === "0" ? 0 : 20 + Number(id[1]);

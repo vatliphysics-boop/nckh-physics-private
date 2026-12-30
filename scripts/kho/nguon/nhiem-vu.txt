@@ -237,3 +237,20 @@ Phóng sự ba phút
 - Xin phép trước khi quay người và nơi làm việc. Không lại gần khu vực có biển cảnh báo.
 - Chiếu cho lớp xem, cả lớp kiểm tra từng thông tin.
 = Chấm thông tin đúng, có nguồn, có phép quay, giọng kể rõ ràng.
+
+23 V 106 ba-tia
+Chấm bài cho AI
+> Một trang so sánh: ba câu trả lời của một công cụ AI về các loại tia phóng xạ, nhóm chấm đúng, sai hay thiếu, kèm trang sách làm căn cứ.
+- Nghĩ ba câu hỏi mà nhóm đã biết chắc câu trả lời trong sách, rồi hỏi một công cụ AI.
+- Chép nguyên văn câu trả lời. Gạch chân từng ý, ghi bên cạnh: đúng, sai, thiếu điều kiện hay không có trong sách.
+- Không nhập họ tên, trường lớp hay ảnh của mình vào công cụ.
+- Viết một lời khuyên cho bạn khác khi dùng AI để học vật lí.
+= Chấm việc đối chiếu có căn cứ: mỗi nhận xét chỉ ra được trang sách hoặc phép tính. Nhóm không tìm thấy lỗi nào vẫn đạt, miễn là đã kiểm từng ý.
+
+25 V 119 on-chuong
+Em làm thầy cô mười phút
+> Một bài dạy mười phút do nhóm tự ghép trên web: một món mở đầu, một món cho cả lớp làm, một câu hỏi nhóm tự viết.
+- Chọn một chỗ mà nhiều bạn trong lớp còn nhầm.
+- Vào Ghép bài dạy từ kho, chọn hai món, rồi bấm Tự viết một món để viết câu hỏi của nhóm.
+- Dạy thử cho một nhóm khác, ghi lại chỗ các bạn chưa hiểu, sửa xong mới dạy cả lớp.
+= Chấm: chọn đúng chỗ hay nhầm, câu tự viết đúng kiến thức và có lời giải, có lúc cho cả lớp làm, sửa được sau khi dạy thử.

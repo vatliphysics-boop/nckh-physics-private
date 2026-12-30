@@ -2,7 +2,7 @@ import type { Document, ParagraphChild } from "docx";
 import { pieces } from "@/lib/lesson/markup";
 import { STAGES } from "@/lib/lesson/types";
 import { cellText, columnDigits, type Item } from "./items";
-import { KINDS, LEVELS, TOPICS, type Entry } from "./kinds";
+import { kindName, kindUse, LEVELS, TOPICS, type Entry } from "./kinds";
 import { isModel, MODELS } from "./models";
 import { minutesOf, STAGE_IDS, type Plan } from "./plan";
 import { linesOf } from "./text";
@@ -22,10 +22,10 @@ export async function planDocx(plan: Plan, sheets: Map<string, Sheet>, teacher: 
 
   let order = 0;
   const show = ({ entry, item, minutes, picture: image }: Sheet) => {
-    const kind = KINDS[entry.kind], number = ++order, secret = !teacher && entry.kind === "l";
+    const number = ++order, secret = !teacher && entry.kind === "l";
     const title = "ndsp".includes(entry.kind) || (!teacher && entry.kind === "k") ? "" : secret ? "Tìm lỗi trong lời giải" : entry.title;
-    const head = [`${number}.`, title || (teacher ? kind.name : "")].filter(Boolean).join(" "), out: (InstanceType<typeof Paragraph> | InstanceType<typeof Table>)[] = [];
-    if (teacher) out.push(p(`${head} (${minutes} phút)`, { bold: true, before: 160, after: 30, keep: true }), p([`${kind.name}, ${entry.id.startsWith("q") ? "thầy cô tự soạn" : `mã ${entry.id}`}`, entry.topic && TOPICS[entry.topic].name, entry.level && `Mức ${LEVELS[entry.level]}`, item && item.trang > 0 && `SGK trang ${item.trang}`].filter(Boolean).join(". ") + `. ${kind.use}`, { italics: true, size: 23, after: 50 }));
+    const head = [`${number}.`, title || (teacher ? kindName(entry) : "")].filter(Boolean).join(" "), out: (InstanceType<typeof Paragraph> | InstanceType<typeof Table>)[] = [];
+    if (teacher) out.push(p(`${head} (${minutes} phút)`, { bold: true, before: 160, after: 30, keep: true }), p([`${kindName(entry)}, ${entry.id.startsWith("q") ? "thầy cô tự soạn" : `mã ${entry.id}`}`, entry.topic && TOPICS[entry.topic].name, entry.level && `Mức ${LEVELS[entry.level]}`, item && item.trang > 0 && `SGK trang ${item.trang}`].filter(Boolean).join(". ") + `. ${kindUse(entry)}`, { italics: true, size: 23, after: 50 }));
     if (!item) {
       if (!teacher) out.push(p(head, { bold: true, before: 160, after: 40, keep: true }));
       if (entry.about) out.push(p(entry.about));

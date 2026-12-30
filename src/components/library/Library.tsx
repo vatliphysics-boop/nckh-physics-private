@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Art } from "@/components/lesson/Art";
 import { Rich } from "@/components/lesson/Rich";
 import type { ArtName } from "@/data/lessons/art";
-import { KINDS, LEVELS, SHELF_ART, SHELVES, TOPICS, type Entry, type KindId, type Level, type Shelf, type TopicId } from "@/lib/library/kinds";
+import { kindName, LEVELS, SHELF_ART, SHELVES, TOPICS, type Entry, type KindId, type Level, type Shelf, type TopicId } from "@/lib/library/kinds";
 import { MODELS, MODEL_IDS, isModel, modelsFor, stepsFor, type ModelId, type ModelStep } from "@/lib/library/models";
 import { minutesOf } from "@/lib/library/plan";
 import { LESSON_CODES } from "@/lib/lesson/types";
@@ -18,7 +18,7 @@ import styles from "./library.module.css";
 const fold = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
 /* Trong mỗi ngăn, phim trọn vẹn và hoạt động lớn của bài đứng trước các món nhỏ. Riêng ngăn câu hỏi thì câu rời đứng trước. */
 const whole = (e: Entry) => e.kind === "e" && e.shelf !== "cau-hoi" ? 0 : 1, SORTED = [...ENTRIES].sort((a, b) => whole(a) - whole(b));
-const WORDS = new Map(ENTRIES.map(e => [e.id, fold(`${e.title} ${e.about} ${KINDS[e.kind].name} ${SHELVES[e.shelf]} ${e.topic ? TOPICS[e.topic].name : ""}`)]));
+const WORDS = new Map(ENTRIES.map(e => [e.id, fold(`${e.title} ${e.about} ${kindName(e)} ${SHELVES[e.shelf]} ${e.topic ? TOPICS[e.topic].name : ""}`)]));
 const stepAt = (model: ModelId | "", at: string): ModelStep | undefined => model ? (MODELS[model].steps as ModelStep[])[Number(at) - 1] : undefined;
 /** Món nào hợp kiểu dạy nào, tính một lần. */
 const FITS = new Map(ENTRIES.map(e => [e.id, modelsFor(e)]));
@@ -45,6 +45,8 @@ export function Face({ entry, eager }: { entry: Entry; eager?: boolean }) {
 }
 const place = (entry: Entry) => entry.lesson ? `Bài ${entry.lesson}` : "Cả chương";
 
+/** 1453 viết thành 1 453, đúng lối viết số trong sách. */
+const tachNghin = (n: number) => n.toLocaleString("vi-VN").replace(/\./g, "\u00a0");
 export function Library() {
   const query = useSearchParams(), filter = Object.fromEntries(NAMES.map(name => [name, query.get(name) ?? ""])) as Filter;
   const saved = useBasket(), chosen = new Set(saved.now.picks.map(p => p.id));
@@ -84,8 +86,8 @@ export function Library() {
       <label className={styles.search}><span className="sr-only">Tìm học liệu</span><input type="search" value={search} placeholder="Tìm: chu kì, PET, cobalt…" onChange={event => setSearch(event.target.value)} /></label>
     </div>
     {gallery ? <ul className={styles.kinds}>
-      {SHELF_IDS.map((id, index) => <li key={id}><a {...link({ loai: id })}><Art name={SHELF_ART[id]} plain eager={index < 4} wide="(max-width: 700px) 45vw, 280px" /><b>{SHELVES[id]}</b><span>{ENTRIES.filter(e => e.shelf === id).length} học liệu</span></a></li>)}
-      <li><a {...link({ "tat-ca": "1" })} className={styles.every}><b>{ENTRIES.length.toLocaleString("vi-VN").replace(/\./g, " ")}</b><span>Xem tất cả học liệu</span></a></li>
+      {SHELF_IDS.map((id, index) => <li key={id}><a {...link({ loai: id })}><Art name={SHELF_ART[id]} plain eager={index < 4} wide="(max-width: 700px) 45vw, 280px" /><b>{SHELVES[id]}</b><span>{tachNghin(ENTRIES.filter(e => e.shelf === id).length)} học liệu</span></a></li>)}
+      <li><a {...link({ "tat-ca": "1" })} className={styles.every}><b>{tachNghin(ENTRIES.length)}</b><span>Xem tất cả học liệu</span></a></li>
       <li className={styles.byModel}><h2>Hoặc tìm theo kiểu dạy</h2><nav aria-label="Tìm theo kiểu dạy" className={styles.chips}>{MODEL_IDS.map(id => <a key={id} {...link({ kieu: id })} title={MODELS[id].line}>{MODELS[id].name}</a>)}</nav></li>
     </ul> : <>
       {model && <div className={styles.model}>
@@ -99,13 +101,13 @@ export function Library() {
       </nav>
       <div className={styles.narrow}>
         <label><span>Kiểu dạy</span><select value={model} onChange={event => go({ ...base, kieu: event.target.value, buoc: "", "tat-ca": "1" })}><option value="">Mọi kiểu dạy</option>{MODEL_IDS.map(id => <option key={id} value={id}>{MODELS[id].name}</option>)}</select></label>
-        {kinds.length > 1 && <label><span>Dạng</span><select value={kind} onChange={event => narrow({ dang: event.target.value, muc: "", "chu-de": "" })}><option value="">Mọi dạng</option>{kinds.map(k => <option key={k} value={k}>{KINDS[k].name} ({inShelf.filter(e => e.kind === k).length})</option>)}</select></label>}
+        {kinds.length > 1 && <label><span>Dạng</span><select value={kind} onChange={event => narrow({ dang: event.target.value, muc: "", "chu-de": "" })}><option value="">Mọi dạng</option>{kinds.map(k => <option key={k} value={k}>{kindName({ kind: k, shelf })} ({inShelf.filter(e => e.kind === k).length})</option>)}</select></label>}
         {topics.length > 1 && <label><span>Chủ đề</span><select value={topic} onChange={event => narrow({ "chu-de": event.target.value })}><option value="">Mọi chủ đề</option>{topics.map(t => <option key={t} value={t}>{TOPICS[t].name}</option>)}</select></label>}
         {levels.length > 1 && <label><span>Mức độ</span><select value={level} onChange={event => narrow({ muc: event.target.value })}><option value="">Mọi mức độ</option>{levels.map(l => <option key={l} value={l}>{LEVELS[l]}</option>)}</select></label>}
-        <p role="status">{shown.length} học liệu. <a href="/hoc-lieu" onClick={event => { event.preventDefault(); clear(); }}>Về các ngăn</a></p>
+        <p role="status">{tachNghin(shown.length)} học liệu. <a href="/hoc-lieu" onClick={event => { event.preventDefault(); clear(); }}>Về các ngăn</a></p>
       </div>
       <div><ul className={styles.cards}>{shown.slice(0, count).map((entry, index) => {
-        const picked = chosen.has(entry.id), textual = TEXT_KINDS.includes(entry.kind), name = entry.href ? (entry.shelf === "in" || entry.shelf === "ngoai" ? "" : SHELVES[entry.shelf]) : KINDS[entry.kind].name;
+        const picked = chosen.has(entry.id), textual = TEXT_KINDS.includes(entry.kind), name = entry.href ? (entry.shelf === "in" || entry.shelf === "ngoai" ? "" : SHELVES[entry.shelf]) : kindName(entry);
         const body = <><Face entry={entry} eager={index < 4} /><span className={styles.text}>
           <small>{[name, !lesson && (name ? place(entry).toLowerCase() : place(entry))].filter(Boolean).join(", ")}</small>
           {textual ? <span className={styles.topic}>{entry.topic && TOPICS[entry.topic].name}</span> : <><b><Rich text={entry.title} /></b><span className={styles.about}><Rich text={entry.about} /></span></>}

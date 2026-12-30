@@ -281,3 +281,12 @@ Tự kẻ giấy lôgarit
 - Chấm số đồng còn lại sau mỗi lần tung. Kẻ đường thẳng đi sát các điểm nhất.
 ? Vì sao trên giấy này đường cong lại thành đường thẳng? Đọc chu kì bán rã ở đâu?
 = Mỗi vạch là gấp đôi vạch dưới, mà cứ một chu kì số hạt giảm một nửa, tức là xuống đúng một vạch. Đoạn ngang ứng với một vạch xuống chính là chu kì bán rã.
+
+24 H 114 nha-may
+Đồng xu làm chậm đồng xu
+* Ba đồng xu giống nhau, băng dính, mặt bàn nhẵn.
+- Đặt đồng B nằm yên. Búng đồng A trượt tới, chạm thẳng vào giữa đồng B. Nhìn xem A còn đi tiếp bao xa.
+- Dán hai đồng xu chồng lên nhau, đặt vào chỗ của B rồi búng A như cũ.
+- Làm mỗi kiểu năm lần, ghi lại A dừng, đi tiếp hay bật lại.
+? Lúc nào A mất gần hết tốc độ? Muốn làm chậm neutron trong lò phản ứng thì nên cho nó va vào hạt nhân nặng hay nhẹ?
+= Gặp vật nặng bằng mình, A gần như đứng lại vì nhường hết chuyển động cho B. Gặp vật nặng gấp đôi, A bật ngược và vẫn còn tốc độ. Neutron nặng gần bằng proton, nên va vào hạt nhân hydrogen trong nước thì chậm lại nhanh nhất.

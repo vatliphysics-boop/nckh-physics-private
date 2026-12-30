@@ -542,3 +542,17 @@ Tít báo giật gân
 ? Một nhân viên làm ở ga 8 giờ mỗi ngày, 250 ngày mỗi năm nhận thêm bao nhiêu mSv?
 ? Muốn biết có nguy hiểm không, nên nhìn con số nào thay vì chữ “gấp 3 lần”?
 = Phần thêm: 0,20 × 8 × 250 = 400 µSv = 0,40 mSv mỗi năm, nhỏ so với phông tự nhiên khoảng 2,4 mSv. Phải nhìn liều tính ra mSv và so với giới hạn. Gấp 3 lần của một số rất nhỏ thì vẫn là số nhỏ.
+
+23 V 107 chu-ki
+Lớp bùn dưới đáy hồ
+> Muốn biết hồ bị bồi lấp nhanh hay chậm, người ta lấy một ống bùn sâu. Chì-210 (chu kì bán rã 22 năm) rơi từ không khí xuống mặt hồ đều đặn mỗi năm. Ở độ sâu 20 cm, chì-210 chỉ bằng 1/4 so với lớp bùn mặt.
+? Lớp bùn ở độ sâu 20 cm lắng xuống cách đây bao nhiêu năm?
+? Mỗi năm hồ được bồi thêm khoảng bao nhiêu milimét?
+= Còn 1/4 là hai chu kì, khoảng 44 năm. 200 mm : 44 ≈ 4,5 mm mỗi năm. Nhờ vậy biết khi nào cần nạo vét, và rừng đầu nguồn có đang bị mất đất nhanh hay không.
+
+23 V 113 an-toan
+Mặt dây chuyền “ion âm”
+> Trên mạng rao bán mặt dây chuyền “phát ion âm, tốt cho sức khoẻ”. Máy đo đặt sát mặt dây chỉ 2,0 µSv/h, trong khi phông nền chỉ 0,1 µSv/h. Người bán khuyên đeo cả ngày lẫn đêm.
+? Vì sao mặt dây làm không khí xung quanh có nhiều ion?
+? Đeo 24 giờ mỗi ngày suốt một năm thì vùng da dưới mặt dây nhận khoảng bao nhiêu mSv? Em khuyên người mua thế nào?
+= Trong mặt dây có lẫn chất phóng xạ, tia của nó ion hoá không khí. 2,0 × 24 × 365 ≈ 17 500 µSv, tức khoảng 17,5 mSv cho vùng da ấy mỗi năm mà không có ích lợi gì. Nên bỏ ra, cho vào hộp kín và hỏi cơ quan quản lí. Năm 2021, Hà Lan đã cảnh báo nhiều món hàng như vậy.

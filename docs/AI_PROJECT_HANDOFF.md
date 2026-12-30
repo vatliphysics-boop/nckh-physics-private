@@ -167,6 +167,8 @@ Khi đóng gói từ manifest, giữ đúng cấu trúc `data/book-bank/.next-ru
 
 ## 8. Phòng khám phá 3D và video B21–B25 (2026-11-05)
 
+> **Đã thay (30/12/2026).** Năm video nói tới ở đây không còn trong web. Bài giảng mới nằm ở `public/videos/bai-giang`, dựng bằng `scripts/phim-hoat-hinh` (mã G21–G25). Link cũ tự chuyển sang bài giảng mới. Tệp cũ xem lại được trong lịch sử git.
+
 - Mở trang chủ tại `/`, phòng khám phá tại `/hoc-lieu/phong-hat-nhan?bai=B21` (đổi mã tới B25). Mỗi bài có mô hình, video, một câu hỏi dẫn và nhiệm vụ quan sát. Kho học liệu và phòng mô phỏng hiện có cũng dẫn tới khu vực mới.
 - Mô hình web dựng bằng Three.js, tọa độ ổn định theo seed và theo từng đồng vị. Góc trước, sau, bên, trên, phóng to/thu nhỏ, đặt lại, tự xoay, chọn hạt và cắt lớp là thao tác quan sát. Số A, Z, N giữ nguyên. Carbon-12 có 6 proton, 6 neutron. Hình cầu và vị trí là quy ước, không mô tả vị trí thực của nucleon. Không thêm quỹ đạo electron hay làm đồng vị bền phân rã.
 - Học liệu mới được đăng ký theo từng bài để dùng trực tiếp trong kho giáo viên và trình xem trước. Chọn học liệu trong tiến trình, xem thử, rồi chọn “Lưu bản nháp” hoặc “Giao bước học”. Giáo viên chỉnh công thức trong trình soạn hiện có. Bản nháp chỉ xuất hiện phía giáo viên và việc xem thử không nộp bài.

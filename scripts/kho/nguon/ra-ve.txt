@@ -227,3 +227,18 @@ Kiểm tra bằng mắt
 Một công thức, một câu chuyện
 ? Chọn một công thức của chương và viết một câu chuyện đời thường có dùng tới nó.
 = Đạt khi các đại lượng trong câu chuyện khớp với kí hiệu trong công thức.
+
+22 V 100 lien-ket
+Câu hỏi có bẫy
+? Viết một câu hỏi bốn phương án về năng lượng liên kết riêng, trong đó có một phương án sai là lỗi chính em từng mắc.
+= Đạt khi câu có đúng một đáp án và phương án sai là một nhầm lẫn thật, ví dụ so năng lượng liên kết mà quên chia cho số khối. Thầy cô chọn vài câu hay để mở đầu tiết sau.
+
+24 H 118 on-chuong
+Tối nay em kể gì ở nhà?
+? Chọn một ứng dụng vừa học. Viết hai câu em sẽ kể cho người nhà, không dùng từ chuyên môn nào.
+= Đạt khi người không học vật lí vẫn hiểu mà kiến thức không sai. Ví dụ: “Trái thanh long xuất khẩu được chiếu tia để trứng sâu không nở. Tia đi qua rồi thôi, trái cây không thành đồ phóng xạ.”
+
+25 V 121 van-dung
+Đổi ngày ra giây
+? Bạn tính độ phóng xạ của 10²⁰ hạt nhân iodine-131 (T = 8 ngày) như sau: H = (0,693 : 8)·10²⁰ ≈ 8,7·10¹⁸ Bq. Bạn quên điều gì? Kết quả đúng là bao nhiêu?
+= Becquerel là số phân rã trong mỗi giây, nên phải đổi 8 ngày = 691 200 s. Kết quả đúng là H ≈ 1,0·10¹⁴ Bq, nhỏ hơn 86 400 lần.

@@ -3,7 +3,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { LESSON_LIST } from "@/data/lessons/all";
 import films from "@/data/lessons/films.json" with { type: "json" };
+import lectures from "@/data/lessons/lectures.json" with { type: "json" };
 import mucLuc from "@/data/kho/muc-luc.json" with { type: "json" };
+import soLuong from "@/data/kho/so-luong.json" with { type: "json" };
 import { readIndex } from "@/lib/library/kinds";
 import { MATERIAL_KINDS } from "@/lib/lesson/types";
 import { caption, h1, h2, h3, image, imageRow, list, p, table } from "../giao-an/khung.mjs";
@@ -24,10 +26,17 @@ export const cho = text => p(`//${text}//`, { size: 12, before: 40, after: 60, c
 
 /* ---------- Số liệu sản phẩm, đếm từ dữ liệu web ---------- */
 export const KHO = readIndex(mucLuc);
-const nghin = n => String(n).replace(/(\d)(?=(\d{3})+$)/g, "$1\u00a0");
+export const nghin = n => String(n).replace(/(\d)(?=(\d{3})+$)/g, "$1\u00a0");
+/** soMonKho: mọi dòng trong kho. soMonRieng: số món khác nhau, đã bỏ câu có sẵn trong hoạt động của bài. */
+export const soMonRieng = nghin(soLuong.rieng), soMonTrung = String(soLuong.trongBai), tronTram = `hơn ${nghin(Math.floor((soLuong.rieng - 1) / 100) * 100)}`;
 export const soMonKho = nghin(KHO.length), theoLoai = Object.entries(MATERIAL_KINDS).map(([id, ten]) => [ten, KHO.filter(e => e.shelf === id).length]);
+/** Đếm theo dạng món (chữ cái đứng đầu mã): n bốn lựa chọn, d đúng sai, s trả lời ngắn, f tự luận, j ghép – xếp – điền, o mô phỏng… */
+export const demDang = (...dang) => nghin(KHO.filter(e => dang.includes(e.kind)).length);
+export const soDoanGiang = KHO.filter(e => e.kind === "a" && e.shelf === "bai-giang").length;
 export const BAI = LESSON_LIST;
 export const phut = code => { const s = Math.round(films[code].seconds); return `${Math.floor(s / 60)} phút ${String(s % 60).padStart(2, "0")} giây`; };
+const doDai = s => `${Math.floor(Math.round(s) / 60)} phút ${String(Math.round(s) % 60).padStart(2, "0")} giây`;
+export const baiGiang = code => `${doDai(lectures[code].seconds)}, ${lectures[code].parts.length} phần`;
 export const diemDung = code => Object.keys(films[code].checkpoints).length;
 export const tongPhim = (() => { const s = Object.values(films).reduce((a, f) => a + f.seconds, 0); return Math.round(s / 60); })();
 export const demLoai = kind => LESSON_LIST.reduce((n, l) => n + l.blocks.filter(b => b.kind === kind).length, 0);

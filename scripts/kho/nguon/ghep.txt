@@ -1689,3 +1689,134 @@ Các bước đo chu kì bán rã
 - 3,6 fm | 3,6·10⁻¹⁵ m
 ! 3,6·10⁻¹² m
 = Đổi sai đơn vị là lỗi hay gặp nhất trong các bài của chương.
+
+21 H 94 kich-thuoc
+Từ nhỏ tới to
+@ xep
+> Xếp các hạt nhân theo bán kính tăng dần.
+- ⁴₂He
+- ¹⁶₈O
+- ⁵⁶₂₆Fe
+- ¹⁰⁷₄₇Ag
+- ²⁰⁸₈₂Pb
+= Bán kính tỉ lệ với căn bậc ba của số khối nên chỉ cần nhìn số khối.
+
+21 B 95 dong-vi
+Bền hay phóng xạ?
+@ nhom
+> Xếp mỗi đồng vị vào đúng nhóm.
+- Carbon-12 | Bền
+- Carbon-14 | Phóng xạ
+- Potassium-39 | Bền
+- Potassium-40 | Phóng xạ
+- Vàng-197 | Bền
+- Uranium-238 | Phóng xạ
+= Cùng một nguyên tố có thể có cả đồng vị bền lẫn đồng vị phóng xạ.
+
+21 H 92 tan-xa
+Từ hộp kín tới hạt nhân
+@ dien
+> Điền vào chỗ trống.
+- Lăn bi vào hộp kín, đa số bi đi [thẳng] nên vật bên trong phải [nhỏ]. Vài viên bật [ngược lại] nên vật ấy phải cứng và [nặng]. Rutherford cũng suy luận như thế với hạt α và lá vàng.
+! rỗng
+! nhẹ
+= Bi phải chạm vào vật mới đổi hướng, còn hạt α bị lực điện đẩy từ xa.
+
+22 H 97 phan-ung
+Phản ứng này xảy ra ở đâu?
+@ ghep
+> Ghép mỗi phản ứng với nơi nó thường xảy ra.
+- ¹₁H + ¹₁H → ²₁H + ⁰₁e + neutrino | Lòng Mặt Trời
+- ¹₀n + ¹⁴₇N → ¹⁴₆C + ¹₁H | Tầng cao khí quyển
+- ¹₀n + ²³⁵₉₂U → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3 ¹₀n | Lò phản ứng
+- ¹₁H + ¹⁸₈O → ¹⁸₉F + ¹₀n | Máy gia tốc của bệnh viện
+- ⁴₂He + ⁴₂He + ⁴₂He → ¹²₆C + γ | Lòng ngôi sao già
+! Lòng Trái Đất
+= Nhìn hạt bắn vào là đoán được nơi có nhiều hạt ấy.
+
+22 V 100 phan-ung
+Toả hay thu năng lượng?
+@ nhom
+> Số ghi sau mỗi phản ứng là khối lượng nghỉ trước trừ khối lượng nghỉ sau, tính bằng amu.
+- ²₁H + ³₁H → ⁴₂He + ¹₀n: +0,0189 | Toả năng lượng
+- ⁴₂He + ¹⁴₇N → ¹⁷₈O + ¹₁H: –0,0013 | Thu năng lượng
+- ¹₁H + ¹¹₅B → ⁴₂He + ⁴₂He + ⁴₂He: +0,0093 | Toả năng lượng
+- ¹₀n + ¹⁶₈O → ¹⁶₇N + ¹₁H: –0,0103 | Thu năng lượng
+- ²²⁶₈₈Ra → ²²²₈₆Rn + ⁴₂He: +0,0052 | Toả năng lượng
+= Số dương: khối lượng nghỉ giảm nên toả năng lượng. Nhân với 931,5 thì ra MeV.
+
+22 H 102 phan-hach
+Một thành hai, hai thành bốn
+@ dien
+> Điền vào chỗ trống.
+- Mỗi phân hạch uranium-235 sinh ra trung bình khoảng [2,5] neutron. Nếu mỗi phân hạch gây ra đúng [một] phân hạch tiếp theo thì lò chạy [ổn định]. Muốn vậy phải có thanh điều khiển để [hấp thụ] bớt neutron.
+! 200
+! sinh ra
+= Hệ số nhân neutron k = 1 là trạng thái của lò đang phát điện.
+
+23 V 108 do-phong-xa
+Một gam chất nào mạnh nhất?
+@ xep
+> Xếp theo độ phóng xạ của 1 g, từ mạnh nhất tới yếu nhất.
+- Iodine-131 (8 ngày)
+- Cobalt-60 (5,3 năm)
+- Caesium-137 (30 năm)
+- Radium-226 (1 600 năm)
+- Uranium-238 (4,47 tỉ năm)
+= Cùng 1 g, chu kì càng ngắn thì phân rã càng dồn dập. Iodine-131 mạnh hơn uranium-238 khoảng 370 tỉ lần.
+
+23 H 111 an-toan
+Gặp chuyện này thì làm gì?
+@ ghep
+> Ghép mỗi tình huống với việc nên làm trước tiên.
+- Quần áo dính bụi phóng xạ | Cởi ra, cho vào túi kín rồi tắm kĩ
+- Thấy khối kim loại lạ có biển ba cánh | Lùi ra xa và báo người có trách nhiệm
+- Tầng hầm có nhiều khí radon | Mở cửa và hút gió ra ngoài
+- Người thân vừa uống iodine-131 | Giữ khoảng cách trong vài ngày
+- Nhận tin nhắn có đám mây phóng xạ | Xem thông báo của cơ quan chức năng
+! Uống nước muối
+= Bị chiếu và bị dính chất phóng xạ là hai chuyện khác nhau, cách xử lí cũng khác.
+
+23 H 107 chu-ki
+Theo thời gian thì thế nào?
+@ nhom
+> Một mẫu chất phóng xạ để trong lọ kín, hạt nhân con bền. Mỗi đại lượng thay đổi ra sao?
+- Số hạt nhân mẹ | Giảm dần
+- Số hạt nhân con | Tăng dần
+- Chu kì bán rã | Không đổi
+- Độ phóng xạ | Giảm dần
+- Hằng số phóng xạ | Không đổi
+- Tỉ số giữa số hạt con và số hạt mẹ | Tăng dần
+= Chu kì bán rã và hằng số phóng xạ là đặc trưng của đồng vị, không phụ thuộc thời gian.
+
+24 H 117 cong-nghiep
+Mỗi máy dùng tia gì?
+@ ghep
+> Ghép mỗi thiết bị với loại tia mà nó dùng.
+- Máy đo bề dày giấy | Tia β⁻
+- Máy soi mối hàn ống thép | Tia γ
+- Máy báo khói | Tia α
+- Thuốc cho máy PET phát ra | Tia β⁺
+! Tia hồng ngoại
+! Neutron
+= Tia α cho không khí mỏng, tia β cho giấy, tia γ cho thép.
+
+24 B 118 sinh-hoc
+Trái cây đi máy bay
+@ dien
+> Điền vào chỗ trống.
+- Trái cây được chiếu tia [γ] để diệt côn trùng mà vẫn [tươi]. Sau khi chiếu, trái cây [không phóng xạ] và trên hộp phải có [nhãn] cho người mua biết.
+! α
+! nhiễm phóng xạ
+= Tia đi qua trái cây rồi thôi, không để lại chất phóng xạ.
+
+25 H 121 van-dung
+Nhìn đáp số, đoán lỗi
+@ ghep
+> Ghép mỗi đáp số vô lí với lỗi có khả năng nhất.
+- Còn lại 120% số hạt | Đổi dấu số mũ trong công thức
+- Mẫu gỗ có tuổi âm | Lấy nghịch đảo của tỉ lệ còn lại
+- Hiệu suất nhà máy 280% | Chia ngược phần vào cho phần ra
+- Bán kính hạt nhân 6 mm | Đổi sai đơn vị femtômét
+- Mẫu 1 g chỉ có vài nghìn hạt nhân | Quên nhân với số Avogadro
+= Nhìn lại đáp số trước khi viết vào bài là bước rẻ nhất để không mất điểm.

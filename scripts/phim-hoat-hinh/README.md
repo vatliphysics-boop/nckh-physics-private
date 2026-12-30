@@ -20,6 +20,15 @@ Thu lời mất khoảng nửa phút một câu trên máy bốn nhân, cả nă
 
 `xem.mjs` in một bảng hình để soát nhanh, `nghe-lai.py` cho máy nghe lại phim đã trộn và chỉ ra câu nào bị nhạc che mất lời.
 
+## Bài giảng
+
+Năm bài giảng có lời (cô giáo viết bảng, làm mẫu, dừng cho em tự làm) dùng chung bộ dựng, mã `G21` tới `G25`:
+
+- Kịch bản: `phim/g21.mjs`…; khung bảng, cột chữ, dòng công thức: `bang.mjs`. Mỗi phần là một mục trong `muc`: `ten`, `beats` (lời), `bang` (chữ hiện theo câu thứ mấy), `hinh` (hình bên phải), `duoi` (chú thích dưới hình lớn).
+- Chạy `PHIM_TOOLS=<thư mục> node scripts/phim-hoat-hinh/dung.mjs G21`; thêm chữ `ve` nếu chỉ sửa hình, giữ nguyên lời. Kết quả nằm ở `public/videos/bai-giang/b21.*`, tên và mốc các phần ghi vào `src/data/lessons/lectures.json`.
+- Chữ phải dừng trước mép dưới ghi trong `COT_LON`, `BANG` của `bang.mjs`; dài hơn thì rút ngắn câu, đừng thu nhỏ chữ.
+- Dựng xong thì chạy `scripts/kho/doan-phim.mjs G21` để cắt lại từng phần cho kho học liệu, rồi chạy `tests/lectures.test.ts`.
+
 ## Vẽ hình
 
 | Tệp | Việc |

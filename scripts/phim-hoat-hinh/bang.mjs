@@ -16,9 +16,11 @@ function viet(p, dong, x, y, k, { size, color = M.ink, weight = 600, cach = 1.26
 }
 /** Kí hiệu hạt nhân viết chồng số như trong sách. phan: [A, Z, X, màu]. */
 export function kiHieu(p, x, y, size, [A, Z, X, mau = M.ink], k = 1) { if (k <= 0) return 0; const nho = size * .52, wa = Math.max(p.dai(String(A), nho), p.dai(String(Z), nho)), wx = p.dai(X, size); p.at(x, y, q => { q.text(A, wa, -size * .42, { size: nho, weight: 700, color: M.do, align: "right" }); q.text(Z, wa, size * .16, { size: nho, weight: 700, color: M.xanh, align: "right" }); q.text(X, wa + 5, 0, { size, weight: 700, color: mau, align: "left" }); }, { scale: pop(k) }); return wa + 5 + wx; }
-/** Một hàng công thức: chữ thường, chữ có màu [chữ, màu], hoặc kí hiệu hạt nhân { hn: [A, Z, X] }. */
-function congThuc(p, phan, x, y, k, size, max) {
-  const rong = s => phan.reduce((n, q) => n + (q.hn ? Math.max(p.dai(String(q.hn[0]), s * .52), p.dai(String(q.hn[1]), s * .52)) + 5 + p.dai(q.hn[2], s) : p.dai(Array.isArray(q) ? q[0] : q, s)), 0); let s = size; while (rong(s) > max && s > 24) s -= 2;
+/** Một hàng công thức nằm giữa dải cao h, tâm ở yc: chữ thường, chữ có màu [chữ, màu], hoặc kí hiệu hạt nhân { hn: [A, Z, X] }. */
+function congThuc(p, phan, x, yc, k, size, max, h) {
+  const rong = s => phan.reduce((n, q) => n + (q.hn ? Math.max(p.dai(String(q.hn[0]), s * .52), p.dai(String(q.hn[1]), s * .52)) + 5 + p.dai(q.hn[2], s) : p.dai(Array.isArray(q) ? q[0] : q, s)), 0); const hn = phan.some(q => q.hn); let s = hn ? Math.min(size, h * .9) : size; while (rong(s) > max && s > 24) s -= 2;
+  /* Kí hiệu hạt nhân cao hơn chữ thường vì có số khối ở trên, nên phải hạ đường chân chữ xuống mới cân giữa dải. */
+  const y = yc + s * (hn ? .312 : .345);
   let X = x - rong(s) / 2; const n = phan.length; phan.forEach((q, i) => { const e = clamp(k * (n + 1) - i); if (q.hn) { X += kiHieu(p, X, y, s, q.hn, e) || Math.max(p.dai(String(q.hn[0]), s * .52), p.dai(String(q.hn[1]), s * .52)) + 5 + p.dai(q.hn[2], s); return; } const [t, c] = Array.isArray(q) ? q : [q]; if (e > 0) p.text(t, X, y + (1 - out(e)) * 18, { size: s, weight: 700, color: c ?? M.ink, align: "left", alpha: e }); X += p.dai(t, s); });
 }
 const luc = (s, khi, dur) => { const i = Math.floor(khi), f = khi - i, dong = s.dong?.[i]; if (!dong) return 0; return clamp((s.T - mix(dong.start, dong.end, f)) / dur); };
@@ -27,7 +29,7 @@ export function bangChu(p, s, bang, { x, y, w, size = 42, mucChu = M.ink, mucNho
   let Y = y; bang.forEach(([khi, kieu, chu, o = {}], i) => {
     const co = kieu === "nho" ? size * .8 : size, le = kieu === "nho" || kieu === "ct" || kieu === "kq" ? 0 : 52, dong = kieu === "ct" || kieu === "kq" ? [] : cat(p, chu, co, w - le), cao = dong.length ? dong.length * co * 1.26 + 20 : CAO[kieu], k = luc(s, khi, dong.length ? .35 + dong.join("").length * .022 : .7), nay = luc(s, khi, .3), cuoi = bang.filter(b => luc(s, b[0], .01) > 0).length - 1;
     if (nay > 0) {
-      if (kieu === "ct" || kieu === "kq") { const e = out(nay); p.rect(x - 8, Y - 6, (w + 16) * e, cao - 16, kieu === "kq" ? "#dff5e6" : "#fff3d1", { r: 18, ...(kieu === "kq" ? { line: M.la, width: 4 } : {}) }); congThuc(p, chu, x + w / 2, Y + (cao - 16) * .5 + 12, k, o.size ?? (kieu === "kq" ? 54 : 52), w - 40); }
+      if (kieu === "ct" || kieu === "kq") { const e = out(nay); p.rect(x - 8, Y - 6, (w + 16) * e, cao - 16, kieu === "kq" ? "#dff5e6" : "#fff3d1", { r: 18, ...(kieu === "kq" ? { line: M.la, width: 4 } : {}) }); congThuc(p, chu, x + w / 2, Y - 6 + (cao - 16) * .5, k, o.size ?? (kieu === "kq" ? 54 : 52), w - 40, cao - 16); }
       else {
         const c = kieu === "sai" ? M.do : o.mau ?? MAU[i % MAU.length], Yc = Y + co * .62, mo_ = i < cuoi ? .92 : 1;
         if (kieu === "b") { p.circle(x + 18, Yc, 23 * pop(nay), c); p.text(o.so ?? String(bang.slice(0, i + 1).filter(b => b[1] === "b").length), x + 18, Yc + 11, { size: 30, weight: 700, color: "#ffffff" }); }
@@ -45,11 +47,13 @@ export function khungHinh(p, x, y, w, h, c, ve, { r = 26 } = {}) { p.rect(x + 5,
 
 /** Một câu của cô: chữ cho phụ đề, sắc thái, và lời đọc khi chữ có số hay kí hiệu. */
 const cau = ([text, cx = "chi", o = {}]) => { const say = o.say ?? cachDoc(text); return ["hd", text, { cx, ...o, ...(say !== text && { say }) }]; };
+/** Chỗ đặt chữ: cột bên phải hình lớn (phải dừng trước chân dung cô giáo) và bảng trắng. day: mép dưới không được vượt. */
+export const COT_LON = { x: 888, y: 112, w: 350, size: 36, day: 474 }, BANG = { x: 78, y: 130, w: 704, size: 43, day: 676 };
 /** Bài giảng: đổi danh sách mục thành phim cho canh.mjs. */
 export function baiGiang({ code, bai, ten, nen = NEN.troi, muc }) {
   const so = muc.filter(m => m.ten).length; let dem = 0;
   return {
-    code, title: `Bài giảng ${bai.toLowerCase()}: ${ten}`, kho: "bai-giang", nen, poster: [0, "ten", 2.4], muc: muc.map(m => m.ten),
+    code, title: `Bài giảng ${bai.toLowerCase()}: ${ten}`, kho: "bai-giang", nen, poster: [0, "ten", 2.4], muc: muc.map(m => m.ten), bang: muc.map(m => [m.ten, !!m.lon, m.bang ?? []]),
     scenes: muc.map((m, i) => {
       const thu = m.ten ? ++dem : dem;
       return {
@@ -64,10 +68,12 @@ export function baiGiang({ code, bai, ten, nen = NEN.troi, muc }) {
           const cot = !!m.lon, bx = 44, by = 100;
           if (cot) {
             khungHinh(p, bx, by, 812, 457, c, q => { q.g.scale(812 / 1280, 812 / 1280); m.hinh(q, s, T); });
-            if (m.duoi) { p.rect(bx + 4, 582, 812, 100, "rgba(40,20,60,.12)", { r: 22 }); p.rect(bx, 576, 812, 100, "#ffffff", { r: 22 }); for (const [khi, chu, het] of m.duoi) { const k = luc(s, khi, .4), tat = het === undefined ? 0 : luc(s, het, .25); if (k > 0 && tat < 1) p.text(chu, bx + 406, 642, { size: 42, weight: 700, max: 770, alpha: k * (1 - tat) }); } }
-            bangChu(p, s, m.bang ?? [], { x: 888, y: 112, w: 350, size: 36, mucChu: c.ink, mucNho: mo(c.ink, .75), mucCu: mo(c.ink, .86) });
+            /* Dòng chú thích dưới hình: chưa có chữ thì khung cũng không hiện. */
+            const duoi = (m.duoi ?? []).map(([khi, chu, het]) => [chu, luc(s, khi, .4) * (1 - (het === undefined ? 0 : luc(s, het, .25)))]).filter(d => d[1] > 0);
+            if (duoi.length) p.at(0, 0, q => { q.rect(bx + 4, 582, 812, 100, "rgba(40,20,60,.12)", { r: 22 }); q.rect(bx, 576, 812, 100, "#ffffff", { r: 22 }); for (const [chu, k] of duoi) q.text(chu, bx + 406, 642, { size: 42, weight: 700, max: 770, alpha: k }); }, { alpha: Math.max(...duoi.map(d => d[1])) });
+            bangChu(p, s, m.bang ?? [], { ...COT_LON, mucChu: c.ink, mucNho: mo(c.ink, .75), mucCu: mo(c.ink, .86) });
           } else {
-            p.rect(bx + 5, by + 10, 772, 580, "rgba(40,20,60,.14)", { r: 30 }); p.rect(bx, by, 772, 580, "#ffffff", { r: 30 }); for (let j = 0; j < 9; j++) p.rect(bx + 24, by + 66 + j * 60, 724, 2, "#eef2fa"); bangChu(p, s, m.bang ?? [], { x: bx + 34, y: by + 30, w: 704, size: 43 });
+            p.rect(bx + 5, by + 10, 772, 580, "rgba(40,20,60,.14)", { r: 30 }); p.rect(bx, by, 772, 580, "#ffffff", { r: 30 }); for (let j = 0; j < 9; j++) p.rect(bx + 24, by + 66 + j * 60, 724, 2, "#eef2fa"); bangChu(p, s, m.bang ?? [], BANG);
             if (m.hinh) khungHinh(p, 846, by, 392, 360, m.nenHinh ?? { light: sang(c.bg, .55), bg: sang(c.bg, .2) }, q => m.hinh(q, s, T));
           }
           p.nguoi("co", 1042, 582, .98, T, { vong: toi(c.bg, .12), noi: s.say("hd"), nhin: -.7, vui: s.who === "hd" && /[?]$/.test(s.dong.find(l => T >= l.start && T < l.end)?.text ?? "") ? "lo" : "vui" });

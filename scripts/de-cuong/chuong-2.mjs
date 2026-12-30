@@ -9,7 +9,7 @@ import { bai as b23 } from "../giao-an/bai-23.mjs";
 import { bai as b24 } from "../giao-an/bai-24.mjs";
 import { bai as b25 } from "../giao-an/bai-25.mjs";
 import { THE_HIEN } from "../giao-an/bo-cong-cu.mjs";
-import { BAI, chuong, cho, demLoai, diemDung, H, HH, hinh, hinhWeb, L, m2, m3, P, phut, soMonKho, T, tenBang, theoLoai } from "./chung.mjs";
+import { BAI, baiGiang, chuong, cho, demDang, demLoai, diemDung, H, HH, hinh, hinhWeb, L, m2, m3, nghin, P, phut, soDoanGiang, soMonKho, soMonRieng, soMonTrung, T, tenBang, theoLoai } from "./chung.mjs";
 
 const GA = { 21: b21, 22: b22, 23: b23, 24: b24, 25: b25 }, web = so => BAI.find(l => l.code === `B${so}`);
 const GIAI_DOAN = { truoc: "Trước giờ", trong: "Trong giờ", sau: "Sau giờ" }, chuoi = x => (Array.isArray(x) ? x : [x]).filter(y => typeof y === "string");
@@ -63,30 +63,39 @@ export const chuong2 = () => [
   ...T([1.3, 5.6, 1.2, 6.2, 2.2], [["Mã", "Yêu cầu cần đạt", "Bài", "Hoạt động, học liệu chính", "Câu trong bài VL"], ...Object.entries(OUTCOMES).map(([id, text]) => { const co = BAI.flatMap(l => l.blocks.filter(b => b.yc.includes(id) && !CHUNG.has(b.type) && !["quiz", "branch", "predict", "video"].includes(b.type)).map(b => [l.code.slice(1), b.title])); return [id, text, [...new Set(co.map(c => c[0]))].join(", "), co.slice(0, 3).map(c => `- ${c[1]}`), CAU_VL[id]]; })], { size: 11, center: [0, 2, 4] }),
 
   m2("2.2. Cấu trúc bộ học liệu số của chương “Vật lí hạt nhân”"),
-  P(`Bộ học liệu đặt trên một trang web, mở bằng trình duyệt, không cần tài khoản. Mỗi bài học là một trang chia ba giai đoạn; mỗi giai đoạn gồm vài bước, xong bước này mới mở bước sau. GV không muốn dùng trọn bài có thể vào kho, chọn từng học liệu nhỏ rồi ghép thành bài của mình.`),
+  P(`Bộ học liệu đặt trên một trang web, mở bằng trình duyệt, không cần tài khoản. Mỗi bài học là một trang chia ba giai đoạn; mỗi giai đoạn gồm vài bước, xong bước này mới mở bước sau. GV không muốn dùng trọn bài có thể vào kho, chọn từng học liệu nhỏ, sửa lại hoặc tự viết thêm, rồi ghép thành bài của mình (mục 2.2.7).`),
   ...HH([[hinhWeb("b23-1.jpg"), "Phim dừng lại để hỏi"], [hinhWeb("b23-2.jpg"), "Mẫu 800 hạt nhân"], [hinhWeb("b23-3.jpg"), "Đồ thị phân rã"]], 5.35, .5625, "2.2", "Ba học liệu của bài 23: phim dừng lại để hỏi, mẫu 800 hạt nhân đang phân rã, đồ thị phân rã"),
   tenBang("2.4", "Kho học liệu xếp theo chín loại"),
-  ...T([10.5, 6], [["Loại", "Số học liệu"], ...theoLoai.map(([ten, n]) => [ten, String(n)]), ["Tài liệu in và trang ngoài", String(Number(soMonKho.replace(/\D/g, "")) - theoLoai.reduce((a, [, n]) => a + n, 0))], ["**Cộng**", `**${soMonKho}**`]], { center: [1] }),
-  P("Con số trên là số học liệu nhỏ dùng riêng được (một câu hỏi, một tình huống, một bộ số liệu, một hình), không phải số bài học."),
+  ...T([10.5, 6], [["Loại", "Số học liệu"], ...theoLoai.map(([ten, n]) => [ten, nghin(n)]), ["Tài liệu in và trang ngoài", String(Number(soMonKho.replace(/\D/g, "")) - theoLoai.reduce((a, [, n]) => a + n, 0))], ["**Cộng**", `**${soMonKho}**`]], { center: [1] }),
+  P(`Con số trên là số học liệu nhỏ dùng riêng được (một câu hỏi, một tình huống, một bộ số liệu, một hình), không phải số bài học. Bỏ ${soMonTrung} câu đã có sẵn trong hoạt động của năm bài thì còn **${soMonRieng}** món khác nhau. Món nào cũng ghi bài, trang sách giáo khoa, chủ đề và mức độ Biết, Hiểu hoặc Vận dụng để GV lọc.`),
   m3("2.2.1. Hướng dẫn học tập, mục tiêu và checklist tự học"),
   P("Mỗi bài mở đầu bằng việc HS chọn một mục tiêu và ghi dấu hiệu để tự biết mình đạt. Thanh bước ở đầu trang cho HS thấy đã xong gì, còn gì. GV gửi kèm Phiếu dặn dò ghi rõ việc phải làm, thời lượng, hạn nộp."),
   m3("2.2.2. Video ngắn, hình ảnh động và infographic"),
-  P("Mỗi bài có một phim hoạt hình kể một câu chuyện khoa học, dừng lại ở vài chỗ để hỏi (bảng 2.5), và một video tóm tắt bài. Phim có phụ đề, có bản chữ cho em mạng yếu. HS phải xem đủ phim mới sang bước sau; tua qua thì đoạn bỏ sót vẫn tính là chưa xem. Giọng đọc là giọng tổng hợp, có ghi chú trên web."),
-  tenBang("2.5", "Năm phim hoạt hình"),
-  ...T([6.6, 4.9, 2.7, 2.3], [["Bài", "Tên phim", "Độ dài", "Số câu hỏi"], ...BAI.map(l => [`${l.code.slice(1)}. ${l.title}`, `“${l.blocks.find(b => b.type === "video").title.replace(/^Phim: /, "")}”`, phut(l.code), String(diemDung(l.code))])], { center: [2, 3] }),
+  P("Mỗi bài có một phim hoạt hình kể một câu chuyện khoa học, dừng lại ở vài chỗ để hỏi (bảng 2.5), và một bài giảng có lời dài chừng ba phút. Phim có phụ đề, có bản chữ cho em mạng yếu. HS phải xem đủ phim mới sang bước sau; tua qua thì đoạn bỏ sót vẫn tính là chưa xem. Giọng đọc là giọng tổng hợp, có ghi chú trên web."),
+  P(`Bài giảng trình bày như trên lớp: cô giáo viết từng dòng lên bảng, làm mẫu một bài rồi dừng để HS tự làm bài tương tự. HS bấm tới đúng phần cần xem lại. GV lấy riêng từng phần từ kho (${soDoanGiang} đoạn) để chiếu xen vào tiết dạy. Phần lịch sử vật lí có 14 nhà khoa học; nhắc tới ai thì có hình động về thí nghiệm đặc trưng của người ấy.`),
+  tenBang("2.5", "Năm phim hoạt hình và năm bài giảng"),
+  ...T([4.9, 4.1, 2.5, 1.7, 3.3], [["Bài", "Tên phim", "Độ dài phim", "Số câu hỏi", "Bài giảng"], ...BAI.map(l => [`${l.code.slice(1)}. ${l.title}`, `“${l.blocks.find(b => b.type === "video").title.replace(/^Phim: /, "")}”`, phut(l.code), String(diemDung(l.code)), baiGiang(l.code)])], { center: [2, 3, 4] }),
   m3("2.2.3. Mô phỏng và dữ liệu số"),
-  P(`Trong năm bài có ${demLoai("mo-phong")} hoạt động mô phỏng và ${demLoai("du-lieu")} hoạt động xử lí số liệu. HS phải ghi dự đoán trước khi được chạy. Mô phỏng phân rã dùng đúng xác suất e^(–λt) cho từng hạt nên mỗi lượt cho kết quả khác nhau. Bảng số đo thật (Bảng 25.1 của sách giáo khoa) và bảng số liệu mô hình được ghi nhãn khác nhau.`),
+  P(`Trong năm bài có ${demLoai("mo-phong")} hoạt động mô phỏng và ${demLoai("du-lieu")} hoạt động xử lí số liệu. HS phải ghi dự đoán trước khi được chạy. Mô phỏng phân rã dùng đúng xác suất e^(–λt) cho từng hạt nên mỗi lượt cho kết quả khác nhau. Bảng số đo thật (Bảng 25.1 của sách giáo khoa) và bảng số liệu mô hình được ghi nhãn khác nhau. Trong kho còn ${demDang("o")} mô phỏng dùng riêng, ví dụ lăn bi vào hộp kín để đoán hình bên trong, máy khối phổ tách đồng vị, bảng hạt nhân bấm để xem chuỗi phân rã, và ${demDang("x")} thí nghiệm làm với đồ dễ kiếm cho lớp không có máy.`),
   m3("2.2.4. Hệ thống câu hỏi tương tác và bài kiểm tra ngắn"),
   P("Gồm phiếu dự đoán, câu hỏi trong phim, quiz sáu câu trước giờ học, bài tập có gợi ý theo nấc trên lớp, quiz phân nhánh sau giờ học. Mỗi phương án sai có lời phản hồi riêng, nói vì sao sai và nên xem lại chỗ nào. Web còn có phòng luyện đề để HS tự ôn cả chương."),
+  P(`Kho có đủ các dạng của đề tốt nghiệp: ${demDang("n")} câu bốn lựa chọn, ${demDang("d")} câu đúng sai, ${demDang("s")} câu trả lời ngắn. Thêm ${demDang("f")} câu tự luận có thang điểm từng ý, ${demDang("j")} bài ghép, xếp, điền máy tự chấm và ${demDang("l")} lời giải sai để HS tìm lỗi.`),
   m3("2.2.5. Hệ thống gợi ý và phản hồi có AI hỗ trợ"),
   P("Trợ lí “Hỏi gợi ý” nhận câu hỏi viết tự do của HS, tìm trong phần kiến thức đã duyệt của bài, trả lời khi khớp rõ, còn không thì đưa danh sách ý để HS chọn. Trợ lí không giải bài hộ. Các lời gợi ý được soạn trước với sự hỗ trợ của AI rồi kiểm duyệt; trong đợt thực nghiệm không bật mô hình AI trực tiếp, để mọi HS nhận cùng một nội dung."),
   m3("2.2.6. Phiếu học tập số, nhật kí học tập và công cụ tự đánh giá"),
   P("Nhật kí tự học tự gom từ những gì HS đã làm: mục tiêu, dự đoán, câu sai và cách sửa, câu hỏi, số lần nhờ gợi ý, phản tư, kế hoạch. HS xem lại, tự chấm và in ra được. Phiếu học tập có bản giấy, đúng nội dung trên web."),
   m3("2.2.7. Dữ liệu theo dõi và tài liệu hướng dẫn giáo viên"),
-  P("Bài nộp đi thẳng vào Google Sheet của GV; web đọc lại thành bảng tổng hợp lớp: ai đã xem hết phim, câu nào nhiều em sai lần đầu và vẫn sai sau khi sửa, lớp hỏi gì. Tài liệu cho GV gồm năm giáo án, năm phụ lục, hướng dẫn dùng web có hình và một bảng tra nhanh một trang."),
+  P("Bài nộp đi thẳng vào Google Sheet của GV; web đọc lại thành bảng tổng hợp lớp: ai đã xem hết phim, câu nào nhiều em sai lần đầu và vẫn sai sau khi sửa, lớp hỏi gì. Tài liệu cho GV gồm năm giáo án, năm phụ lục, cuốn hướng dẫn dùng web có hình, một bảng tra nhanh một trang và một phim hướng dẫn dài hơn một phút."),
+  P("Bộ học liệu không buộc GV dạy theo một khuôn. GV dùng ở mức nào cũng được, và đi từ mức dễ tới mức khó khi đã quen (bảng 2.6)."),
+  tenBang("2.6", "Ba mức giáo viên làm chủ học liệu"),
+  ...T([2.6, 5.3, 5.6, 3], [["Mức", "GV làm gì", "Web giúp gì", "Kết quả"],
+    ["**1. Dùng nguyên**", "Mở một bài có sẵn, gửi link cho lớp, chiếu lên và dạy", "Năm bài học ba giai đoạn, năm giáo án đi kèm", "Tiết dạy theo giáo án"],
+    ["**2. Chọn và sửa**", "Lọc kho theo bài, dạng, chủ đề, mức độ hoặc theo một trong chín kiểu ở bảng 1.7; chọn món; sửa lời, sửa số; xếp thứ tự, đặt số phút", "Ghép sẵn một bài theo kiểu đã chọn rồi cho đổi từng món. Bản gốc trong kho không đổi", "Bài dạy riêng: link cho HS, bản trình chiếu, phiếu Word"],
+    ["**3. Tự viết**", "Viết câu hỏi, tình huống, bài ghép đôi, nhiệm vụ nhóm của mình; dán video, tệp của mình", "16 dạng có ô điền sẵn, bên cạnh hiện đúng hình HS sẽ thấy; bốn dạng máy tự chấm", "Món mới nằm trong bài dạy, gửi được cho đồng nghiệp sửa tiếp"]], { size: 11 }),
+  P("Món do GV viết đi theo đường link của bài dạy, không gửi lên máy chủ nào, nên không cần tài khoản. Mỗi kiểu lớp học đảo ngược có một mục riêng trên web: khi nào hợp, các bước, điều cần tránh, nghiên cứu nói gì; kho lọc được món theo từng bước của kiểu ấy. Bài dạy do GV tự làm được đánh giá bằng phiếu BGV (Phụ lục 2)."),
 
   m2("2.3. Thiết kế học liệu số cho các mạch kiến thức Vật lí hạt nhân lớp 12"),
-  P("Các bảng dưới đây liệt kê học liệu chính của từng mạch. Ngoài ra bài nào cũng có bước đặt mục tiêu, gửi câu hỏi, sổ lỗi, phản tư và video tóm tắt."),
+  P("Các bảng dưới đây liệt kê học liệu chính của từng mạch. Ngoài ra bài nào cũng có bước đặt mục tiêu, gửi câu hỏi, sổ lỗi, phản tư và video bài giảng."),
   m3("2.3.1. Học liệu về cấu trúc hạt nhân và các đại lượng đặc trưng"),
   P("Ý chính cần làm rõ: hạt nhân được **suy ra** từ số liệu, không ai nhìn thấy nó. HS xem cảnh bắn hạt α vào lá vàng, tách điều quan sát được với điều suy ra, rồi tự chọn mô hình nguyên tử phù hợp."), ...mach([[21]]),
   m3("2.3.2. Học liệu về độ hụt khối và năng lượng liên kết"),
@@ -108,12 +117,12 @@ export const chuong2 = () => [
 
   m2("2.7. Thử nghiệm và hoàn thiện bộ học liệu trước thực nghiệm"),
   m3("2.7.1. Kiểm duyệt nội dung Vật lí và sự phù hợp chương trình"),
-  tenBang("2.6", "Việc kiểm tra nội dung nhóm đã tự làm"),
-  ...T([5.4, 6.4, 4.7], [["Kiểm tra gì", "Bằng cách nào", "Kết quả"], ["Kí hiệu, khối lượng hạt nhân, phương trình phản ứng", "So 87 hạt nhân và 52 phương trình với bảng AME2020", "Sửa các số lệch, trong đó có khối lượng của ¹³⁸Sn"], ["Đáp số của bài tập, câu hỏi", "Tính lại bằng cách thứ hai; chương trình tự soát mỗi lần sửa", "Không còn đáp số sai đã biết"], ["Mô phỏng", "So kết quả nhiều lượt chạy với công thức lí thuyết", "Khớp trong phạm vi dao động thống kê"], ["Thuật ngữ, kí hiệu, đơn vị", "Đối chiếu sách giáo khoa Vật lí 12", "Thống nhất theo sách"], ["Hình và chuyển động trong phim", "Xem từng cảnh, đối chiếu mô tả trong sách và tài liệu", "Sửa đường bay của hạt α, chi tiết lò phản ứng"], ["Mức phủ chương trình", "Đối chiếu 15 yêu cầu cần đạt với hoạt động", "Yêu cầu nào cũng có hoạt động (bảng 2.3)"]]),
-  cho("Phần này do nhóm tự kiểm tra, chưa thay cho ý kiến chuyên gia. Kết quả thẩm định của giảng viên và GV Vật lí ghi ở bảng 2.7 sau khi có phiếu thật."),
+  tenBang("2.7", "Việc kiểm tra nội dung nhóm đã tự làm"),
+  ...T([5.4, 6.4, 4.7], [["Kiểm tra gì", "Bằng cách nào", "Kết quả"], ["Kí hiệu, khối lượng hạt nhân, phương trình phản ứng", `Tính lại từ bảng AME2020 cho ${demDang("h")} hạt nhân và ${demDang("p")} phương trình`, "Sửa các số lệch, trong đó có khối lượng của ¹³⁸Sn; sửa kiểu phân rã của ⁴⁰K (bắt electron, không phải phát β⁺)"], ["Đáp số của bài tập, câu hỏi", "Tính lại bằng cách thứ hai; chương trình tự soát mỗi lần sửa", "Không còn đáp số sai đã biết"], ["Mô phỏng", "So kết quả nhiều lượt chạy với công thức lí thuyết", "Khớp trong phạm vi dao động thống kê"], ["Thuật ngữ, kí hiệu, đơn vị", "Đối chiếu sách giáo khoa Vật lí 12", "Thống nhất theo sách"], ["Hình và chuyển động trong phim, bài giảng", "Xem từng cảnh, đối chiếu mô tả trong sách và tài liệu", "Sửa đường bay của hạt α, chi tiết lò phản ứng"], ["Món trùng ý trong kho", "Chương trình so từng cặp, người đọc lại các cặp gần giống nhau", "Bỏ hoặc viết lại món trùng"], ["Mức phủ chương trình", "Đối chiếu 15 yêu cầu cần đạt với hoạt động", "Yêu cầu nào cũng có hoạt động (bảng 2.3)"]]),
+  cho("Phần này do nhóm tự kiểm tra, chưa thay cho ý kiến chuyên gia. Kết quả thẩm định của giảng viên và GV Vật lí ghi ở bảng 2.8 sau khi có phiếu thật."),
   m3("2.7.2. Kiểm duyệt thiết kế sư phạm và mức độ hỗ trợ tự học"),
   P("Xin 3–5 người thẩm định (giảng viên, GV Vật lí THPT) chấm bằng phiếu TĐ ở Phụ lục 2, thang 1–4. Đạt khi mọi tiêu chí có trung bình từ 3 trở lên và không còn lỗi khoa học hay an toàn nào."),
-  tenBang("2.7", "Kết quả thẩm định (để trống, điền từ phiếu TĐ)"),
+  tenBang("2.8", "Kết quả thẩm định (để trống, điền từ phiếu TĐ)"),
   ...T([7.5, 3, 6], [["Tiêu chí", "Điểm trung bình", "Góp ý và cách sửa"], ...["Đúng yêu cầu cần đạt", "Chính xác khoa học", "Nhiệm vụ rõ, vừa sức", "Phản hồi giúp HS tự nghĩ", "Cho thấy biểu hiện tự học", "Dùng được khi thiếu máy, mất mạng", "An toàn, bảo vệ dữ liệu"].map(x => [x, "", ""])], { fixedHeight: .7 }),
   m3("2.7.3. Kiểm thử kĩ thuật, khả năng truy cập và chức năng AI"),
   ...L(["Chạy trọn năm bài trên máy tính và cỡ màn hình điện thoại; phóng chữ to; dùng bàn phím; kiểm tra độ tương phản.", "Giả lập mạng yếu, mất mạng giữa chừng: bài làm vẫn còn trên máy, nộp lại được hoặc gửi mã kết quả.", "Giả lập cả lớp nộp cùng lúc vào Google Sheet thử.", "Thử trợ lí với 240 câu hỏi viết theo kiểu HS nhắn tin, chấm từng câu trả lời.", "**Còn phải làm với thiết bị thật:** mạng và máy của trường, điện thoại của HS, một lớp thử nhỏ 10–15 em."]),
@@ -121,5 +130,5 @@ export const chuong2 = () => [
   P("Sau thẩm định và thử nhỏ, nhóm sửa rồi **giữ nguyên một phiên bản** trong suốt đợt dạy. Trong đợt chỉ sửa khi có lỗi kiến thức hoặc lỗi kĩ thuật, và ghi lại ngày sửa, chỗ sửa, lớp nào bị ảnh hưởng."),
 
   m2("2.8. Kết luận Chương 2"),
-  P(`Chương 2 đã cụ thể hoá khung lí luận thành sản phẩm: một trang web năm bài học theo ba giai đoạn, năm phim có câu hỏi, các mô phỏng và bộ số liệu, kho ${soMonKho} học liệu nhỏ, và năm giáo án cho mười tiết xếp thành ba kế hoạch bài dạy. Mỗi hoạt động chỉ ra được yêu cầu cần đạt, biểu hiện tự học và minh chứng. Nội dung đã được nhóm tự kiểm tra; việc thẩm định của chuyên gia và thử với nhóm nhỏ HS là điều kiện để sang chương 3.`),
+  P(`Chương 2 đã cụ thể hoá khung lí luận thành sản phẩm: một trang web năm bài học theo ba giai đoạn, năm phim có câu hỏi, năm bài giảng, các mô phỏng và bộ số liệu, kho ${soMonRieng} học liệu nhỏ mà GV chọn, sửa và viết thêm được, cùng năm giáo án cho mười tiết xếp thành ba kế hoạch bài dạy. Mỗi hoạt động chỉ ra được yêu cầu cần đạt, biểu hiện tự học và minh chứng. Nội dung đã được nhóm tự kiểm tra; việc thẩm định của chuyên gia và thử với nhóm nhỏ HS là điều kiện để sang chương 3.`),
 ];

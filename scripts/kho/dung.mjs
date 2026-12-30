@@ -67,7 +67,7 @@ export function dungKho() {
     if (mon.loai === "d") { const h = D.bam(`${id}y`); mon.y = [...mon.y]; for (let i = 3, k = h; i > 0; i--) { const j = k % (i + 1); k = Math.floor(k / (i + 1)); [mon.y[i], mon.y[j]] = [mon.y[j], mon.y[i]]; } }
     (tep[o] ??= {})[id] = mon;
     const hinhs = TOPICS[m.chuDe].art, hinh = m.loai === "i" ? m.hinh : m.loai === "h" ? `hn/${m.kh}-${m.a}` : hinhBia ?? hinhs[D.bam(id) % hinhs.length];
-    mucLuc.push([id, m.muc, m.chuDe, hinh, m.loai === "p" ? m.pt : m.loai === "h" ? m.ten[0].toUpperCase() + m.ten.slice(1) : ngan(m.cau ?? m.ten, 150), VE[m.loai] ? ngan(VE[m.loai](m), 110) : ""]);
+    mucLuc.push([id, m.muc, m.chuDe, hinh, m.loai === "p" ? m.pt : m.loai === "h" ? m.ten[0].toUpperCase() + m.ten.slice(1) : ngan(m.cau ?? m.ten, 150), VE[m.loai] ? ngan(VE[m.loai](m), 110) : "", ...(m.loi ? ["", "bai-giang"] : [])]);
   }
   /* Hoạt động trong bài, tài liệu in, trang ngoài: chỉ là đường dẫn. */
   for (const x of LIBRARY) {
@@ -91,6 +91,8 @@ export function ghi() {
   writeFileSync(path.join(du, "bang-hat-nhan.json"), `{"nuclides":[\n${bangHN.nuclides.map(x => JSON.stringify(x)).join(",\n")}\n],\n"nature":${JSON.stringify(bangHN.nature)}}\n`);
   writeFileSync(path.join(du, "nha-khoa-hoc.json"), `${JSON.stringify(nhaKhoaHoc().map(({ hinhBia, ...x }) => x), null, 1)}\n`);
   const dem = {}; for (const [id] of mucLuc) dem[id[0]] = (dem[id[0]] ?? 0) + 1;
-  console.log(Object.entries(dem).map(([k, n]) => `${KINDS[k].name}: ${n}`).join("\n")); console.log(`Tổng ${mucLuc.length}; bỏ ${trongBai.length} câu đã nằm trong hoạt động của bài thì còn ${mucLuc.length - trongBai.length}.`);
+  console.log(Object.entries(dem).map(([k, n]) => `${KINDS[k].name}: ${n}`).join("\n")); /* Con số để ghi vào tài liệu: rieng là số món khác nhau, đã bỏ câu có sẵn trong hoạt động của bài. */
+  writeFileSync(path.join(du, "so-luong.json"), `${JSON.stringify({ tong: mucLuc.length, trongBai: trongBai.length, rieng: mucLuc.length - trongBai.length })}\n`);
+  console.log(`Tổng ${mucLuc.length}; bỏ ${trongBai.length} câu đã nằm trong hoạt động của bài thì còn ${mucLuc.length - trongBai.length}.`);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) ghi();

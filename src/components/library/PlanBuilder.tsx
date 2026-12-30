@@ -9,7 +9,7 @@ import { QrCode } from "@/components/teacher/QrCode";
 import teacher from "@/components/teacher/teacher.module.css";
 import { COVER } from "@/data/lessons/art";
 import type { Item } from "@/lib/library/items";
-import { KINDS, type Entry } from "@/lib/library/kinds";
+import { kindName, type Entry } from "@/lib/library/kinds";
 import { composeModel, isModel, MODEL_IDS, MODELS, type ModelId, type ModelStep } from "@/lib/library/models";
 import { canChange } from "@/lib/library/own";
 import { cleanMinutes, compose, decodePlan, minutesOf, planLink, RECIPES, samePlan as same, STAGE_IDS, type Pick } from "@/lib/library/plan";
@@ -20,7 +20,6 @@ import { basket, useBasket } from "./basket";
 import { toPng } from "./download";
 import { pictureOf } from "./picture";
 import { ItemDialog } from "./ItemDialog";
-import { nuclideArt } from "./ItemView";
 import { Face } from "./Library";
 import { ENTRIES, entryOf, entryOfPick, loadPicks, useHash } from "./load";
 import { OwnEditor } from "./OwnEditor";
@@ -79,7 +78,7 @@ export function PlanBuilder() {
           {stepsIn(id).length > 0 && <ul className={styles.hints}>{stepsIn(id).map(s => <li key={s.name}><b>{s.name}.</b> {s.how}</li>)}</ul>}
           <ol>{list.map((pick, i) => { const entry = entryOfPick(pick); if (!entry) return null; return <li key={pick.id} data-open={edit === pick.id || undefined}>
             <div className={styles.thumb}><Face entry={entry} /></div>
-            <div className={styles.what}><small>{KINDS[entry.kind].name}{pick.own ? pick.own.goc ? ", thầy cô đã sửa" : ", tự soạn" : entry.lesson ? `, bài ${entry.lesson}` : ""}</small>{entry.href ? <a href={entry.href} target="_blank" rel="noreferrer"><Rich text={entry.title} /></a> : <button type="button" onClick={() => pick.own ? void rewrite(pick) : setLook(pick.id)}><Rich text={entry.title} /></button>}</div>
+            <div className={styles.what}><small>{kindName(entry)}{pick.own ? pick.own.goc ? ", thầy cô đã sửa" : ", tự soạn" : entry.lesson ? `, bài ${entry.lesson}` : ""}</small>{entry.href ? <a href={entry.href} target="_blank" rel="noreferrer"><Rich text={entry.title} /></a> : <button type="button" onClick={() => pick.own ? void rewrite(pick) : setLook(pick.id)}><Rich text={entry.title} /></button>}</div>
             <button type="button" className={styles.more} aria-expanded={edit === pick.id} aria-label={`Sửa ${entry.title}, ${pick.minutes} phút`} onClick={() => setEdit(edit === pick.id ? null : pick.id)}><small>{pick.minutes} phút</small>{edit === pick.id ? "Xong" : "Sửa"}</button>
             <div className={styles.tune}>
               <label><span className="sr-only">Số phút của {entry.title}</span><input type="number" min={1} max={180} value={pick.minutes} onChange={event => basket.minutes(pick.id, cleanMinutes(event.target.value))} /> phút</label>

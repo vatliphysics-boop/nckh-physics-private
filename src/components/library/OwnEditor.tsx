@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { sub, sup, type Item } from "@/lib/library/items";
-import { KINDS, type Entry, type KindId } from "@/lib/library/kinds";
+import { kindName, type Entry, type KindId } from "@/lib/library/kinds";
 import { MATCH_MODES, type MatchMode } from "@/lib/library/match";
 import { blankOwn, changesFrom, COMMON_FORMS, FORMS, fieldsOf, itemOf, MATCH_HINT, missing, MORE_FORMS, ownFrom, safeLink, viewOf, type Field, type Own } from "@/lib/library/own";
 import { hasAnswer, ItemBody } from "./ItemView";
@@ -28,7 +28,7 @@ export function OwnEditor({ from, value, mine = [], stage, onSave, onForget, onC
   const title = from ? "Sửa theo ý mình" : value ? "Sửa món của tôi" : draft ? FORMS[draft.loai]!.name : "Thầy cô muốn thêm gì?";
   return <dialog ref={box} className={`${styles.dialog} ${own.dialog}`} aria-labelledby="ten-khung" onClose={onClose}>
     <div className={styles.sheet}>
-      <header><div><p>{from ? `${KINDS[from.entry.kind].name}. Bản gốc trong kho không đổi.` : stage ? `Thêm vào phần ${stage.toLowerCase()}` : "Món của tôi"}</p><h2 id="ten-khung">{title}</h2></div><button type="button" className={styles.close} onClick={() => box.current?.close()}>Đóng</button></header>
+      <header><div><p>{from ? `${kindName(from.entry)}. Bản gốc trong kho không đổi.` : stage ? `Thêm vào phần ${stage.toLowerCase()}` : "Món của tôi"}</p><h2 id="ten-khung">{title}</h2></div><button type="button" className={styles.close} onClick={() => box.current?.close()}>Đóng</button></header>
       <div className={styles.body}>
         {!draft ? <Pick mine={mine} onPick={kind => setDraft(blankOwn(kind))} onReuse={item => { onSave(item); onClose(); }} onForget={onForget} /> : <div className={own.split}>
           <form onSubmit={event => { event.preventDefault(); save(); }}>

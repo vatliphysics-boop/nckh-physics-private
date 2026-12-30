@@ -62,13 +62,16 @@ test("every simulation named in the library exists on the site", () => {
   for (const key of Object.keys(names)) assert.ok(known.includes(`"${key}"`), key);
 });
 
+const inside = (points: readonly (readonly [number, number])[], x: number, y: number) => new Set(points.map((p, i, all) => { const q = all[(i + 1) % all.length]; return Math.sign((q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0])); })).size === 1;
 test("each hidden shape leaves its own trace, so rolling balls is enough to name it", () => {
   const turns = (id: string) => { const shape = HIDDEN.find(s => s.id === id)!; return Array.from({ length: 37 }, (_, i) => (i - 18) / 20).map(y => ({ y, ...rollBall(shape, y) })).filter(r => r.hit).map(r => Math.round(Math.abs(Math.atan2(r.dir[1], r.dir[0])) * 180 / Math.PI)); };
   assert.deepEqual([...new Set(turns("vuong"))], [180]); assert.deepEqual([...new Set(turns("thoi"))], [90]); assert.deepEqual([...new Set(turns("tamgiac"))], [60]); assert.ok(new Set(turns("tron")).size > 6);
   for (const shape of HIDDEN) for (const tam of [-.24, 0, .22]) for (let y = -.9; y <= .9; y += .05) {
     const { hit, dir } = rollBall(shape, y, tam); near(Math.hypot(...dir), 1, 1e-9);
     if (!hit) { assert.deepEqual(dir, [1, 0]); continue; }
-    assert.ok(hit[0] < .2 && Math.abs(hit[1] - tam) <= .62); if (!shape.points) near(Math.hypot(hit[0], hit[1] - tam), ROUND, 1e-9);
+    /* Điểm chạm nằm đúng trên mép trước. Hình tròn: cách tâm đúng một bán kính, ở nửa bên trái. Hình có cạnh: ngay trước đó còn ở ngoài vật, ngay sau đó đã ở trong. */
+    if (shape.points && Math.abs(y - tam) > Math.max(...shape.points.map(p => p[1])) - .005) continue; // sượt đúng đỉnh trên hoặc đỉnh dưới
+    if (shape.points) assert.ok(!inside(shape.points, hit[0] - .004, hit[1] - tam) && inside(shape.points, hit[0] + .004, hit[1] - tam), `${shape.id} ${y}`); else { near(Math.hypot(hit[0], hit[1] - tam), ROUND, 1e-9); assert.ok(hit[0] <= 0); }
     /* Viên bật lên khi trúng nửa trên, bật xuống khi trúng nửa dưới. */
     if (shape.id !== "vuong" && Math.abs(y - tam) > .02) assert.ok(Math.sign(dir[1]) === Math.sign(y - tam), `${shape.id} ${y}`);
   }

@@ -252,3 +252,35 @@ Vẽ theo lời kể
 - Đồ thị 2: bắt đầu ở 600, giảm đều 100 mỗi phút
 - Đồ thị 3: bắt đầu ở 0, tăng nhanh rồi gần như nằm ngang ở 80
 = Đồ thị 1 là số hạt còn lại, đồ thị 2 là cát trong đồng hồ cát, đồ thị 3 là số hạt đã phân rã. Người mô tả tốt nói được điểm đầu, chiều thay đổi và một vài điểm cụ thể.
+
+21 H 95 dong-vi
+Ca-rô trên bảng hạt nhân
+* Kẻ lưới: hàng là số proton Z từ 1 đến 8, cột là số neutron N từ 0 đến 8. Hai đội lần lượt chọn ô; muốn đánh dấu ô nào phải đọc đúng kí hiệu hạt nhân của ô ấy. Đội có bốn ô liền nhau theo hàng, cột hoặc đường chéo thì thắng.
+- Ví dụ: Z = 2, N = 2 là ⁴₂He; Z = 6, N = 8 là ¹⁴₆C
+- Đọc sai thì mất lượt, đội kia được đọc thay
+- Hết ván, hỏi: các ô cùng một hàng có gì giống nhau? Ô nào trong lưới là hạt nhân có thật?
+= Các ô cùng hàng có cùng Z nên là đồng vị của một nguyên tố. Không phải ô nào cũng là hạt nhân có thật; mở mô phỏng Bảng hạt nhân để kiểm tra.
+
+22 H 98 luc-hat-nhan
+Vòng tay hạt nhân
+* Mỗi bạn là một nucleon: khăn đỏ là proton, khăn xanh là neutron. Bắt đầu với hai đỏ, hai xanh nắm tay nhau. Mỗi lượt thêm hai đỏ, hai xanh vào vòng ngoài, rồi đếm số cặp đang nắm tay và số cặp proton đẩy nhau.
+- Luật 1: lực hạt nhân chỉ tới được bạn đứng sát mình, nên chỉ nắm tay bạn cạnh bên
+- Luật 2: proton nào cũng đẩy mọi proton khác, dù đứng xa
+- Lập bảng cho 2, 4, 6, 8 proton
+= Số cặp proton đẩy nhau là 1, 6, 15, 28, tăng rất nhanh; số cặp nắm tay chỉ tăng đều. Vì vậy hạt nhân nặng cần thêm nhiều neutron mới giữ được nhau, và nặng quá thì dễ vỡ.
+
+23 V 104 tu-phat
+Đoán trúng khoảng
+* Mỗi nhóm có 40 đồng xu. Trước mỗi lần tung, nhóm viết ra một khoảng cho số đồng ngửa. Số đếm được nằm trong khoảng thì có điểm, khoảng càng hẹp càng nhiều điểm. Tung sáu lần rồi cộng điểm.
+- Khoảng gồm 5 số liền nhau: trúng được 3 điểm
+- Khoảng gồm 9 số liền nhau: trúng được 2 điểm
+- Khoảng gồm 15 số liền nhau: trúng được 1 điểm
+= Nên đặt khoảng quanh số 20. Khoảng 18–22 trúng chừng 57% số lần, 16–24 chừng 85%, 13–27 chừng 98%. Không ai đoán chắc được đúng một con số, nhưng đoán được khoảng dao động.
+
+23 V 112 an-toan
+Tìm nguồn thất lạc
+* Thầy cô giấu một “nguồn” ở một ô trong lưới 8 × 8. Mỗi lượt một nhóm chọn một ô để đặt máy đo, thầy cô báo số đo. Nhóm nào chỉ đúng ô có nguồn trước thì thắng.
+- Số đo bằng 3 600 chia cho bình phương khoảng cách tính theo số ô: cách 1 ô là 3 600, 2 ô là 900, 3 ô là 400, 4 ô là 225, 5 ô là 144, 6 ô là 100
+- Mỗi số đo cho một vòng tròn quanh chỗ đặt máy, có compa thì nhanh hơn
+- Ngoài đời, việc này do đội chuyên trách làm. Người dân thấy vật lạ có biển cảnh báo phóng xạ thì tránh xa và báo cơ quan chức năng
+= Từ số đo suy ra khoảng cách: số đo còn một phần tư thì xa gấp đôi. Ba lần đo ở ba chỗ không thẳng hàng là đủ để chỉ ra đúng một ô.

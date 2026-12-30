@@ -1,73 +1,73 @@
 {
   "B21": {
     "title": "Bài giảng bài 21: Cấu trúc hạt nhân",
-    "seconds": 139.34,
+    "seconds": 165.38,
     "parts": [
       {
         "name": "Thí nghiệm nói gì?",
-        "at": 12.4
+        "at": 13.44
       },
       {
         "name": "Hạt nhân gồm gì?",
-        "at": 35.84
+        "at": 39.76
       },
       {
         "name": "Đọc kí hiệu hạt nhân",
-        "at": 52.08
+        "at": 57.3
       },
       {
         "name": "Làm mẫu: uranium-235",
-        "at": 64.3
+        "at": 74.24
       },
       {
         "name": "Hạt nhân lớn cỡ nào?",
-        "at": 71.96
+        "at": 88.32
       },
       {
         "name": "Đồng vị",
-        "at": 94.02
+        "at": 110.92
       },
       {
         "name": "Đến lượt em",
-        "at": 104.02
+        "at": 124.08
       },
       {
         "name": "Chốt lại",
-        "at": 121.24
+        "at": 144.62
       }
     ]
   },
   "B22": {
     "title": "Bài giảng bài 22: Năng lượng liên kết",
-    "seconds": 149.98,
+    "seconds": 180.25,
     "parts": [
       {
         "name": "Phản ứng hạt nhân",
-        "at": 12.22
+        "at": 11.65
       },
       {
         "name": "Độ hụt khối",
-        "at": 33.98
+        "at": 38.16
       },
       {
         "name": "Năng lượng liên kết",
-        "at": 50.82
+        "at": 57.76
       },
       {
         "name": "Làm mẫu: helium-4",
-        "at": 69.94
+        "at": 78.9
       },
       {
         "name": "Hạt nhân nào bền hơn?",
-        "at": 84.98
+        "at": 103.23
       },
       {
         "name": "Đến lượt em",
-        "at": 106.74
+        "at": 129.92
       },
       {
         "name": "Chốt lại",
-        "at": 130.26
+        "at": 160.81
       }
     ]
   },
@@ -111,69 +111,69 @@
   },
   "B24": {
     "title": "Bài giảng bài 24: Công nghiệp hạt nhân",
-    "seconds": 140.5,
+    "seconds": 150.96,
     "parts": [
       {
         "name": "Nhà máy điện hạt nhân",
-        "at": 10.84
+        "at": 12.74
       },
       {
         "name": "Điều khiển lò",
-        "at": 28.22
+        "at": 30.85
       },
       {
         "name": "Được và mất",
-        "at": 42.36
+        "at": 45.46
       },
       {
         "name": "Y học hạt nhân",
-        "at": 61.84
+        "at": 67.59
       },
       {
         "name": "Thực phẩm và cây trồng",
-        "at": 80.42
+        "at": 87.21
       },
       {
         "name": "Đến lượt em",
-        "at": 97.26
+        "at": 104.41
       },
       {
         "name": "Chốt lại",
-        "at": 120.72
+        "at": 130.69
       }
     ]
   },
   "B25": {
     "title": "Bài giảng bài 25: Bài tập hạt nhân",
-    "seconds": 130.48,
+    "seconds": 166.39,
     "parts": [
       {
         "name": "Ba bước cho mọi bài",
-        "at": 12.76
+        "at": 13
       },
       {
         "name": "Dạng 1: tìm hạt còn thiếu",
-        "at": 22.4
+        "at": 23.85
       },
       {
         "name": "Dạng 2: phần còn lại",
-        "at": 41.16
+        "at": 53.94
       },
       {
         "name": "Dạng 3: tuổi cổ vật",
-        "at": 64.84
+        "at": 85.25
       },
       {
         "name": "Lỗi hay gặp",
-        "at": 80.78
+        "at": 109.57
       },
       {
         "name": "Đến lượt em",
-        "at": 93.42
+        "at": 125.61
       },
       {
         "name": "Chốt lại",
-        "at": 115.92
+        "at": 150.71
       }
     ]
   }

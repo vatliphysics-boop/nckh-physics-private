@@ -45,12 +45,13 @@ function cellBody(value, size, align, bold, keepNext = false) {
     ? new Paragraph({ children: runs(item.slice(2), { size: pt(size), ...(bold ? { bold: true } : {}) }), numbering: { reference: "o", level: 0 }, keepNext, spacing: { after: 30, line: 250 } })
     : new Paragraph({ children: runs(item, { size: pt(size), ...(bold ? { bold: true } : {}) }), alignment: align === "center" ? AlignmentType.CENTER : undefined, keepNext, spacing: { after: 40, line: 250 } }));
 }
-/** widths tính bằng cm. rows[0] là hàng tiêu đề nếu head = true. align: chỉ số cột căn giữa. */
+/** widths tính bằng cm. rows[0] là hàng tiêu đề nếu head = true. center: chỉ số cột căn giữa.
+ *  Ô gộp ngang: { span: số cột, text }. Ô gộp dọc: { down: số hàng, text }, các hàng bên dưới để null ở cột ấy. */
 export function table(widths, rows, { head = true, size = 12, center = [], shade = {}, borders = true, fixedHeight, split = false, together = false, middle = false, pad = [60, 40] } = {}) {
   const cols = widths.map(w => Math.round(w * CM)), total = cols.reduce((a, b) => a + b, 0);
   return new Table({ width: { size: total, type: WidthType.DXA }, columnWidths: cols, borders: borders ? undefined : { top: NONE, bottom: NONE, left: NONE, right: NONE, insideHorizontal: NONE, insideVertical: NONE },
-    rows: rows.map((row, r) => { let c = 0; return new TableRow({ tableHeader: head && r === 0, cantSplit: !split || (head && r === 0), ...(fixedHeight && (r || !head) ? { height: { value: Math.round(fixedHeight * CM), rule: "atLeast" } } : {}), children: row.map(cell => { const wide = cell && typeof cell === "object" && !Array.isArray(cell) && "span" in cell, span = wide ? cell.span : 1, value = wide ? cell.text : cell, start = c; c += span; const isHead = head && r === 0, fill = isHead ? "DDE5E2" : wide && cell.fill ? cell.fill : shade[start]; const b = borders ? LINE : NONE;
-      return new TableCell({ columnSpan: span > 1 ? span : undefined, width: { size: cols.slice(start, start + span).reduce((a, x) => a + x, 0), type: WidthType.DXA }, borders: { top: b, bottom: b, left: b, right: b }, margins: { top: pad[0], bottom: pad[1], left: 90, right: 90 }, verticalAlign: isHead || middle ? VerticalAlign.CENTER : VerticalAlign.TOP, shading: fill ? { type: ShadingType.CLEAR, color: "auto", fill } : undefined, children: cellBody(value, size, isHead || center.includes(start) || (wide && cell.center) ? "center" : undefined, isHead || (wide && cell.bold), (together && r < rows.length - 1) || (row.length === 1 && r < rows.length - 1)) }); }) }); }) });
+    rows: rows.map((row, r) => { let c = 0; return new TableRow({ tableHeader: head && r === 0, cantSplit: !split || (head && r === 0), ...(fixedHeight && (r || !head) ? { height: { value: Math.round(fixedHeight * CM), rule: "atLeast" } } : {}), children: row.flatMap(cell => { if (cell === null) { c += 1; return []; } const down = cell && typeof cell === "object" && !Array.isArray(cell) && "down" in cell ? cell.down : undefined, wide = cell && typeof cell === "object" && !Array.isArray(cell) && "span" in cell, span = wide ? cell.span : 1, value = wide || down ? cell.text : cell, start = c; c += span; const isHead = head && r === 0, fill = isHead ? "DDE5E2" : wide && cell.fill ? cell.fill : shade[start]; const b = borders ? LINE : NONE;
+      return new TableCell({ columnSpan: span > 1 ? span : undefined, rowSpan: down, width: { size: cols.slice(start, start + span).reduce((a, x) => a + x, 0), type: WidthType.DXA }, borders: { top: b, bottom: b, left: b, right: b }, margins: { top: pad[0], bottom: pad[1], left: 90, right: 90 }, verticalAlign: isHead || middle ? VerticalAlign.CENTER : VerticalAlign.TOP, shading: fill ? { type: ShadingType.CLEAR, color: "auto", fill } : undefined, children: cellBody(value, size, isHead || center.includes(start) || (wide && cell.center) ? "center" : undefined, isHead || (wide && cell.bold), (together && r < rows.length - 1) || (row.length === 1 && r < rows.length - 1)) }); }) }); }) });
 }
 /** Khung một ô, dùng cho phiếu dặn dò, phần dẫn bài tập. */
 export function box(heading, body, { fill = "F4F6F5", size = 13, split = true } = {}) {
@@ -69,16 +70,18 @@ export const caption = text => p(`//${text}//`, { size: 12, align: "center", aft
 
 /** Kiểu của các dòng mục lục: số trang canh phải, chấm dẫn. */
 const tocStyle = (level, left, bold, before) => ({ id: `TOC${level}`, name: `toc ${level}`, basedOn: "Normal", next: "Normal", run: { font: FONT, size: 24, bold, color: "000000" }, paragraph: { indent: { left, right: 500 }, spacing: { before, after: 20, line: 252 }, tabStops: [{ type: TabStopType.RIGHT, position: Math.round(WIDTH * CM), leader: LeaderType.DOT }] } });
-export async function write(children, { footer, titleText }) {
+/** margin: lề riêng tính bằng cm (trên, dưới, trái, phải, chân trang). creator: để trống khi cần bản ẩn danh. */
+export async function write(children, { footer, titleText, margin, creator = "Nhóm đề tài Vật lí hạt nhân 12" }) {
+  const le = margin ?? { top: 2, bottom: 2, left: 3, right: 1.5, footer: .9 }, cm = n => Math.round(n * CM), rong = 21 - le.left - le.right;
   const bullet = (reference, left, hanging, text) => ({ reference, levels: [{ level: 0, format: LevelFormat.BULLET, text, alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left, hanging } }, run: { font: FONT } } }] });
   const number = reference => ({ reference, levels: [{ level: 0, format: LevelFormat.DECIMAL, text: "%1.", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 460, hanging: 360 } } } }] });
   const base = size => ({ run: { font: FONT, size: pt(size), bold: true, color: "000000" }, paragraph: { spacing: { before: 200, after: 100 }, keepNext: true } });
   const doc = new Document({
-    title: titleText, creator: "Nhóm đề tài Vật lí hạt nhân 12", description: titleText,
+    title: titleText, creator, lastModifiedBy: creator, description: titleText,
     styles: { default: { document: { run: { font: FONT, size: 26 } }, heading1: base(14), heading2: base(13), heading3: base(13) }, paragraphStyles: [tocStyle(1, 0, true, 70), tocStyle(2, 340, false, 0)] },
     numbering: { config: [bullet("gach", 460, 260, "–"), bullet("o", 190, 170, "–"), ...["so", "so2", "so3", "so4", "so5", "so6", "so7", "so8", "so9", "so10", "so11", "so12"].map(number)] },
-    sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 2 * CM, bottom: 2 * CM, left: 3 * CM, right: Math.round(1.5 * CM), footer: Math.round(.9 * CM) } } },
-      footers: { default: new Footer({ children: [new Paragraph({ tabStops: [{ type: TabStopType.RIGHT, position: Math.round(WIDTH * CM) }], children: [new TextRun({ text: footer, font: FONT, size: 20, color: "555555" }), new TextRun({ font: FONT, size: 20, color: "555555", children: ["\t", PageNumber.CURRENT, "/", PageNumber.TOTAL_PAGES] })] })] }) }, children: children.flat(Infinity) }],
+    sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: cm(le.top), bottom: cm(le.bottom), left: cm(le.left), right: cm(le.right), footer: cm(le.footer), ...(le.header ? { header: cm(le.header) } : {}) } } },
+      footers: { default: new Footer({ children: [new Paragraph({ tabStops: [{ type: TabStopType.RIGHT, position: cm(rong) }], children: [new TextRun({ text: footer, font: FONT, size: 20, color: "555555" }), new TextRun({ font: FONT, size: 20, color: "555555", children: ["\t", PageNumber.CURRENT, "/", PageNumber.TOTAL_PAGES] })] })] }) }, children: children.flat(Infinity) }],
   });
   return Packer.toBuffer(doc);
 }

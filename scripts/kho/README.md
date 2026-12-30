@@ -27,6 +27,9 @@ Các món cách nhau một dòng trống. Dòng đầu là `bài mức trang ch�
 | `ra-ve.txt` | Phiếu ra về | tên, `?` hỏi, `=` thế nào là đạt |
 | `nhiem-vu.txt` | Nhiệm vụ nhóm | tên, `>` sản phẩm, các dòng `-` bước, `=` cách chấm |
 | `khai-niem.txt` | Thẻ khái niệm | mỗi dòng: `bài mức trang chủ-đề \| thuật ngữ \| nghĩa` |
+| `doan-phim.txt` | Đoạn phim không lời | mỗi dòng: phim, bài, mức, trang, chủ đề, từ, tới, tên, câu hỏi, gợi ý; rồi chạy `doan-phim.mjs` để cắt |
+| `trich-giang.txt` | Đoạn bài giảng có lời | mỗi dòng: bài giảng, phần thứ mấy, bài, mức, trang, chủ đề, tên, câu hỏi, gợi ý; rồi chạy `doan-phim.mjs` để cắt |
+| `mo-phong.txt` | Mô phỏng | mỗi dòng: khoá của mô phỏng (đăng kí ở `src/components/library/sims/index.tsx`), bài, mức, trang, chủ đề, hình, tên, câu hỏi trước khi chạy, gợi ý |
 | `hinh.txt` | Hình minh hoạ | mỗi dòng: tên tệp, bài, trang, chủ đề, tên, câu hỏi khi chiếu |
 
 Câu hỏi (`n`, `ds`, `so`, `tu-luan`) kèm được hình hoặc đồ thị bằng một dòng bắt đầu bằng `~`:
@@ -39,6 +42,7 @@ Câu hỏi (`n`, `ds`, `so`, `tu-luan`) kèm được hình hoặc đồ thị b
 - `hat-nhan.txt` chỉ ghi điều đáng nhớ. Khối lượng, chu kì bán rã, tỉ lệ đồng vị do `hat-nhan.py` lấy từ bảng AME2020, NUBASE2020 và ICRP-107 (gói `radioactivedecay`, `periodictable`), ghi ra `hat-nhan.json`.
 - Năng lượng trong `phuong-trinh.json` do `phuong-trinh.py` tính từ cùng bảng khối lượng.
 - `so-lieu.mjs` tạo các bộ số liệu. Bộ nào do máy tính sinh ra đều ghi rõ là số liệu mô hình, không gọi là số đo.
+- `dong-vi-tu-nhien.json` là danh sách hạt nhân có trong tự nhiên, dùng cho mô phỏng Bảng hạt nhân (`src/data/kho/bang-hat-nhan.json`, do `dung.mjs` ghép ra).
 - Hình thẻ hạt nhân vẽ bằng `ve-hat-nhan.mjs`, cùng bộ hình với phim.
 
 ## Không đưa vào kho
