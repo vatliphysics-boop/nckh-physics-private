@@ -50,12 +50,14 @@ function chuDeCua(q, bai) { const t = [q.prompt, ...(q.options ?? []), ...(q.sta
 
 /** Mô phỏng ngoài bài học. Mỗi dòng: khoá trang mô phỏng | bài | mức | trang | chủ đề | hình | tên | câu hỏi trước khi chạy | gợi ý. */
 const moPhong = () => nguon("mo-phong.txt").split("\n").filter(d => d.trim() && !d.startsWith("#")).map(d => { const [khoa, bai, muc, trang, chuDe, hinh, ten, hoi, goiY] = d.split("|").map(x => x.trim()); return { loai: "o", bai: Number(bai), muc, trang: Number(trang), chuDe, hinhBia: hinh, ten, moPhong: khoa, hoi, goiY }; });
+/** Nhà khoa học, xếp theo thời gian. moc chỉ dùng để xếp. */
+const nhaKhoaHoc = () => JSON.parse(nguon("nha-khoa-hoc.json")).sort((a, b) => a.moc - b.moc).map(({ moc, ...x }) => ({ loai: "y", ...x, hinhBia: `nkh/${x.anh[0]}` }));
 const doanPhim = () => { try { return JSON.parse(nguon("doan-phim.json")); } catch { return []; } };
 
 /** Dòng chữ nhỏ dưới tên món trong mục lục. */
-const VE = { t: m => m.ke, l: m => m.baiLam[0], m: m => m.hoi, v: m => m.ungHo, c: m => m.ke, x: m => `Cần: ${m.canCo}`, g: m => m.cach, r: m => m.hoi[0], w: m => m.sanPham, k: m => m.nghia, h: m => `${m.z} proton, ${m.a - m.z} neutron. ${m.ben ? "Bền." : `Chu kì ${m.chuKi}.`}`, b: m => m.cot.join(", "), i: m => m.hoi, a: m => m.hoi, o: m => m.hoi, d: m => m.y[0].cau };
+const VE = { t: m => m.ke, l: m => m.baiLam[0], m: m => m.hoi, v: m => m.ungHo, c: m => m.ke, x: m => `Cần: ${m.canCo}`, g: m => m.cach, r: m => m.hoi[0], w: m => m.sanPham, k: m => m.nghia, h: m => `${m.z} proton, ${m.a - m.z} neutron. ${m.ben ? "Bền." : `Chu kì ${m.chuKi}.`}`, b: m => m.cot.join(", "), i: m => m.hoi, a: m => m.hoi, o: m => m.hoi, y: m => `${m.nam}. ${m.viec}`, d: m => m.y[0].cau };
 export function dungKho() {
-  const moi = [...D.nhieuLuaChon(), ...D.dungSai(), ...D.traLoiNgan(), ...D.tinhHuong(), ...D.timLoi(), ...D.khoiDong(), ...D.tranhLuan(), ...D.chuyenKe(), ...D.thucHanh(), ...D.troChoi(), ...D.raVe(), ...D.nhiemVu(), ...D.theKhaiNiem(), ...JSON.parse(nguon("hat-nhan.json")), ...phuongTrinh(), ...boSoLieu(), ...hinhAnh(), ...moPhong(), ...doanPhim(), ...cauCu()];
+  const moi = [...D.nhieuLuaChon(), ...D.dungSai(), ...D.traLoiNgan(), ...D.tinhHuong(), ...D.timLoi(), ...D.khoiDong(), ...D.tranhLuan(), ...D.chuyenKe(), ...D.thucHanh(), ...D.troChoi(), ...D.raVe(), ...D.nhiemVu(), ...D.theKhaiNiem(), ...JSON.parse(nguon("hat-nhan.json")), ...phuongTrinh(), ...boSoLieu(), ...hinhAnh(), ...moPhong(), ...nhaKhoaHoc(), ...doanPhim(), ...cauCu()];
   const dem = {}, tep = {}, mucLuc = [], trongBai = [];
   for (const m of moi) {
     if (!TOPICS[m.chuDe]) throw new Error(`chủ đề lạ “${m.chuDe}”: ${m.ten ?? m.cau}`);
@@ -82,6 +84,7 @@ export function ghi() {
   writeFileSync(path.join(du, "cau-hoi.json"), JSON.stringify(cauHoi));
   const moPhongTen = Object.fromEntries(Object.entries(tep).filter(([o]) => o[0] === "o").flatMap(([, mon]) => Object.values(mon)).map(m => [m.moPhong, { title: m.ten, about: m.hoi }]));
   writeFileSync(path.join(du, "mo-phong.json"), `${JSON.stringify(moPhongTen, null, 1)}\n`);
+  writeFileSync(path.join(du, "nha-khoa-hoc.json"), `${JSON.stringify(nhaKhoaHoc().map(({ hinhBia, ...x }) => x), null, 1)}\n`);
   const dem = {}; for (const [id] of mucLuc) dem[id[0]] = (dem[id[0]] ?? 0) + 1;
   console.log(Object.entries(dem).map(([k, n]) => `${KINDS[k].name}: ${n}`).join("\n")); console.log(`Tổng ${mucLuc.length}; bỏ ${trongBai.length} câu đã nằm trong hoạt động của bài thì còn ${mucLuc.length - trongBai.length}.`);
 }

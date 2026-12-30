@@ -34,7 +34,7 @@ test("every entry can be opened, filtered and shown", () => {
     assert.match(e.id, ID); assert.ok(e.kind in KINDS, e.id); assert.ok(e.shelf in SHELVES, e.id); assert.ok(e.title.length > 1, e.id);
     if (e.href) { assert.match(e.href, /^(https:\/\/|\/)/); continue; }
     assert.ok(items[e.id], `${e.id} thiếu nội dung`); assert.ok(e.topic in TOPICS, e.id); assert.ok(e.level in LEVELS, e.id);
-    if (e.art.startsWith("hn/")) assert.ok(existsSync(`public/kho/hat-nhan/${e.art.slice(3)}.webp`), e.art); else if (e.art.startsWith("doan/")) { assert.ok(existsSync(`public/kho/${e.art}.webp`), e.art); assert.ok(existsSync(`public/kho/${e.art}.mp4`), e.art); } else assert.ok(e.art in ART_ALT, `${e.id}: ${e.art}`);
+    if (e.art.startsWith("hn/")) assert.ok(existsSync(`public/kho/hat-nhan/${e.art.slice(3)}.webp`), e.art); else if (e.art.startsWith("nkh/")) { const who = items[e.id] as unknown as { anh: string[]; nguonAnh: string }; assert.ok(who.anh.every(x => existsSync(`public/nha-khoa-hoc/${x}.webp`)) && who.nguonAnh.length > 8, e.id); } else if (e.art.startsWith("doan/")) { assert.ok(existsSync(`public/kho/${e.art}.webp`), e.art); assert.ok(existsSync(`public/kho/${e.art}.mp4`), e.art); } else assert.ok(e.art in ART_ALT, `${e.id}: ${e.art}`);
   }
   /* Chín loại học liệu của đề tài, loại nào cũng phải có món. */
   for (const shelf of Object.keys(MATERIAL_KINDS)) assert.ok(entries.some(e => e.shelf === shelf), shelf);
@@ -125,4 +125,11 @@ test("student sheets carry no answers", () => {
 });
 test("numbers are written the Vietnamese way", () => {
   assert.equal(vn(1234.5), "1 234,5"); assert.equal(vn(-1.19), "–1,19"); assert.equal(vn(82000000), "82 000 000"); assert.deepEqual(ticks(259), [0, 100, 200, 300]);
+});
+test("nhà khoa học: đủ mười bốn người, xếp theo thời gian, ghi nguồn ảnh, không trùng", async () => {
+  const people = (await import("@/data/kho/nha-khoa-hoc.json")).default as { ma: string; ten: string; nam: string; anh: string[]; nguonAnh: string; bai: number }[];
+  assert.equal(people.length, 14); assert.equal(new Set(people.map(p => p.ma)).size, 14);
+  const years = people.slice(1).map(p => Number(p.nam.slice(0, 4))); assert.deepEqual(years, [...years].sort((a, b) => a - b));
+  /* Giải Nobel năm 1944 chỉ trao cho Hahn: bản web cũ ghi cho cả hai người. */
+  assert.match(JSON.stringify(people.find(p => p.ma === "hahn")), /chỉ trao cho Hahn/);
 });

@@ -106,3 +106,4 @@
   .sheet > footer :is(button, summary) { padding: 0 13px; } .turn { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .kinds a, .card, .add { transition: none; } }
+.shot[data-face] img { object-fit: cover; object-position: center 12%; }

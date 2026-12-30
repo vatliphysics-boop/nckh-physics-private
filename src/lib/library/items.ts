@@ -22,7 +22,9 @@ export type DataItem = Base & { loai: "b"; ten: string; nguon: string; cot: stri
 export type PictureItem = Base & { loai: "i"; ten: string; hinh: string; hoi: string };
 export type ClipItem = Base & { loai: "a"; ten: string; tep: string; giay: number; hoi: string; goiY: string };
 export type SimItem = Base & { loai: "o"; ten: string; moPhong: string; hoi: string; goiY: string };
-export type Item = ChoiceItem | TrueFalseItem | NumberItem | CaseItem | FaultItem | WarmUpItem | DebateItem | StoryItem | HandsOnItem | GameItem | ExitItem | TaskItem | TermItem | NuclideItem | EquationItem | DataItem | PictureItem | ClipItem | SimItem;
+/** Nhà khoa học trong dòng thời gian của chương; ảnh nằm ở public/nha-khoa-hoc. */
+export type ScientistItem = Base & { loai: "y"; ma: string; ten: string; song: string; nuoc: string; giai?: string; nam: string; anh: string[]; nguonAnh: string; viec: string; cach: string; y: string; hoi: string; goiY: string };
+export type Item = ScientistItem | ChoiceItem | TrueFalseItem | NumberItem | CaseItem | FaultItem | WarmUpItem | DebateItem | StoryItem | HandsOnItem | GameItem | ExitItem | TaskItem | TermItem | NuclideItem | EquationItem | DataItem | PictureItem | ClipItem | SimItem;
 
 const LEN = "⁰¹²³⁴⁵⁶⁷⁸⁹", XUONG = "₀₁₂₃₄₅₆₇₈₉";
 export const sup = (n: number | string) => [...String(n)].map(c => c === "-" || c === "–" ? "⁻" : LEN[Number(c)] ?? c).join("");

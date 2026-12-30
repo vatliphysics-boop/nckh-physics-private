@@ -15,6 +15,7 @@ export const KINDS = {
   x: { name: "Làm thử với đồ dễ kiếm", shelf: "mo-phong", art: "muoi-hat", stage: "trong", minutes: 15, use: "Dùng khi thiếu máy, hoặc muốn học sinh tự tay làm." },
   i: { name: "Hình minh hoạ", shelf: "infographic", art: "nguyen-tu", stage: "trong", minutes: 3, use: "Chiếu lên, hỏi một câu, chưa giảng vội." },
   h: { name: "Thẻ hạt nhân", shelf: "infographic", art: "dung-hat-nhan", stage: "trong", minutes: 2, use: "In ra làm thẻ bài, hoặc lấy số liệu cho bài tập." },
+  y: { name: "Nhà khoa học", shelf: "infographic", art: "dong-thoi-gian", stage: "truoc", minutes: 4, use: "Hỏi lớp: người này đã làm thí nghiệm gì, vì sao kết quả ấy đáng tin?" },
   c: { name: "Chuyện lịch sử", shelf: "infographic", art: "dong-thoi-gian", stage: "truoc", minutes: 4, use: "Kể đầu giờ hoặc giữa giờ khi lớp mệt." },
   n: { name: "Câu hỏi bốn lựa chọn", shelf: "cau-hoi", art: "quiz-nhanh", stage: "trong", minutes: 2, use: "Hỏi nhanh cả lớp bằng giơ tay hoặc thẻ A, B, C, D." },
   d: { name: "Câu đúng sai", shelf: "cau-hoi", art: "quiz-nhanh", stage: "trong", minutes: 3, use: "Theo dạng câu đúng sai của đề tốt nghiệp." },
