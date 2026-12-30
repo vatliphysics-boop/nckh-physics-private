@@ -110,12 +110,12 @@ export function Library() {
     {gallery ? <ul className={styles.kinds}>
       {SHELF_IDS.map((id, index) => <li key={id}><a {...link({ loai: id })}><Art name={SHELF_ART[id]} plain eager={index < 4} wide="(max-width: 700px) 45vw, 280px" /><b>{shelfName(id)}</b><span>{id === "cau-hoi" ? `${tachNghin(QUESTIONS)} câu, ${FORM_IDS.length} dạng` : shelfCount(id)}</span></a></li>)}
       <li><a {...link({ "tat-ca": "1" })} className={styles.every}><b>{tachNghin(ENTRIES.length)}</b><span>{tachNghin(QUESTIONS)} câu hỏi, {tachNghin(CARDS)} thẻ, {tachNghin(ENTRIES.length - QUESTIONS - CARDS)} học liệu khác. Xem tất cả</span></a></li>
-      <li className={styles.byModel}><h2>Hoặc tìm theo kiểu dạy</h2><nav aria-label="Tìm theo kiểu dạy" className={styles.chips}>{MODEL_IDS.map(id => <a key={id} {...link({ kieu: id })} title={MODELS[id].line}>{MODELS[id].name}</a>)}</nav></li>
+      <li className={styles.byModel}><p className={styles.ready}><b>Không muốn chọn từng món?</b> <Link href="/giao-vien/bai-dung-san">Mở bài dạy dựng sẵn</Link></p><h2>Hoặc tìm món theo kiểu dạy</h2><nav aria-label="Tìm theo kiểu dạy" className={styles.chips}>{MODEL_IDS.map(id => <a key={id} {...link({ kieu: id })} title={MODELS[id].line}>{MODELS[id].name}</a>)}</nav></li>
     </ul> : <>
       {model && <div className={styles.model}>
         <p><b>{MODELS[model].name}.</b> {step ? <>{WHEN[step.stage]}: {step.how}</> : MODELS[model].line}</p>
         <nav aria-label={`Các bước của kiểu ${MODELS[model].name}`} className={styles.chips}><a {...link({ ...base, buoc: "", "tat-ca": "1" })} aria-current={!step ? "true" : undefined}>Mọi bước</a>{(MODELS[model].steps as ModelStep[]).map((s, i) => <a key={s.name} {...link({ bai: base.bai, kieu: model, buoc: String(i + 1), tim: search })} aria-current={s === step ? "true" : undefined}>{i + 1}. {s.name}</a>)}</nav>
-        <p className={styles.ways}><Link href={`/giao-vien/kieu-day#${model}`}>Kiểu này dạy thế nào?</Link><Link href={`/giao-vien/ghep-bai?kieu=${model}`}>Ghép sẵn một bài theo kiểu này</Link></p>
+        <p className={styles.ways}><Link href={`/giao-vien/kieu-day#${model}`}>Kiểu này dạy thế nào?</Link><Link href={`/giao-vien/bai-dung-san?${base.bai ? `bai=${base.bai.slice(1)}&` : ""}kieu=${model}`}>Xem ba bản dựng sẵn</Link></p>
       </div>}
       {bank ? <QuestionBank hits={hits} shown={asked} lesson={lesson} section={section} dang={form} level={hard} here={here} link={link} go={go} chosen={chosen} searching={search.trim()} /> : <>
       <nav aria-label="Lọc theo ngăn" className={styles.chips}>

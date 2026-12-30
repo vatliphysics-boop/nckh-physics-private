@@ -40,7 +40,7 @@ export const MODELS = {
   "dat-roi-di-tiep": {
     name: "Đạt rồi mới đi tiếp", line: "Mỗi em học theo tốc độ của mình, đạt chặng này mới sang chặng sau.", when: "Lớp chênh lệch trình độ nhiều.", care: "Tốn thời gian hơn dạy cả lớp cùng lúc. Đặt hạn cuối, và giao câu khó hơn cho em đạt sớm.",
     steps: [
-      { stage: "truoc", name: "Xem trước", how: "Xem phim và đọc vài thẻ khái niệm.", take: [film, { kind: "k", count: 3 }] },
+      { stage: "truoc", name: "Xem trước", how: "Xem phim, đọc vài thẻ khái niệm, làm vài câu kiểm tra.", take: [film, { kind: "k", count: 3 }] },
       { stage: "trong", name: "Chặng 1, câu dễ", how: "Đúng hết thì sang chặng 2. Sai câu nào thì xem lại đúng phần ấy trong phim.", take: [{ kind: "n", count: 3, level: "B", minutes: 3 }, { kind: "h", count: 0 }] },
       { stage: "trong", name: "Chặng 2, câu vừa", how: "Thầy cô ngồi với nhóm còn ở chặng 1.", take: [{ kind: "n", count: 2, level: "H", minutes: 3 }, { kind: "p", count: 1, minutes: 3 }, { kind: "d", count: 1, level: "H", minutes: 4 }] },
       { stage: "trong", name: "Chặng 3, câu khó", how: "Em nào xong thì làm người giúp bạn.", take: [{ kind: "s", count: 2, level: "V", minutes: 4 }, { kind: "t", count: 1 }, { kind: "w", count: 0 }, { kind: "f", count: 0 }] },
@@ -134,7 +134,7 @@ export const MODELS = {
       { stage: "sau", name: "Tự kiểm lại", how: "Vài câu làm một mình, để biết mình đã thật sự hiểu chưa.", take: [{ kind: "d", count: 2 }, { kind: "s", count: 1 }] },
     ],
     proof: "Thí nghiệm ngẫu nhiên ở 26 lớp 11 môn Xã hội tại Mĩ: lớp học theo đội nắm nội dung tốt hơn một chút, nhưng nhóm có điểm đầu vào thấp chưa được lợi. Tổng hợp 17 nghiên cứu, phần lớn ở đại học, cho hiệu quả trung bình, đội ít người thì tốt hơn.",
-    sources: [{ text: "Wanzek và cộng sự, 2014", href: doi("10.1080/19345747.2013.836765") }, { text: "Swanson và cộng sự, 2017", href: doi("10.1177/1469787417731201") }],
+    sources: [{ text: "Wanzek và cộng sự, 2014", href: doi("10.1080/19345747.2013.836765") }, { text: "Swanson và cộng sự, 2019", href: doi("10.1177/1469787417731201") }],
   },
   "day-lai": {
     name: "Học sinh dạy lại", line: "Mỗi nhóm nhận một phần, soạn bài rồi dạy cho nhóm khác.", when: "Lớp mạnh dạn, hoặc bài có nhiều phần rời nhau như bài 24.", care: "Nhóm soạn sai thì bạn học sai theo. Xem bài soạn trước khi cho dạy, và chừa vài phút để chữa.",

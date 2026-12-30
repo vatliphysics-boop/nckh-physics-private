@@ -71,7 +71,7 @@ npm run dev
 |---|---|
 | Giáo án, phụ lục, phiếu in | Sửa tệp Word trong `docs/thuc-nghiem/ban-nop`, rồi chạy `python3 -I scripts/giao-an/tach-ban-nop.py`. `tests/teacher-files.test.ts` báo chỗ nào khác với web |
 | Phương án thực nghiệm, bộ công cụ, hồ sơ | `node --experimental-strip-types --import ./scripts/test-resolver.mjs scripts/giao-an/xuat.mjs` |
-| Món trong kho học liệu | Xem `scripts/kho/README.md` |
+| Món trong kho học liệu, bài dạy dựng sẵn | Xem `scripts/kho/README.md` |
 | Phim, nhân vật, hình minh hoạ | Xem `scripts/phim-hoat-hinh/README.md`, `scripts/phim-3d/README.md`, rồi chạy `scripts/kho/dung.mjs` và ba bộ soạn Word bên dưới vì trong đó có số phút của phim |
 | Đề cương, bài báo, bộ công cụ | Lệnh như dòng đầu, đổi tệp thành `scripts/de-cuong/xuat.mjs`, `scripts/bai-bao/xuat.mjs`. Bộ công cụ đi cùng giáo án |
 | Giao diện web | `scripts/huong-dan/chup.mjs` rồi `scripts/huong-dan/dung.mjs` để cuốn hướng dẫn và bảng tra nhanh có hình mới |

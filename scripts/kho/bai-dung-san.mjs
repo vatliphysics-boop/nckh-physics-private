@@ -215,7 +215,7 @@ function build(lesson) {
     for (const t of core) if (!topics.has(t)) notes.push(`${plan.kieu} bản ${plan.version + 1}: chưa chạm ${t}`);
     for (const s of plan.steps) for (const slot of s.slots) if (slot.has.length < slot.lo || slot.has.length > slot.hi) notes.push(`${plan.kieu} bản ${plan.version + 1}, bước ${slot.k + 1}: ${slot.role} có ${slot.has.length}, cần ${slot.lo}–${slot.hi}`);
     /* Thứ tự trong một bước. Trước giờ: khơi gợi, video, thẻ đọc, rồi câu kiểm tra. Trên lớp: khơi gợi, câu nhanh, việc chính, câu cần viết, phiếu ra về. Sau giờ: câu luyện trước, đọc thêm và việc dài để cuối. */
-    const ORDER = { truoc: "0cymVkhiobxtQnjpdlsf", trong: "ymiVkhnjpdgboxtvlsfr", sau: "njpdsfltvNikhcoxbgzuUw" }, HARD = { B: 0, H: 1, V: 2 };
+    const ORDER = { truoc: "0cymVkhiobxtQnjpdlsf", trong: "ymiVknjpdhgboxtvlsfr", sau: "njpdsfltvNikhcoxbgzuUw" }, HARD = { B: 0, H: 1, V: 2 };
     /* Trong trò chơi, thẻ hạt nhân là bài để chơi nên đứng sau trò. */
     const place = x => { const k = core.indexOf(x.topic); return k < 0 ? core.length : k; }, rank = (x, stage) => x.kind === "h" && x.slot.minutes === 1 ? ORDER.trong.indexOf("g") + .5 : ORDER[stage].indexOf(x.kind === "0" || x.kind === "V" ? x.kind : "njp".includes(x.kind) ? "n" : x.kind);
     for (const l of lines) l.list.sort((a, b) => rank(a, l.stage) - rank(b, l.stage) || (HARD[a.level] ?? 1) - (HARD[b.level] ?? 1) || place(a) - place(b) || a.id.localeCompare(b.id));

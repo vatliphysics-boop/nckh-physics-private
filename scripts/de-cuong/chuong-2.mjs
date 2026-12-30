@@ -90,7 +90,7 @@ export const chuong2 = () => [
   tenBang("2.6", "Ba mức giáo viên làm chủ học liệu"),
   ...T([2.6, 5.3, 5.6, 3], [["Mức", "GV làm gì", "Web giúp gì", "Kết quả"],
     ["**1. Dùng nguyên**", "Mở một bài có sẵn, gửi link cho lớp, chiếu lên và dạy", "Năm bài học ba giai đoạn, năm giáo án đi kèm", "Tiết dạy theo giáo án"],
-    ["**2. Chọn và sửa**", "Lọc kho theo bài, dạng, chủ đề, mức độ hoặc theo một trong chín kiểu ở bảng 1.7; chọn món; sửa lời, sửa số; xếp thứ tự, đặt số phút", "Ghép sẵn một bài theo kiểu đã chọn rồi cho đổi từng món. Bản gốc trong kho không đổi", "Bài dạy riêng: link cho HS, bản trình chiếu, phiếu Word"],
+    ["**2. Chọn và sửa**", "Lọc kho theo bài, dạng, chủ đề, mức độ hoặc theo một trong mười hai kiểu ở bảng 1.7; hoặc lấy một bài dạy dựng sẵn; chọn món; sửa lời, sửa số; xếp thứ tự, đặt số phút", "Học liệu của mỗi bài đã chia sẵn cho mười hai kiểu, mỗi kiểu ba bản khác video và khác câu hỏi, tổng cộng 180 bài dạy vừa một tiết. GV đổi được từng món, bản gốc trong kho không đổi", "Bài dạy riêng: link cho HS, bản trình chiếu, phiếu Word"],
     ["**3. Tự viết**", "Viết câu hỏi, tình huống, bài ghép đôi, nhiệm vụ nhóm của mình; dán video, tệp của mình", "16 dạng có ô điền sẵn, bên cạnh hiện đúng hình HS sẽ thấy; bốn dạng máy tự chấm", "Món mới nằm trong bài dạy, gửi được cho đồng nghiệp sửa tiếp"]], { size: 11 }),
   P("Món do GV viết đi theo đường link của bài dạy, không gửi lên máy chủ nào, nên không cần tài khoản. Mỗi kiểu lớp học đảo ngược có một mục riêng trên web: khi nào hợp, các bước, điều cần tránh, nghiên cứu nói gì; kho lọc được món theo từng bước của kiểu ấy. Bài dạy do GV tự làm được đánh giá bằng phiếu BGV (Phụ lục 2)."),
 

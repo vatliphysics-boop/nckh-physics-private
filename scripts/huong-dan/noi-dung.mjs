@@ -29,7 +29,7 @@ export const TRA_NHANH = {
     ["Bài giảng 3D", "**Kho học liệu**, **Video bài giảng**", "Dưới video có tên từng phần", "{{video}}"],
     ["Lấy câu hỏi", "**Kho học liệu**, **Bộ câu hỏi**, bấm một mục, **Lấy 5 câu bất kì**", "Năm câu nằm chung một khối trong bài dạy", "{{bo-cau-hoi}}"],
     ["Tự viết hoặc sửa một món", "**Ghép bài dạy của tôi**, bấm **Tự viết một món** hoặc **Sửa nội dung**", "Bên cạnh hiện đúng hình học sinh sẽ thấy", "{{tu-soan}}"],
-    ["Tìm món theo kiểu dạy", "**Kho học liệu**, ô **Kiểu dạy**", "Bước nào cũng có món sẵn", "{{kieu-day}}"],
+    ["Lấy bài dạy làm sẵn", "**Giáo viên**, **Bài dạy dựng sẵn**, chọn bài, kiểu dạy, bản", "Ba phần đều có món, trên lớp vừa 45 phút", "{{dung-san}}"],
     ["Ra đề kiểm tra", "**Giáo viên**, **Tạo đề kiểm tra**, **Chọn câu**", "Đề, đáp án, ma trận tải về bằng Word", "{{de}}"],
     ["Dạy khi mất mạng", "Tải sẵn **Phiếu in** ở việc 1", "Phiếu PDF và thẻ để cắt", "{{truc-trac}}"]],
   hs: [["Học sinh", "Bấm ở đâu", "Thấy gì là đúng", "Trang"],
@@ -113,6 +113,11 @@ export const TRANG = [
     { anh: "soan-ke-hoach", rong: 82 },
     { buoc: ["Bỏ dấu ở hoạt động không dạy.", "Sửa số phút. Tổng của từng tiết hiện ở góc phải, quá 45 phút thì web báo.", "Chuyển hoạt động sang tiết khác.", "Điền thông tin lớp rồi tải bản Word."] },
     { nho: "Đây là bản rút gọn để mang lên lớp. Giáo án đầy đủ theo Công văn 5512 thì tải theo cách ở trang {{chuan-bi}}." }] },
+  { phan: "Giáo viên", id: "dung-san", ten: "Lấy một bài dạy dựng sẵn", dan: "Vào **Giáo viên**, chọn **Bài dạy dựng sẵn**. Học liệu đã chia sẵn cho từng bài.", khoi: [
+    { anh: "dung-san", rong: 56 },
+    { buoc: ["Chọn bài.", "Chọn kiểu dạy. Mỗi ô ghi sẵn lớp nào thì hợp. Chưa rõ thì chọn **Đảo ngược cơ bản**."] },
+    { anh: "dung-san-ban", rong: 62 },
+    { buoc: ["Chọn một trong ba bản, không món nào trùng nhau. Dạy hai tiết thì lấy hai bản.", "**Sửa lại cho lớp mình:** đổi, bỏ, thêm món tuỳ ý.", "**Gửi cho lớp:** web chép sẵn tin nhắn, dán vào nhóm lớp hoặc cho quét mã QR.", "**Chiếu lên lớp:** vừa một tiết 45 phút, tên từng bước hiện ở góc trên."] }] },
   { phan: "Giáo viên", id: "kho", ten: "Chọn học liệu trong kho", dan: "Vào **Kho học liệu**, hoặc ở trang **Giáo viên** bấm **Chọn món cho bài** đang chuẩn bị.", khoi: [
     { anh: "kho", rong: 78 },
     { buoc: ["Lọc theo bài.", "Gõ từ cần tìm, không cần gõ dấu.", "Hoặc mở một ngăn. Bên trong còn lọc được theo dạng, chủ đề, mức độ Biết, Hiểu, Vận dụng."] },
@@ -133,11 +138,11 @@ export const TRANG = [
     { anh: "tu-soan-ghep", rong: 80 },
     { buoc: ["Gõ nội dung. Bài ghép đôi thì mỗi dòng một cặp, cách nhau bằng dấu bằng.", "Nhìn bên phải: học sinh sẽ thấy đúng như vậy. Thử bấm luôn được.", "Bấm **Cho vào bài dạy**."] },
     { y: ["Muốn sửa một món có sẵn trong kho: ở món đó bấm **Sửa nội dung**. Bản gốc không đổi.", "Món thầy cô viết đi theo link bài dạy, không cần đăng nhập, không gửi lên máy chủ nào. Muốn giữ lâu thì bấm **Cất bài này**."] }] },
-  { phan: "Giáo viên", id: "kieu-day", ten: "Chọn một kiểu dạy", dan: "Vào **Giáo viên**, chọn **Chín kiểu lớp học đảo ngược**. Đây chỉ là gợi ý, thầy cô trộn vài kiểu hoặc bỏ qua đều được.", khoi: [
+  { phan: "Giáo viên", id: "kieu-day", ten: "Chọn một kiểu dạy", dan: "Vào **Giáo viên**, chọn **Mười hai kiểu lớp học đảo ngược**. Đây chỉ là gợi ý, thầy cô trộn vài kiểu hoặc bỏ qua đều được.", khoi: [
     { anh: "kieu-day", rong: 74 },
     { y: ["Mỗi ô ghi sẵn lớp nào thì hợp kiểu nào. Bấm vào để đọc cách làm, điều cần tránh và bài nghiên cứu đã thử."] },
     { anh: "loc-kieu", rong: 78 },
-    { buoc: ["Trong **Kho học liệu**, chọn một kiểu ở ô **Kiểu dạy**.", "Bấm từng bước để xem món hợp với bước ấy.", "Bấm **Ghép sẵn một bài theo kiểu này** để web chọn sẵn, rồi thầy cô đổi món tuỳ ý."] }] },
+    { buoc: ["Trong **Kho học liệu**, chọn một kiểu ở ô **Kiểu dạy**.", "Bấm từng bước để xem món hợp với bước ấy.", "Bấm **Xem ba bản dựng sẵn** để lấy bài đã xếp đủ món."] }] },
   { phan: "Giáo viên", id: "chieu-ghep", ten: "Chiếu bài đã ghép, gửi cho lớp", dan: "Mỗi màn hình một món, chữ tự phóng to theo màn chiếu.", khoi: [
     { anh: "chieu-bai", rong: 57 },
     { buoc: ["**Hiện đáp án** khi lớp đã trả lời. Phím D cũng được.", "Bấm giờ theo số phút đã đặt.", "Nhảy tới món bất kì.", "Sang món kế. Phím mũi tên và bút trình chiếu cũng dùng được."] },
