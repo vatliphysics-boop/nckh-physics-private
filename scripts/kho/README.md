@@ -37,6 +37,8 @@ Câu hỏi (`n`, `ds`, `so`, `tu-luan`) kèm được hình hoặc đồ thị b
 - `~ hinh ba-tia`: hình có sẵn trong `public/minh-hoa`.
 - `~ do t (ngày) 0..40/8 | N (10⁹ hạt) 0..8/2 | X: mu 8 8 | Y: tang 8 8 | số đo: cham 0:8 8:4.1`: hai trục, rồi các đường. `mu a T` giảm một nửa sau mỗi T, `tang a T` tăng dần tới a, `p` nối các điểm, `cham` chỉ chấm điểm. Số thập phân viết bằng dấu chấm.
 
+Trên web, mọi câu hỏi (chọn đáp án, đúng sai, trả lời ngắn, ghép, phương trình, tìm lỗi, tự luận, khởi động, ra về) nằm chung trong Bộ câu hỏi. Mục của từng bài tính từ chủ đề của câu: xem `src/lib/library/bank.ts`. Thêm câu mới thì câu tự vào đúng mục.
+
 ## Số liệu lấy từ đâu
 
 - `hat-nhan.txt` chỉ ghi điều đáng nhớ. Khối lượng, chu kì bán rã, tỉ lệ đồng vị do `hat-nhan.py` lấy từ bảng AME2020, NUBASE2020 và ICRP-107 (gói `radioactivedecay`, `periodictable`), ghi ra `hat-nhan.json`.

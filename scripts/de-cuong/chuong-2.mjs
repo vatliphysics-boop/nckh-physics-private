@@ -9,7 +9,7 @@ import { bai as b23 } from "../giao-an/bai-23.mjs";
 import { bai as b24 } from "../giao-an/bai-24.mjs";
 import { bai as b25 } from "../giao-an/bai-25.mjs";
 import { THE_HIEN } from "../giao-an/bo-cong-cu.mjs";
-import { BAI, baiGiang, chuong, cho, demDang, demLoai, diemDung, H, HH, hinh, hinhWeb, L, m2, m3, nghin, P, phut, soDoanGiang, soMonKho, soMonRieng, soMonTrung, T, tenBang, theoLoai } from "./chung.mjs";
+import { BAI, baiGiang, chuong, cho, demDang, demLoai, diemDung, H, HH, hinh, hinhWeb, L, m2, m3, nghin, P, phut, soCauHoi, soDoanGiang, soMonKho, soMonRieng, soMonTrung, T, tenBang, theoLoai } from "./chung.mjs";
 
 const GA = { 21: b21, 22: b22, 23: b23, 24: b24, 25: b25 }, web = so => BAI.find(l => l.code === `B${so}`);
 const GIAI_DOAN = { truoc: "Trước giờ", trong: "Trong giờ", sau: "Sau giờ" }, chuoi = x => (Array.isArray(x) ? x : [x]).filter(y => typeof y === "string");
@@ -79,7 +79,7 @@ export const chuong2 = () => [
   P(`Trong năm bài có ${demLoai("mo-phong")} hoạt động mô phỏng và ${demLoai("du-lieu")} hoạt động xử lí số liệu. HS phải ghi dự đoán trước khi được chạy. Mô phỏng phân rã dùng đúng xác suất e^(–λt) cho từng hạt nên mỗi lượt cho kết quả khác nhau. Bảng số đo thật (Bảng 25.1 của sách giáo khoa) và bảng số liệu mô hình được ghi nhãn khác nhau. Trong kho còn ${demDang("o")} mô phỏng dùng riêng, ví dụ lăn bi vào hộp kín để đoán hình bên trong, máy khối phổ tách đồng vị, bảng hạt nhân bấm để xem chuỗi phân rã, và ${demDang("x")} thí nghiệm làm với đồ dễ kiếm cho lớp không có máy.`),
   m3("2.2.4. Hệ thống câu hỏi tương tác và bài kiểm tra ngắn"),
   P("Gồm phiếu dự đoán, câu hỏi trong phim, quiz sáu câu trước giờ học, bài tập có gợi ý theo nấc trên lớp, quiz phân nhánh sau giờ học. Mỗi phương án sai có lời phản hồi riêng, nói vì sao sai và nên xem lại chỗ nào. Web còn có phòng luyện đề để HS tự ôn cả chương."),
-  P(`Kho có đủ các dạng của đề tốt nghiệp: ${demDang("n")} câu bốn lựa chọn, ${demDang("d")} câu đúng sai, ${demDang("s")} câu trả lời ngắn. Thêm ${demDang("f")} câu tự luận có thang điểm từng ý, ${demDang("j")} bài ghép, xếp, điền máy tự chấm và ${demDang("l")} lời giải sai để HS tìm lỗi.`),
+  P(`Mọi câu hỏi nằm chung trong một **bộ câu hỏi** gồm ${soCauHoi} câu, chia mục theo bài, chủ đề và dạng câu để GV tìm nhanh. Bộ có đủ các dạng của đề tốt nghiệp: ${demDang("n")} câu bốn lựa chọn, ${demDang("d")} câu đúng sai, ${demDang("s")} câu trả lời ngắn. Thêm ${demDang("f")} câu tự luận có thang điểm từng ý, ${demDang("j")} bài ghép, xếp, điền máy tự chấm và ${demDang("l")} lời giải sai để HS tìm lỗi.`),
   m3("2.2.5. Hệ thống gợi ý và phản hồi có AI hỗ trợ"),
   P("Trợ lí “Hỏi gợi ý” nhận câu hỏi viết tự do của HS, tìm trong phần kiến thức đã duyệt của bài, trả lời khi khớp rõ, còn không thì đưa danh sách ý để HS chọn. Trợ lí không giải bài hộ. Các lời gợi ý được soạn trước với sự hỗ trợ của AI rồi kiểm duyệt; trong đợt thực nghiệm không bật mô hình AI trực tiếp, để mọi HS nhận cùng một nội dung."),
   m3("2.2.6. Phiếu học tập số, nhật kí học tập và công cụ tự đánh giá"),

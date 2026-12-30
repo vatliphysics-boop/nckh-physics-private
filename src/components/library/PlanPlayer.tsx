@@ -8,7 +8,7 @@ import { canCheck, gradeItem } from "@/lib/library/check";
 import { isDone, NEED_TEXT, needOf } from "@/lib/library/gate";
 import type { Item } from "@/lib/library/items";
 import { kindName, KINDS, type Entry } from "@/lib/library/kinds";
-import { decodePlan, minutesOf } from "@/lib/library/plan";
+import { blocksOf, decodePlan, minutesOf, type Pick } from "@/lib/library/plan";
 import { STAGES } from "@/lib/lesson/types";
 import { Face } from "./Library";
 import { hasAnswer, ItemBody, ItemWork } from "./ItemView";
@@ -80,7 +80,10 @@ export function PlanPlayer() {
   if (!picks.length) return <main className={styles.lost}><h1>Link này chưa có món nào</h1><p>Có thể link bị cắt mất một đoạn khi gửi. Thầy cô mở lại trang Ghép bài dạy rồi chép link lần nữa.</p><p><Link href="/hoc-lieu">Vào kho học liệu</Link></p></main>;
   const mine = (id: string) => (present ? shown : saved.answers)[id], secret = entry?.kind === "l", heading = !entry || "ndspk".includes(entry.kind) ? "" : secret ? "Tìm lỗi trong lời giải" : entry.title;
   const next = <button type="button" className={styles.next} disabled={at >= end} onClick={() => { if (!present && pick) change({ seen: { ...saved.seen, [pick.id]: true } }); turn(at + 1); }}>{!present && at === picks.length - 1 ? "Xem kết quả" : "Tiếp"}</button>;
-  const dots = <nav className={styles.dots} aria-label="Các món trong bài">{picks.map((p, i) => <button key={p.id} type="button" aria-current={i === at ? "step" : undefined} disabled={gate >= 0 && i > gate} data-done={!present && (saved.first[p.id] !== undefined || saved.seen[p.id]) || undefined} aria-label={`Món ${i + 1}: ${KINDS[entries.get(p.id)!.kind].name}`} onClick={() => turn(i)}>{i + 1}</button>)}{!present && <button type="button" className={styles.finish} aria-current={at === picks.length ? "step" : undefined} onClick={() => turn(picks.length)}>Kết quả</button>}</nav>;
+  const dot = (p: Pick) => { const i = picks.indexOf(p); return <button key={p.id} type="button" aria-current={i === at ? "step" : undefined} disabled={gate >= 0 && i > gate} data-done={!present && (saved.first[p.id] !== undefined || saved.seen[p.id]) || undefined} aria-label={`Món ${i + 1}: ${KINDS[entries.get(p.id)!.kind].name}`} onClick={() => turn(i)}>{i + 1}</button>; };
+  /* Câu hỏi liền nhau thuộc cùng một bộ: gom vào một khung có tên, nhìn dải số là biết. */
+  const blocks = blocksOf(picks), set = pick && blocks.find(b => b.set && b.picks.includes(pick));
+  const dots = <nav className={styles.dots} aria-label="Các món trong bài">{blocks.map(b => b.set ? <span key={b.picks[0].id} className={styles.bundle} role="group" aria-label={`Bộ câu hỏi, ${b.picks.length} câu`}><small aria-hidden="true">Bộ câu hỏi</small>{b.picks.map(dot)}</span> : dot(b.picks[0]))}{!present && <button type="button" className={styles.finish} aria-current={at === picks.length ? "step" : undefined} onClick={() => turn(picks.length)}>Kết quả</button>}</nav>;
   return <div className={styles.player} data-present={present || undefined} ref={stage}>
     <header className={styles.top}>
       <div><p>{pick ? `${STAGES.find(s => s.id === pick.stage)!.name}. Món ${at + 1} trong ${picks.length}` : "Kết quả"}</p><h1>{plan.name || "Bài dạy từ kho học liệu"}</h1></div>
@@ -91,7 +94,7 @@ export function PlanPlayer() {
     {alive && lost > 0 && <p className={styles.cut} role="alert">Thiếu {lost} món thầy cô tự soạn vì đường link bị cắt mất đuôi. Em xin thầy cô gửi lại link.</p>}
     <main className={styles.item} data-lab={lab || undefined} ref={board}>
       {pick && entry ? <>
-        <p className={styles.kind}>{kindName(entry)}</p>{heading && <h2><Rich text={heading} /></h2>}
+        <p className={styles.kind}>{set && `Bộ câu hỏi, câu ${set.picks.indexOf(pick) + 1} trong ${set.picks.length}. `}{kindName(entry)}</p>{heading && <h2><Rich text={heading} /></h2>}
         {entry.href ? <div className={styles.away}><div className={styles.awayArt}><Face entry={entry} eager /></div><div><p>{entry.about}</p><a className={styles.next} href={entry.href} target="_blank" rel="noreferrer" onClick={() => { if (!present) change({ seen: { ...saved.seen, [pick.id]: true } }); }}>Mở ra làm</a></div></div>
           : item ? present ? <ItemBody key={pick.id} item={item} art={entry.art} mode="chieu" open={open} value={mine(pick.id)} onValue={value => setShown({ ...shown, [pick.id]: value })} />
             : <ItemWork key={pick.id} item={item} art={entry.art} value={mine(pick.id)} first={saved.first[pick.id]} onValue={value => change({ answers: { ...saved.answers, [pick.id]: value } })} onCheck={value => change({ first: { ...saved.first, [pick.id]: value } })} onSeen={() => change({ seen: { ...saved.seen, [pick.id]: true } })} />

@@ -7,6 +7,7 @@ import lectures from "@/data/lessons/lectures.json" with { type: "json" };
 import mucLuc from "@/data/kho/muc-luc.json" with { type: "json" };
 import soLuong from "@/data/kho/so-luong.json" with { type: "json" };
 import { readIndex } from "@/lib/library/kinds";
+import { isQuestion } from "@/lib/library/bank";
 import { MATERIAL_KINDS } from "@/lib/lesson/types";
 import { caption, h1, h2, h3, image, imageRow, list, p, table } from "../giao-an/khung.mjs";
 
@@ -29,6 +30,8 @@ export const KHO = readIndex(mucLuc);
 export const nghin = n => String(n).replace(/(\d)(?=(\d{3})+$)/g, "$1\u00a0");
 /** soMonKho: mọi dòng trong kho. soMonRieng: số món khác nhau, đã bỏ câu có sẵn trong hoạt động của bài. */
 export const soMonRieng = nghin(soLuong.rieng), soMonTrung = String(soLuong.trongBai), tronTram = `hơn ${nghin(Math.floor((soLuong.rieng - 1) / 100) * 100)}`;
+/** Mọi câu hỏi nằm chung trong Bộ câu hỏi của kho. */
+export const soCauHoi = nghin(KHO.filter(isQuestion).length);
 export const soMonKho = nghin(KHO.length), theoLoai = Object.entries(MATERIAL_KINDS).map(([id, ten]) => [ten, KHO.filter(e => e.shelf === id).length]);
 /** Đếm theo dạng món (chữ cái đứng đầu mã): n bốn lựa chọn, d đúng sai, s trả lời ngắn, f tự luận, j ghép – xếp – điền, o mô phỏng… */
 export const demDang = (...dang) => nghin(KHO.filter(e => dang.includes(e.kind)).length);

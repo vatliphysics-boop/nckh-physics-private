@@ -12,7 +12,8 @@ import type { Item } from "@/lib/library/items";
 import { kindName, type Entry } from "@/lib/library/kinds";
 import { composeModel, isModel, MODEL_IDS, MODELS, type ModelId, type ModelStep } from "@/lib/library/models";
 import { canChange } from "@/lib/library/own";
-import { cleanMinutes, compose, decodePlan, minutesOf, planLink, RECIPES, samePlan as same, STAGE_IDS, type Pick } from "@/lib/library/plan";
+import { formsIn } from "@/lib/library/bank";
+import { blocksOf, cleanMinutes, compose, decodePlan, kindIdOf, minutesOf, planLink, RECIPES, samePlan as same, STAGE_IDS, type Pick } from "@/lib/library/plan";
 import type { Sheet } from "@/lib/library/plan-docx";
 import { STAGES, type LessonCode, type Stage } from "@/lib/lesson/types";
 import { createWordDownload, startWordDownload } from "@/lib/word-download";
@@ -29,7 +30,7 @@ import styles from "./plan.module.css";
 const QR_MAX = 900, CHAT_MAX = 2000;
 export function PlanBuilder() {
   const saved = useBasket(), plan = saved.now, picks = plan.picks, query = useSearchParams(), hash = useHash(), sent = decodePlan(new URLSearchParams(query.toString()), hash);
-  const [seed, setSeed] = useState(0), [recipe, setRecipe] = useState<number | null>(null), [note, setNote] = useState(""), [busy, setBusy] = useState(false), [look, setLook] = useState<string | null>(null), [skip, setSkip] = useState(false), [qr, setQr] = useState(false), [inOrder, setInOrder] = useState(true), [edit, setEdit] = useState<string | null>(null), [back, setBack] = useState<{ text: string; restore: () => void } | null>(null);
+  const [seed, setSeed] = useState(0), [recipe, setRecipe] = useState<number | null>(null), [note, setNote] = useState(""), [busy, setBusy] = useState(false), [look, setLook] = useState<string | null>(null), [skip, setSkip] = useState(false), [qr, setQr] = useState(false), [inOrder, setInOrder] = useState(true), [edit, setEdit] = useState<string | null>(null), [wide, setWide] = useState<string | null>(null), [back, setBack] = useState<{ text: string; restore: () => void } | null>(null);
   /* writing: đang soạn món mới cho giai đoạn nào. fixing: đang sửa lời món nào. frame: kiểu dạy chọn trước khi lấy bài mẫu. */
   const [writing, setWriting] = useState<Stage | null>(null), [fixing, setFixing] = useState<{ pick: Pick; from?: { entry: Entry; item: Item } } | null>(null), [frame, setFrame] = useState<ModelId | "">(isModel(query.get("kieu")) && !query.get("mon") ? query.get("kieu") as ModelId : "");
   const asked = isModel(query.get("kieu")) && !query.get("mon") ? query.get("kieu") as ModelId : null, offer = asked && picks.length > 0 && plan.kieu !== asked && !skip;
@@ -58,6 +59,20 @@ export function PlanBuilder() {
     finally { setBusy(false); }
   }
 
+  /** Một món trong danh sách; câu hỏi nằm trong bộ cũng dùng chung dòng này. at: thứ tự trong khối, of: số món của khối. */
+  const row = (pick: Pick, at: number, of: number) => { const entry = entryOfPick(pick); if (!entry) return null; return <li key={pick.id} data-open={edit === pick.id || undefined}>
+    <div className={styles.thumb}><Face entry={entry} /></div>
+    <div className={styles.what}><small>{kindName(entry)}{pick.own ? pick.own.goc ? ", thầy cô đã sửa" : ", tự soạn" : entry.lesson ? `, bài ${entry.lesson}` : ""}</small>{entry.href ? <a href={entry.href} target="_blank" rel="noreferrer"><Rich text={entry.title} /></a> : <button type="button" onClick={() => pick.own ? void rewrite(pick) : setLook(pick.id)}><Rich text={entry.title} /></button>}</div>
+    <button type="button" className={styles.more} aria-expanded={edit === pick.id} aria-label={`Sửa ${entry.title}, ${pick.minutes} phút`} onClick={() => setEdit(edit === pick.id ? null : pick.id)}><small>{pick.minutes} phút</small>{edit === pick.id ? "Xong" : "Sửa"}</button>
+    <div className={styles.tune}>
+      <label><span className="sr-only">Số phút của {entry.title}</span><input type="number" min={1} max={180} value={pick.minutes} onChange={event => basket.minutes(pick.id, cleanMinutes(event.target.value))} /> phút</label>
+      <button type="button" disabled={!at} aria-label={`Đưa ${entry.title} lên`} onClick={() => basket.move(pick.id, -1)}>Lên</button><button type="button" disabled={at === of - 1} aria-label={`Đưa ${entry.title} xuống`} onClick={() => basket.move(pick.id, 1)}>Xuống</button>
+      <select value={pick.stage} aria-label={`Đặt ${entry.title} vào`} onChange={event => basket.stage([pick.id], event.target.value as Stage)}>{STAGES.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
+      {!entry.href && canChange(entry.kind) && <button type="button" aria-label={`Sửa nội dung ${entry.title}`} onClick={() => void rewrite(pick)}>Sửa nội dung</button>}
+      <button type="button" aria-label={`Bỏ ${entry.title}`} onClick={() => undoable("Đã bỏ một món.", () => basket.remove(pick.id))}>Bỏ</button>
+    </div>
+  </li>; };
+
   return <div className={styles.builder}>
     {waiting && <div className={styles.arrived} role="status"><p>Có bài dạy được gửi tới thầy cô: <b>{sent.name || "chưa đặt tên"}</b>, {sent.picks.length} món.{picks.length > 0 && " Bài đang ghép sẽ được cất lại."}</p><div className={teacher.actions}><button type="button" className={teacher.main} onClick={() => { if (picks.length) basket.keep(); basket.open(sent); setSkip(true); }}>Mở bài này</button><button type="button" className={teacher.ghost} onClick={() => setSkip(true)}>Để sau</button></div></div>}
     {offer && <div className={styles.arrived} role="status"><p>Kiểu <b>{MODELS[asked].name}</b>: dùng làm gợi ý cho bài đang ghép, hay ghép một bài mới?</p><div className={teacher.actions}><button type="button" className={teacher.main} onClick={() => { basket.model(asked); setSkip(true); }}>Gợi ý cho bài này</button><button type="button" className={teacher.ghost} onClick={() => { if (!known) basket.keep(); basket.clear(); setRecipe(null); setFrame(asked); setSkip(true); }}>Cất bài này, ghép bài mới</button></div></div>}
@@ -73,20 +88,20 @@ export function PlanBuilder() {
         <label className={styles.name}><span>Tên bài dạy</span><input value={plan.name} maxLength={80} placeholder="Ví dụ: Ôn chu kì bán rã, 12A1" onChange={event => basket.name(event.target.value)} /></label>
         <div className={styles.frame}><label><span>Gợi ý theo kiểu dạy</span><select value={isModel(plan.kieu) ? plan.kieu : ""} onChange={event => basket.model(event.target.value || undefined)}><option value="">Không cần gợi ý</option>{MODEL_IDS.map(id => <option key={id} value={id}>{MODELS[id].name}</option>)}</select></label><p>{model && <>{model.line} <Link href={`/giao-vien/kieu-day#${plan.kieu}`}>Xem kiểu này</Link></>}{recipe !== null && <button type="button" onClick={() => undoable("Đã đổi sang bộ khác.", () => start(recipe, seed + 1, plan.kieu))}>Đổi bộ món khác</button>}</p></div>
         <p className={styles.jump}><a href="#dung">{picks.length} món, {minutesOf(picks)} phút. Tới phần chiếu và gửi lớp</a></p>
-        {STAGE_IDS.map(id => { const stage = STAGES.find(s => s.id === id)!, list = picks.filter(p => p.stage === id); return <section key={id} className={styles.slot} aria-label={stage.name}>
+        {STAGE_IDS.map(id => { const stage = STAGES.find(s => s.id === id)!, list = picks.filter(p => p.stage === id), blocks = blocksOf(list); return <section key={id} className={styles.slot} aria-label={stage.name}>
           <h2>{stage.name}<span>{list.length ? `${minutesOf(picks, id)} phút` : "chưa có món"}</span></h2>
           {stepsIn(id).length > 0 && <ul className={styles.hints}>{stepsIn(id).map(s => <li key={s.name}><b>{s.name}.</b> {s.how}</li>)}</ul>}
-          <ol>{list.map((pick, i) => { const entry = entryOfPick(pick); if (!entry) return null; return <li key={pick.id} data-open={edit === pick.id || undefined}>
-            <div className={styles.thumb}><Face entry={entry} /></div>
-            <div className={styles.what}><small>{kindName(entry)}{pick.own ? pick.own.goc ? ", thầy cô đã sửa" : ", tự soạn" : entry.lesson ? `, bài ${entry.lesson}` : ""}</small>{entry.href ? <a href={entry.href} target="_blank" rel="noreferrer"><Rich text={entry.title} /></a> : <button type="button" onClick={() => pick.own ? void rewrite(pick) : setLook(pick.id)}><Rich text={entry.title} /></button>}</div>
-            <button type="button" className={styles.more} aria-expanded={edit === pick.id} aria-label={`Sửa ${entry.title}, ${pick.minutes} phút`} onClick={() => setEdit(edit === pick.id ? null : pick.id)}><small>{pick.minutes} phút</small>{edit === pick.id ? "Xong" : "Sửa"}</button>
+          <ol>{blocks.map((block, i) => { const first = block.picks[0]; if (!block.set) return row(first, i, blocks.length); const ids = block.picks.map(p => p.id), open = ids.includes(wide ?? ""), about = `Bộ ${ids.length} câu hỏi`; return <li key={`bo-${first.id}`} data-set data-open={open || undefined}>
+            <div className={styles.thumb}><Art name="quiz-nhanh" plain wide="150px" /></div>
+            <div className={styles.what}><small>{formsIn(block.picks.map(kindIdOf))}</small><button type="button" aria-expanded={open} onClick={() => setWide(open ? null : first.id)}>Bộ câu hỏi: {ids.length} câu</button></div>
+            <button type="button" className={styles.unfold} aria-expanded={open} aria-label={`${open ? "Thu gọn" : "Mở"} ${about}, ${minutesOf(block.picks)} phút`} onClick={() => setWide(open ? null : first.id)}><small>{minutesOf(block.picks)} phút</small>{open ? "Thu gọn" : "Mở ra"}</button>
             <div className={styles.tune}>
-              <label><span className="sr-only">Số phút của {entry.title}</span><input type="number" min={1} max={180} value={pick.minutes} onChange={event => basket.minutes(pick.id, cleanMinutes(event.target.value))} /> phút</label>
-              <button type="button" disabled={!i} aria-label={`Đưa ${entry.title} lên`} onClick={() => basket.move(pick.id, -1)}>Lên</button><button type="button" disabled={i === list.length - 1} aria-label={`Đưa ${entry.title} xuống`} onClick={() => basket.move(pick.id, 1)}>Xuống</button>
-              <select value={pick.stage} aria-label={`Đặt ${entry.title} vào`} onChange={event => basket.stage(pick.id, event.target.value as Stage)}>{STAGES.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
-              {!entry.href && canChange(entry.kind) && <button type="button" aria-label={`Sửa nội dung ${entry.title}`} onClick={() => void rewrite(pick)}>Sửa nội dung</button>}
-              <button type="button" aria-label={`Bỏ ${entry.title}`} onClick={() => undoable("Đã bỏ một món.", () => basket.remove(pick.id))}>Bỏ</button>
+              <button type="button" disabled={!i} aria-label={`Đưa ${about} lên`} onClick={() => basket.moveSet(first.id, -1)}>Lên</button><button type="button" disabled={i === blocks.length - 1} aria-label={`Đưa ${about} xuống`} onClick={() => basket.moveSet(first.id, 1)}>Xuống</button>
+              <select value={first.stage} aria-label={`Đặt ${about} vào`} onChange={event => basket.stage(ids, event.target.value as Stage)}>{STAGES.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
+              <Link href="/hoc-lieu?loai=cau-hoi">Thêm câu</Link>
+              <button type="button" aria-label={`Bỏ ${about}`} onClick={() => undoable(`Đã bỏ ${ids.length} câu.`, () => basket.remove(...ids))}>Bỏ cả bộ</button>
             </div>
+            {open && <ol className={styles.inner}>{block.picks.map((pick, k) => row(pick, k, ids.length))}</ol>}
           </li>; })}</ol>
           <p className={styles.write}><button type="button" aria-label={`Tự viết một món cho phần ${stage.name.toLowerCase()}`} onClick={() => setWriting(id)}>Tự viết một món</button></p>
         </section>; })}

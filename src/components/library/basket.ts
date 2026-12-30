@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { cleanOwn, freshId, type Own } from "@/lib/library/own";
-import { EMPTY_PLAN, kindOfPick, MAX_PICKS, newPick, shift, type Pick, type Plan } from "@/lib/library/plan";
+import { addPicks, EMPTY_PLAN, kindOfPick, MAX_PICKS, shift, shiftBlock, type Pick, type Plan } from "@/lib/library/plan";
 import type { Stage } from "@/lib/lesson/types";
 
 /** Bài dạy đang ghép và các bài đã cất, nằm trong máy của giáo viên. */
@@ -28,16 +28,20 @@ const remember = (own: Own) => { const saved = read(), text = JSON.stringify(own
 export const basket = {
   /** Ghi lại mọi thứ đang có, trả về cách quay lại đúng lúc này. Dùng cho nút Lấy lại. */
   mark: () => { const saved = read(); return () => write(saved); },
-  toggle: (id: string) => edit(picks => picks.some(p => p.id === id) ? picks.filter(p => p.id !== id) : picks.length < MAX_PICKS ? [...picks, newPick(id)] : picks),
+  toggle: (id: string) => edit(picks => picks.some(p => p.id === id) ? picks.filter(p => p.id !== id) : addPicks(picks, [id])),
+  /** Thêm nhiều món một lượt. */
+  many: (ids: string[]) => edit(picks => addPicks(picks, ids)),
   /** Thêm một món tự soạn vào cuối giai đoạn đang chọn. */
   add: (own: Own, stage: Stage) => { edit(picks => { const id = freshId(picks.map(p => p.id)), pick: Pick = { id, stage, minutes: 1, own }; return id && picks.length < MAX_PICKS ? [...picks, { ...pick, minutes: kindOfPick(pick).minutes }] : picks; }); if (!own.goc) remember(own); },
   /** Thay nội dung một món. Sửa món của kho thì món gốc trong kho không đổi. */
   change: (id: string, own: Own) => { edit(picks => picks.map(p => p.id !== id ? p : p.own ? { ...p, own } : { ...p, id: freshId(picks.map(x => x.id)) || p.id, own })); if (!own.goc) remember(own); },
   forget: (index: number) => { const saved = read(); write({ ...saved, mine: saved.mine.filter((_, i) => i !== index) }); },
   model: (kieu: string | undefined) => { const saved = read(); write({ ...saved, now: { ...saved.now, kieu } }); },
-  remove: (id: string) => edit(picks => picks.filter(p => p.id !== id)),
+  remove: (...ids: string[]) => edit(picks => picks.filter(p => !ids.includes(p.id))),
   move: (id: string, by: -1 | 1) => edit(picks => shift(picks, id, by)),
-  stage: (id: string, stage: Stage) => edit(picks => { const item = picks.find(p => p.id === id); return item ? [...picks.filter(p => p.id !== id), { ...item, stage }] : picks; }),
+  /** Dời cả bộ câu hỏi chứa món này. */
+  moveSet: (id: string, by: -1 | 1) => edit(picks => shiftBlock(picks, id, by)),
+  stage: (ids: string[], stage: Stage) => edit(picks => [...picks.filter(p => !ids.includes(p.id)), ...picks.filter(p => ids.includes(p.id)).map(p => ({ ...p, stage }))]),
   minutes: (id: string, minutes: number) => edit(picks => picks.map(p => p.id === id ? { ...p, minutes } : p)),
   name: (name: string) => { const saved = read(); write({ ...saved, now: { ...saved.now, name } }); },
   open: (plan: Plan) => write({ ...read(), now: plan }),
