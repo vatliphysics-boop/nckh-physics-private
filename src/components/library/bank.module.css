@@ -1,0 +1,37 @@
+/* Bộ câu hỏi: trái là mục lục, phải là câu hỏi, mỗi câu một dòng. */
+.bank { display: grid; grid-template-columns: 318px minmax(0, 1fr); gap: 20px; align-items: start; }
+.toc { position: sticky; top: calc(var(--sticky-top) + 12px); max-height: calc(100dvh - var(--sticky-top) - 24px); overflow-y: auto; scrollbar-width: thin; padding: 8px; border: 2px solid var(--text-primary); border-radius: 16px; background: var(--bg-surface); }
+.toc a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 6px 10px; border-radius: 10px; font-size: 1rem; line-height: 1.3; font-weight: 600; }
+.toc b, .forms b { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.toc a:hover { background: var(--bg-surface-elevated); } .toc a[aria-current] { background: var(--text-primary); color: #fff; } .toc a[aria-current] b { color: inherit; }
+.parts { margin: 0 0 6px 12px; padding-left: 6px; border-left: 3px solid var(--gamma-glow); } .parts a { font-weight: 500; }
+.toc .exam { margin-top: 6px; border-top: 1px solid var(--border); border-radius: 0 0 10px 10px; text-decoration: underline; text-underline-offset: 4px; }
+
+.panel { min-width: 0; scroll-margin-top: calc(var(--sticky-top) + 12px); }
+.panel > header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-height: 48px; } .panel h3 { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 1.25; } .panel header p { margin: 0 auto 0 0; color: var(--text-secondary); }
+.panel select { min-height: 46px; padding: 0 36px 0 14px; border: 2px solid var(--border-dark); border-radius: 12px; background: var(--bg-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2318213f' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center / 12px; color: var(--text-primary); font: inherit; font-size: 1rem; appearance: none; cursor: pointer; }
+.part { display: none; }
+.take { min-height: 46px; padding: 0 18px; border: 2px solid var(--text-primary); border-radius: 12px; background: var(--gamma-glow); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; } .take:hover { background: #ffd673; }
+.forms { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; } .forms a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 12px; border: 2px solid var(--border); border-radius: 22px; background: var(--bg-surface); font-weight: 500; } .forms a:hover { border-color: var(--text-primary); } .forms a[aria-current] { border-color: var(--text-primary); background: var(--text-primary); color: #fff; } .forms a[aria-current] b { color: inherit; }
+.taken { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin: 0 0 12px; padding: 4px 8px 4px 16px; border: 2px solid var(--semantic-success); border-radius: 12px; background: var(--semantic-success-soft); font-weight: 500; } .taken button { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--text-primary); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+.rows { list-style: none; margin: 0; padding: 0; border: 2px solid var(--text-primary); border-radius: 16px; overflow: hidden; background: var(--bg-surface); } .rows:empty { display: none; }
+.rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .rows li + li { border-top: 1px solid var(--border); } .rows li[data-picked] { background: #fff6df; }
+.ask { display: grid; grid-template-columns: 106px minmax(0, 1fr) 70px; align-items: center; gap: 12px; min-height: 52px; padding: 5px 6px 5px 16px; } .rows li:hover .ask > span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--border-dark); }
+.ask i { white-space: nowrap; } .ask small, .ask i { font-size: .9375rem; font-style: normal; line-height: 1.3; color: var(--text-secondary); } .ask > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.42; } .ask b { font-weight: 600; }
+.rows[data-one] .ask { grid-template-columns: minmax(0, 1fr) 70px; } .rows[data-one] small { display: none; }
+.pick { min-width: 92px; min-height: 44px; margin: 0 8px 0 0; padding: 0 12px; border: 2px solid var(--border-dark); border-radius: 10px; background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; } .pick:hover { border-color: var(--text-primary); background: var(--gamma-glow); } .pick[aria-pressed="true"] { border-color: var(--text-primary); background: var(--text-primary); color: #fff; }
+.more { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; margin: 18px 0 0; color: var(--text-secondary); } .more button { min-height: 48px; padding: 0 22px; border: 2px solid var(--text-primary); border-radius: 12px; background: var(--gamma-glow); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
+.none { margin: 16px 0; font-size: 1.125rem; } .none a { text-decoration: underline; text-underline-offset: 4px; }
+.bank :is(a, button, select):focus-visible { outline: 3px solid var(--color-accent); outline-offset: -1px; }
+
+@media (max-width: 900px) {
+  .bank { display: block; } .toc { display: none; } .part { display: block; flex: 1 1 100%; } .part select { width: 100%; } .take { flex: 1 1 auto; }
+  /* Ô chọn mục đã ghi tên mục và số câu. */
+  .panel :is(h3, header > p) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .forms { flex-wrap: nowrap; margin: 10px -20px 12px; padding: 0 20px 2px; overflow-x: auto; scrollbar-width: none; } .forms a { flex: none; }
+}
+@media (max-width: 640px) {
+  .ask { grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; padding: 8px 8px 8px 14px; } .ask > span { grid-column: 1 / -1; grid-row: 2; -webkit-line-clamp: 3; } .ask i::before { content: "· "; } .rows[data-one] .ask { grid-template-columns: minmax(0, 1fr); } .rows[data-one] i::before { content: ""; } .ask i:empty { display: none; }
+  .rows li { align-items: center; } .pick { min-width: 0; }
+}

@@ -9,7 +9,8 @@ export const STAGE_IDS: Stage[] = ["truoc", "trong", "sau"];
 export const MAX_PICKS = 60;
 export const EMPTY_PLAN: Plan = { name: "", picks: [] };
 export const kindOf = (id: string) => KINDS[id[0] as KindId];
-export const kindOfPick = (pick: Pick) => KINDS[pick.own?.loai ?? pick.id[0] as KindId];
+export const kindIdOf = (pick: Pick) => pick.own?.loai ?? pick.id[0] as KindId;
+export const kindOfPick = (pick: Pick) => KINDS[kindIdOf(pick)];
 export const isItemId = (id: string) => ID.test(id) && id[0] in KINDS;
 export const newPick = (id: string): Pick => ({ id, stage: kindOf(id).stage, minutes: kindOf(id).minutes });
 export const cleanMinutes = (value: unknown) => Math.max(1, Math.min(180, Math.round(Number(value)) || 1));
@@ -40,21 +41,49 @@ export function decodePlan(query: URLSearchParams, hash = ""): Plan {
   return { name: (query.get("ten") ?? "").slice(0, 80), picks: STAGE_IDS.flatMap(stage => picks.filter(p => p.stage === stage)), ...(kieu && { kieu }) };
 }
 
-/** Dời một món lên hay xuống trong cùng giai đoạn. */
-export function shift(picks: Pick[], id: string, by: -1 | 1): Pick[] {
-  const from = picks.findIndex(p => p.id === id); if (from < 0) return picks;
-  let to = from + by;
-  while (to >= 0 && to < picks.length && picks[to].stage !== picks[from].stage) to += by;
-  if (to < 0 || to >= picks.length) return picks;
-  const next = [...picks]; [next[from], next[to]] = [next[to], next[from]];
+/** Câu luyện tập đứng liền nhau trong cùng giai đoạn thì thành một bộ câu hỏi. Khởi động và ra về có chỗ riêng trong tiết nên đứng riêng. */
+const PRACTICE = "ndsjplf";
+const isPractice = (pick: Pick) => PRACTICE.includes(kindIdOf(pick));
+export type Block = { picks: Pick[]; set: boolean };
+/** Chia danh sách món của một giai đoạn thành từng khối: một món đứng riêng, hoặc một bộ câu hỏi. */
+export function blocksOf(picks: Pick[]): Block[] {
+  const out: Block[] = [];
+  for (const pick of picks) { const last = out.at(-1)?.picks; if (last && isPractice(pick) && isPractice(last[0]) && last[0].stage === pick.stage) last.push(pick); else out.push({ picks: [pick], set: false }); }
+  return out.map(({ picks: list }) => ({ picks: list, set: list.length > 1 }));
+}
+/** Thêm món vào bài. Câu hỏi thì vào ngay sau câu cuối của bộ đang có, nên các câu luôn nằm chung một chỗ. */
+export function addPicks(picks: Pick[], ids: string[]): Pick[] {
+  let next = picks;
+  for (const id of ids) {
+    if (next.length >= MAX_PICKS || next.some(p => p.id === id)) continue;
+    const pick = newPick(id); if (!isPractice(pick)) { next = [...next, pick]; continue; }
+    const own = next.findLastIndex(p => isPractice(p) && p.stage === pick.stage), at = own >= 0 ? own : next.findLastIndex(isPractice);
+    next = at < 0 ? [...next, { ...pick, stage: "trong" }] : [...next.slice(0, at + 1), { ...pick, stage: next[at].stage }, ...next.slice(at + 1)];
+  }
   return next;
+}
+const reorder = (picks: Pick[], stage: Stage, order: Pick[]) => { let i = 0; return picks.map(p => p.stage === stage ? order[i++] : p); };
+/** Dời cả khối lên hay xuống trong cùng giai đoạn. */
+export function shiftBlock(picks: Pick[], id: string, by: -1 | 1): Pick[] {
+  const stage = picks.find(p => p.id === id)?.stage; if (!stage) return picks;
+  const blocks = blocksOf(picks.filter(p => p.stage === stage)), from = blocks.findIndex(b => b.picks.some(p => p.id === id)), to = from + by;
+  if (to < 0 || to >= blocks.length) return picks;
+  [blocks[from], blocks[to]] = [blocks[to], blocks[from]];
+  return reorder(picks, stage, blocks.flatMap(b => b.picks));
+}
+/** Dời một món lên hay xuống. Câu trong bộ thì đổi chỗ trong bộ; món đứng riêng thì bước qua cả bộ, không chen vào giữa. */
+export function shift(picks: Pick[], id: string, by: -1 | 1): Pick[] {
+  const pick = picks.find(p => p.id === id); if (!pick) return picks;
+  const order = picks.filter(p => p.stage === pick.stage), block = blocksOf(order).find(b => b.picks.includes(pick))!; if (!block.set) return shiftBlock(picks, id, by);
+  const other = block.picks[block.picks.indexOf(pick) + by]; if (!other) return picks;
+  return reorder(picks, pick.stage, order.map(p => p === pick ? other : p === other ? pick : p));
 }
 
 /** Bài mẫu: tám món vừa đúng 45 phút trên lớp, thêm phần tự học trước giờ và bài làm sau giờ. Thầy cô bắt đầu từ đó rồi thay món. */
 export type Recipe = { lesson: number; name: string; kinds: [KindId, Stage, number][] };
 export const RECIPES: Recipe[] = [21, 22, 23, 24, 25].map(lesson => ({
   lesson, name: `Bài ${lesson}: một tiết 45 phút`,
-  kinds: [["c", "truoc", 1], ["k", "truoc", 3], ["m", "trong", 1], ["i", "trong", 1], ["n", "trong", 2], ["b", "trong", 1], ["l", "trong", 1], ["g", "trong", 1], ["r", "trong", 1], ["s", "sau", 2], ["d", "sau", 1]],
+  kinds: [["c", "truoc", 1], ["k", "truoc", 3], ["m", "trong", 1], ["i", "trong", 1], ["n", "trong", 2], ["l", "trong", 1], ["b", "trong", 1], ["g", "trong", 1], ["r", "trong", 1], ["s", "sau", 2], ["d", "sau", 1]],
 }));
 /** Chọn món cho bài mẫu. seed đổi thì ra bộ khác, để bấm “Đổi bộ món khác”. Mỗi loại ưu tiên các chủ đề chưa có. */
 export function compose(entries: Entry[], recipe: Recipe, seed = 0): Plan {

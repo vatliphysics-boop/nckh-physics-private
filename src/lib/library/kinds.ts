@@ -30,7 +30,7 @@ export const KINDS = {
   t: { name: "Tình huống thực tế", shelf: "dong-vai", art: "benh-vien", stage: "trong", minutes: 8, use: "Nhóm đọc, bàn, trả lời từng câu hỏi." },
   v: { name: "Đề tài tranh luận", shelf: "dong-vai", art: "hai-mat", stage: "trong", minutes: 15, use: "Chia hai phe, mỗi ý kiến phải có căn cứ." },
   w: { name: "Nhiệm vụ nhóm", shelf: "dong-vai", art: "hoi-dong", stage: "sau", minutes: 45, use: "Giao về nhà, có sản phẩm nộp." },
-  j: { name: "Ghép, xếp, điền", shelf: "tro-choi", art: "quiz-nhanh", stage: "trong", minutes: 4, use: "Học sinh chạm để ghép, máy chấm ngay. Chiếu lên thì mời từng em lên bảng ghép." },
+  j: { name: "Ghép, xếp, điền", shelf: "cau-hoi", art: "quiz-nhanh", stage: "trong", minutes: 4, use: "Học sinh chạm để ghép, máy chấm ngay. Chiếu lên thì mời từng em lên bảng ghép." },
   g: { name: "Trò chơi", shelf: "tro-choi", art: "dau-truong", stage: "trong", minutes: 10, use: "Ôn cuối tiết hoặc đổi không khí." },
   u: { name: "Tài liệu in", shelf: "in", art: "phieu-in", stage: "trong", minutes: 10, use: "Tải về và in." },
   q: { name: "Lời dặn, link, video", shelf: "ngoai", art: "soan-ke-hoach", stage: "truoc", minutes: 5, use: "Thầy cô tự viết hoặc dán link vào." },

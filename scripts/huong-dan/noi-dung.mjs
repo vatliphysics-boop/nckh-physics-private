@@ -18,7 +18,7 @@ export const TRA_NHANH = {
   ten: "Bảng tra nhanh", dan: "Bấm nhầm thì bấm **Giáo viên** ở menu trên cùng để quay về, không mất gì.",
   gv: [["Thầy cô muốn", "Bấm ở đâu", "Thấy gì là đúng", "Trang"],
     ["Chữ to hơn", "**Chữ to** ở góc trên. Trên điện thoại, nút này ở cuối trang", "Chữ cả trang to lên, lần sau mở vẫn to", "{{vao}}"],
-    ["Lấy giáo án, phiếu in", "**Giáo viên**, chọn bài, việc 1, **Giáo án**", "Tệp Word trong mục Tải xuống. Đọc ngay thì bấm **PDF**", "{{chuan-bi}}"],
+    ["Lấy giáo án, phiếu in", "**Giáo viên**, chọn bài, việc 1, **Giáo án**. Đọc ngay thì bấm **PDF**", "Tệp Word nằm trong mục Tải xuống", "{{chuan-bi}}"],
     ["Giao bài về nhà, giao phần sau giờ", "**Giáo viên**, việc 2, gõ tên lớp, **Chép tin nhắn**, dán vào Zalo", "Tin nhắn có sẵn link và cách nộp bài", "{{gui}}"],
     ["Biết em nào chưa làm", "**Giáo viên**, việc 3, **Mở bảng tổng hợp**", "Khung **Đọc nhanh trước giờ dạy** ghi sẵn mã số từng em", "{{xem-lop}}"],
     ["Biết nên giảng lại chỗ nào", "Khung **Đọc nhanh trước giờ dạy**, dòng **Giảng lại**, bấm **Xem kĩ**", "Câu nhiều em sửa rồi vẫn sai, kèm câu để hỏi lớp", "{{doc-bang}}"],
@@ -26,12 +26,13 @@ export const TRA_NHANH = {
     ["Lớp mở bước nào cũng được", "Việc 2, bỏ dấu **Bắt làm lần lượt**, chép lại tin nhắn", "Học sinh thấy mọi bước đều mở", "{{gui}}"],
     ["Bỏ bớt hoạt động", "**Giáo viên**, **Bàn soạn kế hoạch**", "Tổng số phút từng tiết hiện ở góc phải", "{{bot}}"],
     ["Tự chọn học liệu", "**Kho học liệu**, bấm một món, **Chọn vào bài dạy**", "Món nằm trong **Ghép bài dạy của tôi**", "{{kho}}"],
+    ["Lấy câu hỏi", "**Kho học liệu**, **Bộ câu hỏi**, bấm một mục, **Lấy 5 câu bất kì**", "Năm câu nằm chung một khối trong bài dạy", "{{bo-cau-hoi}}"],
     ["Tự viết hoặc sửa một món", "**Ghép bài dạy của tôi**, bấm **Tự viết một món** hoặc **Sửa nội dung**", "Bên cạnh hiện đúng hình học sinh sẽ thấy", "{{tu-soan}}"],
     ["Tìm món theo kiểu dạy", "**Kho học liệu**, ô **Kiểu dạy**", "Các bước của kiểu ấy, mỗi bước có món sẵn", "{{kieu-day}}"],
     ["Ra đề kiểm tra", "**Giáo viên**, **Tạo đề kiểm tra**, **Chọn câu**", "Đề, đáp án, ma trận tải về bằng Word", "{{de}}"],
     ["Dạy khi mất mạng", "Tải sẵn **Phiếu in** ở việc 1", "Phiếu PDF, thẻ để cắt, cách thay mô phỏng bằng đồng xu", "{{truc-trac}}"]],
   hs: [["Học sinh", "Bấm ở đâu", "Thấy gì là đúng", "Trang"],
-    ["Làm bài", "Mở link thầy cô gửi, làm từng bước", "Làm xong thì nút **Bước tiếp theo** hiện ra", "{{hs-lam}}"],
+    ["Làm bài", "Mở link thầy cô gửi, làm từng bước", "Nút **Bước tiếp theo** hiện ra", "{{hs-lam}}"],
     ["Xem phim", "Xem hết, trả lời khi phim dừng. Mạng yếu: **Đọc bản chữ**", "Dòng dưới cùng cho biết đã xem bao nhiêu phần trăm", "{{hs-lam}}"],
     ["Bị vướng", "**Hỏi gợi ý**, ghi điều đã thử", "Gợi ý, không phải đáp án", "{{hs-nop}}"],
     ["Nộp bài", "Bước **Nộp bài**, gõ lớp và mã số", "Web báo đã nộp, hoặc hiện mã để gửi thầy cô", "{{hs-nop}}"]],
@@ -43,7 +44,7 @@ export const TRANG = [
   { phan: "Bắt đầu", id: "vao", ten: "Muốn làm gì thì vào đâu", dan: "Web có ba mục và một nút phóng chữ ở góc trên. Không cần tài khoản.", khoi: [
     { anh: "menu", rong: 54 },
     { buoc: ["**Bài học:** năm bài của chương. Mỗi bài chia ba phần: Trước giờ, Trên lớp, Sau giờ.", "**Kho học liệu:** hơn 2 500 món. Chọn, sửa hoặc viết thêm rồi ghép thành bài dạy.", "**Giáo viên:** tải giáo án, gửi bài cho lớp, xem lớp sai ở đâu, tạo đề.", "**Chữ to:** phóng to chữ cả trang. Máy nhớ cho lần mở sau."] },
-    { bang: [["Thầy cô muốn", "Xem trang"], ["Chuẩn bị dạy một bài", "{{chuan-bi}}"], ["Gửi bài về nhà cho lớp", "{{gui}}"], ["Nhận bài học sinh nộp", "{{nhan}}"], ["Chiếu lên bảng, dạy trên lớp", "{{day}} và {{goi-y-gv}}"], ["Biết em nào chưa làm, câu nào nhiều em sai", "{{xem-lop}} và {{doc-bang}}"], ["Đọc câu trả lời, đọc nhật kí tự học của từng em", "{{tung-em}} và {{nhat-ki}}"], ["Bỏ bớt hoạt động cho vừa lớp mình", "{{bot}}"], ["Tự chọn học liệu, ghép thành bài dạy riêng", "{{kho}}, {{ghep}} và {{chieu-ghep}}"], ["Tự viết món của mình, chọn một kiểu dạy", "{{tu-soan}} và {{kieu-day}}"], ["Ra đề kiểm tra", "{{de}}"], ["Phát hướng dẫn cho học sinh", "{{hs-lam}}, {{hs-nop}} và {{hs-luyen}}"], ["Xử lí khi mất mạng, thiếu máy", "{{truc-trac}}"]], cot: [80, 20] }] },
+    { bang: [["Thầy cô muốn", "Xem trang"], ["Chuẩn bị dạy một bài", "{{chuan-bi}}"], ["Gửi bài về nhà cho lớp", "{{gui}}"], ["Nhận bài học sinh nộp", "{{nhan}}"], ["Chiếu lên bảng, dạy trên lớp", "{{day}} và {{goi-y-gv}}"], ["Biết em nào chưa làm, câu nào nhiều em sai", "{{xem-lop}} và {{doc-bang}}"], ["Đọc câu trả lời, đọc nhật kí tự học của từng em", "{{tung-em}} và {{nhat-ki}}"], ["Bỏ bớt hoạt động cho vừa lớp mình", "{{bot}}"], ["Tự chọn học liệu, ghép thành bài dạy riêng", "{{kho}}, {{ghep}} và {{chieu-ghep}}"], ["Lấy câu hỏi theo bài, chủ đề, dạng câu", "{{bo-cau-hoi}}"], ["Tự viết món của mình, chọn một kiểu dạy", "{{tu-soan}} và {{kieu-day}}"], ["Ra đề kiểm tra", "{{de}}"], ["Phát hướng dẫn cho học sinh", "{{hs-lam}}, {{hs-nop}} và {{hs-luyen}}"], ["Xử lí khi mất mạng, thiếu máy", "{{truc-trac}}"]], cot: [80, 20] }] },
   { phan: "Bắt đầu", id: "bon-viec", ten: "Dạy một bài: bốn việc", dan: "Trang Giáo viên đánh số sẵn bốn việc này. Lần đầu, thầy cô cứ làm đúng thứ tự.", khoi: [
     { moc: [
       ["Trước tiết học một tuần", "Việc 1. Tải giáo án về đọc, in phiếu và cắt thẻ nếu cần.", "Trang {{chuan-bi}}", "giao-an"],
@@ -111,6 +112,11 @@ export const TRANG = [
     { buoc: ["Lọc theo bài.", "Gõ từ cần tìm, không cần gõ dấu.", "Hoặc mở một ngăn. Bên trong còn lọc được theo dạng, chủ đề, mức độ Biết, Hiểu, Vận dụng."] },
     { anh: "xem-mon", rong: 78 },
     { buoc: ["Bấm vào một món để xem kĩ, bấm **Hiện đáp án** để đọc lời giải.", "Ưng thì bấm **Chọn vào bài dạy**.", "**Dùng ngay**: chiếu riêng món này, chép chữ, tải hình, đoạn phim, ảnh động thí nghiệm, bảng số liệu cho Excel."] }] },
+  { phan: "Giáo viên", id: "bo-cau-hoi", ten: "Lấy câu hỏi trong Bộ câu hỏi", dan: "Mọi câu hỏi nằm chung một chỗ, xếp sẵn theo mục. Vào **Kho học liệu**, bấm ô **Bộ câu hỏi**.", khoi: [
+    { anh: "bo-cau-hoi", rong: 80 },
+    { buoc: ["Bấm một mục ở cột bên trái: chọn bài rồi chọn chủ đề. Con số là số câu của mục. Trên điện thoại, các mục nằm trong một ô chọn.", "Lọc theo dạng câu: **Chọn đáp án**, **Đúng sai**, **Trả lời ngắn**, **Tự luận** và các dạng khác.", "Cần nhanh thì bấm **Lấy 5 câu bất kì**. Web chọn nhiều dạng, xếp từ dễ tới khó. Không ưng thì bỏ rồi lấy lại.", "Tự chọn từng câu: bấm vào câu để đọc đáp án, bấm **Chọn** để lấy."] },
+    { anh: "ghep-bo", rong: 64 },
+    { y: ["Trong bài dạy, các câu nằm chung một khối. Bấm **Mở ra** để sửa số phút, đổi thứ tự, bỏ từng câu. Bấm **Thêm câu** để quay lại lấy tiếp.", "Cần đề kiểm tra có ma trận thì xem trang {{de}}."] }] },
   { phan: "Giáo viên", id: "ghep", ten: "Ghép món thành bài dạy", dan: "Vào **Giáo viên**, chọn **Ghép bài dạy của tôi**. Các món vừa chọn đã nằm sẵn ở đây.", khoi: [
     { anh: "ghep-bai", rong: 82 },
     { buoc: ["Đặt tên bài. Dùng bài mẫu thì bấm **Đổi bộ món khác** để web chọn lại.", "Sửa số phút, đưa món lên xuống, chuyển sang giai đoạn khác hoặc bỏ đi. Trên điện thoại thì bấm **Sửa** ở món đó trước. Lỡ tay thì bấm **Lấy lại**.", "**Chiếu lên lớp**, xem trang sau.", "**Chép link cho học sinh**, hoặc cho lớp quét mã QR. Dấu **Bắt làm lần lượt** nghĩa là xong món này mới mở món sau.", "Tải Word: phiếu học sinh có chỗ viết, bản giáo viên có đáp án và cách dùng."] },
