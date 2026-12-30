@@ -6,7 +6,7 @@ import { Rich } from "./Rich";
 import styles from "./lesson.module.css";
 
 const Lines = ({ lines }: { lines: string[] }) => <ul>{lines.map(line => <li key={line}><Rich text={line} /></li>)}</ul>;
-/** Phần chốt của một hoạt động trên lớp, cùng chữ với Bước 4 trong giáo án. Hoạt động khác thì không có. */
+/** Phần chốt của một hoạt động trên lớp, cùng chữ với khung GV chốt kiến thức trong giáo án. Hoạt động khác thì không có. */
 export const keyPointsOf = (code: LessonCode, block?: Block) => block?.stage === "trong" && block.act ? CHOT[code][block.act] : undefined;
 
 /** Thầy cô bấm thì hiện để lớp ghi vở. Học sinh làm xong hoạt động thì phần này tự hiện.

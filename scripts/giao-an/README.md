@@ -1,5 +1,7 @@
 # Bộ sinh giáo án và hồ sơ thực nghiệm
 
+> **Giáo án, phụ lục, phiếu in trên web lấy từ bản đã nộp giảng viên hướng dẫn:** `docs/thuc-nghiem/ban-nop/giao-an-va-phu-luc-bai-21-25.docx`. Sửa tệp Word ấy rồi chạy `python3 -I scripts/giao-an/tach-ban-nop.py`. Các tệp `bai-2x.mjs`, `phu-luc.mjs`, `phieu.mjs` là bộ soạn trước đó, giữ lại vì đề cương còn dùng số liệu của chúng.
+
 Mỗi bài có một giáo án (`bai-21.mjs` đến `bai-25.mjs`) và một phụ lục (`phu-luc.mjs`). Đáp án, lời giải, mốc phim, số liệu lấy thẳng từ `src/data/lessons`. Sửa nội dung bài học trên web xong thì xuất lại để Word và PDF luôn khớp với web:
 
 ```bash

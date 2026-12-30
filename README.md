@@ -13,7 +13,8 @@ Giáo viên và học sinh không cần tài khoản. Cách dùng web gói trong
 | Kho hơn 2 500 học liệu và bộ dựng kho | `scripts/kho`, tệp web đọc ở `public/kho` |
 | Đề cương nghiên cứu, danh mục tài liệu tham khảo | `DE_CUONG_NGHIEN_CUU_HOAN_CHINH.docx`, `TAI_LIEU_THAM_KHAO_MENDELEY.ris`; bộ soạn ở `scripts/de-cuong` |
 | Bài báo giáo dục, theo mẫu 2026 của Tạp chí Giáo dục: bản ẩn danh và bản đủ thông tin tác giả | `docs/bai-bao`; bộ soạn ở `scripts/bai-bao` |
-| Giáo án, phụ lục, phương án thực nghiệm | `docs/thuc-nghiem`; bộ soạn ở `scripts/giao-an` |
+| Giáo án, phụ lục bài 21–25 | Bản nộp giảng viên hướng dẫn: `docs/thuc-nghiem/ban-nop`; tệp tách cho web ở `public/giao-vien` |
+| Phương án thực nghiệm, bộ công cụ, hồ sơ kiểm chứng | `docs/thuc-nghiem`; bộ soạn ở `scripts/giao-an` |
 | Bộ công cụ thực nghiệm: bảng kiểm, phiếu hỏi, phiếu sản phẩm, đề đo, bảng mã SPSS | `docs/thuc-nghiem/bo-cong-cu-thuc-nghiem-su-pham.docx` |
 | Phiếu khảo sát giáo viên, học sinh và mã tạo Google Form | `docs/khao-sat` |
 | Năm phim hoạt hình, năm bài giảng viết bảng và bộ dựng phim | `public/videos/phim`, `public/videos/bai-giang`, `scripts/phim-hoat-hinh` |
@@ -50,7 +51,8 @@ npm run dev
 
 | Vừa sửa | Chạy |
 |---|---|
-| Nội dung bài học | `node --experimental-strip-types --import ./scripts/test-resolver.mjs scripts/giao-an/xuat.mjs` để Word và phiếu in khớp với web |
+| Giáo án, phụ lục, phiếu in | Sửa tệp Word trong `docs/thuc-nghiem/ban-nop`, rồi chạy `python3 -I scripts/giao-an/tach-ban-nop.py`. `tests/teacher-files.test.ts` báo chỗ nào khác với web |
+| Phương án thực nghiệm, bộ công cụ, hồ sơ | `node --experimental-strip-types --import ./scripts/test-resolver.mjs scripts/giao-an/xuat.mjs` |
 | Món trong kho học liệu | Xem `scripts/kho/README.md` |
 | Phim, nhân vật, hình minh hoạ | Xem `scripts/phim-hoat-hinh/README.md`, `scripts/phim-3d/README.md`, rồi chạy `scripts/kho/dung.mjs` và ba bộ soạn Word bên dưới vì trong đó có số phút của phim |
 | Đề cương, bài báo, bộ công cụ | Lệnh như dòng đầu, đổi tệp thành `scripts/de-cuong/xuat.mjs`, `scripts/bai-bao/xuat.mjs`. Bộ công cụ đi cùng giáo án |

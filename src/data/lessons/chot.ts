@@ -11,7 +11,7 @@ export const CHOT: Record<LessonCode, Record<string, string[]>> = {
     "2.3": [
       "Hạt nhân nhỏ hơn nguyên tử khoảng 10⁴ lần, bán kính cỡ 10⁻¹⁵ m đến 10⁻¹⁴ m.",
       "Công thức gần đúng: R = 1,2·10⁻¹⁵ · A^(1/3) (m), với A là số khối.",
-      "Kết quả tính lớn hơn số ghi trong Bảng 21.1 vì hai bên định nghĩa bán kính hạt nhân khác nhau.",
+      "Kết quả tính lớn hơn số ghi trong Bảng 21.1 trong trường hợp này. Cần đối chiếu cách xác định bán kính và giới hạn của công thức gần đúng.",
     ],
     "2.4": [
       "Hạt nhân gồm proton (điện tích +e) và neutron (không mang điện), gọi chung là nucleon.",
@@ -36,7 +36,7 @@ export const CHOT: Record<LessonCode, Record<string, string[]>> = {
       "Khi tạo hạt nhân, số nucleon không đổi, khối lượng nghỉ của hệ giảm ứng với năng lượng toả ra.",
     ],
     "2.4": [
-      "Năng lượng liên kết riêng E_lkr = E_lk/A là năng lượng liên kết tính cho một nucleon. E_lkr càng lớn thì hạt nhân càng bền vững.",
+      "Năng lượng liên kết riêng E_lkr = E_lk/A là năng lượng liên kết tính cho một nucleon. Giá trị này càng lớn thì các nucleon liên kết càng chặt trên trung bình. Không suy ra trực tiếp chu kì bán rã.",
       "Không so độ bền vững bằng năng lượng liên kết E_lk của cả hạt nhân.",
     ],
     "2.5": [
@@ -56,35 +56,35 @@ export const CHOT: Record<LessonCode, Record<string, string[]>> = {
   },
   B23: {
     "2.2": [
-      "Phóng xạ là hiện tượng hạt nhân không bền vững (hạt nhân mẹ) tự phát biến đổi thành hạt nhân khác (hạt nhân con) và phát ra tia phóng xạ. Nhiệt độ, áp suất không làm thay đổi quá trình này.",
+      "Phóng xạ là hiện tượng hạt nhân không bền vững (hạt nhân mẹ) tự phát biến đổi thành hạt nhân khác (hạt nhân con) và phát ra tia phóng xạ. Trong điều kiện thông thường, nhiệt độ và áp suất hầu như không ảnh hưởng đến tốc độ phân rã.",
       "Sự phân rã của từng hạt nhân là ngẫu nhiên. Số lượng rất lớn hạt nhân thì tuân theo quy luật: sau mỗi chu kì bán rã còn khoảng một nửa.",
     ],
     "2.3": [
-      "Chu kì bán rã T là thời gian để một nửa số hạt nhân đang có phân rã.",
+      "Chu kì bán rã T là thời gian để số hạt nhân mẹ còn lại giảm trung bình còn một nửa.",
       "Định luật phóng xạ: N = N₀·2^(–t/T) = N₀e^(–λt). Hằng số phóng xạ λ = ln2/T đặc trưng cho từng đồng vị.",
-      "Viết chung: x = x₀e^(–λt), với x là số hạt chưa phân rã, độ phóng xạ hoặc tốc độ số hạt đếm được.",
+      "Viết chung: x = x₀e^(–λt), với x là số hạt chưa phân rã, độ phóng xạ hoặc tốc độ đếm trung bình đã trừ phông khi hiệu suất ghi không đổi.",
     ],
     "2.4": [
-      "Độ phóng xạ H là số hạt nhân phân rã trong một giây: H = λN = H₀e^(–λt). Đơn vị becquerel: 1 Bq = 1 phân rã/giây; đơn vị curi: 1 Ci = 3,7·10¹⁰ Bq.",
+      "Độ phóng xạ H là tốc độ phân rã trung bình tại thời điểm xét: H = λN = H₀e^(–λt). Đơn vị becquerel: 1 Bq = 1 phân rã/giây; đơn vị curi: 1 Ci = 3,7·10¹⁰ Bq.",
       "Các bước giải: xem đề cho số còn lại hay số đã phân rã; so với chu kì bán rã; đổi đơn vị rồi mới thay số.",
       "Số đếm của máy phải trừ phông nền trước khi tính.",
     ],
     "2.5": [
       "Tia α là hạt nhân ⁴₂He: ion hoá mạnh, chỉ đi được vài xentimét trong không khí, tờ giấy chặn được. Phân rã α làm A giảm 4, Z giảm 2.",
-      "Tia β là electron (β⁻) hoặc positron (β⁺): đâm xuyên mạnh hơn tia α, tấm nhôm khoảng 1 mm chặn được. A giữ nguyên, Z tăng 1 (β⁻) hoặc giảm 1 (β⁺).",
+      "Tia β là electron (β⁻) hoặc positron (β⁺): đâm xuyên mạnh hơn tia α, nhôm đủ dày có thể chặn tuỳ năng lượng. A giữ nguyên, Z tăng 1 (β⁻) hoặc giảm 1 (β⁺).",
       "Tia γ là sóng điện từ, không mang điện: đâm xuyên mạnh nhất, tấm chì dày chỉ làm yếu dần. A và Z giữ nguyên.",
     ],
     "2.6": [
       "Biển ba cánh đen trên nền vàng báo nơi có nguồn phóng xạ hoặc thiết bị phát bức xạ.",
-      "Ba nguyên tắc an toàn: giảm thời gian ở gần nguồn; tăng khoảng cách (xa gấp đôi thì liều giảm bốn lần); dùng vật che chắn phù hợp.",
+      "Ba nguyên tắc an toàn: giảm thời gian ở gần nguồn; tăng khoảng cách (với nguồn điểm, cùng thời gian và không có vật cản, xa gấp đôi thì liều xấp xỉ một phần tư); dùng vật che chắn phù hợp.",
       "Tia α đâm xuyên kém nhưng rất nguy hiểm khi chất phóng xạ vào trong cơ thể.",
     ],
   },
   B24: {
     "2.2": [
       "Phân hạch sinh nhiệt, nhiệt hoá hơi nước, hơi quay tua-bin, tua-bin kéo máy phát điện. Thanh điều khiển hấp thụ neutron để trung bình mỗi phân hạch chỉ có một neutron gây phân hạch tiếp theo.",
-      "Chu trình thứ nhất mang nhiệt từ lõi lò ra, có thể chứa chất phóng xạ. Chu trình thứ hai hoá hơi, quay tua-bin. Nước làm mát ngưng tụ hơi. Ba dòng nước không trộn vào nhau.",
-      "Cột trắng ở tháp làm mát là hơi nước ngưng tụ, không phải khói phóng xạ.",
+      "Chu trình thứ nhất mang nhiệt từ lõi lò ra, có thể chứa chất phóng xạ. Chu trình thứ hai hoá hơi, quay tua-bin. Nước làm mát ngưng tụ hơi. Trong mô hình lò nước áp lực đang xét, ba dòng nước tách biệt khi hệ thống vận hành bình thường.",
+      "Cột trắng ở tháp làm mát gồm các giọt nước ngưng tụ. Chỉ nhìn màu sắc không thể đánh giá mức bức xạ.",
     ],
     "2.3": [
       "Nhà máy điện hạt nhân dùng rất ít nhiên liệu, không trực tiếp thải CO₂ khi phát điện và chạy liên tục được lâu.",
