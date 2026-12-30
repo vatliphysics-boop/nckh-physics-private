@@ -38,7 +38,7 @@ export function PlanBuilder() {
       const [{ Packer }, { planDocx }, items] = await Promise.all([import("docx"), import("@/lib/library/plan-docx"), loadItems(picks.map(p => p.id))]), sheets = new Map<string, Sheet>();
       for (const pick of picks) {
         const entry = entryOf(pick.id); if (!entry) continue;
-        const item = items[pick.id], source = item?.loai === "i" ? artSrc(item.hinh as ArtName) : item?.loai === "h" ? nuclideArt(item) : item?.loai === "b" && item.ve ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(chartSvg({ cot: item.cot, hang: item.hang, ve: item.ve }, { points: forTeacher, name: item.ten }))}` : "";
+        const item = items[pick.id], source = item?.loai === "i" ? artSrc(item.hinh as ArtName) : item?.loai === "h" ? nuclideArt(item) : item?.loai === "y" ? `/kho/anh-dong/${item.ma}.webp` : item?.loai === "b" && item.ve ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(chartSvg({ cot: item.cot, hang: item.hang, ve: item.ve }, { points: forTeacher, name: item.ten }))}` : "";
         const image = source ? await toPng(source, item?.loai === "b" ? 1520 : undefined).then(async x => ({ data: await x.blob.arrayBuffer(), width: x.width, height: x.height }), () => undefined) : undefined;
         sheets.set(pick.id, { entry, item, minutes: pick.minutes, picture: image });
       }

@@ -8,6 +8,7 @@ Mọi giọng ở đây do máy tạo từ một câu tả giọng, không phả
 | Tệp | Vai | Giọng được tả |
 |---|---|---|
 | `ke` | Người kể chuyện | Nam trẻ miền Nam, sôi nổi |
+| `hd` | Người hướng dẫn trong phim `public/giao-vien/huong-dan-nhanh.mp4` | Nữ trẻ miền Nam, dịu dàng |
 | `tt` | Thám tử | Nam trung niên, trầm, dí dỏm |
 | `bec` | Becquerel | Nam ngoài năm mươi, ấm, nhiều cảm xúc |
 | `ruth` | Rutherford | Nam trung niên, sang sảng |

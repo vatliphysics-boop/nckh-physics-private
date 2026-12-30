@@ -35,7 +35,7 @@ export async function planDocx(plan: Plan, sheets: Map<string, Sheet>, teacher: 
     /* Phiếu học sinh: câu hỏi đứng liền sau số thứ tự, không có tên món. */
     if (!teacher) { if (title) out.push(p(head, { bold: true, before: 160, after: 40, keep: true })); else { const first = given.shift()!; out.push(new Paragraph({ keepNext: true, spacing: { before: 160, after: 60, line: 276 }, children: [...runs(`${number}. `, { bold: true }), ...runs(first.text)] })); } }
     if (item.loai === "h" && image) out.push(picture(image, 4));
-    if (item.loai === "i" && image) out.push(picture(image, 12));
+    if ((item.loai === "i" || item.loai === "y") && image) out.push(picture(image, 12));
     if (item.loai === "b") {
       const digits = item.cot.map((_, c) => columnDigits(item.hang.map(row => row[c]))), size = Math.min(WIDE / item.cot.length, item.cot.length === 2 ? 6 : 5.5), widths = item.cot.map(() => size);
       out.push(p(item.nguon, { italics: true, size: 23, after: 60 }));

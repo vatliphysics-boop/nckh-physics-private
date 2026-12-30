@@ -118,7 +118,7 @@ function Body({ item, mode, open: show, value, onValue, onSeen }: Props) {
     case "m": return <><Ask>{item.hoi}</Ask>{item.cach && mode !== "lam" && <p className={styles.note}><b>Cách làm:</b> <Rich text={item.cach} /></p>}<Answer show={show} label="Chốt lại"><p><Rich text={item.chot} /></p></Answer></>;
     case "v": return <><div className={styles.sides}><section><h4>Bên ủng hộ</h4><p><Rich text={item.ungHo} /></p></section><section><h4>Bên phản đối</h4><p><Rich text={item.phanDoi} /></p></section></div><Answer show={show} label="Điều cần kiểm chứng"><p><Rich text={item.kiem} /></p></Answer></>;
     case "c": return <><p className={styles.year}>{item.nam}</p><Tale>{item.ke}</Tale><Ask>{item.hoi}</Ask><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></>;
-    case "y": return <><ScientistCard who={item} /><Ask>{item.hoi}</Ask><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></>;
+    case "y": return <ScientistCard who={item}><Ask>{item.hoi}</Ask><Answer show={show} label="Gợi ý"><p><Rich text={item.goiY} /></p></Answer></ScientistCard>;
     case "x": return <><p className={styles.note}><b>Cần có:</b> <Rich text={item.canCo} /></p><Steps lines={item.buoc} /><Ask>{item.hoi}</Ask><Answer show={show} label="Chốt lại"><p><Rich text={item.chot} /></p></Answer></>;
     case "g": return <><Tale>{item.cach}</Tale><Steps lines={item.noiDung} ordered={false} /><Answer show={show} label="Đáp án"><p><Rich text={item.dapAn} /></p></Answer></>;
     case "r": return <>{item.hoi.map(ask => <Ask key={ask}>{ask}</Ask>)}{mode !== "lam" && <Answer show={show} label="Thế nào là đạt"><p><Rich text={item.xem} /></p></Answer>}</>;

@@ -41,6 +41,7 @@ SAC_THAI = {
     "phao": ("松了一口气，咯咯地笑", 0.7, 0.6, "treu", 3.9),  # thở phào, khúc khích
     "thach": ("满不在乎，调皮挑衅", 0.72, 0.8, "treu", 3.9),  # bất cần, thách thức
     "mc": ("体育解说员，激情澎湃，语速飞快", 0.9, 1.4, "hao", 3.9),  # bình luận viên thể thao
+    "chi": ("温柔耐心，吐字清晰，像老师微笑着慢慢指导", 0.52, 0, "goc", 0),  # chỉ dẫn từng bước, dịu dàng, rõ chữ
     "diem": ("从容淡定，自信优雅", 0.45, 0, "nghiem", 0),  # điềm đạm, tự tin
 }
 DIGITS = "không một hai ba bốn năm sáu bảy tám chín".split()
@@ -127,7 +128,7 @@ def judge(x, text, who, whole):
     return {**K.judge(resample_poly(x, 1, 3), print_of(who)), "err": round(err, 3), "heard": heard, "tune": round(melody(x), 1), "pace": round(len(want) / (len(x) / SR), 2), "whole": whole}
 def fault(t, aim, pace):
     """Điểm trừ của một lượt đọc, càng thấp càng hợp."""
-    return 6 * max(0, t["err"] - .03) + 1.3 * abs(t["soi"] - aim) + 1.2 * max(0, .7 - t["giong"]) + .22 * max(0, 3.2 - t["that"]) - .012 * min(14, t["tune"]) + .35 * max(0, pace - t["pace"]) + (0 if t["whole"] else 3)
+    return 6 * max(0, t["err"] - .03) + 1.3 * abs(t["soi"] - aim) + 1.2 * max(0, .7 - t["giong"]) + .34 * max(0, 3.4 - t["that"]) - .012 * min(14, t["tune"]) + .35 * max(0, pace - t["pace"]) + (0 if t["whole"] else 3)
 def make(line):
     how, aim, gain, mood, pace = SAC_THAI[line.get("cx") or "ke"]; say = line.get("say") or line["text"]; voice = sample_of(line["who"], mood)
     raw = hashlib.sha1(json.dumps([say, how, hashlib.sha1(open(voice, "rb").read()).hexdigest(), "vox-1"], ensure_ascii=False).encode()).hexdigest()[:16]; wav, meta = f"{OUT}/tho/{raw}.wav", f"{OUT}/tho/{raw}.json"

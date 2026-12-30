@@ -55,7 +55,7 @@ export const film = {
       beats: [
         ["tt", "Kết quả đo đây: mẩu gỗ chỉ còn một phần tư so với lúc cây còn sống.", { cx: "hao" }], { cue: "kq", sfx: "bip", on: .5 }, ["tt", "Vậy là bao nhiêu năm nhỉ?", { cx: "ngo" }],
         { stop: "motnua", ask: "Còn một phần tư carbon-14, T = 5 730 năm.\nMẩu gỗ khoảng bao nhiêu tuổi?" },
-        ["ke", "Một phần tư nghĩa là đã qua hai chu kì. Hai lần 5 730 là 11 460 năm.", { cx: "nga" }], { cue: "tinh", sfx: "tada", on: .7 }, ["tt", "Phá án!", { cx: "reo" }],
+        ["ke", "Một phần tư nghĩa là đã qua hai chu kì. Hai lần 5 730 là 11 460 năm.", { cx: "nga" }], { cue: "tinh", sfx: "tada", on: .7 }, ["tt", "Phá án thành công!", { cx: "reo" }],
       ],
       draw(p, s, c) {
         const e = s.on(2, .45); p.ban(80, 604, 1120, 60, c); tt(p, s, 230, 420, 1.6, { nhin: .6, vui: s.since(1) > 0 && s.since(2) < 0 ? "lo" : "vui" });

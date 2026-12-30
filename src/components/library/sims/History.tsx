@@ -24,10 +24,11 @@ export function History() {
     {!play ? <>
       <div className={own.strip} ref={strip} role="group" aria-label="Các nhà khoa học theo thời gian">{list.map(x => <button key={x.ma} type="button" aria-pressed={x === who} aria-label={`${x.nam}, ${x.ten}`} onClick={() => show(x.ma)}><span><Portrait name={x.anh[0]} lazy /></span>{x.nam.replace("Khoảng ", "")}</button>)}</div>
       <div className={own.body}>
-        <ScientistCard who={who} name />
-        <p><strong><Rich text={who.hoi} /></strong></p>
-        {open && <p className={lesson.feedback} role="status"><Rich text={who.goiY} /></p>}
-        <div className={lesson.actions}><button type="button" className={lesson.quiet} disabled={!at} onClick={() => show(list[at - 1].ma)}>Người trước</button><button type="button" className={lesson.primary} disabled={at === list.length - 1} onClick={() => show(list[at + 1].ma)}>Người sau</button><button type="button" className={lesson.quiet} onClick={() => setOpen(!open)}>{open ? "Cất gợi ý" : "Xem gợi ý"}</button></div>
+        <ScientistCard who={who} name>
+          <p><strong><Rich text={who.hoi} /></strong></p>
+          {open && <p className={lesson.feedback} role="status"><Rich text={who.goiY} /></p>}
+          <div className={lesson.actions}><button type="button" className={lesson.quiet} disabled={!at} onClick={() => show(list[at - 1].ma)}>Người trước</button><button type="button" className={lesson.primary} disabled={at === list.length - 1} onClick={() => show(list[at + 1].ma)}>Người sau</button><button type="button" className={lesson.quiet} onClick={() => setOpen(!open)}>{open ? "Cất gợi ý" : "Xem gợi ý"}</button></div>
+        </ScientistCard>
       </div>
     </> : <div className={own.body}>
       <p><strong>Bấm lần lượt từ việc xảy ra sớm nhất tới muộn nhất.</strong> Bấm lại để bỏ chọn.</p>
