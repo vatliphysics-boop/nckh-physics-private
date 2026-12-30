@@ -44,7 +44,7 @@ export const TRANG = [
   { phan: "Bắt đầu", id: "vao", ten: "Muốn làm gì thì vào đâu", dan: "Web có ba mục và một nút phóng chữ ở góc trên. Không cần tài khoản.", khoi: [
     { anh: "menu", rong: 54 },
     { buoc: ["**Bài học:** năm bài của chương. Mỗi bài chia ba phần: Trước giờ, Trên lớp, Sau giờ.", "**Kho học liệu:** hơn 2 500 món. Chọn, sửa hoặc viết thêm rồi ghép thành bài dạy.", "**Giáo viên:** tải giáo án, gửi bài cho lớp, xem lớp sai ở đâu, tạo đề.", "**Chữ to:** phóng to chữ cả trang. Máy nhớ cho lần mở sau."] },
-    { bang: [["Thầy cô muốn", "Xem trang"], ["Chuẩn bị dạy một bài", "{{chuan-bi}}"], ["Gửi bài về nhà cho lớp", "{{gui}}"], ["Nhận bài học sinh nộp", "{{nhan}}"], ["Chiếu lên bảng, dạy trên lớp", "{{day}} và {{goi-y-gv}}"], ["Biết em nào chưa làm, câu nào nhiều em sai", "{{xem-lop}} và {{doc-bang}}"], ["Đọc câu trả lời, đọc nhật kí tự học của từng em", "{{tung-em}} và {{nhat-ki}}"], ["Bỏ bớt hoạt động cho vừa lớp mình", "{{bot}}"], ["Tự chọn học liệu, ghép thành bài dạy riêng", "{{kho}}, {{ghep}} và {{chieu-ghep}}"], ["Lấy câu hỏi theo bài, chủ đề, dạng câu", "{{bo-cau-hoi}}"], ["Tự viết món của mình, chọn một kiểu dạy", "{{tu-soan}} và {{kieu-day}}"], ["Ra đề kiểm tra", "{{de}}"], ["Phát hướng dẫn cho học sinh", "{{hs-lam}}, {{hs-nop}} và {{hs-luyen}}"], ["Xử lí khi mất mạng, thiếu máy", "{{truc-trac}}"]], cot: [80, 20] }] },
+    { bang: [["Thầy cô muốn", "Xem trang"], ["Chuẩn bị dạy một bài", "{{chuan-bi}}"], ["Gửi bài về nhà cho lớp", "{{gui}}"], ["Nhận bài học sinh nộp", "{{nhan}}"], ["Chiếu lên bảng, chiếu một cảnh phim", "{{day}}, {{video}} và {{goi-y-gv}}"], ["Biết em nào chưa làm, câu nào nhiều em sai", "{{xem-lop}} và {{doc-bang}}"], ["Đọc câu trả lời, đọc nhật kí tự học của từng em", "{{tung-em}} và {{nhat-ki}}"], ["Bỏ bớt hoạt động cho vừa lớp mình", "{{bot}}"], ["Tự chọn học liệu, ghép thành bài dạy riêng", "{{kho}}, {{ghep}} và {{chieu-ghep}}"], ["Lấy câu hỏi theo bài, chủ đề, dạng câu", "{{bo-cau-hoi}}"], ["Tự viết món của mình, chọn một kiểu dạy", "{{tu-soan}} và {{kieu-day}}"], ["Ra đề kiểm tra", "{{de}}"], ["Phát hướng dẫn cho học sinh", "{{hs-lam}}, {{hs-nop}} và {{hs-luyen}}"], ["Xử lí khi mất mạng, thiếu máy", "{{truc-trac}}"]], cot: [80, 20] }] },
   { phan: "Bắt đầu", id: "bon-viec", ten: "Dạy một bài: bốn việc", dan: "Trang Giáo viên đánh số sẵn bốn việc này. Lần đầu, thầy cô cứ làm đúng thứ tự.", khoi: [
     { moc: [
       ["Trước tiết học một tuần", "Việc 1. Tải giáo án về đọc, in phiếu và cắt thẻ nếu cần.", "Trang {{chuan-bi}}", "giao-an"],
@@ -78,6 +78,11 @@ export const TRANG = [
     { chu: "Thoát trình chiếu thì hiện danh sách bước ở cột trái và gợi ý cho thầy cô. Thầy cô vào thẳng từ mục **Bài học** mà web hỏi về phần trước đó thì bấm **Tôi là giáo viên**, mọi bước sẽ mở." },
     { anh: "len-lop", rong: 50 },
     { buoc: ["Chọn phần của bài.", "Chọn hoạt động, đã xếp sẵn theo tiết.", "Trở lại màn chiếu."] }] },
+  { phan: "Giáo viên", id: "video", ten: "Chiếu một cảnh phim, một phần bài giảng", dan: "Mỗi bài có một phim hoạt hình và hai video bài giảng. Không cần chiếu trọn, thầy cô tới thẳng chỗ cần.", khoi: [
+    { anh: "hai-ban", rong: 60 },
+    { buoc: ["Trong bài học, mở phần **Sau giờ**, bấm **Xem lại bài giảng**.", "Chọn bản: **Hoạt hình 3D** đi vào trong nguyên tử, lò phản ứng; **Viết bảng** thì cô giáo làm mẫu từng bước.", "Bấm tên một phần để tới thẳng phần ấy."] },
+    { anh: "toi-canh", rong: 60 },
+    { y: ["Dưới phim hoạt hình có dòng **Tới thẳng một cảnh**. Thầy cô chiếu từ đây thì phim chạy thẳng, không dừng hỏi. Muốn phim dừng hỏi lại thì bấm **Bật lại câu hỏi**.", "Học sinh cũng thấy các cảnh này, nhưng cảnh sau câu hỏi chưa trả lời thì chưa mở.", "Trong **Kho học liệu**, ngăn **Video bài giảng** có đủ mười video; ngăn **Mô phỏng tương tác** có tám mô hình 3D, kéo chuột hoặc bấm nút mũi tên để xoay."] }] },
   { phan: "Giáo viên", id: "goi-y-gv", ten: "Xem gợi ý khi đang dạy", dan: "Hoạt động nào cũng có gợi ý riêng cho giáo viên.", khoi: [
     { anh: "cong-cu-gv", rong: 100 },
     { buoc: ["Mở chế độ trình chiếu.", "Hiện hoặc ẩn gợi ý. Lúc trình chiếu, web tự ẩn phần này.", "Mở phiếu giấy khi thiếu máy hoặc mất mạng.", "Khung gợi ý: thầy cô làm gì, sản phẩm cần có, trang sách giáo khoa, yêu cầu cần đạt. Dòng cuối dẫn sang món cùng loại trong kho để thay."] },
@@ -111,7 +116,7 @@ export const TRANG = [
     { anh: "kho", rong: 78 },
     { buoc: ["Lọc theo bài.", "Gõ từ cần tìm, không cần gõ dấu.", "Hoặc mở một ngăn. Bên trong còn lọc được theo dạng, chủ đề, mức độ Biết, Hiểu, Vận dụng."] },
     { anh: "xem-mon", rong: 78 },
-    { buoc: ["Bấm vào một món để xem kĩ, bấm **Hiện đáp án** để đọc lời giải.", "Ưng thì bấm **Chọn vào bài dạy**.", "**Dùng ngay**: chiếu riêng món này, chép chữ, tải hình, đoạn phim, ảnh động thí nghiệm, bảng số liệu cho Excel."] }] },
+    { buoc: ["Bấm vào một món để xem kĩ, bấm **Hiện đáp án** để đọc lời giải.", "Ưng thì bấm **Chọn vào bài dạy**.", "**Dùng ngay**: chiếu riêng món này, chép chữ, tải hình, video, ảnh động thí nghiệm, bảng số liệu cho Excel."] }] },
   { phan: "Giáo viên", id: "bo-cau-hoi", ten: "Lấy câu hỏi trong Bộ câu hỏi", dan: "Mọi câu hỏi nằm chung một chỗ, xếp sẵn theo mục. Vào **Kho học liệu**, bấm ô **Bộ câu hỏi**.", khoi: [
     { anh: "bo-cau-hoi", rong: 80 },
     { buoc: ["Bấm một mục ở cột bên trái: chọn bài rồi chọn chủ đề. Con số là số câu của mục. Trên điện thoại, các mục nằm trong một ô chọn.", "Lọc theo dạng câu: **Chọn đáp án**, **Đúng sai**, **Trả lời ngắn**, **Tự luận** và các dạng khác.", "Cần nhanh thì bấm **Lấy 5 câu bất kì**. Web chọn nhiều dạng, xếp từ dễ tới khó. Không ưng thì bỏ rồi lấy lại.", "Tự chọn từng câu: bấm vào câu để đọc đáp án, bấm **Chọn** để lấy."] },

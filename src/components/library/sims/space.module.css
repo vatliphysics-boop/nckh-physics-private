@@ -11,4 +11,4 @@
 .keys button { width: 44px; height: 44px; padding: 0; border: 2px solid #22314a; border-radius: 50%; background: #fff; color: #22314a; font-size: 1.375rem; font-weight: 700; line-height: 1; cursor: pointer; }
 .keys button:hover { background: #22314a; color: #fff; }
 .failed { margin: 0; padding: 40px 20px; text-align: center; color: var(--text-secondary); }
-@media (max-width: 700px) { .tags span { padding: 3px 9px; font-size: .9063rem; } }
+@media (max-width: 700px) { .space { min-height: 0; aspect-ratio: 5 / 4; } .tags span { padding: 3px 9px; font-size: .9063rem; } }
