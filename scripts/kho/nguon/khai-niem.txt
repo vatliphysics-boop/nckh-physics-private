@@ -96,3 +96,28 @@
 25 H 119 on-chuong | Phần còn lại sau n chu kì | (1/2)ⁿ. Phần đã phân rã là 1 – (1/2)ⁿ.
 25 H 121 van-dung | Tính thời gian phân rã | t = T·log₂(N₀/N) = T·log₂(H₀/H).
 25 H 120 van-dung | Lịch bảo dưỡng máy xạ trị | Chỉnh máy mỗi khi độ phóng xạ giảm quá mức cho phép, thay nguồn khi còn một nửa.
+21 B 91 mo-hinh | Tiên đề Bohr | Electron chỉ chuyển động trên những quỹ đạo xác định; khi chuyển quỹ đạo thì nguyên tử phát hoặc hấp thụ ánh sáng.
+21 H 95 dong-vi | Độ phổ biến đồng vị | Phần trăm số nguyên tử của một đồng vị trong nguyên tố tự nhiên.
+21 H 95 dong-vi | Khối lượng nguyên tử trung bình | Trung bình khối lượng các đồng vị, có tính theo độ phổ biến của từng đồng vị.
+21 H 95 dong-vi | Máy khối phổ | Dụng cụ tách các ion theo khối lượng nhờ điện trường và từ trường, dùng để đo đồng vị.
+21 H 93 cau-tao | Khối lượng riêng của hạt nhân | Khoảng 2,3·10¹⁷ kg/m³, gần như bằng nhau ở mọi hạt nhân.
+22 B 101 phan-hach | Neutron tức thời | Các neutron bay ra ngay khi hạt nhân vỡ, có thể gây phân hạch tiếp theo.
+22 H 102 tong-hop | Plasma | Trạng thái của chất khí ở nhiệt độ rất cao, gồm electron tự do và các hạt nhân.
+22 H 100 lien-ket | Phản ứng toả năng lượng | Phản ứng có tổng khối lượng nghỉ của các hạt sau nhỏ hơn trước.
+22 H 100 lien-ket | Phản ứng thu năng lượng | Phản ứng có tổng khối lượng nghỉ của các hạt sau lớn hơn trước, phải cấp năng lượng mới xảy ra.
+22 H 101 phan-hach | Làm giàu uranium | Tăng tỉ lệ uranium-235 từ 0,7% lên vài phần trăm để làm nhiên liệu cho lò phản ứng.
+23 H 106 ba-tia | Khả năng đâm xuyên | Quãng đường tia đi được trong vật chất trước khi bị hấp thụ gần hết.
+23 H 106 ba-tia | Chuỗi phân rã | Dãy hạt nhân nối tiếp nhau, hạt nhân con phân rã tiếp cho tới khi gặp hạt nhân bền.
+23 H 109 chu-ki | Hằng số 0,693 | Giá trị của ln 2, nối chu kì bán rã với hằng số phóng xạ: λ = 0,693/T.
+23 H 112 an-toan | Trọng số bức xạ | Hệ số cho biết loại tia gây hại mạnh hay yếu: bằng 1 với tia γ và tia β, bằng 20 với tia α.
+23 B 112 an-toan | Gray (Gy) | Đơn vị của liều hấp thụ: 1 Gy là 1 J năng lượng truyền cho mỗi kilôgam vật chất.
+23 B 112 an-toan | Sievert (Sv) | Đơn vị của liều hiệu dụng, cho biết mức ảnh hưởng của tia lên cơ thể người.
+23 B 112 an-toan | Liều kế cá nhân | Dụng cụ nhỏ đeo trên người để ghi lại tổng liều đã nhận.
+24 B 114 nha-may | Bộ sinh hơi | Nơi nước nóng từ lò truyền nhiệt cho nước ở chu trình thứ hai để tạo hơi.
+24 B 114 nha-may | Vòm bảo vệ | Lớp bê tông cốt thép dày bao quanh lò để giữ chất phóng xạ lại khi có sự cố.
+24 H 116 y-hoc | Bình sinh technetium | Bình chứa molybdenum-99, mỗi ngày lấy ra được technetium-99m để chụp hình.
+24 H 116 y-hoc | Máy gia tốc | Thiết bị dùng điện trường làm hạt mang điện chạy rất nhanh, dùng để làm thuốc phóng xạ và xạ trị.
+24 H 117 cong-nghiep | Chụp ảnh bằng tia γ | Cho tia γ đi qua vật rồi hứng trên phim để thấy chỗ rỗng, vết nứt bên trong.
+25 H 121 so-lieu | Dao động thống kê | Số đếm N thường lệch khỏi giá trị trung bình khoảng căn bậc hai của N.
+25 H 121 so-lieu | Hiệu suất của máy đếm | Tỉ lệ giữa số tia máy ghi được và số tia nguồn phát ra.
+25 H 119 van-dung | Số Avogadro | 6,02·10²³ hạt trong mỗi mol, dùng để đổi khối lượng ra số hạt nhân: N = (m/M)·N_A.
