@@ -1461,3 +1461,231 @@ Cần Z hay cần A?
 - Bán kính hạt nhân | A
 - Năng lượng liên kết riêng khi biết E_lk | A
 - Số mol trong 1 kg chất | A
+
+21 B 94 kich-thuoc
+Vật nào ứng với kích thước nào?
+@ ghep
+> Ghép mỗi vật với kích thước gần đúng của nó.
+- Proton | 10⁻¹⁵ m
+- Hạt nhân uranium | 10⁻¹⁴ m
+- Nguyên tử | 10⁻¹⁰ m
+- Hồng cầu | 10⁻⁵ m
+- Hạt cát | 10⁻³ m
+! 10⁻²⁰ m
+= Từ hạt nhân tới nguyên tử cách nhau khoảng bốn luỹ thừa của 10.
+
+21 H 92 tan-xa
+Bộ phận nào làm việc gì?
+@ ghep
+> Ghép mỗi bộ phận của thí nghiệm tán xạ với việc nó làm.
+- Hộp chì có khe hẹp | Cho ra một chùm hạt α mảnh
+- Lá vàng rất mỏng | Làm bia cho hạt α
+- Màn huỳnh quang | Loé sáng khi hạt α đập vào
+- Kính hiển vi | Đếm từng đốm sáng
+- Bình hút chân không | Không để không khí cản hạt α
+! Làm hạt α bay nhanh hơn
+= Hạt α tự bay ra từ nguồn phóng xạ với tốc độ rất lớn, không cần bộ phận nào đẩy.
+
+21 H 95 dong-vi
+Cùng nguyên tố hay cùng số khối?
+@ nhom
+> Xếp mỗi cặp hạt nhân vào đúng nhóm.
+- ¹²₆C và ¹⁴₆C | Đồng vị của nhau
+- ¹⁴₆C và ¹⁴₇N | Cùng số khối
+- ²³⁵₉₂U và ²³⁸₉₂U | Đồng vị của nhau
+- ⁴⁰₁₈Ar và ⁴⁰₂₀Ca | Cùng số khối
+- ³⁵₁₇Cl và ³⁷₁₇Cl | Đồng vị của nhau
+- ³₁H và ³₂He | Cùng số khối
+= Đồng vị: số dưới giống nhau. Cùng số khối: số trên giống nhau, là các nguyên tố khác nhau.
+
+21 V 93 cau-tao
+Đọc bảng ion
+@ dien
+> Điền số vào chỗ trống.
+- Ion ²³₁₁Na⁺ có [11] proton, [12] neutron và [10] electron. Ion ³⁵₁₇Cl⁻ có [17] proton, [18] neutron và 18 electron.
+! 23
+! 35
+= Ion dương đã mất electron, ion âm đã nhận thêm electron. Hạt nhân không thay đổi.
+
+22 H 97 phan-ung
+Hạt nào còn thiếu?
+@ ghep
+> Chọn hạt để mỗi phương trình cân bằng.
+- ⁴₂He + ¹⁴₇N → ¹⁷₈O + … | ¹₁H
+- ⁴₂He + ⁹₄Be → ¹²₆C + … | ¹₀n
+- ²₁H + ³₁H → ¹₀n + … | ⁴₂He
+- ¹₁H + ¹⁸₈O → ¹₀n + … | ¹⁸₉F
+! ²₁H
+! ³₂He
+= Cộng số khối và số proton hai vế, phần còn thiếu chính là hạt phải tìm.
+
+22 H 98 lien-ket
+Xếp theo độ bền vững
+@ xep
+> Xếp các hạt nhân từ kém bền vững nhất tới bền vững nhất.
+- ²₁H
+- ⁶₃Li
+- ⁴₂He
+- ²³⁵₉₂U
+- ⁵⁶₂₆Fe
+= Năng lượng liên kết riêng lần lượt khoảng 1,1; 5,3; 7,1; 7,6 và 8,8 MeV/nucleon.
+
+22 B 99 hut-khoi
+Đại lượng và đơn vị
+@ ghep
+> Ghép mỗi đại lượng với đơn vị thường dùng.
+- Độ hụt khối | amu
+- Năng lượng liên kết | MeV
+- Năng lượng liên kết riêng | MeV/nucleon
+- Bán kính hạt nhân | fm
+- Công suất của lò phản ứng | MW
+! Bq
+= 1 amu ứng với 931,5 MeV.
+
+22 H 102 phan-hach
+Lò phản ứng hay bom?
+@ nhom
+> Mỗi ý nói về phản ứng dây chuyền trong lò hay trong bom?
+- Hệ số nhân neutron giữ bằng 1 | Trong lò
+- Hệ số nhân neutron lớn hơn 1 rất nhiều | Trong bom
+- Có thanh hấp thụ neutron | Trong lò
+- Uranium-235 chiếm vài phần trăm | Trong lò
+- Uranium-235 chiếm khoảng 90% | Trong bom
+- Toả năng lượng đều đặn nhiều năm | Trong lò
+= Nhiên liệu của lò quá loãng để nổ như bom, và lò luôn có bộ phận giữ hệ số k ở mức 1.
+
+22 V 103 tong-hop
+Từ hydrogen tới helium
+@ dien
+> Điền vào chỗ trống ba bước tổng hợp trong Mặt Trời.
+- Bước 1: hai proton hợp thành [deuterium], kèm một positron và một neutrino. Bước 2: thêm một proton nữa thì thành [helium-3], phát ra tia γ. Bước 3: hai hạt nhân ấy gặp nhau tạo thành [helium-4] và trả lại hai [proton].
+! tritium
+! neutron
+= Tính cả chuỗi, bốn proton thành một hạt nhân helium-4.
+
+23 B 104 tu-phat
+Tự phát hay bị tác động?
+@ nhom
+> Quá trình nào tự xảy ra, quá trình nào cần tác động từ ngoài?
+- Radium-226 phát tia α | Tự xảy ra
+- Uranium-235 vỡ khi bắt neutron | Cần tác động
+- Carbon-14 thành nitrogen-14 | Tự xảy ra
+- Hạt α biến nitrogen thành oxygen | Cần tác động
+- Technetium-99m phát tia γ | Tự xảy ra
+- Deuterium tổng hợp với tritium | Cần tác động
+= Phóng xạ là quá trình tự phát, không cần cấp năng lượng hay bắn hạt nào vào.
+
+23 H 107 chu-ki
+Bao lâu thì còn một phần tám?
+@ ghep
+> Ghép mỗi đồng vị với thời gian để còn lại 1/8 số hạt.
+- Fluorine-18, T = 110 phút | 5,5 giờ
+- Technetium-99m, T = 6 giờ | 18 giờ
+- Iodine-131, T = 8 ngày | 24 ngày
+- Cobalt-60, T = 5,3 năm | 15,9 năm
+- Caesium-137, T = 30 năm | 90 năm
+! 240 năm
+= Còn 1/8 nghĩa là đã qua ba chu kì, lấy chu kì nhân với 3.
+
+23 H 108 do-phong-xa
+Chu kì, hằng số, độ phóng xạ
+@ dien
+> Điền vào chỗ trống.
+- Chu kì bán rã càng dài thì hằng số phóng xạ càng [nhỏ]. Cùng số hạt nhân, chất có chu kì ngắn có độ phóng xạ [lớn hơn]. Theo thời gian, độ phóng xạ của mẫu [giảm dần] còn hằng số phóng xạ thì [không đổi].
+! tăng dần
+! nhỏ hơn
+= H = λN và λ = 0,693/T.
+
+23 V 106 ba-tia
+Bốn bước đầu của chuỗi uranium-238
+@ xep
+> Xếp các hạt nhân theo đúng thứ tự xuất hiện.
+- ²³⁸₉₂U
+- ²³⁴₉₀Th
+- ²³⁴₉₁Pa
+- ²³⁴₉₂U
+- ²³⁰₉₀Th
+= Lần lượt phát α, β⁻, β⁻, α. Nhìn số khối và số proton là xếp được.
+
+23 B 112 an-toan
+Biện pháp này thuộc nguyên tắc nào?
+@ nhom
+> Xếp mỗi việc làm vào một trong ba nguyên tắc an toàn.
+- Dùng kẹp dài để cầm nguồn | Tăng khoảng cách
+- Tập trước động tác cho thạo rồi mới làm với nguồn thật | Giảm thời gian
+- Đặt nguồn trong bình chì | Che chắn
+- Đứng sau tường bê tông khi chụp X-quang | Che chắn
+- Hai người thay phiên nhau làm | Giảm thời gian
+- Lùi ra ngoài hàng rào cảnh báo | Tăng khoảng cách
+= Trong thực tế người ta dùng cả ba cùng lúc.
+
+24 H 114 nha-may
+Con số nào của nhà máy?
+@ ghep
+> Ghép mỗi con số với ý nghĩa trong một nhà máy điện hạt nhân thường gặp.
+- Khoảng 1 000 MW | Công suất điện của một tổ máy
+- Khoảng 35% | Hiệu suất
+- Hơn 300 °C | Nhiệt độ nước ra khỏi lò
+- 3% tới 5% | Tỉ lệ uranium-235 trong nhiên liệu
+- Khoảng 3 kg | Uranium-235 phân hạch mỗi ngày
+! Khối lượng của thanh điều khiển
+= Biết các con số cỡ này thì nhận ra ngay một đáp số vô lí.
+
+24 B 117 y-hoc
+Chụp để tìm hay chiếu để chữa?
+@ nhom
+> Việc nào để tìm bệnh, việc nào để chữa bệnh?
+- Chụp PET với fluorine-18 | Tìm bệnh
+- Chiếu tia γ từ cobalt-60 vào khối u | Chữa bệnh
+- Xạ hình xương với technetium-99m | Tìm bệnh
+- Uống iodine-131 liều cao | Chữa bệnh
+- Dao gamma chiếu khối u trong não | Chữa bệnh
+- Chụp tuyến giáp với iodine-123 | Tìm bệnh
+= Để tìm bệnh thì dùng lượng nhỏ, chu kì ngắn. Để chữa bệnh thì cần liều đủ mạnh, nhắm đúng chỗ.
+
+24 V 115 nha-may
+Đường đi của nhiên liệu
+@ xep
+> Xếp các chặng của nhiên liệu hạt nhân theo đúng thứ tự.
+- Khai thác quặng uranium
+- Làm giàu uranium-235
+- Ép thành viên, xếp vào ống
+- Phân hạch trong lò vài năm
+- Ngâm trong bể nước
+- Cất trong thùng khô hoặc hầm sâu
+= Sau khi ra khỏi lò, nhiên liệu nóng và phát tia mạnh nhất, nên bể nước là chặng không thể bỏ qua.
+
+25 H 119 van-dung
+Bài này cần công thức nào?
+@ ghep
+> Ghép mỗi câu hỏi với công thức cần dùng.
+- Còn lại bao nhiêu hạt sau 20 ngày? | N = N₀·2^(–t/T)
+- Một gam chất phát ra bao nhiêu tia mỗi giây? | H = λN
+- Hạt nhân này có bán kính bao nhiêu? | R = 1,2·10⁻¹⁵·A^(1/3)
+- Ghép các nucleon lại thì toả bao nhiêu? | E = Δm·c²
+- Mẫu nặng 2 g có bao nhiêu hạt? | N = (m/M)·N_A
+= Đọc xem đề hỏi đại lượng nào rồi mới chọn công thức.
+
+25 V 121 so-lieu
+Các bước đo chu kì bán rã
+@ xep
+> Xếp các bước theo đúng thứ tự.
+- Đo phông nền khi chưa có nguồn
+- Đặt nguồn, đếm xung đều đặn theo thời gian
+- Trừ phông nền khỏi mỗi số đếm
+- Vẽ đồ thị số đếm theo thời gian
+- Đọc thời gian để số đếm giảm một nửa ở vài chỗ
+- Lấy trung bình và ghi mức dao động
+= Quên bước đầu tiên thì chu kì tính ra luôn dài hơn thật.
+
+25 H 119 van-dung
+Đổi cho đúng rồi hãy tính
+@ ghep
+> Ghép hai cách viết của cùng một giá trị.
+- 5,0 MeV | 8,0·10⁻¹³ J
+- 2,0 mCi | 7,4·10⁷ Bq
+- 1 năm | 3,15·10⁷ s
+- 1 amu | 931,5 MeV
+- 3,6 fm | 3,6·10⁻¹⁵ m
+! 3,6·10⁻¹² m
+= Đổi sai đơn vị là lỗi hay gặp nhất trong các bài của chương.
