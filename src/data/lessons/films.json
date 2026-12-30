@@ -1,36 +1,36 @@
 {
   "B21": {
     "title": "Cú bật ngược",
-    "seconds": 221.77,
+    "seconds": 219.85,
     "checkpoints": {
-      "dithang": 67.54,
-      "batnguoc": 90.1,
-      "nucleon": 147.62,
-      "dongvi": 167.48
+      "dithang": 66.83,
+      "batnguoc": 89.02,
+      "nucleon": 146.02,
+      "dongvi": 164.8
     },
     "resume": {
-      "dithang": 70.54,
-      "batnguoc": 93.1,
-      "nucleon": 150.62,
-      "dongvi": 170.48
+      "dithang": 69.83,
+      "batnguoc": 92.02,
+      "nucleon": 149.02,
+      "dongvi": 167.8
     }
   },
   "B22": {
     "title": "Vụ mất trộm trên bàn cân",
-    "seconds": 222.7,
+    "seconds": 223.14,
     "checkpoints": {
-      "hutkhoi": 33.93,
-      "emc": 58.8,
-      "rieng": 103.23,
-      "phanhach": 150.64,
-      "mattroi": 182.87
+      "hutkhoi": 37.51,
+      "emc": 62.37,
+      "rieng": 106.04,
+      "phanhach": 152.56,
+      "mattroi": 183.78
     },
     "resume": {
-      "hutkhoi": 36.93,
-      "emc": 61.8,
-      "rieng": 106.23,
-      "phanhach": 153.64,
-      "mattroi": 185.87
+      "hutkhoi": 40.51,
+      "emc": 65.37,
+      "rieng": 109.04,
+      "phanhach": 155.56,
+      "mattroi": 186.78
     }
   },
   "B23": {
@@ -53,34 +53,34 @@
   },
   "B24": {
     "title": "Chuyến đi của Nơ",
-    "seconds": 187.53,
+    "seconds": 191.4,
     "checkpoints": {
-      "chuoi": 38.42,
-      "thanh": 72.52,
-      "danhdau": 111.02,
-      "chieuxa": 149.12
+      "chuoi": 37.46,
+      "thanh": 72.54,
+      "danhdau": 112.62,
+      "chieuxa": 152.62
     },
     "resume": {
-      "chuoi": 41.42,
-      "thanh": 75.52,
-      "danhdau": 114.02,
-      "chieuxa": 152.12
+      "chuoi": 40.46,
+      "thanh": 75.54,
+      "danhdau": 115.62,
+      "chieuxa": 155.62
     }
   },
   "B25": {
     "title": "Vụ án mẩu gỗ cổ",
-    "seconds": 148.54,
+    "seconds": 149.23,
     "checkpoints": {
-      "ngunglay": 39.51,
-      "motnua": 61.4,
-      "phong": 84.7,
-      "gioihan": 108.79
+      "ngunglay": 40.17,
+      "motnua": 61.53,
+      "phong": 84.75,
+      "gioihan": 108.87
     },
     "resume": {
-      "ngunglay": 42.51,
-      "motnua": 64.4,
-      "phong": 87.7,
-      "gioihan": 111.79
+      "ngunglay": 43.17,
+      "motnua": 64.53,
+      "phong": 87.75,
+      "gioihan": 111.87
     }
   }
 }

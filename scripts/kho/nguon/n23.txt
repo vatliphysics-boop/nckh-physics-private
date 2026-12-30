@@ -389,3 +389,266 @@ Chất X có chu kì bán rã 4 giây, chất Y có chu kì bán rã 1 600 năm.
 - Mẫu X nào cũng nguy hiểm hơn mẫu Y sau một ngày
 - Sau 4 giây, mẫu X phân rã hết toàn bộ
 = Chu kì ngắn nghĩa là phân rã nhanh. Sau một ngày mẫu X gần như không còn.
+
+H 107 chu-ki
+Theo đồ thị, chu kì bán rã của chất phóng xạ là
+~ do t (ngày) 0..30/5 | N (10⁹ hạt) 0..8/1 | mu 8 5
++ 5 ngày
+- 2,5 ngày
+- 15 ngày
+- 30 ngày
+= Từ 8 xuống 4 tỉ hạt mất 5 ngày, từ 4 xuống 2 tỉ hạt cũng mất 5 ngày.
+
+V 109 do-phong-xa
+Hai nguồn X và Y lúc đầu có độ phóng xạ bằng nhau. Sau 12 giờ, độ phóng xạ của Y gấp mấy lần của X?
+~ do t (giờ) 0..24/4 | H (kBq) 0..120/20 | X: mu 120 4 | Y: mu 120 12
++ 4 lần
+- 2 lần
+- 3 lần
+- 8 lần
+= Lúc 12 giờ, X còn 15 kBq, Y còn 60 kBq.
+
+H 107 chu-ki
+Đồ thị cho số hạt đã phân rã theo thời gian. Lúc đầu mẫu có khoảng
+~ do t (phút) 0..60/10 | số hạt đã phân rã (nghìn) 0..80/10 | tang 80 10
++ 80 nghìn hạt
+- 10 nghìn hạt
+- 40 nghìn hạt
+- 160 nghìn hạt
+= Đường cong tiến dần tới 80 nghìn: đó là lúc gần như mọi hạt đã phân rã.
+
+H 107 chu-ki
+Đường X là số hạt còn lại, đường Y là số hạt đã phân rã của cùng một mẫu. Hai đường cắt nhau lúc nào?
+~ do t (giờ) 0..12/2 | số hạt (triệu) 0..8/1 | X: mu 8 2 | Y: tang 8 2
++ Sau đúng một chu kì bán rã
+- Sau đúng hai chu kì bán rã
+- Khi mẫu phân rã hết
+- Ngay lúc bắt đầu đo
+= Khi số còn lại bằng số đã mất thì mỗi bên là một nửa.
+
+B 106 ba-tia
+Tia ở hàng giữa của hình là tia nào?
+~ hinh infographic-tia
++ Tia β
+- Tia α
+- Tia γ
+- Tia X
+= Qua được giấy mà bị nhôm chặn lại: tia β.
+
+H 105 tu-phat
+Hạt nhân trong hình đã tồn tại qua hai chu kì bán rã. Khả năng nó còn nguyên sau chu kì thứ ba là
+~ hinh song-lau
++ 50%
+- 0%
+- 12,5%
+- 25%
+= Hạt nhân không “già đi”. Ở mỗi chu kì, khả năng còn nguyên luôn là một nửa.
+
+B 107 chu-ki
+Thanh màu đỏ là số hạt lúc đầu. Thanh còn trống phải tô bao nhiêu phần?
+~ hinh phan-con-lai
++ Một phần tư
+- Một nửa
+- Ba phần tư
+- Không tô
+= Sau hai chu kì còn 1/2 × 1/2 = 1/4.
+
+H 105 ba-tia
+Trong cùng một từ trường, tia α và tia β⁻ lệch về hai phía ngược nhau, vì chúng
++ mang điện tích trái dấu
+- có tốc độ khác nhau
+- có khối lượng khác nhau
+- phát ra từ hai nguồn khác nhau
+= Chiều của lực từ đổi khi dấu điện tích đổi. Khối lượng và tốc độ chỉ làm lệch nhiều hay ít.
+
+V 106 ba-tia
+Tia α có tốc độ khoảng 2·10⁷ m/s, ánh sáng có tốc độ 3·10⁸ m/s. Tia α chậm hơn ánh sáng khoảng
++ 15 lần
+- 1,5 lần
+- 150 lần
+- 1 500 lần
+= 3·10⁸ : 2·10⁷ = 15.
+
+H 106 ba-tia
+Tia α chỉ đi được vài xentimét trong không khí, vì nó
++ mất dần năng lượng khi ion hoá không khí
+- nặng nên bị trọng lực kéo ngay xuống đất
+- biến thành tia γ sau khi rời khỏi nguồn
+- bị phân tử không khí đẩy ngược trở về
+= Mỗi lần ion hoá một phân tử, hạt α mất một chút năng lượng, tới lúc dừng hẳn.
+
+H 107 ba-tia
+Khi một hạt nhân phát tia γ, đại lượng nào của nó giảm?
++ Năng lượng
+- Số proton
+- Số neutron
+- Số khối
+= Hạt nhân chuyển từ mức năng lượng cao xuống mức thấp hơn, thành phần không đổi.
+
+V 106 ba-tia
+Hạt nhân có quá nhiều neutron so với proton thường phân rã theo kiểu
++ β⁻
+- β⁺
+- α
+- γ
+= Phân rã β⁻ biến một neutron thành proton, nhờ vậy tỉ lệ neutron giảm bớt.
+
+H 106 ba-tia
+Carbon-11 dùng để chụp PET. Khi phát positron, nó biến thành
++ ¹¹₅B
+- ¹¹₇N
+- ¹⁰₆C
+- ⁷₄Be
+= Phân rã β⁺: Z giảm 1, A không đổi.
+
+H 106 ba-tia
+Sau một phân rã β⁻, số neutron trong hạt nhân
++ giảm 1
+- tăng 1
+- giảm 2
+- không đổi
+= Một neutron đã biến thành proton, nên bớt đi một neutron.
+
+B 108 tu-phat
+Dãy nào gồm toàn đồng vị phóng xạ?
++ Carbon-14, iodine-131, cobalt-60
+- Carbon-12, iodine-131, cobalt-60
+- Carbon-14, oxygen-16, radium-226
+- Sodium-23, uranium-238, carbon-14
+= Carbon-12, oxygen-16 và sodium-23 là các đồng vị bền.
+
+B 105 do-phong-xa
+Máy đếm Geiger–Müller kêu một tiếng “tách” khi
++ một tia làm ion hoá khí trong ống
+- thành kim loại của ống nóng lên
+- một nguyên tử trong ống phân hạch
+- nguồn vừa phân rã hết một nửa
+= Khí bị ion hoá dẫn điện trong khoảnh khắc, tạo một xung được đổi thành âm thanh.
+
+H 105 tu-phat
+Một mẫu có 1 000 000 hạt nhân. Sau đúng một chu kì bán rã, đo được 500 312 hạt còn lại. Kết quả này
++ bình thường, vì phân rã là ngẫu nhiên
+- sai, vì phải còn đúng 500 000 hạt
+- cho thấy chu kì bán rã đã thay đổi
+- cho thấy một số hạt được sinh thêm
+= Lệch 312 trên một triệu là rất nhỏ. Mẫu càng lớn thì tỉ lệ càng sát một nửa.
+
+H 108 do-phong-xa
+Muốn có ngay một nguồn mạnh gấp đôi, cùng loại đồng vị, ta phải
++ lấy lượng chất nhiều gấp đôi
+- đun nóng nguồn lên gấp đôi
+- nén nguồn nhỏ lại một nửa
+- chờ thêm một chu kì bán rã
+= H = λN, λ không đổi được nên phải tăng N.
+
+V 108 do-phong-xa
+Một gam radium-226 có độ phóng xạ 3,7·10¹⁰ Bq. Mười miligam radium-226 có độ phóng xạ
++ 3,7·10⁸ Bq
+- 3,7·10⁷ Bq
+- 3,7·10⁹ Bq
+- 3,7·10¹² Bq
+= 10 mg bằng một phần trăm gam nên độ phóng xạ cũng bằng một phần trăm.
+
+H 108 do-phong-xa
+Trong cơ thể một người lớn có khoảng 8 000 Bq từ potassium-40 và carbon-14. Con số này nghĩa là
++ mỗi giây có khoảng 8 000 hạt nhân phân rã
+- cả người chỉ có 8 000 hạt nhân phóng xạ
+- sau 8 000 giây thì hết hẳn phóng xạ
+- người ấy đã bị nhiễm phóng xạ nặng
+= Ai cũng có mức phóng xạ tự nhiên này. Số hạt nhân phóng xạ thì nhiều hơn 8 000 rất nhiều lần.
+
+V 109 do-phong-xa
+Hai nguồn có cùng độ phóng xạ. Chu kì bán rã của X gấp 5 lần của Y. Số hạt nhân phóng xạ của X
++ gấp 5 lần của Y
+- gấp 25 lần của Y
+- bằng của Y
+- bằng 1/5 của Y
+= N = H/λ = H·T/ln2. Cùng H thì N tỉ lệ với T.
+
+V 107 chu-ki
+Caesium-137 có chu kì bán rã 30 năm. Muốn còn khoảng 10% thì phải chờ
++ 100 năm
+- 30 năm
+- 60 năm
+- 300 năm
+= t = 30 × log₂10 ≈ 30 × 3,32 ≈ 100 năm.
+
+H 109 c14
+Carbon-14 luôn phân rã mà lượng của nó trong khí quyển gần như không đổi, vì
++ tia vũ trụ không ngừng tạo ra carbon-14 mới
+- carbon-14 trong không khí không phân rã được
+- carbon-12 dần dần biến thành carbon-14
+- cây xanh tự sinh ra carbon-14 khi quang hợp
+= Lượng sinh ra cân bằng với lượng mất đi.
+
+V 110 c14
+Một mẩu xương có tỉ lệ ¹⁴C bằng 70,7% so với sinh vật đang sống. Chu kì bán rã 5 730 năm. Mẩu xương khoảng
++ 2 865 năm tuổi
+- 1 680 năm tuổi
+- 4 050 năm tuổi
+- 5 730 năm tuổi
+= 0,707 = 1/√2 = 2^(–1/2) nên mới qua nửa chu kì.
+
+V 110 c14
+Mẩu gỗ cổ có nấm mốc mới mọc mà quên làm sạch trước khi đo carbon-14. Tuổi đo được sẽ
++ trẻ hơn tuổi thật
+- già hơn tuổi thật
+- đúng bằng tuổi thật
+- không đo được
+= Nấm mốc mang carbon-14 mới, làm tỉ lệ đo được cao hơn thật.
+
+H 112 an-toan
+So với liều hấp thụ, liều hiệu dụng còn tính thêm
++ loại tia và bộ phận bị chiếu
+- cân nặng và chiều cao của người
+- nhiệt độ của nguồn phóng xạ
+- tuổi của chất phóng xạ
+= Liều hiệu dụng bằng liều hấp thụ nhân với trọng số, đơn vị là sievert.
+
+B 112 an-toan
+Cùng liều hấp thụ, tia α gây hại cho cơ thể gấp khoảng 20 lần tia γ. Trong sách giáo khoa, con số 20 gọi là
++ trọng số bức xạ
+- hằng số phóng xạ
+- hệ số nhân neutron
+- số khối của tia α
+= Với toàn cơ thể, trọng số bằng 1 cho tia γ và tia β, bằng 20 cho tia α.
+
+V 113 an-toan
+Chụp X-quang phổi một lần nhận khoảng 0,1 mSv. Phông tự nhiên khoảng 2,4 mSv mỗi năm. Liều một lần chụp bằng phông tự nhiên của khoảng
++ 15 ngày
+- 1 ngày
+- 100 ngày
+- 1 năm
+= 0,1 : 2,4 × 365 ≈ 15 ngày.
+
+V 112 an-toan
+Đứng cách nguồn 2 m trong 10 phút, hay cách nguồn 4 m trong 40 phút thì nhận liều lớn hơn?
++ Hai trường hợp như nhau
+- Cách 2 m trong 10 phút
+- Cách 4 m trong 40 phút
+- Không so sánh được
+= Xa gấp đôi thì liều mỗi phút giảm 4 lần, nhưng đứng lâu gấp 4 lần.
+
+B 112 an-toan
+Phòng điều khiển máy X-quang có cửa sổ bằng kính pha chì để
++ nhìn được mà vẫn cản bớt tia
+- làm tấm phim chụp rõ nét hơn
+- giữ cho phòng luôn mát mẻ
+- phóng to hình của người bệnh
+= Chì làm kính cản tia tốt hơn kính thường mà vẫn trong suốt.
+
+V 107 chu-ki
+Lúc đầu hòn đá chỉ có hạt nhân mẹ. Khi số hạt nhân con bằng số hạt nhân mẹ thì đã qua
++ 1 chu kì bán rã
+- nửa chu kì bán rã
+- 2 chu kì bán rã
+- 4 chu kì bán rã
+= Mỗi hạt nhân mẹ mất đi thành một hạt nhân con, nên một nửa đã phân rã.
+
+H 104 tu-phat
+Khi quặng uranium được chuyển từ hầm mỏ lạnh lên lò nung nóng đỏ, số tia phóng ra mỗi giây
++ vẫn như trước
+- tăng theo nhiệt độ
+- giảm theo nhiệt độ
+- mất hẳn khi quặng chảy
+= Nhiệt độ của lò chỉ làm electron và nguyên tử chuyển động mạnh hơn, không chạm tới hạt nhân.

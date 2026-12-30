@@ -190,7 +190,7 @@ Ba cánh màu gì?
 23 H 111 an-toan
 Ánh sáng xanh trong đống phế liệu
 @ 1987
-> Ở Goiânia, Brazil, hai người nhặt phế liệu tháo một máy xạ trị bị bỏ lại trong bệnh viện cũ và cạy vỏ nguồn cesium-137. Bột bên trong phát sáng xanh trong tối, họ chia cho người thân làm quà. Bốn người chết, hơn một trăm nghìn người phải đi kiểm tra.
+> Ở Goiânia, Brazil, hai người nhặt phế liệu tháo một máy xạ trị bị bỏ lại trong bệnh viện cũ và cạy vỏ nguồn caesium-137. Bột bên trong phát sáng xanh trong tối, họ chia cho người thân làm quà. Bốn người chết, hơn một trăm nghìn người phải đi kiểm tra.
 ? Kể ba việc mà nếu làm đúng thì tai nạn đã không xảy ra.
 = Bệnh viện phải bàn giao nguồn; nguồn phải có biển báo và được khoá; người nhặt được vật lạ phải báo cơ quan chức năng thay vì tự mở.
 

@@ -117,7 +117,7 @@ export function boSoLieu() {
       ["Tính tuổi từng hiện vật, lấy T = 5 730 năm.", "Xếp từ cũ tới mới.", "Nếu tỉ lệ đo sai 0,01 thì tuổi hạt lúa sai khoảng bao nhiêu năm?"],
       [vat.map(([t, p]) => `${t}: ${vn(Math.round(-5730 * Math.log2(p) / 10) * 10)} năm`).join("; ") + ".", [...vat].sort((a, b) => a[1] - b[1]).map(x => x[0].toLowerCase()).join(", ") + ".", `Khoảng ${vn(Math.round(5730 / Math.LN2 * .01 / .55 / 10) * 10)} năm.`])); }
   { const r = xucXac("tấm chì"), hvl = .65, hang = Array.from({ length: 9 }, (_, i) => { const d = i * .3; return [Number(d.toFixed(1)), dem(r, nuaDoi(1800, d, hvl))]; }), k = khopT(hang.map(([x, y]) => [x, y]));
-    ra.push(mon(23, "V", 112, "an-toan", "Tấm chì dày bao nhiêu thì đủ?", "Số liệu mô hình cho tia γ của cesium-137 đi qua chì, có dao động ngẫu nhiên. Đã trừ phông nền.", ["Bề dày chì (cm)", "Số đếm (xung mỗi 10 giây)"], hang,
+    ra.push(mon(23, "V", 112, "an-toan", "Tấm chì dày bao nhiêu thì đủ?", "Số liệu mô hình cho tia γ của caesium-137 đi qua chì, có dao động ngẫu nhiên. Đã trừ phông nền.", ["Bề dày chì (cm)", "Số đếm (xung mỗi 10 giây)"], hang,
       ["Bề dày nào làm số đếm còn một nửa?", "Cần dày bao nhiêu để chỉ còn 1/16?", "Có bề dày nào chặn hết hoàn toàn không?"],
       [`Khoảng ${vn(k, 2)} cm.`, `Bốn lần bề dày ấy, khoảng ${vn(4 * k, 1)} cm.`, "Không. Mỗi lớp chỉ giảm theo một tỉ lệ, nên người ta chọn bề dày đủ để dưới mức cho phép."], { x: 0, y: 1, kieu: "diem" })); }
   { const d = [.5, 1, 1.5, 2, 3, 4], h = x => 48 / x ** 2;
