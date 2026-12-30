@@ -157,31 +157,31 @@
   },
   "B25": {
     "title": "Bài giảng 3D bài 25: Ba ổ khoá hạt nhân",
-    "seconds": 131.96,
+    "seconds": 141.13,
     "parts": [
       {
-        "name": "Ổ khoá 1: sắt-56",
-        "at": 10.58
+        "name": "Ổ khoá 1: năng lượng liên kết",
+        "at": 10.22
       },
       {
-        "name": "Ổ khoá 2: iodine-131",
-        "at": 40.38
+        "name": "Ổ khoá 2: độ phóng xạ",
+        "at": 42.24
       },
       {
         "name": "Ổ khoá 3: một gam uranium",
-        "at": 66.61
+        "at": 71.52
       },
       {
         "name": "Một lối đi cho mọi bài",
-        "at": 84.82
+        "at": 90.26
       },
       {
         "name": "Đến lượt em",
-        "at": 93.09
+        "at": 99.7
       },
       {
         "name": "Chốt lại",
-        "at": 118.95
+        "at": 128.28
       }
     ]
   }
