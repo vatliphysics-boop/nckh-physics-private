@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { rng } from "../../../../scripts/phim-hoat-hinh/khoi.mjs";
 import { catLop, cau, hatNhan, hatSang, hop, khoi, khoiHat, khuan, kinh, loiLo, mangVang, mo_, nangRieng, nhom, nhua, nuiLienKet, phat, quang, songGamma, tanXa, thanhLong, tru, xA, yE } from "../../../../scripts/phim-3d/do-vat.mjs";
 import { THREE, V } from "../../../../scripts/phim-3d/goc.mjs";
 import lesson from "@/components/lesson/lesson.module.css";
 import styles from "@/components/lesson/sims/sims.module.css";
 import { vn } from "@/lib/library/items";
-import { bend, DOSE, doseAt, HEAD_ON, hitsAt, ISOTOPES, kOf, nextPower, PEAKS, shadow, survive, thickness } from "@/lib/library/space";
+import { bend, DOSE, doseAt, HEAD_ON, hitsAt, ISOTOPES, kOf, leftOf, nextPower, PEAKS, shadow, survive, thickness } from "@/lib/library/space";
 import { SpaceStage, type Build, type Point3, type Tag, type View } from "./SpaceStage";
 
 const floor = (scene: THREE.Scene, y = 0, a = .22) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: a, color: "#0e2f57" })); m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; scene.add(m); };
@@ -60,8 +59,6 @@ export function Core3D() {
 type CubeState = { tau: number; seed: number };
 const CUBE_VIEW: View = { from: [4.6, 3.4, 7], at: [0, -.1, 0] };
 const buildCube: Build<CubeState> = scene => { let seed = -1, cube: ReturnType<typeof khoiHat> | null = null, was = -1; return { step(t, dt, state) { if (state.seed !== seed) { if (cube) scene.remove(cube); seed = state.seed; cube = khoiHat(10, .34, seed); was = -1; scene.add(cube); } if (state.tau !== was) { was = state.tau; cube!.dat(was); } cube!.rotation.y = t * .1; } }; };
-/** Đếm số hạt còn lại của khối mang số seed. Cùng cách gieo với khối đang vẽ nên hai con số luôn khớp nhau. */
-const leftOf = (seed: number, tau: number) => { const r = rng(seed); return Array.from({ length: 1000 }, () => -Math.log2(1 - r())).filter(x => x > tau).length; };
 export function Cube3D() {
   const [seed, setSeed] = useState(41), [tau, setTau] = useState(0), [run, setRun] = useState(false), [which, setWhich] = useState(0), [rows, setRows] = useState<number[]>([]), iso = ISOTOPES[which], left = leftOf(seed, tau), time = tau * iso.T;
   useEffect(() => { if (!run) return; const id = setInterval(() => setTau(x => Math.min(5, Math.round((x + .05) * 100) / 100)), 90); return () => clearInterval(id); }, [run]);

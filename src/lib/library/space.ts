@@ -1,4 +1,5 @@
 /** Phép tính của các mô hình 3D xoay được. Phần hình nằm ở src/components/library/sims/Space.tsx. */
+import { rng } from "../../../scripts/phim-hoat-hinh/khoi.mjs";
 
 /* ---------- Lõi lò: hệ số nhân neutron đổi theo độ hạ của thanh điều khiển ---------- */
 /** rod: 0 là kéo hết lên, 1 là hạ hết xuống. Ở 0,5 thì mỗi phân hạch gây ra đúng một phân hạch tiếp theo. */
@@ -31,6 +32,8 @@ export const DOSE = { min: .4, max: 1 } as const;
 export const survive = (dose: number) => 10 ** (-dose / .3);
 
 /* ---------- Khối một nghìn hạt ---------- */
+/** Số hạt còn lại sau tau chu kì của khối mang số seed. Cùng cách gieo với khối đang vẽ nên số đếm luôn khớp với hình. */
+export const leftOf = (seed: number, tau: number) => { const r = rng(seed); return Array.from({ length: 1000 }, () => -Math.log2(1 - r())).filter(x => x > tau).length; };
 export const ISOTOPES = [{ id: "I131", name: "iodine-131", T: 8, unit: "ngày" }, { id: "Tc99m", name: "technetium-99m", T: 6, unit: "giờ" }, { id: "Co60", name: "cobalt-60", T: 5.27, unit: "năm" }, { id: "C14", name: "carbon-14", T: 5730, unit: "năm" }] as const;
 
 /** Vài hạt nhân để đứng lên dãy núi năng lượng liên kết riêng. */

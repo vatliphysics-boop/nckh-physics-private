@@ -1,5 +1,5 @@
 /** Kế hoạch bài dạy bài 23. Hiện tượng phóng xạ, 2 tiết. Các hoạt động theo Bảng 3 của giảng viên hướng dẫn. */
-import { daiGiang, daiPhim, giaoAn, mucDuDoan, mucNhanh, mucQuiz, phieuDanDo, phieuHocTap, phutPhim, TRO_LI, tuDanhGia } from "./khuon.mjs";
+import { haiGiang, daiPhim, giaoAn, mucDuDoan, mucNhanh, mucQuiz, phieuDanDo, phieuHocTap, phutPhim, TRO_LI, tuDanhGia } from "./khuon.mjs";
 
 export const meta = { file: "giao-an-bai-23-hien-tuong-phong-xa.docx", footer: "Kế hoạch bài dạy. Bài 23: Hiện tượng phóng xạ", titleText: "Kế hoạch bài dạy bài 23: Hiện tượng phóng xạ" };
 /** Phiếu học tập của bài. Giáo án và bản in trong phụ lục cùng lấy từ đây. */
@@ -54,7 +54,7 @@ export const bai = {
   hinh: ["Phim “Bí mật trong ngăn kéo”, dừng lại để hỏi", "Mẫu 800 hạt nhân đang phân rã", "Đồ thị phân rã và vạch đọc chu kì bán rã"],
   gv: ["Bài học số “Bài 23” trên web của đề tài; GV tạo link lớp ở mục Giáo viên và gửi HS qua Zalo.",
     `Trước giờ học: video “Bí mật trong ngăn kéo” (${daiPhim("B23")}, 5 câu hỏi nhúng); mô phỏng phân rã α, β, kèm PhET Alpha Decay và Beta Decay; quiz 6 câu.`,
-    "Trong giờ học: mô phỏng mẫu 1 hạt, 10 hạt, 800 hạt; công cụ lập đồ thị; bộ 12 thẻ α, β, γ; máy chiếu; PHT số 1, 2, 3.", `Sau giờ học: quiz phân nhánh, infographic, phiếu phản tư; bài giảng có lời (${daiGiang("B23")}) để ôn lại, không bắt buộc.`, TRO_LI,
+    "Trong giờ học: mô phỏng mẫu 1 hạt, 10 hạt, 800 hạt; công cụ lập đồ thị; bộ 12 thẻ α, β, γ; máy chiếu; PHT số 1, 2, 3.", `Sau giờ học: quiz phân nhánh, infographic, phiếu phản tư; ${haiGiang("B23")}.`, TRO_LI,
     "Dự phòng khi thiếu máy hoặc mất mạng: đồng xu (mặt ngửa là đã phân rã) thay mô phỏng; bảng số liệu của mười nhóm in sẵn."],
   hs: ["Hoàn thành Phiếu dặn dò trước khi đến lớp.", "SGK, máy tính cầm tay; điện thoại hoặc máy tính, hai HS dùng chung một máy."],
   tiet: ["Từ dữ liệu đến quy luật phân rã", "Vận dụng định luật phóng xạ và an toàn phóng xạ"],

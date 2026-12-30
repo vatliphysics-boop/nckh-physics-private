@@ -1,5 +1,5 @@
 /** Kế hoạch bài dạy bài 21. Cấu trúc hạt nhân, 2 tiết. */
-import { daiGiang, daiPhim, giaoAn, mucDuDoan, mucNhanh, mucQuiz, phieuDanDo, phieuHocTap, phutPhim, TRO_LI, tuDanhGia } from "./khuon.mjs";
+import { haiGiang, daiPhim, giaoAn, mucDuDoan, mucNhanh, mucQuiz, phieuDanDo, phieuHocTap, phutPhim, TRO_LI, tuDanhGia } from "./khuon.mjs";
 
 export const meta = { file: "giao-an-bai-21-cau-truc-hat-nhan.docx", footer: "Kế hoạch bài dạy. Bài 21: Cấu trúc hạt nhân", titleText: "Kế hoạch bài dạy bài 21: Cấu trúc hạt nhân" };
 /** Phiếu học tập của bài. Giáo án và bản in trong phụ lục cùng lấy từ đây. */
@@ -48,7 +48,7 @@ export const bai = {
   phamChat: ["Trung thực: ghi nhận chỗ số liệu không khớp với công thức, không sửa số cho phù hợp (hoạt động 2.3).", "Chăm chỉ: hoàn thành nhiệm vụ tự học trước và sau giờ học (pha 1, pha 3)."],
   hinh: ["Phim “Cú bật ngược”, dừng lại để hỏi", "Mô phỏng bắn hạt α vào hạt nhân vàng", "Công cụ dựng hạt nhân từ proton và neutron"],
   gv: ["Bài học số “Bài 21” trên web của đề tài; GV tạo link lớp ở mục Giáo viên và gửi HS qua Zalo.", `Trước giờ học: video “Cú bật ngược” (${daiPhim("B21")}, 4 câu hỏi nhúng); mô phỏng tán xạ hạt α, kèm PhET Rutherford Scattering; quiz 6 câu.`,
-    "Trong giờ học: công cụ dựng hạt nhân, kèm PhET Build a Nucleus; bộ 9 thẻ đồng vị; máy chiếu; PHT số 1, 2.", `Sau giờ học: quiz phân nhánh, dòng thời gian tìm ra hạt nhân, phiếu phản tư; bài giảng có lời (${daiGiang("B21")}) để ôn lại, không bắt buộc.`, TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: hạt đậu hai màu thay công cụ dựng hạt nhân; hộp giấy úp kín một vật và viên bi để minh hoạ cách tìm hiểu một vật không nhìn thấy."],
+    "Trong giờ học: công cụ dựng hạt nhân, kèm PhET Build a Nucleus; bộ 9 thẻ đồng vị; máy chiếu; PHT số 1, 2.", `Sau giờ học: quiz phân nhánh, dòng thời gian tìm ra hạt nhân, phiếu phản tư; ${haiGiang("B21")}.`, TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: hạt đậu hai màu thay công cụ dựng hạt nhân; hộp giấy úp kín một vật và viên bi để minh hoạ cách tìm hiểu một vật không nhìn thấy."],
   hs: ["Hoàn thành Phiếu dặn dò trước khi đến lớp.", "SGK, máy tính cầm tay; điện thoại hoặc máy tính, hai HS dùng chung một máy."],
   tiet: ["Bằng chứng về hạt nhân và kích thước hạt nhân", "Kí hiệu hạt nhân và đồng vị"],
   hoatDong: [
