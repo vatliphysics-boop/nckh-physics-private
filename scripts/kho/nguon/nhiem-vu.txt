@@ -141,3 +141,99 @@ Bộ đề do học sinh soạn
 - Biến lỗi đó thành một phương án sai trong câu hỏi.
 - Đổi đề cho nhóm khác làm thử, sửa câu gây hiểu nhầm.
 = Chấm chất lượng phương án sai: phải giống một lỗi thật, không phải câu bịa cho đủ.
+
+21 H 95 dong-vi
+Hồ sơ một nguyên tố
+> Một trang A4 hoặc một bản trình chiếu 3 trang: các đồng vị của nguyên tố em chọn, tỉ lệ trong tự nhiên, một ứng dụng của mỗi đồng vị.
+- Mỗi nhóm bốc thăm một nguyên tố: hydrogen, carbon, oxygen, potassium, cobalt, iodine, uranium.
+- Tìm số proton, số neutron, đồng vị nào bền, đồng vị nào phóng xạ, dùng làm gì.
+- Tính lại khối lượng trung bình từ tỉ lệ rồi so với bảng tuần hoàn. Ghi nguồn số liệu.
+= Chấm số liệu đúng và có nguồn, phép tính khối lượng trung bình, cách trình bày để bạn khác đọc là hiểu.
+
+21 V 92 mo-hinh
+Phiên họp năm 1911
+> Vở kịch 5 phút: Rutherford trình bày mô hình mới trước các nhà khoa học còn tin mô hình của Thomson.
+- Phân vai: Rutherford, Geiger, Marsden, hai người phản đối, một người dẫn chuyện.
+- Mỗi bên chuẩn bị ba lí lẽ, lí lẽ nào cũng phải dựa vào số liệu thí nghiệm.
+- Diễn, sau đó lớp bỏ phiếu: lí lẽ nào thuyết phục nhất?
+= Chấm bằng chứng đúng với thí nghiệm và cách trả lời câu hỏi khó, không chấm phục trang.
+
+22 H 102 phan-hach
+Bảng điều khiển lò phản ứng bằng bìa
+> Một mô hình bằng bìa có thanh trượt “thanh điều khiển” và kim chỉ hệ số k, kèm bảng hướng dẫn ba trạng thái.
+- Vẽ mặt cắt lò: thanh nhiên liệu, chất làm chậm, thanh điều khiển, nước làm mát.
+- Gắn thanh trượt sao cho kéo lên thì kim chỉ k tăng, thả xuống thì k giảm.
+- Viết cách xử lí cho ba tình huống: k nhỏ hơn 1, bằng 1, lớn hơn 1.
+= Chấm mối liên hệ đúng giữa vị trí thanh và k, giải thích được vì sao, và tình huống khẩn cấp xử lí đúng.
+
+22 V 99 hut-khoi
+Bảng tính năng lượng liên kết
+> Một bảng tính điện tử: nhập Z, A, khối lượng hạt nhân thì ra độ hụt khối, năng lượng liên kết và năng lượng liên kết riêng.
+- Lập công thức cho từng cột, thử với hạt nhân ⁴₂He.
+- Nhập ít nhất 12 hạt nhân từ nhẹ tới nặng lấy trong thẻ hạt nhân của kho.
+- Vẽ đồ thị, đánh dấu ba hạt nhân bền vững nhất trong bảng.
+= Chấm công thức đúng, đơn vị rõ, đồ thị có tên trục, và nhận xét được vùng nào bền vững nhất.
+
+22 H 103 tong-hop
+Cuộc đời một ngôi sao trong sáu khung tranh
+> Truyện tranh sáu khung kể từ đám khí hydrogen tới khi ngôi sao kết thúc, mỗi khung có một phương trình hoặc một con số.
+- Chọn ngôi sao: giống Mặt Trời hoặc nặng gấp 20 lần.
+- Tìm xem ở mỗi giai đoạn hạt nhân nào tổng hợp với nhau.
+- Vẽ và viết lời, đổi bài với nhóm khác để kiểm tra phương trình.
+= Chấm trình tự đúng, phương trình cân bằng, giải thích được vì sao dừng ở sắt hoặc ở carbon.
+
+23 H 113 an-toan
+Bản đồ phông phóng xạ của trường
+> Sơ đồ trường có ghi số đo ở ít nhất sáu chỗ, kèm nhận xét. Dùng máy đếm nếu mượn được, nếu không thì dùng bộ số liệu mô hình trong kho.
+- Chọn sáu chỗ: sân cỏ, hành lang, phòng kín, gần tường đá, tầng cao, tầng hầm hoặc nhà kho.
+- Mỗi chỗ đếm ba lần, mỗi lần một phút, tính trung bình.
+- Tô màu theo số đo, viết ba câu giải thích chỗ cao, chỗ thấp.
+= Chấm cách đo lặp lại, so sánh có tính tới dao động ngẫu nhiên, không vội kết luận nơi nào nguy hiểm.
+
+23 V 107 chu-ki
+Chương trình gieo hạt nhân
+> Một đoạn chương trình ngắn hoặc bảng tính mô phỏng 1 000 hạt nhân, mỗi bước có xác suất phân rã p, vẽ ra đồ thị.
+- Viết các bước bằng lời: lặp lại, gieo số ngẫu nhiên, đếm số còn lại.
+- Chạy với p = 0,5 và p = 0,1; chạy ba lần cho mỗi giá trị.
+- So chu kì bán rã đọc trên đồ thị với giá trị tính từ công thức.
+= Chấm chương trình chạy đúng, đồ thị đủ tên trục, giải thích được vì sao mỗi lần chạy ra kết quả hơi khác nhau. Kết quả phải ghi rõ là số liệu mô phỏng.
+
+24 H 117 y-hoc
+Tờ gấp cho người bệnh sắp chụp
+> Tờ gấp ba mặt giải thích một loại chụp hoặc điều trị có dùng phóng xạ, viết cho người bệnh lớn tuổi.
+- Chọn một: chụp PET, chụp tuyến giáp, xạ trị, uống iodine-131.
+- Viết câu trả lời cho năm câu người bệnh hay hỏi: có đau không, mất bao lâu, có ảnh hưởng người nhà không, cần chuẩn bị gì, khi nào gọi bác sĩ.
+- Đưa cho một người lớn trong nhà đọc thử, sửa lại chỗ họ không hiểu.
+= Chấm đúng kiến thức, không gây sợ hãi, chữ to, câu ngắn. Ghi lại ý kiến của người đọc thử.
+
+24 V 115 nha-may
+Nhật kí một viên nhiên liệu
+> Bài kể 300 chữ theo lời một viên nhiên liệu uranium, từ lúc nằm trong quặng tới lúc vào kho chôn, kèm dòng thời gian.
+- Tìm hiểu các chặng: khai thác, làm giàu, ép viên, vào lò, bể nước, thùng khô, kho sâu.
+- Mỗi chặng ghi thời gian và một con số.
+- Đọc cho lớp nghe, lớp bắt lỗi kiến thức.
+= Chấm đủ chặng, con số hợp lí, nói rõ lúc nào viên nhiên liệu nóng và phát tia mạnh nhất.
+
+24 H 118 on-chuong
+Triển lãm “Hạt nhân quanh ta”
+> Mười tấm thẻ treo ở hành lang, mỗi tấm giới thiệu một ứng dụng: hình, đồng vị, vì sao chọn đồng vị ấy, mặt cần lưu ý.
+- Mỗi cặp nhận một ứng dụng, không trùng nhau.
+- Viết tối đa 60 chữ mỗi thẻ, có một câu hỏi cho người xem.
+- Mời lớp khác tới xem, ghi lại ba câu hỏi được hỏi nhiều nhất.
+= Chấm lí do chọn đồng vị, nêu đủ cả lợi ích và rủi ro, trả lời được câu hỏi của người xem.
+
+25 V 119 on-chuong
+Thẻ công thức của riêng em
+> Bộ 8 thẻ nhỏ, mỗi thẻ một công thức của chương: mặt trước là công thức, mặt sau là ý nghĩa từng kí hiệu, đơn vị, một ví dụ và một lỗi hay mắc.
+- Tự chọn 8 công thức quan trọng nhất, giải thích vì sao chọn.
+- Viết ví dụ bằng số của mình, không chép trong sách.
+- Đổi thẻ với bạn, làm thử ví dụ của nhau, sửa chỗ sai.
+= Chấm đơn vị đúng, ví dụ tính đúng, lỗi hay mắc là lỗi thật đã gặp.
+
+25 H 122 van-dung
+Phóng sự ba phút
+> Đoạn phim ba phút quay bằng điện thoại về một nơi có dùng tia phóng xạ hoặc bị hiểu lầm là có phóng xạ.
+- Viết kịch bản: câu hỏi mở đầu, ba thông tin chính, một câu kết.
+- Xin phép trước khi quay người và nơi làm việc. Không lại gần khu vực có biển cảnh báo.
+- Chiếu cho lớp xem, cả lớp kiểm tra từng thông tin.
+= Chấm thông tin đúng, có nguồn, có phép quay, giọng kể rõ ràng.

@@ -163,3 +163,121 @@ Vẽ đồ thị bằng điện thoại
 - Đọc hệ số trong phương trình, suy ra chu kì bán rã.
 ? Đường xu hướng hàm mũ cho chu kì bao nhiêu? Vì sao khác với đọc ở đoạn đầu đồ thị?
 = Đường xu hướng qua mọi điểm cho chu kì khoảng 90 s, vì các điểm cuối bị phông nền kéo lên. Chỉ dùng các điểm đầu thì được khoảng 40 s.
+
+21 H 92 tan-xa
+Đo đồng xu mà không dùng thước
+* Tờ giấy A4, 10 đồng xu hoặc 10 cúc áo tròn giống nhau, một nắm hạt đậu xanh, bút.
+- Đặt 10 đồng xu rải rác trên giấy, không để chồng lên nhau.
+- Thả từng hạt đậu từ độ cao khoảng 50 cm, không ngắm. Đếm số hạt rơi trúng giấy và số hạt chạm đồng xu trước khi nảy đi, làm khoảng 100 hạt.
+- Tính tỉ lệ trúng, nhân với diện tích tờ giấy rồi chia cho 10 để ra diện tích một đồng xu.
+- Đo lại đồng xu bằng thước để so sánh.
+? Không nhìn thấy hạt nhân, Rutherford làm sao biết nó nhỏ cỡ nào? Muốn kết quả chính xác hơn thì phải làm gì?
+= Tỉ lệ trúng cho biết vật chắn chiếm bao nhiêu phần diện tích. Ít hạt α bật ngược thì hạt nhân phải rất nhỏ. Thả càng nhiều hạt thì kết quả càng sát.
+
+21 B 94 kich-thuoc
+Cắt giấy tới nguyên tử
+* Dải giấy dài 28 cm, kéo, thước, máy tính cầm tay.
+- Cắt đôi dải giấy, giữ lại một nửa, cắt tiếp. Đếm số lần cắt được bằng tay.
+- Mỗi lần cắt, ghi chiều dài còn lại và một vật có cỡ ấy.
+- Dùng máy tính chia tiếp cho 2 tới khi còn 10⁻¹⁰ m, rồi tới 10⁻¹⁴ m.
+? Tay em dừng ở lần cắt thứ mấy? Phải cắt bao nhiêu lần mới tới nguyên tử, tới hạt nhân?
+= Tay thường dừng ở lần thứ 7 đến 9, lúc mẩu giấy còn vài milimét tới nửa milimét. Tới nguyên tử cần khoảng 31 lần, tới hạt nhân khoảng 45 lần.
+
+21 H 93 cau-tao
+Cân một hạt gạo
+* Cân nhà bếp chính xác tới 1 g, một bát gạo, giấy ghi.
+- Đặt một hạt gạo lên cân, ghi số chỉ.
+- Đếm 500 hạt, cân cả nắm rồi chia cho 500.
+- Đổi vai: nhóm khác đếm 200 hạt, so hai kết quả.
+? Cân không thấy một hạt gạo mà em vẫn biết nó nặng bao nhiêu. Người ta biết khối lượng một nguyên tử bằng cách tương tự ra sao?
+= Một hạt gạo nặng khoảng 0,02 g. Cân 12 g carbon-12 rồi chia cho 6,02·10²³ là ra khối lượng một nguyên tử. Cân nhiều hạt rồi chia làm sai số nhỏ đi.
+
+22 H 98 lien-ket
+Thung lũng sắt bằng bìa cứng
+* Dải bìa cứng dài 80 cm, băng dính, hộp kê, viên bi, đồ thị năng lượng liên kết riêng.
+- Lật ngược đồ thị năng lượng liên kết riêng để đỉnh ở sắt thành đáy, vẽ lên giấy.
+- Uốn dải bìa theo hình ấy, kê cố định, ghi tên hydrogen, helium, sắt, uranium ở đúng chỗ.
+- Thả bi từ đầu hydrogen rồi từ đầu uranium, quan sát nơi bi dừng.
+? Bi lăn từ phía nào cũng về đâu? Đoạn dốc nào dài hơn?
+= Bi từ hai phía đều về vùng sắt: tổng hợp hạt nhân nhẹ và phân hạch hạt nhân nặng đều toả năng lượng. Phía hydrogen dốc hơn nhiều nên tính cho mỗi nucleon, tổng hợp toả nhiều năng lượng hơn.
+
+22 V 102 phan-hach
+Phản ứng dây chuyền bằng xúc xắc
+* 60 viên xúc xắc hoặc phần mềm gieo xúc xắc, giấy ghi.
+- Mỗi viên là một neutron. Luật A: ra 1, 2, 3 thì mất; ra 4, 5, 6 thì sinh ra 2 neutron mới. Bắt đầu với 6 viên, gieo 8 lượt.
+- Luật B: ra 1, 2 thì mất; ra 3, 4, 5, 6 thì sinh ra 2 neutron mới. Làm lại với 6 viên.
+- Ghi số neutron sau mỗi lượt, vẽ hai đường trên cùng đồ thị.
+? Tính số neutron trung bình mà mỗi neutron để lại trong hai luật. Muốn từ luật B về luật A, trong lò người ta làm gì?
+= Luật A: 3/6 × 2 = 1, số neutron lên xuống quanh 6. Luật B: 4/6 × 2 ≈ 1,33, tăng nhanh. Thả thanh điều khiển để hấp thụ thêm neutron thì từ B về A.
+
+23 V 104 tu-phat
+Buồng sương trong hộp nhựa
+* Hộp nhựa trong có nắp, miếng nỉ, cồn isopropyl trên 95%, tấm kim loại sơn đen, đá khô, đèn pin sáng, găng tay. Chỉ làm khi có thầy cô.
+- Dán miếng nỉ vào đáy hộp, tẩm cồn. Úp hộp lên tấm kim loại, dán kín mép.
+- Đặt tất cả lên lớp đá khô, đeo găng khi cầm. Chờ khoảng 10 phút, tắt đèn phòng.
+- Rọi đèn pin sát mặt tấm kim loại, quan sát và đếm số vệt trong 5 phút.
+? Không có nguồn phóng xạ mà vẫn thấy vệt. Vệt ấy từ đâu ra? Vì sao có vệt to ngắn, có vệt mảnh dài?
+= Hơi cồn lạnh ngưng tụ quanh các ion do tia để lại. Vệt mảnh dài thường do tia vũ trụ và electron, vệt to ngắn do hạt α của khí radon trong không khí. Cồn dễ cháy, đá khô gây bỏng lạnh, phòng phải thoáng.
+
+23 H 107 chu-ki
+Chai nước và ống truyền dịch
+* Chai nhựa trong hình trụ, ống truyền dịch mới, thước dán, điện thoại bấm giờ, chậu hứng.
+- Gắn ống vào lỗ sát đáy chai, để ống nằm ngang, bịt kín quanh lỗ. Dán thước dọc thân chai, vạch 0 ngang miệng ống.
+- Đổ nước tới 20 cm, mở ống, ghi mực nước mỗi phút.
+- Vẽ đồ thị, đo thời gian để mực nước giảm một nửa ở ba đoạn khác nhau.
+? Thời gian giảm một nửa có gần như không đổi không? Đại lượng nào ở đây đóng vai số hạt nhân?
+= Ống nhỏ và dài thì nước chảy chậm, lượng chảy tỉ lệ với mực nước, nên mực nước giảm theo cùng kiểu với phóng xạ. Mực nước đóng vai số hạt nhân còn lại. Khác nhau ở chỗ nước chảy đều đặn, còn phân rã thì ngẫu nhiên.
+
+23 V 106 chu-ki
+Mẹ thành con, con thành cháu
+* 60 mẩu giấy ghi “mẹ”, xúc xắc, đồng xu, bảng ba cột mẹ – con – cháu.
+- Mỗi lượt gieo xúc xắc cho từng mẩu “mẹ”: ra 1 thì đổi thành “con”.
+- Rồi tung đồng xu cho từng mẩu “con” đã có từ lượt trước: ra sấp thì đổi thành “cháu”.
+- Đếm ba cột sau mỗi lượt, làm 12 lượt, vẽ ba đường.
+? Số “con” tăng mãi hay có lúc đạt cao nhất rồi giảm? Vì sao?
+= Lúc đầu mẹ nhiều nên con sinh ra nhanh; sau mẹ ít đi mà con phân rã nhanh hơn nên số con giảm. Trong một chuỗi phóng xạ thật, hạt nhân ở giữa chuỗi cũng tăng rồi giảm như thế.
+
+24 B 114 nha-may
+Tháp làm mát từ khăn ướt
+* Hai chai nước nóng giống nhau, một khăn ướt, một khăn khô, quạt, hai nhiệt kế.
+- Quấn khăn ướt quanh chai thứ nhất, khăn khô quanh chai thứ hai.
+- Bật quạt thổi vào cả hai. Ghi nhiệt độ mỗi 2 phút trong 20 phút.
+- Vẽ hai đường trên cùng đồ thị.
+? Chai nào nguội nhanh hơn? Nhiệt đi đâu? Vì sao nhà máy điện dùng cách này?
+= Chai quấn khăn ướt nguội nhanh hơn, vì nước bay hơi lấy đi nhiều nhiệt. Tháp làm mát cũng cho nước bay hơi, thứ bốc lên là hơi nước chứ không phải khói. Coi chừng bỏng khi rót nước nóng.
+
+24 H 117 y-hoc
+Dao mổ bằng đèn pin
+* 5 đèn pin hoặc điện thoại, một tờ giấy trắng treo thẳng, một chấm đỏ ở giữa, phòng tối.
+- Một bạn rọi một đèn vào chấm đỏ. Cả nhóm nhìn độ sáng ở chấm và ở đường đi của tia.
+- Thêm lần lượt từng đèn từ các hướng khác nhau, cùng rọi vào chấm đỏ.
+- Dùng ứng dụng đo ánh sáng ghi độ rọi ở chấm và ở một điểm lệch 20 cm.
+? Chấm đỏ sáng gấp mấy lần điểm lệch? Trong xạ trị, chấm đỏ là gì, điểm lệch là gì?
+= Mỗi hướng chỉ đi qua một phần mô lành, còn khối u nhận đủ mọi hướng. Càng nhiều hướng thì khối u nhận liều lớn mà mô lành nhận ít.
+
+24 B 117 sinh-hoc
+Cành hoa uống mực
+* Vài cành hoa trắng hoặc cọng cần tây, cốc nước pha màu thực phẩm, dao, đồng hồ.
+- Cắt vát cuống, cắm vào nước màu. Cứ 15 phút ghi vết màu lên tới đâu.
+- Sau 2 giờ, cắt ngang thân ở ba chỗ để xem màu đi theo đường nào.
+- Thử để một cành trước quạt, một cành trong tủ kính.
+? Màu giúp em thấy điều gì mà mắt thường không thấy? Vì sao trong nghiên cứu người ta thay màu bằng phosphorus-32?
+= Màu cho thấy nước đi theo các mạch trong thân, có gió thì đi nhanh hơn. Đồng vị phóng xạ đi đúng như chất dinh dưỡng thật và đo được từ bên ngoài, không phải cắt cây.
+
+25 B 121 so-lieu
+Đo hành lang mười lần
+* Một đoạn hành lang, thước dây, giấy ghi.
+- Mười bạn lần lượt bước đều từ đầu tới cuối, đếm số bước rồi nhân với độ dài một bước của mình.
+- Ghi mười kết quả, tính trung bình và độ lệch lớn nhất so với trung bình.
+- Đo lại bằng thước dây để so sánh.
+? Bạn nào lệch nhiều nhất và vì sao? Khi công bố kết quả, nhóm nên ghi thế nào?
+= Kết quả thường lệch vài phần trăm. Nên ghi giá trị trung bình kèm mức dao động, ví dụ 24,3 m, dao động khoảng 0,8 m. Đo chu kì bán rã cũng phải ghi như vậy.
+
+25 V 121 so-lieu
+Tự kẻ giấy lôgarit
+* Giấy kẻ ô li, thước, máy tính cầm tay, số liệu của thí nghiệm tung đồng xu.
+- Trên trục đứng, đánh dấu các mức 1, 2, 4, 8, 16, 32, 64 cách đều nhau.
+- Trên trục ngang, ghi số lần tung.
+- Chấm số đồng còn lại sau mỗi lần tung. Kẻ đường thẳng đi sát các điểm nhất.
+? Vì sao trên giấy này đường cong lại thành đường thẳng? Đọc chu kì bán rã ở đâu?
+= Mỗi vạch là gấp đôi vạch dưới, mà cứ một chu kì số hạt giảm một nửa, tức là xuống đúng một vạch. Đoạn ngang ứng với một vạch xuống chính là chu kì bán rã.

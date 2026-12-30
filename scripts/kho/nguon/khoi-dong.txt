@@ -246,7 +246,7 @@ Một que diêm bằng bao nhiêu phân hạch?
 
 22 B 97 phan-ung
 Điền số còn thiếu
-? 1 + 235 = 144 + 89 + ?     92 = 56 + ?
+? Điền số vào chỗ trống: 1 + 235 = 144 + 89 + … và 92 = 56 + …
 * Viết hai dòng lên bảng, chưa nói đây là gì. Ai xong trước lên điền, rồi hỏi: “Em vừa làm việc gì với một hạt nhân uranium?”
 = 3 và 36. Học sinh vừa dùng hai định luật bảo toàn để tìm số neutron và tìm ra krypton.
 

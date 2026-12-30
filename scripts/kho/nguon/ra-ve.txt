@@ -117,3 +117,113 @@ Sửa lịch chiếu xạ
 Đổi nhanh ra MeV
 ? Độ hụt khối 0,1 amu ứng với bao nhiêu MeV? Em nhớ con số nào để đổi?
 = Khoảng 93 MeV. Nhớ 1 amu·c² ≈ 931,5 MeV.
+
+21 B 92 mo-hinh
+Vẽ lại bằng năm nét
+? Vẽ nguyên tử bằng không quá năm nét, sao cho người xem hiểu hai điều: hạt nhân rất nhỏ và phần còn lại gần như trống.
+= Bài đạt khi hạt nhân chỉ là một chấm, có ghi chú về tỉ lệ hoặc khoảng trống. Vẽ hạt nhân to bằng đồng xu thì cần sửa.
+
+21 H 94 kich-thuoc
+Gấp tám lần
+? Hạt nhân X có số khối gấp 8 lần hạt nhân Y. Bán kính gấp mấy lần? Giải thích trong một câu.
+= Gấp 2 lần, vì thể tích gấp 8 mà bán kính tỉ lệ với căn bậc ba của số khối.
+
+21 H 95 dong-vi
+Tin nhắn cho bạn vắng học
+? Viết một tin nhắn dưới 30 chữ cho bạn vắng học, giải thích đồng vị là gì.
+= Đủ hai ý: cùng số proton, khác số neutron. Có ví dụ thì càng tốt.
+
+21 H 92 tan-xa
+Nếu là em, em hỏi gì?
+? Viết một câu hỏi em muốn hỏi Rutherford sau khi xem thí nghiệm lá vàng.
+= Câu hỏi tốt chạm tới cách đo, bằng chứng hoặc điều chưa giải thích được, ví dụ “Trong hạt nhân còn gì ngoài điện tích dương?”.
+
+21 B 95 on-chuong
+Đèn giao thông của em
+? Với ba ý: cấu tạo hạt nhân, kích thước hạt nhân, đồng vị, em tô xanh (hiểu chắc), vàng (còn lơ mơ) hay đỏ (chưa hiểu)?
+= Không chấm điểm. Ý nào nhiều vàng, đỏ thì đầu tiết sau dành năm phút ôn lại.
+
+22 H 102 phan-hach
+Ba giá trị của k
+? Vẽ ba mũi tên ứng với k nhỏ hơn 1, bằng 1, lớn hơn 1. Ghi dưới mỗi mũi tên một nơi hoặc một lúc xảy ra điều đó.
+= Đi xuống: lò đang tắt. Nằm ngang: lò chạy ổn định. Đi lên: lò đang tăng công suất, hoặc bom.
+
+22 H 99 hut-khoi
+Giải thích cho em lớp 9
+? Giải thích cho một em lớp 9: vì sao hạt nhân helium nhẹ hơn hai proton và hai neutron cộng lại?
+= Khi các hạt gắn vào nhau, năng lượng toả ra; năng lượng ấy ứng với phần khối lượng bị hụt. Không có hạt nào mất đi.
+
+22 B 102 tong-hop
+Hai chữ “vì sao”
+? Vì sao phản ứng tổng hợp cần nhiệt độ rất cao? Vì sao phân hạch thì không cần?
+= Hai hạt nhân cùng mang điện dương phải thắng lực đẩy mới lại gần nhau. Neutron không mang điện nên chậm mấy cũng vào được hạt nhân uranium.
+
+22 V 100 lien-ket
+Nhìn đồ thị, đoán năng lượng
+? Hai hạt nhân có năng lượng liên kết riêng 1,1 MeV ghép thành một hạt nhân 7,1 MeV. Mỗi nucleon góp ra khoảng bao nhiêu MeV?
+= Khoảng 6 MeV. Bốn nucleon thì khoảng 24 MeV.
+
+22 H 97 phan-ung
+Câu em vẫn còn thắc mắc
+? Viết một điều về phản ứng hạt nhân em chưa hiểu, bắt đầu bằng “Em không hiểu vì sao…”.
+= Thầy cô gom các câu giống nhau, chọn hai câu nhiều người hỏi nhất để trả lời đầu tiết sau.
+
+23 H 104 tu-phat
+Đúng hay sai, và một chữ “vì”
+? “Nung đỏ một mẩu quặng uranium thì nó phân rã nhanh hơn.” Đúng hay sai? Viết tiếp chữ “vì…”.
+= Sai, vì phân rã là quá trình của hạt nhân, không phụ thuộc nhiệt độ, áp suất hay trạng thái của chất.
+
+23 B 106 ba-tia
+Tờ giấy, tấm nhôm, khối chì
+? Vẽ ba tấm chắn và ba tia đi tới, chỗ nào tia dừng lại thì đánh dấu.
+= Tia α dừng ở giấy, tia β dừng ở nhôm, tia γ yếu đi trong chì nhưng không bị chặn hết.
+
+23 H 108 do-phong-xa
+Đọc nhãn thuốc
+? Nhãn ghi: 400 MBq lúc 8 giờ, chu kì 6 giờ. Lúc 14 giờ còn bao nhiêu? Lúc 20 giờ?
+= 200 MBq và 100 MBq. Viết được cả cách nhẩm là đạt.
+
+23 H 109 do-phong-xa
+Một câu cho kí hiệu λ
+? Hằng số phóng xạ bằng 0,02 s⁻¹. Nói bằng một câu, không dùng công thức, con số ấy cho biết điều gì.
+= Mỗi giây, mỗi hạt nhân có khoảng 2% khả năng phân rã; hay mỗi giây khoảng 2% số hạt nhân đang có bị phân rã.
+
+23 V 112 an-toan
+Chọn một trong ba
+? Em phải làm việc gần một nguồn γ nhỏ. Nếu chỉ được chọn một: đứng xa gấp đôi, làm nhanh gấp đôi, hay thêm tấm chì giảm một nửa. Em chọn gì?
+= Đứng xa gấp đôi: liều giảm 4 lần, hai cách kia chỉ giảm 2 lần. Trong thực tế nên kết hợp cả ba.
+
+24 H 114 nha-may
+Sắp xếp lại chuỗi năng lượng
+? Viết theo thứ tự các dạng năng lượng từ hạt nhân uranium tới bóng đèn nhà em.
+= Năng lượng hạt nhân, động năng của các mảnh vỡ, nhiệt của nước, động năng của tua-bin, điện năng, ánh sáng và nhiệt ở bóng đèn.
+
+24 H 116 y-hoc
+Lời dặn của bác sĩ
+? Viết hai lời dặn cho người vừa chụp PET, kèm lí do của mỗi lời dặn.
+= Uống nhiều nước để thải thuốc nhanh; tránh ôm trẻ nhỏ và người mang thai trong vài giờ vì trong người còn thuốc phóng xạ.
+
+24 B 118 on-chuong
+Ứng dụng làm em đổi ý
+? Trước bài học, em nghĩ gì về phóng xạ? Bây giờ em nghĩ gì? Ứng dụng nào làm em đổi ý?
+= Không có câu trả lời sai. Bài tốt nêu được một ứng dụng cụ thể và lí do.
+
+24 V 115 nha-may
+Câu hỏi cho người thiết kế
+? Nếu gặp kĩ sư thiết kế nhà máy điện hạt nhân, em hỏi câu gì về an toàn?
+= Câu hỏi tốt nhắm vào một tình huống cụ thể: mất điện, động đất, rò nước, cất giữ nhiên liệu đã dùng.
+
+25 H 119 van-dung
+Ba dòng trước khi bấm máy
+? Trước khi giải một bài phóng xạ, em viết ba dòng nào ra giấy?
+= Đề cho gì, kèm đơn vị; đề hỏi gì: phần còn lại hay phần đã mất; công thức nào nối hai điều đó.
+
+25 V 121 so-lieu
+Kiểm tra bằng mắt
+? Bạn tính ra: còn 3% sau 4 chu kì. Không bấm máy, em thấy có hợp lí không?
+= Không. Sau 4 chu kì còn 1/16, khoảng 6%. Còn 3% là 5 chu kì.
+
+25 B 119 on-chuong
+Một công thức, một câu chuyện
+? Chọn một công thức của chương và viết một câu chuyện đời thường có dùng tới nó.
+= Đạt khi các đại lượng trong câu chuyện khớp với kí hiệu trong công thức.
