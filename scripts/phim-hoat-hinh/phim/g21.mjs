@@ -7,7 +7,7 @@ import { THI_NGHIEM } from "../thi-nghiem.mjs";
 const ruth = THI_NGHIEM.rutherford.ve, vong = (p, x, y, a, b, turn, t, n = 1) => { p.at(x, y, q => { q.net(g => g.ellipse(0, 0, a, b, 0, 0, 7), mo("#33507a", .5), 3, { dash: [9, 8] }); for (let i = 0; i < n; i++) { const u = t + i * 6.283 / n; q.cau(Math.cos(u) * a, Math.sin(u) * b, 12, M.e); q.dau(Math.cos(u) * a, Math.sin(u) * b, 11, "-"); } }, { turn }); };
 
 export const film = baiGiang({
-  code: "G21", bai: "Bài 21", ten: "Cấu trúc hạt nhân", nen: NEN.troi,
+  code: "G21", bai: "Bài 21", ten: "Cấu trúc hạt nhân", nen: NEN.troi, lang: .308,
   muc: [
     { beats: [["Chào các em. Trong ba phút, cô trò mình trả lời ba câu.", "am"], ["Vì sao biết nguyên tử có hạt nhân?", "hoi"], ["Hạt nhân gồm những gì, và lớn cỡ nào?", "hoi"], ["Rồi đọc kí hiệu hạt nhân ra sao?", "hoi"]],
       ve: moDau("Bài 21", "Cấu trúc hạt nhân", [[1, "Vì sao biết có hạt nhân?"], [2, "Hạt nhân gồm gì, lớn cỡ nào?"], [3, "Đọc kí hiệu hạt nhân"]]) },
@@ -42,7 +42,7 @@ export const film = baiGiang({
       de: de("Hạt nhân nhôm có kí hiệu <27,13,Al>. [Hạt nhân này có bao nhiêu proton, bao nhiêu neutron?]"),
       bang: [[2, "b", "Z = 13: có 13 proton"], [2.35, "b", "27 – 13 = 14 neutron"], [2.6, "kq", ["13 proton, ", ["14 neutron", M.la]]]],
       hinh: (p, s, T) => p.nhan(196, 180, 27, 13, 112, { quay: T * .4, dau: true }) },
-    { ten: "Chốt lại", nen: NEN.troi,
+    { ten: "Chốt lại", tail: .5, nen: NEN.troi,
       beats: [["Chốt lại ba ý. Hạt nhân rất nhỏ, mang điện dương, chứa gần hết khối lượng nguyên tử.", "cham"], ["Hạt nhân gồm proton và neutron. Số neutron bằng A trừ Z.", "cham"], ["Đồng vị là cùng Z, khác A.", "cham"], ["Chỗ hay nhầm: A là số khối, không phải số neutron.", "nghiem"], ["Giờ em sang phần tiếp theo trên web, thử sức nhé!", "moi"]],
       bang: [[.4, "b", "Hạt nhân: rất nhỏ, mang điện dương, chứa gần hết khối lượng"], [1.2, "b", "Số neutron = A – Z"], [2.1, "b", "Đồng vị: cùng Z, khác A"], [3.1, "sai", "A là số khối, không phải số neutron"]],
       hinh: (p, s, T) => { vong(p, 196, 180, 172, 60, .4, T * 1.6); vong(p, 196, 180, 172, 60, -.5, T * 1.4 + 2); p.nhan(196, 180, 14, 7, 58, { quay: T * .5, dau: true }); } },

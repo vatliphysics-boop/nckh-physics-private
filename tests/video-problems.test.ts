@@ -12,7 +12,8 @@ function whole(pieces: Piece[], where: string, spoken = "") {
   assert.doesNotMatch(text, /[{}[\]<>~\n]/, `${where}: còn sót dấu đánh dấu trong đề`);
   assert.ok(pieces.some(p => Array.isArray(p) && p[1] === TIM), `${where}: chưa tô điều phải tìm`);
   assert.doesNotMatch(text, /(?:^|[\s,;:(])(?:T|t|H|N|Δm|H₀|N₀)\s*=|=\s*\?/, `${where}: đề còn viết kiểu tóm tắt`);
-  for (const n of numbers(spoken)) assert.ok(text.includes(n), `${where}: lời đọc có số ${n} mà đề trên hình không có`);
+  const plain = text.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, d => String("⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(d)));
+  for (const n of numbers(spoken)) assert.ok(plain.includes(n), `${where}: lời đọc có số ${n} mà đề trên hình không có`);
 }
 
 for (const n of [21, 22, 23, 24, 25]) {
@@ -38,5 +39,5 @@ for (const n of [21, 22, 23, 24, 25]) {
 test("dấu đánh dấu trong đề đổi đúng thành chữ, màu và kí hiệu", () => {
   const pieces: Piece[] = de("Hạt nhân <235,92,U> có {92 proton}. [Có bao~nhiêu neutron?]");
   assert.deepEqual(pieces[1], { hn: ["235", "92", "U"] }); assert.equal((pieces[3] as string[])[0], "92\u00a0proton"); assert.equal((pieces[5] as string[])[1], TIM);
-  assert.equal(chuDe(pieces), "Hạt nhân U-235 có 92 proton. Có bao nhiêu neutron?");
+  assert.equal(chuDe(pieces), "Hạt nhân ²³⁵₉₂U có 92 proton. Có bao nhiêu neutron?");
 });

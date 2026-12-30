@@ -13,8 +13,9 @@ export const CHO = "#1766b8", TIM = "#c62f45";
 const GIAN = 1.38, TO = 1.26;
 /** Đổi đề viết trong kịch bản thành danh sách mảnh: chữ, [chữ, màu], { hn: [A, Z, X] }. */
 export const de = chu => chu.split(/(\{[^}]*\}|\[[^\]]*\]|<[^>]*>)/).filter(Boolean).map(m => m[0] === "{" ? [m.slice(1, -1).replace(/[ ~]/g, "\u00a0"), CHO] : m[0] === "[" ? [m.slice(1, -1).replace(/~/g, "\u00a0"), TIM] : m[0] === "<" ? { hn: m.slice(1, -1).split(",") } : m.replace(/~/g, "\u00a0"));
-/** Đề ở dạng chữ trơn, để kiểm thử và làm mô tả. */
-export const chuDe = phan => phan.map(m => m.hn ? `${m.hn[2]}-${m.hn[0]}` : Array.isArray(m) ? m[0] : m).join("").replace(/\u00a0/g, " ");
+const tren = s => s.replace(/\d/g, d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).replace(/[–-]/, "⁻"), duoi = s => s.replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[d]).replace(/[–-]/, "₋");
+/** Đề ở dạng chữ trơn, để kiểm thử và để in vào hồ sơ kiểm chứng. */
+export const chuDe = phan => phan.map(m => m.hn ? tren(m.hn[0]) + duoi(m.hn[1]) + m.hn[2] : Array.isArray(m) ? m[0] : m).join("").replace(/\u00a0/g, " ");
 
 const rongKi = (p, [A, Z, X], size) => Math.max(p.dai(String(A), size * .52), p.dai(String(Z), size * .52)) + 5 + p.dai(X, size);
 /** Kí hiệu hạt nhân viết chồng số như trong sách. phan: [A, Z, X, màu]. */
