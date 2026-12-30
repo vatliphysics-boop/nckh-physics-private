@@ -117,7 +117,7 @@ export const B22: Lesson = {
         },
         {
           id: "q4", slip: "So độ bền bằng tổng năng lượng liên kết",
-          prompt: "Hạt nhân X có E_lk = 28,3 MeV, A = 4. Hạt nhân Y có E_lk = 127,6 MeV, A = 16. Hạt nhân nào bền vững hơn?",
+          prompt: "Hạt nhân X có 4 nucleon, năng lượng liên kết 28,3 MeV. Hạt nhân Y có 16 nucleon, năng lượng liên kết 127,6 MeV. Hạt nhân nào bền vững hơn?",
           options: ["X, vì năng lượng liên kết nhỏ hơn", "Y, vì mỗi nucleon liên kết chặt hơn", "Như nhau, vì cả hai đều bền vững", "Chưa so được, vì khác số khối"],
           answer: 1, explain: "X: 28,3 : 4 ≈ 7,1. Y: 127,6 : 16 ≈ 8,0 MeV/nucleon. Y lớn hơn.",
         },

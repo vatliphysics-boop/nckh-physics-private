@@ -1,5 +1,6 @@
 /** Bài 25. Bài tập về vật lí hạt nhân. Mẩu gỗ và số đếm trong phim là ví dụ do nhóm đặt ra. */
 import { M, NEN, W, clamp, lac, mix, mo, out, pop, smooth } from "../khoi.mjs";
+import { de, deBai } from "../de-bai.mjs";
 import { cay, denPha, dongDau, dongHoTron, hoKhaoCo, hoSo, hopDa, khucGo, kinhLup, ma, mayDem, nuiLua, ongMuc } from "../dung-cu.mjs";
 import { ketPhim, phaoGiay, theLat } from "../chung.mjs";
 const CAT = NEN.cat, C14 = { A: 14, Z: 6, mau: "#2f8f9f", mauP: "#ff7a5c", mauN: "#6fc4cf" }, MAU = "#2f8f9f";
@@ -7,6 +8,8 @@ const c14 = (p, s, x, y, r, o = {}) => p.nv("nn", x, y, r, s.T, { ...C14, noi: s
 const tt = (p, s, x, y, k, o = {}) => p.nguoi("tt", x, y, k, s.T, { vong: M.xanh, noi: s.say("tt"), ...o });
 const nam = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
+/** Câu hỏi mở vụ án và ví dụ trừ phông, ghi trọn câu. */
+const HOI = de("[Mẩu gỗ cháy dở tìm thấy trong hố khảo cổ này bao nhiêu tuổi?]"), VI_DU = de("Đặt mẫu cạnh máy đếm, máy ghi được {36 xung} mỗi phút. Cất mẫu đi, máy vẫn ghi {4 xung} mỗi phút do phông phóng xạ. [Riêng mẫu gây ra bao nhiêu xung mỗi phút?]");
 export const film = {
   code: "B25", muc: ["", "Mẩu gỗ dưới hố khảo cổ", "Carbon-14 trong cây", "Chiếc đồng hồ bắt đầu chạy", "Tính tuổi mẩu gỗ", "Máy đếm vẫn kêu", "Trừ phông", "Tuổi của đá núi lửa", "Ba bước phá án"], title: "Vụ án mẩu gỗ cổ", nen: CAT, poster: [1, "nc", 1.2],
   scenes: [
@@ -21,7 +24,7 @@ export const film = {
         ["tt", "May quá, ta có một nhân chứng.", { cx: "hao" }], { cue: "nc", sfx: "nay", wait: .4 },
         ["c14", "Chào thám tử. Tôi là carbon 14. Tôi sống trong mẩu gỗ này từ hồi nó còn là cây.", { cx: "am" }],
       ],
-      draw(p, s) { hoKhaoCo(p, s.T); khucGo(p, 820, 606, .92, { k: s.k("go", .5) }); tt(p, s, 220, 400, 1.7, { nhin: .7, k: s.k(1, .45, -.2) }); p.chu("?", 820, 480, s.k(1, .4, 1) * (1 - s.on("nc", .2)), { size: 170, color: "#ffffff", bong: "#a06a38" }); if (s.since("nc") > 0) { const e = out(s.k("nc", .5)); c14(p, s, 830, mix(560, 372, e), 96, { k: s.k("nc", .5), gio: s.who === "c14" ? [0, 1] : .1, nhin: -.6, bong: .001 }); p.nhan_("carbon-14", 1040, 360, s.k("nc", .4, .5), { size: 30 }); } },
+      draw(p, s) { hoKhaoCo(p, s.T); khucGo(p, 820, 606, .92, { k: s.k("go", .5) }); tt(p, s, 220, 400, 1.7, { nhin: .7, k: s.k(1, .45, -.2) }); p.chu("?", 820, 480, s.k(1, .4, 1) * (1 - s.on("nc", .2)), { size: 170, color: "#ffffff", bong: "#a06a38" }); if (s.since("nc") > 0) { const e = out(s.k("nc", .5)); c14(p, s, 830, mix(560, 372, e), 96, { k: s.k("nc", .5), gio: s.who === "c14" ? [0, 1] : .1, nhin: -.6, bong: .001 }); p.nhan_("carbon-14", 1040, 360, s.k("nc", .4, .5), { size: 30 }); } deBai(p, HOI, s.k(1, .45, .6) * (1 - s.on("nc", .25)), { x: 190, y: 22, w: 900, size: 36, nhan: "Câu hỏi" }); },
     },
     { // 2. Cây còn sống
       nen: NEN.troi, music: "am-ap", shake: ["chat"],
@@ -30,7 +33,7 @@ export const film = {
         ["ke", "Mỗi ngày, một ít carbon 14 phân rã, nhưng cây lại hấp thụ thêm. Nhờ vậy tỉ lệ trong cây gần như không đổi."], { cue: "ra", sfx: "tich", on: .12 }, { cue: "vao", sfx: "tich", on: .45 },
         ["c14", "Rồi một hôm, cây bị chặt.", { cx: "buon" }], { cue: "chat", sfx: "thinh", wait: 1 },
         ["ke", "Từ lúc đó, lượng carbon 14 trong gỗ mới bắt đầu giảm. Vì sao vậy?", { cx: "hoi" }],
-        { stop: "ngunglay", ask: "Vì sao cây chết rồi, carbon-14\ntrong gỗ mới bắt đầu giảm?" },
+        { stop: "ngunglay", ask: "Khi cây còn sống, tỉ lệ carbon-14 trong cây gần như không đổi. [Vì sao từ lúc cây bị chặt, lượng carbon-14 trong gỗ mới bắt đầu giảm?]" },
       ],
       draw(p, s, c) {
         p.cau(1140, 110, 48, "#ffd23f", { dark: .1 }); p.quang(1140, 110, 150, "#fff3b0", .8); p.hinh(g => { g.moveTo(0, 590); g.bezierCurveTo(320, 540, 760, 640, 1280, 574); g.lineTo(1280, 720); g.lineTo(0, 720); g.closePath(); }, p.doc(0, 560, 0, 720, ["#79d183", "#4aa863"])); const n = s.since("chat"), nga = n > 0 ? clamp(n / .8) ** 2 : 0; cay(p, 470, 610, 1.12, s.T, nga);
@@ -54,7 +57,7 @@ export const film = {
       nen: NEN.tim, music: "bi-an",
       beats: [
         ["tt", "Kết quả đo đây: mẩu gỗ chỉ còn một phần tư so với lúc cây còn sống.", { cx: "hao" }], { cue: "kq", sfx: "bip", on: .5 }, ["tt", "Vậy là bao nhiêu năm nhỉ?", { cx: "ngo" }],
-        { stop: "motnua", ask: "Còn một phần tư carbon-14, T = 5 730 năm.\nMẩu gỗ khoảng bao nhiêu tuổi?" },
+        { stop: "motnua", ask: "Mẩu gỗ chỉ còn {1/4} lượng carbon-14 so với lúc cây còn sống. Chu~kì bán~rã của carbon-14 là {5 730 năm}. [Mẩu gỗ khoảng bao nhiêu tuổi?]", tu: -2 },
         ["ke", "Một phần tư nghĩa là đã qua hai chu kì. Hai lần 5 730 là 11 460 năm.", { cx: "nga" }], { cue: "tinh", sfx: "tada", on: .7 }, ["tt", "Phá án thành công!", { cx: "reo" }],
       ],
       draw(p, s, c) {
@@ -68,7 +71,7 @@ export const film = {
         ["ke", "Khoan đã, thám tử. Máy đếm của ông vẫn kêu, dù bên cạnh chẳng có mẫu nào.", { cx: "gap" }], { cue: "keu", sfx: "geiger-it", on: .4, wait: 1 },
         ["tt", "Trời, vậy là có ma hả?", { cx: "lo" }], { cue: "ma", sfx: "nay", on: .5 },
         ["ke", "Không phải ma. Đó là phông phóng xạ tự nhiên. Vậy trước khi tính, ta phải làm gì?", { cx: "hoi" }], { cue: "phong", sfx: "tich", on: .3 },
-        { stop: "phong", ask: "Máy đếm kêu cả khi không có mẫu.\nTrước khi tính, phải làm gì?" },
+        { stop: "phong", ask: "Máy đếm vẫn kêu dù bên cạnh không có mẫu nào, vì có phông phóng xạ tự nhiên. [Trước khi dùng số đếm để tính, ta phải làm gì?]" },
       ],
       draw(p, s, c) {
         p.ban(70, 594, 1140, 66, c); const n = s.since("keu"), g = n > 0 && Math.sin(s.T * 7.3) * Math.sin(s.T * 3.1) > .35 ? 1 : 0; mayDem(p, 900, 470, 1.12, .12 + .14 * g + .03 * Math.sin(s.T * 9), g); p.net(q => q.ellipse(500, 570, 74, 16, 0, 0, 7), "#ffffff", 5, { dash: [12, 12] }); p.nhan_("không có mẫu", 500, 640, s.k(0, .4, 1.4), { size: 27 }); if (g) p.nhan_("tạch", 1090, 300, 1, { size: 30, color: "#c8283a" });
@@ -82,8 +85,8 @@ export const film = {
         ["ke", "Ví dụ, đo được 36 xung mỗi phút, phông là 4, thì mẫu chỉ ứng với 32."], { cue: "c0", sfx: "cham", on: .2 }, { cue: "c1", sfx: "cham", on: .56 }, { cue: "c2", sfx: "tada", on: .84, wait: .6 },
       ],
       draw(p, s, c) {
-        p.ban(150, 596, 980, 66, c); const do_ = s.on("c0", .35, -.25); if (do_ < 1) p.at(0, do_ * 60, q => { const g = Math.sin(s.T * 7.3) * Math.sin(s.T * 3.1) > .3 ? 1 : 0; mayDem(q, 760, 470, 1.12, .12 + .12 * g, g); q.net(h => h.ellipse(360, 570, 74, 16, 0, 0, 7), "#ffffff", 5, { dash: [12, 12] }); q.nhan_("không có mẫu", 360, 640, s.k(0, .4, .2), { size: 27 }); q.the([["phông: ", M.ink], ["4", "#ff8a3c"], [" xung mỗi phút", M.ink]], 640, 238, s.k(0, .7, .5), { size: 38 }); }, { alpha: 1 - do_ });
-        p.chu("Trừ phông nền", 640, 130, s.k("tru", .5), { size: 104, color: c.ink }); [["đo được", 36, MAU, 330], ["phông nền", 4, "#ff8a3c", 640], ["do mẫu", 32, M.la, 950]].forEach(([w, v, mau, x], i) => { const k = s.k(`c${i}`, .5); if (k <= 0) return; const h = v * 8.6 * out(k); p.hop(x - 66, 596 - h, 132, h, 20, mau, { r: 10 }); p.text(String(v), x + 6, 596 - h - 18, { size: 62, weight: 700, color: c.ink }); p.nhan_(w, x, 648, k, { size: 28 }); }); p.text("–", 485, 500, { size: 100, weight: 700, color: c.ink, alpha: s.k("c1", .3) }); p.text("=", 795, 500, { size: 100, weight: 700, color: c.ink, alpha: s.k("c2", .3) });
+        p.ban(150, 596, 980, 66, c); const do_ = s.on("c0", .35, -.25); if (do_ < 1) p.at(0, do_ * 60, q => { const g = Math.sin(s.T * 7.3) * Math.sin(s.T * 3.1) > .3 ? 1 : 0; mayDem(q, 760, 470, 1.12, .12 + .12 * g, g); q.net(h => h.ellipse(360, 570, 74, 16, 0, 0, 7), "#ffffff", 5, { dash: [12, 12] }); q.nhan_("không có mẫu", 360, 640, s.k(0, .4, .2), { size: 27 }); q.the([["phông: ", M.ink], ["4", "#ff8a3c"], [" xung mỗi phút", M.ink]], 640, 254, s.k(0, .7, .5), { size: 38 }); }, { alpha: 1 - do_ });
+        const vd = s.k(1, .45); p.chu("Trừ phông nền", 640, 130, s.k("tru", .5) * (1 - clamp(vd * 2)), { size: 104, color: c.ink }); deBai(p, VI_DU, vd, { x: 60, y: 22, w: 1160, size: 34, nhan: "Ví dụ" }); [["đo được", 36, MAU, 330], ["phông nền", 4, "#ff8a3c", 640], ["do mẫu", 32, M.la, 950]].forEach(([w, v, mau, x], i) => { const k = s.k(`c${i}`, .5); if (k <= 0) return; const h = v * 8.6 * out(k); p.hop(x - 66, 596 - h, 132, h, 20, mau, { r: 10 }); p.text(String(v), x + 6, 596 - h - 18, { size: 62, weight: 700, color: c.ink }); p.nhan_(w, x, 648, k, { size: 28 }); }); p.text("–", 485, 500, { size: 100, weight: 700, color: c.ink, alpha: s.k("c1", .3) }); p.text("=", 795, 500, { size: 100, weight: 700, color: c.ink, alpha: s.k("c2", .3) });
       },
     },
     { // 7. Viên đá
@@ -91,7 +94,7 @@ export const film = {
       beats: [
         ["da", "Thám tử ơi, tính tuổi cho tôi với! Tôi là đá núi lửa.", { cx: "goi" }], ["tt", "Được thôi! Để tôi lấy carbon 14 ra đo.", { cx: "khoe" }],
         ["ke", "Khoan. Dùng carbon 14 cho đá núi lửa có được không?", { cx: "hoi" }],
-        { stop: "gioihan", ask: "Dùng carbon-14 để tính tuổi\nđá núi lửa có được không?" },
+        { stop: "gioihan", ask: "[Có thể đo lượng carbon-14 để tính tuổi của một viên đá núi lửa được không? Vì sao?]" },
         ["ke", "Không được. Đá chưa từng sống, nên không lấy carbon từ không khí. Muốn tính tuổi đá, phải dùng đồng vị khác có chu kì dài hơn nhiều."], { cue: "khong", sfx: "sai", on: .06 },
         ["da", "Buồn ghê. Thôi, để tôi đi tìm bạn uranium vậy.", { cx: "buon" }],
       ],

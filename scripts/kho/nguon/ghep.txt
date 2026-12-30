@@ -1382,7 +1382,7 @@ Ai cần kiến thức này?
 25 V 121 van-dung
 Dữ kiện nào thừa?
 @ nhom
-> Đề: tìm tuổi mẩu gỗ nặng 12 g, đo ở 25 °C, độ phóng xạ bằng 1/4 gỗ mới cùng khối lượng, T = 5 730 năm.
+> Đề: Một mẩu gỗ cổ nặng 12 g, đo ở 25 °C, có độ phóng xạ bằng 1/4 gỗ mới cùng khối lượng. Chu kì bán rã của carbon-14 là 5 730 năm. Tính tuổi mẩu gỗ. Dữ kiện nào cần dùng, dữ kiện nào thừa?
 - Độ phóng xạ bằng 1/4 gỗ mới | Cần dùng
 - Chu kì bán rã 5 730 năm | Cần dùng
 - Gỗ mới có cùng khối lượng | Cần dùng
@@ -1579,11 +1579,11 @@ Tự phát hay bị tác động?
 Bao lâu thì còn một phần tám?
 @ ghep
 > Ghép mỗi đồng vị với thời gian để còn lại 1/8 số hạt.
-- Fluorine-18, T = 110 phút | 5,5 giờ
-- Technetium-99m, T = 6 giờ | 18 giờ
-- Iodine-131, T = 8 ngày | 24 ngày
-- Cobalt-60, T = 5,3 năm | 15,9 năm
-- Caesium-137, T = 30 năm | 90 năm
+- Fluorine-18, chu kì 110 phút | 5,5 giờ
+- Technetium-99m, chu kì 6 giờ | 18 giờ
+- Iodine-131, chu kì 8 ngày | 24 ngày
+- Cobalt-60, chu kì 5,3 năm | 15,9 năm
+- Caesium-137, chu kì 30 năm | 90 năm
 ! 240 năm
 = Còn 1/8 nghĩa là đã qua ba chu kì, lấy chu kì nhân với 3.
 

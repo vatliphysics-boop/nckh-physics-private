@@ -3,10 +3,21 @@ import films from "@/data/lessons/films.json" with { type: "json" };
 import lectures from "@/data/lessons/lectures.json" with { type: "json" };
 import lectures3d from "@/data/lessons/lectures-3d.json" with { type: "json" };
 import { demDang } from "../de-cuong/chung.mjs";
+import { DE as D21 } from "../phim-3d/canh/h21.mjs";
+import { DE as D22 } from "../phim-3d/canh/h22.mjs";
+import { DE as D23 } from "../phim-3d/canh/h23.mjs";
+import { DE as D25 } from "../phim-3d/canh/h25.mjs";
+import { chuDe } from "../phim-hoat-hinh/de-bai.mjs";
+import { film as g21 } from "../phim-hoat-hinh/phim/g21.mjs";
+import { film as g22 } from "../phim-hoat-hinh/phim/g22.mjs";
+import { film as g23 } from "../phim-hoat-hinh/phim/g23.mjs";
+import { film as g25 } from "../phim-hoat-hinh/phim/g25.mjs";
 import { box, gap, h1, list, p, table, title } from "./khung.mjs";
 
 export const meta = { file: "ho-so-kiem-chung-thi-nghiem.docx", web: false, footer: "Hồ sơ kiểm chứng, chương Vật lí hạt nhân", titleText: "Hồ sơ kiểm chứng thí nghiệm, mô phỏng và video, chương Vật lí hạt nhân 12" };
 const T = (w, r, o) => table(w, r, { size: 10.5, pad: [45, 20], ...o }), video = [films, lectures, lectures3d].reduce((n, x) => n + Object.keys(x).length, 0);
+/** Đề lấy thẳng từ kịch bản video, nên bảng này luôn khớp với chữ trên hình. */
+const deViet = (film, muc) => { const i = film.muc.findIndex(m => m?.startsWith(muc)); if (!film.de[i]) throw new Error(`Không thấy đề: ${film.code} ${muc}`); return chuDe(film.de[i]); };
 export const build = () => [
   title("HỒ SƠ KIỂM CHỨNG THÍ NGHIỆM, MÔ PHỎNG VÀ VIDEO", 16), p("Chương Vật lí hạt nhân, Vật lí 12. Ngày 30/12/2026", { align: "center", after: 140 }),
   box("ĐỌC NHANH", [`- **Đã kiểm:** ${video} video (năm phim, năm bài giảng hoạt hình 3D, năm bài giảng viết bảng), ${demDang("o")} mô phỏng trong kho và các mô phỏng trong năm bài học, 14 mục lịch sử, ${demDang("x")} thí nghiệm làm tay, ${demDang("h")} hạt nhân, ${demDang("p")} phương trình, đáp số của năm giáo án.`, "- **Kết quả:** không còn lỗi kiến thức đã biết. Những chỗ sai tìm thấy và cách sửa ghi ở mục 7.", "- **Chưa thay được cho người:** đây là phần nhóm tự kiểm bằng cách tính lại và đối chiếu. Cô Nhị và giáo viên Vật lí vẫn cần thẩm định (phiếu TĐ). Các thí nghiệm làm tay chưa được làm thật, nên làm thử một lần trước khi dạy."], { size: 12.5 }), gap(120),
@@ -41,6 +52,27 @@ export const build = () => [
     ["23. Một nghìn hạt không nghe lời ai", "Khối 1 000 hạt gieo ngẫu nhiên; một quả chuối có mười mấy phân rã mỗi giây; iodine-131 sau 24 ngày còn 1/8", "Số hạt đếm trên hình trùng với phép gieo. Khoảng 0,42 g potassium, 31 Bq mỗi gam, được 13 Bq. 24 ngày là ba chu kì"],
     ["24. Bay qua nhà máy điện hạt nhân", "Nhà máy 1 000 MW mỗi năm cần khoảng 27 tấn nhiên liệu, nhà máy than cùng cỡ đốt gần 3 triệu tấn", "Nhiệt 3 000 MW trong một năm là 1 095 GW·ngày; mỗi tấn nhiên liệu cho 40 đến 45 GW·ngày nên cần 24 đến 27 tấn. Than 29 GJ mỗi tấn, chạy 90% thời gian: 2,9 triệu tấn"],
     ["25. Ba ổ khoá hạt nhân", "Sắt-56 hụt 0,5284 amu, 8,8 MeV mỗi nucleon; iodine-131 từ 800 MBq còn 141 MBq sau 20 ngày; 1 gam uranium-235 toả 8,2·10¹⁰ J, bằng đốt khoảng ba tấn than", "56,4491 – 55,9207 = 0,5284, tức 492 MeV; 800·2^(–2,5) = 141; 2,56·10²¹ hạt nhân, mỗi hạt 200 MeV, được 8,2·10¹⁰ J, chia 29 GJ mỗi tấn được 2,8 tấn"]]),
+  p("**Đề bài ghi trên hình.** Chỗ nào video ra bài tập, ví dụ hay câu hỏi thì trên hình ghi trọn đề, không ghi kiểu tóm tắt. Bảng dưới gồm các đề có phép tính; đáp số được tính lại từ đúng dữ kiện ghi trong đề.", { before: 140 }),
+  T([2.6, 8.3, 5.6], [["Video", "Đề, đúng như trên hình", "Tính lại"],
+    ["21, 3D", chuDe(D21.be), "4 proton, 5 neutron, 9 nucleon: beryllium-9"],
+    ["21, viết bảng", deViet(g21, "Làm mẫu"), "92 proton; 235 – 92 = 143 neutron; 92 electron"],
+    ["21, viết bảng", deViet(g21, "Đến lượt em"), "13 proton; 27 – 13 = 14 neutron"],
+    ["22, 3D", chuDe(D22.can), "5,0291 – 5,0102 = 0,0189 amu; nhân 931,5 được 17,6 MeV"],
+    ["22, 3D", chuDe(D22.ben), "127,6 : 16 = 8,0 lớn hơn 1 784 : 235 = 7,6 nên oxygen-16 bền vững hơn"],
+    ["22, viết bảng", deViet(g22, "Phản ứng hạt nhân"), "A = 4 + 14 – 17 = 1; Z = 2 + 7 – 8 = 1: proton"],
+    ["22, viết bảng", deViet(g22, "Làm mẫu"), "4,03188 – 4,0015 = 0,0304 amu; nhân 931,5 được 28,3 MeV"],
+    ["22, viết bảng", deViet(g22, "Đến lượt em"), "0,0091 · 931,5 = 8,48 MeV; chia 3 được 2,8 MeV/nucleon"],
+    ["23, 3D", chuDe(D23.iot), "24 : 8 = 3 chu kì; còn 1/8"],
+    ["23, viết bảng", deViet(g23, "Làm mẫu"), "42 : 14 = 3 chu kì; 640 : 8 = 80 Bq"],
+    ["23, viết bảng", deViet(g23, "Đến lượt em"), "15 : 5 = 3 chu kì; 1 – 1/8 = 87,5%"],
+    ["25, 3D", chuDe(D25.sat), "0,5284 amu; 492 MeV; chia 56 được 8,8 MeV/nucleon"],
+    ["25, 3D", chuDe(D25.iot), "800 · 2^(–2,5) = 141 triệu becquerel"],
+    ["25, 3D", chuDe(D25.uran), "6,022·10²³ : 235 = 2,56·10²¹ hạt; nhân 200 MeV được 8,2·10¹⁰ J"],
+    ["25, 3D", chuDe(D25.thori), "232 – 4 = 228; 90 – 2 + 1 = 89: actinium-228. A giảm 4, Z giảm 1"],
+    ["25, viết bảng", deViet(g25, "Dạng 1"), "236 = 140 + 94 + x nên x = 2; 92 = 58 + 40 – y nên y = 6"],
+    ["25, viết bảng", deViet(g25, "Dạng 2"), "5,3 · log₂(1/0,93) = 0,555 năm, khoảng 6,7 tháng"],
+    ["25, viết bảng", deViet(g25, "Dạng 3"), "25% là hai chu kì; 2 · 5 730 = 11 460 năm"],
+    ["25, viết bảng", deViet(g25, "Đến lượt em"), "1/16 là bốn chu kì; 12 : 4 = 3 giờ"]]),
 
   h1("4. Mô phỏng trong kho học liệu"),
   T([5.1, 6, 5.4], [["Mô phỏng", "Dựa vào", "Kết quả so"],

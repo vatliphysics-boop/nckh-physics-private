@@ -20,7 +20,7 @@ if (mode === "tap") {
   writeFileSync(rest[1], sheet.toBuffer("image/png"));
 } else {
   const [from, to] = rest.map(Number), [canvas, p] = make(ZOOM);
-  const ff = spawn("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", `${W * ZOOM}x${H * ZOOM}`, "-r", String(FPS), "-i", "-", "-an", "-c:v", "libx264", "-threads", "1", "-preset", "medium", "-tune", "animation", "-crf", "28", "-pix_fmt", "yuv420p", "-g", String(FPS * 5), "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-vf", "scale=out_color_matrix=bt709", rest[2]], { stdio: ["pipe", "inherit", "inherit"] });
+  const ff = spawn("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", `${W * ZOOM}x${H * ZOOM}`, "-r", String(FPS), "-i", "-", "-an", "-c:v", "libx264", "-threads", "1", "-preset", "medium", "-tune", "animation", "-crf", "28", "-profile:v", "high", "-level", "4.1", "-refs", "4", "-pix_fmt", "yuv420p", "-g", String(FPS * 5), "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-vf", "scale=out_color_matrix=bt709", rest[2]], { stdio: ["pipe", "inherit", "inherit"] });
   const done = new Promise((ok, bad) => ff.on("close", c => c ? bad(new Error(`ffmpeg ${c}`)) : ok()));
   for (let i = from; i < to; i++) { drawFrame(p, film, tl, i / FPS); if (!ff.stdin.write(Buffer.from(canvas.data()))) await new Promise(ok => ff.stdin.once("drain", ok)); }
   ff.stdin.end(); await done;

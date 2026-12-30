@@ -20,6 +20,23 @@ Thu lời mất khoảng nửa phút một câu trên máy bốn nhân, cả nă
 
 `xem.mjs` in một bảng hình để soát nhanh, `nghe-lai.py` cho máy nghe lại phim đã trộn và chỉ ra câu nào bị nhạc che mất lời.
 
+## Ghi đề bài trên hình
+
+Chỗ nào video ra bài tập, ví dụ hay câu hỏi thì trên hình phải có trọn đề: đủ dữ kiện kèm đơn vị, viết thành câu, có điều phải tìm. Không ghi kiểu tóm tắt “T = 5 giờ, t = 15 giờ, còn mấy phần?”. `tests/video-problems.test.ts` kiểm tra điều này cho cả ba loại video.
+
+Đề viết bằng hàm `de()` trong `de-bai.mjs`:
+
+| Viết trong kịch bản | Trên hình |
+|---|---|
+| `{640 Bq}` | dữ kiện đã cho, tô lam, số không rời đơn vị |
+| `[Tính độ phóng xạ của mẫu]` | điều phải tìm, tô đỏ |
+| `<235,92,U>` | kí hiệu hạt nhân, số khối trên số proton |
+| `~` | khoảng trắng không được xuống dòng |
+
+- Phim hoạt hình: ghi đề vào `ask` ở điểm dừng. Đề dài thì thêm `tu: -2` để thẻ hiện từ câu trước, hoặc `som: 2` để hiện sớm hai giây. Thẻ che mất hình thì thêm `thu: .84` (thu cảnh nhỏ lại) hay `rong: 780` (thẻ hẹp hơn).
+- Bài giảng viết bảng: ghi đề vào `de` của mục; bảng (`bang`) chỉ còn lời giải. Đề ra giữa mục thì viết `de: { khi: 2, phan: de("…") }`.
+- Bài giảng 3D: ghi vào bảng `DE` đầu tệp `canh/h2x.mjs`, vẽ bằng `khungDe`, rồi gọi `may.ha` để dời hình xuống dưới khung đề.
+
 ## Bài giảng viết bảng
 
 Năm bài giảng có lời (cô giáo viết bảng, làm mẫu, dừng cho em tự làm) dùng chung bộ dựng, mã `G21` tới `G25`:
@@ -27,6 +44,7 @@ Năm bài giảng có lời (cô giáo viết bảng, làm mẫu, dừng cho em 
 - Kịch bản: `phim/g21.mjs`…; khung bảng, cột chữ, dòng công thức: `bang.mjs`. Mỗi phần là một mục trong `muc`: `ten`, `beats` (lời), `bang` (chữ hiện theo câu thứ mấy), `hinh` (hình bên phải), `duoi` (chú thích dưới hình lớn).
 - Chạy `PHIM_TOOLS=<thư mục> node scripts/phim-hoat-hinh/dung.mjs G21`; thêm chữ `ve` nếu chỉ sửa hình, giữ nguyên lời. Kết quả nằm ở `public/videos/bai-giang/b21.*`, tên và mốc các phần ghi vào `src/data/lessons/lectures.json`.
 - Chữ phải dừng trước mép dưới ghi trong `COT_LON`, `BANG` của `bang.mjs`; dài hơn thì rút ngắn câu, đừng thu nhỏ chữ.
+- Giáo án đã ghi độ dài từng bài giảng. Đổi lời thì chỉnh `lang` (khoảng lặng đầu và cuối mỗi mục) để độ dài không đổi.
 - Dựng xong thì chạy `scripts/kho/dung.mjs` rồi `tests/lectures.test.ts`. Kho giữ mỗi bài giảng là một video trọn vẹn, có mục lục để bấm tới từng phần.
 
 ## Vẽ hình
@@ -36,6 +54,7 @@ Năm bài giảng có lời (cô giáo viết bảng, làm mẫu, dừng cho em 
 | `hinh.mjs` | Phép tính nhịp chuyển động và nét vẽ cơ bản |
 | `khoi.mjs` | Hình khối có sáng tối: quả cầu, hộp, cụm nucleon ba chiều, nhân vật, người, nền, nhãn, thẻ công thức |
 | `dung-cu.mjs` | Dụng cụ và bối cảnh: buồng tán xạ, cân, lò phản ứng, nhà máy, máy đếm, mẫu 800 hạt… |
+| `de-bai.mjs` | Khung “Đề bài”, cách viết đề trọn câu |
 | `canh.mjs` | Trục thời gian, thẻ câu hỏi ở điểm dừng, chuyển cảnh, phụ đề |
 | `ve-minh-hoa.mjs` | Mảnh hình dùng chung cho hình minh hoạ và mô phỏng trên web |
 

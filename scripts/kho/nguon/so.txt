@@ -219,7 +219,7 @@ Trong 3,0 giờ, số hạt nhân của một mẫu giảm từ 9,6·10¹² xu�
 = Còn 1/4 nên 3,0 giờ là 2 chu kì. T = 1,5 giờ = 90 phút.
 
 23 V 107 chu-ki
-Lúc đầu mẫu có 20 mg iodine-131 (T = 8,0 ngày). Sau 24 ngày, khối lượng iodine-131 đã phân rã là bao nhiêu miligam?
+Lúc đầu mẫu có 20 mg iodine-131, chu kì bán rã 8,0 ngày. Sau 24 ngày, khối lượng iodine-131 đã phân rã là bao nhiêu miligam?
 ? 17,5 ±0 mg | 20*(1-1/8)
 = Còn 20 : 8 = 2,5 mg, đã phân rã 17,5 mg.
 
@@ -264,7 +264,7 @@ Tỉ lệ ¹⁴C trong một mẩu than củi cổ bằng 35% so với gỗ mớ
 = t = 5 730 × log₂(1/0,35) = 5 730 × 1,515 ≈ 8 700 năm.
 
 23 V 110 c14
-Mẫu gỗ mới có 15 phân rã ¹⁴C mỗi phút trong mỗi gam carbon. Mẫu gỗ cổ có 6,0 phân rã mỗi phút trong mỗi gam carbon. T = 5 730 năm. Tuổi mẫu gỗ khoảng bao nhiêu năm? Làm tròn tới hàng trăm.
+Mẫu gỗ mới có 15 phân rã ¹⁴C mỗi phút trong mỗi gam carbon. Mẫu gỗ cổ có 6,0 phân rã mỗi phút trong mỗi gam carbon. Chu kì bán rã của ¹⁴C là 5 730 năm. Tuổi mẫu gỗ khoảng bao nhiêu năm? Làm tròn tới hàng trăm.
 ? 7600 ±60 năm | 5730*log2(15/6)
 = t = 5 730 × log₂(15/6,0) = 5 730 × 1,322 ≈ 7 600 năm.
 
@@ -329,7 +329,7 @@ Khi k = 1,002, số phân hạch mỗi thế hệ tăng 0,2%. Sau 500 thế hệ
 = 1,002⁵⁰⁰ ≈ 2,7. Chỉ lệch rất ít so với 1 mà công suất đã tăng nhanh, nên phải có thanh điều khiển.
 
 24 V 116 y-hoc
-Bệnh nhân được tiêm 740 MBq technetium-99m (T = 6,0 giờ). Chỉ tính do phân rã, sau 12 giờ độ phóng xạ trong người còn bao nhiêu MBq?
+Bệnh nhân được tiêm 740 MBq technetium-99m, chu kì bán rã 6,0 giờ. Chỉ tính do phân rã, sau 12 giờ độ phóng xạ trong người còn bao nhiêu MBq?
 ? 185 ±0 MBq | 740/4
 = 12 giờ là 2 chu kì: 740 : 4 = 185 MBq.
 
@@ -339,7 +339,7 @@ Bệnh viện cần 300 MBq ¹⁸F lúc 10 giờ. Thuốc được giao lúc 8 g
 = Từ 8 giờ 10 đến 10 giờ là 110 phút, đúng một chu kì nên lúc giao phải gấp đôi.
 
 24 V 117 y-hoc
-Máy xạ trị dùng nguồn ⁶⁰Co (T = 5,3 năm). Lúc mới, mỗi lần chiếu mất 80 giây. Sau 2,65 năm, để đủ liều phải chiếu bao nhiêu giây? Làm tròn đến hàng đơn vị.
+Máy xạ trị dùng nguồn ⁶⁰Co có chu kì bán rã 5,3 năm. Lúc mới, mỗi lần chiếu mất 80 giây. Sau 2,65 năm, để đủ liều phải chiếu bao nhiêu giây? Làm tròn đến hàng đơn vị.
 ? 113 ±1 giây | 80*2**0.5
 = 2,65 năm là nửa chu kì, độ phóng xạ còn 1/√2. Thời gian: 80 × √2 ≈ 113 giây.
 
@@ -389,12 +389,12 @@ Số liệu trừ phông nền: lúc 0 s đếm 800 xung mỗi giây, lúc 45 s 
 = 1 260 : 3 = 420 xung mỗi phút, trừ phông nền còn 360.
 
 25 V 121 van-dung
-Một mẫu than củi chứa 10 g carbon. Khi cây còn sống, mỗi gam carbon có 15 phân rã ¹⁴C mỗi phút. Nay cả mẫu có 75 phân rã mỗi phút. T = 5 730 năm. Mẫu khoảng bao nhiêu năm tuổi?
+Một mẫu than củi chứa 10 g carbon. Khi cây còn sống, mỗi gam carbon có 15 phân rã ¹⁴C mỗi phút. Nay cả mẫu có 75 phân rã mỗi phút. Chu kì bán rã của ¹⁴C là 5 730 năm. Mẫu khoảng bao nhiêu năm tuổi?
 ? 5730 ±0 năm | 5730*log2(150/75)
 = Lúc sống cả mẫu có 150 phân rã mỗi phút. Nay còn một nửa nên đã qua đúng một chu kì.
 
 25 V 121 van-dung
-Đá núi lửa chứa ⁴⁰K (T = 1,25 tỉ năm). Phân tích thấy ⁴⁰K còn 1/8 lượng lúc đá hình thành. Đá khoảng bao nhiêu tỉ năm tuổi?
+Đá núi lửa chứa ⁴⁰K, chu kì bán rã 1,25 tỉ năm. Phân tích thấy ⁴⁰K còn 1/8 lượng lúc đá hình thành. Đá khoảng bao nhiêu tỉ năm tuổi?
 ? 3,75 ±0 tỉ năm | 1.25*3
 = 1/8 = (1/2)³ nên t = 3 × 1,25 = 3,75 tỉ năm.
 
@@ -404,12 +404,12 @@ Nhà máy điện hạt nhân 1 000 MW, hiệu suất 33%. Mỗi phân hạch to
 = P nhiệt = 1 000 : 0,33 ≈ 3 030 MW. Số phân hạch: 3,03·10⁹ : 3,2·10⁻¹¹ ≈ 9,5·10¹⁹.
 
 25 V 122 van-dung
-FDG chứa ¹⁸F, T = 110 phút. Người thứ hai được tiêm sau người thứ nhất 60 phút, cần cùng độ phóng xạ. Người thứ hai cần lượng thuốc nhiều hơn bao nhiêu phần trăm? Làm tròn đến hàng đơn vị.
+FDG chứa ¹⁸F, chu kì bán rã 110 phút. Người thứ hai được tiêm sau người thứ nhất 60 phút, cần cùng độ phóng xạ. Người thứ hai cần lượng thuốc nhiều hơn bao nhiêu phần trăm? Làm tròn đến hàng đơn vị.
 ? 46 ±1 % | (2**(60/110)-1)*100
 = 2^(60/110) ≈ 1,46 nên cần nhiều hơn khoảng 46%.
 
 25 V 120 van-dung
-Nguồn ⁶⁰Co phải hiệu chỉnh mỗi khi độ phóng xạ giảm 5%. T = 5,3 năm. Khoảng bao nhiêu tháng phải hiệu chỉnh một lần? Lấy một chữ số thập phân.
+Nguồn ⁶⁰Co phải hiệu chỉnh mỗi khi độ phóng xạ giảm 5%. Chu kì bán rã của ⁶⁰Co là 5,3 năm. Khoảng bao nhiêu tháng phải hiệu chỉnh một lần? Lấy một chữ số thập phân.
 ? 4,7 ±0,1 tháng | 5.3*12*log2(1/0.95)
 = t = 63,6 × log₂(1/0,95) = 63,6 × 0,0740 ≈ 4,7 tháng.
 
@@ -429,7 +429,7 @@ Một đồng vị có hằng số phóng xạ λ = 0,0693 ngày⁻¹. Cho ln 2 
 = T = ln2/λ = 0,693 : 0,0693 = 10 ngày.
 
 25 V 121 van-dung
-Khi cây đổ, 1 g carbon có 6,0·10¹⁰ nguyên tử ¹⁴C. T = 5 730 năm. Sau 17 190 năm còn k·10⁹ nguyên tử ¹⁴C. Tìm k.
+Khi cây đổ, 1 g carbon có 6,0·10¹⁰ nguyên tử ¹⁴C. Chu kì bán rã của ¹⁴C là 5 730 năm. Sau 17 190 năm còn k·10⁹ nguyên tử ¹⁴C. Tìm k.
 ? 7,5 ±0 | 6e10/8/1e9
 = 17 190 năm là 3 chu kì: 6,0·10¹⁰ : 8 = 7,5·10⁹.
 
@@ -439,7 +439,7 @@ Theo bảng số liệu, độ phóng xạ lúc 0 s là 151 Bq, lúc 60 s là 55
 = log₂(151/55) ≈ 1,457 nên T ≈ 60 : 1,457 ≈ 41 s.
 
 25 V 122 van-dung
-Trung tâm chiếu xạ có nguồn ⁶⁰Co độ phóng xạ 3,0·10¹⁶ Bq. T = 5,3 năm. Sau 15,9 năm nguồn còn k·10¹⁵ Bq. Tìm k, lấy hai chữ số thập phân.
+Trung tâm chiếu xạ có nguồn ⁶⁰Co độ phóng xạ 3,0·10¹⁶ Bq, chu kì bán rã 5,3 năm. Sau 15,9 năm nguồn còn k·10¹⁵ Bq. Tìm k, lấy hai chữ số thập phân.
 ? 3,75 ±0,01 | 3e16/8/1e15
 = 15,9 : 5,3 = 3 chu kì: 3,0·10¹⁶ : 8 = 3,75·10¹⁵ Bq.
 
@@ -782,7 +782,7 @@ Lúc 9 giờ một nguồn có độ phóng xạ 960 Bq, lúc 10 giờ 40 phút 
 = log₂H giảm 1 đơn vị là H giảm một nửa. Trong 40 phút giảm 8 đơn vị nên T = 40 : 8 = 5 phút.
 
 25 V 122 van-dung
-Nguồn ⁶⁰Co của một trung tâm chiếu xạ có độ phóng xạ 3,0·10¹⁶ Bq. Cho T = 5,3 năm, 1 năm = 3,15·10⁷ s, ln 2 = 0,693, N_A = 6,02·10²³ mol⁻¹. Khối lượng ⁶⁰Co trong nguồn là bao nhiêu gam? Làm tròn đến hàng chục.
+Nguồn ⁶⁰Co của một trung tâm chiếu xạ có độ phóng xạ 3,0·10¹⁶ Bq. Cho chu kì bán rã của ⁶⁰Co là 5,3 năm, 1 năm = 3,15·10⁷ s, ln 2 = 0,693, N_A = 6,02·10²³ mol⁻¹. Khối lượng ⁶⁰Co trong nguồn là bao nhiêu gam? Làm tròn đến hàng chục.
 ? 720 ±5 g | 3e16*5.3*3.15e7/0.693/6.02e23*60
 = N = H·T/ln2 ≈ 7,2·10²⁴ hạt; m = 7,2·10²⁴ : 6,02·10²³ × 60 ≈ 720 g.
 

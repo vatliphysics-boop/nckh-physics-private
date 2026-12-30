@@ -18,7 +18,7 @@ Mỗi bài một video khoảng ba phút, kịch bản viết riêng, không c�
 
 1. Sửa lời trong `loi/`, rồi thu lại: `PHIM_TOOLS=<thư mục> node scripts/phim-3d/thu-giong.mjs H23`. Câu không đổi thì dùng bản đã thu.
 2. Tính lại trục thời gian: `node scripts/phim-3d/truc.mjs H23`. Chưa thu lời thì thêm chữ `tam` để ước lượng.
-3. Xem thử bằng `ve.mjs`, soát nhãn có đè lên hình không.
+3. Xem thử bằng `ve.mjs`, soát nhãn có đè lên hình không. Cảnh có bài tập, ví dụ thì trên đầu phải có khung đề ghi trọn câu (bảng `DE` đầu tệp cảnh, cách viết ở `../phim-hoat-hinh/README.md`, mục “Ghi đề bài trên hình”).
 4. Dựng: `node scripts/phim-3d/dung.mjs H23`, khoảng mười phút trên máy bốn nhân. Bị ngắt giữa chừng thì chạy lại với `TIEP=1` để giữ các đoạn đã xong. Chỉ đổi tiếng thì thêm chữ `tieng`.
 5. Chạy `scripts/kho/dung.mjs`, `tests/lectures.test.ts`, rồi xuất lại Word vì trong đó có số phút của video.
 
