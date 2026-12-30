@@ -7,6 +7,7 @@ import { qid, type BlockOf, type Lesson } from "@/lib/lesson/types";
 import { TextAnswer } from "./Question";
 import type { WorkApi } from "./work";
 import styles from "./lesson.module.css";
+import { tuGoc } from "@/lib/goc-web";
 
 export function InfographicBlock({ block, work, lesson }: { block: BlockOf<"infographic">; work: WorkApi; lesson: Lesson }) {
   const id = qid(block.id, "ghichu");
@@ -63,7 +64,7 @@ function History() {
   return <div>
     <ol className={styles.timeline} aria-label="Bốn mốc tìm ra hạt nhân">
       {NUCLEAR_HISTORY.map((mark, i) => <li key={mark.year}><button type="button" aria-pressed={i === open} onClick={() => setOpen(i)}>
-        <Image src={`/minh-hoa/nv-${mark.year}.webp`} alt="" width={360} height={360} unoptimized /><b>{mark.year}</b><span>{mark.title.split(":")[0]}</span></button></li>)}
+        <Image src={tuGoc(`/minh-hoa/nv-${mark.year}.webp`)} alt="" width={360} height={360} unoptimized /><b>{mark.year}</b><span>{mark.title.split(":")[0]}</span></button></li>)}
     </ol>
     <div className={styles.milestone} aria-live="polite">
       <h3>{item.title}</h3>
@@ -91,7 +92,7 @@ const SHEETS: Record<string, { file: string; alt: string; spots: Spot[]; care: s
 function Sheet({ code }: { code: string }) {
   const sheet = SHEETS[code], [active, setActive] = useState<number | null>(null), spot = active === null ? null : sheet.spots[active];
   return <figure className={styles.info} data-light="true">
-    <div className={styles.sheet}><Image src={`/minh-hoa/${sheet.file}.webp`} alt={sheet.alt} width={1600} height={1000} unoptimized style={spot ? { transformOrigin: `${spot.x}% ${spot.y}%`, transform: `scale(${spot.zoom})` } : undefined} /></div>
+    <div className={styles.sheet}><Image src={tuGoc(`/minh-hoa/${sheet.file}.webp`)} alt={sheet.alt} width={1600} height={1000} unoptimized style={spot ? { transformOrigin: `${spot.x}% ${spot.y}%`, transform: `scale(${spot.zoom})` } : undefined} /></div>
     <div className={styles.segments} role="group" aria-label="Chọn phần cần xem kĩ">
       <button type="button" aria-pressed={active === null} onClick={() => setActive(null)}><b>Cả hình</b></button>
       {sheet.spots.map((s, i) => <button key={s.name} type="button" aria-pressed={i === active} onClick={() => setActive(i)}><b>{s.name}</b></button>)}

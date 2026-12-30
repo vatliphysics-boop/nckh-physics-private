@@ -6,6 +6,7 @@ import { fileOf, readIndex, type Entry, type RawEntry } from "@/lib/library/kind
 import { entryOfOwn, itemOf } from "@/lib/library/own";
 import type { Pick } from "@/lib/library/plan";
 import raw from "@/data/kho/muc-luc.json";
+import { tuGoc } from "@/lib/goc-web";
 
 /** Kèm cả những bước khuôn chung của bài học, để ghép bài theo kiểu dạy. */
 export const ALL_ENTRIES: Entry[] = readIndex(raw as unknown as RawEntry[], true);
@@ -20,7 +21,7 @@ const files = new Map<string, Promise<Record<string, Item>>>();
 /** Mỗi tệp chỉ tải một lần. Tải hỏng thì quên đi để lần sau thử lại. */
 function file(url: string) {
   const known = files.get(url); if (known) return known;
-  const wanted = fetch(url).then(answer => { if (!answer.ok) throw new Error(String(answer.status)); return answer.json() as Promise<Record<string, Item>>; });
+  const wanted = fetch(tuGoc(url)).then(answer => { if (!answer.ok) throw new Error(String(answer.status)); return answer.json() as Promise<Record<string, Item>>; });
   files.set(url, wanted); wanted.catch(() => files.delete(url));
   return wanted;
 }

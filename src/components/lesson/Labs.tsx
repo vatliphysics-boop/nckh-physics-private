@@ -14,6 +14,7 @@ import { Nuclide } from "./sims/Nuclide";
 import type { WorkApi } from "./work";
 import styles from "./lesson.module.css";
 import type { DecayPhase } from "./sims/Decay";
+import { tuGoc } from "@/lib/goc-web";
 
 /** Vẽ bằng bộ hình của phim, chỉ tải khi mở tới bước này. */
 const Decay = dynamic(() => import("./sims/Decay").then(m => m.Decay), { ssr: false });
@@ -119,7 +120,7 @@ function useSprites() {
   const [sprites, setSprites] = useState<{ alive: HTMLImageElement; gone: HTMLImageElement } | null>(null);
   useEffect(() => {
     let on = true;
-    const load = (src: string) => new Promise<HTMLImageElement>((ok, bad) => { const image = new Image(); image.onload = () => ok(image); image.onerror = bad; image.src = src; });
+    const load = (src: string) => new Promise<HTMLImageElement>((ok, bad) => { const image = new Image(); image.onload = () => ok(image); image.onerror = bad; image.src = tuGoc(src); });
     Promise.all([load("/minh-hoa/nv-bi.webp"), load("/minh-hoa/nv-bi-con.webp")]).then(([alive, gone]) => { if (on) setSprites({ alive, gone }); }).catch(() => { /* Chưa tải được hình thì vẽ chấm tròn. */ });
     return () => { on = false; };
   }, []);

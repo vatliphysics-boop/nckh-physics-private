@@ -1,24 +1,29 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { PublicShell } from "@/app/PublicShell";
 import { LessonPage } from "@/components/lesson/LessonPage";
+import { LessonRoute } from "@/components/lesson/LessonRoute";
+import shell from "@/components/lesson/step.module.css";
 import { LESSONS } from "@/data/lessons/all";
-import { isLessonCode, STAGES, type Stage } from "@/lib/lesson/types";
+import { isLessonCode, LESSON_CODES } from "@/lib/lesson/types";
 
-type Props = { params: Promise<{ code: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
-const one = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
+type Props = { params: Promise<{ code: string }> };
+export const dynamicParams = false;
+export const generateStaticParams = () => LESSON_CODES.map(code => ({ code }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code } = await params;
   return isLessonCode(code) ? { title: `Bài ${code.slice(1)}. ${LESSONS[code].title}`, description: LESSONS[code].question } : {};
 }
 
-export default async function Page({ params, searchParams }: Props) {
-  const { code } = await params, query = await searchParams;
+/* Trang dựng sẵn hiện ngay phần Trước giờ trong lúc mã đang tải. Link mở phần khác thì che lại, để không loé nhầm phần. */
+const OTHER_STAGE = `if(/[?&]giai-doan=(trong|sau)/.test(location.search))document.currentScript.parentNode.dataset.other="1"`;
+
+export default async function Page({ params }: Props) {
+  const { code } = await params;
   if (!isLessonCode(code)) notFound();
-  const wanted = one(query["giai-doan"]);
-  const stage: Stage = STAGES.find(s => s.id === wanted)?.id ?? "truoc";
   return <PublicShell hideFooter>
-    <LessonPage key={`${code}-${stage}`} code={code} stage={stage} klass={one(query.lop)} deployment={one(query.nop)} teacherView={one(query.gv) === "1"} startPresent={one(query.chieu) === "1"} open={one(query.mo) === "1"} />
+    <Suspense fallback={<div className={shell.opening}><script dangerouslySetInnerHTML={{ __html: OTHER_STAGE }} /><LessonPage code={code} stage="truoc" klass="-" /></div>}><LessonRoute code={code} /></Suspense>
   </PublicShell>;
 }

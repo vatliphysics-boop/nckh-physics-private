@@ -1,4 +1,5 @@
 import { deploymentUrl } from "./submission";
+import { tuGoc } from "@/lib/goc-web";
 
 /** Bảng tổng hợp tự đọc cột mã kết quả trong Google Sheet của thầy cô. Khoá đọc chỉ có trong máy của thầy cô và trong đoạn mã đã dán. */
 export type SheetAccess = { deployment: string; key: string };
@@ -36,7 +37,7 @@ export const readFailure = (error: unknown) => {
 };
 
 /** Link mở bảng tổng hợp ở máy khác. Phần sau dấu # không bị gửi lên máy chủ web. */
-export const readLink = (origin: string, access: SheetAccess) => `${origin}/giao-vien/tong-hop#${new URLSearchParams({ bang: access.deployment, khoa: access.key })}`;
+export const readLink = (origin: string, access: SheetAccess) => `${origin}${tuGoc("/giao-vien/tong-hop")}#${new URLSearchParams({ bang: access.deployment, khoa: access.key })}`;
 export function takeLink(hash: string): SheetAccess | null {
   const query = new URLSearchParams(hash.replace(/^#/, "")), deployment = query.get("bang") ?? "", key = query.get("khoa") ?? "";
   return DEPLOYMENT.test(deployment) && isKey(key) ? { deployment, key } : null;

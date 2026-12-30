@@ -1,6 +1,7 @@
 import type { Lesson, LessonCode, Stage } from "./types";
 import { isLessonCode } from "./types";
 import { gradablesOf, lessonGradables, requiredIds, WATCHED } from "./scoring";
+import { tuGoc } from "@/lib/goc-web";
 
 /** Một lần nộp. Không chứa họ tên, số điện thoại hay email: học sinh dùng mã số do giáo viên phát. */
 export type Submission = {
@@ -30,7 +31,7 @@ const MAX_KEYS = 200;
 
 /** free: thầy cô cho cả lớp mở bước nào cũng được, không phải làm lần lượt. */
 export function classLink(origin: string, lesson: LessonCode, stage: Stage, klass: string, deployment?: string, free = false) {
-  const url = new URL(`/bai-hoc/${lesson}`, origin);
+  const url = new URL(tuGoc(`/bai-hoc/${lesson}`), origin);
   url.searchParams.set("giai-doan", stage);
   url.searchParams.set("lop", klass);
   if (deployment) url.searchParams.set("nop", deployment);

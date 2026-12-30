@@ -8,9 +8,10 @@ import { TextAnswer } from "./Question";
 import { Rich } from "./Rich";
 import type { WorkApi } from "./work";
 import styles from "./lesson.module.css";
+import { tuGoc } from "@/lib/goc-web";
 
 type Props = { block: BlockOf<"group">; work: WorkApi };
-const Face = ({ name }: { name: string }) => <Image src={`/minh-hoa/nv-${name}.webp`} alt="" width={360} height={360} unoptimized />;
+const Face = ({ name }: { name: string }) => <Image src={tuGoc(`/minh-hoa/nv-${name}.webp`)} alt="" width={360} height={360} unoptimized />;
 export function GroupBlock({ block, work }: Props) {
   if (block.tool === "mindmap") return <Mindmap block={block} work={work} />;
   if (block.tool === "roleplay") return <Council block={block} work={work} />;

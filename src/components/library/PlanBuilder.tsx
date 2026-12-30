@@ -25,6 +25,7 @@ import { Face } from "./Library";
 import { ALL_ENTRIES, entryOf, entryOfPick, loadPicks, useHash } from "./load";
 import { OwnEditor } from "./OwnEditor";
 import styles from "./plan.module.css";
+import { tuGoc } from "@/lib/goc-web";
 
 /** Dài hơn mức này thì mã QR dày đặc, máy khó quét; dài hơn mức sau thì có ứng dụng nhắn tin cắt mất đuôi. */
 const QR_MAX = 900, CHAT_MAX = 2000;
@@ -35,7 +36,7 @@ export function PlanBuilder() {
   const [writing, setWriting] = useState<Stage | null>(null), [fixing, setFixing] = useState<{ pick: Pick; from?: { entry: Entry; item: Item } } | null>(null), [frame, setFrame] = useState<ModelId | "">(isModel(query.get("kieu")) && !query.get("mon") ? query.get("kieu") as ModelId : "");
   const asked = isModel(query.get("kieu")) && !query.get("mon") ? query.get("kieu") as ModelId : null, offer = asked && picks.length > 0 && plan.kieu !== asked && !skip;
   const model = isModel(plan.kieu) ? MODELS[plan.kieu] : null, stepsIn = (stage: Stage) => ((model?.steps ?? []) as ModelStep[]).filter(s => s.stage === stage);
-  const origin = typeof window === "undefined" ? "" : window.location.origin, link = planLink(`${origin}/bai-day`, plan, inOrder ? "" : "&mo=1"), known = saved.kept.some(k => same(k, plan));
+  const origin = typeof window === "undefined" ? "" : window.location.origin, link = planLink(`${origin}${tuGoc("/bai-day")}`, plan, inOrder ? "" : "&mo=1"), known = saved.kept.some(k => same(k, plan));
   const waiting = sent.picks.length > 0 && !skip && !same(sent, plan);
   /** Lỡ tay thì lấy lại được: ghi lại bài trước khi bỏ món, đổi bộ hay xoá bài đã cất. */
   const undoable = (text: string, act: () => void) => { const restore = basket.mark(); act(); setBack({ text, restore }); };
@@ -116,7 +117,7 @@ export function PlanBuilder() {
         {qr && (link.length <= QR_MAX ? <div className={styles.qr}><QrCode text={link} /><p>Học sinh quét mã để mở bài, không cần tài khoản.</p></div> : <p className={styles.long}>Bài có nhiều chữ thầy cô tự viết nên không làm được mã QR. Thầy cô gửi link vào nhóm lớp.{link.length > CHAT_MAX && ` Link dài ${link.length} kí tự: gửi xong thầy cô bấm thử, nếu mở thiếu món thì gửi qua email hoặc Google Classroom.`}</p>)}
         <button type="button" className={styles.wide} disabled={busy} onClick={() => word(false)}>Tải phiếu học sinh (Word)</button>
         <button type="button" className={styles.wide} disabled={busy} onClick={() => word(true)}>Tải bản giáo viên, có đáp án</button>
-        <button type="button" className={styles.wide} onClick={() => copy(planLink(`${origin}/giao-vien/ghep-bai`, plan), "Đã chép link cho đồng nghiệp. Người nhận sửa thoải mái, bài của thầy cô không đổi.")}>Gửi đồng nghiệp cùng sửa</button>
+        <button type="button" className={styles.wide} onClick={() => copy(planLink(`${origin}${tuGoc("/giao-vien/ghep-bai")}`, plan), "Đã chép link cho đồng nghiệp. Người nhận sửa thoải mái, bài của thầy cô không đổi.")}>Gửi đồng nghiệp cùng sửa</button>
         <p role="status" className={styles.note}>{busy ? "Đang tạo tệp Word…" : note}</p>
         <div className={styles.keep}><button type="button" onClick={() => { basket.keep(); setNote("Đã cất. Bài nằm trong danh sách bên dưới."); }} disabled={known}>{known ? "Đã cất bài này" : "Cất bài này"}</button><button type="button" onClick={() => { if (!known) basket.keep(); basket.clear(); setRecipe(null); setNote(""); }}>Ghép bài mới</button></div>
       </aside>

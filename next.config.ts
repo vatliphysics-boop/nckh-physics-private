@@ -42,12 +42,16 @@ function stageBookBank(): NextConfig["outputFileTracingIncludes"] {
   };
 }
 
+/** Bản cho GitHub Pages: chỉ gồm tệp dựng sẵn, nằm trong thư mục con. Xem scripts/web-tinh/dung.mjs.
+ *  Bản chép ấy không có cổng đăng nhập cũ, nên kiểu dữ liệu được kiểm ở kho gốc bằng "npm run typecheck". */
+const STATIC: NextConfig = { output: "export", trailingSlash: true, basePath: process.env.NEXT_PUBLIC_GOC || undefined, typescript: { ignoreBuildErrors: true } };
+
 export default function nextConfig(phase: string): NextConfig {
   return {
     // Keep UI acceptance builds separate from the user's running dev/production builds.
     distDir: process.env.UI_REVIEW_BUILD === "1" ? ".next-ui" : ".next",
     devIndicators: false,
-    redirects: async () => OLD_ROUTES,
+    ...(process.env.WEB_TINH === "1" ? STATIC : { redirects: async () => OLD_ROUTES }),
     serverExternalPackages: ["pdf-parse"],
     outputFileTracingIncludes: phase === PHASE_PRODUCTION_BUILD ? stageBookBank() : {},
     outputFileTracingExcludes: { "/*": ["./output/book-bank/**/*"] },

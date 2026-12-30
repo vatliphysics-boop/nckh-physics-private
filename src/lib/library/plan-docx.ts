@@ -7,6 +7,7 @@ import { isModel, MODELS } from "./models";
 import { formsIn } from "./bank";
 import { blocksOf, kindIdOf, minutesOf, STAGE_IDS, type Plan } from "./plan";
 import { linesOf } from "./text";
+import { tuGoc } from "@/lib/goc-web";
 
 export type Picture = { data: ArrayBuffer; width: number; height: number };
 export type Sheet = { entry: Entry; item?: Item; minutes: number; picture?: Picture };
@@ -32,7 +33,7 @@ export async function planDocx(plan: Plan, sheets: Map<string, Sheet>, teacher: 
     if (!item) {
       if (!teacher) out.push(p(head, { bold: true, before: 160, after: 40, keep: true }));
       if (entry.about) out.push(p(entry.about));
-      if (entry.href) { const link = /^https?:/.test(entry.href) ? entry.href : `${origin}${entry.href}`; out.push(new Paragraph({ spacing: { after: 80 }, children: [new ExternalHyperlink({ link, children: [new TextRun({ text: link, font: FONT, size: 23, color: "1F5FAE", underline: {} })] })] })); }
+      if (entry.href) { const link = /^https?:/.test(entry.href) ? entry.href : `${origin}${tuGoc(entry.href)}`; out.push(new Paragraph({ spacing: { after: 80 }, children: [new ExternalHyperlink({ link, children: [new TextRun({ text: link, font: FONT, size: 23, color: "1F5FAE", underline: {} })] })] })); }
       return out;
     }
     const lines = linesOf(item), given = lines.filter(l => !l.answer), answers = lines.filter(l => l.answer).map(l => l.text);

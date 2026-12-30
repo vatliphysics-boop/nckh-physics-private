@@ -16,6 +16,7 @@ import { ItemDialog } from "./ItemDialog";
 import { ALL_ENTRIES, ENTRIES } from "./load";
 import { QuestionBank, SECTIONS } from "./QuestionBank";
 import styles from "./library.module.css";
+import { tuGoc } from "@/lib/goc-web";
 
 const fold = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase();
 /* Trong mỗi ngăn, phim trọn vẹn và hoạt động lớn của bài đứng trước các món nhỏ. Câu hỏi nằm riêng trong Bộ câu hỏi, không lẫn vào các thẻ. */
@@ -83,13 +84,13 @@ export function Library() {
   const place_ = [filter.bai, shelf, model, at_, kind, topic, level, words].join("|"), [more, setMore] = useState({ at: place_, count: STEP }), count = more.at === place_ ? more.count : STEP;
   const gallery = !shelf && !lesson && !model && !words && !kind && !topic && !level && !filter["tat-ca"];
 
-  const go = (next: Partial<Filter>, replace = false) => window.history[replace ? "replaceState" : "pushState"](null, "", url(next));
+  const go = (next: Partial<Filter>, replace = false) => window.history[replace ? "replaceState" : "pushState"](null, "", tuGoc(url(next)));
   const link = (next: Partial<Filter>) => ({ href: url(next), onClick: (event: MouseEvent) => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); go(next); if (gallery) window.scrollTo({ top: 0 }); } });
   const way = { kieu: model, buoc: at_ }, base: Partial<Filter> = { bai: lesson ? `B${lesson}` : "", loai: shelf, tim: search, ...way };
   const narrow = (part: Partial<Filter>) => go({ ...base, dang: kind, muc: level, "chu-de": topic, "tat-ca": "1", ...part });
   const clear = () => { setSearch(""); go({}); };
   /* Ghi từ khoá vào địa chỉ trang sau khi ngừng gõ, để nút lùi và link gửi đi giữ đúng chỗ. */
-  useEffect(() => { if (search === filter.tim) return; const wait = setTimeout(() => window.history.replaceState(null, "", url({ ...filter, tim: search, mon: "" })), 400); return () => clearTimeout(wait); });
+  useEffect(() => { if (search === filter.tim) return; const wait = setTimeout(() => window.history.replaceState(null, "", tuGoc(url({ ...filter, tim: search, mon: "" }))), 400); return () => clearTimeout(wait); });
 
   const open = filter.mon && ENTRIES.find(e => e.id === filter.mon && !e.href), at = open ? shown.findIndex(e => e.id === open.id) : -1, steps = shown.filter(e => !e.href);
   const here: Partial<Filter> = bank ? { bai: base.bai, loai: "cau-hoi", tim: search, ...way, dang: form, muc: hard, "chu-de": section?.key ?? "" } : { ...base, dang: kind, muc: level, "chu-de": topic, "tat-ca": gallery ? "" : "1" };

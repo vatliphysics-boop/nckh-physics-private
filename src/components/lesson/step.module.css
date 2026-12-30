@@ -1,4 +1,7 @@
 /* Trang bài học: mỗi màn hình một bước. Nét vẽ (viền mực, bo tròn) theo hình của phim. */
+/* Trang dựng sẵn hiện phần Trước giờ trong lúc mã tải. Link mở phần khác thì chỉ hiện dòng chờ, không loé nhầm phần. */
+.opening[data-other] > * { visibility: hidden; }
+.opening[data-other]::before { content: "Đang mở bài…"; position: absolute; padding: 24px; font-size: 1.125rem; }
 .page { display: flex; flex-direction: column; overflow-x: clip; min-height: calc(100dvh - var(--topbar-height)); }
 
 /* ---------- Đầu trang ---------- */
