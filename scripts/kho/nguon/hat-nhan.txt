@@ -86,3 +86,112 @@ Np-237 | 22 | V | 101 | phan-hach | Hạt nhân con của americium-241 trong m�
 Pu-239 | 22 | H | 101 | phan-hach | Sinh ra trong lò từ uranium-238, cũng dùng làm nhiên liệu phân hạch.
 Am-241 | 24 | H | 117 | cong-nghiep | Một lượng rất nhỏ nằm trong nhiều máy báo khói, phát tia α.
 Cf-252 | 22 | V | 101 | phan-hach | Tự phân hạch và phát neutron, dùng làm nguồn neutron nhỏ.
+Ne-22 | 21 | H | 95 | dong-vi | Cùng với neon-20, là cặp đồng vị bền đầu tiên được tìm ra, do Thomson công bố năm 1913.
+Mg-26 | 21 | B | 95 | dong-vi | Chiếm khoảng 11% magnesium trong tự nhiên, nặng hơn magnesium-24 đúng hai neutron.
+S-34 | 21 | H | 95 | dong-vi | Chiếm khoảng 4% lưu huỳnh. Tỉ lệ của nó cho nhà địa chất biết quặng hình thành ra sao.
+K-41 | 21 | H | 95 | dong-vi | Chiếm gần 7% potassium. Chỉ hơn potassium-40 một neutron mà lại bền.
+Ti-48 | 21 | B | 95 | dong-vi | Đồng vị nhiều nhất của titanium, kim loại nhẹ dùng làm khớp nhân tạo và khung máy bay.
+Cr-52 | 21 | B | 95 | dong-vi | Chiếm khoảng 84% chromium, kim loại làm cho thép không gỉ.
+Mn-55 | 21 | B | 95 | dong-vi | Đồng vị bền duy nhất của manganese, có trong pin và trong thép cứng.
+Zn-64 | 21 | B | 95 | dong-vi | Đồng vị nhiều nhất của kẽm, lớp phủ giữ cho mái tôn lâu gỉ.
+Br-79 | 21 | H | 95 | dong-vi | Chiếm khoảng 51% bromine; phần còn lại là bromine-81 nên khối lượng trung bình gần 80 amu.
+Br-81 | 21 | H | 95 | dong-vi | Lấy ngẫu nhiên một nguyên tử bromine thì gần một nửa khả năng gặp loại này.
+Nb-93 | 21 | H | 95 | dong-vi | Đồng vị bền duy nhất của niobium, có trong nam châm siêu dẫn của máy chụp cộng hưởng từ.
+Cs-133 | 21 | H | 95 | dong-vi | Đồng hồ nguyên tử chạy theo nó: một giây dài bằng 9 192 631 770 chu kì của một bức xạ do nguyên tử này phát ra.
+Nd-142 | 21 | H | 95 | dong-vi | Đồng vị nhiều nhất của neodymium, kim loại trong nam châm mạnh của tai nghe và động cơ điện.
+W-184 | 21 | H | 95 | dong-vi | Đồng vị nhiều nhất của tungsten, kim loại chịu nóng làm bia phát tia X trong máy chụp phổi.
+Pt-195 | 21 | H | 92 | tan-xa | Geiger và Marsden thử lá bạch kim cùng nhiều kim loại khác, lá nào cũng làm vài hạt α bật ngược.
+Ag-109 | 21 | B | 95 | dong-vi | Chiếm khoảng 48% bạc, gần bằng bạc-107, nên khối lượng trung bình nằm giữa hai loại.
+Hg-202 | 21 | B | 95 | dong-vi | Đồng vị nhiều nhất của thuỷ ngân, kim loại lỏng trong nhiệt kế cũ.
+Si-30 | 22 | V | 97 | phan-ung | Sinh ra khi hạt α bắn vào nhôm và làm bật ra một proton.
+Ni-58 | 22 | H | 99 | lien-ket | Chiếm khoảng 68% nickel. Có nhiều nhất trong tự nhiên chưa chắc là bền vững nhất: nickel-62 mới đứng đầu.
+Fe-58 | 22 | V | 99 | lien-ket | Năng lượng liên kết riêng chỉ thua nickel-62 một chút, nằm ngay ở đỉnh đồ thị.
+Ni-60 | 25 | H | 120 | phan-ung | Hạt nhân con bền của cobalt-60, vừa sinh ra đã phát liền hai tia γ.
+Cd-113 | 22 | V | 102 | phan-hach | Chỉ chiếm khoảng 12% cadmium nhưng hút gần hết neutron. Nhờ nó, cadmium làm được thanh điều khiển.
+Gd-157 | 22 | V | 102 | phan-hach | Hút neutron chậm mạnh nhất trong các hạt nhân bền, được trộn vào nhiên liệu để lò chạy đều.
+Sm-149 | 22 | V | 102 | phan-hach | Sinh ra từ các mảnh phân hạch, hút neutron mạnh và tích dần trong thanh nhiên liệu.
+Xe-135 | 22 | V | 102 | phan-hach | Hút neutron chậm mạnh nhất trong mọi hạt nhân đã biết. Người vận hành lò luôn phải tính tới nó.
+I-135 | 22 | V | 101 | phan-hach | Mảnh phân hạch này phân rã thành xenon-135, nên lò vừa tắt thì vài giờ sau rất khó chạy lại.
+Ba-140 | 22 | V | 101 | phan-hach | Một trong các đồng vị barium sinh ra khi bắn neutron vào uranium, dấu vết của phân hạch.
+La-140 | 22 | V | 101 | phan-hach | Con của barium-140, phát tia γ mạnh, góp nhiều nhiệt cho nhiên liệu vừa lấy ra khỏi lò.
+Zr-95 | 22 | V | 101 | phan-hach | Cứ 100 hạt nhân uranium-235 phân hạch thì có khoảng 6 lần chuỗi phân rã đi qua nó.
+Nb-95 | 25 | V | 120 | phan-ung | Đứng giữa chuỗi zirconium-95 → niobium-95 → molybdenum-95, cả hai bước đều là β⁻.
+Mo-95 | 22 | H | 101 | phan-hach | Hạt nhân bền ở cuối một chuỗi phân rã β⁻ của mảnh phân hạch.
+U-233 | 22 | V | 101 | phan-hach | Tạo ra từ thorium-232 trong lò phản ứng, cũng phân hạch được như uranium-235.
+U-236 | 22 | V | 101 | phan-hach | Uranium-235 bắt một neutron mà không vỡ thì thành hạt nhân này.
+U-239 | 22 | V | 101 | phan-hach | Sinh ra khi uranium-238 bắt một neutron, sau hai lần phân rã β⁻ thì thành plutonium-239.
+Np-239 | 22 | V | 101 | phan-hach | Trạm giữa trên đường từ uranium-238 tới plutonium-239, chu kì hơn hai ngày.
+Pu-240 | 22 | V | 101 | phan-hach | Sinh ra khi plutonium-239 bắt neutron mà không vỡ, tích dần trong nhiên liệu đã dùng.
+Pa-233 | 22 | V | 101 | phan-hach | Trạm giữa khi biến thorium-232 thành uranium-233, chu kì khoảng 27 ngày.
+Ba-137 | 23 | H | 106 | ba-tia | Hạt nhân con của caesium-137. Lúc mới sinh ra nó thường còn thừa năng lượng nên phát tia γ.
+Be-7 | 23 | V | 107 | chu-ki | Tia vũ trụ làm vỡ nitrogen và oxygen trong không khí thì sinh ra nó, rồi nó theo mưa rơi xuống đất.
+Be-10 | 23 | V | 107 | chu-ki | Do tia vũ trụ tạo ra, nằm lại trong băng, giúp tính tuổi những lớp băng hàng trăm nghìn năm.
+Al-26 | 23 | V | 106 | ba-tia | Vệ tinh thấy tia γ của nó khắp dải Ngân Hà: các ngôi sao vẫn đang tạo ra nguyên tố mới.
+Cl-36 | 23 | V | 107 | chu-ki | Chu kì khoảng 300 nghìn năm, dùng để ước tính tuổi của nước ngầm rất cổ.
+Ar-39 | 23 | V | 107 | chu-ki | Chu kì khoảng 270 năm, cho biết nước ở đáy biển đã rời mặt biển bao lâu.
+Kr-81 | 23 | V | 107 | chu-ki | Tính được tuổi băng và nước ngầm tới khoảng một triệu năm, xa hơn nhiều so với carbon-14.
+Rb-87 | 23 | V | 107 | chu-ki | Chu kì gần 50 tỉ năm, dùng để tính tuổi đá Mặt Trăng và thiên thạch.
+Sr-87 | 23 | V | 107 | chu-ki | Sinh ra khi rubidium-87 phân rã. Đá có nhiều rubidium mà càng già thì càng nhiều nó.
+In-115 | 23 | V | 107 | chu-ki | Chiếm gần 96% indium trong màn hình điện thoại mà vẫn là đồng vị phóng xạ, chỉ là chu kì quá dài.
+Sm-147 | 23 | V | 107 | chu-ki | Phát tia α với chu kì hơn 100 tỉ năm, giúp tính tuổi những loại đá cổ nhất.
+Pb-204 | 23 | V | 107 | chu-ki | Đồng vị chì duy nhất không do chuỗi phóng xạ nào sinh ra, dùng làm mốc khi tính tuổi đá.
+Pb-207 | 23 | H | 106 | ba-tia | Điểm dừng của chuỗi phân rã bắt đầu từ uranium-235.
+Tl-205 | 23 | V | 106 | ba-tia | Hạt nhân con của bismuth-209 sau một phân rã α cực kì hiếm.
+Tl-208 | 23 | V | 107 | ba-tia | Ở gần cuối chuỗi thorium, phát tia γ 2,6 MeV, thuộc loại mạnh nhất trong đất đá.
+Pa-234m | 23 | V | 107 | chu-ki | Chu kì hơn một phút nên nhiều trường ở nước ngoài dùng nó để đo chu kì bán rã ngay trong giờ học.
+Po-214 | 23 | V | 107 | chu-ki | Vừa sinh ra đã phát hạt α, nhanh hơn một cái chớp mắt khoảng một nghìn lần.
+Pb-214 | 23 | V | 107 | chu-ki | Nằm trong chuỗi của radon, sau chưa đầy nửa giờ đã có một nửa thành bismuth-214.
+Bi-214 | 23 | V | 107 | ba-tia | Phát nhiều tia γ. Người đi tìm quặng uranium thật ra đang dò tia của nó.
+Pb-210 | 23 | V | 107 | chu-ki | Chu kì khoảng 22 năm, dùng để biết lớp bùn đáy hồ lắng xuống vào năm nào.
+Bi-210 | 23 | V | 106 | ba-tia | Phân rã β⁻ thành polonium-210, đồng vị của nguyên tố mà Marie Curie đặt theo tên Ba Lan.
+Ra-224 | 23 | V | 106 | ba-tia | Cha của radon-220. Cứ hơn ba ngày rưỡi lại mất một nửa.
+Ra-228 | 23 | V | 106 | ba-tia | Con của thorium-232. Cùng là radium nhưng nó phát tia β⁻, còn radium-226 phát tia α.
+Ac-228 | 23 | V | 106 | ba-tia | Nằm giữa radium-228 và thorium-228, khoảng 6 giờ thì còn một nửa.
+Th-230 | 23 | V | 107 | chu-ki | Chu kì khoảng 75 nghìn năm, dùng để tính tuổi san hô và thạch nhũ.
+Pa-231 | 23 | V | 106 | ba-tia | Phân rã α thành actinium-227, vì thế nguyên tố này có tên nghĩa là “đứng trước actinium”.
+Ac-227 | 23 | V | 106 | ba-tia | Đồng vị của actinium, nguyên tố do Debierne, người làm việc cùng ông bà Curie, tìm ra năm 1899.
+Fr-223 | 23 | V | 106 | ba-tia | Do Marguerite Perey, người từng làm phụ tá cho Marie Curie, tìm ra năm 1939.
+Rn-219 | 23 | V | 107 | chu-ki | Radon trong chuỗi của uranium-235, chu kì chỉ khoảng 4 giây.
+Po-212 | 23 | V | 106 | ba-tia | Phát hạt α 8,8 MeV, mạnh nhất trong các chuỗi phóng xạ tự nhiên.
+Bi-212 | 23 | V | 106 | ba-tia | Có hai cách phân rã: khoảng hai phần ba số lần phát tia β⁻, một phần ba phát tia α.
+Tc-99 | 24 | V | 115 | nha-may | Phần còn lại sau khi technetium-99m phát tia γ. Chu kì 211 nghìn năm nên phát tia rất yếu.
+I-129 | 24 | V | 115 | nha-may | Chu kì khoảng 16 triệu năm, một trong những phần lâu hết nhất của chất thải hạt nhân.
+Cs-134 | 24 | V | 115 | nha-may | Chu kì khoảng 2 năm. So nó với caesium-137 thì biết chất phóng xạ ra khỏi lò từ khi nào.
+Pu-241 | 24 | V | 115 | nha-may | Phân rã β⁻ thành americium-241, nên nhiên liệu cất càng lâu càng có thêm americium.
+Cr-51 | 24 | V | 116 | y-hoc | Đánh dấu hồng cầu để đo lượng máu trong người và biết hồng cầu sống được bao lâu.
+Fe-59 | 24 | V | 116 | y-hoc | Dùng để theo dõi sắt đi từ thức ăn vào máu.
+Co-57 | 24 | V | 116 | y-hoc | Nguồn chuẩn để chỉnh máy ghi hình trước khi chụp cho người bệnh.
+Cu-64 | 24 | V | 116 | y-hoc | Vừa phát positron để chụp PET, vừa phát tia β⁻ để diệt tế bào bệnh.
+Ga-67 | 24 | V | 116 | y-hoc | Tích lại ở chỗ viêm, giúp bác sĩ tìm ổ viêm nằm sâu trong người.
+Rb-82 | 24 | V | 116 | y-hoc | Chu kì hơn một phút, nên chụp tim lúc nghỉ rồi lúc gắng sức được trong cùng một buổi.
+Zr-89 | 24 | V | 116 | y-hoc | Gắn vào kháng thể để chụp PET nhiều ngày liền, nhờ chu kì hơn ba ngày.
+In-111 | 24 | V | 116 | y-hoc | Gắn vào bạch cầu của chính người bệnh để tìm ổ nhiễm khuẩn.
+I-123 | 24 | H | 116 | y-hoc | Dùng để chụp tuyến giáp: không phát tia β nên liều thấp hơn nhiều so với iodine-131.
+Sr-89 | 24 | V | 117 | y-hoc | Đi vào xương giống như calcium, phát tia β giúp giảm đau khi ung thư đã lan vào xương.
+Sm-153 | 24 | V | 117 | y-hoc | Tia β diệt tế bào bệnh trong xương, tia γ cho biết thuốc đã tới đúng chỗ chưa.
+Ho-166 | 24 | V | 117 | y-hoc | Nằm trong các hạt nhựa nhỏ xíu được bơm vào mạch máu nuôi khối u gan.
+Re-188 | 24 | V | 117 | y-hoc | Lấy ngay tại bệnh viện từ “bình sinh” tungsten-188, dùng chữa một số khối u ở da và gan.
+Ru-106 | 24 | V | 117 | y-hoc | Miếng kim loại cong có phủ nó được đặt tạm lên mắt để chữa khối u trong mắt.
+At-211 | 24 | V | 117 | y-hoc | Phát tia α, chu kì hơn 7 giờ, đang được nghiên cứu để diệt những cụm tế bào ung thư rất nhỏ.
+Ac-225 | 24 | V | 117 | y-hoc | Một hạt nhân kéo theo bốn lần phát tia α, nên chỉ cần lượng rất nhỏ là diệt được tế bào bệnh.
+Bi-213 | 24 | V | 117 | y-hoc | Con cháu của actinium-225, chu kì khoảng 46 phút, đang được thử để chữa ung thư.
+Pb-212 | 24 | V | 117 | y-hoc | Đang được thử để đưa nguồn α tới khối u, vì nó phân rã thành bismuth-212.
+N-15 | 24 | V | 117 | sinh-hoc | Đồng vị bền, dùng đánh dấu phân đạm mà không cần tới chất phóng xạ.
+P-33 | 24 | V | 117 | sinh-hoc | Phát tia β yếu hơn phosphorus-32, dùng đánh dấu DNA mà an toàn hơn cho người làm thí nghiệm.
+S-35 | 24 | V | 117 | sinh-hoc | Năm 1952, Hershey và Chase dùng nó đánh dấu protein, nhờ đó thấy gene nằm ở DNA.
+Ca-45 | 24 | V | 117 | sinh-hoc | Dùng trong nghiên cứu để xem calcium đi vào xương và vào cây ra sao.
+Zn-65 | 24 | V | 117 | sinh-hoc | Dùng để xem cây lúa lấy được bao nhiêu kẽm từ đất.
+Na-24 | 24 | H | 117 | cong-nghiep | Pha vào nước để dò chỗ rò của đường ống ngầm. Chu kì 15 giờ nên mau hết.
+Kr-85 | 24 | H | 117 | cong-nghiep | Khí phóng xạ dùng để dò chỗ rò của bình kín và đo bề dày giấy.
+Se-75 | 24 | V | 117 | cong-nghiep | Phát tia γ năng lượng vừa phải, hợp để soi mối hàn của ống thép mỏng.
+Yb-169 | 24 | V | 117 | cong-nghiep | Nguồn γ nhỏ để chụp mối hàn rất mỏng, nơi máy X-quang không đưa vào được.
+Pm-147 | 24 | V | 117 | cong-nghiep | Promethium không có đồng vị bền. Tia β yếu của nó dùng để đo bề dày màng mỏng.
+Tl-204 | 24 | V | 117 | cong-nghiep | Nguồn β trong máy đo bề dày giấy, màng nhựa và lá kim loại mỏng.
+Ni-63 | 24 | V | 117 | cong-nghiep | Có trong một số máy dò chất nổ ở sân bay: tia β yếu của nó làm không khí dẫn điện.
+Cd-109 | 24 | V | 117 | cong-nghiep | Nguồn trong máy cầm tay kiểm tra chì có trong sơn và đồ chơi.
+Fe-55 | 24 | V | 117 | cong-nghiep | Phát tia X yếu, dùng trong máy đo lượng lưu huỳnh có trong xăng dầu.
+Au-198 | 24 | V | 117 | cong-nghiep | Đánh dấu cát để biết dòng nước đưa cát về đâu khi cửa sông bị bồi lấp.
+Sc-46 | 24 | V | 117 | cong-nghiep | Gắn vào hạt thuỷ tinh nhỏ như cát để theo dõi bùn cát lấp luồng tàu vào cảng.
+Cm-244 | 24 | V | 117 | cong-nghiep | Nguồn hạt α trên xe tự hành ở Sao Hoả, giúp biết đá có những nguyên tố nào.
+Ba-133 | 25 | V | 121 | so-lieu | Nguồn chuẩn để hiệu chỉnh máy đo tia γ trong phòng thí nghiệm.
+Eu-152 | 25 | V | 121 | so-lieu | Phát nhiều tia γ có năng lượng khác nhau, dùng để chia vạch cho máy đo.
