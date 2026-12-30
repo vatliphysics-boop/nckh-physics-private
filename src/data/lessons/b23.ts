@@ -177,7 +177,7 @@ export const B23: Lesson = {
           ask: "Sau bao nhiêu phút lượng ¹⁸F còn 10% so với lúc đầu?",
           answer: 365.4, tolerance: 2, unit: "phút", slip: "Chưa dùng được x = x₀e^(–λt) khi thời gian không chẵn chu kì",
           hints: ["Bắt đầu từ N/N₀ = 0,10 = 2^(–t/T).", "Lấy lôgarit hai vế: t = T · log₂(1/0,10). Bấm máy: log(10) : log(2)."],
-          solution: "t = 110 × log₂(10) = 110 × 3,322 ≈ 365 phút, khoảng 6 giờ. Vì vậy thuốc phải được tiêm trong ngày sản xuất.",
+          solution: "t = 110 × log₂(10) = 110 × 3,322 ≈ 365,4 phút, khoảng 6 giờ. Vì vậy thuốc phải được tiêm trong ngày sản xuất.",
         },
         {
           id: "iot", title: "Iodine-131 chữa bệnh tuyến giáp",
@@ -215,7 +215,7 @@ export const B23: Lesson = {
         { id: "a4", bin: "alpha", text: "Ion hoá không khí mạnh nhất trong ba loại", why: "Hạt nặng, mang điện +2e." },
         { id: "b1", bin: "beta", text: "Là electron hoặc positron", why: "β⁻ là electron, β⁺ là positron." },
         { id: "b2", bin: "beta", text: "Số khối giữ nguyên, số proton đổi 1 đơn vị", why: "Một neutron biến thành proton, hoặc ngược lại." },
-        { id: "b3", bin: "beta", text: "Qua được giấy, bị tấm nhôm cỡ milimét chặn", why: "Đâm xuyên mạnh hơn α, yếu hơn γ." },
+        { id: "b3", bin: "beta", text: "Qua được giấy, có thể bị nhôm đủ dày chặn", why: "Đâm xuyên mạnh hơn α, yếu hơn γ." },
         { id: "b4", bin: "beta", text: "Có loại lệch về phía bản dương của điện trường", why: "Đó là β⁻, mang điện âm." },
         { id: "g1", bin: "gamma", text: "Là photon năng lượng cao", why: "Tia γ là sóng điện từ, không có điện tích." },
         { id: "g2", bin: "gamma", text: "Số khối và số proton đều không đổi", why: "Hạt nhân chỉ giảm năng lượng." },

@@ -179,7 +179,7 @@ export function ClassSummary() {
 
       {proposed.length > 0 && <section className={styles.section} aria-labelledby="dexuat">
         <h2 id="dexuat">Học sinh đề xuất cách giải quyết</h2>
-        <p className={styles.note}>Dùng để chốt phương án ở hoạt động 2.1. Chấm theo dòng T3 trong Rubric 1 của giáo án.</p>
+        <p className={styles.note}>Dùng để chốt phương án ở hoạt động 2.1. Chấm theo dòng T3 trong Rubric 1 của phụ lục.</p>
         <ul className={styles.asks}>{proposed.map(([text, who]) => <li key={text}>{text}<small>{who.length > 1 ? `${who.length} em viết, ` : ""}mã số {who.join(", ")}</small></li>)}</ul>
       </section>}
 

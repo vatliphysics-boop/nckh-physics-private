@@ -42,31 +42,34 @@ test("số hoạt động, số phút trên web trùng với giáo án; mỗi ti
 });
 
 /** Các hoạt động trong giáo án, kèm đoạn chữ của từng hoạt động. */
-const RUBRIC = "IV. RUBRIC ĐÁNH GIÁ CÁC HOẠT ĐỘNG";
+const RUBRIC = "E. RUBRIC ĐÁNH GIÁ CÁC HOẠT ĐỘNG";
 function activities(text: string) {
   const heads = [...text.matchAll(/^Hoạt động (\d\.\d)\. .*\((\d+) phút\)$/gm)];
-  return heads.map((m, i) => ({ so: m[1], at: m.index, body: text.slice(m.index, heads[i + 1]?.index ?? text.indexOf(RUBRIC)) }));
+  return heads.map((m, i) => ({ so: m[1], at: m.index, body: text.slice(m.index, heads[i + 1]?.index ?? text.length) }));
 }
 const codes = (text: string) => [...new Set([...text.matchAll(/\b(TH\d+|HT|[NTV]\d)\b/g)].map(m => m[1]))].sort();
-/** Cắt mục IV thành từng rubric: số thứ tự, các hoạt động dùng nó, nội dung. */
-const rubricsOf = (text: string) => text.slice(text.indexOf(RUBRIC)).split(/^(?=Rubric \d\. )/m).slice(1).map(body => { const title = body.slice(0, body.indexOf("\n")), acts: string[] = title.match(/\d\.\d/g) ?? []; return { title, acts, body }; });
+/** Cắt mục E của phụ lục thành từng rubric: số thứ tự, các hoạt động dùng nó, nội dung. */
+const rubricsOf = (text: string) => text.slice(text.lastIndexOf(RUBRIC)).split(/^(?=Rubric \d\. )/m).slice(1).map(body => { const title = body.slice(0, body.indexOf("\n")), acts: string[] = title.match(/\d\.\d/g) ?? []; return { title, acts, body }; });
 
-test("giáo án theo khuôn của giảng viên hướng dẫn: một bảng tóm tắt, đủ bốn mục mỗi hoạt động, rubric ở cuối", async () => {
-  const columns = ["Hoạt động (thời gian)", "Phương pháp dạy học", "Kĩ thuật dạy học", "Sản phẩm dự kiến", "Đánh giá"].join("\n");
+test("giáo án, phụ lục trên web là bản đã nộp giảng viên hướng dẫn, đủ từng chữ", async () => {
+  const lines = async (file: string) => { const xml = await (await JSZip.loadAsync(readFileSync(file))).file("word/document.xml")!.async("string"); return [...xml.matchAll(/<w:t(?: [^>]*)?>([^<]*)<\/w:t>/g)].map(m => m[1]).join(""); };
+  const parts = await Promise.all(LESSON_PLANS.flatMap(plan => [plan.file, plan.appendix]).map(file => lines(`public${file}`)));
+  assert.equal(parts.join(""), await lines("docs/thuc-nghiem/ban-nop/giao-an-va-phu-luc-bai-21-25.docx"), "chạy lại scripts/giao-an/tach-ban-nop.py");
+});
+
+test("giáo án: một bảng tóm tắt, mỗi hoạt động đủ bốn mục, bốn bước, bốn cột; rubric là mục cuối của phụ lục", async () => {
   for (const plan of LESSON_PLANS) {
-    const text = await xmlText(plan.file), acts = activities(text);
-    const xml = await (await JSZip.loadAsync(readFileSync(`public${plan.file}`))).file("word/document.xml")!.async("string");
-    assert.equal(xml.slice(0, xml.indexOf("Các hoạt động dạy học cụ thể")).match(/<w:tblHeader\/>/g)?.length, 1, `${plan.lesson}: trước phần hoạt động chỉ có một bảng`);
-    assert.ok(text.indexOf(columns) > 0 && text.indexOf(columns) < acts[0].at, `${plan.lesson}: đủ cột trong bảng tóm tắt`);
-    for (const { so, body } of acts) for (const part of ["a) Mục tiêu:", "b) Nội dung:", "c) Sản phẩm:", "d) Tổ chức thực hiện", "Bước 1. Chuyển giao nhiệm vụ", "Bước 2. Thực hiện nhiệm vụ", "Bước 3. Báo cáo, thảo luận", "Bước 4. Kết luận, nhận định"]) assert.ok(body.includes(part), `${plan.lesson}, hoạt động ${so} thiếu “${part}”`);
-    const last = text.slice(text.indexOf(RUBRIC) + RUBRIC.length);
-    assert.ok(text.indexOf(RUBRIC) > acts.at(-1)!.at && !/^[IVX]+\. /m.test(last), `${plan.lesson}: rubric là mục cuối cùng`);
+    const text = await xmlText(plan.file), acts = activities(text), summary = ["Bước thực hiện", "Mục tiêu", "Phương pháp và kĩ thuật dạy học", "Sản phẩm dự kiến"].join("\n");
+    assert.ok(text.indexOf(summary) > 0 && text.indexOf(summary) < acts[0].at, `${plan.lesson}: đủ cột trong bảng tóm tắt`);
+    for (const { so, body } of acts) for (const part of ["a) Mục tiêu:", "b) Nội dung:", "c) Sản phẩm:", "d) Tổ chức thực hiện", ["Bước thực hiện", "Hoạt động giáo viên", "Hoạt động học sinh", "Sản phẩm dự kiến"].join("\n"), "Bước 1", "Chuyển giao nhiệm vụ", "Bước 2", "Thực hiện nhiệm vụ", "Bước 3", "Báo cáo, thảo luận", "Bước 4", "Kết luận, nhận định"]) assert.ok(body.includes(part), `${plan.lesson}, hoạt động ${so}: thiếu “${part}”`);
+    const more = await xmlText(plan.appendix), last = more.slice(more.lastIndexOf(RUBRIC) + RUBRIC.length);
+    assert.ok(more.includes(RUBRIC) && !/^[A-F]\. /m.test(last), `${plan.lesson}: rubric là mục cuối cùng của phụ lục`);
   }
 });
 
 test("mã năng lực ở mục tiêu, hoạt động và rubric trùng nhau", async () => {
   for (const plan of LESSON_PLANS) {
-    const text = await xmlText(plan.file), rubrics = rubricsOf(text), goals = codes(text.slice(text.indexOf("2. Về năng lực"), text.indexOf("Mã N, T, V")));
+    const text = await xmlText(plan.file), rubrics = rubricsOf(await xmlText(plan.appendix)), goals = codes(text.slice(text.indexOf("2. Về năng lực"), text.indexOf("Mã N, T, V")));
     assert.deepEqual(codes(rubrics.map(r => r.body).join("\n")), goals, `${plan.lesson}: mã trong rubric và trong mục tiêu`);
     const used = new Set<string>();
     for (const { so, body } of activities(text)) {
@@ -79,7 +82,7 @@ test("mã năng lực ở mục tiêu, hoạt động và rubric trùng nhau", a
 
 test("mỗi phiếu học tập có rubric chấm đủ từng câu", async () => {
   for (const plan of LESSON_PLANS) {
-    const text = await xmlText(plan.file), rubrics = rubricsOf(text), sheets = [...text.matchAll(/^PHIẾU HỌC TẬP SỐ (\d)\./gm)];
+    const text = await xmlText(plan.file), rubrics = rubricsOf(await xmlText(plan.appendix)), sheets = [...text.matchAll(/^PHIẾU HỌC TẬP SỐ (\d)\./gm)];
     assert.ok(sheets.length >= 1, plan.lesson);
     for (const m of sheets) {
       const asked = [...text.slice(m.index, text.indexOf("c) Sản phẩm:", m.index)).matchAll(/^Câu (\d) \(/gm)].map(x => x[1]), scoring = rubrics.find(r => r.title.includes(`PHT số ${m[1]}`));
@@ -96,7 +99,7 @@ test("phụ lục khớp với web: hoạt động, câu hỏi, thẻ và đáp 
     for (const block of LESSONS[plan.lesson].blocks) {
       if (block.extra) continue;
       assert.ok(text.includes(flat(block.title)), `Phụ lục ${plan.lesson} thiếu “${block.title}”`);
-      if (block.type === "exercises") for (const item of block.items) assert.ok(text.includes(flat(item.solution)), `Phụ lục ${plan.lesson}: lời giải “${item.title}” đã cũ, chạy lại scripts/giao-an/xuat.mjs`);
+      if (block.type === "exercises") for (const item of block.items) assert.ok(text.includes(flat(item.solution)), `Phụ lục ${plan.lesson}: lời giải “${item.title}” khác với web`);
       if (block.type === "sort") for (const card of block.cards) assert.ok(text.includes(flat(card.text)), `Phụ lục ${plan.lesson} thiếu thẻ “${card.text}”`);
       if (block.type === "cases") for (const item of block.items) assert.ok(text.includes(flat(item.options[item.answer])), `Phụ lục ${plan.lesson}: ${item.id}`);
       if (block.type === "video") for (const stop of block.checkpoints) assert.ok(text.includes(flat(stop.prompt)), `Phụ lục ${plan.lesson}: điểm dừng ${stop.id}`);
@@ -134,8 +137,8 @@ test("phần chốt kiến thức: hoạt động nào trên lớp cũng có, we
     assert.deepEqual(Object.keys(CHOT[plan.lesson]).sort(), inClass, `${plan.lesson}: hoạt động có phần chốt`);
     const text = await xmlText(plan.file);
     for (const { so, body } of activities(text)) for (const line of CHOT[plan.lesson][so] ?? []) {
-      const step = flat(body.slice(body.indexOf("Bước 4. Kết luận, nhận định")));
-      assert.ok(step.includes(flat(line)), `${plan.lesson}, hoạt động ${so}: giáo án chưa có “${line}”, chạy lại scripts/giao-an/xuat.mjs`);
+      const step = flat(body.slice(body.indexOf("GV chốt kiến thức, HS ghi vở")));
+      assert.ok(step.includes(flat(line)), `${plan.lesson}, hoạt động ${so}: giáo án chưa có “${line}”`);
     }
   }
 });

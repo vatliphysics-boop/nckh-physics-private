@@ -43,8 +43,8 @@ export function PrepareLesson() {
   const link = origin && CLASS_PATTERN.test(room) && !wrongSheet ? classLink(origin, code, stage, room, id ?? undefined, !inOrder) : "";
   const stageName = STAGES.find(s => s.id === stage)!.name;
   const files: { art: ArtName; name: string; about: string; href: string; print?: boolean }[] = [
-    { art: "giao-an", name: "Giáo án", about: `Word, ${plan.periods} tiết, có rubric`, href: plan.file },
-    { art: "phu-luc", name: "Phụ lục", about: "Word, có đáp án và thẻ", href: plan.appendix },
+    { art: "giao-an", name: "Giáo án", about: `Word, ${plan.periods} tiết, theo Công văn 5512`, href: plan.file },
+    { art: "phu-luc", name: "Phụ lục", about: "Word, có đáp án, thẻ, rubric", href: plan.appendix },
     { art: "phieu-in", name: "Phiếu in", about: "PDF, dùng khi mất mạng", href: lesson.worksheet!, print: true },
   ];
   async function copy(what: "tin" | "link") {

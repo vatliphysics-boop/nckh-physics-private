@@ -57,7 +57,7 @@ export const TRANG = [
 
   { phan: "Giáo viên", id: "chuan-bi", ten: "Chuẩn bị một bài", dan: "Vào mục **Giáo viên**.", khoi: [
     { anh: "chuan-bi", rong: 100 },
-    { buoc: ["Chọn bài sắp dạy.", "Việc 1: tải **giáo án** (Word, có rubric), **phụ lục** (Word, có đáp án và thẻ để cắt), **phiếu in** (PDF). Máy không có Word thì bấm dòng chữ bên dưới để đọc bản PDF.", "Việc 2: gửi bài cho lớp, xem trang {{gui}}.", "Việc 3: xem lớp vướng ở đâu, xem trang {{xem-lop}}.", "Việc 4: lên lớp, bấm nút vàng để trình chiếu, xem trang {{day}}."] },
+    { buoc: ["Chọn bài sắp dạy.", "Việc 1: tải **giáo án** (Word), **phụ lục** (Word, có đáp án, thẻ để cắt và rubric), **phiếu in** (PDF). Máy không có Word thì bấm dòng chữ bên dưới để đọc bản PDF.", "Việc 2: gửi bài cho lớp, xem trang {{gui}}.", "Việc 3: xem lớp vướng ở đâu, xem trang {{xem-lop}}.", "Việc 4: lên lớp, bấm nút vàng để trình chiếu, xem trang {{day}}."] },
     { nho: "Tệp tải về nằm trong thư mục Tải xuống (Downloads) của máy. Bấm dòng **Mở riêng từng hoạt động** ở dưới trang để xem thử từng hoạt động, có gợi ý cho giáo viên. Số hoạt động trùng với số trong giáo án." }] },
   { phan: "Giáo viên", id: "gui", ten: "Gửi bài cho lớp", dan: "Vẫn ở trang **Giáo viên**, khung số 2 bên phải.", khoi: [
     { cap: ["gui-link", "ma-qr"], chia: [47, 53] },
@@ -74,7 +74,7 @@ export const TRANG = [
     { nho: "Lúc cấp quyền, Google có thể báo “Google chưa xác minh ứng dụng này”. Đoạn mã này do chính thầy cô dán và chạy trong tài khoản của thầy cô. Bấm **Nâng cao**, bấm dòng **Đi tới** tên dự án, rồi **Cho phép**." }] },
   { phan: "Giáo viên", id: "day", ten: "Dạy trên lớp", dan: "Vào **Giáo viên**, chọn bài, tới việc 4 bấm nút vàng **Trình chiếu**.", khoi: [
     { anh: "trinh-chieu", rong: 60 },
-    { buoc: ["Lùi một bước.", "**Chốt kiến thức**: cả màn hình thành phần ghi vở, cùng câu chữ với Bước 4 trong giáo án. Bấm lần nữa để về hoạt động.", "Thoát trình chiếu, hoặc bấm phím Esc.", "Phóng kín màn hình, giấu thanh địa chỉ của trình duyệt.", "**Bước tiếp theo**: sang bước kế. Phím mũi tên và bút trình chiếu cũng dùng được."] },
+    { buoc: ["Lùi một bước.", "**Chốt kiến thức**: cả màn hình thành phần ghi vở, cùng câu chữ với phần GV chốt kiến thức trong giáo án. Bấm lần nữa để về hoạt động.", "Thoát trình chiếu, hoặc bấm phím Esc.", "Phóng kín màn hình, giấu thanh địa chỉ của trình duyệt.", "**Bước tiếp theo**: sang bước kế. Phím mũi tên và bút trình chiếu cũng dùng được."] },
     { muc: "Muốn xem kĩ trước khi chiếu" },
     { chu: "Thoát trình chiếu thì hiện danh sách bước ở cột trái và gợi ý cho thầy cô. Thầy cô vào thẳng từ mục **Bài học** mà web hỏi về phần trước đó thì bấm **Tôi là giáo viên**, mọi bước sẽ mở." },
     { anh: "len-lop", rong: 50 },
@@ -102,12 +102,12 @@ export const TRANG = [
   { phan: "Giáo viên", id: "tung-em", ten: "Đọc bài viết và xem từng em", dan: "Vẫn ở **Bảng tổng hợp lớp**, chọn phần Sau giờ để đọc phản tư.", khoi: [
     { anh: "hoc-sinh-viet", rong: 86 },
     { buoc: ["Chọn câu hỏi muốn đọc: câu vận dụng, bằng chứng làm em đổi ý, cách tự học bài sau."] },
-    { y: ["Câu viết giống nhau được gom một dòng, kèm mã số từng em.", "Chọn hai bài có dẫn bằng chứng rõ để đọc ở đầu tiết sau, không nêu mã số. Mức chấm ghi trong rubric của giáo án."] },
+    { y: ["Câu viết giống nhau được gom một dòng, kèm mã số từng em.", "Chọn hai bài có dẫn bằng chứng rõ để đọc ở đầu tiết sau, không nêu mã số. Mức chấm ghi trong rubric, mục E của phụ lục."] },
     { anh: "tung-em", rong: 84 },
     { y: ["Cột **Xem phim** cho biết em đã xem hết, đọc bản chữ hay chưa hết. Dòng tô vàng là em làm chưa tới một nửa, cần hỏi riêng.", "Ở phần Trước giờ còn có câu các em hỏi và cách giải quyết các em đề xuất.", "Cuối trang có nút **Tải bảng cho SPSS (CSV)** để xử lí số liệu."] }] },
   { phan: "Giáo viên", id: "nhat-ki", ten: "Đọc nhật kí tự học của từng em", dan: "Trong **Bảng tổng hợp lớp**, kéo tới danh sách lớp rồi bấm vào mã số.", khoi: [
     { anh: "nhat-ki-gv", rong: 84 },
-    { y: ["Nhật kí tự ghép từ bài em đã làm: mục tiêu em đặt, điều em đoán và lần sửa, câu từng sai và cách sửa, điều em hỏi, cách em sẽ tự học bài sau.", "Dưới nhật kí là mười chỉ báo tự học, mỗi chỉ báo kèm minh chứng lấy từ bài làm. Chọn mức 1 tới 4 theo rubric trong giáo án; không đủ minh chứng thì chọn NA.", "Bấm **Tải điểm tự học** để lấy bảng điểm của cả lớp, mở bằng Excel hoặc SPSS. Điểm chấm nằm trên máy của thầy cô.", "Học sinh xem nhật kí của mình ở mục **Bài học**, ô **Nhật kí tự học**, và in ra được."] },
+    { y: ["Nhật kí tự ghép từ bài em đã làm: mục tiêu em đặt, điều em đoán và lần sửa, câu từng sai và cách sửa, điều em hỏi, cách em sẽ tự học bài sau.", "Dưới nhật kí là mười chỉ báo tự học, mỗi chỉ báo kèm minh chứng lấy từ bài làm. Chọn mức 1 tới 4 theo rubric ở phụ lục; không đủ minh chứng thì chọn NA.", "Bấm **Tải điểm tự học** để lấy bảng điểm của cả lớp, mở bằng Excel hoặc SPSS. Điểm chấm nằm trên máy của thầy cô.", "Học sinh xem nhật kí của mình ở mục **Bài học**, ô **Nhật kí tự học**, và in ra được."] },
     { nho: "Hai người cùng chấm thì mỗi người chấm trên một máy, tải hai bảng rồi so. Chỗ lệch nhau thì đọc lại minh chứng và thống nhất." }] },
   { phan: "Giáo viên", id: "bot", ten: "Bỏ bớt hoạt động cho vừa lớp mình", dan: "Vào **Giáo viên**, chọn **Bàn soạn kế hoạch**.", khoi: [
     { anh: "soan-ke-hoach", rong: 82 },
