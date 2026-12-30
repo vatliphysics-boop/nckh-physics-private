@@ -103,3 +103,48 @@ export function petEnds({ angle, x, y }: { angle: number; x: number; y: number }
 
 /* ---------- So bán kính ---------- */
 export const SIZES = [{ kh: "He", a: 4, z: 2 }, { kh: "C", a: 12, z: 6 }, { kh: "Al", a: 27, z: 13 }, { kh: "S", a: 32, z: 16 }, { kh: "Fe", a: 56, z: 26 }, { kh: "Ag", a: 107, z: 47 }, { kh: "Au", a: 197, z: 79 }, { kh: "U", a: 238, z: 92 }] as const;
+
+/* ---------- Hộp kín ---------- */
+/** Vật giấu trong hộp. Toạ độ mỗi chiều từ –1 tới 1; bi luôn vào từ bên trái, chạy sang phải. */
+export type Hidden = { id: string; name: string; clue: string; points: [number, number][] | null };
+const corners = (n: number, r: number, turn: number) => Array.from({ length: n }, (_, i): [number, number] => [r * Math.cos(turn + i / n * 2 * Math.PI), r * Math.sin(turn + i / n * 2 * Math.PI)]);
+export const ROUND = .46;
+export const HIDDEN: Hidden[] = [
+  { id: "tron", name: "Hình tròn", clue: "Bi trúng gần giữa thì bật ngược, trúng sát mép thì chỉ lệch ít. Góc lệch đổi dần.", points: null },
+  { id: "vuong", name: "Hình vuông", clue: "Viên nào trúng cũng bật thẳng trở lại.", points: corners(4, .6, Math.PI / 4) },
+  { id: "thoi", name: "Hình thoi", clue: "Viên nào trúng cũng rẽ vuông góc, lên hoặc xuống.", points: corners(4, .56, 0) },
+  { id: "tamgiac", name: "Hình tam giác", clue: "Viên nào trúng cũng lệch cùng một góc nhọn, lên hoặc xuống.", points: corners(3, .6, Math.PI) },
+];
+/** Đường đi của viên bi vào ở độ cao y, vật có tâm ở độ cao tam. Không trúng thì hit rỗng. */
+export function rollBall(shape: Hidden, y: number, tam = 0): { hit: [number, number] | null; dir: [number, number] } {
+  /* Trúng đúng đỉnh nhọn thì coi như chạm mép ngay bên cạnh. */
+  const h = Math.abs(y - tam) < 1e-9 ? 1e-6 : y - tam; let x = Infinity, n: [number, number] = [0, 0];
+  if (!shape.points) { if (Math.abs(h) < ROUND) { x = -Math.sqrt(ROUND ** 2 - h * h); n = [x / ROUND, h / ROUND]; } }
+  else shape.points.forEach((p, i, all) => {
+    const q = all[(i + 1) % all.length]; if ((p[1] - h) * (q[1] - h) >= 0) return;
+    const at = p[0] + (h - p[1]) / (q[1] - p[1]) * (q[0] - p[0]); if (at >= x) return;
+    const e = [q[0] - p[0], q[1] - p[1]], long = Math.hypot(e[0], e[1]), side = e[1] > 0 ? 1 : -1; x = at; n = [-side * e[1] / long, side * e[0] / long];
+  });
+  return Number.isFinite(x) ? { hit: [x, y], dir: [1 - 2 * n[0] * n[0], -2 * n[0] * n[1]] } : { hit: null, dir: [1, 0] };
+}
+
+/* ---------- Máy khối phổ ---------- */
+/** Độ phổ biến của đồng vị bền (tỉ lệ số nguyên tử). from, to: khoảng khối lượng cần quét, tính bằng amu. */
+export const SPECIMENS = [
+  { id: "Cl", name: "Chlorine", from: 33, to: 39, isotopes: [{ a: 35, share: .758 }, { a: 37, share: .242 }] },
+  { id: "Cu", name: "Đồng", from: 61, to: 67, isotopes: [{ a: 63, share: .692 }, { a: 65, share: .308 }] },
+  { id: "Mg", name: "Magnesium", from: 22, to: 28, isotopes: [{ a: 24, share: .79 }, { a: 25, share: .1 }, { a: 26, share: .11 }] },
+  { id: "B", name: "Boron", from: 8, to: 14, isotopes: [{ a: 10, share: .199 }, { a: 11, share: .801 }] },
+] as const;
+export type Specimen = (typeof SPECIMENS)[number];
+export const averageMass = (s: Specimen) => s.isotopes.reduce((sum, i) => sum + i.a * i.share, 0);
+/** Phần ion lọt vào khe khi từ trường chỉnh cho khối lượng m. Khe rộng nên vạch có bề ngang. */
+export const slitShare = (s: Specimen, m: number) => s.isotopes.reduce((sum, i) => sum + i.share * Math.exp(-(((m - i.a) / .22) ** 2)), 0);
+
+/* ---------- Bảng hạt nhân ---------- */
+export type Nuclide = { kh: string; a: number; z: number; m: boolean; ways: string[]; T: string; to: string; name: string };
+export const nuclideId = (n: { kh: string; a: number; m?: boolean }) => `${n.kh}-${n.a}${n.m ? "m" : ""}`;
+/** Loại dùng để tô màu: bền, α, β⁻, còn lại (β⁺, bắt electron, γ). */
+export const nuclideKind = (n: Nuclide) => !n.ways.length ? "ben" : n.ways[0] === "α" ? "α" : n.ways[0] === "β⁻" ? "β⁻" : n.ways[0] === "γ" ? "γ" : "β⁺";
+/** Hạt nhân gần điểm chạm nhất. */
+export const nearestNuclide = (list: Nuclide[], neutrons: number, protons: number) => list.reduce((best, n, i) => { const d = (n.a - n.z - neutrons) ** 2 + (n.z - protons) ** 2; return d < best.d ? { i, d } : best; }, { i: 0, d: Infinity }).i;

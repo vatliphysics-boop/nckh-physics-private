@@ -8,7 +8,7 @@ const ruth = THI_NGHIEM.rutherford.ve, vong = (p, x, y, a, b, turn, t, n = 1) =>
 export const film = baiGiang({
   code: "G21", bai: "Bài 21", ten: "Cấu trúc hạt nhân", nen: NEN.troi,
   muc: [
-    { beats: [["Chào các em. Trong bốn phút, cô trò mình trả lời ba câu.", "am"], ["Vì sao biết nguyên tử có hạt nhân?", "hoi"], ["Hạt nhân gồm những gì, và lớn cỡ nào?", "hoi"], ["Rồi đọc kí hiệu hạt nhân ra sao?", "hoi"]],
+    { beats: [["Chào các em. Trong ba phút, cô trò mình trả lời ba câu.", "am"], ["Vì sao biết nguyên tử có hạt nhân?", "hoi"], ["Hạt nhân gồm những gì, và lớn cỡ nào?", "hoi"], ["Rồi đọc kí hiệu hạt nhân ra sao?", "hoi"]],
       ve: moDau("Bài 21", "Cấu trúc hạt nhân", [[1, "Vì sao biết có hạt nhân?"], [2, "Hạt nhân gồm gì, lớn cỡ nào?"], [3, "Đọc kí hiệu hạt nhân"]]) },
     { ten: "Thí nghiệm nói gì?", lon: true, nen: NEN.dem,
       beats: [["Rutherford cho bắn hạt alpha vào lá vàng rất mỏng, rồi đếm từng đốm sáng trên màn.", "ke"], ["Hầu hết hạt đi thẳng. Vậy nguyên tử phần lớn là khoảng trống.", "cham"], ["Một số ít bị lệch. Bên trong phải có điện tích dương đẩy chúng ra.", "ke"], ["Và khoảng một phần mười nghìn hạt bật ngược trở lại!", "nga"], ["Muốn vậy, điện tích dương và gần hết khối lượng phải dồn vào một chỗ rất nhỏ. Đó là hạt nhân.", "cham"]],

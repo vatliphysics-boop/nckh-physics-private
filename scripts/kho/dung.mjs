@@ -86,6 +86,9 @@ export function ghi() {
   writeFileSync(path.join(du, "cau-hoi.json"), JSON.stringify(cauHoi));
   const moPhongTen = Object.fromEntries(Object.entries(tep).filter(([o]) => o[0] === "o").flatMap(([, mon]) => Object.values(mon)).map(m => [m.moPhong, { title: m.ten, about: m.hoi }]));
   writeFileSync(path.join(du, "mo-phong.json"), `${JSON.stringify(moPhongTen, null, 1)}\n`);
+  /* Bảng hạt nhân tương tác: mỗi hạt nhân một dòng gọn, kèm vị trí mọi đồng vị có trong tự nhiên để vẽ dải nền. */
+  const bangHN = { nuclides: JSON.parse(nguon("hat-nhan.json")).map(h => [h.kh, h.a, h.z, h.kich ? 1 : 0, h.kieu.join(", "), h.chuKi, h.con, h.ten]), nature: JSON.parse(nguon("dong-vi-tu-nhien.json")) };
+  writeFileSync(path.join(du, "bang-hat-nhan.json"), `{"nuclides":[\n${bangHN.nuclides.map(x => JSON.stringify(x)).join(",\n")}\n],\n"nature":${JSON.stringify(bangHN.nature)}}\n`);
   writeFileSync(path.join(du, "nha-khoa-hoc.json"), `${JSON.stringify(nhaKhoaHoc().map(({ hinhBia, ...x }) => x), null, 1)}\n`);
   const dem = {}; for (const [id] of mucLuc) dem[id[0]] = (dem[id[0]] ?? 0) + 1;
   console.log(Object.entries(dem).map(([k, n]) => `${KINDS[k].name}: ${n}`).join("\n")); console.log(`Tổng ${mucLuc.length}; bỏ ${trongBai.length} câu đã nằm trong hoạt động của bài thì còn ${mucLuc.length - trongBai.length}.`);

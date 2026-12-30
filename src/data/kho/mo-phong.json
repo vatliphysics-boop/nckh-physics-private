@@ -19,6 +19,14 @@
   "title": "Mười bốn nhà khoa học trên một dòng thời gian",
   "about": "Ai làm trước, ai làm sau? Người sau dựa vào kết quả nào của người trước?"
  },
+ "hop-kin": {
+  "title": "Lăn bi vào hộp kín",
+  "about": "Không mở nắp thì làm sao biết trong hộp có vật hình gì?"
+ },
+ "khoi-pho": {
+  "title": "Máy khối phổ: cân từng loại đồng vị",
+  "about": "Bảng tuần hoàn ghi chlorine 35,45 amu. Có nguyên tử nào nặng đúng như thế không?"
+ },
  "nuclear_fission": {
   "title": "Một phân hạch, xem từng bước",
   "about": "Trước khi bấm: sau khi vỡ, tổng số nucleon thay đổi không?"
@@ -58,6 +66,10 @@
  "xuyen-qua": {
   "title": "Ba hộp bí ẩn: hộp nào phát tia gì?",
   "about": "Chỉ có tờ giấy, tấm nhôm, tấm chì và máy đếm, làm sao gọi tên được ba tia?"
+ },
+ "bang-hat-nhan": {
+  "title": "Bảng hạt nhân: chạm để xem, bấm để phân rã",
+  "about": "Theo em, hạt nhân phóng xạ nằm ở giữa hay ở hai bên dải hạt nhân bền?"
  },
  "ong-thuoc": {
   "title": "Chọn ống thuốc cho bệnh viện",

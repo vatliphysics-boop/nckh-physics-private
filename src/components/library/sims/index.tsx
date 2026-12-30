@@ -25,6 +25,9 @@ const SIMS: Record<string, ComponentType> = {
   "chuoi-uranium": dynamic(() => import("./Chain").then(m => m.Chain), { ssr: false, loading }),
   "tuoi-co-vat": dynamic(() => import("./Carbon").then(m => m.Carbon), { ssr: false, loading }),
   "giu-an-toan": dynamic(() => import("./Shield").then(m => m.Shield), { ssr: false, loading }),
+  "hop-kin": dynamic(() => import("./Box").then(m => m.Box), { ssr: false, loading }),
+  "khoi-pho": dynamic(() => import("./Spectrum").then(m => m.Spectrum), { ssr: false, loading }),
+  "bang-hat-nhan": dynamic(() => import("./Nuclides").then(m => m.Nuclides), { ssr: false, loading }),
   "ong-thuoc": dynamic(() => import("./Syringe").then(m => m.Syringe), { ssr: false, loading }),
 };
 export const hasLibrarySim = (key: string) => key in SIMS;

@@ -73,39 +73,39 @@
   },
   "B23": {
     "title": "Bài giảng bài 23: Hiện tượng phóng xạ",
-    "seconds": 142.76,
+    "seconds": 169.16,
     "parts": [
       {
         "name": "Tự phát và ngẫu nhiên",
-        "at": 9.46
+        "at": 10.29
       },
       {
         "name": "Ba loại tia",
-        "at": 28.16
+        "at": 28.05
       },
       {
         "name": "Chu kì bán rã",
-        "at": 44.76
+        "at": 46.86
       },
       {
         "name": "Độ phóng xạ",
-        "at": 63.88
+        "at": 70.59
       },
       {
         "name": "Làm mẫu: phosphorus-32",
-        "at": 79.04
+        "at": 88.42
       },
       {
         "name": "Giữ an toàn",
-        "at": 92.82
+        "at": 110.66
       },
       {
         "name": "Đến lượt em",
-        "at": 102.82
+        "at": 122.02
       },
       {
         "name": "Chốt lại",
-        "at": 123.7
+        "at": 146.97
       }
     ]
   },

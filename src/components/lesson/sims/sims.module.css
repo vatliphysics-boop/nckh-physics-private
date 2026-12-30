@@ -92,7 +92,7 @@
 /* Màn rộng: khung vẽ đứng yên bên trái, điều khiển bên phải, khỏi cuộn qua lại. */
 @media (min-width: 1100px) {
   .split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); overflow: visible; background: linear-gradient(90deg, var(--scene) 60%, var(--bg-surface) 0); }
-  .split[data-scene="toi"] { --scene: #1c2a5a; } .split[data-scene="vang"] { --scene: #ffd75e; } .split[data-scene="nen"] { --scene: #8fe3cb; } .split[data-scene="giay"] { --scene: #b9a7ff; } .split[data-scene="troi"] { --scene: #86c4fb; }
+  .split[data-scene="toi"] { --scene: #1c2a5a; } .split[data-scene="vang"] { --scene: #ffd75e; } .split[data-scene="cat"] { --scene: #ffcb8f; } .split[data-scene="nen"] { --scene: #8fe3cb; } .split[data-scene="giay"] { --scene: #b9a7ff; } .split[data-scene="troi"] { --scene: #86c4fb; }
   .sim:has(> .split) { overflow: visible; }
   .split > .canvas { position: sticky; top: calc(var(--topbar-height) + 10px); height: clamp(380px, calc(100dvh - 292px), 520px); border-right: 2px solid var(--text-primary); border-radius: 16px 0 0 16px; }
   .tabs + .split { border-radius: 0 0 16px 16px; }
