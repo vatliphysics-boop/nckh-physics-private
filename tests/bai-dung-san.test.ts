@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { readIndex, type Entry, type RawEntry } from "@/lib/library/kinds";
+import { asStudent, readIndex, type Entry, type RawEntry } from "@/lib/library/kinds";
 import { MODEL_IDS, MODELS, stepOf, type ModelStep } from "@/lib/library/models";
 import { addPicks, blocksOf, decodePlan, minutesOf, newPick, planLink, settle, shiftBlock, unstep, type Plan } from "@/lib/library/plan";
 import { placesOf, READY_LESSONS, readyPlan, VERSIONS } from "@/lib/library/ready";
@@ -62,6 +62,13 @@ test("link của bản dựng sẵn mở lại đúng từng bước, đủ ng�
   }
   assert.ok(placesOf("n101").length === 1 && placesOf("a1201").length === 12 && placesOf("khong-co").length === 0);
   const [where] = placesOf("n101"); assert.ok(readyPlan(where.lesson, where.kieu, where.version).picks.some(p => p.id === "n101"));
+});
+
+test("hoạt động của bài học mở từ bài dạy: mở thẳng, học sinh không thấy phần của thầy cô", () => {
+  const films = entries.filter(isFilm); assert.equal(films.length, 5);
+  for (const e of films) { assert.match(e.href!, /\?giai-doan=truoc&mo=1#phim$/); assert.match(asStudent(e.href!), /\?giai-doan=truoc&mo=1&hs=1#phim$/); }
+  assert.equal(asStudent("https://phet.colorado.edu/x#a"), "https://phet.colorado.edu/x#a");
+  assert.match(readFileSync("src/components/lesson/LessonPage.tsx", "utf8"), /const pupil = \(!!klass \|\| !!student\) && !teacherView/);
 });
 
 test("sửa bài có chia bước: thêm, dời, đổi kiểu đều giữ đúng thứ tự bước", () => {

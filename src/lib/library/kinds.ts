@@ -96,4 +96,6 @@ export function readIndex(raw: RawEntry[], steps = false): Entry[] {
     return { id, kind, lesson: lessonOf(id), level: level as Level | "", topic: topic as TopicId | "", title, about, art, href: href?.startsWith("/bai-hoc/") ? href.replace("#", "&mo=1#") : href, shelf: (shelf as Shelf | undefined) ?? KINDS[kind].shelf, ...(step ? { step: true as const } : {}) };
   });
 }
+/** Học sinh mở hoạt động trong bài học thì vào với vai học sinh, không thấy nút và gợi ý của thầy cô. */
+export const asStudent = (href: string) => href.startsWith("/bai-hoc/") ? href.replace("#", "&hs=1#") : href;
 export const fileOf = (id: string) => `/kho/${id.slice(0, 2)}.json`;
