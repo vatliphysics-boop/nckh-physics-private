@@ -17,8 +17,9 @@ function viet(p, dong, x, y, k, { size, color = M.ink, weight = 600, cach = 1.26
 /** Kí hiệu hạt nhân viết chồng số như trong sách. phan: [A, Z, X, màu]. */
 export function kiHieu(p, x, y, size, [A, Z, X, mau = M.ink], k = 1) { if (k <= 0) return 0; const nho = size * .52, wa = Math.max(p.dai(String(A), nho), p.dai(String(Z), nho)), wx = p.dai(X, size); p.at(x, y, q => { q.text(A, wa, -size * .42, { size: nho, weight: 700, color: M.do, align: "right" }); q.text(Z, wa, size * .16, { size: nho, weight: 700, color: M.xanh, align: "right" }); q.text(X, wa + 5, 0, { size, weight: 700, color: mau, align: "left" }); }, { scale: pop(k) }); return wa + 5 + wx; }
 /** Một hàng công thức nằm giữa dải cao h, tâm ở yc: chữ thường, chữ có màu [chữ, màu], hoặc kí hiệu hạt nhân { hn: [A, Z, X] }. */
-function congThuc(p, phan, x, yc, k, size, max, h) {
-  const rong = s => phan.reduce((n, q) => n + (q.hn ? Math.max(p.dai(String(q.hn[0]), s * .52), p.dai(String(q.hn[1]), s * .52)) + 5 + p.dai(q.hn[2], s) : p.dai(Array.isArray(q) ? q[0] : q, s)), 0); const hn = phan.some(q => q.hn); let s = hn ? Math.min(size, h * .9) : size; while (rong(s) > max && s > 24) s -= 2;
+export const rongCongThuc = (p, phan, s) => phan.reduce((n, q) => n + (q.hn ? Math.max(p.dai(String(q.hn[0]), s * .52), p.dai(String(q.hn[1]), s * .52)) + 5 + p.dai(q.hn[2], s) : p.dai(Array.isArray(q) ? q[0] : q, s)), 0);
+export function congThuc(p, phan, x, yc, k, size, max, h) {
+  const rong = s => rongCongThuc(p, phan, s), hn = phan.some(q => q.hn); let s = hn ? Math.min(size, h * .9) : size; while (rong(s) > max && s > 24) s -= 2;
   /* Kí hiệu hạt nhân cao hơn chữ thường vì có số khối ở trên, nên phải hạ đường chân chữ xuống mới cân giữa dải. */
   const y = yc + s * (hn ? .312 : .345);
   let X = x - rong(s) / 2; const n = phan.length; phan.forEach((q, i) => { const e = clamp(k * (n + 1) - i); if (q.hn) { X += kiHieu(p, X, y, s, q.hn, e) || Math.max(p.dai(String(q.hn[0]), s * .52), p.dai(String(q.hn[1]), s * .52)) + 5 + p.dai(q.hn[2], s); return; } const [t, c] = Array.isArray(q) ? q : [q]; if (e > 0) p.text(t, X, y + (1 - out(e)) * 18, { size: s, weight: 700, color: c ?? M.ink, align: "left", alpha: e }); X += p.dai(t, s); });

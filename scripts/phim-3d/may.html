@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Dựng bài giảng 3D</title><body style="margin:0;background:#222"><script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script>
+<script type="module">
+import { May } from "/scripts/phim-3d/khung.mjs"; import { phim } from "/scripts/phim-3d/chung.mjs";
+const q = new URLSearchParams(location.search), code = q.get("code"), nghi = Promise.all([["BVP-400", "BVP", 400], ["BVP-600", "BVP", 600], ["BVP-700", "BVP", 700], ["Phudu-500", "Phudu", 500], ["Phudu-800", "Phudu", 800], ["Noto-600", "Noto", 600], ["NotoMath", "NotoMath", 400]].map(async ([t, n, w]) => document.fonts.add(await new FontFace(n, `url(/phong/${t}.ttf)`, { weight: String(w) }).load())));
+await nghi; const L = await phim(code), { nen, dung } = await import(`/scripts/phim-3d/canh/${code.toLowerCase()}.mjs`), film = { ...L, nen, dung }, may = new May(Number(q.get("zoom")) || 1.5); document.body.append(may.ra);
+let tl; window.nap = x => { tl = x; }; window.khung = (T, n = .95) => { may.ve(film, tl, T); return may.ra.toDataURL("image/jpeg", n).slice(23); }; window.xong = true;
+</script>
