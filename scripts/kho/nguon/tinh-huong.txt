@@ -284,7 +284,7 @@ Hai bệnh nhân, một lọ thuốc
 ? Phần còn lại có đủ cho người thứ hai không?
 = Người thứ nhất dùng 1,5 mL, còn 1,5 mL chứa 300 MBq. Tới 9 giờ 50 (một chu kì) chỉ còn 150 MBq nên thiếu một nửa.
 
-22 H 100 hut-khoi
+22 H 99 hut-khoi
 Một gam bằng cả thành phố
 > Áp phích trong phòng học ghi: “Một gam vật chất ứng với năng lượng đủ thắp sáng một thành phố nhiều ngày.” Một bạn hỏi: “Vậy sao không lấy một gam cát mà phát điện?”
 ? E của 1 g là bao nhiêu? (c = 3·10⁸ m/s)

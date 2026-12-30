@@ -1,5 +1,5 @@
 /** Kế hoạch bài dạy bài 24. Công nghiệp hạt nhân, 2 tiết. */
-import { daiPhim, giaoAn, mucDuDoan, mucNhanh, mucQuiz, phieuDanDo, phieuHocTap, phutPhim, TRO_LI, tuDanhGia } from "./khuon.mjs";
+import { daiGiang, daiPhim, giaoAn, mucDuDoan, mucNhanh, mucQuiz, phieuDanDo, phieuHocTap, phutPhim, TRO_LI, tuDanhGia } from "./khuon.mjs";
 
 export const meta = { file: "giao-an-bai-24-cong-nghiep-hat-nhan.docx", footer: "Kế hoạch bài dạy. Bài 24: Công nghiệp hạt nhân", titleText: "Kế hoạch bài dạy bài 24: Công nghiệp hạt nhân" };
 /** Phiếu học tập của bài. Giáo án và bản in trong phụ lục cùng lấy từ đây. */
@@ -49,7 +49,7 @@ export const bai = {
   phamChat: ["Trách nhiệm: cân nhắc lợi ích và rủi ro đối với cộng đồng, phát biểu có căn cứ (hoạt động 2.5).", "Trung thực: số liệu chưa có nguồn thì ghi “cần kiểm chứng” (hoạt động 2.5, 3.2)."],
   hinh: ["Phim “Chuyến đi của Nơ”, dừng lại để hỏi", "Mô phỏng thanh điều khiển trong lõi lò", "Bốn vai trong hội đồng xét dự án"],
   gv: ["Bài học số “Bài 24” trên web của đề tài; GV tạo link lớp ở mục Giáo viên và gửi HS qua Zalo.", `Trước giờ học: video “Chuyến đi của Nơ” (${daiPhim("B24")}, 4 câu hỏi nhúng); mô phỏng dòng năng lượng và thanh điều khiển; quiz 6 câu.`,
-    "Trong giờ học: sơ đồ nhà máy điện hạt nhân; bộ 8 thẻ ba dòng nước; bốn thẻ vai; giấy A3, bút màu; máy chiếu; PHT số 1, 2.", "Sau giờ học: quiz phân nhánh, infographic, phiếu phản tư.", TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: sơ đồ nhà máy in sẵn trong PHT số 1; sơ đồ tư duy vẽ trên giấy A3."],
+    "Trong giờ học: sơ đồ nhà máy điện hạt nhân; bộ 8 thẻ ba dòng nước; bốn thẻ vai; giấy A3, bút màu; máy chiếu; PHT số 1, 2.", `Sau giờ học: quiz phân nhánh, infographic, phiếu phản tư; bài giảng có lời (${daiGiang("B24")}) để ôn lại, không bắt buộc.`, TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: sơ đồ nhà máy in sẵn trong PHT số 1; sơ đồ tư duy vẽ trên giấy A3."],
   hs: ["Hoàn thành Phiếu dặn dò trước khi đến lớp; đọc thẻ vai trước tiết 2.", "SGK, máy tính cầm tay; điện thoại hoặc máy tính, hai HS dùng chung một máy."],
   tiet: ["Nhà máy điện hạt nhân", "Ứng dụng, lợi ích và rủi ro của công nghiệp hạt nhân"],
   hoatDong: [

@@ -22,7 +22,7 @@ export const film = baiGiang({
     { ten: "Đọc kí hiệu hạt nhân", nen: NEN.cat,
       beats: [["Kí hiệu hạt nhân viết thế này: X ở giữa, A ở trên, Z ở dưới.", "chi"], ["A là số khối, tức là tổng số nucleon.", "chi"], ["Z là số proton. Biết Z là biết nguyên tố.", "chi"], ["Nhớ nhé: số neutron bằng A trừ Z.", "cham"]],
       bang: [[.2, "ct", [{ hn: ["A", "Z", "X"] }], { size: 82 }], [1, "y", "A: số khối, bằng số proton cộng số neutron", { mau: M.do }], [2, "y", "Z: số proton", { mau: M.xanh }], [2.5, "nho", "Cùng Z thì cùng một nguyên tố"], [3.2, "kq", ["Số neutron = ", ["A", M.do], " – ", ["Z", M.xanh]]]],
-      hinh: (p, s, T) => { const k = s.k(1, .5), z = s.k(2, .5); p.nhan(196, 186, 7, 3, 104, { quay: T * .4, dau: true, mauP: z > .5 ? M.p : k > .5 ? "#e58a3c" : M.p, mauN: z > .5 ? "#cfd8e6" : k > .5 ? "#e58a3c" : M.n }); p.nhan_(z > .5 ? "đếm hạt đỏ: Z = 3" : "đếm hết: A = 7", 196, 326, Math.max(k, z), { size: 30 }); } },
+      hinh: (p, s, T) => { const k = s.k(1, .5), z = s.k(2, .5); p.nhan(196, 164, 7, 3, 100, { quay: T * .4, dau: true, mauP: z > .5 ? M.p : k > .5 ? "#e58a3c" : M.p, mauN: z > .5 ? "#cfd8e6" : k > .5 ? "#e58a3c" : M.n }); p.nhan_(z > .5 ? "đếm hạt đỏ: Z = 3" : "đếm hết: A = 7", 196, 310, Math.max(k, z), { size: 28 }); } },
     { ten: "Làm mẫu: uranium-235", nen: NEN.tim,
       beats: [["Cô làm mẫu với uranium-235.", "am"], ["Z bằng 92: có 92 proton, và 92 electron.", "chi"], ["Lấy 235 trừ 92, còn 143 neutron.", "chi"]],
       bang: [[.2, "ct", [{ hn: ["235", "92", "U"] }], { size: 82 }], [1, "b", "Z = 92: 92 proton"], [1.55, "b", "Nguyên tử trung hoà: 92 electron"], [2, "kq", ["235 – 92 = ", ["143 neutron", M.la]]]],

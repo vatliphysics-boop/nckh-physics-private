@@ -10,6 +10,7 @@
  */
 import { CHOT } from "@/data/lessons/chot";
 import films from "@/data/lessons/films.json" with { type: "json" };
+import lectures from "@/data/lessons/lectures.json" with { type: "json" };
 import mucLuc from "@/data/kho/muc-luc.json" with { type: "json" };
 import { readIndex } from "@/lib/library/kinds";
 import { OUTCOMES } from "@/lib/lesson/outcomes";
@@ -18,8 +19,9 @@ import { fileURLToPath } from "node:url";
 import { box, gap, h1, h2, h3, image, list, p, pageBreak, table, title } from "./khung.mjs";
 import { TH } from "./mau.mjs";
 
-/** Độ dài phim lấy từ dữ liệu web, dựng lại phim thì giáo án tự đúng theo. */
-export const daiPhim = code => { const s = Math.round(films[code].seconds), phut = Math.floor(s / 60), giay = s % 60; return giay ? `${phut} phút ${giay} giây` : `${phut} phút`; };
+/** Độ dài phim, bài giảng lấy từ dữ liệu web, dựng lại thì giáo án tự đúng theo. */
+const phutGiay = giayLe => { const s = Math.round(giayLe), phut = Math.floor(s / 60), giay = s % 60; return giay ? `${phut} phút ${giay} giây` : `${phut} phút`; };
+export const daiPhim = code => phutGiay(films[code].seconds), daiGiang = code => phutGiay(lectures[code].seconds);
 /** Số phút ghi trong phiếu dặn dò, trùng với số phút ghi trên web, đã kể lúc phim dừng hỏi. */
 export const phutPhim = code => Math.max(4, Math.round(films[code].seconds / 60) + 1);
 export const soDiemDung = code => Object.keys(films[code].checkpoints).length;

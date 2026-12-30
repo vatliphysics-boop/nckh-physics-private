@@ -43,7 +43,7 @@ Neon tự nhiên có khối lượng nguyên tử trung bình 20,18 amu, coi nh�
 ? 9 ±0 % | (20.18-20)/2*100
 = 20(1 – x) + 22x = 20,18 nên x = 0,09 = 9%.
 
-21 V 92 kich-thuoc
+21 V 94 kich-thuoc
 Phóng to để hạt nhân (cỡ 10⁻¹⁴ m) thành quả bóng bàn đường kính 4 cm thì nguyên tử (cỡ 10⁻¹⁰ m) có đường kính bao nhiêu mét?
 ? 400 ±0 m | 0.04*1e4
 = Nguyên tử lớn hơn hạt nhân 10⁴ lần: 4 cm × 10⁴ = 40 000 cm = 400 m.
@@ -98,12 +98,12 @@ Hạt nhân ²⁰₁₀Ne có khối lượng 19,98695 amu. Cho m_p = 1,00728 am
 ? 161 ±0,5 MeV | (10*mp+10*mn-19.98695)*u
 = Δm = 20,15940 – 19,98695 = 0,17245 amu. E_lk = 0,17245 × 931,5 ≈ 161 MeV.
 
-22 V 100 hut-khoi
+22 V 99 hut-khoi
 Năng lượng ứng với khối lượng 1,0 g là k·10¹³ J. Lấy c = 3,0·10⁸ m/s. Tìm k.
 ? 9,0 ±0 | 1e-3*(3e8)**2/1e13
 = E = mc² = 10⁻³ × 9·10¹⁶ = 9,0·10¹³ J.
 
-22 V 100 hut-khoi
+22 V 99 hut-khoi
 Mỗi giây Mặt Trời phát ra năng lượng khoảng 3,8·10²⁶ J. Lấy c = 3,0·10⁸ m/s. Mỗi giây khối lượng Mặt Trời giảm khoảng bao nhiêu triệu tấn? Lấy một chữ số thập phân.
 ? 4,2 ±0,05 triệu tấn | 3.8e26/9e16/1e9
 = m = E/c² = 3,8·10²⁶ : 9·10¹⁶ ≈ 4,2·10⁹ kg, tức 4,2 triệu tấn.

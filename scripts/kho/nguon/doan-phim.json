@@ -120,7 +120,7 @@
   "loai": "a",
   "bai": 22,
   "muc": "H",
-  "trang": 98,
+  "trang": 99,
   "chuDe": "hut-khoi",
   "hinhBia": "doan/b22-01",
   "ten": "Bốn hạt lên cân rồi nhập lại",
@@ -758,7 +758,7 @@
   "hinhBia": "doan/g22-02",
   "ten": "Nghe giảng: độ hụt khối",
   "tep": "/kho/doan/g22-02.mp4",
-  "giay": 19,
+  "giay": 21,
   "hoi": "Ghép bốn nucleon lại, số hạt không đổi mà vì sao nhẹ đi?",
   "goiY": "Khi ghép lại, năng lượng toả ra; phần khối lượng ứng với năng lượng ấy bị hụt đi.",
   "loi": true

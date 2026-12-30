@@ -89,7 +89,7 @@ Hạt nhân ¹⁴₇N có khối lượng 13,99923 amu. Cho m_p = 1,00728 amu; m
 S Năng lượng liên kết khoảng 10,5 MeV. = 0,11235 × 931,5 ≈ 104,7 MeV.
 Đ Năng lượng liên kết riêng khoảng 7,48 MeV/nucleon. = 104,7 : 14 ≈ 7,48.
 
-22 B 100 hut-khoi
+22 B 99 hut-khoi
 Xét hệ thức Einstein E = mc².
 Đ c là tốc độ ánh sáng trong chân không. = c ≈ 3·10⁸ m/s.
 Đ Một vật đứng yên cũng có năng lượng ứng với khối lượng của nó. = Đó là năng lượng nghỉ.

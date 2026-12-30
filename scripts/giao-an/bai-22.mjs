@@ -1,5 +1,5 @@
 /** Kế hoạch bài dạy bài 22. Phản ứng hạt nhân và năng lượng liên kết, 3 tiết. */
-import { daiPhim, giaoAn, mucDuDoan, mucNhanh, mucQuiz, phieuDanDo, phieuHocTap, phutPhim, TRO_LI, tuDanhGia } from "./khuon.mjs";
+import { daiGiang, daiPhim, giaoAn, mucDuDoan, mucNhanh, mucQuiz, phieuDanDo, phieuHocTap, phutPhim, TRO_LI, tuDanhGia } from "./khuon.mjs";
 
 export const meta = { file: "giao-an-bai-22-phan-ung-hat-nhan-va-nang-luong-lien-ket.docx", footer: "Kế hoạch bài dạy. Bài 22: Phản ứng hạt nhân và năng lượng liên kết", titleText: "Kế hoạch bài dạy bài 22: Phản ứng hạt nhân và năng lượng liên kết" };
 /** Phiếu học tập của bài. Giáo án và bản in trong phụ lục cùng lấy từ đây. */
@@ -57,7 +57,7 @@ export const bai = {
   phamChat: ["Trung thực: ghi đúng số liệu, không làm tròn để ra kết quả mong muốn (hoạt động 2.2, 2.8).", "Trách nhiệm: hoàn thành phần việc mà cả nhóm cần dùng tới (hoạt động 2.2, 2.4)."],
   hinh: ["Phim “Vụ mất trộm trên bàn cân”, dừng lại để hỏi", "Đồ thị năng lượng liên kết riêng do HS tự đặt điểm", "Cân hai vế của phương trình phản ứng hạt nhân"],
   gv: ["Bài học số “Bài 22” trên web của đề tài; GV tạo link lớp ở mục Giáo viên và gửi HS qua Zalo.", `Trước giờ học: video “Vụ mất trộm trên bàn cân” (${daiPhim("B22")}, 5 câu hỏi nhúng); đồ thị năng lượng liên kết riêng; quiz 6 câu; mô phỏng phân hạch, kèm PhET Nuclear Fission.`,
-    "Trong giờ học: bộ 8 thẻ hạt nhân, bộ 8 thẻ phản ứng; máy chiếu; PHT số 1, 2, 3.", "Sau giờ học: quiz phân nhánh, infographic phản ứng hạt nhân, phiếu phản tư.", TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: Hình 22.3 SGK thay đồ thị tương tác; xếp domino, mỗi quân làm đổ hai quân, để minh hoạ phản ứng dây chuyền."],
+    "Trong giờ học: bộ 8 thẻ hạt nhân, bộ 8 thẻ phản ứng; máy chiếu; PHT số 1, 2, 3.", `Sau giờ học: quiz phân nhánh, infographic phản ứng hạt nhân, phiếu phản tư; bài giảng có lời (${daiGiang("B22")}) để ôn lại, không bắt buộc.`, TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: Hình 22.3 SGK thay đồ thị tương tác; xếp domino, mỗi quân làm đổ hai quân, để minh hoạ phản ứng dây chuyền."],
   hs: ["Hoàn thành Phiếu dặn dò trước khi đến lớp.", "SGK, máy tính cầm tay; điện thoại hoặc máy tính, hai HS dùng chung một máy."],
   tiet: ["Độ hụt khối và năng lượng liên kết", "Năng lượng liên kết riêng và độ bền vững của hạt nhân", "Phản ứng hạt nhân: phân hạch và tổng hợp hạt nhân"],
   hoatDong: [

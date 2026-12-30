@@ -23,4 +23,10 @@
 .hint { margin: 0 0 .8em; font-size: .9375em; color: var(--text-secondary); min-height: 1.5em; }
 .board button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
 :global([data-present]) .hint { display: none; } :global([data-present]) .text { line-height: 2.2; } :global([data-present]) .sort li { padding-block: .25em; }
+/* Màn chiếu rộng: từ năm, sáu dòng trở lên thì chia hai cột, để chữ khỏi phải thu nhỏ. */
+@media (min-width: 900px) {
+  :global([data-present]) .sort:has(> li:nth-child(6)), :global([data-present]) .pairs:not(:has(> ul)) > ol:has(> li:nth-child(5)) { display: block; columns: 2; column-gap: 1em; }
+  :global([data-present]) .sort:has(> li:nth-child(6)) > li, :global([data-present]) .pairs:not(:has(> ul)) > ol:has(> li:nth-child(5)) > li { break-inside: avoid; margin-bottom: .5em; }
+  :global([data-present]) .sort:has(> li:nth-child(6)) > li { display: flex; flex-wrap: wrap; } :global([data-present]) .sort:has(> li:nth-child(6)) p { flex: 1 1 8em; } :global([data-present]) .sort:has(> li:nth-child(6)) > li > div { margin-left: auto; }
+}
 @media (max-width: 760px) { .pairs { grid-template-columns: minmax(0, 1fr); } .pairs ol > li { grid-template-columns: minmax(0, 1fr); } .pairs ol > li > p { margin: .1em .3em 0; } .sort li { grid-template-columns: minmax(0, 1fr); } .sort li > div { justify-content: flex-start; } .text { padding: .6em .8em; } }

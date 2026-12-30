@@ -1,6 +1,6 @@
 /**
  * Xuất tài liệu Word và phiếu học tập PDF.
- *   node --experimental-strip-types --import ./scripts/test-resolver.mjs scripts/giao-an/xuat.mjs [bai-21 … bai-25 phu-luc-21 … phu-luc-25 phuong-an bo-cong-cu huong-dan-ai don-xin-phep ra-soat phieu pdf]
+ *   node --experimental-strip-types --import ./scripts/test-resolver.mjs scripts/giao-an/xuat.mjs [bai-21 … bai-25 phu-luc-21 … phu-luc-25 phuong-an bo-cong-cu huong-dan-ai don-xin-phep ra-soat kiem-chung phieu pdf]
  * Không ghi tên thì xuất tất cả. "phieu" (phiếu in) và "pdf" (bản đọc ngay của năm giáo án, năm phụ lục) cần LibreOffice.
  */
 import { execFileSync } from "node:child_process";
@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { write } from "./khung.mjs";
-const BAI = [21, 22, 23, 24, 25], root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), all = [...BAI.flatMap(b => [`bai-${b}`, `phu-luc-${b}`]), "phuong-an", "bo-cong-cu", "huong-dan-ai", "don-xin-phep", "ra-soat", "phieu", "pdf"], pick = process.argv.slice(2);
+const BAI = [21, 22, 23, 24, 25], root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), all = [...BAI.flatMap(b => [`bai-${b}`, `phu-luc-${b}`]), "phuong-an", "bo-cong-cu", "huong-dan-ai", "don-xin-phep", "ra-soat", "kiem-chung", "phieu", "pdf"], pick = process.argv.slice(2);
 for (const name of pick.length ? pick : all) {
   if (name === "phieu") { await worksheets(); continue; }
   if (name === "pdf") { readable(); continue; }

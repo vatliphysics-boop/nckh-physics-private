@@ -1,5 +1,5 @@
 /** Kế hoạch bài dạy bài 23. Hiện tượng phóng xạ, 2 tiết. Các hoạt động theo Bảng 3 của giảng viên hướng dẫn. */
-import { daiPhim, giaoAn, mucDuDoan, mucNhanh, mucQuiz, phieuDanDo, phieuHocTap, phutPhim, TRO_LI, tuDanhGia } from "./khuon.mjs";
+import { daiGiang, daiPhim, giaoAn, mucDuDoan, mucNhanh, mucQuiz, phieuDanDo, phieuHocTap, phutPhim, TRO_LI, tuDanhGia } from "./khuon.mjs";
 
 export const meta = { file: "giao-an-bai-23-hien-tuong-phong-xa.docx", footer: "Kế hoạch bài dạy. Bài 23: Hiện tượng phóng xạ", titleText: "Kế hoạch bài dạy bài 23: Hiện tượng phóng xạ" };
 /** Phiếu học tập của bài. Giáo án và bản in trong phụ lục cùng lấy từ đây. */
@@ -54,7 +54,7 @@ export const bai = {
   hinh: ["Phim “Bí mật trong ngăn kéo”, dừng lại để hỏi", "Mẫu 800 hạt nhân đang phân rã", "Đồ thị phân rã và vạch đọc chu kì bán rã"],
   gv: ["Bài học số “Bài 23” trên web của đề tài; GV tạo link lớp ở mục Giáo viên và gửi HS qua Zalo.",
     `Trước giờ học: video “Bí mật trong ngăn kéo” (${daiPhim("B23")}, 5 câu hỏi nhúng); mô phỏng phân rã α, β, kèm PhET Alpha Decay và Beta Decay; quiz 6 câu.`,
-    "Trong giờ học: mô phỏng mẫu 1 hạt, 10 hạt, 800 hạt; công cụ lập đồ thị; bộ 12 thẻ α, β, γ; máy chiếu; PHT số 1, 2, 3.", "Sau giờ học: quiz phân nhánh, infographic, phiếu phản tư.", TRO_LI,
+    "Trong giờ học: mô phỏng mẫu 1 hạt, 10 hạt, 800 hạt; công cụ lập đồ thị; bộ 12 thẻ α, β, γ; máy chiếu; PHT số 1, 2, 3.", `Sau giờ học: quiz phân nhánh, infographic, phiếu phản tư; bài giảng có lời (${daiGiang("B23")}) để ôn lại, không bắt buộc.`, TRO_LI,
     "Dự phòng khi thiếu máy hoặc mất mạng: đồng xu (mặt ngửa là đã phân rã) thay mô phỏng; bảng số liệu của mười nhóm in sẵn."],
   hs: ["Hoàn thành Phiếu dặn dò trước khi đến lớp.", "SGK, máy tính cầm tay; điện thoại hoặc máy tính, hai HS dùng chung một máy."],
   tiet: ["Từ dữ liệu đến quy luật phân rã", "Vận dụng định luật phóng xạ và an toàn phóng xạ"],
@@ -99,7 +99,7 @@ export const bai = {
     { so: "2.5", ten: "Phân biệt tia α, β, γ", phut: 11, pha: 2, tiet: 2, loai: "Hình thành kiến thức mới", pp: "Dạy học hợp tác", kt: "Phân loại thẻ (card sorting)", sp: "PHT số 3, phần A; bảng xếp 12 thẻ",
       muctieu: ["N3. Phân loại được ba loại tia theo bản chất, điện tích và khả năng đâm xuyên tương đối.", "HT. Thống nhất lí do với nhóm trước khi đặt thẻ."], noidung: "Nhóm xếp 12 thẻ vào ba cột tia α, tia β, tia γ (câu 1 của PHT số 3).", phieu: phieuHocTap(3, PHT[3]),
       sanpham: ["**Câu 1.** Tia α: hạt nhân helium; hạt nhân mẹ mất 2 proton và 2 neutron; bị tờ giấy chặn lại; ion hoá không khí mạnh nhất. Tia β: electron hoặc positron; A không đổi, Z thay đổi 1 đơn vị; qua được giấy, bị tấm nhôm khoảng 1 mm chặn lại; tia β⁻ lệch về phía bản dương. Tia γ: photon năng lượng cao; A và Z không đổi; không lệch trong điện trường, từ trường; tấm chì dày chỉ làm yếu dần."],
-      giao: "Phát bộ 12 thẻ đã xáo trộn, mỗi HS giữ ba thẻ.", lam: "HS lần lượt nêu lí do, cả nhóm đồng ý mới đặt thẻ (5 phút).", baocao: "Hai nhóm đổi chỗ kiểm tra chéo (3 phút).", hotro: "Thẻ nhiều nhóm phân vân: “Số khối và số proton đều không đổi”, “Có loại lệch về phía bản dương”. GV gợi hỏi: “Tia đó mang điện tích gì?”.", nhanxet: "GV đánh giá bảng xếp thẻ theo lí do HS nêu, nhận xét việc kiểm tra chéo" },
+      giao: "Phát bộ 12 thẻ đã xáo trộn, mỗi HS giữ ba thẻ.", lam: "HS lần lượt nêu lí do, cả nhóm đồng ý mới đặt thẻ (5 phút).", baocao: "Hai nhóm đổi chỗ kiểm tra chéo (3 phút).", hotro: "Thẻ nhiều nhóm phân vân: “Số khối và số proton đều không đổi”, “Có loại lệch về phía bản dương”. GV gợi hỏi: “Tia đó mang điện tích gì?”. HS hỏi vì sao SGK ghi tấm nhôm khoảng 1 mm còn phim nói vài milimét: tia β có năng lượng càng cao thì càng cần tấm nhôm dày.", nhanxet: "GV đánh giá bảng xếp thẻ theo lí do HS nêu, nhận xét việc kiểm tra chéo" },
     { so: "2.6", ten: "Xử lí tình huống an toàn phóng xạ", phut: 15, pha: 2, tiet: 2, loai: "Vận dụng", pp: "Dạy học theo tình huống, đóng vai", kt: "Bốc thăm tình huống, phản biện", sp: "PHT số 3, phần B; cách xử lí của nhóm",
       muctieu: ["V5. Nhận biết được biển cảnh báo; nêu được cách ứng xử an toàn và nguyên tắc tương ứng.", "HT. Lắng nghe, góp ý cho nhóm khác có căn cứ."], noidung: "HS nêu ý nghĩa biển cảnh báo phóng xạ; mỗi nhóm bốc thăm và xử lí một tình huống của câu 2.",
       sanpham: ["**Câu 2.** Tình huống 1: đứng ngoài khu vực, hỏi nhân viên đường khác (khoảng cách, che chắn). Tình huống 2: không chạm, rời xa, báo người lớn và cơ quan chức năng (thời gian, khoảng cách). Tình huống 3: giảm liều chiếu cho người nhà khi độ phóng xạ của thuốc còn cao (thời gian, khoảng cách)."],

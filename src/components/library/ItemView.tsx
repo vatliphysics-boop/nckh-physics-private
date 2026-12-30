@@ -115,7 +115,7 @@ function DataSet({ item, show, mode }: { item: DataItem; show: boolean; mode: Mo
     {mode === "xem" && !show && <p className={styles.small}>Lời giải mở bằng nút Hiện đáp án.</p>}
   </>;
 }
-const Steps = ({ lines, ordered = true }: { lines: string[]; ordered?: boolean }) => ordered ? <ol className={styles.questions}>{lines.map(line => <li key={line}><Rich text={line} /></li>)}</ol> : <ul className={styles.bullets}>{lines.map(line => <li key={line}><Rich text={line} /></li>)}</ul>;
+const Steps = ({ lines, ordered = true }: { lines: string[]; ordered?: boolean }) => ordered ? <ol className={styles.questions}>{lines.map(line => <li key={line}><Rich text={line} /></li>)}</ol> : <ul className={styles.bullets} data-many={lines.length > 5 || undefined}>{lines.map(line => <li key={line}><Rich text={line} /></li>)}</ul>;
 const Tale = ({ children }: { children: string }) => <p className={styles.story}><Rich text={children} /></p>;
 const Ask = ({ children }: { children: string }) => <h3 className={styles.ask}><Rich text={children} /></h3>;
 

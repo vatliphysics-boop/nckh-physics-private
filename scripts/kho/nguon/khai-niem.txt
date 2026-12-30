@@ -30,7 +30,7 @@
 22 B 98 luc-hat-nhan | Lực hạt nhân | Lực hút rất mạnh giữa các nucleon ở gần nhau, không phụ thuộc điện tích.
 22 H 98 luc-hat-nhan | Bán kính tác dụng của lực hạt nhân | Khoảng 10⁻¹⁵ m. Xa hơn thì lực hạt nhân coi như không còn.
 22 B 99 hut-khoi | Độ hụt khối | Tổng khối lượng các nucleon rời trừ khối lượng hạt nhân: Δm = Z·m_p + (A – Z)·m_n – m_X.
-22 B 100 hut-khoi | Hệ thức Einstein | E = mc²: khối lượng và năng lượng của một vật tương ứng với nhau.
+22 B 99 hut-khoi | Hệ thức Einstein | E = mc²: khối lượng và năng lượng của một vật tương ứng với nhau.
 22 H 99 hut-khoi | Năng lượng nghỉ | Năng lượng ứng với khối lượng của vật khi đứng yên: E₀ = m₀c².
 22 B 98 lien-ket | Năng lượng liên kết | Năng lượng tối thiểu để tách hạt nhân thành các nucleon rời: E_lk = Δm·c².
 22 B 98 lien-ket | Năng lượng liên kết riêng | Năng lượng liên kết tính cho một nucleon: E_lkr = E_lk/A. Càng lớn, hạt nhân càng bền vững.

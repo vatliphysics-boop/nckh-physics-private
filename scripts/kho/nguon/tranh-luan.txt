@@ -40,7 +40,7 @@ Nên dồn tiền nghiên cứu phản ứng tổng hợp hạt nhân thay vì x
 - Chưa phát điện thương mại được, còn nhiều khó khăn kĩ thuật; nhu cầu điện thì đang có ngay bây giờ.
 = Kết quả các thí nghiệm mới nhất; thời gian dự kiến; chi phí của hai hướng.
 
-22 H 100 hut-khoi
+22 H 99 hut-khoi
 Nhà khoa học phải chịu trách nhiệm về cách người khác dùng phát minh của mình
 + Họ hiểu rõ nhất hậu quả; lên tiếng sớm có thể ngăn việc dùng sai mục đích.
 - Phát minh thuộc về mọi người, việc sử dụng do xã hội và nhà nước quyết định; không ai lường hết được.

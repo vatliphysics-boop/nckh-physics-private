@@ -8,7 +8,7 @@ B21 | 21 | B | 93 | cau-tao | 7.vao-1.5 | 7.z-3.8 | Hai cư dân của hạt nh�
 B21 | 21 | B | 94 | cau-tao | 8.mh+0.2 | 8.vao-1.8 | Lập kí hiệu carbon-12 | Số trên là gì, số dưới là gì? Số neutron tìm thế nào? | Số trên là số khối A, số dưới là số proton Z, số neutron bằng A trừ Z.
 B21 | 21 | H | 95 | dong-vi | 9.muoibon+0.4 | 9.dv-0.6 | Hai hạt nhân carbon đứng cạnh nhau | Giống nhau ở đâu, khác nhau ở đâu? Gọi tên quan hệ của chúng. | Cùng 6 proton, khác số neutron: hai đồng vị của carbon.
 B21 | 21 | V | 94 | kich-thuoc | 10.bd+0.6 | 10.ct-0.4 | Số nucleon gấp tám, to thêm mấy lần? | Trước khi hình lớn hiện ra, đoán xem bán kính gấp mấy lần. | Gấp 2 lần, vì bán kính tỉ lệ với căn bậc ba của số khối.
-B22 | 22 | H | 98 | hut-khoi | 1.len-1.6 | 1.thieu-0.3 | Bốn hạt lên cân rồi nhập lại | Lúc bốn hạt nhập lại, số trên cân sẽ tăng, giảm hay giữ nguyên? | Giảm từ 4,0319 amu xuống 4,0015 amu. Phần chênh lệch là độ hụt khối.
+B22 | 22 | H | 99 | hut-khoi | 1.len-1.6 | 1.thieu-0.3 | Bốn hạt lên cân rồi nhập lại | Lúc bốn hạt nhập lại, số trên cân sẽ tăng, giảm hay giữ nguyên? | Giảm từ 4,0319 amu xuống 4,0015 amu. Phần chênh lệch là độ hụt khối.
 B22 | 22 | H | 98 | lien-ket | 3.bd+0.6 | 3.ghep+3.6 | Bốn nucleon lao vào nhau, năng lượng bay ra | Năng lượng này lấy từ đâu? | Từ phần khối lượng hụt đi, theo E = mc².
 B22 | 22 | H | 98 | lien-ket | 3.ghep+3.9 | 3.lk-0.5 | Kéo hạt nhân helium ra | Muốn tách rời thì phải làm gì? | Phải cung cấp đúng bằng năng lượng liên kết, 28,3 MeV.
 B22 | 22 | H | 98 | lien-ket | 4.dai-0.3 | 4.dai+9.2 | Ba đấu sĩ trên võ đài | Uranium khoe con số lớn nhất. Như vậy đã đủ để nói nó bền nhất chưa? | Chưa. Phải chia cho số nucleon rồi mới so.

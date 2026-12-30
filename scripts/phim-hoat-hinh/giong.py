@@ -114,6 +114,13 @@ def tidy(x):
         quiet = 0 if loud[i] else quiet + 1
         if quiet <= 45: keep.append(x[i * size:(i + 1) * size])
     return np.concatenate(keep)
+def drop_stray(x):
+    """Máy đọc đôi khi thêm một tiếng lạc rất ngắn sau khi đã dứt câu. Tiếng cuối ngắn hơn 0,2 giây mà cách phần lời hơn 0,35 giây thì cắt bỏ."""
+    size = SR // 100; loud = [np.abs(x[i:i + size]).max() > .02 for i in range(0, len(x), size)]; end = max((i for i, on in enumerate(loud) if on), default=0); i = end
+    while i > 0 and any(loud[max(0, i - 6):i]): i -= 1
+    j = i - 1
+    while j > 0 and not loud[j]: j -= 1
+    return x[:min(len(x), (j + 9) * size)] if j > 20 and end - i < 20 and i - j > 35 else x
 def sample_of(who, mood):
     """Mẫu giọng của vai theo cảm xúc; vai nào không có mẫu riêng cho cảm xúc ấy thì dùng mẫu thường."""
     own = f"{HERE}/giong-mau/{who}-{mood}.flac"; return own if mood != "goc" and os.path.exists(own) else f"{HERE}/giong-mau/{who}.flac"
@@ -138,7 +145,7 @@ def make(line):
             for x, whole in D.read(say, how, voice, TAKES, int(raw[:6], 16) + turn): x = tidy(x); takes.append((judge(x, say, line["who"], whole), x))
             if min(t["err"] for t, _ in takes) < .1: break
         best, x = min(takes, key=lambda p: fault(p[0], aim, pace)); sf.write(wav, x, SR, subtype="PCM_16"); json.dump({**best, "say": say}, open(meta, "w"), ensure_ascii=False)
-    info = json.load(open(meta)); x = sosfilt(butter(2, 60, "highpass", fs=SR, output="sos"), sf.read(wav)[0])
+    info = json.load(open(meta)); x = sosfilt(butter(2, 60, "highpass", fs=SR, output="sos"), drop_stray(sf.read(wav)[0]))
     active = x[np.abs(x) > .02]; x *= .1 * 10 ** (gain / 20) / max(1e-4, np.sqrt(np.mean(active ** 2))); x *= min(1, .92 / np.abs(x).max())
     edge = SR // 200; x[:edge] *= np.linspace(0, 1, edge); x[-edge:] *= np.linspace(1, 0, edge)
     out = f"{OUT}/{hashlib.sha1(json.dumps([raw, gain]).encode()).hexdigest()[:16]}.wav"; sf.write(out, x, SR, subtype="PCM_16")

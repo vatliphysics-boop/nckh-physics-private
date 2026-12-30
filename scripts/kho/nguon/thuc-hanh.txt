@@ -172,7 +172,7 @@ Vẽ đồ thị bằng điện thoại
 - Tính tỉ lệ trúng, nhân với diện tích tờ giấy rồi chia cho 10 để ra diện tích một đồng xu.
 - Đo lại đồng xu bằng thước để so sánh.
 ? Không nhìn thấy hạt nhân, Rutherford làm sao biết nó nhỏ cỡ nào? Muốn kết quả chính xác hơn thì phải làm gì?
-= Tỉ lệ trúng cho biết vật chắn chiếm bao nhiêu phần diện tích. Ít hạt α bật ngược thì hạt nhân phải rất nhỏ. Thả càng nhiều hạt thì kết quả càng sát.
+= Tỉ lệ trúng cho biết vật chắn chiếm bao nhiêu phần diện tích. Ít hạt α bật ngược thì hạt nhân phải rất nhỏ. Thả càng nhiều hạt thì số đo càng ổn định, nhưng vẫn lớn hơn thật một chút vì hạt đậu chạm mép cũng tính là trúng. Dùng hạt nhỏ hơn thì sát hơn.
 
 21 B 94 kich-thuoc
 Cắt giấy tới nguyên tử

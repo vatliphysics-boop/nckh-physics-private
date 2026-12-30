@@ -40,7 +40,7 @@ Anh em sinh đôi khác cân
 * Cho cả lớp đoán, hỏi thêm: phần khối lượng ấy đi đâu?
 = Có, ở hạt nhân. Khi các nucleon liên kết, năng lượng toả ra làm khối lượng nghỉ của hệ giảm.
 
-22 B 100 hut-khoi
+22 B 99 hut-khoi
 Công thức nổi tiếng nhất
 ? Công thức vật lí nào hay được in trên áo phông? Em biết nó nói gì không?
 * Mời một bạn viết lên bảng, bạn khác đọc tên từng đại lượng.

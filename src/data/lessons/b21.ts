@@ -345,6 +345,6 @@ export const B21: Lesson = {
         { id: "th9", label: "Em sửa cách hiểu khi có bằng chứng" },
       ],
     },
-    { ...lecture("B21", "sau", ["YC1", "YC2"], "tr. 91–95"), extra: true },
+    { ...lecture("B21", "sau", ["YC1", "YC2", "YC3"], "tr. 91–95"), extra: true },
   ],
 };

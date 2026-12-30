@@ -14,10 +14,10 @@ dung-hat-nhan | 21 | 93 | cau-tao | Proton và neutron chờ được ghép | C�
 dong-vi | 21 | 95 | dong-vi | Hai đồng vị đứng cạnh nhau | Hai hạt nhân này giống và khác nhau ở đâu?
 than-chi-go | 21 | 95 | dong-vi | Carbon trong bút chì và trong gỗ cổ | Hai mẫu cùng là carbon, vì sao tính tuổi được một mẫu?
 bia-21 | 21 | 92 | tan-xa | Cú bật ngược | Hạt α này đã gặp thứ gì?
-can-bon-hat | 22 | 98 | hut-khoi | Bốn hạt rời và một hạt nhân lên cân | Hai cân có chỉ cùng một số không?
+can-bon-hat | 22 | 99 | hut-khoi | Bốn hạt rời và một hạt nhân lên cân | Hai cân có chỉ cùng một số không?
 do-hut-khoi | 22 | 99 | hut-khoi | Cân đòn nghiêng về phía nucleon rời | Phần khối lượng chênh lệch đã đi đâu?
 bai-dang | 22 | 99 | hut-khoi | Bài đăng trên mạng về helium | Bài đăng này đúng hay sai? Em trả lời thế nào?
-vien-phan | 22 | 100 | hut-khoi | Viên phấn và cả thành phố sáng đèn | Vì sao viên phấn không tự biến thành năng lượng?
+vien-phan | 22 | 99 | hut-khoi | Viên phấn và cả thành phố sáng đèn | Vì sao viên phấn không tự biến thành năng lượng?
 nang-luong | 22 | 98 | lien-ket | Bốn nucleon ghép lại, năng lượng toả ra | Muốn tách trở lại thì cần làm gì?
 tach-hat-nhan | 22 | 98 | lien-ket | Kéo hạt nhân helium ra hai phía | Phải tốn hay thu được năng lượng?
 chia-deu | 22 | 98 | lien-ket | Chia đều năng lượng cho bốn nucleon | Vì sao phải chia đều mới so được độ bền?
@@ -35,7 +35,7 @@ day-chuyen | 22 | 101 | phan-hach | Phản ứng dây chuyền | Nếu mỗi l�
 phan-hach-tong-hop | 22 | 102 | tong-hop | Vỡ ra và nhập lại | Vì sao cả hai đều toả năng lượng?
 mat-troi | 22 | 103 | tong-hop | Mặt Trời và Trái Đất | Mặt Trời lấy năng lượng từ đâu?
 than-da | 22 | 100 | phan-hach | Khối uranium cạnh đống than | Đống than nặng bao nhiêu thì ngang bằng?
-bia-22 | 22 | 98 | hut-khoi | Thám tử bên chiếc cân | Có thứ gì đã biến mất khỏi bàn cân?
+bia-22 | 22 | 99 | hut-khoi | Thám tử bên chiếc cân | Có thứ gì đã biến mất khỏi bàn cân?
 muoi-hat | 23 | 105 | tu-phat | Mười hạt nhân và một chiếc đồng hồ | Sau một chu kì chắc chắn còn đúng năm hạt không?
 tam-tram-hat | 23 | 107 | chu-ki | Tám trăm chấm sáng | Sau ba chu kì còn khoảng bao nhiêu chấm?
 song-lau | 23 | 105 | tu-phat | Bi đã sống qua hai chu kì | Bi có dễ phân rã hơn các bạn mới không?

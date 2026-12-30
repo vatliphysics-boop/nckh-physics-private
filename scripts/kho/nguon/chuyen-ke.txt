@@ -40,7 +40,7 @@ Cái tên trong cuốn tiểu thuyết
 ? Có phải cứ chia nhỏ mãi thì sẽ tìm ra hạt mới không?
 = Tới nay chưa thấy quark và electron có cấu tạo bên trong. Muốn trả lời phải có máy gia tốc mạnh hơn.
 
-22 B 100 hut-khoi
+22 B 99 hut-khoi
 Nhân viên phòng sáng chế
 @ 1905
 > Albert Einstein khi đó 26 tuổi, làm việc tại phòng cấp bằng sáng chế ở Bern. Chỉ trong một năm ông gửi đăng bốn bài báo lớn. Bài cuối, chỉ ba trang, có kết luận mà ngày nay ta viết là E = mc².

@@ -1,5 +1,5 @@
 /** Kế hoạch bài dạy bài 25. Bài tập về vật lí hạt nhân, 1 tiết. */
-import { daiPhim, giaoAn, mucDuDoan, mucNhanh, mucQuiz, phieuDanDo, phieuHocTap, phutPhim, table, TRO_LI, tuDanhGia } from "./khuon.mjs";
+import { daiGiang, daiPhim, giaoAn, mucDuDoan, mucNhanh, mucQuiz, phieuDanDo, phieuHocTap, phutPhim, table, TRO_LI, tuDanhGia } from "./khuon.mjs";
 
 export const meta = { file: "giao-an-bai-25-bai-tap-ve-vat-li-hat-nhan.docx", footer: "Kế hoạch bài dạy. Bài 25: Bài tập về vật lí hạt nhân", titleText: "Kế hoạch bài dạy bài 25: Bài tập về vật lí hạt nhân" };
 const BANG_25_1 = () => table([2.3, ...Array(8).fill(1.7)], [["t (s)", "0", "30", "60", "120", "180", "240", "300", "360"], ["H (Bq)", "151", "85", "55", "31", "22", "15", "11", "9"]], { size: 11.5, center: [0, 1, 2, 3, 4, 5, 6, 7, 8] });
@@ -36,7 +36,7 @@ export const bai = {
   hopTac: "Làm đúng vai trong nhóm và trong đội chơi; kiểm tra chéo, góp ý có căn cứ.",
   phamChat: ["Trung thực: giữ nguyên số liệu đo, kể cả điểm lệch khỏi đường lí thuyết (hoạt động 2.2).", "Chăm chỉ: tự xác định phần còn yếu và ôn theo kế hoạch (hoạt động 1.2, 3.2)."],
   hinh: ["Phim “Vụ án mẩu gỗ cổ”, dừng lại để hỏi", "Đồ thị từ số đo ở Bảng 25.1", "Bảng câu hỏi của trò chơi ôn tập"],
-  gv: ["Bài học số “Bài 25” trên web của đề tài; GV tạo link lớp ở mục Giáo viên và gửi HS qua Zalo.", `Trước giờ học: video “Vụ án mẩu gỗ cổ” (${daiPhim("B25")}, 4 câu hỏi nhúng); quiz ôn 6 câu, mỗi câu thuộc một bài trong chương.`, "Trong giờ học: Bảng 25.1 SGK dạng tệp để vẽ bằng Excel hoặc Google Sheets; trò chơi “Đấu trường hạt nhân” 15 câu; máy chiếu; PHT số 1.", "Sau giờ học: bài tập chiếu xạ, quiz phân nhánh ôn chương, phiếu phản tư.", TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: vẽ đồ thị trên lưới in sẵn trong PHT số 1; GV đọc câu hỏi trò chơi từ phụ lục."],
+  gv: ["Bài học số “Bài 25” trên web của đề tài; GV tạo link lớp ở mục Giáo viên và gửi HS qua Zalo.", `Trước giờ học: video “Vụ án mẩu gỗ cổ” (${daiPhim("B25")}, 4 câu hỏi nhúng); quiz ôn 6 câu, mỗi câu thuộc một bài trong chương.`, "Trong giờ học: Bảng 25.1 SGK dạng tệp để vẽ bằng Excel hoặc Google Sheets; trò chơi “Đấu trường hạt nhân” 15 câu; máy chiếu; PHT số 1.", `Sau giờ học: bài tập chiếu xạ, quiz phân nhánh ôn chương, phiếu phản tư; bài giảng có lời (${daiGiang("B25")}) để ôn lại, không bắt buộc.`, TRO_LI, "Dự phòng khi thiếu máy hoặc mất mạng: vẽ đồ thị trên lưới in sẵn trong PHT số 1; GV đọc câu hỏi trò chơi từ phụ lục."],
   hs: ["Hoàn thành Phiếu dặn dò trước khi đến lớp.", "SGK, thước, máy tính cầm tay; điện thoại hoặc máy tính, hai HS dùng chung một máy."],
   tiet: ["Số liệu đo và bài toán thực tiễn"],
   hoatDong: [
@@ -74,7 +74,7 @@ export const bai = {
       giao: "Chia 2–4 đội. Đội trả lời sai thì đội khác trả lời. Ưu tiên chủ đề lớp còn yếu.", lam: "Các đội luân phiên trả lời và giải thích trong 20 giây; 8–10 câu trong 10 phút.", baocao: "GV ghi lại ba câu nhiều đội trả lời sai; HS nêu vì sao sai.", hotro: "Đội trả lời đúng mà chưa giải thích được thì mời đội khác bổ sung.", nhanxet: "GV công bố điểm các đội, nhận xét cách phối hợp trong đội", ketluan: "GV giao nhiệm vụ sau giờ học." },
 
     { so: "3.1", ten: "Bài tập chiếu xạ và quiz ôn chương", phut: 13, pha: 3, loai: "Luyện tập, vận dụng", kt: "Quiz phân nhánh có phản hồi", sp: "Lời giải, điểm quiz, phần cần ôn",
-      muctieu: ["V2. Giải thích và tính được thời gian chiếu xạ khi nguồn đã yếu đi.", "N1. Củng cố kiến thức của chương."], noidung: ["HS làm bài tập (6 phút) và quiz phân nhánh ôn bốn bài (8 phút) trên web.", "(V2) Tháng 1/2022, chiếu xạ một xe thuốc đông y mất 150 phút. Trung tâm vẫn dùng nguồn ⁶⁰Co ấy, T = 5,3 năm. Tháng 6/2024 (sau 29 tháng), chiếu lượng thuốc như vậy mất bao nhiêu phút?"],
+      muctieu: ["V2. Giải thích và tính được thời gian chiếu xạ khi nguồn đã yếu đi.", "N1. Củng cố kiến thức của chương."], noidung: ["HS làm bài tập (6 phút) và quiz phân nhánh ôn bốn bài (7 phút) trên web.", "(V2) Tháng 1/2022, chiếu xạ một xe thuốc đông y mất 150 phút. Trung tâm vẫn dùng nguồn ⁶⁰Co ấy, T = 5,3 năm. Tháng 6/2024 (sau 29 tháng), chiếu lượng thuốc như vậy mất bao nhiêu phút?"],
       sanpham: ["Độ phóng xạ còn 2^(–29/63,6) ≈ 0,729 lần, thời gian chiếu 150 : 0,729 ≈ 206 phút. Kết quả quiz theo bốn bài."],
       giao: "GV giao nhiệm vụ cá nhân trên web cuối tiết.", lam: "HS giải bài, nhập đáp số; làm quiz, sai thì xem học liệu bù rồi làm câu thứ hai.", baocao: "GV xem bảng tổng hợp theo bốn bài.", ketluan: "Nguồn yếu đi thì phải chiếu lâu hơn để đạt cùng liều. GV giao bài ôn riêng theo nhóm lỗi." },
     { so: "3.2", ten: "Ghi sổ lỗi, phản tư và lập kế hoạch ôn tập", phut: 7, pha: 3, loai: "Vận dụng, tự đánh giá", pp: "Tự học có hướng dẫn, HS tự đánh giá", kt: "Ghi sổ lỗi, viết phản tư", sp: "Sổ lỗi, phiếu phản tư, kế hoạch ôn tập",

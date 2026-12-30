@@ -39,7 +39,7 @@
   },
   "B22": {
     "title": "Bài giảng bài 22: Năng lượng liên kết",
-    "seconds": 180.25,
+    "seconds": 181.5,
     "parts": [
       {
         "name": "Phản ứng hạt nhân",
@@ -51,23 +51,23 @@
       },
       {
         "name": "Năng lượng liên kết",
-        "at": 57.76
+        "at": 59.01
       },
       {
         "name": "Làm mẫu: helium-4",
-        "at": 78.9
+        "at": 80.15
       },
       {
         "name": "Hạt nhân nào bền hơn?",
-        "at": 103.23
+        "at": 104.48
       },
       {
         "name": "Đến lượt em",
-        "at": 129.92
+        "at": 131.17
       },
       {
         "name": "Chốt lại",
-        "at": 160.81
+        "at": 162.06
       }
     ]
   },
@@ -111,35 +111,35 @@
   },
   "B24": {
     "title": "Bài giảng bài 24: Công nghiệp hạt nhân",
-    "seconds": 150.96,
+    "seconds": 150.41,
     "parts": [
       {
         "name": "Nhà máy điện hạt nhân",
-        "at": 12.74
+        "at": 12.19
       },
       {
         "name": "Điều khiển lò",
-        "at": 30.85
+        "at": 30.3
       },
       {
         "name": "Được và mất",
-        "at": 45.46
+        "at": 44.91
       },
       {
         "name": "Y học hạt nhân",
-        "at": 67.59
+        "at": 67.04
       },
       {
         "name": "Thực phẩm và cây trồng",
-        "at": 87.21
+        "at": 86.66
       },
       {
         "name": "Đến lượt em",
-        "at": 104.41
+        "at": 103.86
       },
       {
         "name": "Chốt lại",
-        "at": 130.69
+        "at": 130.14
       }
     ]
   },

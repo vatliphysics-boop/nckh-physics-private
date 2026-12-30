@@ -8,7 +8,7 @@ const MU = "⁰¹²³⁴⁵⁶⁷⁸⁹", CHU = { A: "a", Z: "dét", X: "ích", 
 export function cachDoc(text) {
   let s = text.replace(/([a-zà-ỹ]+)-(\d{1,3})(m?)(?!\d|,\d)/giu, (_, ten, so, m) => `${ten} ${docKhoi(so, m)}${m ? " em" : ""}`);
   s = s.replace(/10(⁻?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_, am, mu) => `mười mũ ${am ? "trừ " : ""}${docSo(Number([...mu].map(c => MU.indexOf(c)).join("")))}`);
-  s = s.replace(/\bMeV\b/g, "mê-ga electron vôn").replace(/\bamu\b/g, "a-mu").replace(/\bBq\b/g, "becơren").replace(/%/g, " phần trăm");
+  s = s.replace(/\bMeV\b/g, "mê-ga electron vôn").replace(/\bamu\b/g, "a-mu").replace(/\bBq\b|\bbecquerel\b/g, "becơren").replace(/%/g, " phần trăm");
   s = s.replace(/(\d+),(\d+)/g, (_, a, b) => `${docSo(Number(a))} phẩy ${[...b].map(c => SO[Number(c)]).join(" ")}`).replace(/\d{1,3}(?: \d{3})+/g, x => docSo(Number(x.replace(/ /g, "")))).replace(/\d+/g, x => docSo(Number(x)));
   s = s.replace(/Δm|(?<![\p{L}])([AZXNHTEmcλαβγ])(?![\p{L}])/gu, x => CHU[x] ?? x);
   return s.replace(/·/g, " nhân ").replace(/ = /g, " bằng ").replace(/ – /g, " trừ ").replace(/ \+ /g, " cộng ").replace(/\s+/g, " ").trim();

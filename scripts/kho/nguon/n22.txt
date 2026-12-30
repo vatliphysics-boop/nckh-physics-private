@@ -118,7 +118,7 @@ B 99 hut-khoi
 - khối lượng hạt nhân lúc nóng và khối lượng lúc nguội
 = Δm = Z·m_p + (A – Z)·m_n – m_X, luôn dương.
 
-B 100 hut-khoi
+B 99 hut-khoi
 Trong hệ thức E = mc², c là
 + tốc độ ánh sáng trong chân không
 - nhiệt dung riêng của chất
