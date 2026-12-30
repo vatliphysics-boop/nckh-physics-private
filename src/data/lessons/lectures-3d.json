@@ -123,35 +123,35 @@
   },
   "B24": {
     "title": "Bài giảng 3D bài 24: Bay qua nhà máy điện hạt nhân",
-    "seconds": 138.22,
+    "seconds": 142.84,
     "parts": [
       {
         "name": "Lõi lò",
-        "at": 9.87
+        "at": 10.5
       },
       {
         "name": "Từ nhiệt tới điện",
-        "at": 35.91
+        "at": 39.33
       },
       {
         "name": "Đặt lên bàn cân",
-        "at": 53.45
+        "at": 56.49
       },
       {
         "name": "Máy PET trong bệnh viện",
-        "at": 66.22
+        "at": 69.69
       },
       {
         "name": "Trái cây đi xa",
-        "at": 84.9
+        "at": 88.64
       },
       {
         "name": "Đến lượt em",
-        "at": 98.88
+        "at": 102.61
       },
       {
         "name": "Chốt lại",
-        "at": 118.56
+        "at": 123.05
       }
     ]
   },

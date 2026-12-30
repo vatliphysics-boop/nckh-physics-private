@@ -7,7 +7,7 @@ export const dung = [
   /* 0. Bay tới nhà máy */
   K => {
     const { may, them } = K; them(datLien()); const n = them(nhaMay()), ro = them(robot()); ro.scale.setScalar(.3); K.chinh.shadow.camera.left = K.chinh.shadow.camera.bottom = -8; K.chinh.shadow.camera.right = K.chinh.shadow.camera.top = 8;
-    return { ve(s, T) { n.hoi.chay(T); const k = smooth(clamp(s.t / s.d)), e = out(s.k(1, .8)); ro.position.set(mix(-5.5, -3.7, e), mix(5.4, 3.55, e) + .06 * Math.sin(T * 2.2), 4.4); ro.rotation.y = .55; ro.dien(T, { noi: s.say("ro"), mat: "ngac", tay: s.who === "ro" ? "chi" : "thuong", ngo: [.25, -.2] }); may.luot([[-8.6, 6, 14.5], [-4.5, 1.6, 0], 34], [[-1.4, 4.4, 12.4], [.4, 1.5, 0], 34], k, T); },
+    return { ve(s, T) { n.hoi.chay(T); const k = smooth(clamp(s.t / s.d)), e = out(s.k(1, .8)); ro.position.set(mix(-5.5, -3.7, e), mix(5.4, 3.55, e) + .06 * Math.sin(T * 2.2), 4.4); ro.rotation.y = .55; ro.dien(T, { noi: s.say("ro"), mat: "ngac", tay: s.who === "ro" ? "chi" : "thuong", ngo: [.25, -.2] }); may.luot([[-10.4, 6, 15.4], [-6.7, 1.9, 0], 34], [[-1.4, 4.4, 12.4], [.4, 1.5, 0], 34], k, T); },
       chu(p, s) { tua(p, "Bài 24", ["Bay qua nhà máy", "điện hạt nhân"], s, 4.4, K.c); } };
   },
   /* 1. Lõi lò */
@@ -60,7 +60,7 @@ export const dung = [
   /* 7. Chốt lại */
   K => {
     const { may, them } = K; them(datLien()).dem(1); K.vien.intensity = .2; const n = them(nhaMay()), tp = them(thanhPho()), ro = them(robot()); tp.position.set(.5, 0, -7.4); tp.scale.setScalar(1.25); K.chinh.intensity = .7; K.chinh.color.set("#9db4ff"); K.s3.environmentIntensity = .3; ro.scale.setScalar(.36);
-    return { ve(s, T) { n.hoi.chay(T, .8); tp.sang(1); ro.position.set(3.1, 3.3 + .06 * Math.sin(T * 2.2), 5); ro.rotation.y = -.35; ro.dien(T, { noi: s.say("ro"), mat: s.who === "ro" ? "ngac" : "thuong", tay: s.who === "ro" ? "vay" : "thuong", ngo: [-.15, -.05] }); may.nhin([-4.8, 4.6, 16.8], [-5.8, 3, 0], 36, T); },
+    return { ve(s, T) { n.hoi.chay(T, .8); tp.sang(1); ro.position.set(-1.7, 4.7 + .06 * Math.sin(T * 2.2), 5); ro.rotation.y = -.35; ro.dien(T, { noi: s.say("ro"), mat: s.who === "ro" ? "ngac" : "thuong", tay: s.who === "ro" ? "vay" : "thuong", ngo: [-.15, -.05] }); may.nhin([-5.9, 4.6, 16.8], [-6.9, 3, 0], 36, T); },
       chu(p, s) { const x = 84; dong(p, "Phân hạch → nhiệt → hơi nước → tua-bin → máy phát → điện", x, 170, s.k(0, .5, .3), M.dat, K.c, { max: 620 }); dong(p, "Đồng vị phóng xạ giúp chẩn đoán bệnh, bảo quản thực phẩm", x, 290, s.k(1, .5, .3), M.la, K.c, { max: 620 }); dong(p, "Phải giữ an toàn và lo chất thải", x, 410, s.k(2, .5, .6), M.do, K.c, { max: 620 }); } };
   },
 ];
