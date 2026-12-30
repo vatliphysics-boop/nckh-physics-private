@@ -9,6 +9,13 @@ const loading = () => <p className={styles.loading}>Đang mở mô phỏng…</p
 const SIMS: Record<string, ComponentType> = {
   "hat-nhan-3d": dynamic(() => import("./Spin").then(m => m.Spin), { ssr: false, loading }),
   "nuclear_fission": dynamic(() => import("./Split").then(m => m.Split), { ssr: false, loading }),
+  "mo-hinh-nguyen-tu": dynamic(() => import("./Models").then(m => m.Models), { ssr: false, loading }),
+  "so-ban-kinh": dynamic(() => import("./Sizes").then(m => m.Sizes), { ssr: false, loading }),
+  "may-dem-geiger": dynamic(() => import("./Geiger").then(m => m.Geiger), { ssr: false, loading }),
+  "xuyen-qua": dynamic(() => import("./Penetrate").then(m => m.Penetrate), { ssr: false, loading }),
+  "buong-suong": dynamic(() => import("./Cloud").then(m => m.Cloud), { ssr: false, loading }),
+  "may-pet": dynamic(() => import("./Pet").then(m => m.Pet), { ssr: false, loading }),
+  "soi-moi-han": dynamic(() => import("./Weld").then(m => m.Weld), { ssr: false, loading }),
   "phong-to-nguyen-tu": dynamic(() => import("./Zoom").then(m => m.Zoom), { ssr: false, loading }),
   "tong-hop-hat-nhan": dynamic(() => import("./Fusion").then(m => m.Fusion), { ssr: false, loading }),
   "gieo-dong-xu": dynamic(() => import("./Toss").then(m => m.Toss), { ssr: false, loading }),

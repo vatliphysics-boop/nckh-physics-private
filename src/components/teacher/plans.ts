@@ -14,6 +14,8 @@ export const readable = (file: string) => file.replace("/giao-vien/", "/giao-vie
 export const GUIDE = "/giao-vien/huong-dan-su-dung-web.pdf";
 /** Một trang: muốn làm gì, bấm ở đâu, thấy gì là đúng. Dựng cùng cuốn hướng dẫn. */
 export const QUICK_GUIDE = "/giao-vien/bang-tra-nhanh.pdf";
+/** Phim hướng dẫn một phút, có lời nói và con trỏ chỉ từng nút. Dựng bằng scripts/huong-dan/phim. */
+export const GUIDE_FILM = "/giao-vien/huong-dan-nhanh";
 export const PROJECT_FILES: { title: string; about: string; file: string }[] = [
   { title: "Phương án thực nghiệm sư phạm toàn chương", about: "Thiết kế, lịch, tiêu chí đánh giá năng lực tự học, cách xử lí số liệu và các tình huống xấu nhất. Chỉ thực hiện khi giáo án đã được duyệt và nhà trường đồng ý.", file: "/giao-vien/phuong-an-thuc-nghiem-su-pham.docx" },
   { title: "Hướng dẫn dùng AI tạo sinh để tạo học liệu số", about: "Quy trình sáu bước, câu lệnh mẫu cho chín loại học liệu, bảng kiểm trước khi giao cho học sinh.", file: "/giao-vien/huong-dan-dung-ai-tao-hoc-lieu.docx" },

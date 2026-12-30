@@ -7,6 +7,14 @@
   "title": "Phóng to tới tận hạt nhân",
   "about": "Đoán xem: phóng to một nguyên tử bao nhiêu lần thì mới thấy hạt nhân?"
  },
+ "mo-hinh-nguyen-tu": {
+  "title": "Mô hình nguyên tử đổi thay qua bảy thời kì",
+  "about": "Vì sao người ta phải bỏ một mô hình đang dùng để dựng mô hình khác?"
+ },
+ "so-ban-kinh": {
+  "title": "So bán kính hai hạt nhân",
+  "about": "Số nucleon gấp 8 lần thì bán kính gấp mấy lần?"
+ },
  "nuclear_fission": {
   "title": "Một phân hạch, xem từng bước",
   "about": "Trước khi bấm: sau khi vỡ, tổng số nucleon thay đổi không?"
@@ -14,6 +22,10 @@
  "tong-hop-hat-nhan": {
   "title": "Tổng hợp hạt nhân: nóng bao nhiêu thì đủ?",
   "about": "Vì sao để nguội thì hai hạt nhân không chịu nhập vào nhau?"
+ },
+ "buong-suong": {
+  "title": "Tìm vết rẽ trong buồng sương",
+  "about": "Vì sao nhìn vết sương mà biết đã có phản ứng hạt nhân?"
  },
  "gieo-dong-xu": {
   "title": "Gieo 200 đồng xu, gieo 200 xúc xắc",
@@ -35,8 +47,24 @@
   "title": "Đứng đâu, bao lâu, che bằng gì?",
   "about": "Trong ba cách giữ an toàn, em nghĩ cách nào làm giảm liều nhiều nhất?"
  },
+ "may-dem-geiger": {
+  "title": "Máy đếm Geiger: đếm mãi không ra một số",
+  "about": "Đếm hai lần, không đổi gì cả, số xung có bằng nhau không?"
+ },
+ "xuyen-qua": {
+  "title": "Ba hộp bí ẩn: hộp nào phát tia gì?",
+  "about": "Chỉ có tờ giấy, tấm nhôm, tấm chì và máy đếm, làm sao gọi tên được ba tia?"
+ },
  "ong-thuoc": {
   "title": "Chọn ống thuốc cho bệnh viện",
   "about": "Vì sao không có một đồng vị nào hợp với mọi việc?"
+ },
+ "may-pet": {
+  "title": "Máy PET tìm khối u",
+  "about": "Một cặp photon bay ngược chiều nhau có đủ để biết khối u ở đâu không?"
+ },
+ "soi-moi-han": {
+  "title": "Soi mối hàn bằng tia γ",
+  "about": "Máy đếm đi qua chỗ thép bị rỗ thì số xung tăng hay giảm?"
  }
 }

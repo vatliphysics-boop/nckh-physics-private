@@ -270,3 +270,6 @@
 @media print { .brief a { display: none; } .brief li { grid-template-columns: 34mm minmax(0, 1fr); } }
 .bandInner .starts { max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 0; }
 .starts a:last-child { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.withFilm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 20px 40px; align-items: center; }
+.guideFilm { margin: 0; } .guideFilm video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 3px solid #fff; border-radius: 16px; background: #1a2148; } .guideFilm figcaption { margin-top: 8px; color: #fff; font-size: 1.0625rem; font-weight: 600; text-align: center; }
+@media (max-width: 860px) { .withFilm { grid-template-columns: minmax(0, 1fr); } .guideFilm { max-width: 480px; } }

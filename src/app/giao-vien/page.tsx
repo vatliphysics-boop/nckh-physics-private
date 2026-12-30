@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PublicShell } from "@/app/PublicShell";
 import { PrepareLesson } from "@/components/teacher/PrepareLesson";
-import { GUIDE, PROJECT_FILES, QUICK_GUIDE } from "@/components/teacher/plans";
+import { GUIDE, GUIDE_FILM, PROJECT_FILES, QUICK_GUIDE } from "@/components/teacher/plans";
 import { Art } from "@/components/lesson/Art";
 import type { ArtName } from "@/data/lessons/art";
 import styles from "@/components/teacher/teacher.module.css";
@@ -30,10 +30,12 @@ const TOOLS: { art: ArtName; name: string; about: string; href: string }[] = [
 
 export default function TeacherPage() {
   return <PublicShell>
-    <header className={styles.band}><div className={styles.bandInner}>
+    <header className={styles.band}><div className={`${styles.bandInner} ${styles.withFilm}`}><div>
       <h1>Dành cho giáo viên</h1>
       <p>Chọn bài, tải giáo án, gửi link cho lớp. Không cần tài khoản.</p>
       <p className={styles.starts}><a className={styles.start} href={GUIDE} target="_blank" rel="noreferrer">Mới dùng lần đầu? Mở cuốn hướng dẫn có hình từng bước</a><a href={QUICK_GUIDE} target="_blank" rel="noreferrer">Bảng tra nhanh, một trang</a></p>
+      </div>
+      <figure className={styles.guideFilm}><video controls playsInline preload="none" poster={`${GUIDE_FILM}.webp`} src={`${GUIDE_FILM}.mp4`} width={1280} height={720} aria-label="Phim hướng dẫn một phút"><track kind="captions" srcLang="vi" label="Tiếng Việt" src={`${GUIDE_FILM}.vi.vtt`} /></video><figcaption>Xem một phút là dùng được</figcaption></figure>
     </div></header>
     <div className={styles.wrap}>
       <section className={styles.section} aria-labelledby="tl"><h2 id="tl">Chuẩn bị một bài</h2><p className={styles.note}>Chọn bài, rồi làm lần lượt bốn việc bên dưới.</p><PrepareLesson /></section>

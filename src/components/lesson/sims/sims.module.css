@@ -127,3 +127,4 @@
   .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .tabs button { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { .bars li { animation: none; } .elements li { transition: none; } }
+.cell { min-width: 64px; min-height: 40px; padding: 4px 10px; border: 2px solid var(--border); border-radius: 10px; background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; } .cell:hover { border-color: var(--text-primary); } .cell[aria-pressed="true"] { border-color: var(--text-primary); background: var(--gamma-soft); }

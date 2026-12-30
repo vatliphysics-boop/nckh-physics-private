@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import names from "@/data/kho/mo-phong.json";
-import { c14Age, c14Left, FISSION, NUCLEI, radiusFm, doseOf, doseRate, fusionsPerSecond, halfTurns, RATE_1M, rayBetween, reactivity, SHIELDS, TOSS, tossOnce, tubeLeft, TUBES, URANIUM_CHAIN } from "@/lib/library/sims";
+import { BARRIERS, gmMean, gmShare, petEnds, petLine, poisson, weldPass, c14Age, c14Left, FISSION, NUCLEI, radiusFm, doseOf, doseRate, fusionsPerSecond, halfTurns, RATE_1M, rayBetween, reactivity, SHIELDS, TOSS, tossOnce, tubeLeft, TUBES, URANIUM_CHAIN } from "@/lib/library/sims";
 
 const near = (a: number, b: number, share = .02) => assert.ok(Math.abs(a - b) <= Math.abs(b) * share, `${a} khác ${b}`);
 const random = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
@@ -12,6 +12,19 @@ test("the fission example keeps both sums and the nuclei to count are written co
   assert.equal(target.a + 1, middle.a); assert.equal(light.a + heavy.a + free, middle.a); assert.equal(light.z + heavy.z, middle.z); assert.equal(target.z, middle.z);
   assert.deepEqual(NUCLEI.map(x => [x.id, x.a - x.z]), [["He4", 2], ["C12", 6], ["C14", 8], ["U235", 143], ["U238", 146]]); for (const x of NUCLEI) assert.ok(x.id === `${x.kh}${x.a}` && x.name.endsWith(String(x.a)));
   near(radiusFm(27), 3.6); near(radiusFm(238), 7.44);
+});
+test("a Geiger tube sees a small, falling share of the source and its counts scatter like a Poisson variable", () => {
+  near(gmShare(0), .5); near(gmShare(10), .25 / 100, .02); near(gmMean(0, 5, 60), 24); assert.ok(gmShare(4) / gmShare(8) > 3.7 && gmShare(4) / gmShare(8) < 4.1);
+  for (const mean of [4, 24, 200]) { const next = random(mean + 3), list = Array.from({ length: 6000 }, () => poisson(mean, next)), m = list.reduce((a, b) => a + b) / list.length, v = list.reduce((a, b) => a + (b - m) ** 2, 0) / list.length; near(m, mean, .05); near(v, mean, .12); assert.ok(list.every(n => Number.isInteger(n) && n >= 0)); }
+});
+test("each hidden source can be told apart by paper, aluminium and lead", () => {
+  const pass = Object.fromEntries(BARRIERS.map(b => [b.id, b.pass]));
+  assert.equal(pass.giay["α"], 0); assert.ok(pass.giay["β⁻"] > .9); assert.equal(pass.nhom["β⁻"], 0); assert.ok(pass.nhom["γ"] > .85); assert.ok(pass.chi["γ"] > .08 && pass.chi["γ"] < .15);
+});
+test("PET lines cross the ring at two opposite points and pass close to the tumour; a hollow weld lets more rays through", () => {
+  const next = random(9), spot: [number, number] = [.24, -.16];
+  for (let i = 0; i < 300; i++) { const line = petLine(spot, next), [a, b] = petEnds(line); near(Math.hypot(...a), 1, 1e-9); near(Math.hypot(...b), 1, 1e-9); const away = Math.abs((spot[0] - a[0]) * Math.sin(line.angle) - (spot[1] - a[1]) * Math.cos(line.angle)); assert.ok(away < .12, String(away)); }
+  assert.ok(weldPass(.5, .5) / weldPass(0, .5) > 1.4); near(weldPass(0, .9), 2 ** (-2 / 1.3));
 });
 test("tossing follows its chance and never brings a decayed item back", () => {
   near(halfTurns(TOSS.xu.chance), 1); near(halfTurns(TOSS.xucxac.chance), 3.8);
