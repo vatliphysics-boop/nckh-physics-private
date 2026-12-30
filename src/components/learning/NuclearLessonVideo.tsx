@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { NUCLEAR_VIDEO_METADATA, nuclearVideoUrl, type NuclearLabLesson } from "@/lib/nuclear-lab-lessons";
+import { LECTURES, nuclearVideoUrl, type NuclearLabLesson } from "@/lib/nuclear-lab-lessons";
 import styles from "./NuclearLessonVideo.module.css";
 
 const subscribe = () => () => {};
@@ -15,7 +15,7 @@ export function NuclearLessonVideo({ lesson }: { lesson: NuclearLabLesson }) {
   const activate = useRef<HTMLButtonElement>(null);
   const src = nuclearVideoUrl(lesson.code);
   const ready = useSyncExternalStore(subscribe, clientReady, serverReady);
-  const seconds = Math.round(NUCLEAR_VIDEO_METADATA[lesson.code].durationSeconds);
+  const seconds = Math.round(LECTURES[lesson.code].seconds);
   const duration = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export function NuclearLessonVideo({ lesson }: { lesson: NuclearLabLesson }) {
       ) : (
         <>
           <video ref={video} controls playsInline preload="metadata" aria-label={`Video ${lesson.code} · ${lesson.title}`}
-            poster={src.replace(/\.mp4$/, ".jpg")} src={src} onError={() => setFailed(true)}>
+            poster={src.replace(/\.mp4$/, ".webp")} src={src} onError={() => setFailed(true)}>
             <track kind="captions" srcLang="vi" label="Tiếng Việt" src={src.replace(/\.mp4$/, ".vi.vtt")} />
             Trình duyệt chưa hỗ trợ video. <a href={src}>Mở tệp MP4</a>.
           </video>

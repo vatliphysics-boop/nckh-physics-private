@@ -56,7 +56,7 @@ try {
     await rename(join(destination, `${file}.next`), join(destination, file));
     replaced.push(file);
   }
-  await writeFile(join(root, "src/data/nuclear-video-metadata.json"), JSON.stringify(metadata, null, 2) + "\n");
+  await writeFile(join(root, "scripts/nuclear-videos/metadata-cu.json"), JSON.stringify(metadata, null, 2) + "\n");
 } catch (error) {
   for (const file of replaced) await copyFile(join(backup, file), join(destination, file));
   throw error;

@@ -1,0 +1,180 @@
+{
+  "B21": {
+    "title": "Bài giảng bài 21: Cấu trúc hạt nhân",
+    "seconds": 139.34,
+    "parts": [
+      {
+        "name": "Thí nghiệm nói gì?",
+        "at": 12.4
+      },
+      {
+        "name": "Hạt nhân gồm gì?",
+        "at": 35.84
+      },
+      {
+        "name": "Đọc kí hiệu hạt nhân",
+        "at": 52.08
+      },
+      {
+        "name": "Làm mẫu: uranium-235",
+        "at": 64.3
+      },
+      {
+        "name": "Hạt nhân lớn cỡ nào?",
+        "at": 71.96
+      },
+      {
+        "name": "Đồng vị",
+        "at": 94.02
+      },
+      {
+        "name": "Đến lượt em",
+        "at": 104.02
+      },
+      {
+        "name": "Chốt lại",
+        "at": 121.24
+      }
+    ]
+  },
+  "B22": {
+    "title": "Bài giảng bài 22: Năng lượng liên kết",
+    "seconds": 149.98,
+    "parts": [
+      {
+        "name": "Phản ứng hạt nhân",
+        "at": 12.22
+      },
+      {
+        "name": "Độ hụt khối",
+        "at": 33.98
+      },
+      {
+        "name": "Năng lượng liên kết",
+        "at": 50.82
+      },
+      {
+        "name": "Làm mẫu: helium-4",
+        "at": 69.94
+      },
+      {
+        "name": "Hạt nhân nào bền hơn?",
+        "at": 84.98
+      },
+      {
+        "name": "Đến lượt em",
+        "at": 106.74
+      },
+      {
+        "name": "Chốt lại",
+        "at": 130.26
+      }
+    ]
+  },
+  "B23": {
+    "title": "Bài giảng bài 23: Hiện tượng phóng xạ",
+    "seconds": 142.76,
+    "parts": [
+      {
+        "name": "Tự phát và ngẫu nhiên",
+        "at": 9.46
+      },
+      {
+        "name": "Ba loại tia",
+        "at": 28.16
+      },
+      {
+        "name": "Chu kì bán rã",
+        "at": 44.76
+      },
+      {
+        "name": "Độ phóng xạ",
+        "at": 63.88
+      },
+      {
+        "name": "Làm mẫu: phosphorus-32",
+        "at": 79.04
+      },
+      {
+        "name": "Giữ an toàn",
+        "at": 92.82
+      },
+      {
+        "name": "Đến lượt em",
+        "at": 102.82
+      },
+      {
+        "name": "Chốt lại",
+        "at": 123.7
+      }
+    ]
+  },
+  "B24": {
+    "title": "Bài giảng bài 24: Công nghiệp hạt nhân",
+    "seconds": 140.5,
+    "parts": [
+      {
+        "name": "Nhà máy điện hạt nhân",
+        "at": 10.84
+      },
+      {
+        "name": "Điều khiển lò",
+        "at": 28.22
+      },
+      {
+        "name": "Được và mất",
+        "at": 42.36
+      },
+      {
+        "name": "Y học hạt nhân",
+        "at": 61.84
+      },
+      {
+        "name": "Thực phẩm và cây trồng",
+        "at": 80.42
+      },
+      {
+        "name": "Đến lượt em",
+        "at": 97.26
+      },
+      {
+        "name": "Chốt lại",
+        "at": 120.72
+      }
+    ]
+  },
+  "B25": {
+    "title": "Bài giảng bài 25: Bài tập hạt nhân",
+    "seconds": 130.48,
+    "parts": [
+      {
+        "name": "Ba bước cho mọi bài",
+        "at": 12.76
+      },
+      {
+        "name": "Dạng 1: tìm hạt còn thiếu",
+        "at": 22.4
+      },
+      {
+        "name": "Dạng 2: phần còn lại",
+        "at": 41.16
+      },
+      {
+        "name": "Dạng 3: tuổi cổ vật",
+        "at": 64.84
+      },
+      {
+        "name": "Lỗi hay gặp",
+        "at": 80.78
+      },
+      {
+        "name": "Đến lượt em",
+        "at": 93.42
+      },
+      {
+        "name": "Chốt lại",
+        "at": 115.92
+      }
+    ]
+  }
+}

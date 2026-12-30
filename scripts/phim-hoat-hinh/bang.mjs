@@ -49,7 +49,7 @@ const cau = ([text, cx = "chi", o = {}]) => { const say = o.say ?? cachDoc(text)
 export function baiGiang({ code, bai, ten, nen = NEN.troi, muc }) {
   const so = muc.filter(m => m.ten).length; let dem = 0;
   return {
-    code, title: `Bài giảng ${bai.toLowerCase()}: ${ten}`, kho: "bai-giang", nen, poster: [0, "ten", 2.4],
+    code, title: `Bài giảng ${bai.toLowerCase()}: ${ten}`, kho: "bai-giang", nen, poster: [0, "ten", 2.4], muc: muc.map(m => m.ten),
     scenes: muc.map((m, i) => {
       const thu = m.ten ? ++dem : dem;
       return {

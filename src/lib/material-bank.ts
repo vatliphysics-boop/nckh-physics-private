@@ -1,7 +1,7 @@
 import questionImages from "@/data/question-images.json";
 import { SUPPLEMENTARY_NUCLEAR_MATERIALS } from "./nuclear-learning-content";
 import { EXTENDED_NUCLEAR_MATERIALS } from "./extended-nuclear-materials";
-import { NUCLEAR_LAB_LESSONS, NUCLEAR_VIDEO_METADATA, nuclearLabUrl, nuclearVideoUrl } from "./nuclear-lab-lessons";
+import { LECTURES, NUCLEAR_LAB_LESSONS, nuclearLabUrl, nuclearVideoUrl } from "./nuclear-lab-lessons";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export type MaterialType =
@@ -86,7 +86,7 @@ export const CANONICAL_SYSTEM_MATERIALS: MaterialItem[] = [
       description: lesson.videoTask,
       material_type: "lecture_video",
       content_url: nuclearVideoUrl(lesson.code),
-      metadata: { language: "vi", recommendedPhase: "before_class", mimeType: "video/mp4", durationMinutes: Math.round(NUCLEAR_VIDEO_METADATA[lesson.code].durationSeconds / 60 * 100) / 100 },
+      metadata: { language: "vi", recommendedPhase: "before_class", mimeType: "video/mp4", durationMinutes: Math.round(LECTURES[lesson.code].seconds / 60 * 100) / 100 },
     }, {
       ...common,
       id: `system-nucleus-model-${lesson.code.toLowerCase()}`,

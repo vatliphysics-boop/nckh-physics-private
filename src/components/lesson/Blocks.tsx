@@ -477,7 +477,14 @@ export function ActivityBlock({ block, work, code }: Props<"activity">) {
   </div>;
 }
 export function ClipBlock({ block, code }: { block: BlockOf<"clip">; code: LessonCode }) {
-  return <><div className={styles.cinema}><video controls playsInline preload="none" poster={block.poster} src={block.src} aria-label={block.title}>
+  const video = useRef<HTMLVideoElement>(null), [part, setPart] = useState(-1);
+  const goTo = (at: number) => { if (!video.current) return; video.current.currentTime = at; video.current.play().catch(() => {}); };
+  return <><div className={styles.cinema}><video ref={video} controls playsInline preload="none" poster={block.poster} aria-label={block.title}
+    onTimeUpdate={event => { const now = event.currentTarget.currentTime + .05; setPart(block.parts.reduce((last, p, i) => p.at <= now ? i : last, -1)); }}>
+    <source src={block.src} media="(min-width: 701px)" type="video/mp4" />
+    <source src={block.light} type="video/mp4" />
     <track kind="captions" srcLang="vi" label="Tiếng Việt" src={block.captions} />
-  </video></div><LessonKeyPoints code={code} /></>;
+  </video></div>
+  <ol className={styles.parts} aria-label="Các phần của bài giảng">{block.parts.map((p, i) => <li key={p.at}><button type="button" aria-current={i === part ? "true" : undefined} onClick={() => goTo(p.at)}><small>{clock(p.at)}</small> {p.name}</button></li>)}</ol>
+  <LessonKeyPoints code={code} /></>;
 }
