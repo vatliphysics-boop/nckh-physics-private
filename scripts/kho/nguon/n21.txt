@@ -550,3 +550,168 @@ Dãy nào xếp đúng theo khối lượng tăng dần?
 - Electron, hạt α, proton, hạt nhân vàng
 - Hạt α, electron, hạt nhân vàng, proton
 = Khối lượng theo amu khoảng 0,0005; 1; 4 và 197.
+
+B 94 cau-tao
+Muốn biết số neutron của hạt nhân X trong hình, ta phải
+~ hinh ki-hieu
++ lấy A trừ Z
+- lấy Z trừ A
+- cộng A với Z
+- đọc thẳng số Z
+= A là tổng số proton và neutron, Z là số proton.
+
+H 95 dong-vi
+Hai hạt nhân trong hình đều có 6 proton nhưng số neutron khác nhau. Chúng là
+~ hinh dong-vi
++ hai đồng vị của carbon
+- hai nguyên tố khác nhau
+- hai ion của cùng một nguyên tử
+- hạt nhân mẹ và hạt nhân con
+= Số proton giống nhau nên cùng nguyên tố.
+
+V 94 kich-thuoc
+Tính bán kính hạt nhân ²³⁸₉₂U theo R = 1,2·A^(1/3) fm. So với số ghi ở Bảng 21.1 trong hình, kết quả
+~ hinh urani-bang
++ lớn hơn khoảng 1,5 fm
+- nhỏ hơn khoảng 1,5 fm
+- lớn hơn khoảng 15 fm
+- đúng bằng 5,9 fm
+= R = 1,2 × 6,2 ≈ 7,4 fm. Công thức chỉ là gần đúng, mỗi cách đo bán kính cho một giá trị hơi khác.
+
+H 95 dong-vi
+Trong máy khối phổ, các ion cùng điện tích, cùng tốc độ bay qua một từ trường. Ion lệch ít nhất là ion
++ nặng nhất
+- nhẹ nhất
+- có nhiều electron nhất
+- có màu đậm nhất
+= Lực từ như nhau, hạt càng nặng càng khó đổi hướng.
+
+V 95 dong-vi
+Từ hai đồng vị ¹H, ²H và ba đồng vị ¹⁶O, ¹⁷O, ¹⁸O có thể tạo ra bao nhiêu loại phân tử nước khác nhau?
++ 9 loại
+- 3 loại
+- 5 loại
+- 6 loại
+= Phần hydrogen có 3 cách chọn (¹H¹H, ¹H²H, ²H²H), phần oxygen có 3 cách: 3 × 3 = 9.
+
+H 95 dong-vi
+Một phân tử khí Cl₂ nặng 72 amu. Nó gồm
++ một ³⁵Cl và một ³⁷Cl
+- hai nguyên tử ³⁵Cl
+- hai nguyên tử ³⁷Cl
+- hai nguyên tử ³⁶Cl
+= 35 + 37 = 72. Chlorine-36 là đồng vị phóng xạ rất hiếm.
+
+V 95 dong-vi
+Chlorine có 75% ³⁵Cl và 25% ³⁷Cl. Lấy ngẫu nhiên một phân tử Cl₂, khả năng cả hai nguyên tử đều là ³⁵Cl khoảng
++ 56%
+- 25%
+- 38%
+- 75%
+= 0,75 × 0,75 ≈ 0,56.
+
+V 92 tan-xa
+Nếu hạt nhân vàng chỉ nhẹ như hạt α thì trong thí nghiệm tán xạ
++ hạt α khó bật ngược trở lại
+- mọi hạt α đều bật ngược lại
+- hạt α không còn bị đẩy nữa
+- kết quả vẫn không có gì khác
+= Hạt nhân nhẹ sẽ bị đẩy văng đi, giống viên bi đứng yên bị viên bi khác húc. Có hạt bật ngược chứng tỏ hạt nhân vàng rất nặng so với hạt α.
+
+V 92 tan-xa
+Thay chùm hạt α bằng chùm proton có cùng tốc độ. Khi đi qua cùng một chỗ gần hạt nhân vàng, proton
++ lệch nhiều hơn hạt α
+- lệch ít hơn hạt α
+- lệch bằng hạt α
+- bị hút vào hạt nhân
+= Lực đẩy lên proton chỉ bằng một nửa, nhưng proton nhẹ hơn 4 lần nên đổi hướng nhiều hơn.
+
+B 92 kich-thuoc
+Khoảng giữa hạt nhân và các electron trong nguyên tử chứa
++ khoảng trống
+- không khí rất loãng
+- các neutron tự do
+- một lớp chất lỏng
+= Không khí cũng gồm các nguyên tử nên không thể nằm bên trong nguyên tử.
+
+H 93 cau-tao
+Trong nguyên tử hydrogen thường, proton chiếm khoảng bao nhiêu phần trăm khối lượng?
++ 99,95%
+- 50%
+- 90%
+- 99%
+= Electron nhẹ hơn proton khoảng 1 840 lần, chỉ chiếm chừng 0,05%.
+
+H 93 cau-tao
+Một mol neutron (6,02·10²³ hạt) nặng khoảng
++ 1 g
+- 1 kg
+- 1 mg
+- 1 amu
+= Neutron nặng khoảng 1 amu, mà 6,02·10²³ amu đúng bằng 1 g.
+
+B 94 cau-tao
+Hạt nhân nào không có neutron?
++ ¹₁H
+- ²₁H
+- ³₂He
+- ⁴₂He
+= Hạt nhân hydrogen thường chỉ gồm một proton.
+
+H 95 dong-vi
+Nguyên tố technetium không có đồng vị bền nào. Điều đó nghĩa là
++ mọi hạt nhân technetium đều phóng xạ
+- technetium không có hạt nhân
+- technetium chỉ có đúng một đồng vị
+- technetium không tạo được hợp chất
+= Technetium có nhiều đồng vị, đồng vị nào cũng tự phân rã.
+
+H 94 cau-tao
+Đồ thị cho số neutron N theo số proton Z của các hạt nhân bền. Điểm có Z = 50 ứng với hạt nhân nào?
+~ do số proton Z 0..90/10 | số neutron N 0..140/10 | hạt nhân bền: p 0:0 8:8 20:20 26:30 38:50 50:70 79:118 82:126 | N = Z: p 0:0 90:90
++ ¹²⁰₅₀Sn
+- ¹⁰⁰₅₀Sn
+- ¹⁵⁰₅₀Sn
+- ⁷⁰₅₀Sn
+= Đọc được N = 70 nên A = 50 + 70 = 120.
+
+H 93 cau-tao
+Hạt nhân ¹⁴₆C có cùng số neutron với hạt nhân nào?
++ ¹⁶₈O
+- ¹⁴₇N
+- ¹²₆C
+- ¹³₆C
+= ¹⁴₆C có 8 neutron, ¹⁶₈O cũng có 8 neutron.
+
+H 91 mo-hinh
+Việc tìm ra electron và việc tìm ra hạt nhân cùng cho thấy
++ nguyên tử có cấu tạo bên trong
+- nguyên tử là hạt nhỏ nhất
+- nguyên tử luôn mang điện dương
+- mọi nguyên tử đều giống nhau
+= Trước năm 1897, nhiều người còn coi nguyên tử là hạt không chia được.
+
+V 94 kich-thuoc
+Hạt α vài MeV cho thấy có hạt nhân nhưng không cho biết bên trong hạt nhân có gì. Muốn nhìn được chi tiết nhỏ hơn, người ta dùng
++ các hạt có năng lượng lớn hơn nhiều
+- lá kim loại dày hơn nhiều lần
+- kính hiển vi quang học tốt hơn
+- nguồn phóng xạ có chu kì dài hơn
+= Hạt có năng lượng càng lớn thì tới càng gần, dò được chi tiết càng nhỏ. Vì vậy mới cần máy gia tốc.
+
+V 94 cau-tao
+Quark up mang điện tích +2e/3, quark down mang điện tích –e/3. Proton gồm
++ hai quark up, một quark down
+- một quark up, hai quark down
+- ba quark up
+- ba quark down
+= 2/3 + 2/3 – 1/3 = 1. Neutron gồm một quark up, hai quark down nên có điện tích bằng 0.
+
+B 91 tan-xa
+Dấu hỏi nằm phía sau lá vàng. Theo kết quả thí nghiệm, ở đó thấy
+~ hinh la-vang
++ rất nhiều hạt α
+- không có hạt α nào
+- toàn hạt nhân vàng
+- toàn neutron
+= Phần lớn hạt α đi qua lá vàng gần như không lệch hướng.

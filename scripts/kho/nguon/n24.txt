@@ -473,3 +473,119 @@ Mỗi kilôoát giờ điện hạt nhân thay cho điện than giúp giảm kho
 - 24 tấn CO₂
 - 240 tấn CO₂
 = 250 × 12 × 0,80 = 2 400 kg.
+
+B 114 nha-may
+Cột trắng bốc lên từ tháp trong hình là
+~ hinh thap-lam-mat
++ hơi nước ngưng tụ
+- khói do đốt uranium
+- khí phóng xạ của lò
+- khí CO₂ thải ra
+= Tháp làm mát cho nước bay hơi để lấy bớt nhiệt. Phân hạch không sinh ra khói.
+
+H 118 sinh-hoc
+Trái xoài đi ra khỏi buồng chiếu tia γ thì
+~ hinh trai-cay
++ không phát tia phóng xạ
+- phát tia γ trong vài giờ
+- phát tia γ suốt vài năm
+- phải để nguội mới an toàn
+= Tia γ chỉ đi qua trái xoài, không biến nó thành chất phóng xạ.
+
+H 116 y-hoc
+Máy trong hình ghi được ảnh quả tim nhờ tia nào phát ra từ thuốc?
+~ hinh chup-tim
++ Tia γ
+- Tia α
+- Tia β⁻
+- Tia hồng ngoại
+= Chỉ tia γ mới đi qua được mô và ra tới máy ở bên ngoài.
+
+H 116 y-hoc
+Vì sao trong hình thuốc tập trung ở cổ chứ không ở tay hay chân?
+~ hinh tuyen-giap
++ Tuyến giáp thu lấy iodine
+- Cổ là nơi tiêm thuốc vào
+- Iodine nặng nên bị giữ lại
+- Máu không chảy xuống dưới
+= Tuyến giáp cần iodine để tạo hormone, không phân biệt được iodine thường và iodine-131.
+
+V 115 nha-may
+Trong nhiều lò phản ứng, nước vừa tải nhiệt vừa làm chậm neutron. Nếu lò mất nước thì phản ứng dây chuyền
++ yếu đi vì neutron không được làm chậm
+- mạnh lên vì không còn gì cản neutron
+- vẫn giữ nguyên như khi có đủ nước
+- chuyển sang phản ứng tổng hợp hạt nhân
+= Đây là một đặc điểm an toàn. Tuy vậy nhiên liệu vẫn nóng do các mảnh phân hạch, nên vẫn phải bơm nước vào làm mát.
+
+V 114 nha-may
+Áp suất không khí trong vòm bảo vệ được giữ thấp hơn bên ngoài một chút, để
++ có khe hở thì khí chỉ lọt vào, không lọt ra
+- nhân viên bên trong hít thở dễ dàng hơn
+- nước trong lò sôi ở nhiệt độ thấp hơn
+- vòm nhẹ bớt nên đỡ đè nặng lên nền đất
+= Không khí luôn đi từ nơi áp suất cao sang nơi áp suất thấp.
+
+B 117 y-hoc
+“Dao gamma” dùng trong bệnh viện là
++ nhiều chùm tia γ cùng chiếu vào một điểm
+- con dao mổ được khử trùng bằng tia γ
+- con dao có lưỡi làm bằng kim loại phóng xạ
+- máy chụp cho thấy hình của các con dao
+= Mỗi chùm đều yếu, chỉ chỗ chúng gặp nhau mới nhận đủ liều để diệt khối u.
+
+V 117 y-hoc
+Đặt những hạt phóng xạ nhỏ ngay trong khối u có lợi vì
++ ra xa vài xentimét liều đã giảm rất nhiều
+- hạt phóng xạ càng gần khối u càng lâu hết
+- khối u hút hết tia nên không cần tính liều
+- hạt phóng xạ chỉ phát tia khi gặp tế bào bệnh
+= Liều giảm theo bình phương khoảng cách nên mô lành ở xa nhận rất ít.
+
+H 116 y-hoc
+Máy PET thường ghép chung với máy chụp cắt lớp, vì
++ một máy cho biết hoạt động, một máy cho biết vị trí
+- hai máy dùng chung một nguồn phóng xạ cho đỡ tốn
+- máy chụp cắt lớp làm thuốc phóng xạ mau hết hơn
+- máy PET không chạy được nếu đứng riêng một mình
+= Ghép hai hình lại, bác sĩ biết chỗ bất thường nằm chính xác ở đâu.
+
+V 116 y-hoc
+Trước khi chụp PET bằng thuốc FDG, người bệnh phải nhịn ăn vài giờ, vì
++ đường trong máu sẽ tranh chỗ với thuốc
+- thức ăn làm fluorine-18 phân rã nhanh hơn
+- thức ăn trong dạ dày chặn hết tia γ lại
+- máy PET không chịu được mùi thức ăn
+= FDG là một loại đường. Máu có nhiều đường thì tế bào ung thư hấp thụ ít thuốc hơn, hình kém rõ.
+
+V 117 cong-nghiep
+Hai bên một thùng sữa kín đặt nguồn γ và máy đếm ở cùng độ cao. Khi rót sữa, số đếm bỗng giảm mạnh lúc
++ mực sữa vừa dâng tới ngang nguồn
+- sữa vừa chạm tới đáy của thùng
+- thùng đã đầy sữa được một giờ
+- máy rót vừa mới được bật lên
+= Sữa cản tia nhiều hơn không khí. Nhờ vậy biết mực sữa mà không phải mở thùng.
+
+V 114 nha-may
+Nhà máy điện 1 200 MW chạy 90% thời gian trong năm (8 760 giờ). Mỗi năm nhà máy phát khoảng
++ 9,5 tỉ kWh
+- 0,95 tỉ kWh
+- 10,5 triệu kWh
+- 95 tỉ kWh
+= 1,2·10⁶ kW × 8 760 h × 0,90 ≈ 9,5·10⁹ kWh.
+
+B 114 nha-may
+Một viên nhiên liệu nhỏ bằng đầu ngón tay cho năng lượng bằng khoảng
++ một tấn than
+- một thìa than
+- một kilôgam than
+- một nghìn tấn than
+= Viên nặng chừng 7 g, chỉ vài phần trăm là uranium-235.
+
+V 117 sinh-hoc
+Thí nghiệm theo dõi phân bón kéo dài 50 ngày. Phosphorus-32 có chu kì 14 ngày, phosphorus-33 có chu kì 25 ngày. Chọn phosphorus-33 vì cuối đợt
++ còn 25% để đo, thay vì khoảng 8%
+- còn 50% để đo, thay vì khoảng 25%
+- còn 8% để đo, thay vì khoảng 25%
+- cả hai đều hết, chọn loại nào cũng được
+= 50 ngày là 2 chu kì của phosphorus-33 và khoảng 3,6 chu kì của phosphorus-32.

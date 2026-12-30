@@ -603,3 +603,188 @@ Năng lượng liên kết của ³₁H là 8,48 MeV, của ³₂He chỉ là 7,
 - có nhiều neutron hơn
 - không có lực hạt nhân
 = Cùng có ba nucleon, nhưng ³₂He mất thêm năng lượng để thắng lực đẩy giữa hai proton.
+
+B 97 phan-ung
+Hạt nhân ở chỗ dấu hỏi trong hình là
+~ hinh can-bang-n14
++ ¹⁷₈O
+- ¹⁶₈O
+- ¹⁸₈O
+- ¹⁷₉F
+= Số khối: 4 + 14 – 1 = 17. Số proton: 2 + 7 – 1 = 8.
+
+H 101 phan-hach
+Trong hình, một neutron bắn vào ²³⁵₉₂U, ba neutron bay ra, mảnh màu tím là ¹⁴¹₅₆Ba. Chỗ dấu hỏi là
+~ hinh phan-hach
++ ⁹²₃₆Kr
+- ⁹²₃₈Sr
+- ⁹⁴₃₆Kr
+- ⁹⁵₃₆Kr
+= A = 1 + 235 – 141 – 3 = 92; Z = 92 – 56 = 36.
+
+H 97 phan-ung
+Nửa bên trái và nửa bên phải của hình khác nhau ở chỗ
+~ hinh hoa-hoc-hat-nhan
++ bên phải hạt nhân bị biến đổi
+- bên phải chỉ có electron bị đổi
+- bên trái sinh ra nguyên tố mới
+- bên trái không có phản ứng nào
+= Phản ứng hoá học chỉ sắp xếp lại các nguyên tử, hạt nhân giữ nguyên.
+
+H 99 hut-khoi
+Đĩa cân bên trái hạ xuống. Hình này muốn nói
+~ hinh do-hut-khoi
++ các nucleon rời nặng hơn hạt nhân
+- hạt nhân có thêm vài nucleon
+- cân đã bị hỏng một bên
+- proton nặng hơn neutron
+= Phần chênh lệch là độ hụt khối. Cân thật không đủ nhạy để thấy, hình chỉ để minh hoạ.
+
+H 98 lien-ket
+Muốn kéo rời bốn nucleon như trong hình, ta phải
+~ hinh tach-hat-nhan
++ cung cấp năng lượng
+- lấy bớt năng lượng ra
+- làm lạnh hạt nhân
+- thêm một neutron
+= Năng lượng phải cung cấp ít nhất bằng năng lượng liên kết, với helium là 28,3 MeV.
+
+V 98 lien-ket
+Trong trận đấu này, uranium-238 có năng lượng liên kết lớn hơn mà sắt-56 vẫn bền vững hơn, vì
+~ hinh so-ben
++ tính cho mỗi nucleon thì sắt lớn hơn
+- sắt có nhiều nucleon hơn uranium
+- uranium không có lực hạt nhân
+- sắt nhẹ hơn nên không bị vỡ
+= Sắt khoảng 8,8 MeV/nucleon, uranium khoảng 7,6 MeV/nucleon.
+
+H 98 lien-ket
+Xếp ba hạt nhân trong hình theo năng lượng liên kết riêng, từ cao xuống thấp:
+~ hinh truc-lien-ket
++ giữa, phải, trái
+- phải, giữa, trái
+- trái, giữa, phải
+- giữa, trái, phải
+= Hạt nhân trung bình khoảng 8,8; uranium khoảng 7,6; helium khoảng 7,1 MeV/nucleon.
+
+V 101 phan-hach
+1 kg uranium-235 phân hạch hết toả 8,2·10¹³ J, 1 kg than toả 2,7·10⁷ J. Chỗ dấu hỏi trong hình khoảng
+~ hinh than-da
++ 3 000 tấn
+- 30 tấn
+- 300 tấn
+- 30 000 tấn
+= 8,2·10¹³ : 2,7·10⁷ ≈ 3,0·10⁶ kg.
+
+B 98 lien-ket
+Phép chia trong hình cho ta đại lượng nào?
+~ hinh chia-deu
++ Năng lượng liên kết riêng
+- Độ hụt khối
+- Hệ số nhân neutron
+- Số khối
+= Lấy năng lượng liên kết chia đều cho số nucleon.
+
+B 97 phan-ung
+Phản ứng hoá học toả cỡ vài eV cho mỗi phân tử. Phản ứng hạt nhân toả cỡ vài MeV, tức là lớn hơn khoảng
++ một triệu lần
+- mười lần
+- một trăm lần
+- một nghìn lần
+= 1 MeV = 10⁶ eV.
+
+V 98 lien-ket
+Tách electron khỏi nguyên tử hydrogen cần 13,6 eV. Tách một nucleon khỏi hạt nhân cần cỡ 8 MeV, gấp khoảng
++ 600 nghìn lần
+- 600 lần
+- 6 nghìn lần
+- 60 triệu lần
+= 8·10⁶ : 13,6 ≈ 5,9·10⁵.
+
+V 98 lien-ket
+Năng lượng liên kết của ²₁H là 2,2 MeV. Chiếu tia γ có năng lượng 2,0 MeV vào thì
++ không tách được proton và neutron
+- tách được một nửa số hạt nhân
+- tách được nếu chiếu đủ lâu
+- hạt nhân biến thành tritium
+= Mỗi photon phải có ít nhất 2,2 MeV. Nhiều photon yếu không cộng lại được.
+
+H 100 phan-ung
+Phản ứng thu năng lượng vẫn xảy ra được khi
++ hạt bắn vào có đủ động năng
+- hạt nhân bia được làm lạnh
+- khối lượng nghỉ sau giảm đi
+- có mặt chất xúc tác
+= Phần năng lượng thiếu được lấy từ động năng của hạt bắn vào.
+
+V 102 phan-hach
+Neutron mất nhiều động năng nhất khi va chạm với hạt nhân
++ có khối lượng gần bằng nó
+- nặng hơn nó hàng trăm lần
+- mang điện tích rất lớn
+- đang phân rã phóng xạ
+= Giống hai viên bi bằng nhau: viên này đứng lại, viên kia văng đi. Vì vậy nước, có nhiều hydrogen, làm chậm neutron rất tốt.
+
+H 98 lien-ket
+Hai hạt nhân Y và Z có năng lượng liên kết bằng nhau, Y có ít nucleon hơn Z. Hạt nhân bền vững hơn là
++ Y
+- Z
+- hai hạt nhân bền như nhau
+- không đủ dữ kiện để so sánh
+= Cùng năng lượng liên kết mà chia cho số nhỏ hơn thì năng lượng liên kết riêng lớn hơn.
+
+V 97 phan-ung
+Khối lượng nghỉ của hạt nhân X nhỏ hơn tổng khối lượng nghỉ của hai hạt Y và Z. Khi đứng yên, X
++ không thể tự vỡ thành Y và Z
+- chắc chắn tự vỡ thành Y và Z
+- tự vỡ và toả ra năng lượng
+- tự vỡ nếu để đủ lâu
+= Không có năng lượng từ ngoài thì không bù được phần khối lượng thiếu.
+
+V 97 phan-ung
+Trong phản ứng hạt nhân, số nào có thể thay đổi?
++ Tổng số neutron
+- Tổng số khối
+- Tổng điện tích
+- Tổng năng lượng toàn phần
+= Ví dụ phân rã β⁻: một neutron thành proton, nên tổng số neutron giảm 1.
+
+V 102 tong-hop
+Trong lò tổng hợp, từ trường giữ được các hạt nhân nhưng không giữ được neutron 14 MeV bay ra, vì neutron
++ không mang điện
+- có khối lượng lớn
+- bay quá chậm
+- bị nhiệt làm vỡ
+= Lực từ chỉ tác dụng lên hạt mang điện. Neutron đập vào thành lò và truyền nhiệt cho nước.
+
+V 102 tong-hop
+Quanh lò tổng hợp có một lớp chứa lithium. Neutron đập vào lithium-6 thì tạo ra
++ tritium làm nhiên liệu
+- uranium làm nhiên liệu
+- oxygen để đốt cháy
+- hạt nhân sắt bền vững
+= ¹₀n + ⁶₃Li → ³₁H + ⁴₂He. Lò tự tạo lại nhiên liệu tritium đã dùng.
+
+H 102 tong-hop
+Khi lò tổng hợp gặp sự cố, phản ứng tự dừng ngay, vì
++ khối khí nguội đi là hết phản ứng
+- nhiên liệu tự chìm xuống đáy lò
+- thanh điều khiển tự rơi xuống lò
+- neutron quay lại làm tắt phản ứng
+= Phản ứng cần cả trăm triệu độ. Chạm vào thành lò là khối khí nguội ngay.
+
+B 103 tong-hop
+Ở Mặt Trời, khối khí nóng không bay mất vì được giữ bởi
++ lực hấp dẫn của chính nó
+- từ trường của Trái Đất
+- một lớp vỏ rắn bên ngoài
+- áp suất của khí quyển
+= Mặt Trời rất nặng nên tự ép chặt lấy mình. Trên Trái Đất phải dùng từ trường mạnh để thay thế.
+
+H 94 hut-khoi
+Vì sao không nên nói “hạt nhân ⁵⁶₂₆Fe nặng đúng 56 amu”?
++ 56 là số nucleon, không phải khối lượng
+- 56 là số neutron, không phải khối lượng
+- hạt nhân sắt không có khối lượng nghỉ
+- khối lượng phải tính bằng MeV/nucleon
+= Khối lượng hạt nhân là 55,9207 amu: gần 56 nhưng không bằng.

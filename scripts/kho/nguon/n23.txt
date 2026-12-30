@@ -652,3 +652,208 @@ Khi quặng uranium được chuyển từ hầm mỏ lạnh lên lò nung nóng
 - giảm theo nhiệt độ
 - mất hẳn khi quặng chảy
 = Nhiệt độ của lò chỉ làm electron và nguyên tử chuyển động mạnh hơn, không chạm tới hạt nhân.
+
+H 109 do-phong-xa
+Đường màu đỏ và đường màu xanh cùng xuất phát từ một điểm. Chất ứng với đường màu đỏ có
+~ hinh hai-duong
++ chu kì bán rã ngắn hơn
+- chu kì bán rã dài hơn
+- số khối nhỏ hơn
+- độ phóng xạ ban đầu lớn hơn
+= Đường đỏ giảm nhanh hơn nên mất ít thời gian hơn để còn một nửa.
+
+H 108 do-phong-xa
+Hai lọ trong hình có số hạt nhân bằng nhau. Lúc này lọ nào phát ra nhiều tia hơn mỗi giây?
+~ hinh hai-mau
++ Lọ có λ lớn
+- Lọ có λ nhỏ
+- Hai lọ như nhau
+- Không lọ nào phát tia
+= H = λN, cùng N thì λ lớn hơn cho H lớn hơn. Lọ ấy cũng mau hết hơn.
+
+B 107 chu-ki
+Chu kì bán rã của iodine-131 là 8 ngày, đúng một hàng của tờ lịch. Hết ba hàng thì trong lọ còn
+~ hinh iot-lich
++ 1/8
+- 0
+- 1/3
+- 1/6
+= Ba hàng là ba chu kì: 1/2 × 1/2 × 1/2.
+
+H 106 ba-tia
+Người ở làn 3 đi qua giấy và nhôm, tới tấm chì thì yếu đi nhiều. Người ấy đóng vai tia nào?
+~ hinh ba-tia
++ Tia γ
+- Tia α
+- Tia β⁻
+- Tia β⁺
+= Tia α dừng ở giấy, tia β dừng ở nhôm.
+
+B 104 tu-phat
+Đun nóng mẫu chất như trong hình thì số phân rã mỗi giây
+~ hinh nung-nong
++ không thay đổi
+- tăng dần theo nhiệt độ
+- giảm dần theo nhiệt độ
+- tăng rồi dừng hẳn
+= Nhiệt độ của ngọn lửa không chạm tới hạt nhân.
+
+H 107 chu-ki
+Các điểm đo trong hình không nằm đúng trên đường cong, chủ yếu vì
+~ hinh duong-phan-ra
++ phân rã có tính ngẫu nhiên
+- đường cong vẽ sai kiểu
+- chu kì bán rã thay đổi
+- trục thời gian vẽ sai
+= Mỗi lần đếm đều lệch lên hoặc lệch xuống một chút quanh giá trị trung bình.
+
+B 107 chu-ki
+Trong khung có 800 chấm sáng, mỗi chấm là một hạt nhân. Sau ba chu kì bán rã còn khoảng
+~ hinh tam-tram-hat
++ 100 chấm
+- 0 chấm
+- 200 chấm
+- 267 chấm
+= 800 : 8 = 100. Số thật có thể hơn kém khoảng chục chấm.
+
+H 112 an-toan
+Bà vừa uống iodine-131. Trong hình, mẹ và cháu đang dùng nguyên tắc an toàn nào?
+~ hinh ba-va-chau
++ Giữ khoảng cách
+- Dùng tấm chắn
+- Uống thuốc phòng ngừa
+- Giảm nhiệt độ phòng
+= Cách vài mét thì suất liều giảm nhiều lần. Họ cũng nên ngồi cạnh nhau ít thời gian hơn.
+
+B 109 c14
+Muốn biết khúc gỗ trong hố khai quật bao nhiêu tuổi, người ta đo
+~ hinh mau-go
++ tỉ lệ carbon-14 trong gỗ
+- khối lượng của khúc gỗ
+- nhiệt độ của lớp đất
+- số vân gỗ còn nhìn thấy
+= Cây chết đi thì carbon-14 chỉ còn phân rã, không được bù thêm.
+
+B 111 an-toan
+Người trong hình thấy khối kim loại lạ có biển này trong bãi phế liệu. Việc nên làm đầu tiên là
+~ hinh phe-lieu
++ lùi ra xa và báo người có trách nhiệm
+- mang về nhà để hỏi người thân cho chắc
+- gỡ tấm biển ra để xem kĩ bên trong
+- đẩy khối kim loại xuống ao cho nguội
+= Không chạm, không mở. Càng xa thì liều càng nhỏ.
+
+V 107 ba-tia
+Hạt nhân đứng yên phát ra hạt α. Hạt nhân con bị giật lùi, vì
++ động lượng của hệ được bảo toàn
+- hạt nhân con bị hạt α hút theo
+- hạt nhân con mang điện tích âm
+- số khối của hệ được bảo toàn
+= Lúc đầu động lượng bằng 0 nên hai hạt phải bay về hai phía ngược nhau.
+
+V 107 ba-tia
+Trong phân rã α của radium-226, hạt α chiếm khoảng 98% động năng, vì hạt α
++ nhẹ hơn hạt nhân con rất nhiều
+- nặng hơn hạt nhân con rất nhiều
+- mang điện tích lớn hơn hạt nhân con
+- có nhiều neutron hơn hạt nhân con
+= Hai hạt có động lượng bằng nhau; hạt nhẹ hơn thì bay nhanh hơn và có động năng lớn hơn.
+
+V 105 do-phong-xa
+Đặt một máy đếm có thành ống dày sát nguồn chỉ phát tia α mà máy hầu như không kêu. Lí do là
++ tia α không qua nổi thành ống
+- nguồn đã phân rã hết từ lâu
+- tia α không làm ion hoá chất khí
+- máy đếm chỉ kêu khi có neutron
+= Muốn đo tia α phải dùng ống có cửa sổ rất mỏng.
+
+B 112 an-toan
+Máy đo chỉ 0,15 µSv/h. Ở đó 10 giờ thì nhận liều
++ 1,5 µSv
+- 0,015 µSv
+- 15 µSv
+- 150 µSv
+= Liều bằng suất liều nhân thời gian: 0,15 × 10 = 1,5.
+
+H 112 an-toan
+Nhân viên pha thuốc phóng xạ đeo găng cao su, dù găng không cản được tia γ. Đeo găng để
++ chất phóng xạ không dính vào da
+- tay không bị nóng khi cầm lọ
+- tia γ bị bật ngược trở lại
+- thuốc phân rã chậm hơn
+= Bị chiếu thì ra khỏi chỗ đó là hết, còn bị dính thì mang chất phóng xạ theo người.
+
+H 111 an-toan
+Quần áo dính bụi phóng xạ. Việc cần làm trước tiên là
++ cởi quần áo ra, rồi tắm rửa kĩ
+- mặc thêm áo chì ở bên ngoài
+- phơi quần áo ra ngoài nắng gắt
+- uống thật nhiều nước đun sôi
+= Bỏ lớp áo ngoài là bỏ được phần lớn bụi. Quần áo cho vào túi kín, đưa cho người xử lí.
+
+V 112 an-toan
+Lối vào phòng xạ trị thường là hành lang gấp khúc, vì tia γ
++ truyền theo đường thẳng, gặp tường thì yếu đi
+- không đi qua được không khí trong hành lang
+- luôn tự rẽ theo hướng của hành lang
+- bị ánh đèn trong hành lang làm mất đi
+= Người đứng ở đầu kia của hành lang không nhìn thấy nguồn nên nhận rất ít tia.
+
+H 107 ba-tia
+Positron không tồn tại lâu trong vật chất, vì nó
++ gặp electron rồi cả hai thành tia γ
+- tự phân rã thành proton và neutron
+- bị hạt nhân đẩy ra khỏi mẫu vật
+- mất dần điện tích trong không khí
+= Hai photon bay ra ngược chiều nhau, máy PET dựa vào đó để ghi hình.
+
+H 105 ba-tia
+Làm thế nào phân biệt tia β⁻ với tia β⁺?
++ Cho qua từ trường, xem lệch về phía nào
+- Cho qua tờ giấy, xem tia nào bị chặn lại
+- Đo khối lượng, xem hạt nào nặng hơn
+- Đun nóng nguồn, xem tia nào mạnh lên
+= Hai loại hạt có khối lượng bằng nhau, chỉ khác dấu điện tích.
+
+V 109 do-phong-xa
+Đồ thị cho độ phóng xạ của hai nguồn. Hai nguồn có độ phóng xạ bằng nhau lúc
+~ do t (giờ) 0..12/2 | H (kBq) 0..120/20 | X: mu 120 2 | Y: mu 30 6
++ 6 giờ
+- 2 giờ
+- 3 giờ
+- 10 giờ
+= Lúc 6 giờ, X đã qua ba chu kì: 120 : 8 = 15. Y qua một chu kì: 30 : 2 = 15.
+
+V 107 chu-ki
+Hai đường cho số hạt nhân mẹ và hạt nhân con trong cùng một mẫu. Lúc 8 giờ, số hạt con gấp mấy lần số hạt mẹ?
+~ do t (giờ) 0..16/2 | số hạt (tỉ) 0..60/10 | mẹ: mu 60 4 | con: tang 60 4
++ 3 lần
+- 2 lần
+- 4 lần
+- 8 lần
+= Sau hai chu kì còn 15 tỉ hạt mẹ, đã sinh ra 45 tỉ hạt con.
+
+H 109 chu-ki
+Ba nguồn có cùng độ phóng xạ ban đầu. Nguồn nào có hằng số phóng xạ lớn nhất?
+~ do t (ngày) 0..24/4 | H (MBq) 0..80/10 | X: mu 80 3 | Y: mu 80 6 | Z: mu 80 12
++ X
+- Y
+- Z
+- Ba nguồn như nhau
+= X giảm nhanh nhất, chu kì ngắn nhất nên λ lớn nhất.
+
+V 107 chu-ki
+Hai tỉ năm trước, uranium-235 chiếm khoảng 4% uranium tự nhiên, nay chỉ còn 0,7%, vì
++ uranium-235 phân rã nhanh hơn uranium-238
+- uranium-238 biến dần thành uranium-235
+- uranium-235 bị nước biển hoà tan dần đi
+- con người đã dùng hết uranium-235 trong mỏ
+= Chu kì bán rã của uranium-235 là 0,70 tỉ năm, của uranium-238 là 4,47 tỉ năm.
+
+H 111 an-toan
+Nước giếng khoan có lẫn khí radon. Cách đơn giản để giảm radon trước khi uống là
++ đun sôi, để thoáng một lúc
+- cho thêm đá lạnh vào nước
+- đậy kín bình rồi lắc thật mạnh
+- pha thêm một ít muối ăn
+= Radon là chất khí, khuấy hoặc đun nóng thì thoát ra khỏi nước. Nên làm ở chỗ thoáng gió.
