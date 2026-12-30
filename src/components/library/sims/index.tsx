@@ -9,6 +9,7 @@ const loading = () => <p className={styles.loading}>Đang mở mô phỏng…</p
 const SIMS: Record<string, ComponentType> = {
   "hat-nhan-3d": dynamic(() => import("./Spin").then(m => m.Spin), { ssr: false, loading }),
   "nuclear_fission": dynamic(() => import("./Split").then(m => m.Split), { ssr: false, loading }),
+  "nha-may-hai-vong": dynamic(() => import("./Plant").then(m => m.Plant), { ssr: false, loading }),
   "dong-thoi-gian": dynamic(() => import("./History").then(m => m.History), { ssr: false, loading }),
   "mo-hinh-nguyen-tu": dynamic(() => import("./Models").then(m => m.Models), { ssr: false, loading }),
   "so-ban-kinh": dynamic(() => import("./Sizes").then(m => m.Sizes), { ssr: false, loading }),
