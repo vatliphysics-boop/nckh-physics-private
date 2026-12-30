@@ -311,3 +311,234 @@ Bài học từ các sự cố
 ? Vì sao người dân gần nhà máy được phát viên potassium iodide khi có sự cố?
 ? Kể hai việc người dân nên làm khi nghe báo động phóng xạ.
 = Iodine thường chiếm chỗ ở tuyến giáp nên tuyến giáp không hấp thụ thêm iodine-131. Nên vào nhà đóng kín cửa, nghe hướng dẫn trên đài, không ăn rau ngoài vườn, chỉ sơ tán hoặc uống thuốc khi cơ quan chức năng yêu cầu.
+
+21 H 95 dong-vi
+Mật ong thật hay pha đường?
+> Trung tâm kiểm nghiệm nhận hai chai mật ong nhìn giống hệt nhau. Họ không nếm mà đo tỉ lệ carbon-13 so với carbon-12. Mật ong từ hoa rừng có tỉ lệ khác đường mía, nên chai bị pha đường lộ ra ngay.
+? Hai đồng vị carbon này giống nhau ở điểm nào, khác nhau ở điểm nào?
+? Chúng có cùng tính chất hoá học thì máy làm sao tách ra để đếm?
+= Cùng 6 proton, khác nhau một neutron. Máy khối phổ không dựa vào tính chất hoá học mà dựa vào khối lượng: cho các hạt mang điện bay qua từ trường, hạt nặng hơn lệch ít hơn. Cả hai đồng vị đều bền nên mẫu không phóng xạ.
+
+21 H 94 cau-tao
+Thỏi vàng đáng ngờ
+> Một thỏi vàng cân đúng khối lượng, đo đúng thể tích, vỏ ngoài là vàng thật. Khi khoan vào giữa, người ta thấy bên trong là tungsten. Vàng nặng 19,3 g/cm³, tungsten nặng 19,25 g/cm³.
+? Vì sao cân và đo thể tích không phát hiện được thỏi vàng giả này?
+? Hạt nhân của hai kim loại khác nhau ở con số nào?
+= Hai kim loại có khối lượng riêng gần bằng nhau nên cân và đo thể tích không phân biệt được. Hạt nhân vàng có 79 proton, hạt nhân tungsten có 74 proton. Chính số proton quyết định là vàng hay không, và quyết định các tia X riêng của từng nguyên tố mà máy đo nhận ra.
+
+21 B 94 kich-thuoc
+Logo của câu lạc bộ khoa học
+> Câu lạc bộ in áo có hình nguyên tử: hạt nhân to bằng đồng xu 2 cm, ba electron chạy trên ba vòng cách tâm 5 cm.
+? Nếu hạt nhân to 2 cm thì electron phải vẽ cách tâm khoảng bao xa?
+? Có nên bỏ hình này không?
+= Nguyên tử lớn hơn hạt nhân khoảng 10⁴ lần, nên electron phải ở cách tâm cỡ 100 m. Hình vẫn dùng làm biểu tượng được, miễn là nói rõ nó không đúng tỉ lệ và electron không chạy trên những vòng cố định như thế.
+
+21 V 93 kich-thuoc
+Nguyên tử rỗng mà sao tay không xuyên qua bàn?
+> Học xong bài về hạt nhân, bạn An thắc mắc: “Nguyên tử gần như trống rỗng, vậy sao em đặt tay lên bàn mà tay không lọt qua?”
+? Khi tay chạm bàn, phần nào của nguyên tử ở tay gặp phần nào của nguyên tử ở bàn trước tiên?
+? Lực nào đẩy chúng ra?
+= Lớp vỏ electron của tay gặp lớp vỏ electron của bàn. Các electron cùng mang điện âm nên đẩy nhau, và chúng cũng không thể chen vào cùng một chỗ. Hạt α trong thí nghiệm của Rutherford lọt qua được vì nó rất nhỏ, rất nhanh và nặng hơn electron cả nghìn lần.
+
+21 V 92 tan-xa
+Hết vàng, dùng tạm lá nhôm
+> Một phòng thí nghiệm muốn làm lại thí nghiệm tán xạ nhưng chỉ còn lá nhôm rất mỏng. Bạn kĩ thuật viên bảo: “Kim loại nào cũng thế thôi.”
+? So với lá vàng cùng số nguyên tử, lá nhôm làm số hạt α bật ngược nhiều hơn hay ít hơn?
+? Kết luận về hạt nhân có thay đổi không?
+= Hạt nhân nhôm có 13 proton, vàng có 79 proton nên lực đẩy yếu hơn khoảng 6 lần, số hạt bật ngược ít hơn rõ rệt, khó đếm hơn. Kết luận thì vẫn vậy: có hạt bật ngược là có hạt nhân rất nhỏ mang điện dương. Rutherford chọn vàng còn vì vàng cán được rất mỏng.
+
+21 V 95 dong-vi
+Hai loại khí gần như giống hệt
+> Muốn làm nhiên liệu cho nhà máy, phải tăng tỉ lệ uranium-235 từ 0,7% lên khoảng 4%. Người ta biến uranium thành khí rồi cho quay rất nhanh trong hàng nghìn ống nối tiếp nhau. Phân tử khí chứa uranium-235 nặng 349 amu, chứa uranium-238 nặng 352 amu.
+? Vì sao không dùng phản ứng hoá học để tách cho nhanh?
+? Hai loại phân tử nặng hơn nhau bao nhiêu phần trăm?
+= Hai đồng vị có cùng số proton, cùng lớp vỏ electron nên phản ứng hoá học như nhau. Khối lượng chỉ lệch khoảng 0,9%, nên mỗi ống chỉ tách được một chút và phải lặp lại rất nhiều lần.
+
+22 H 102 tong-hop
+Vòng tay năng lượng hạt nhân
+> Một trang bán hàng quảng cáo: “Vòng tay làm các hạt nhân trong máu tổng hợp với nhau, sinh năng lượng cho bạn khoẻ cả ngày.” Giá 2 triệu đồng.
+? Muốn hai hạt nhân tổng hợp được với nhau thì cần điều kiện gì?
+? Nếu lời quảng cáo là thật thì chuyện gì xảy ra với người đeo?
+= Hai hạt nhân cùng mang điện dương, đẩy nhau rất mạnh, phải nóng cỡ trăm triệu độ mới lại đủ gần. Trong cơ thể 37 °C, chuyện đó không xảy ra. Nếu xảy ra thật, người đeo đã bị neutron và nhiệt làm hại nặng. Đây là quảng cáo sai sự thật.
+
+22 V 101 phan-hach
+Con tàu không cần ghé trạm dầu
+> Một tàu phá băng ở Bắc Cực chạy bằng hai lò phản ứng, tổng công suất nhiệt 340 MW. Phân hạch hết 1 kg uranium-235 toả 8,2·10¹³ J, đốt 1 kg dầu toả 4,3·10⁷ J.
+? Mỗi ngày tàu dùng khoảng bao nhiêu gam uranium-235? Nếu chạy dầu thì cần bao nhiêu tấn?
+? Vì sao loại tàu này hợp với những chuyến đi nhiều tháng trong băng?
+= Nhiệt mỗi ngày: 3,4·10⁸ × 86 400 ≈ 2,9·10¹³ J, ứng với khoảng 360 g uranium-235 hoặc khoảng 680 tấn dầu. Tàu mang nhiên liệu dùng được vài năm, không phải tìm chỗ tiếp dầu giữa biển băng.
+
+22 V 103 tong-hop
+Ngôi sao tiêu hoang
+> Mặt Trời sống được khoảng 10 tỉ năm. Một ngôi sao nặng gấp 10 lần Mặt Trời có nhiều nhiên liệu gấp 10 lần, nhưng sáng gấp khoảng 3 000 lần.
+? Ngôi sao nặng ấy sống lâu hơn hay ngắn hơn Mặt Trời? Khoảng bao nhiêu năm?
+? Vì sao lòng sao nặng lại tổng hợp hạt nhân nhanh như vậy?
+= Nhiên liệu gấp 10 mà tiêu nhanh gấp 3 000 nên tuổi thọ chỉ bằng 1/300 của Mặt Trời, khoảng 33 triệu năm. Sao nặng thì lòng sao bị ép mạnh, nóng hơn, các hạt nhân lại gần nhau dễ hơn nên phản ứng nhanh hơn rất nhiều.
+
+22 V 99 lien-ket
+Ngôi sao hết cách
+> Một ngôi sao rất nặng lần lượt tổng hợp hydrogen, helium, carbon, oxygen, silicon. Lần nào cũng toả năng lượng chống lại sức ép của chính nó. Rồi lòng sao toàn là sắt.
+? Dựa vào đồ thị năng lượng liên kết riêng, vì sao tổng hợp sắt không giúp ngôi sao nữa?
+? Đoán xem chuyện gì xảy ra với ngôi sao.
+= Sắt nằm ở đỉnh đồ thị. Ghép tiếp thành hạt nhân nặng hơn thì liên kết kém chặt hơn, phải tốn năng lượng chứ không toả ra. Không còn gì chống lại sức ép, lòng sao sụp xuống rất nhanh, rồi ngôi sao nổ tung thành siêu tân tinh.
+
+22 H 102 phan-hach
+Kho thanh nhiên liệu mới
+> Trong kho của nhà máy, các bó nhiên liệu chưa dùng được xếp cách xa nhau, giữa chúng có những tấm thép pha boron. Nhân viên mới hỏi: “Sao không xếp sát lại cho đỡ tốn chỗ?”
+? Xếp sát nhau thì có thể xảy ra chuyện gì?
+? Tấm thép pha boron để làm gì?
+= Uranium-235 để gần nhau quá nhiều có thể tự duy trì phản ứng dây chuyền. Xếp xa nhau thì phần lớn neutron thoát ra ngoài. Boron hấp thụ neutron, giữ cho hệ số k luôn nhỏ hơn 1 kể cả khi kho bị ngập nước.
+
+22 V 102 phan-hach
+Cái xô thứ bảy
+> Tháng 9 năm 1999 ở Tokaimura, Nhật Bản, ba công nhân làm tắt quy trình, dùng xô đổ dung dịch uranium vào một bồn lớn. Đến xô thứ bảy, họ thấy ánh sáng xanh loé lên và chuông báo động kêu. Hai người sau đó qua đời.
+? Vì sao sáu xô đầu không sao mà xô thứ bảy lại gây tai nạn?
+? Để dừng phản ứng, người ta rút lớp nước quanh bồn và đổ thêm chất chứa boron. Mỗi việc có tác dụng gì?
+= Đến xô thứ bảy, lượng uranium đủ để phản ứng dây chuyền tự duy trì: đã đạt khối lượng tới hạn. Lớp nước quanh bồn hắt neutron trở lại nên rút nước đi thì neutron thoát ra nhiều hơn; boron hấp thụ neutron. Cả hai đều làm hệ số k giảm xuống dưới 1.
+
+23 H 106 ba-tia
+Quả bóng bay chứa đầy hạt α
+> Khí helium trong bóng bay được lấy từ mỏ khí dưới lòng đất. Trái Đất lúc mới hình thành hầu như không giữ được helium, vì khí này quá nhẹ. Vậy mà dưới đất vẫn có.
+? Helium trong lòng đất từ đâu ra?
+? Hạt α phải nhận thêm gì để thành nguyên tử helium?
+= Uranium và thorium trong đá phát ra hạt α, chính là hạt nhân helium. Mỗi hạt α dừng lại, nhận thêm hai electron là thành nguyên tử helium, tích dần trong mỏ qua hàng trăm triệu năm. Bóng bay không phóng xạ, vì helium-4 là đồng vị bền.
+
+23 H 111 an-toan
+Khí lạ dưới tầng hầm
+> Một gia đình ở xứ lạnh đóng kín cửa suốt mùa đông. Máy đo cho thấy lượng khí radon trong tầng hầm cao gấp nhiều lần ngoài trời, dù trong nhà không có nguồn phóng xạ nào.
+? Radon từ đâu vào tầng hầm? Vì sao nó tích lại ở đó?
+? Cách rẻ nhất để giảm radon là gì?
+= Uranium trong đất đá phân rã sinh ra radium rồi radon. Radon là chất khí nên lọt được qua khe nứt của nền nhà. Tầng hầm nằm sát đất lại đóng kín, không có gió đưa radon ra ngoài nên nó tích lại. Mở cửa cho thoáng, trám khe nứt, lắp quạt hút dưới nền là giảm được nhiều.
+
+23 V 113 an-toan
+Mặt bếp đá hoa cương
+> Hàng xóm bảo mặt bếp đá hoa cương nhà bạn có phóng xạ, nên tháo bỏ. Bạn mượn máy đo: ngoài sân 0,12 µSv/h, sát mặt bếp 0,17 µSv/h. Mẹ bạn đứng bếp 2 giờ mỗi ngày.
+? Mỗi năm mặt bếp làm mẹ bạn nhận thêm bao nhiêu mSv?
+? So với phông tự nhiên khoảng 2,4 mSv mỗi năm, có cần tháo không?
+= Phần thêm: 0,05 × 2 × 365 ≈ 37 µSv, tức khoảng 0,04 mSv mỗi năm, chưa tới 2% phông tự nhiên. Hàng xóm nói đúng là đá có một ít chất phóng xạ tự nhiên, nhưng không cần tháo.
+
+23 V 113 an-toan
+Sáu tháng trên trạm vũ trụ
+> Phi hành gia trên trạm vũ trụ nhận khoảng 0,5 mSv mỗi ngày từ tia vũ trụ. Dưới mặt đất, giới hạn cho nhân viên bức xạ là 20 mSv mỗi năm.
+? Sau 180 ngày, phi hành gia nhận bao nhiêu mSv?
+? Vì sao ở dưới mặt đất ta nhận ít hơn nhiều?
+= 0,5 × 180 = 90 mSv, gấp hơn 4 lần giới hạn một năm của nhân viên bức xạ dưới đất. Bầu khí quyển dày cản phần lớn tia vũ trụ cho ta. Vì vậy số tháng một người được ở trên trạm phải có giới hạn.
+
+23 V 104 tu-phat
+Bộ ly phát sáng của bà
+> Bà có bộ ly thuỷ tinh cổ màu xanh lá, thuỷ tinh pha một ít uranium. Chiếu đèn tia cực tím vào thì ly sáng rực màu xanh. Em bé reo lên: “Phóng xạ đang phát sáng kìa!”
+? Tắt đèn cực tím thì ly tối ngay. Điều đó cho biết ánh sáng xanh từ đâu ra?
+? Làm sao kiểm tra ly có phóng xạ thật hay không?
+= Ánh sáng xanh là sự phát quang: ly nhận tia cực tím rồi phát lại ánh sáng nhìn thấy, tắt đèn là hết. Tia phóng xạ thì không nhìn thấy và không phụ thuộc vào đèn. Muốn biết ly có phóng xạ, phải dùng máy đếm. Ly có phóng xạ thật, nhưng rất yếu.
+
+23 V 107 chu-ki
+Sữa tươi làm thành phô mai
+> Sau một sự cố, sữa bò ở vùng lân cận nhiễm iodine-131 (chu kì bán rã 8 ngày). Thay vì đổ bỏ, nông dân làm phô mai rồi để trong kho 80 ngày mới bán.
+? Sau 80 ngày, iodine-131 còn bao nhiêu phần?
+? Nếu sữa nhiễm caesium-137 (chu kì bán rã 30 năm) thì cách này có dùng được không?
+= 80 ngày là 10 chu kì, còn 1/1 024, chưa tới 0,1%. Với caesium-137 thì 80 ngày hầu như không thay đổi gì, nên sữa phải bỏ. Biết đúng đồng vị thì mới chọn đúng cách xử lí.
+
+23 V 111 an-toan
+Viên iodine phát trước cho dân
+> Ở Thuỵ Sĩ, người dân sống quanh nhà máy điện hạt nhân được phát sẵn viên iodine thường để trong tủ thuốc, chỉ uống khi có thông báo.
+? Uống iodine thường có tác dụng gì khi không khí có iodine-131?
+? Viên thuốc này có giúp được gì trước caesium-137 không?
+= Tuyến giáp chỉ chứa được một lượng iodine nhất định. Uống iodine thường trước thì tuyến giáp đã đầy, iodine-131 vào sau bị thải ra ngoài. Viên thuốc không cản được tia từ ngoài chiếu vào và không có tác dụng với caesium-137.
+
+23 V 107 tu-phat
+Chai rượu quý bị lật tẩy
+> Một chai rượu vang ghi năm 1900 được rao bán rất đắt. Chuyên gia không mở nút, chỉ đặt chai cạnh máy đo tia γ và thấy có caesium-137.
+? Trong tự nhiên trước năm 1945 hầu như không có caesium-137. Nó từ đâu ra?
+? Kết luận gì về chai rượu?
+= Caesium-137 chỉ sinh ra khi hạt nhân nặng phân hạch, có trong không khí từ khi người ta thử vũ khí hạt nhân, rồi theo mưa vào đất, vào nho. Rượu có caesium-137 thì phải làm sau năm 1945, nên nhãn ghi năm 1900 là giả.
+
+23 V 108 do-phong-xa
+Tấm thép vớt từ con tàu đắm
+> Để làm vỏ cho những máy đo phóng xạ cực nhạy, có phòng thí nghiệm tìm mua thép từ tàu chiến chìm dưới biển trước năm 1945.
+? Vì sao thép làm sau năm 1945 lại kém phù hợp?
+? Vỏ máy có lẫn chất phóng xạ thì ảnh hưởng tới phép đo ra sao?
+= Luyện thép phải thổi rất nhiều không khí vào lò. Từ năm 1945, không khí có lẫn một ít chất phóng xạ do các vụ thử hạt nhân, thép vì vậy cũng có. Lượng ấy vô hại với người nhưng làm phông nền của máy tăng lên, che mất những tín hiệu rất yếu.
+
+23 V 109 c14
+Ngà voi cũ hay mới?
+> Người bán nói chiếc ngà voi có từ năm 1950. Luật chỉ cho giữ ngà có từ trước khi cấm. Những vụ thử hạt nhân đầu thập niên 1960 làm lượng carbon-14 trong không khí có lúc tăng gần gấp đôi rồi giảm dần.
+? Vì sao đo carbon-14 trong ngà cho biết con voi sống trước hay sau những năm 1960?
+? Cách này khác gì cách định tuổi cổ vật bằng chu kì bán rã 5 730 năm?
+= Ngà lớn lên từ thức ăn, mang tỉ lệ carbon-14 của không khí lúc ấy. Tỉ lệ cao hơn mức tự nhiên chứng tỏ voi còn sống sau các vụ thử. Cách này không chờ carbon-14 phân rã mà so với bảng ghi nồng độ từng năm, nên chỉ sai lệch vài năm.
+
+24 H 116 y-hoc
+Hai chữ “hạt nhân” trên giấy hẹn
+> Ông của Bình được hẹn chụp cộng hưởng từ hạt nhân, thường gọi là MRI. Ông lo lắng: “Hạt nhân thì phóng xạ, ông không chụp đâu.”
+? Máy MRI có dùng nguồn phóng xạ không?
+? Vì sao tên lại có chữ hạt nhân?
+= Không. Máy dùng nam châm rất mạnh và sóng vô tuyến để làm hạt nhân hydrogen trong nước của cơ thể phát tín hiệu. Hạt nhân ấy bền, không phân rã. Vì nhiều người sợ như ông nên bệnh viện thường bỏ hai chữ hạt nhân, chỉ gọi là chụp cộng hưởng từ.
+
+24 H 111 an-toan
+Xe tải có biển ba cánh gặp nạn
+> Trên đường đi học, em thấy một xe tải nhỏ dán biển phóng xạ bị đổ bên lề. Vài thùng sắt lăn ra đường, chưa thấy vỡ. Có người chạy lại định nhặt giúp.
+? Việc đầu tiên em nên làm là gì?
+? Vì sao người chở loại hàng này phải ghi suất liều ở ngoài thùng?
+= Gọi mọi người lùi ra xa, đứng về phía gió thổi tới, gọi 113 hoặc 114 và báo rõ có biển phóng xạ. Không chạm vào thùng, không chụp ảnh lại gần. Con số ghi ngoài thùng cho đội xử lí biết đứng gần được bao lâu và thùng có bị hở hay không khi họ đo lại.
+
+24 H 116 nha-may
+Mười giờ đêm không gió
+> Một tỉnh có ba nguồn điện: điện mặt trời 600 MW, điện gió 300 MW, điện hạt nhân 1 000 MW. Mười giờ đêm trời lặng gió, cả tỉnh cần 850 MW.
+? Lúc ấy nguồn nào còn phát điện?
+? Trưa nắng to, cả tỉnh cần 1 100 MW. Nên dùng các nguồn thế nào cho hợp lí?
+= Ban đêm lặng gió, điện mặt trời và điện gió gần như bằng 0, chỉ nhà máy hạt nhân phát đủ. Buổi trưa có thể lấy nhiều điện mặt trời, phần còn lại của nhà máy hạt nhân hoặc đem tích trữ. Các nguồn bổ sung cho nhau chứ không nhất thiết phải chọn một.
+
+24 V 117 cong-nghiep
+Ca đêm soi mối hàn
+> Thợ kĩ thuật chụp xong mối hàn, quay tay cầm để kéo nguồn iridium-192 về hộp chì. Tay cầm quay thấy nhẹ hơn mọi khi. Trời tối, anh định chạy tới tháo máy cho kịp giờ về.
+? Vì sao tay cầm nhẹ bất thường là dấu hiệu nguy hiểm?
+? Trước khi lại gần, anh phải làm gì?
+= Có thể dây kéo đã tuột, nguồn vẫn nằm ngoài hộp chì. Anh phải bật máy đo suất liều và cầm máy đi tới từ từ. Nếu số chỉ không về mức phông nền thì lùi ra ngay, giăng dây cách li và gọi người phụ trách an toàn. Mắt và tai không nhận ra được tia γ.
+
+24 V 117 sinh-hoc
+Cảm biến đo nước trong ruộng
+> Nông dân cắm một ống xuống ruộng, thả vào đó một nguồn phát neutron nhanh nhỏ và một máy đếm neutron chậm. Đất càng ẩm, máy đếm được càng nhiều neutron chậm.
+? Trong nước có hạt nhân nào làm neutron chậm lại nhanh nhất?
+? Cách này giống bộ phận nào của lò phản ứng?
+= Hạt nhân hydrogen có khối lượng gần bằng neutron nên mỗi lần va chạm lấy đi nhiều động năng. Đất nhiều nước thì nhiều hydrogen, nhiều neutron bị làm chậm. Nước trong lò phản ứng làm chất làm chậm cũng theo đúng cách ấy.
+
+24 V 117 cong-nghiep
+Giếng khoan ở vùng cà phê
+> Nước từ một giếng khoan sâu có tỉ lệ carbon-14 chỉ bằng 30% so với nước mưa mới. Cả vùng đang bơm nước ấy tưới cà phê. Chu kì bán rã của carbon-14 là 5 730 năm.
+? Nước dưới giếng đã ngấm xuống khoảng bao nhiêu năm trước?
+? Kết quả này nói gì về việc bơm nước quá nhiều?
+= t = 5 730 × log₂(1/0,30) ≈ 10 000 năm. Nước mất hàng nghìn năm mới tích lại được, bơm nhiều thì sẽ cạn mà không kịp bù. Nên dùng tiết kiệm, tìm thêm nước mặt.
+
+24 H 117 sinh-hoc
+Thả côn trùng để diệt côn trùng
+> Để giảm ruồi đục trái, trung tâm nuôi hàng triệu con đực, chiếu tia γ cho chúng mất khả năng sinh sản rồi thả ra vườn. Vài mùa sau, trái hỏng giảm hẳn.
+? Vì sao thả thêm ruồi mà số ruồi lại giảm?
+? Ruồi đã chiếu tia có làm vườn nhiễm phóng xạ không?
+= Con cái giao phối với con đực đã chiếu thì trứng không nở, thế hệ sau ít đi. Tia γ chỉ làm hỏng tế bào sinh sản, không biến con ruồi thành chất phóng xạ. Cách này giảm được thuốc trừ sâu.
+
+24 H 117 cong-nghiep
+Máy soi thùng hàng ở cảng
+> Ở cảng, cả chiếc xe chở thùng hàng chạy qua một cổng soi dùng tia γ hoặc tia X năng lượng cao. Tài xế được yêu cầu bước xuống trước khi xe đi qua.
+? Vì sao phải dùng tia đâm xuyên rất mạnh?
+? Gạo trong thùng hàng có ăn được sau khi soi không?
+= Vỏ thùng là thép, bên trong lại chất đầy hàng nên tia yếu không qua nổi. Tài xế bước xuống để khỏi nhận liều không cần thiết. Gạo ăn bình thường: tia chỉ đi qua, không để lại chất phóng xạ, liều cũng rất nhỏ.
+
+25 H 121 so-lieu
+Đồng hồ cát có giống phóng xạ không?
+> Hai bạn cãi nhau. Bạn Hà nói cát chảy trong đồng hồ cát cũng giống hạt nhân phân rã, cứ vơi dần rồi hết. Bạn Nam bảo không giống. Số liệu cát còn lại sau mỗi phút: 100; 80; 60; 40; 20; 0 g.
+? Mỗi phút cát mất đi một lượng cố định hay một tỉ lệ cố định?
+? Nếu là phóng xạ với cùng mức giảm ở phút đầu thì sau 5 phút còn bao nhiêu gam?
+= Cát mất đều 20 g mỗi phút nên hết sạch sau 5 phút. Phóng xạ thì mỗi phút mất cùng một tỉ lệ, ở đây là 20%: 100; 80; 64; 51; 41; 33 g, không bao giờ về đúng 0. Bạn Nam đúng.
+
+25 V 121 so-lieu
+Bảng số liệu đẹp quá
+> Một nhóm nộp bảng đếm xung: 800; 400; 200; 100; 50 sau mỗi chu kì. Cô giáo nhìn rồi hỏi: “Các em đo thật hay tính ra vậy?”
+? Nếu số đếm trung bình là 400 thì mỗi lần đo thường lệch khoảng bao nhiêu?
+? Số liệu đo thật thường trông thế nào?
+= Phóng xạ có tính ngẫu nhiên. Số đếm 400 thường lệch cỡ căn bậc hai của 400, tức khoảng 20 xung, có lần 385, có lần 417. Cả năm lần đều khớp hoàn toàn với lí thuyết là rất đáng ngờ. Số liệu thật không đẹp vẫn quý hơn số liệu bịa.
+
+25 V 113 an-toan
+Tít báo giật gân
+> Một trang tin viết: “Phóng xạ ở nhà ga cổ cao gấp 3 lần trung tâm thành phố!” Đọc kĩ mới thấy: nhà ga xây bằng đá hoa cương đo được 0,30 µSv/h, trung tâm thành phố 0,10 µSv/h.
+? Một nhân viên làm ở ga 8 giờ mỗi ngày, 250 ngày mỗi năm nhận thêm bao nhiêu mSv?
+? Muốn biết có nguy hiểm không, nên nhìn con số nào thay vì chữ “gấp 3 lần”?
+= Phần thêm: 0,20 × 8 × 250 = 400 µSv = 0,40 mSv mỗi năm, nhỏ so với phông tự nhiên khoảng 2,4 mSv. Phải nhìn liều tính ra mSv và so với giới hạn. Gấp 3 lần của một số rất nhỏ thì vẫn là số nhỏ.
